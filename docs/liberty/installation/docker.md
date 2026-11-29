@@ -1,6 +1,6 @@
 ---
 title: Docker
-description: "Install Liberty Next with Docker: prerequisites, the light layout (one container, SQLite) and the full layout (PostgreSQL, Traefik, pgAdmin, Portainer), install options, image tags, the recorded compose files, Docker Swarm."
+description: "Install Liberty Next with Docker: prerequisites, the light layout (one container, SQLite) and the full layout (PostgreSQL, Traefik, pgAdmin, Portainer), install options, image tags, the recorded compose files, a systemd service to start with the server, Docker Swarm."
 keywords: [Liberty Next, Docker, Docker Compose, install, liberty install, light, full, Swarm, deploy-swarm.sh, LIBERTY_IMAGE_TAG, COMPOSE_FILE, ghcr.io]
 ---
 
@@ -204,6 +204,49 @@ Only `./liberty ssl …` and `./liberty apps …` change this line; every other 
 
 - Use `./liberty start`, `stop`, `restart`, `logs`, `upgrade` for day-to-day work.
 - A plain `docker compose ps` or `docker compose logs` without `-f` is fine (Compose reads the same line). **Never** pass `-f docker-compose.full.yml`: Compose would then ignore the other files, recreate the container without the licensed apps and without HTTPS, and the install would look empty.
+
+---
+
+## Start with the server (systemd) \{#systemd\}
+
+Every container of the stack is declared `restart: unless-stopped`: after a reboot, Docker starts them again by itself, provided the Docker service starts with the server.
+
+```bash
+sudo systemctl enable --now docker
+```
+
+A stack stopped by `./liberty stop` stays stopped after a reboot. To start and stop Liberty Next with the server, in order after Docker, and to follow it with `systemctl`, declare a Linux service that calls `./liberty`. The example assumes the release folder is `/opt/liberty-next/release`:
+
+```ini title="/etc/systemd/system/liberty-next.service"
+[Unit]
+Description=Liberty Next (Docker)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/liberty-next/release
+ExecStart=/opt/liberty-next/release/liberty start
+ExecStop=/opt/liberty-next/release/liberty stop
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now liberty-next
+systemctl status liberty-next
+```
+
+- `ExecStart` runs `./liberty start`, which brings the stack up with the [recorded compose files](#compose-file) and waits for the containers to report healthy; `TimeoutStartSec` leaves room for a start that applies migrations.
+- Once the service is in place, start and stop the stack with `sudo systemctl start liberty-next` / `stop` — `./liberty stop` run by hand leaves systemd believing the service is still active. `./liberty status`, `logs`, `backup` and `upgrade` are used as before.
+- The service runs as root, like the install. To run it as another account, that account must belong to the `docker` group and own the release folder: add `User=` and `Group=` under `[Service]`.
+
+A Docker Swarm install needs no such service: the swarm restarts its services itself.
 
 ---
 

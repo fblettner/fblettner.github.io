@@ -3402,7 +3402,7 @@ Versions, migrations en attente et dernière mise à jour sont regroupées par `
 ## Liberty Next — Docker
 Source: https://docs.nomana-it.fr/fr/liberty/installation/docker/
 
-Installer Liberty Next avec Docker : prérequis, installation légère (un conteneur, SQLite) et installation complète (PostgreSQL, Traefik, pgAdmin, Portainer), options d'installation, versions de l'image, fichiers compose enregistrés, Docker Swarm.
+Installer Liberty Next avec Docker : prérequis, installation légère (un conteneur, SQLite) et installation complète (PostgreSQL, Traefik, pgAdmin, Portainer), options d'installation, versions de l'image, fichiers compose enregistrés, service systemd pour démarrer avec le serveur, Docker Swarm.
 
 Docker est le mode d'installation recommandé pour Liberty Next. L'image publique est `ghcr.io/fblettner/liberty-next` ; le dossier `release/` du dépôt contient les fichiers compose et la commande `liberty` qui les pilote. Rien n'est compilé sur l'hôte.
 
@@ -3550,6 +3550,49 @@ Seules `./liberty ssl …` et `./liberty apps …` modifient cette ligne ; toute
 
 - Utiliser `./liberty start`, `stop`, `restart`, `logs`, `upgrade` au quotidien.
 - Un simple `docker compose ps` ou `docker compose logs` sans `-f` convient (Compose lit la même ligne). **Ne jamais** passer `-f docker-compose.full.yml` : Compose ignorerait alors les autres fichiers, recréerait le conteneur sans les applications sous licence ni le HTTPS, et l'installation paraîtrait vide.
+
+---
+
+## Démarrer avec le serveur (systemd) \{#systemd\}
+
+Chaque conteneur de la pile est déclaré `restart: unless-stopped` : après un redémarrage du serveur, Docker les relance de lui-même, à condition que le service Docker démarre avec le serveur.
+
+```bash
+sudo systemctl enable --now docker
+```
+
+Une pile arrêtée par `./liberty stop` reste arrêtée après un redémarrage. Pour démarrer et arrêter Liberty Next avec le serveur, après Docker, et le suivre avec `systemctl`, déclarer un service Linux qui appelle `./liberty`. L'exemple suppose que le dossier de la livraison est `/opt/liberty-next/release` :
+
+```ini title="/etc/systemd/system/liberty-next.service"
+[Unit]
+Description=Liberty Next (Docker)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/liberty-next/release
+ExecStart=/opt/liberty-next/release/liberty start
+ExecStop=/opt/liberty-next/release/liberty stop
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now liberty-next
+systemctl status liberty-next
+```
+
+- `ExecStart` lance `./liberty start`, qui démarre la pile avec les [fichiers compose enregistrés](#compose-file) et attend que les conteneurs soient en bonne santé ; `TimeoutStartSec` laisse le temps d'un démarrage qui applique des migrations.
+- Une fois le service en place, la pile se démarre et s'arrête par `sudo systemctl start liberty-next` / `stop` : un `./liberty stop` lancé à la main laisse systemd considérer le service comme actif. `./liberty status`, `logs`, `backup` et `upgrade` s'utilisent comme avant.
+- Le service s'exécute en root, comme l'installation. Pour un autre compte, celui-ci doit appartenir au groupe `docker` et posséder le dossier de la livraison : ajouter `User=` et `Group=` dans `[Service]`.
+
+Une installation Docker Swarm n'a pas besoin de ce service : le swarm relance lui-même ses services.
 
 ---
 
@@ -19559,7 +19602,7 @@ Le dernier onglet : ce que pourraient coûter les écarts JD Edwards de l'onglet
 |---|---|
 | **Licences manquantes** | Utilisateurs × (prix public + 3 × support annuel) du prix *Application User* du module. |
 | **Modules qu'aucune ligne ne couvre** | Même calcul, un *Application User* par utilisateur. |
-| **Lignes comptées autrement, au-delà de la souscription** | Une ligne au chiffre d'affaires ou aux employés au-delà de sa souscription : pour chaque module de la ligne, le dépassement × (prix public + 3 × support annuel) du module **pour cette métrique** — par employé, par million de chiffre d'affaires. Une ligne au chiffre d'affaires n'a en général pas de prix public pour sa métrique : ses lignes affichent alors *pas de prix* et n'ajoutent rien. |
+| **Lignes comptées autrement, au-delà de la souscription** | Une ligne au chiffre d'affaires ou aux employés au-delà de sa souscription : pour chaque module de la ligne, le dépassement × (prix public + 3 × support annuel) du module **pour cette métrique** — par employé, par million de chiffre d'affaires. |
 
 Chaque ligne donne **Prix public**, **Support / an**, **Chacun (3 ans de support)** et **Estimation** ; un module sans prix dans [Prix public](./settings/pricing/pricing.md) affiche *pas de prix* et n'ajoute rien. Les prix sont ceux de [Paramètres → Licences → Tarification → Prix public](./settings/pricing/pricing.md).
 
@@ -19689,7 +19732,7 @@ Un chiffre par contrat et par métrique : quand plusieurs lignes d'un contrat so
 
 ### Au-delà de la souscription \{#beyond\}
 
-Le dépassement d'une ligne comptée autrement s'estime comme une licence manquante : pour **chaque module de la ligne** — le composant d'une ligne sur un composant (ce qu'il inclut ne se rachète pas), chaque module d'un bundle —, le dépassement × (prix public + 3 × support annuel) de ce module **pour la métrique de la ligne** : par employé, par processeur, par million de chiffre d'affaires. Une ligne au chiffre d'affaires n'a en général pas de prix public pour sa métrique : ses modules affichent alors *pas de prix* et n'ajoutent rien. Les lignes au chiffre d'affaires et aux employés sont estimées dans l'onglet *Risque financier*, les lignes au processeur dans l'onglet *Base de données et autres produits*.
+Le dépassement d'une ligne comptée autrement s'estime comme une licence manquante : pour **chaque module de la ligne** — le composant d'une ligne sur un composant (ce qu'il inclut ne se rachète pas), chaque module d'un bundle —, le dépassement × (prix public + 3 × support annuel) de ce module **pour la métrique de la ligne** : par employé, par processeur, par million de chiffre d'affaires. Les lignes au chiffre d'affaires et aux employés sont estimées dans l'onglet *Risque financier*, les lignes au processeur dans l'onglet *Base de données et autres produits*.
 
 ---
 
@@ -19756,7 +19799,7 @@ Tenir un identifiant commun à plusieurs applications pour une seule personne es
 |---|---|
 | Une licence manquante, un utilisateur sur un module qu'aucune ligne ne couvre | Un *Application User* : prix public + 3 × support annuel du module. |
 | Named User Plus au-delà de la souscription | Chacun : prix public + 3 × support annuel de la base, de l'option ou du pack. |
-| Chiffre d'affaires, employés, processeurs au-delà de la souscription | Pour chaque module de la ligne : le dépassement × (prix public + 3 × support annuel) au prix de cette métrique ; le chiffre d'affaires n'en a en général pas et affiche *pas de prix*. |
+| Chiffre d'affaires, employés, processeurs au-delà de la souscription | Pour chaque module de la ligne : le dépassement × (prix public + 3 × support annuel) au prix de cette métrique. |
 | Une option de la base utilisée sans ligne | Le nombre de Named User Plus de sa base, sinon ses processeurs, × (prix public + 3 × support annuel) de l'option. |
 | Data Integrator, Analytics Server | Les montants de leurs constats. |
 

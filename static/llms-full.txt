@@ -3431,7 +3431,7 @@ Versions, pending migrations and the last upgrade are gathered by `status` — s
 ## Liberty Next — Docker
 Source: https://docs.nomana-it.fr/liberty/installation/docker/
 
-Install Liberty Next with Docker: prerequisites, the light layout (one container, SQLite) and the full layout (PostgreSQL, Traefik, pgAdmin, Portainer), install options, image tags, the recorded compose files, Docker Swarm.
+Install Liberty Next with Docker: prerequisites, the light layout (one container, SQLite) and the full layout (PostgreSQL, Traefik, pgAdmin, Portainer), install options, image tags, the recorded compose files, a systemd service to start with the server, Docker Swarm.
 
 Docker is the recommended way to run Liberty Next. The public image is `ghcr.io/fblettner/liberty-next`; the `release/` folder of the repository holds the compose files and the `liberty` command that drives them. Nothing is built on the host.
 
@@ -3579,6 +3579,49 @@ Only `./liberty ssl …` and `./liberty apps …` change this line; every other 
 
 - Use `./liberty start`, `stop`, `restart`, `logs`, `upgrade` for day-to-day work.
 - A plain `docker compose ps` or `docker compose logs` without `-f` is fine (Compose reads the same line). **Never** pass `-f docker-compose.full.yml`: Compose would then ignore the other files, recreate the container without the licensed apps and without HTTPS, and the install would look empty.
+
+---
+
+## Start with the server (systemd) \{#systemd\}
+
+Every container of the stack is declared `restart: unless-stopped`: after a reboot, Docker starts them again by itself, provided the Docker service starts with the server.
+
+```bash
+sudo systemctl enable --now docker
+```
+
+A stack stopped by `./liberty stop` stays stopped after a reboot. To start and stop Liberty Next with the server, in order after Docker, and to follow it with `systemctl`, declare a Linux service that calls `./liberty`. The example assumes the release folder is `/opt/liberty-next/release`:
+
+```ini title="/etc/systemd/system/liberty-next.service"
+[Unit]
+Description=Liberty Next (Docker)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/liberty-next/release
+ExecStart=/opt/liberty-next/release/liberty start
+ExecStop=/opt/liberty-next/release/liberty stop
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now liberty-next
+systemctl status liberty-next
+```
+
+- `ExecStart` runs `./liberty start`, which brings the stack up with the [recorded compose files](#compose-file) and waits for the containers to report healthy; `TimeoutStartSec` leaves room for a start that applies migrations.
+- Once the service is in place, start and stop the stack with `sudo systemctl start liberty-next` / `stop` — `./liberty stop` run by hand leaves systemd believing the service is still active. `./liberty status`, `logs`, `backup` and `upgrade` are used as before.
+- The service runs as root, like the install. To run it as another account, that account must belong to the `docker` group and own the release folder: add `User=` and `Group=` under `[Service]`.
+
+A Docker Swarm install needs no such service: the swarm restarts its services itself.
 
 ---
 
@@ -19578,7 +19621,7 @@ The last tab: what the JD Edwards gaps of the *Usage* tab could cost, per block,
 |---|---|
 | **Missing seats** | Users × (list price + 3 × yearly support) of the module's *Application User* price. |
 | **Modules no line covers** | The same, one *Application User* per user. |
-| **Lines counted another way, beyond the subscription** | A revenue or employee line beyond its subscription: for each module of the line, what goes beyond × (list price + 3 × yearly support) of the module **for that metric** — per employee, per million of revenue. A revenue line usually has no list price for its metric: its rows then say *no price* and add nothing. |
+| **Lines counted another way, beyond the subscription** | A revenue or employee line beyond its subscription: for each module of the line, what goes beyond × (list price + 3 × yearly support) of the module **for that metric** — per employee, per million of revenue. |
 
 Each row gives **List price**, **Support / year**, **Each (3 years of support)** and **Estimate**; a module with no price in [Pricing](./settings/pricing/pricing.md) says *no price* and adds nothing. The prices are those of [Settings → Licenses → Pricing → Pricing](./settings/pricing/pricing.md).
 
@@ -19708,7 +19751,7 @@ One figure per contract and metric: when several lines of a contract are counted
 
 ### Beyond the subscription \{#beyond\}
 
-What a line counted another way exceeds is estimated as a missing seat is: for **each module of the line** — the component of a line on a component (what it includes is not bought again), every module of a bundle —, what goes beyond × (list price + 3 × yearly support) of that module **for the line's metric**: per employee, per processor, per million of revenue. A revenue line usually has no list price for its metric: its modules then say *no price* and add nothing. The revenue and employee lines are estimated on the *Financial risk* tab, the processor lines on the *Database and other products* tab.
+What a line counted another way exceeds is estimated as a missing seat is: for **each module of the line** — the component of a line on a component (what it includes is not bought again), every module of a bundle —, what goes beyond × (list price + 3 × yearly support) of that module **for the line's metric**: per employee, per processor, per million of revenue. The revenue and employee lines are estimated on the *Financial risk* tab, the processor lines on the *Database and other products* tab.
 
 ---
 
@@ -19775,7 +19818,7 @@ Taking a user ID for one person across applications is an assumption, and the pa
 |---|---|
 | A missing seat, a user on a module no line covers | One *Application User*: list price + 3 × yearly support of the module. |
 | Named User Plus beyond the subscription | Each one: list price + 3 × yearly support of the database, option or pack. |
-| Revenue, employees, processors beyond the subscription | For each module of the line: what goes beyond × (list price + 3 × yearly support) at the price for that metric; the revenue usually has none and says *no price*. |
+| Revenue, employees, processors beyond the subscription | For each module of the line: what goes beyond × (list price + 3 × yearly support) at the price for that metric. |
 | A database option used without a line | Its database's Named User Plus count, else its processors, × (list price + 3 × yearly support) of the option. |
 | Data Integrator, Analytics Server | The amounts of their findings. |
 

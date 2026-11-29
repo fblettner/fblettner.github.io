@@ -1,6 +1,6 @@
 ---
 title: Docker
-description: "Installer Liberty Next avec Docker : prérequis, installation légère (un conteneur, SQLite) et installation complète (PostgreSQL, Traefik, pgAdmin, Portainer), options d'installation, versions de l'image, fichiers compose enregistrés, Docker Swarm."
+description: "Installer Liberty Next avec Docker : prérequis, installation légère (un conteneur, SQLite) et installation complète (PostgreSQL, Traefik, pgAdmin, Portainer), options d'installation, versions de l'image, fichiers compose enregistrés, service systemd pour démarrer avec le serveur, Docker Swarm."
 keywords: [Liberty Next, Docker, Docker Compose, installation, liberty install, light, full, Swarm, deploy-swarm.sh, LIBERTY_IMAGE_TAG, COMPOSE_FILE, ghcr.io]
 ---
 
@@ -204,6 +204,49 @@ Seules `./liberty ssl …` et `./liberty apps …` modifient cette ligne ; toute
 
 - Utiliser `./liberty start`, `stop`, `restart`, `logs`, `upgrade` au quotidien.
 - Un simple `docker compose ps` ou `docker compose logs` sans `-f` convient (Compose lit la même ligne). **Ne jamais** passer `-f docker-compose.full.yml` : Compose ignorerait alors les autres fichiers, recréerait le conteneur sans les applications sous licence ni le HTTPS, et l'installation paraîtrait vide.
+
+---
+
+## Démarrer avec le serveur (systemd) \{#systemd\}
+
+Chaque conteneur de la pile est déclaré `restart: unless-stopped` : après un redémarrage du serveur, Docker les relance de lui-même, à condition que le service Docker démarre avec le serveur.
+
+```bash
+sudo systemctl enable --now docker
+```
+
+Une pile arrêtée par `./liberty stop` reste arrêtée après un redémarrage. Pour démarrer et arrêter Liberty Next avec le serveur, après Docker, et le suivre avec `systemctl`, déclarer un service Linux qui appelle `./liberty`. L'exemple suppose que le dossier de la livraison est `/opt/liberty-next/release` :
+
+```ini title="/etc/systemd/system/liberty-next.service"
+[Unit]
+Description=Liberty Next (Docker)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/liberty-next/release
+ExecStart=/opt/liberty-next/release/liberty start
+ExecStop=/opt/liberty-next/release/liberty stop
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now liberty-next
+systemctl status liberty-next
+```
+
+- `ExecStart` lance `./liberty start`, qui démarre la pile avec les [fichiers compose enregistrés](#compose-file) et attend que les conteneurs soient en bonne santé ; `TimeoutStartSec` laisse le temps d'un démarrage qui applique des migrations.
+- Une fois le service en place, la pile se démarre et s'arrête par `sudo systemctl start liberty-next` / `stop` : un `./liberty stop` lancé à la main laisse systemd considérer le service comme actif. `./liberty status`, `logs`, `backup` et `upgrade` s'utilisent comme avant.
+- Le service s'exécute en root, comme l'installation. Pour un autre compte, celui-ci doit appartenir au groupe `docker` et posséder le dossier de la livraison : ajouter `User=` et `Group=` dans `[Service]`.
+
+Une installation Docker Swarm n'a pas besoin de ce service : le swarm relance lui-même ses services.
 
 ---
 
