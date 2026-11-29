@@ -69,18 +69,19 @@ Une première tâche : rafraîchir chaque nuit une table de synthèse, puis la l
   <rect x="546" y="170" width="60" height="26" rx="13" fill="rgba(50,215,75,0.10)" stroke="#334155" strokeWidth="1"/>
   <text x="560" y="187" fill="#4ade80" fontSize="9.5" fontFamily="system-ui, sans-serif">⚑</text>
   <text x="574" y="187" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Fin</text>
-  <rect x="323.0" y="218" width="172" height="200" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="335.0" y="237" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copier une table</text>
-  <rect x="327.0" y="243" width="164" height="18" rx="4" fill="rgba(74,158,255,0.18)"/>
-  <text x="335.0" y="256" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une requête</text>
-  <text x="335.0" y="275" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une fonction</text>
-  <text x="335.0" y="294" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lire un annuaire</text>
-  <text x="335.0" y="313" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Appeler une adresse</text>
-  <text x="335.0" y="332" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer une autre tâche</text>
-  <text x="335.0" y="351" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Charger un fichier</text>
-  <text x="335.0" y="370" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exporter vers un fichier</text>
-  <text x="335.0" y="389" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produire un rapport</text>
-  <text x="335.0" y="408" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Envoyer un message</text>
+  <rect x="323.0" y="218" width="172" height="219" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="335.0" y="237" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une interface</text>
+  <text x="335.0" y="256" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copier une table</text>
+  <rect x="327.0" y="262" width="164" height="18" rx="4" fill="rgba(74,158,255,0.18)"/>
+  <text x="335.0" y="275" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une requête</text>
+  <text x="335.0" y="294" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une fonction</text>
+  <text x="335.0" y="313" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lire un annuaire</text>
+  <text x="335.0" y="332" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Appeler une adresse</text>
+  <text x="335.0" y="351" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer une autre tâche</text>
+  <text x="335.0" y="370" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Charger un fichier</text>
+  <text x="335.0" y="389" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exporter vers un fichier</text>
+  <text x="335.0" y="408" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produire un rapport</text>
+  <text x="335.0" y="427" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Envoyer un message</text>
   <line x1="343.0" y1="191" x2="343.0" y2="218" stroke="#4a9eff" strokeWidth="1" strokeDasharray="3 3"/>
   <rect x="724" y="122" width="356" height="300" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="738" y="134" width="109" height="16" rx="4" fill="#4ade80" fillOpacity="0.14" stroke="#4ade80" strokeOpacity="0.5" strokeWidth="1"/>

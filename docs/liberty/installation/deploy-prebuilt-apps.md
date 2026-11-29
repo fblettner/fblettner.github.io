@@ -45,6 +45,16 @@ On a Python install, the same steps are a few commands — see [Python server](.
 | `--dry-run` | Prints the merge plan and stops: nothing is written. |
 | `--force-config` | Also refreshes the vendor entities you changed without marking them as yours, and gives the delivered menus the wheel's order (see below). |
 
+### The Liberty Next version the apps need \{#framework-version\}
+
+Each apps wheel needs a minimum Liberty Next version, given in its release notes (*Needs liberty-next 7.0.104*). Before writing anything, the installer compares it with the Liberty Next it runs with — on Docker, the image of the stack — and stops when that one is older: the apps' menus would open pages that this framework does not have. The message names both versions and what to do:
+
+```text
+error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
+```
+
+Upgrade the framework first — `./liberty upgrade` on Docker, `liberty-ops upgrade` on a Python install — then install the apps. `./liberty upgrade --apps <wheel>` and `liberty-ops upgrade --apps <wheel>` do both in that order. On a Python install, `liberty-apps install --any-framework` installs anyway, with a warning instead of the error.
+
 ---
 
 ## 3 — Connect the source system \{#source\}
@@ -131,3 +141,4 @@ Both use the same per-entity merge, so a wheel upgrade and a package import neve
 | `deploy-databases` fails with *permission denied* | The `default` pool needs a role allowed to create roles and databases. On the full layout it is the bundled `liberty` superuser. |
 | A new vendor screen did not appear | It was kept because you changed it locally: see the list printed at the end, or install again with `--force-config`. |
 | The wheel URL cannot be downloaded | Download it first and pass the local file. |
+| *liberty-apps … needs liberty-next … or later* | The framework is older than the wheel needs: upgrade it first, then install the apps — see [The Liberty Next version the apps need](#framework-version). |

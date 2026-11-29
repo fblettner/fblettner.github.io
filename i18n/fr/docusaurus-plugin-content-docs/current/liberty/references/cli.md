@@ -72,12 +72,14 @@ liberty-admin migrate [--app X]… [--dry-run] [--target-connector C] [--revisio
                       [--plugins-dir D] [--stamp REV]
 ```
 
-Applique les migrations de schéma en attente de chaque application sous licence (les modules `plugins/<application>/db`) et enregistre chaque exécution dans **Liberty Next → Déployer → Historique → Upgrades**.
+Applique les migrations de schéma en attente de chaque application sous licence (les modules `plugins/<application>/db`) et enregistre chaque exécution dans **Liberty Next → Déployer → Historique → Upgrades**. Sans migration en attente, la mise à jour de chaque application s'exécute quand même, en réparation : une table déclarée dans ses modèles et absente de la base est créée, une colonne manquante est ajoutée ; une base déjà à jour reste telle quelle (*up-to-date*).
+
+Sans `--app`, la commande applique ensuite les **tables déclarées** — celles dont un connecteur SQL déclare la structure (voir [La structure d'une table](../framework/table-structure.md)) — sur chaque base du connecteur : une table absente est créée, ce qui lui manque est ajouté, une modification qui ferait perdre des données est refusée et signalée. Le JSON affiché contient `apps` et `tables` ; chaque ligne de table indique le connecteur, le pool, la table, le statut (`applied`, `up-to-date`, `pending`, `error`), les instructions exécutées et celles refusées. L'échec d'une table n'empêche pas le traitement des autres.
 
 | Option | Effet |
 |---|---|
-| `--dry-run` | Liste les migrations en attente. Code de sortie `2` s'il y en a, `0` si tout est à jour, `1` en cas d'erreur. |
-| `--app nomasx1` | Cette application uniquement (répétable). |
+| `--dry-run` | Liste les migrations en attente et les tables déclarées qui changeraient, sans rien exécuter. Code de sortie `2` s'il reste quelque chose à appliquer, `0` si tout est à jour, `1` en cas d'erreur. |
+| `--app nomasx1` | Cette application uniquement (répétable). Les tables déclarées sont alors laissées de côté. |
 | `--target-connector C` | Le connecteur de la base à migrer (par défaut : celui de l'application). |
 | `--revision R` | S'arrêter à cette révision au lieu de la dernière. |
 | `--plugins-dir D` | L'emplacement du code des applications (par défaut : `plugins/` à côté de `LIBERTY_APPS_DIR`). |

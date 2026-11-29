@@ -72,12 +72,14 @@ liberty-admin migrate [--app X]… [--dry-run] [--target-connector C] [--revisio
                       [--plugins-dir D] [--stamp REV]
 ```
 
-Applies the pending schema migrations of each licensed app (the `plugins/<app>/db` modules) and records each run in **Liberty Next → Deploy → History → Upgrades**.
+Applies the pending schema migrations of each licensed app (the `plugins/<app>/db` modules) and records each run in **Liberty Next → Deploy → History → Upgrades**. With nothing pending, each app's upgrade still runs as a repair: a table its models declare and the database lacks is created, a missing column is added; a database in step is left as it is (*up-to-date*).
+
+Without `--app`, the command then applies the **declared tables** — the tables whose structure a SQL connector declares (see [A table's structure](../framework/table-structure.md)) — on each database of the connector: a missing table is created, what it lacks is added, a change that would lose data is refused and listed. The JSON printed carries `apps` and `tables`; each table line gives its connector, pool, table, status (`applied`, `up-to-date`, `pending`, `error`), the statements run and those refused. One table failing does not stop the others.
 
 | Option | Effect |
 |---|---|
-| `--dry-run` | Lists the pending migrations. Exit code `2` when some are pending, `0` when up to date, `1` on error. |
-| `--app nomasx1` | Only that app (repeatable). |
+| `--dry-run` | Lists the pending migrations and the declared tables that would change, without running anything. Exit code `2` when something is pending, `0` when up to date, `1` on error. |
+| `--app nomasx1` | Only that app (repeatable). The declared tables are then left aside. |
 | `--target-connector C` | The connector of the database to migrate (default: the app's own). |
 | `--revision R` | Stop at that revision instead of the latest. |
 | `--plugins-dir D` | Where the apps' code is (default: `plugins/` next to `LIBERTY_APPS_DIR`). |

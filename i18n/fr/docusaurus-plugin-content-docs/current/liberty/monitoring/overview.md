@@ -10,7 +10,7 @@ keywords: [Liberty Next, surveillance, tableau de bord technique, utilisateurs c
 |---|---|---|
 | **La page Surveillance** | Ce qui se passe maintenant : utilisateurs connectés, verrous d'enregistrement, pools de base, runtime, journal en direct. | Les superutilisateurs, depuis **Liberty Next → Exploiter → Surveillance**. Voir [La page Surveillance](./dashboard.md). |
 | **Journal du serveur**, **Usage de l'IA** et **Rétention** | Toutes les lignes écrites par le serveur, avec recherche ; qui utilise l'assistant IA, avec ses jetons et ses appels d'outils ; ce que le serveur conserve et la place occupée. | Les superutilisateurs, dans les trois autres vues de la page Surveillance. Voir [Journal du serveur](./server-log.md), [Usage de l'IA](./ai-usage.md) et [Rétention](./retention.md). |
-| **Bases de Liberty** | Taille, croissance, vacuum et connexions des bases PostgreSQL de la plateforme. | Les superutilisateurs, depuis **Nomaflow → Bases de Liberty**. Voir [Bases de Liberty](../nomaflow/liberty-databases.md). |
+| **Bases de données** | Taille, croissance, vacuum et connexions des bases PostgreSQL des pools ; sauvegarde ou suppression de chacune. | Les superutilisateurs, depuis **Liberty Next → Exploiter → Bases de données**. Voir [Bases de données](./databases.md). |
 | **Points de santé** | `/health` (le processus fonctionne), `/ready` (la base du framework répond), `/info` (version et compteurs). | Répartiteurs de charge, contrôles de santé des conteneurs, sondes externes. Voir [Points de santé](./health-endpoints.md). |
 | **`./liberty status` / `doctor`** | Versions, santé, migrations en attente, problèmes de configuration. | Les administrateurs sur le serveur. Voir [Exploitation](../installation/operations.md). |
 
@@ -23,7 +23,7 @@ keywords: [Liberty Next, surveillance, tableau de bord technique, utilisateurs c
 | Les utilisateurs trouvent l'application lente | **Database pools** : toutes les connexions *In use*, ou *Overflow* supérieur à 0. |
 | Une erreur sur un écran | Le [journal du serveur](./server-log.md), en cherchant l'identifiant de requête donné par le message de l'utilisateur. |
 | Le disque se remplit | La [rétention](./retention.md) : la taille de chaque stockage, puis **Aperçu** et **Purger**. |
-| La base grossit ou ralentit | [Bases de Liberty](../nomaflow/liberty-databases.md#findings) : autovacuum en retard, transaction restée ouverte. |
+| La base grossit ou ralentit | [Bases de données](./databases.md#findings) : autovacuum en retard, transaction restée ouverte. |
 | Un enregistrement ne peut pas être sauvegardé | **Record locks** : quelqu'un d'autre l'a peut-être ouvert. |
 | Le serveur semble bloqué | `/ready`, puis `./liberty status`. |
 | Une tâche planifiée ne s'est pas exécutée | L'[historique des exécutions](../nomaflow/runs/history.md) Nomaflow — une exécution **MISSED** l'enregistre. |

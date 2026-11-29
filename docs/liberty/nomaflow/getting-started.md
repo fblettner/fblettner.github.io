@@ -69,18 +69,19 @@ A first job: refresh a summary table every night, then run it by hand to check i
   <rect x="546" y="170" width="60" height="26" rx="13" fill="rgba(50,215,75,0.10)" stroke="#334155" strokeWidth="1"/>
   <text x="560" y="187" fill="#4ade80" fontSize="9.5" fontFamily="system-ui, sans-serif">⚑</text>
   <text x="574" y="187" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">End</text>
-  <rect x="323.0" y="218" width="150" height="200" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="335.0" y="237" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copy a table</text>
-  <rect x="327.0" y="243" width="142" height="18" rx="4" fill="rgba(74,158,255,0.18)"/>
-  <text x="335.0" y="256" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a query</text>
-  <text x="335.0" y="275" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a function</text>
-  <text x="335.0" y="294" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Read a directory</text>
-  <text x="335.0" y="313" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Call an address</text>
-  <text x="335.0" y="332" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Start another job</text>
-  <text x="335.0" y="351" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Load a file</text>
-  <text x="335.0" y="370" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Export to a file</text>
-  <text x="335.0" y="389" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produce a report</text>
-  <text x="335.0" y="408" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Send a message</text>
+  <rect x="323.0" y="218" width="150" height="219" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="335.0" y="237" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run an interface</text>
+  <text x="335.0" y="256" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copy a table</text>
+  <rect x="327.0" y="262" width="142" height="18" rx="4" fill="rgba(74,158,255,0.18)"/>
+  <text x="335.0" y="275" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a query</text>
+  <text x="335.0" y="294" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a function</text>
+  <text x="335.0" y="313" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Read a directory</text>
+  <text x="335.0" y="332" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Call an address</text>
+  <text x="335.0" y="351" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Start another job</text>
+  <text x="335.0" y="370" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Load a file</text>
+  <text x="335.0" y="389" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Export to a file</text>
+  <text x="335.0" y="408" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produce a report</text>
+  <text x="335.0" y="427" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Send a message</text>
   <line x1="343.0" y1="191" x2="343.0" y2="218" stroke="#4a9eff" strokeWidth="1" strokeDasharray="3 3"/>
   <rect x="724" y="122" width="356" height="300" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="738" y="134" width="66" height="16" rx="4" fill="#4ade80" fillOpacity="0.14" stroke="#4ade80" strokeOpacity="0.5" strokeWidth="1"/>

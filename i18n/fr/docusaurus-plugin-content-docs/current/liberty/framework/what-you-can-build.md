@@ -71,6 +71,7 @@ Pour JD Edwards, les applications prêtes à l'emploi couvrent les besoins coura
 |---|---|
 | Tâches planifiées par cron ou lancées à la main, avec nouvelles tentatives (attente fixe ou exponentielle) et délai maximal | [Planifications](../nomaflow/jobs/schedules.md), [Étapes](../nomaflow/steps.md#retry) |
 | Étapes : requête SQL, copie SQL entre bases, chargement de fichier, appel HTTP, synchronisation LDAP, Python, appel d'une autre tâche | [Étapes](../nomaflow/steps.md) |
+| Interfaces : une table et ses jointures, ou une requête, lues dans une base, transformées colonne par colonne et écrites dans une table d'une autre base — avec aperçu, exécution manuelle ou par l'étape *Exécuter une interface* d'une tâche | [Interfaces](./interfaces.md) |
 | Connecteurs API avec authentification Basic, Bearer, clé d'API ou OAuth2 | [Connecteurs](./connectors.md) |
 | Historique par étape, journal en direct | [Historique des exécutions](../nomaflow/runs/history.md) |
 | Notifications en cas d'échec, de succès ou de planification manquée — dans l'application, par e-mail ou par un connecteur | [Notifications](../nomaflow/notifications.md) |

@@ -87,6 +87,8 @@ Downtime is the time the container takes to restart, usually well under a minute
 
 Framework and apps are upgraded in one run. To refresh the apps alone, without a new framework image: `./liberty apps <wheel>`.
 
+A wheel that needs a more recent Liberty Next than the one it is installed on is refused before anything is written. In `./liberty upgrade --apps`, the wheel is installed after the new framework image, and that image is the one compared — see [The Liberty Next version the apps need](./deploy-prebuilt-apps.md#framework-version).
+
 What belongs to the installation stays as it is, `--force-config` included: the pools, a SQL connector's **Database** and **Other databases** (one per environment), and an API connector's server and environments. See [Licensed apps](./deploy-prebuilt-apps.md).
 
 ---
@@ -130,6 +132,11 @@ The framework creates and completes its own tables when it starts. The licensed 
 - `./liberty status`, `./liberty doctor` and the server log at start-up say when some are pending;
 - `./liberty migrate --dry-run` lists them, `./liberty migrate` applies them;
 - with `LIBERTY_AUTO_MIGRATE=1` in `.env`, the server applies them itself at start-up.
+
+A run does more than apply the pending migrations:
+
+- **It repairs an application's schema.** Even with nothing pending, each application's upgrade runs: a table its models declare and the database lacks is created, a column a table lacks is added. On a database already in step it changes nothing and reports *up-to-date*.
+- **It applies the declared tables.** A table whose structure is declared in a connector (its *Structure* stage) is created, or completed with what it lacks, on each database of the connector; a change that would lose data is refused and reported. See [A table's structure](../framework/table-structure.md). `--dry-run` counts such a table as pending.
 
 Every run is recorded in **Liberty Next → Deploy → History → Upgrades**. For a database whose recorded version is ahead of its real tables, `liberty-admin migrate --app nomasx1 --stamp <revision>` sets the version without running anything, then applies what remains — see [CLI](../references/cli.md#migrate).
 

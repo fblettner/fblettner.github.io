@@ -1,7 +1,7 @@
 ---
 title: Steps
-description: "The ten Nomaflow step types — sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — what each one does, its fields and defaults, and what it records in the run."
-keywords: [Nomaflow, steps, sql_query, sql_copy, file_load, python, http, ldap_sync, call_job, report, notify, digest, spreadsheet load, CSV, replace_partition, Liberty Next]
+description: "The eleven Nomaflow step types — interface, sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — what each one does, its fields and defaults, and what it records in the run."
+keywords: [Nomaflow, steps, interface, sql_query, sql_copy, file_load, python, http, ldap_sync, call_job, report, notify, digest, spreadsheet load, CSV, replace_partition, Liberty Next]
 ---
 
 # Steps
@@ -10,6 +10,7 @@ A **step** is one unit of work in a job. Steps run in order; when one fails, the
 
 | The step… | Type |
 |---|---|
+| runs an interface — a source read, transformed, written to a target | **`interface`** |
 | runs one named query of a SQL connector | **`sql_query`** |
 | copies a whole table from one connector to another | **`sql_copy`** |
 | loads a spreadsheet or a CSV file into a table | **`file_load`** |
@@ -21,7 +22,7 @@ A **step** is one unit of work in a job. Steps run in order; when one fails, the
 | renders a saved analysis, a dashboard or a report to an Excel or PDF file | **`report`** |
 | sends a message, with the files of the run attached | **`notify`** |
 
-In the job editor, the **+** on a link of the flow offers the ten types, said in words — *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message* — and inserts the step at that place; a click on a step's card opens its fields beside the flow. The cards and the head of the form show the kind the same way. Every dropdown of a step's form opens with its search box ready: typing filters at once, and a list of *code — description* lines is ordered on the code, a description being found by typing it.
+In the job editor, the **+** on a link of the flow offers the eleven types, said in words — *Run an interface*, *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message* — and inserts the step at that place; a click on a step's card opens its fields beside the flow. The cards and the head of the form show the kind the same way. Every dropdown of a step's form opens with its search box ready: typing filters at once, and a list of *code — description* lines is ordered on the code, a description being found by typing it.
 
 ---
 
@@ -120,17 +121,18 @@ In the job editor, the **+** on a link of the flow offers the ten types, said in
   <rect x="462" y="336" width="60" height="26" rx="13" fill="rgba(50,215,75,0.10)" stroke="#334155" strokeWidth="1"/>
   <text x="476" y="353" fill="#4ade80" fontSize="9.5" fontFamily="system-ui, sans-serif">⚑</text>
   <text x="490" y="353" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">End</text>
-  <rect x="387.0" y="363" width="150" height="200" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="399.0" y="382" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copy a table</text>
-  <text x="399.0" y="401" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a query</text>
-  <text x="399.0" y="420" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a function</text>
-  <text x="399.0" y="439" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Read a directory</text>
-  <text x="399.0" y="458" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Call an address</text>
-  <text x="399.0" y="477" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Start another job</text>
-  <text x="399.0" y="496" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Load a file</text>
-  <text x="399.0" y="515" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Export to a file</text>
-  <text x="399.0" y="534" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produce a report</text>
-  <text x="399.0" y="553" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Send a message</text>
+  <rect x="387.0" y="363" width="150" height="219" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="399.0" y="382" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run an interface</text>
+  <text x="399.0" y="401" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copy a table</text>
+  <text x="399.0" y="420" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a query</text>
+  <text x="399.0" y="439" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Run a function</text>
+  <text x="399.0" y="458" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Read a directory</text>
+  <text x="399.0" y="477" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Call an address</text>
+  <text x="399.0" y="496" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Start another job</text>
+  <text x="399.0" y="515" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Load a file</text>
+  <text x="399.0" y="534" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Export to a file</text>
+  <text x="399.0" y="553" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produce a report</text>
+  <text x="399.0" y="572" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Send a message</text>
   <rect x="584" y="122" width="496" height="660" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="598" y="134" width="66" height="16" rx="4" fill="#4ade80" fillOpacity="0.14" stroke="#4ade80" strokeOpacity="0.5" strokeWidth="1"/>
   <text x="605" y="145.5" fill="#4ade80" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Load a file</text>
@@ -250,7 +252,7 @@ In the job editor, the **+** on a link of the flow offers the ten types, said in
   <line x1="200" y1="137.0" x2="400" y2="173" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
   <rect x="20" y="400" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="415" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The + menu</text>
-  <text x="30" y="428" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the ten kinds, said in words</text>
+  <text x="30" y="428" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the eleven kinds, said in words</text>
   <line x1="200" y1="417.0" x2="387.0" y2="458" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
   <rect x="20" y="600" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="615" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Table's columns offered</text>
@@ -293,7 +295,7 @@ In the job editor, the **+** on a link of the flow offers the ten types, said in
 | Field | Default | Notes |
 |---|---|---|
 | `name` | — | Shown in the run detail; unique within the job. |
-| `type` | — | One of the ten types. |
+| `type` | — | One of the eleven types. |
 | **Runs by default** — `enabled` | `true` | Unticked, the step is skipped (recorded as *skipped: disabled*) unless the person who starts the job ticks it in the **Run with parameters** window. |
 | **Stopped after (seconds)** — `timeout_seconds` | `3600` | The step is cancelled after this time. Blank: one hour. |
 | **Environment** — `pool` | the connector's own | The environment (database or server) the step works on, when its connector runs on several — see [Multi-pool connectors](../framework/connectors.md#multi-pool). Left blank — on a *Run a function*, *Produce a report*, *Run a query* or *Copy a table* step: the environment of the run — the schedule's or the job's **Environment**, else the pool picked on the page the job was started from —, when the connector runs on it; otherwise the connector's main database — see [Create a job](./jobs/create.md#environment). |
@@ -807,6 +809,18 @@ Writes the result of a named **read** query to a file in the run's work area —
 | **Also copy to this folder (optional)** | A server folder where a copy is written as well, created if missing: `/data/out/${params.period}`. |
 
 The rows are read from the database as they come, up to the connector's row limit — the log says when the export was capped. The header row carries the columns' labels; hidden columns are left out. The run detail offers the file under the step, and the retention of the work area applies to it — not to the copy in the other folder.
+
+---
+
+## Interface — `interface` \{#interface\}
+
+Runs an **interface** made in **Liberty Next → Build → Interfaces**: a source read from one database, its rows transformed, written to a table of another — see [Interfaces](../framework/interfaces.md). A job that brings several tables runs one step per interface, in order, on its schedules.
+
+| Field (editor) | Notes |
+|---|---|
+| **Interface** — `interface` | Required. The interface run, picked in a list that shows each one's name, its source database and its target table: *Customers to the warehouse — jde_prod → dwh.customers*. |
+
+The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written. An interface deleted from the page fails the step that names it.
 
 ---
 

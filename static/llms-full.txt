@@ -308,6 +308,7 @@ For JD Edwards, the ready-made apps cover the common needs: [Nomajde](../nomajde
 |---|---|
 | Jobs on a cron schedule or run by hand, with retries (fixed or exponential wait) and a timeout | [Schedules](../nomaflow/jobs/schedules.md), [Steps](../nomaflow/steps.md#retry) |
 | Steps: SQL query, SQL copy between databases, file load, HTTP call, LDAP sync, Python, call of another job | [Steps](../nomaflow/steps.md) |
+| Interfaces: a table with its joins, or a query, read from one database, transformed column by column and written to a table of another — previewed, run by hand or by a job's *Run an interface* step | [Interfaces](./interfaces.md) |
 | API connectors with Basic, Bearer, API key or OAuth2 authentication | [Connectors](./connectors.md) |
 | Run history per step, live log | [Run history](../nomaflow/runs/history.md) |
 | Notifications on failure, success or a missed schedule — in the app, by e-mail, or through a connector | [Notifications](../nomaflow/notifications.md) |
@@ -390,6 +391,7 @@ Nomaflow is the job scheduler built into Liberty Next: cron-scheduled jobs made 
 | Need | With Nomaflow |
 |---|---|
 | Copy a table every night from a production database to a reporting database | A `sql_copy` step, scheduled at 02:00. See [Scheduled sync](./workflows/scheduled-sync.md). |
+| Bring a table into a warehouse with its joins, its columns renamed and its codes translated, merged on keys | An `interface` step that runs an [interface](../framework/interfaces.md) built in Liberty Next → Build → Interfaces. See [Steps](./steps.md#interface). |
 | Load monthly spreadsheets into a facts table, replaying a wrong month | A `file_load` step in `replace_partition` mode, a refuse query for closed periods. See [Steps](./steps.md#file-load). |
 | Pick up files dropped in a shared folder | `file_load` with a watched folder: each file is loaded, then moved to `done/` or `failed/`. |
 | Pull data from a REST API | A `python` step that calls the API and writes through a connector's query. See [API pull](./workflows/api-pull.md). |
@@ -3976,6 +3978,16 @@ On a Python install, the same steps are a few commands — see [Python server](.
 | `--dry-run` | Prints the merge plan and stops: nothing is written. |
 | `--force-config` | Also refreshes the vendor entities you changed without marking them as yours, and gives the delivered menus the wheel's order (see below). |
 
+### The Liberty Next version the apps need \{#framework-version\}
+
+Each apps wheel needs a minimum Liberty Next version, given in its release notes (*Needs liberty-next 7.0.104*). Before writing anything, the installer compares it with the Liberty Next it runs with — on Docker, the image of the stack — and stops when that one is older: the apps' menus would open pages that this framework does not have. The message names both versions and what to do:
+
+```text
+error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
+```
+
+Upgrade the framework first — `./liberty upgrade` on Docker, `liberty-ops upgrade` on a Python install — then install the apps. `./liberty upgrade --apps <wheel>` and `liberty-ops upgrade --apps <wheel>` do both in that order. On a Python install, `liberty-apps install --any-framework` installs anyway, with a warning instead of the error.
+
 ---
 
 ## 3 — Connect the source system \{#source\}
@@ -4062,6 +4074,7 @@ Both use the same per-entity merge, so a wheel upgrade and a package import neve
 | `deploy-databases` fails with *permission denied* | The `default` pool needs a role allowed to create roles and databases. On the full layout it is the bundled `liberty` superuser. |
 | A new vendor screen did not appear | It was kept because you changed it locally: see the list printed at the end, or install again with `--force-config`. |
 | The wheel URL cannot be downloaded | Download it first and pass the local file. |
+| *liberty-apps … needs liberty-next … or later* | The framework is older than the wheel needs: upgrade it first, then install the apps — see [The Liberty Next version the apps need](#framework-version). |
 
 ---
 
@@ -4608,6 +4621,8 @@ Downtime is the time the container takes to restart, usually well under a minute
 
 Framework and apps are upgraded in one run. To refresh the apps alone, without a new framework image: `./liberty apps <wheel>`.
 
+A wheel that needs a more recent Liberty Next than the one it is installed on is refused before anything is written. In `./liberty upgrade --apps`, the wheel is installed after the new framework image, and that image is the one compared — see [The Liberty Next version the apps need](./deploy-prebuilt-apps.md#framework-version).
+
 What belongs to the installation stays as it is, `--force-config` included: the pools, a SQL connector's **Database** and **Other databases** (one per environment), and an API connector's server and environments. See [Licensed apps](./deploy-prebuilt-apps.md).
 
 ---
@@ -4651,6 +4666,11 @@ The framework creates and completes its own tables when it starts. The licensed 
 - `./liberty status`, `./liberty doctor` and the server log at start-up say when some are pending;
 - `./liberty migrate --dry-run` lists them, `./liberty migrate` applies them;
 - with `LIBERTY_AUTO_MIGRATE=1` in `.env`, the server applies them itself at start-up.
+
+A run does more than apply the pending migrations:
+
+- **It repairs an application's schema.** Even with nothing pending, each application's upgrade runs: a table its models declare and the database lacks is created, a column a table lacks is added. On a database already in step it changes nothing and reports *up-to-date*.
+- **It applies the declared tables.** A table whose structure is declared in a connector (its *Structure* stage) is created, or completed with what it lacks, on each database of the connector; a change that would lose data is refused and reported. See [A table's structure](../framework/table-structure.md). `--dry-run` counts such a table as pending.
 
 Every run is recorded in **Liberty Next → Deploy → History → Upgrades**. For a database whose recorded version is ahead of its real tables, `liberty-admin migrate --app nomasx1 --stamp <revision>` sets the version without running anything, then applies what remains — see [CLI](../references/cli.md#migrate).
 
@@ -5380,7 +5400,7 @@ The only code written is SQL.
 ## The Liberty Next workspace
 Source: https://docs.nomana-it.fr/liberty/framework/configuration/settings-ui/
 
-The Liberty Next workspace for superusers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied.
+The Liberty Next workspace for superusers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, interfaces, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied.
 
 The framework's own pages — the editors of the configuration, the administration of the install, its operation, its deployment and its documentation — form a workspace of their own, **Liberty Next**, offered to superusers in the application picker after the applications. The applications' menus keep their space for the end users.
 
@@ -5407,6 +5427,7 @@ The menu opens on **Overview** and then follows the order an application is buil
 |---|---|---|---|
 | — | **Overview** | The applications of the installation and the eight steps that build one. | [Overview and Studio](../studio.md#overview) |
 | **Build** | **Studio** | The map of an application — menu, screens, data, services — edited in place. | [Overview and Studio](../studio.md#studio) |
+| | **Interfaces** | A source read from one database, transformed, written to a table of another. | [Interfaces](../interfaces.md) |
 | | **Assistant** | Opens the Screen Assistant. | [Screen Assistant](../build/screen-assistant.md) |
 | **Data** | **Connectors** | Queries, tables, sequences and lookups of SQL connectors; endpoints of API connectors; connector settings. | [Connectors](../connectors.md), [Queries](../build/queries/overview.md), [API endpoints](../build/api-endpoints.md) |
 | | **Dictionary** | Entries, enums, lookups, sequences. | [Dictionary](../dictionary.md) |
@@ -5425,6 +5446,7 @@ The menu opens on **Overview** and then follows the order an application is buil
 | | **Theme** | Palette, fonts and text size, previewed in dark and in light. | — |
 | **Operate** | **Test results** | How the tests went, run after run. | [Test results](../../monitoring/test-results.md) |
 | | **Monitoring** | The live view of the instance. | [The Monitoring page](../../monitoring/dashboard.md) |
+| | **Databases** | The PostgreSQL databases of the pools: size, growth, autovacuum, connections; backup and drop. | [Databases](../../monitoring/databases.md) |
 | | **Jobs** | The Nomaflow jobs. | [Jobs](../../nomaflow/jobs/catalog.md) |
 | **Deploy** | **Integrity** | The cross-checks of the whole configuration: check, then deliver. | — |
 | | **Package**, **Changes**, **History** | Packages, change packages, configuration history. | [Packages](../build/packages.md), [Change packages](../../nomaflow/change-packages.md), [Configuration history](./config-history.md) |
@@ -5597,6 +5619,198 @@ A save refused in one of these editors keeps it open over the map, with what to 
 
 ---
 
+## Liberty Next — Interfaces
+Source: https://docs.nomana-it.fr/liberty/framework/interfaces/
+
+Liberty Next → Build → Interfaces, the framework's small ETL: read a source from one database — a table with its joins, or a query of one's own —, transform each column by a rule or copy it as it is, and write it to a table of another database, added, replacing its rows, merged on keys or created anew; preview without writing, run now, or schedule it in a Nomaflow job.
+
+An **interface** brings data from one database to another. It reads a **source** — a table with its joins, or a query of one's own — from one pool, **transforms** each column by a rule or takes it as it is, and writes the rows to a **target** table, on the same pool or on another one. It is built on one page, drawn as its flow, previewed without writing anything, run from the page, and scheduled in a Nomaflow job.
+
+Access: **Liberty Next → Build → Interfaces**, for superusers.
+
+---
+
+## At a glance
+
+---
+
+## The list of interfaces \{#list\}
+
+The left column lists the interfaces by name, each with where it reads and where it writes — `crm.CONTACTS → dwh.contacts`; a source written as a query shows `query` in place of its table. A click opens the interface on the right.
+
+| Button | What it does |
+|---|---|
+| **New interface** | Asks for its name — *what it brings where* — and adds an interface reading and writing the `default` pool, to fill in. Its identifier is made from the name: lower case, letters, digits and `_`. |
+| **Discard** | Goes back to the interfaces as last saved. |
+| **Save** | Saves every interface. An incomplete one is not saved: it is selected and the page says *… is not complete: see what it lacks below*. |
+| 🗑 (beside **Run now**) | Deletes the interface, after a confirmation: *A job step that runs it will fail*. The deletion is written at **Save**. |
+
+*unsaved changes* shows beside the buttons as long as something is not saved; leaving the page then asks first.
+
+Above the flow, **Name** and **Description** say what the interface brings where. **Preview** and **Run now** are greyed while the interface lacks something: a yellow band under the flow says what — *Pick the source database*, *Name the source table, or give the query*, *A join needs its table, its short name and its condition*, *Pick the target database and table*, *A merge names its keys*, *A mapping line names its target column*, *A target column is mapped twice*.
+
+---
+
+## The flow \{#flow\}
+
+The interface is drawn from left to right: **Source**, with one box per joined table under it → **Transform** → **Target**. Each box sums up its part — the source's table, pool and filter; a join's type, table, short name and condition; the number of columns and of rules (or *A plain copy*); the target's table, pool and the way it is written. A click on a box opens its settings under the flow.
+
+---
+
+## The source \{#source\}
+
+| Field | What it holds |
+|---|---|
+| **Database (pool)** | The pool read. The list holds the database pools — not the HTTP servers nor the directories —, each with its kind of database. |
+| **Read** | *A table and its joins*, or *A query of my own*. |
+
+### A table and its joins \{#source-table\}
+
+| Field | What it holds |
+|---|---|
+| **Schema**, **Table** | The table read — see [Picking a table](#table-picker). Its short name is `t`. |
+| **Columns read** | Empty: every column. Otherwise the columns, separated by commas, prefixed by the short name of their table and renamed with `AS` when needed: `t.ABAN8, t.ABALPH, j1.ALCTY1 AS CITY`. |
+| **Rows read (a condition)** | A `WHERE` condition: `t.ABAT1 IN ('C','V')`. |
+
+**Join a table** adds a join and opens it. A join holds:
+
+| Field | What it holds |
+|---|---|
+| **Schema**, **Table** | The table joined. |
+| **Short name** | Its name in the columns, the condition and the other joins — `j1`, `j2`… by default. |
+| **Join** | *Rows found on both sides* (inner join) or *Every row of the first* (left join). |
+| **Joined on** | The condition: `j1.ALAN8 = t.ABAN8`; several conditions are written with `AND`. |
+
+**Remove the join** takes it away.
+
+### A query of my own \{#source-query\}
+
+**The query (a SELECT)** gives the rows: any `SELECT` the database accepts, for a source a table and its joins do not describe — a union, an aggregate, a sub-query. Its column names are the ones the rows carry.
+
+### Picking a table \{#table-picker\}
+
+A table is picked in two lists, the same for the source, a join and the target:
+
+- **Schema** offers first the pool's own schemas — each `#SCHEMA.<KEY>#` the pool defines, with the schema it stands for beside it —, then the other schemas of the database. A pool that defines none starts on *The account's own*: the schema of the connection. A pool that defines some asks for the schema first.
+- **Table** lists the tables and views of that schema, in order, with what a connector on the pool says of each one — its label and its description, under *Described by a connector*. A name can still be typed.
+
+Picked as `#SCHEMA.DTA#`, the schema is the one the pool names at each run: an interface on JD Edwards reads the schema of the environment its pool points at, as a query does, and the same interface serves production and test. The tokens work in the table names, in **Rows read** and in the query. A token the pool does not define stops the run and names it — see [Schema and DB-link tokens](./connectors.md#schema-and-db-link-tokens).
+
+As soon as the source is complete — its database and table, or its query —, its columns are read, without a row, and offered in the mapping.
+
+---
+
+## The transform \{#transform\}
+
+**No mapping, a plain copy.** Without a mapping line, the columns the source and the target share are copied as they are; the box says *A plain copy*.
+
+**A mapping.** Each line names a target column, the source column it takes and what is done to it:
+
+| Column | What it holds |
+|---|---|
+| **Target column** | A column of the target table, picked in the list or typed — a table created at the first run takes the names given here. |
+| **Source column** | A column of the source, as the rows carry it. Empty for a rule that needs none: *A fixed value*, *Columns joined*. |
+| **Rule** | What is done to the value — see [below](#rules). |
+| **Its settings** | The fields the rule asks for. |
+| **Type (when created)** | The column's type when the interface creates the target table: *Text* (default), *Whole number*, *Large whole number*, *Decimal number*, *Date*, *Date and time*, *Yes / no*. A table already there keeps its own types. |
+
+Under the lines: **Auto map**, **Add a column** and **Back to a plain copy**, which removes every line.
+
+### Auto map \{#auto-map\}
+
+**Auto map** writes one line per column of the target table, in the table's order, and gives each one the source column of the same name, case aside. A line already there is kept as it is — its source filled when it had none —, and the lines naming another column stay after them. While the target table does not exist yet, it adds one line per source column instead. The button is offered once the source's or the target's columns are known.
+
+### The rules \{#rules\}
+
+| Rule | Its settings | What it gives |
+|---|---|---|
+| *As it is* | — | The value read, unchanged. |
+| *Trim the spaces* | — | The text without the spaces at its start and end. |
+| *Upper case*, *Lower case* | — | The text in upper or lower case. |
+| *A fixed value* | value | The same value on every row, whatever the source. |
+| *A value when empty* | value | The value read, or this one when it is empty or blank. |
+| *Columns joined* | columns, separated by commas; separator | The values of these source columns, each trimmed, joined by the separator: `ABALPH, ALCTY1` with ` - `. |
+| *Part of the text* | from character (1…); length | The text from that character — `1` is the first —, over that length (empty: to the end). |
+| *Replace a text* | text replaced; replaced by | Every occurrence replaced. |
+| *Values mapped* | `C=customer; V=supplier`; otherwise | The value read, trimmed, looked up in the list; not found: the *otherwise* value, or the value as it is when *otherwise* is empty. |
+| *JD Edwards date* | — | A Julian JD Edwards date (`CYYDDD`: `126032` → 2026-02-01) as a date; `0` or empty gives an empty date. |
+| *Implied decimals / divided* | decimals (JD Edwards); or divided by | An amount stored without its decimal point: `12345` with `2` decimals → `123.45`. Without decimals, the value divided by the number given. |
+| *A number from text* | decimal mark (`.`, `,` or `auto`) | A number written as text. `.` or `,` names the decimal mark, the other character being a thousands separator; `auto` (default) takes the last of the two when both are there. |
+| *A date from text* | format (`%d/%m/%Y`) | A date written as text, in that format — `%Y-%m-%d` by default; a format with hours, minutes or seconds gives a date and time. |
+
+### How the values are written \{#values\}
+
+Each value is written as its column takes it. A text going into a text column is kept exactly as read — leading spaces included, as in the right-aligned codes of JD Edwards; any other value is turned into the column's type: a number into a text column is written as its text, a text into a number column as a number. A value that cannot be turned into its column's type stops the run, naming the source row and the column — *nothing was written*.
+
+---
+
+## The target \{#target\}
+
+| Field | What it holds |
+|---|---|
+| **Database (pool)** | The pool written. |
+| **Schema**, **Table** | The table written — see [Picking a table](#table-picker). **New…** names a table not in the database yet (letters, digits and `_`, starting with a letter; the source table's name is proposed): it is created at the first run. |
+| **Written** | How the rows are written — see [below](#modes). |
+| **Keys (merge)** | The columns that identify a row, for *Merged on keys*: picked among the mapping's target columns or, for a plain copy, the columns the source and the target share. |
+| **Create the table from the mapping when it is missing** | Ticked: a missing target table is created at the first run. Ticked by itself when a table is picked. |
+
+Under the fields, a line gives the columns of the table — or says *This table is not in the target database yet*.
+
+### The ways of writing \{#modes\}
+
+| Written | What a run does |
+|---|---|
+| *Added to the table* | Adds the rows read to those already there. |
+| *Replacing its rows* | Empties the table, then fills it. |
+| *Merged on keys* | Replaces the rows that have the same keys as a row read, and adds the others. |
+| *Dropped and created anew* | Drops the table, creates it from the mapping — or from the types of the rows read —, then fills it. |
+
+The writing is **one transaction**: every row is written, or none. *Dropped and created anew* is the exception: the drop comes first, so a run that fails after it leaves the table empty — a yellow band says so in place of the creation box. It is meant for a table the interface owns: one of Liberty's own tables, or a table an application declares in its models — Nomasx-1, Nomajde —, is never dropped, and the run is refused, naming its owner.
+
+### A table created by the interface \{#created\}
+
+A missing target table is created at the first run when the creation box is ticked — and always with *Dropped and created anew*. Its columns are the mapping's target columns with their **Type (when created)**; for a plain copy, the source's columns. A column given no type takes the one the rows read suggest — a number, a date, a date and time, a yes / no —, text otherwise. With *Merged on keys*, the keys become the table's key. Without the box, a missing table stops the run.
+
+---
+
+## Preview and run \{#preview-run\}
+
+**Preview** transforms the first 20 rows of the source — the interface as it is on screen, saved or not — and writes nothing. It shows the `SELECT` sent to the source database, its schema tokens replaced, then the rows as they would be written, under *The first 20 row(s), transformed — nothing written*; when the target table does not exist yet, a line says it will be created at the first run.
+
+**Run now** runs the saved interface: an interface with unsaved changes asks to be saved first. A confirmation recalls what is about to happen — *Replace every row of dwh.customers with the source's? All of them or none.* —, then the page gives the count: *12480 row(s) read, 12480 written in 3.4 s.* The rows are read and written in batches, in the same transaction.
+
+---
+
+## On a schedule \{#schedule\}
+
+A Nomaflow job runs interfaces with the step **Run an interface**: one step per interface, in the order of the steps, on the job's schedules. The step reads the interface at each run, so an interface changed and saved here is the one the next run uses — see [Steps → Interface](../nomaflow/steps.md#interface).
+
+Under the hood, the interfaces are saved in `interfaces.toml`, in the configuration; each **Save** rewrites it and keeps the previous version in the [configuration history](./configuration/config-history.md).
+
+---
+
+## Access \{#access\}
+
+The page, its preview and its run are for superusers. On a schedule, an interface runs as a step of a Nomaflow job, which the job's own permissions govern — see [Administration](../nomaflow/administration.md#permissions).
+
+---
+
+## Tips & best practices \{#tips\}
+
+- Preview before the first run: the SQL sent and the rows transformed show a wrong join or a wrong rule before anything is written.
+- On JD Edwards, pick the schema as a `#SCHEMA.<KEY>#` token: the same interface then reads production or test, following its pool.
+- Prefer *Merged on keys* for a table others also write to, *Replacing its rows* for a copy the interface alone fills, and keep *Dropped and created anew* for a work table whose columns change with the mapping.
+- An interface is the platform's own way to bring data in, out and across its databases — not an ETL product: no parallel runs, no lookups in another database from within a rule, no change capture. For a whole table copied as it is with the JD Edwards conversions, the [Copy a table](../nomaflow/steps.md#sql-copy) step is the simpler tool.
+
+---
+
+## Related
+
+- [Steps → Interface](../nomaflow/steps.md#interface) · [Create a job](../nomaflow/jobs/create.md)
+- [Connectors → Schema and DB-link tokens](./connectors.md#schema-and-db-link-tokens) · [Overview and Studio](./studio.md)
+
+---
+
 ## Liberty Next — Screen Creation Assistant
 Source: https://docs.nomana-it.fr/liberty/framework/build/screen-assistant/
 
@@ -5762,7 +5976,7 @@ A pool is a connection of the installation, defined in **Liberty Next → Admini
 | **An HTTP server** | `http://…` or `https://…` | API connectors and each of their environments — see [An HTTP server](#pool-http). |
 | **An LDAP directory** | `ldap://…` or `ldaps://…` | The `ldap_sync` step of a job and the code of an application — see [An LDAP directory](#pool-ldap). |
 
-The list says what each pool reaches — `postgresql · host:5432 / database`, `http · host:8443/api/v2`, `ldap · host:636 / dc=example,dc=com` — and its header holds **＋ Add pool**, **Discard**, **Save** and **Reload config**. A field of a screen can offer the pools as a list: the dictionary rule [`POOL`](./dictionary.md#rules).
+The list says what each pool reaches — `postgresql · host:5432 / database`, `http · host:8443/api/v2`, `ldap · host:636 / dc=example,dc=com` — and its header holds **＋ Add pool**, **New database…** (see [A new database](#new-database)), **Discard**, **Save** and **Reload config**. A field of a screen can offer the pools as a list: the dictionary rule [`POOL`](./dictionary.md#rules).
 
 #### A pool, stage by stage \{#pool-stages\}
 
@@ -5838,11 +6052,29 @@ Whatever reads a directory names the pool instead of carrying a server and an ac
 
 The directory client is an optional part of the server: when it is missing, the test says so and names the `ldap` extra to install.
 
+#### A new database \{#new-database\}
+
+**New database…**, in the header of **Liberty Next → Administer → Pools**, creates on a PostgreSQL server the database of an application, the account that owns it and, if asked, a read-only account — then adds the pool that reaches it to the page.
+
+| Field | Effect |
+|---|---|
+| **Created through the pool** | The saved PostgreSQL pool whose server receives the database — `default` when there is one. Its account must be allowed to create roles and databases (`CREATEROLE` and `CREATEDB`), as the `default` pool of an installation made by `liberty-admin init-db` is. Without any PostgreSQL pool, the dialog says to add the server first. |
+| **Database (and pool) name** | The new database, and the name of the pool added for it: lower-case letters, digits and `_`, starting with a letter, 63 characters at most. A name already taken by a pool is refused. |
+| **Account (empty: the database name)** | The account that owns the database. Its tables go in `public`, as the applications' do. |
+| **Password** | Filled with a 20-character password drawn by the browser; it can be replaced. |
+| **Also a read-only account (reads every table, those created later too)** | Adds a second account, **Read-only account** — `<database>_read` when left empty — with its own **Password**. It may connect to the database and read every table of `public`, including the tables created later by the owner: for a reporting tool, or a person who must not change anything. It must be another account than the owner. |
+
+**Create** says what was done, step by step — *account crm: created*, *database crm: created, owned by crm*, *account crm_read: reads every table of crm, those created later too* — and adds the pool `crm` to the list, the owner account in its **Account** stage and the password in its encrypted field. **Save**, then **Test connection**, as for any pool.
+
+Nothing is dropped: an account that exists already gets the password given, and a database that exists is kept as it is. The database is then ready for an application's install, for [a table declared in the configuration](./table-structure.md), or for a [backup](../monitoring/databases.md#backup) restored with `pg_restore`.
+
 ### Tables and queries beside their list \{#list-beside\}
 
 A SQL connector's sections are stage cards with their counts: **Settings** (its pool), **Tables**, **Queries**, **Sequences**, **Lookups**. Picking one lists its content; **＋ Add queries** (Tables), **＋ Add query**, **＋ Add sequence** or **＋ Add lookup** is in the connector's header.
 
-Opening a table keeps the list beside it: the list narrows to a column — each table's four statements as dots — and the table opens next to it, so going from one table to the next is one click; the same for a query, a sequence, a lookup. The connector's sections and the table's stages then fold to one line each, so the statement starts high on the page. A table is drawn as its stages — **General**, then **Read**, **Update**, **Insert**, **Delete** — each saying whether the statement is *set* or *not set*, and in orange *not writable: refused at run time* when a write statement is there but not allowed. Its actions are a row of icons beside **Open visual builder** (find usages, rename, change type, move, clone, delete). The **Build a SELECT / INSERT / UPDATE / DELETE** dialogs write the statement from the table's columns, with a preview. See [Queries — overview](./build/queries/overview.md).
+Opening a table keeps the list beside it: the list narrows to a column — each table's four statements as dots — and the table opens next to it, so going from one table to the next is one click; the same for a query, a sequence, a lookup. The connector's sections and the table's stages then fold to one line each, so the statement starts high on the page. A table is drawn as its stages — **General**, **Structure**, then **Read**, **Update**, **Insert**, **Delete** — each statement stage saying whether the statement is *set* or *not set*, and in orange *not writable: refused at run time* when a write statement is there but not allowed. Its actions are a row of icons beside **Open visual builder** (find usages, rename, change type, move, clone, delete). The **Build a SELECT / INSERT / UPDATE / DELETE** dialogs write the statement from the table's columns, with a preview. See [Queries — overview](./build/queries/overview.md).
+
+The **Structure** stage holds the table's columns and indexes when the table belongs to the application: the framework then creates it in the database and keeps it up to date — a missing column or index added, a text or a number widened —, on demand and at each `liberty-admin migrate`. The stage card says *N column(s) · created and widened by the framework*, *owned by nomasx1* for a table an application's own models create, or *not the application's* for a table the framework never touches (a JD Edwards table). From the same stage, a spreadsheet or a CSV file can be loaded into the table. See [A table declared in the configuration](./table-structure.md).
 
 ## SQL connector \{#sql\}
 
@@ -6071,6 +6303,196 @@ Connectors and pools are stored in `connectors.toml`, in the apps configuration 
 - [Dictionary](./dictionary.md) — labels, formats and lists of values of the columns.
 - [Parameter binding](./build/queries/parameter-binding.md) — parameters, built-ins and tokens.
 - [Screens](./build/screens/overview.md) — grids and dialogs on the queries.
+
+---
+
+## Liberty Next — A table's structure
+Source: https://docs.nomana-it.fr/liberty/framework/table-structure/
+
+Liberty Next → Data → Connectors → a table → Structure: the columns and indexes of a table the application owns, declared in the configuration — checked against the database, created or completed without losing data, read from an existing table, loaded from a spreadsheet or a CSV file — and the tables an installed application creates itself, shown read-only.
+
+A table of a SQL connector can carry its **structure** — its columns and indexes — when it belongs to the application: a table of settings, of references, of results that no other system creates. The framework then creates the table in the database and keeps it up to date: a missing column or index is added, a text or a number widened, on demand from the table's **Structure** stage and at each `liberty-admin migrate`. Nothing is ever dropped, narrowed or retyped by itself. A table without a structure — a JD Edwards table, a table of another system — is never touched.
+
+Open it from **Liberty Next → Data → Connectors** → a SQL connector → **Tables** → a table → the **Structure** stage, between **General** and **Read**.
+
+---
+
+## At a glance
+
+---
+
+## Three kinds of table \{#kinds\}
+
+The stage card says which kind the table is, and the stage shows what fits:
+
+| The card says | The table | The stage shows |
+|---|---|---|
+| *not the application's* | Declares no structure: the framework never creates nor changes it (a JD Edwards table, a table of another system). | A short explanation, **Declare its structure** and **Read it from the database**. |
+| *N column(s) · created and widened by the framework* | Declares its structure. | The editor of the columns and indexes, the buttons that compare and apply it, and **Load a file**. |
+| *N column(s) · owned by nomasx1* | Belongs to an installed application, which creates and changes it at each of its upgrades. | Its columns and indexes, read-only — see [An application's own tables](#owned). |
+
+---
+
+## Declare a structure \{#declare\}
+
+Two ways to start:
+
+- **Declare its structure** starts from one column, `id`, a **Large whole number** that is the key.
+- **Read it from the database** fills the structure from the table the database already has — its columns, their types and sizes, the key, the indexes. The usual way for a table created by hand or by a script, whose structure the framework should look after.
+
+Above the columns, two fields:
+
+| Field | Effect |
+|---|---|
+| **Its name in the database (empty: the table's own name)** | The name of the table in the database, when it differs from the table's name in the connector. |
+| **Schema (empty: the connection's)** | The database schema the table is in. Empty, the schema the pool's account works in. |
+
+The structure is saved with the connector by **Save** on the Connectors page. Declaring, changing or forgetting it changes nothing in the database by itself: [Apply to the database](#apply) does, and so does the next `liberty-admin migrate`.
+
+### Columns \{#columns\}
+
+| Column | Effect |
+|---|---|
+| **Name** | The column's name in the database: letters, digits and `_`, starting with a letter. |
+| **Type** | **Text**, **Whole number**, **Large whole number**, **Decimal number**, **Date**, **Date and time**, **Yes / no**, **Long text** — written in each database's own type. |
+| **Size / digits** | A **Text**: the most characters it holds, 255 when empty (4,000 at most). A **Decimal number**: its digits in all (38 at most); empty, as many as the database allows. |
+| **Decimals** | A **Decimal number**: the digits after the decimal point. |
+| **Key** | Part of the table's primary key. A key column is always required. No automatic numbering: a key value comes from the data or from a sequence, as the screens expect. |
+| **Required** | The column may not be left empty. |
+| **Default** | The value written when a row gives none — a number as digits, a text as it is. |
+| **Dictionary item** | The [dictionary](./dictionary.md) entry that names and formats the column in the screens. |
+
+The arrows move a column up or down; the bin removes it from the structure — not from the database. **Add a column** adds a **Text** column at the end.
+
+### Indexes \{#indexes\}
+
+Each index has a **Name** (offered as `<table>_ix1`, `<table>_ix2`…), its **Columns, separated by commas**, in order, and **Unique** when no two rows may share the same values. **Add an index** adds one.
+
+### Checks \{#checks\}
+
+A banner lists what keeps the structure from being compared or applied, and the buttons stay disabled until it is fixed:
+
+| Message | Cause |
+|---|---|
+| *Declare at least one column.* | The structure has no column. |
+| *Column X: letters, digits and _ only.* | A column name is empty or holds another character. |
+| *Column X is declared twice.* | Two columns have the same name (case ignored). |
+| *Index X: give it a name and columns of the table.* | An index has no name, no column, or a column the structure does not declare. |
+
+---
+
+## Compare and apply \{#apply\}
+
+| Button | Effect |
+|---|---|
+| **Preview the changes** | Compares the structure, as it is on the page — saved or not — with the table in the connector's database, and shows the statements that would bring it there. Reads only. |
+| **Apply to the database** | Shows the same statements in a confirmation; once confirmed, runs them in one transaction — all of them or none. |
+
+The answer is a banner, with the statements beneath it:
+
+- *customers is as declared: nothing to do.*
+- *customers does not exist: 3 statement(s) create it.* — the table with its key, then its indexes.
+- *2 statement(s) bring customers to what is declared.*
+- *customers: 2 statement(s) applied.*
+
+The statements are written in the dialect of the connector's database — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… On SQLite, which does not enforce a column's size, nothing is widened.
+
+The stage works on the connector's own pool. On a [connector on several databases](./connectors.md#multi-pool), the other databases receive the structure at the next `liberty-admin migrate`, which applies it on each of them.
+
+### What is done \{#done\}
+
+| In the structure | In the database |
+|---|---|
+| A table the database lacks | Created, with its key and indexes. |
+| A column the table lacks | Added. A required column also needs a **Default**: a table that already has rows would refuse it. |
+| A **Text** given a larger size | Widened. |
+| A **Decimal number** given more digits | Widened. |
+| A column unticked **Required** | Made optional. |
+| An index the table lacks | Created. |
+
+### What is refused \{#refused\}
+
+A change that could lose data or fail on the rows already there is not made. The banner lists it with the reason, and the rest is applied:
+
+| Change | Reason given |
+|---|---|
+| A column narrowed — fewer characters or fewer digits | *a column is not narrowed* / *a number is not narrowed* |
+| A column given another type | *a type is not changed* — except a **Whole number** column of the database declared as **Large whole number** or **Decimal number**, which is accepted as it is. |
+| A column the database lets empty, declared **Required** | *made required by hand once every row has a value* |
+| A new **Required** column without a **Default** | *a new column that may not be empty needs a default* |
+| Another primary key | *a key is not changed* |
+
+A column the database has and the structure does not declare is kept, and said: *Kept, not declared: legacy_code.* Such a change is made by hand on the database — then **Read it from the database** brings the structure in line.
+
+---
+
+## Write the statements \{#statements\}
+
+**Write the statements** writes the table's four statements — **Read**, **Update**, **Insert**, **Delete** — from its columns, with the conventions the screens use: upper-case parameters (`:NAME`), and a row found by its key's original value (`:CUSTOMER_ID_ORIGINAL`). The write statements are marked writable. A table without a key gets the **Read** only. When the table already has statements, a confirmation names those that will be replaced.
+
+---
+
+## Forget the structure \{#forget\}
+
+**Forget the structure** removes the declaration from the connector, after a confirmation. The table stays in the database as it is; the framework neither creates nor changes it.
+
+---
+
+## Load a file \{#load\}
+
+**Load a file**, at the bottom of the stage, fills the table from a spreadsheet (`.xlsx`, `.xlsm`) or a delimited file (`.csv`, `.txt`, `.tsv`) — reference values, a first set of settings:
+
+- the first row names the columns; each column of the file goes into the table's column of the same name, its values converted to the column's type;
+- every row goes in, or none: the first line that cannot be read stops the load and is named — *customers.csv, line 42: … — nothing was loaded*;
+- **Empty the table first** deletes the table's rows before loading, in the same transaction;
+- the table must exist in the database — apply its structure first; a file of more than 200,000 rows is refused.
+
+The answer gives the rows loaded and the columns they filled: *1,240 row(s) loaded (customer_id, name, country).* For a file that comes back every day or every month, a Nomaflow job with a [`file_load` step](../nomaflow/steps.md#file-load) is the tool: rejects kept, partitions, a watched folder.
+
+---
+
+## An application's own tables \{#owned\}
+
+An installed application — Nomasx-1, Nomajde — creates and changes its own tables at each of its upgrades. On a connector that reaches the database of such an application, a table it owns shows, in its **Structure** stage, the columns the application gives it — **Name**, **Type**, **Key**, **Required** — and its indexes, read-only, under the banner *The application nomasx1 owns this table…*. To change such a table, change the application: a structure declared on top of it would compete with its upgrades.
+
+**Write the statements** and **Load a file** stay available on these tables.
+
+---
+
+## At each upgrade \{#migrate\}
+
+`liberty-admin migrate` — run by every upgrade, `./liberty upgrade` and `liberty-ops upgrade` — applies every declared table on each database of its connector, as **Apply to the database** does: the missing tables are created, what they lack is added, the refused changes are listed. `--dry-run` lists the tables that would change without touching them. A table that fails does not stop the others. When the command is limited to one application (`--app`), the declared tables are left aside. See [Schema migrations](../installation/upgrading.md#migrations) and the [CLI](../references/cli.md#migrate).
+
+---
+
+## Under the hood \{#under-the-hood\}
+
+The structure is saved with the table in `connectors.toml`, under the table's `structure`. The Structure stage is the way to edit it.
+
+---
+
+## Access \{#access\}
+
+The Connectors page belongs to the Liberty Next workspace: superusers only. The server checks it on each call — preview, apply, read, load.
+
+---
+
+## Tips & best practices \{#tips\}
+
+- **Start from the database**: for a table that already exists, **Read it from the database** gives the exact columns and key; then adjust.
+- **Preview before applying**, on each environment: a table may differ from one database to another.
+- **Give a required column a default** when the table already has rows — or add it optional, fill it, then make it required by hand.
+- **Fill the Dictionary item** of each column: the screens then show its label and format without more work.
+- **Load reference values with Load a file** once; for a file that keeps coming, use a Nomaflow job.
+
+---
+
+## Related
+
+- [Connectors](./connectors.md#list-beside) — a table's stages and statements.
+- [A new database](./connectors.md#new-database) — the database the tables are created in.
+- [Dictionary](./dictionary.md) — the labels and formats of the columns.
+- [Upgrading](../installation/upgrading.md#migrations) — what `liberty-admin migrate` applies.
 
 ---
 
@@ -7679,6 +8101,16 @@ The settings of a screen, grouped by purpose, by the labels of the designer:
 ## Read-only mode
 
 Tick **Read only** on a screen (a checkbox of the *What it is* stage) to make the whole view non-editable. The dialog's title then starts with **View** instead of **Edit** (*View · Customers*); the setting hides the dialog's *Save*, *Delete* and *Duplicate*, the grid's *Add* and *Delete selected*, inline cell editing, paste and Excel import — in the nested-table editors too. It is stronger than *No new record* (which only blocks inserts) and is the right setting for a reference or audit screen that should never be changed from the UI. Server-side permissions still apply on top, independently.
+
+---
+
+## Stop a long read \{#stop-read\}
+
+A screen's rows reach the grid as the database sends them: while the read runs, its **Run** button reads *Running… N rows*, and a **Stop** button stands beside it. **Stop** ends the read: the database stops the query, the rows received so far stay in the grid, and a line says so — *Stopped by you after N rows: the query was cancelled in the database.* **Run** reads again from the start.
+
+Leaving the read also stops the query in the database: closing the tab, leaving the page, or running the screen again while a read is under way. The server notices within a second that nobody waits for the rows and cancels the statement, instead of letting it run to its end.
+
+**Stop** is offered on a read query only.
 
 ---
 
@@ -14608,7 +15040,7 @@ How to watch a running Liberty Next server: the Monitoring page for superusers (
 |---|---|---|
 | **The Monitoring page** | What happens now: connected users, record locks, database pools, runtime, the live log. | Superusers, from **Liberty Next → Operate → Monitoring**. See [The Monitoring page](./dashboard.md). |
 | **Server log**, **AI usage** and **Retention** | Every line the server wrote, searchable; who uses the AI assistant, with its tokens and tool calls; what the server keeps and how much it takes. | Superusers, the other three views of the Monitoring page. See [Server log](./server-log.md), [AI usage](./ai-usage.md) and [Retention](./retention.md). |
-| **Liberty databases** | Size, growth, vacuum and connections of the platform's PostgreSQL databases. | Superusers, from **Nomaflow → Liberty databases**. See [Liberty databases](../nomaflow/liberty-databases.md). |
+| **Databases** | Size, growth, vacuum and connections of the PostgreSQL databases of the pools; a backup or a drop of each one. | Superusers, from **Liberty Next → Operate → Databases**. See [Databases](./databases.md). |
 | **Health endpoints** | `/health` (the process is up), `/ready` (the framework database answers), `/info` (version and counts). | Load balancers, container healthchecks, external probes. See [Health endpoints](./health-endpoints.md). |
 | **`./liberty status` / `doctor`** | Versions, health, pending migrations, configuration problems. | Administrators on the server. See [Operations](../installation/operations.md). |
 
@@ -14621,7 +15053,7 @@ How to watch a running Liberty Next server: the Monitoring page for superusers (
 | Users find the application slow | **Database pools**: connections all *In use*, or *Overflow* above 0. |
 | An error on a screen | The [server log](./server-log.md) searched for the request id the user's message gives. |
 | The disk fills up | [Retention](./retention.md): the size of each store, then **Preview** and **Run now**. |
-| The database grows or slows down | [Liberty databases](../nomaflow/liberty-databases.md#findings): autovacuum behind, a transaction left open. |
+| The database grows or slows down | [Databases](./databases.md#findings): autovacuum behind, a transaction left open. |
 | A record cannot be saved | **Record locks**: someone else may have it open. |
 | The server seems stuck | `/ready`, then `./liberty status`. |
 | A scheduled job did not run | The Nomaflow [run history](../nomaflow/runs/history.md) — a **MISSED** run records it. |
@@ -14691,6 +15123,187 @@ Each suite has its block: its label, its name and its connector, then *when · w
 
 - [Tests](../framework/build/tests.md) — writing and playing the cases.
 - [The Monitoring page](./dashboard.md) — the live view of the instance.
+
+---
+
+## Liberty Next — Databases
+Source: https://docs.nomana-it.fr/liberty/monitoring/databases/
+
+Liberty Next → Operate → Databases: every PostgreSQL database the pools point at, read from PostgreSQL's own statistics — size and growth, the largest tables, dead rows, last vacuum and analyse, connections, reads served from memory — with the findings first and the jobs of the last 30 days; a pg_dump backup and a guarded drop per database; the daily snapshot job that keeps the growth.
+
+**Liberty Next → Operate → Databases** shows the PostgreSQL databases the installation's pools point at, as PostgreSQL sees them at the moment of the read: the framework's `liberty` database, which holds the job history, the applications' databases such as `nomasx1` and `nomajde`, and any other PostgreSQL database a pool reaches (`crm`, `dwh`…). What the figures point at comes first — autovacuum off or behind, a table never analysed, a transaction left open, connections close to the limit, a database growing fast — then the size and growth of each database, its largest tables and the jobs of the last 30 days.
+
+The figures are only read. PostgreSQL vacuums and analyses each table itself (autovacuum), so nothing is scheduled to do it: the page shows whether it keeps up. Two buttons on each database's row act on it: **Back up** downloads a copy of it, **Drop** removes it from its server.
+
+---
+
+## At a glance
+
+---
+
+## Which databases \{#databases\}
+
+The page lists every PostgreSQL database the installation's pools point at — the pools of **Liberty Next → Administer → Pools** (see [Pools](../framework/connectors.md#pools)). A database is listed once: the pools that reach it are shown together in the **Pools** column, and the first of them that answers reads it — and is the one **Back up** and **Drop** go through. Pools on another database engine, HTTP servers and LDAP directories are left out.
+
+A database that cannot be read is said in the findings, with its pools and the error; the others are still read.
+
+Every figure is PostgreSQL's at the moment of the read. **Read again**, at the top right, reads them anew.
+
+---
+
+## The three tabs \{#tabs\}
+
+| Tab | Shows |
+|---|---|
+| **Overview** — the databases, their size and growth | The headline figures, the findings about the databases, and one row per database. |
+| **Tables** — the largest tables, vacuum and analyse | The findings about vacuum and analyse, and the largest tables of each database. |
+| **Jobs** — the runs of the last 30 days | The findings about the jobs, the runs by state and the jobs that failed, by their names. |
+
+Each tab card counts its warnings (*N to review*). The page remembers the last tab opened, in the browser.
+
+### Overview \{#overview\}
+
+The headline figures:
+
+| Figure | Is |
+|---|---|
+| **Databases** | The databases read, out of those listed — orange when one could not be read. |
+| **In all** | The size of all the databases read. |
+| **Tables** | Their tables. |
+| **Connections (server)** | The connections open on the PostgreSQL server, out of its `max_connections` — orange from 80 %. |
+| **Days of history** | The days kept by the [snapshot job](#snapshot) over the last 90 days. |
+
+Then one row per database:
+
+| Column | Shows |
+|---|---|
+| **Database**, **Pools** | The database's name and the pools that reach it. |
+| **Size** | Its size now. |
+| **Growth (up to 30 days)** | Its size now against the first snapshot of the last 30 days — orange from +50 %. While the history is shorter than 30 days, the oldest snapshot is taken and the cell says over how many days (*in 12 days*). A dash without a snapshot from before today. |
+| **Size, last 90 days** | A line drawn from the snapshots; *no snapshot yet* before the job has run twice. |
+| **Dead rows** | The rows deleted or updated that vacuum has not cleaned yet, all tables together. |
+| **Connections** | The connections open on this database. |
+| **Read from memory** | The share of the blocks read that were found in PostgreSQL's memory. |
+| **Version** | The PostgreSQL version of the server. |
+| **Back up**, **Drop** | [Back up the database](#backup) and [drop it](#drop). **Drop** is not offered on Liberty's own databases. |
+
+### Tables \{#tables\}
+
+One block per database, headed with its size and its number of tables, listing its 15 largest tables (indexes included): **Table** (with its schema when it is not `public`), **Size**, **Rows**, **Dead rows** (orange when autovacuum is behind on it), **Changed since** — the rows changed since the last analyse —, **Last vacuum** and **Last analyse**, whichever of the manual or automatic one is the latest.
+
+### Jobs \{#jobs\}
+
+The runs of the Nomaflow jobs over the last 30 days: one figure per state (succeeded, failed, missed…), then the jobs that failed, by their names, the most failures first, with their failed runs out of their runs. The detail of each run is in **Operations → Job Runs** — see [Run history](../nomaflow/runs/history.md).
+
+---
+
+## Back up a database \{#backup\}
+
+**Back up**, on a database's row, downloads a dump of the database made by `pg_dump` in its custom format — the format `pg_restore` reads —, in a file named `<database>-<date>-<time>.dump`. The dump is taken through the pool that read the database, with that pool's account: the account must be allowed to read every table of it. While the dump runs, the button reads *backing up…* and the other rows' **Back up** wait for it.
+
+`pg_dump` must be installed beside the server, of the PostgreSQL server's major version or newer. Where it is missing, a banner says so and gives the way:
+
+| Installation | Backup |
+|---|---|
+| **Docker** | The image does not carry `pg_dump`: `./liberty backup` saves every database of the stack — see [Backup and restore](../installation/operations.md#backup). |
+| **Python install** | Install the PostgreSQL client tools (`postgresql16` or newer) on the server, then click **Back up** again. |
+
+The file is restored with `pg_restore` on the PostgreSQL server, into an empty database — for example one made with [New database…](../framework/connectors.md#new-database).
+
+---
+
+## Drop a database \{#drop\}
+
+**Drop** removes a database from its PostgreSQL server: every table and row of it is gone, for good. **Back up** first if it may be needed.
+
+The dialog asks for the database's name; anything else is refused. Then:
+
+1. Liberty closes its own connections to the database — the pools that reach it — so that none keeps it open.
+2. The database is dropped from the server's maintenance database (`postgres`, else `template1`); the other sessions on it are ended first.
+3. A banner says that the database is dropped and names the pools that still point at it. They stay in the configuration: remove them in **Liberty Next → Administer → Pools**.
+
+The accounts of the database are kept, since another database may use them. A database already gone from the server is said, not an error. The pool's account must own the database or be a PostgreSQL superuser.
+
+### What is never dropped \{#drop-refused\}
+
+| Database | Why |
+|---|---|
+| Liberty's own databases | The database of the `default` pool, and those of the pools that hold the accounts, the job history, the notifications and the change packages. **Drop** is not offered on their row, and the server refuses them — including a database that such a pool shares with other pools. |
+| The server's maintenance databases | `postgres`, `template0` and `template1` are refused by the server. |
+
+---
+
+## What the figures say \{#findings\}
+
+Each finding has a level — orange to review, blue for information, green when a database or the jobs have nothing to flag — and an area; the warnings come first.
+
+| Area | Finding | When |
+|---|---|---|
+| Databases | *could not be read* | No pool of the database answers; the error is given. |
+| Maintenance | *autovacuum is off* | The server's `autovacuum` setting is off: dead rows are never cleaned and the statistics go stale. |
+| Maintenance | *autovacuum is behind* | A table has at least 10,000 dead rows, and more than 20 % of its live rows. |
+| Maintenance | *has never been analysed* (information) | A table of at least 10,000 rows has never been analysed: its query plans are guessed. |
+| Maintenance | *transactions since the last freeze* | The database's oldest unfrozen transaction is a billion transactions old — half way to the limit where PostgreSQL stops to protect itself. |
+| Activity | *a transaction has been open for N minutes* | A transaction has been open for an hour or more: vacuum cannot clean what it may still see. |
+| Activity | *queries running for more than 5 minutes* (information) | A query has been running for more than 5 minutes. |
+| Activity | *connections of the N their server allows* | The server's connections reach 80 % of `max_connections`. Said once per server, naming the databases it holds (*liberty, nomajde: 85 connections of the 100 their server allows.*). |
+| Activity | *session(s) of other accounts that the pool's account cannot see* (information) | PostgreSQL hides from the pool's account what the sessions of other accounts are doing: an open transaction or a long query in them is not checked. Granting `pg_read_all_stats` to that account lets the page see them. |
+| Activity | *% of the reads come from memory* (information) | Less than 95 % of the reads are served from memory, over at least 100,000 block reads: the server may lack memory for its data. |
+| Size | *grew by N % in N days* (information) | A database grew by 50 % or more over 30 days — or over the days of history kept, when there are fewer —, from the snapshots. |
+| Jobs | *failed N time(s)* | A job, named by its name, failed at least once in the last 30 days. |
+| Jobs | *scheduled run(s) did not happen* | Scheduled runs were missed in the last 30 days — see [Missed schedules](../nomaflow/jobs/schedules.md#missed). |
+
+---
+
+## The snapshot job \{#snapshot\}
+
+The growth comes from the job **Databases snapshot** (`liberty-databases-snapshot`, category *Monitoring*). The framework adds it to every installation: the Jobs page (**Liberty Next → Operate → Jobs**) lists it under **Framework**, and no application ships it. Once a day it keeps, for each database, its size, tables, rows, dead rows and connections — one line per database and day, next to the job history. Run again the same day, it replaces the day's line. It reads only, and keeps 400 days.
+
+| | |
+|---|---|
+| Shipped schedule | *Every night*, at 02:40 (the server's time zone), active. |
+| Step | One Python step, `snapshot`, stopped after 10 minutes. |
+| Kept | 400 days; older lines are removed by the job itself. |
+
+Its schedule is changed, paused or resumed like any other — see [Schedules](../nomaflow/jobs/schedules.md). The job can be paused, not removed. Without it, the page still reads every database; only **Growth (up to 30 days)**, **Size, last 90 days** and **Days of history** stay empty.
+
+---
+
+## What the page does not do \{#limits\}
+
+- It runs no maintenance: no vacuum, no analyse, no setting changed, no session ended. What a finding calls for is done on the PostgreSQL server; PostgreSQL's autovacuum vacuums and analyses each table as it changes, and the page shows whether it keeps up.
+- It does not restore a backup: `pg_restore` does, on the PostgreSQL server.
+- It does not create a database: that is [New database…](../framework/connectors.md#new-database) in **Liberty Next → Administer → Pools**.
+- It does not read the JD Edwards database: that is [Database audit](../nomajde/monitoring/database-audit.md) in Nomajde.
+- It does not show the connection pools of the server process: that is the **Database pools** panel of [the Monitoring page](./dashboard.md#pools).
+
+---
+
+## Access \{#access\}
+
+The page belongs to the Liberty Next workspace: superusers only. The server checks it on each call — reading the databases, backing one up, dropping one.
+
+---
+
+## Tips & best practices \{#tips\}
+
+- **Look at the warnings first.** A table where autovacuum is behind, or a transaction left open for hours, slows every screen that reads it long before the disk fills up.
+- **A transaction left open** is often a session left idle in a transaction by a tool or a script: end it on the PostgreSQL server, then check that the dead rows go down at the next vacuum.
+- **See every session.** PostgreSQL shows another account's transaction start only to that account, a superuser or a member of `pg_read_all_stats`: the page says how many sessions it cannot see, and granting `pg_read_all_stats` to the pools' account lets it check every open transaction.
+- **Keep the snapshot job active**: the growth over 30 days needs 30 days of snapshots; until then it is measured over the days kept.
+- **Back up before a drop**, and keep the file away from the server: once dropped, a database comes back only from a backup.
+- **Remove the pools of a dropped database** in **Administer → Pools**: a screen, a job or a connector that still names them fails on a database that no longer exists.
+
+---
+
+## Related
+
+- [Overview dashboard](../nomaflow/dashboard.md) — the state of the scheduler.
+- [Shipped jobs](../nomaflow/bundled-jobs.md) — the jobs the applications ship.
+- [Pools](../framework/connectors.md#pools) — the connections the page reads, and a new database.
+- [Monitoring — overview](./overview.md) — the server's own monitoring.
+- [Retention](./retention.md) — what the server keeps and how much it takes.
+- [Backup and restore](../installation/operations.md#backup) — `./liberty backup` on Docker.
 
 ---
 
@@ -15460,12 +16073,14 @@ liberty-admin migrate [--app X]… [--dry-run] [--target-connector C] [--revisio
                       [--plugins-dir D] [--stamp REV]
 ```
 
-Applies the pending schema migrations of each licensed app (the `plugins/<app>/db` modules) and records each run in **Liberty Next → Deploy → History → Upgrades**.
+Applies the pending schema migrations of each licensed app (the `plugins/<app>/db` modules) and records each run in **Liberty Next → Deploy → History → Upgrades**. With nothing pending, each app's upgrade still runs as a repair: a table its models declare and the database lacks is created, a missing column is added; a database in step is left as it is (*up-to-date*).
+
+Without `--app`, the command then applies the **declared tables** — the tables whose structure a SQL connector declares (see [A table's structure](../framework/table-structure.md)) — on each database of the connector: a missing table is created, what it lacks is added, a change that would lose data is refused and listed. The JSON printed carries `apps` and `tables`; each table line gives its connector, pool, table, status (`applied`, `up-to-date`, `pending`, `error`), the statements run and those refused. One table failing does not stop the others.
 
 | Option | Effect |
 |---|---|
-| `--dry-run` | Lists the pending migrations. Exit code `2` when some are pending, `0` when up to date, `1` on error. |
-| `--app nomasx1` | Only that app (repeatable). |
+| `--dry-run` | Lists the pending migrations and the declared tables that would change, without running anything. Exit code `2` when something is pending, `0` when up to date, `1` on error. |
+| `--app nomasx1` | Only that app (repeatable). The declared tables are then left aside. |
 | `--target-connector C` | The connector of the database to migrate (default: the app's own). |
 | `--revision R` | Stop at that revision instead of the latest. |
 | `--plugins-dir D` | Where the apps' code is (default: `plugins/` next to `LIBERTY_APPS_DIR`). |
@@ -15574,7 +16189,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/connectors`, `/api/connectors/{connector}` | The connectors and their queries / endpoints. |
-| `GET` | `/api/sql/{connector}/{query}` | Run a read query; query-string parameters bind to it, with filters, paging and sorting. |
+| `GET` | `/api/sql/{connector}/{query}` | Run a read query; query-string parameters bind to it, with filters, paging and sorting. With `?_stream=1` the rows come back as NDJSON as the database sends them; when the client goes away — the request cancelled, the tab closed — the query is cancelled in the database. |
 | `POST` | `/api/sql/{connector}/{query}` | Run a write query with a JSON body. |
 | `GET` | `/api/sql/{connector}/_schemas`, `/_schema` | Schemas and tables of the connector's database. |
 | `POST` | `/api/sql/{connector}/_import` | Import rows (the grid's Excel import). |
@@ -15641,6 +16256,15 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | Notifications | `POST /admin/notify/test` | Send a test through the channels. |
 | Server log | `/admin/logs` (`GET`), `/admin/logs/export`, `/admin/logs/download`, `/admin/logs/levels` (`GET` / `POST`) | Search, export and download the server log; the level of each module. See [Server log](../monitoring/server-log.md). |
 | Retention | `/admin/retention` (`GET`), `/admin/retention/{store}/run` (`POST`, `dry_run=true` by default) | Every store's policy and size; preview or purge one. See [Retention](../monitoring/retention.md). |
+
+### Databases, tables and interfaces \{#admin-data\}
+
+| Family | Paths | Description |
+|---|---|---|
+| Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`) | Create, on the PostgreSQL server of `admin_pool`, the owner account, the database and an optional read-only account → `{steps, pool}`: what was done, and the pool that reaches the new database (password encrypted), for the editor to add and save. Nothing is saved by this call. See [Connectors](../framework/connectors.md). |
+| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`); `/admin/config/tables/owned?connector=` (`GET`) | A table's declared structure: what applying it would do (`{statements, refused, kept}`, reads only), apply it in one transaction, read an existing table as a declaration, load an xlsx / csv file into it (multipart: `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file`; all rows or none); the tables the application owning the connector's database declares in its models. See [A table's structure](../framework/table-structure.md). |
+| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`); `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` or `{interface}`); `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=` (`GET`) | Read and save the interfaces; preview the transformed rows without writing, list the source's columns, run a saved interface (`{read, written, mode, target, seconds}`, all rows or none); the pools, schemas, tables and columns the editor offers. See [Interfaces](../framework/interfaces.md). |
+| Databases | `/admin/databases?history_days=90` (`GET`), `/admin/databases/{pool}/backup` (`GET`), `/admin/databases/{pool}/drop` (`POST` `{confirm}`) | The analysis of the PostgreSQL databases the pools reach; a `pg_dump` of one (custom format; `503` where `pg_dump` is not installed beside the server); drop one, its name typed in `confirm` (`409` for Liberty's own databases). See [Databases](../monitoring/databases.md). |
 
 ---
 
@@ -16442,7 +17066,7 @@ A **job** is an entry of `jobs.toml`: an **id** (letters, digits, `-`, `_`; fixe
 
 ## Step \{#step\}
 
-A **step** is one unit of work, of one of ten types: `sql_query`, `sql_copy`, `file_load`, `file_export`, `python`, `http`, `ldap_sync`, `call_job`, `report`, `notify` ([Steps](./steps.md)). Steps run in order; a failed step stops the job, and the following ones are recorded as skipped.
+A **step** is one unit of work, of one of eleven types: `interface`, `sql_query`, `sql_copy`, `file_load`, `file_export`, `python`, `http`, `ldap_sync`, `call_job`, `report`, `notify` ([Steps](./steps.md)). Steps run in order; a failed step stops the job, and the following ones are recorded as skipped.
 
 ## Schedule \{#schedule\}
 
@@ -16527,146 +17151,7 @@ The page opens on **Last 7 days**; the period control in the bar offers the othe
 
 The detail of a run is in **Operations → Job Runs** — see [Run history](./runs/history.md). The same jobs card can be added to any dashboard — see [Dashboards → Jobs](../framework/dashboards.md#jobs).
 
-The platform's databases themselves are on [Liberty databases](./liberty-databases.md).
-
----
-
-## Nomaflow — Liberty databases
-Source: https://docs.nomana-it.fr/liberty/nomaflow/liberty-databases/
-
-Nomaflow → Liberty databases: every PostgreSQL database the Liberty installation uses (liberty, nomasx1, nomajde…) read from Postgres's own statistics — size and growth, the largest tables, dead rows, last vacuum and analyse, connections, reads served from memory — with the findings first and the jobs of the last 30 days; the daily snapshot job that keeps the growth.
-
-**Nomaflow → Liberty databases** shows the platform's own databases as PostgreSQL sees them at the moment of the read: every database the installation uses — the framework's `liberty` database, which holds the job history, and the applications' databases such as `nomasx1` and `nomajde`. What the figures point at comes first — autovacuum off or behind, a table never analysed, a transaction left open, connections close to the limit, a database growing fast — then the size and growth of each database, its largest tables and the jobs of the last 30 days.
-
-The page only reads. Postgres vacuums and analyses each table itself (autovacuum), so nothing is scheduled to do it: the page shows whether it keeps up.
-
----
-
-## At a glance
-
----
-
-## Which databases \{#databases\}
-
-The page lists every PostgreSQL database the installation's pools point at — the pools of **Liberty Next → Data → Connectors** (see [Pools](../framework/connectors.md#pools)). A database is listed once: the pools that reach it are shown together in the **Pools** column, and the first of them that answers reads it. Pools on another database engine, HTTP servers and LDAP directories are left out.
-
-A database that cannot be read is said in the findings, with its pools and the error; the others are still read.
-
-Every figure is Postgres's at the moment of the read. **Read again**, at the top right, reads them anew.
-
----
-
-## The three tabs \{#tabs\}
-
-| Tab | Shows |
-|---|---|
-| **Overview** — the databases, their size and growth | The headline figures, the findings about the databases, and one row per database. |
-| **Tables** — the largest tables, vacuum and analyse | The findings about vacuum and analyse, and the largest tables of each database. |
-| **Jobs** — the runs of the last 30 days | The findings about the jobs, the runs by state and the jobs that failed, by their names. |
-
-Each tab card counts its warnings (*N to review*). The page remembers the last tab opened, in the browser.
-
-### Overview \{#overview\}
-
-The headline figures:
-
-| Figure | Is |
-|---|---|
-| **Databases** | The databases read, out of those listed — orange when one could not be read. |
-| **In all** | The size of all the databases read. |
-| **Tables** | Their tables. |
-| **Connections (server)** | The connections open on the Postgres server, out of its `max_connections` — orange from 80 %. |
-| **Days of history** | The days kept by the [snapshot job](#snapshot) over the last 90 days. |
-
-Then one row per database:
-
-| Column | Shows |
-|---|---|
-| **Database**, **Pools** | The database's name and the pools that reach it. |
-| **Size** | Its size now. |
-| **Growth (up to 30 days)** | Its size now against the first snapshot of the last 30 days — orange from +50 %. While the history is shorter than 30 days, the oldest snapshot is taken and the cell says over how many days (*in 12 days*). A dash without a snapshot from before today. |
-| **Size, last 90 days** | A line drawn from the snapshots; *no snapshot yet* before the job has run twice. |
-| **Dead rows** | The rows deleted or updated that vacuum has not cleaned yet, all tables together. |
-| **Connections** | The connections open on this database. |
-| **Read from memory** | The share of the blocks read that were found in Postgres's memory. |
-| **Version** | The Postgres version of the server. |
-
-### Tables \{#tables\}
-
-One block per database, headed with its size and its number of tables, listing its 15 largest tables (indexes included): **Table** (with its schema when it is not `public`), **Size**, **Rows**, **Dead rows** (orange when autovacuum is behind on it), **Changed since** — the rows changed since the last analyse —, **Last vacuum** and **Last analyse**, whichever of the manual or automatic one is the latest.
-
-### Jobs \{#jobs\}
-
-The runs of the Nomaflow jobs over the last 30 days: one figure per state (succeeded, failed, missed…), then the jobs that failed, by their names, the most failures first, with their failed runs out of their runs. The detail of each run is in **Operations → Job Runs** — see [Run history](./runs/history.md).
-
----
-
-## What the figures say \{#findings\}
-
-Each finding has a level — orange to review, blue for information, green when a database or the jobs have nothing to flag — and an area; the warnings come first.
-
-| Area | Finding | When |
-|---|---|---|
-| Databases | *could not be read* | No pool of the database answers; the error is given. |
-| Maintenance | *autovacuum is off* | The server's `autovacuum` setting is off: dead rows are never cleaned and the statistics go stale. |
-| Maintenance | *autovacuum is behind* | A table has at least 10,000 dead rows, and more than 20 % of its live rows. |
-| Maintenance | *has never been analysed* (information) | A table of at least 10,000 rows has never been analysed: its query plans are guessed. |
-| Maintenance | *transactions since the last freeze* | The database's oldest unfrozen transaction is a billion transactions old — half way to the limit where Postgres stops to protect itself. |
-| Activity | *a transaction has been open for N minutes* | A transaction has been open for an hour or more: vacuum cannot clean what it may still see. |
-| Activity | *queries running for more than 5 minutes* (information) | A query has been running for more than 5 minutes. |
-| Activity | *connections of the N their server allows* | The server's connections reach 80 % of `max_connections`. Said once per server, naming the databases it holds (*liberty, nomajde: 85 connections of the 100 their server allows.*). |
-| Activity | *session(s) of other accounts that the pool's account cannot see* (information) | Postgres hides from the pool's account what the sessions of other accounts are doing: an open transaction or a long query in them is not checked. Granting `pg_read_all_stats` to that account lets the page see them. |
-| Activity | *% of the reads come from memory* (information) | Less than 95 % of the reads are served from memory, over at least 100,000 block reads: the server may lack memory for its data. |
-| Size | *grew by N % in N days* (information) | A database grew by 50 % or more over 30 days — or over the days of history kept, when there are fewer —, from the snapshots. |
-| Jobs | *failed N time(s)* | A job, named by its name, failed at least once in the last 30 days. |
-| Jobs | *scheduled run(s) did not happen* | Scheduled runs were missed in the last 30 days — see [Missed schedules](./jobs/schedules.md#missed). |
-
----
-
-## The snapshot job \{#snapshot\}
-
-The growth comes from the job **Liberty databases snapshot** (`nomaflow-databases-snapshot`, category *Monitoring*). Once a day it keeps, for each database, its size, tables, rows, dead rows and connections — one line per database and day, next to the job history. Run again the same day, it replaces the day's line. It reads only, and keeps 400 days.
-
-| | |
-|---|---|
-| Shipped schedule | Every day at 02:30 (Europe/Paris), active. |
-| Step | One Python step, `snapshot`, stopped after 5 minutes. |
-| Kept | 400 days; older lines are removed by the job itself. |
-
-Its schedule is changed, paused or resumed like any other — see [Schedules](./jobs/schedules.md). Without it, the page still reads every database; only **Growth (up to 30 days)**, **Size, last 90 days** and **Days of history** stay empty.
-
----
-
-## What the page does not do \{#limits\}
-
-- It changes nothing: no vacuum, no analyse, no setting, no session ended. What a finding calls for is done on the Postgres server.
-- It does not schedule any maintenance: Postgres's autovacuum vacuums and analyses each table as it changes, and the page shows whether it keeps up.
-- It does not read the JD Edwards database: that is [Database audit](../nomajde/monitoring/database-audit.md) in Nomajde.
-- It does not show the connection pools of the server process: that is the **Database pools** panel of [the Monitoring page](../monitoring/dashboard.md#pools).
-
----
-
-## Access \{#access\}
-
-Superusers see the page. For another role, the **Liberty databases** entry of the Nomaflow menu gives the page (`page:nomaflow:databases`); the figures are read by a function of Nomaflow, which needs a **Pattern (expert)** rule `plugin:nomaflow.databases:*` under *Beyond the menus* — see [Roles and permissions](../framework/build/secure/roles-and-permissions.md#access).
-
----
-
-## Tips & best practices \{#tips\}
-
-- **Look at the warnings first.** A table where autovacuum is behind, or a transaction left open for hours, slows every screen that reads it long before the disk fills up.
-- **A transaction left open** is often a session left idle in a transaction by a tool or a script: end it on the Postgres server, then check that the dead rows go down at the next vacuum.
-- **See every session.** Postgres shows another account's transaction start only to that account, a superuser or a member of `pg_read_all_stats`: the page says how many sessions it cannot see, and granting `pg_read_all_stats` to the pools' account lets it check every open transaction.
-- **Keep the snapshot job active**: the growth over 30 days needs 30 days of snapshots; until then it is measured over the days kept.
-
----
-
-## Related
-
-- [Overview dashboard](./dashboard.md) — the state of the scheduler.
-- [Shipped jobs](./bundled-jobs.md#shipped-reports) — the monitoring jobs.
-- [Monitoring — overview](../monitoring/overview.md) — the server's own monitoring.
-- [Retention](../monitoring/retention.md) — what the server keeps and how much it takes.
+The platform's databases themselves are on [Liberty Next → Operate → Databases](../monitoring/databases.md).
 
 ---
 
@@ -16702,7 +17187,7 @@ The search and the filters are kept in the browser from one visit to the next. T
 ## Groups and categories \{#groups\}
 
 - **Main jobs** comes first: the jobs tagged `main`, the ones operators run most — the collection of an application, a nightly sync.
-- Then one group per **application**, in alphabetical order: a job belongs to the application its tags or its id name (`nomasx1-collect-all` → Nomasx-1); the others go to **Framework**, last.
+- Then one group per **application**, in alphabetical order: a job belongs to the first application its **Applications** field names — see [Create a job](./create.md#sections) —; a job that names none, to the application its tags or its id name (`nomasx1-collect-all` → Nomasx-1); the others go to **Framework**, last.
 
 Inside each group, the jobs are listed under their **category**, in this order:
 
@@ -16801,7 +17286,7 @@ Only the jobs that changed are rewritten: the other jobs of `jobs.toml` keep the
 | **Description** | Shown on the job's line and on its page. |
 | **Timezone** | Picked in the list of time zones (`Europe/Paris`, `America/New_York`): the time zone of the job's schedules that name none. |
 | **Tags** | Free labels, used by the filter of the Jobs page. |
-| **Applications** | The licensed applications the job belongs to, picked among the connectors or typed: the job is listed, scheduled and run when the licence covers one of them. Empty: always offered. See [What a key covers](../../framework/build/secure/license-key.md#jobs). |
+| **Applications** | The licensed applications the job belongs to, picked among the connectors or typed: the job is listed, scheduled and run when the licence covers one of them, and the Jobs page lists it under the first one. Empty: always offered. See [What a key covers](../../framework/build/secure/license-key.md#jobs). |
 | **Environment** | Shown when a connector runs on several databases: the pool the job works on — see [below](#environment). Blank: *the page's, else the main database*. |
 | **Timeout (seconds)** | A run still going after this is stopped. Blank: 4 hours. |
 | **What the run log holds** | *Problems only*, *The steps and their figures (usual)* or *Everything, with each statement* — the level of the scheduled runs. A run started by hand can ask for more or less in **Run with parameters**. |
@@ -16859,7 +17344,7 @@ The card's bin removes the parameter. Saving writes exactly what was loaded plus
 
 ### Steps
 
-The **+** on a link of the flow inserts a step at that place, among ten kinds said in words — *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message*. A click on a step's card opens it beside the flow: its **Step name**, the fields of its type, and its icons — **Up**, **Down**, **Clone step**, **Delete**. A step can be *Turned off for this install*: it never runs, even when a run or a preset selects every step. **More settings**, folded until one of them is set, holds what every step has: **Runs by default**, **Stopped after (seconds)** and **Environment** — see [Steps → Common fields](../steps.md#common). A long flow continues on the next row, and the zoom (− / % / +) is kept on the device. The fields of each type are on [Steps](../steps.md).
+The **+** on a link of the flow inserts a step at that place, among eleven kinds said in words — *Run an interface*, *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message*. A click on a step's card opens it beside the flow: its **Step name**, the fields of its type, and its icons — **Up**, **Down**, **Clone step**, **Delete**. A step can be *Turned off for this install*: it never runs, even when a run or a preset selects every step. **More settings**, folded until one of them is set, holds what every step has: **Runs by default**, **Stopped after (seconds)** and **Environment** — see [Steps → Common fields](../steps.md#common). A long flow continues on the next row, and the zoom (− / % / +) is kept on the device. The fields of each type are on [Steps](../steps.md).
 
 ---
 
@@ -16938,12 +17423,13 @@ The job editor follows the rule of every editor of Liberty Next — the Settings
 ## Nomaflow — Steps
 Source: https://docs.nomana-it.fr/liberty/nomaflow/steps/
 
-The ten Nomaflow step types — sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — what each one does, its fields and defaults, and what it records in the run.
+The eleven Nomaflow step types — interface, sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — what each one does, its fields and defaults, and what it records in the run.
 
 A **step** is one unit of work in a job. Steps run in order; when one fails, the following ones are recorded as *skipped: earlier step failed*.
 
 | The step… | Type |
 |---|---|
+| runs an interface — a source read, transformed, written to a target | **`interface`** |
 | runs one named query of a SQL connector | **`sql_query`** |
 | copies a whole table from one connector to another | **`sql_copy`** |
 | loads a spreadsheet or a CSV file into a table | **`file_load`** |
@@ -16955,7 +17441,7 @@ A **step** is one unit of work in a job. Steps run in order; when one fails, the
 | renders a saved analysis, a dashboard or a report to an Excel or PDF file | **`report`** |
 | sends a message, with the files of the run attached | **`notify`** |
 
-In the job editor, the **+** on a link of the flow offers the ten types, said in words — *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message* — and inserts the step at that place; a click on a step's card opens its fields beside the flow. The cards and the head of the form show the kind the same way. Every dropdown of a step's form opens with its search box ready: typing filters at once, and a list of *code — description* lines is ordered on the code, a description being found by typing it.
+In the job editor, the **+** on a link of the flow offers the eleven types, said in words — *Run an interface*, *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message* — and inserts the step at that place; a click on a step's card opens its fields beside the flow. The cards and the head of the form show the kind the same way. Every dropdown of a step's form opens with its search box ready: typing filters at once, and a list of *code — description* lines is ordered on the code, a description being found by typing it.
 
 ---
 
@@ -16968,7 +17454,7 @@ In the job editor, the **+** on a link of the flow offers the ten types, said in
 | Field | Default | Notes |
 |---|---|---|
 | `name` | — | Shown in the run detail; unique within the job. |
-| `type` | — | One of the ten types. |
+| `type` | — | One of the eleven types. |
 | **Runs by default** — `enabled` | `true` | Unticked, the step is skipped (recorded as *skipped: disabled*) unless the person who starts the job ticks it in the **Run with parameters** window. |
 | **Stopped after (seconds)** — `timeout_seconds` | `3600` | The step is cancelled after this time. Blank: one hour. |
 | **Environment** — `pool` | the connector's own | The environment (database or server) the step works on, when its connector runs on several — see [Multi-pool connectors](../framework/connectors.md#multi-pool). Left blank — on a *Run a function*, *Produce a report*, *Run a query* or *Copy a table* step: the environment of the run — the schedule's or the job's **Environment**, else the pool picked on the page the job was started from —, when the connector runs on it; otherwise the connector's main database — see [Create a job](./jobs/create.md#environment). |
@@ -17265,6 +17751,18 @@ Writes the result of a named **read** query to a file in the run's work area —
 | **Also copy to this folder (optional)** | A server folder where a copy is written as well, created if missing: `/data/out/${params.period}`. |
 
 The rows are read from the database as they come, up to the connector's row limit — the log says when the export was capped. The header row carries the columns' labels; hidden columns are left out. The run detail offers the file under the step, and the retention of the work area applies to it — not to the copy in the other folder.
+
+---
+
+## Interface — `interface` \{#interface\}
+
+Runs an **interface** made in **Liberty Next → Build → Interfaces**: a source read from one database, its rows transformed, written to a table of another — see [Interfaces](../framework/interfaces.md). A job that brings several tables runs one step per interface, in order, on its schedules.
+
+| Field (editor) | Notes |
+|---|---|
+| **Interface** — `interface` | Required. The interface run, picked in a list that shows each one's name, its source database and its target table: *Customers to the warehouse — jde_prod → dwh.customers*. |
+
+The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written. An interface deleted from the page fails the step that names it.
 
 ---
 
@@ -17855,7 +18353,7 @@ Each job is a thin wrapper over a Python callable shipped in the **`nomasx1`** p
 | **Audit trail** | LogMiner-driven change capture from the audit-source DB. | [Audit-trail jobs](#audit-trail) |
 | **Maintenance** | Materialised-view refresh, cross reference, data dictionary, configuration versions purge. | [Maintenance jobs](#maintenance) |
 
-Each shipped job has a **name** and a **category**, under which the Jobs page lists it — see [The shipped jobs](#shipped). Their shipped schedules are **switched off**, but for two housekeeping ones: the operator switches a schedule on in **Schedule a job** — or runs the job on demand — once the install is wired.
+Each shipped job has a **name** and a **category**, under which the Jobs page lists it — see [The shipped jobs](#shipped). Their shipped schedules are **switched off**, but for one housekeeping job, the purge of old configuration versions: the operator switches a schedule on in **Schedule a job** — or runs the job on demand — once the install is wired.
 
 ---
 
@@ -17892,7 +18390,6 @@ The jobs as the Jobs page lists them, by category. A shipped schedule carries th
 | Monitoring | Watch the instances | `nomajde-instances-watch` | Nomajde | every 15 minutes, off |
 | Monitoring | Platform snapshot | `nomajde-platform-snapshot` | Nomajde | every hour, off |
 | Monitoring | Platform reading (kept answers) | [`nomajde-platform-reading`](#nomajde-platform-reading) | Nomajde | every day at 06:00, off |
-| Monitoring | Liberty databases snapshot | `nomaflow-databases-snapshot` | Nomaflow | every day at 02:30, **on** |
 
 ### Tools, installation and demonstration \{#shipped-tools\}
 
@@ -17916,7 +18413,10 @@ The jobs as the Jobs page lists them, by category. A shipped schedule carries th
 
 The names are given in English and French; the Jobs page shows them in the reader's language. The menu entries that start a job carry the job's name.
 
-On a licensed installation, the Jobs page also lists *Licence usage report* (`liberty-usage-report`, every night at 04:17, **on**) under **Framework**: the framework adds it itself, it is not part of the applications' `jobs.toml` — see [Usage report](../framework/build/secure/license-key.md#usage-report).
+Two jobs are the framework's own, not part of the applications' `jobs.toml`: the framework adds them itself, under **Framework**.
+
+- *Databases snapshot* (`liberty-databases-snapshot`, category *Monitoring*, every night at 02:40, **on**), on every installation: once a day, it keeps the size, tables, rows, dead rows and connections of each PostgreSQL database of the pools — the growth shown on [Databases](../monitoring/databases.md). Reading only; 400 days kept.
+- *Licence usage report* (`liberty-usage-report`, every night at 04:17, **on**), on a licensed installation — see [Usage report](../framework/build/secure/license-key.md#usage-report).
 
 ### Withdrawn jobs \{#withdrawn\}
 
@@ -17927,6 +18427,7 @@ An upgrade of the applications removes a shipped job they do not carry, unless t
 | `nomasx1-init-db`, `nomasx1-init-schema-1`, `nomasx1-upgrade-schema-1` | [`deploy-databases`](#deploy-databases) creates the Nomasx-1 schema; the server's upgrade (`./liberty upgrade` — see the [CLI](../references/cli.md)) brings it up to date. |
 | `nomasx1-roles` | The predefined roles, added under **Liberty Next → Administer → Access → Roles → Add a predefined role…** — see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined). |
 | `nomasx1-xref-dump-object-1` | [`nomasx1-xref-object`](#nomasx1-xref) reads one object again. |
+| `nomaflow-databases-snapshot` (*Liberty databases snapshot*) | The framework's own [`liberty-databases-snapshot`](#shipped), which keeps the daily line in the same table. |
 | `nomajde-daily-sync` (*Copy JDE tables to nomajde*) | Nothing: the Nomajde pages read JD Edwards directly. For a table a report or a screen needs in a Liberty database, clone [`nomajde-copy-table`](#nomajde-copy-table). |
 
 ---

@@ -171,7 +171,7 @@ Un pool est une connexion de l'installation, définie dans **Liberty Next → Ad
 | **Un serveur HTTP** | `http://…` ou `https://…` | Les connecteurs API et chacun de leurs environnements — voir [Un serveur HTTP](#pool-http). |
 | **Un annuaire LDAP** | `ldap://…` ou `ldaps://…` | L'étape `ldap_sync` d'une tâche et le code d'une application — voir [Un annuaire LDAP](#pool-ldap). |
 
-La liste indique la cible de chaque pool — `postgresql · hôte:5432 / base`, `http · hôte:8443/api/v2`, `ldap · hôte:636 / dc=example,dc=com` — et l'en-tête regroupe **＋ Ajouter un pool**, **Abandonner**, **Enregistrer** et **Recharger la config**. Un champ d'écran peut proposer les pools sous forme de liste : c'est la règle [`POOL`](./dictionary.md#rules) du dictionnaire.
+La liste indique la cible de chaque pool — `postgresql · hôte:5432 / base`, `http · hôte:8443/api/v2`, `ldap · hôte:636 / dc=example,dc=com` — et l'en-tête regroupe **＋ Ajouter un pool**, **Nouvelle base…** (voir [Une nouvelle base](#new-database)), **Abandonner**, **Enregistrer** et **Recharger la config**. Un champ d'écran peut proposer les pools sous forme de liste : c'est la règle [`POOL`](./dictionary.md#rules) du dictionnaire.
 
 <svg viewBox="0 0 1320 470" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -189,8 +189,10 @@ La liste indique la cible de chaque pool — `postgresql · hôte:5432 / base`, 
   <text x="908.5" y="46.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
   <rect x="783" y="32" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="822.0" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Abandonner</text>
-  <rect x="660" y="32" width="117" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="718.5" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un pool</text>
+  <rect x="663" y="32" width="114" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="720.0" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⛁ Nouvelle base…</text>
+  <rect x="540" y="32" width="117" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="598.5" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un pool</text>
   <line x1="220" y1="66" x2="1100" y2="66" stroke="#1f2937" strokeWidth="1"/>
   <rect x="236" y="80" width="210" height="370" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="244" y="90" width="194" height="36" rx="6" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
@@ -372,11 +374,91 @@ Ce qui lit un annuaire désigne le pool au lieu de porter un serveur et un compt
 
 Le client d'annuaire est une partie facultative du serveur : s'il manque, le test le signale et nomme l'extra `ldap` à installer.
 
+#### Une nouvelle base \{#new-database\}
+
+**Nouvelle base…**, dans l'en-tête de **Liberty Next → Administrer → Pools**, crée sur un serveur PostgreSQL la base d'une application, le compte qui en est propriétaire et, si besoin, un compte en lecture seule, puis ajoute à la page le pool qui y accède.
+
+<svg viewBox="0 0 1200 452" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="ndb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ndb-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ndb-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ndb-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="320" y="20" width="560" height="412" rx="14" fill="url(#ndb-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="340" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Nouvelle base de données</text>
+  <line x1="320" y1="60" x2="880" y2="60" stroke="#1f2937" strokeWidth="1"/>
+  <text x="340" y="80" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">Un compte et la base qu'il possède, créés sur le serveur PostgreSQL d'un pool d'administration (un compte</text>
+  <text x="340" y="93" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">autorisé à créer des rôles et des bases). Le pool qui y accède est ensuite ajouté ici, à enregistrer et tester.</text>
+  <text x="340" y="120" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Créée par le pool</text>
+  <rect x="340" y="126" width="520" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="350" y="141.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">default  ▾</text>
+  <text x="340" y="170" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Nom de la base (et du pool)</text>
+  <rect x="340" y="176" width="520" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="350" y="191.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">crm</text>
+  <text x="340" y="220" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Compte (vide : le nom de la base)</text>
+  <rect x="340" y="226" width="520" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="350" y="241.5" fill="#475569" fontSize="9.5" fontFamily="ui-monospace, monospace">crm</text>
+  <text x="340" y="270" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Mot de passe</text>
+  <rect x="340" y="276" width="520" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="350" y="291.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">Hq7tVm2KxR9bWcN4pZ3e</text>
+  <rect x="340" y="309" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M342.5,314.5 L344.8,316.8 L348.8,312" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="357" y="318" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Aussi un compte en lecture seule (lit toutes les tables, y compris celles créées ensuite)</text>
+  <text x="340" y="342" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Compte en lecture seule</text>
+  <rect x="340" y="348" width="520" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="350" y="363.5" fill="#475569" fontSize="9.5" fontFamily="ui-monospace, monospace">crm_read</text>
+  <line x1="320" y1="384" x2="880" y2="384" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="810" y="396" width="50" height="22" rx="5" fill="url(#ndb-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="835.0" y="410.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Créer</text>
+  <rect x="741" y="396" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="771.5" y="410.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
+  <rect x="20" y="118" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="133" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pool d'administration</text>
+  <text x="30" y="146" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">PostgreSQL, CREATEROLE + CREATEDB</text>
+  <line x1="220" y1="135.0" x2="340" y2="138" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ndb-arrow)"/>
+  <rect x="20" y="180" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="195" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Base = nom du pool</text>
+  <text x="30" y="208" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">minuscules, chiffres, _</text>
+  <line x1="220" y1="197.0" x2="340" y2="188" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ndb-arrow)"/>
+  <rect x="20" y="238" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="253" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Compte propriétaire</text>
+  <text x="30" y="266" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vide : le nom de la base</text>
+  <line x1="220" y1="255.0" x2="340" y2="238" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ndb-arrow)"/>
+  <rect x="980" y="280" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="990" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Mot de passe généré</text>
+  <text x="990" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">20 caractères, modifiable</text>
+  <line x1="980" y1="297.0" x2="860" y2="288" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ndb-arrow)"/>
+  <rect x="20" y="330" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Compte en lecture seule</text>
+  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vide : &lt;base&gt;_read</text>
+  <line x1="220" y1="347.0" x2="340" y2="360" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ndb-arrow)"/>
+  <rect x="980" y="380" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="990" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Créer</text>
+  <text x="990" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">étapes listées, pool ajouté à la page</text>
+  <line x1="980" y1="397.0" x2="850" y2="407" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ndb-arrow)"/>
+</svg>
+
+| Champ | Effet |
+|---|---|
+| **Créée par le pool** | Le pool PostgreSQL enregistré dont le serveur reçoit la base — `default` s'il existe. Son compte doit pouvoir créer des rôles et des bases (`CREATEROLE` et `CREATEDB`), comme celui du pool `default` d'une installation initialisée par `liberty-admin init-db`. Sans aucun pool PostgreSQL, la fenêtre invite à déclarer d'abord le serveur. |
+| **Nom de la base (et du pool)** | La nouvelle base, et le nom du pool ajouté pour elle : minuscules, chiffres et `_`, en commençant par une lettre, 63 caractères au plus. Un nom déjà porté par un pool est refusé. |
+| **Compte (vide : le nom de la base)** | Le compte propriétaire de la base. Ses tables sont créées dans `public`, comme celles des applications. |
+| **Mot de passe** | Prérempli avec un mot de passe de 20 caractères tiré au hasard par le navigateur ; il peut être remplacé. |
+| **Aussi un compte en lecture seule (lit toutes les tables, y compris celles créées ensuite)** | Ajoute un second compte, **Compte en lecture seule** — `<base>_read` s'il reste vide —, avec son propre **Mot de passe**. Ce compte peut se connecter à la base et lire toutes les tables de `public`, y compris celles que le propriétaire créera plus tard : pour un outil de reporting, ou une personne qui ne doit rien modifier. Il doit être distinct du propriétaire. |
+
+**Créer** détaille ce qui a été fait, étape par étape — *account crm: created*, *database crm: created, owned by crm*, *account crm_read: reads every table of crm, those created later too* — et ajoute le pool `crm` à la liste, avec le compte propriétaire dans l'étape **Compte** et le mot de passe chiffré dans son champ. Il reste à **Enregistrer**, puis à **Tester la connexion**, comme pour tout pool.
+
+Rien n'est supprimé : un compte qui existe déjà reçoit le mot de passe saisi, et une base existante est conservée telle quelle. La base est ensuite prête pour l'installation d'une application, pour [une table déclarée dans la configuration](./table-structure.md), ou pour la restauration d'une [sauvegarde](../monitoring/databases.md#backup) avec `pg_restore`.
+
 ### Tables et requêtes à côté de leur liste \{#list-beside\}
 
 Les sections d'un connecteur SQL sont des cartes d'étape avec leur compteur : **Réglages** (son pool), **Tables**, **Requêtes**, **Séquences**, **Lookups**. Choisir une carte affiche son contenu ; **＋ Ajouter des requêtes** (Tables), **＋ Ajouter une requête**, **＋ Ajouter une séquence** ou **＋ Ajouter un lookup** se trouve dans l'en-tête du connecteur.
 
-Ouvrir une table garde la liste à côté : la liste se réduit à une colonne — les quatre requêtes de chaque table sous forme de points — et la table s'ouvre à droite, si bien que passer d'une table à la suivante prend un clic ; de même pour une requête, une séquence, un lookup. Les sections du connecteur et les étapes de la table se replient alors sur une ligne chacune, pour que l'instruction commence haut dans la page. Une table est dessinée par ses étapes — **Général**, puis **Lecture**, **Mise à jour**, **Insertion**, **Suppression** —, chacune indiquant si la requête est *réglée* ou *non réglée*, et en orange *non inscriptible : refusée à l'exécution* quand une requête d'écriture existe sans être autorisée. Ses actions forment une rangée d'icônes à côté de **Ouvrir l'éditeur visuel** (rechercher les usages, renommer, changer le type, déplacer, cloner, supprimer). Les fenêtres **Construire un SELECT / INSERT / UPDATE / DELETE** écrivent la requête à partir des colonnes de la table, avec un aperçu. Voir [Requêtes — vue d'ensemble](./build/queries/overview.md).
+Ouvrir une table garde la liste à côté : la liste se réduit à une colonne — les quatre requêtes de chaque table sous forme de points — et la table s'ouvre à droite, si bien que passer d'une table à la suivante prend un clic ; de même pour une requête, une séquence, un lookup. Les sections du connecteur et les étapes de la table se replient alors sur une ligne chacune, pour que l'instruction commence haut dans la page. Une table est dessinée par ses étapes — **Général**, **Structure**, puis **Lecture**, **Mise à jour**, **Insertion**, **Suppression** —, chaque étape de requête indiquant si la requête est *réglée* ou *non réglée*, et en orange *non inscriptible : refusée à l'exécution* quand une requête d'écriture existe sans être autorisée. Ses actions forment une rangée d'icônes à côté de **Ouvrir l'éditeur visuel** (rechercher les usages, renommer, changer le type, déplacer, cloner, supprimer). Les fenêtres **Construire un SELECT / INSERT / UPDATE / DELETE** écrivent la requête à partir des colonnes de la table, avec un aperçu. Voir [Requêtes — vue d'ensemble](./build/queries/overview.md).
+
+L'étape **Structure** contient les colonnes et les index de la table quand celle-ci appartient à l'application : le framework la crée alors dans la base et la tient à jour — colonne ou index manquant ajouté, texte ou nombre élargi —, à la demande et à chaque `liberty-admin migrate`. La carte de l'étape indique *N colonne(s) · créée et élargie par le framework*, *appartient à nomasx1* pour une table créée par les modèles d'une application, ou *pas celle de l'application* pour une table que le framework ne touche jamais (une table JD Edwards). La même étape permet de charger un tableur ou un fichier CSV dans la table. Voir [Une table déclarée dans la configuration](./table-structure.md).
 
 ## Connecteur SQL \{#sql\}
 

@@ -1,7 +1,7 @@
 ---
 title: Référence de l'API REST
 description: "La carte de l'API REST de Liberty Next par domaine — santé, connexion, connecteurs et données, écrans, tableaux de bord, menus, rapports, notifications, vues enregistrées, tâches Nomaflow, packages de modifications, accès et configuration — avec la règle d'accès de chaque famille. Les formes exactes des requêtes et réponses sont dans les pages OpenAPI intégrées."
-keywords: [Liberty Next, API REST, OpenAPI, endpoints, auth, sql, écrans, tableaux de bord, tâches, changesets, accès, configuration, Socket.IO]
+keywords: [Liberty Next, API REST, OpenAPI, endpoints, auth, sql, écrans, tableaux de bord, tâches, changesets, accès, configuration, bases de données, interfaces, structure de table, Socket.IO]
 ---
 
 # Référence de l'API REST
@@ -58,7 +58,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | Méthode | Chemin | Description |
 |---|---|---|
 | `GET` | `/api/connectors`, `/api/connectors/{connector}` | Les connecteurs et leurs requêtes / endpoints. |
-| `GET` | `/api/sql/{connector}/{query}` | Exécute une requête de lecture ; les paramètres de l'URL s'y lient, avec filtres, pagination et tri. |
+| `GET` | `/api/sql/{connector}/{query}` | Exécute une requête de lecture ; les paramètres de l'URL s'y lient, avec filtres, pagination et tri. Avec `?_stream=1`, les lignes sont renvoyées en NDJSON au fil de l'envoi par la base ; si le client se déconnecte — requête annulée, onglet fermé —, la requête est annulée dans la base. |
 | `POST` | `/api/sql/{connector}/{query}` | Exécute une requête d'écriture avec un corps JSON. |
 | `GET` | `/api/sql/{connector}/_schemas`, `/_schema` | Schémas et tables de la base du connecteur. |
 | `POST` | `/api/sql/{connector}/_import` | Importe des lignes (l'import Excel de la grille). |
@@ -125,6 +125,15 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | Notifications | `POST /admin/notify/test` | Envoie un test par les canaux. |
 | Journal du serveur | `/admin/logs` (`GET`), `/admin/logs/export`, `/admin/logs/download`, `/admin/logs/levels` (`GET` / `POST`) | Rechercher, exporter et télécharger le journal du serveur ; le niveau de chaque module. Voir [Journal du serveur](../monitoring/server-log.md). |
 | Rétention | `/admin/retention` (`GET`), `/admin/retention/{store}/run` (`POST`, `dry_run=true` par défaut) | La politique et la taille de chaque stockage ; aperçu ou purge de l'un d'eux. Voir [Rétention](../monitoring/retention.md). |
+
+### Bases de données, tables et interfaces \{#admin-data\}
+
+| Famille | Chemins | Description |
+|---|---|---|
+| Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`) | Crée, sur le serveur PostgreSQL de `admin_pool`, le compte propriétaire, la base et, en option, un compte en lecture seule → `{steps, pool}` : ce qui a été fait, et le pool qui atteint la nouvelle base (mot de passe chiffré), que l'éditeur ajoute puis enregistre. Cet appel n'enregistre rien. Voir [Connecteurs](../framework/connectors.md). |
+| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`) ; `/admin/config/tables/owned?connector=` (`GET`) | La structure déclarée d'une table : ce que son application changerait (`{statements, refused, kept}`, en lecture seule), son application en une transaction, la lecture d'une table existante sous forme de déclaration, le chargement d'un fichier xlsx / csv (multipart : `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file` ; toutes les lignes ou aucune) ; les tables que l'application propriétaire de la base du connecteur déclare dans ses modèles. Voir [La structure d'une table](../framework/table-structure.md). |
+| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`) ; `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` ou `{interface}`) ; `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=` (`GET`) | Lecture et enregistrement des interfaces ; aperçu des lignes transformées sans écriture, colonnes de la source, exécution d'une interface enregistrée (`{read, written, mode, target, seconds}`, toutes les lignes ou aucune) ; les pools, schémas, tables et colonnes proposés par l'éditeur. Voir [Interfaces](../framework/interfaces.md). |
+| Bases de données | `/admin/databases?history_days=90` (`GET`), `/admin/databases/{pool}/backup` (`GET`), `/admin/databases/{pool}/drop` (`POST` `{confirm}`) | L'analyse des bases PostgreSQL atteintes par les pools ; un `pg_dump` de l'une d'elles (format custom ; `503` si `pg_dump` n'est pas installé à côté du serveur) ; la suppression d'une base, son nom saisi dans `confirm` (`409` pour les bases propres à Liberty). Voir [Bases de données](../monitoring/databases.md). |
 
 ---
 

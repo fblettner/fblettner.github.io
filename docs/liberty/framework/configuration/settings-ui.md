@@ -1,6 +1,6 @@
 ---
 title: The Liberty Next workspace
-description: "The Liberty Next workspace for superusers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied."
+description: "The Liberty Next workspace for superusers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, interfaces, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied."
 keywords: [Liberty Next, workspace, settings, Build, Administer, Operate, Deploy, Document, editors, connectors, screens, app settings, reload config, superuser]
 ---
 
@@ -158,6 +158,7 @@ The menu opens on **Overview** and then follows the order an application is buil
 |---|---|---|---|
 | — | **Overview** | The applications of the installation and the eight steps that build one. | [Overview and Studio](../studio.md#overview) |
 | **Build** | **Studio** | The map of an application — menu, screens, data, services — edited in place. | [Overview and Studio](../studio.md#studio) |
+| | **Interfaces** | A source read from one database, transformed, written to a table of another. | [Interfaces](../interfaces.md) |
 | | **Assistant** | Opens the Screen Assistant. | [Screen Assistant](../build/screen-assistant.md) |
 | **Data** | **Connectors** | Queries, tables, sequences and lookups of SQL connectors; endpoints of API connectors; connector settings. | [Connectors](../connectors.md), [Queries](../build/queries/overview.md), [API endpoints](../build/api-endpoints.md) |
 | | **Dictionary** | Entries, enums, lookups, sequences. | [Dictionary](../dictionary.md) |
@@ -176,6 +177,7 @@ The menu opens on **Overview** and then follows the order an application is buil
 | | **Theme** | Palette, fonts and text size, previewed in dark and in light. | — |
 | **Operate** | **Test results** | How the tests went, run after run. | [Test results](../../monitoring/test-results.md) |
 | | **Monitoring** | The live view of the instance. | [The Monitoring page](../../monitoring/dashboard.md) |
+| | **Databases** | The PostgreSQL databases of the pools: size, growth, autovacuum, connections; backup and drop. | [Databases](../../monitoring/databases.md) |
 | | **Jobs** | The Nomaflow jobs. | [Jobs](../../nomaflow/jobs/catalog.md) |
 | **Deploy** | **Integrity** | The cross-checks of the whole configuration: check, then deliver. | — |
 | | **Package**, **Changes**, **History** | Packages, change packages, configuration history. | [Packages](../build/packages.md), [Change packages](../../nomaflow/change-packages.md), [Configuration history](./config-history.md) |

@@ -71,6 +71,7 @@ For JD Edwards, the ready-made apps cover the common needs: [Nomajde](../nomajde
 |---|---|
 | Jobs on a cron schedule or run by hand, with retries (fixed or exponential wait) and a timeout | [Schedules](../nomaflow/jobs/schedules.md), [Steps](../nomaflow/steps.md#retry) |
 | Steps: SQL query, SQL copy between databases, file load, HTTP call, LDAP sync, Python, call of another job | [Steps](../nomaflow/steps.md) |
+| Interfaces: a table with its joins, or a query, read from one database, transformed column by column and written to a table of another — previewed, run by hand or by a job's *Run an interface* step | [Interfaces](./interfaces.md) |
 | API connectors with Basic, Bearer, API key or OAuth2 authentication | [Connectors](./connectors.md) |
 | Run history per step, live log | [Run history](../nomaflow/runs/history.md) |
 | Notifications on failure, success or a missed schedule — in the app, by e-mail, or through a connector | [Notifications](../nomaflow/notifications.md) |

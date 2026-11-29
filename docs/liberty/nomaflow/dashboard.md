@@ -192,4 +192,4 @@ The page opens on **Last 7 days**; the period control in the bar offers the othe
 
 The detail of a run is in **Operations → Job Runs** — see [Run history](./runs/history.md). The same jobs card can be added to any dashboard — see [Dashboards → Jobs](../framework/dashboards.md#jobs).
 
-The platform's databases themselves are on [Liberty databases](./liberty-databases.md).
+The platform's databases themselves are on [Liberty Next → Operate → Databases](../monitoring/databases.md).

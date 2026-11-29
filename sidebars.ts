@@ -49,8 +49,9 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Build',
-      link: {type: 'generated-index', slug: '/liberty/build', description: 'Liberty Next → Build: the Studio — the map of an application, edited in place — and the Screen Assistant.'},
+      link: {type: 'generated-index', slug: '/liberty/build', description: 'Liberty Next → Build: the Studio — the map of an application, edited in place —, the interfaces and the Screen Assistant.'},
       items: [
+        'liberty/framework/interfaces',
         'liberty/framework/build/screen-assistant',
       ],
     },
@@ -65,6 +66,7 @@ const sidebars: SidebarsConfig = {
           link: {type: 'generated-index', slug: '/liberty/framework/build/queries', description: 'Data → Connectors: pools, SQL and API connectors, and the queries they hold — generated from a table, written by hand, cloned, sequences and lookups, parameters, per-dialect variants.'},
           items: [
             'liberty/framework/connectors',
+            'liberty/framework/table-structure',
             'liberty/framework/build/queries/overview',
             'liberty/framework/build/queries/create-from-database',
             'liberty/framework/build/queries/create-custom',
@@ -197,10 +199,11 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Operate',
-      link: {type: 'generated-index', slug: '/liberty/monitoring', description: 'Liberty Next → Operate: test results, the Monitoring page — live view, server log, AI usage, retention — and the health endpoints. The jobs are in the Nomaflow documentation.'},
+      link: {type: 'generated-index', slug: '/liberty/monitoring', description: 'Liberty Next → Operate: test results, the databases, the Monitoring page — live view, server log, AI usage, retention — and the health endpoints. The jobs are in the Nomaflow documentation.'},
       items: [
         'liberty/monitoring/overview',
         'liberty/monitoring/test-results',
+        'liberty/monitoring/databases',
         'liberty/monitoring/dashboard',
         'liberty/monitoring/server-log',
         'liberty/monitoring/ai-usage',
@@ -252,7 +255,6 @@ const sidebars: SidebarsConfig = {
     'liberty/nomaflow/getting-started',
     'liberty/nomaflow/concepts',
     'liberty/nomaflow/dashboard',
-    'liberty/nomaflow/liberty-databases',
     {
       type: 'category',
       label: 'Jobs',

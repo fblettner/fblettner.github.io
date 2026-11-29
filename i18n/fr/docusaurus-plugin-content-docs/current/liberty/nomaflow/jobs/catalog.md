@@ -160,7 +160,7 @@ La recherche et les filtres sont conservés par le navigateur d'une visite à l'
 ## Groupes et catégories \{#groups\}
 
 - **Tâches principales** vient en tête : les tâches portant l'étiquette `main`, celles que les exploitants lancent le plus souvent — la collecte d'une application, une synchronisation de nuit.
-- Viennent ensuite un groupe par **application**, par ordre alphabétique : une tâche appartient à l'application que nomment ses étiquettes ou son identifiant (`nomasx1-collect-all` → Nomasx-1) ; les autres vont dans **Framework**, en dernier.
+- Viennent ensuite un groupe par **application**, par ordre alphabétique : une tâche appartient à la première application que désigne son champ **Applications** — voir [Créer une tâche](./create.md#sections) — ; sans application désignée, à celle que nomment ses étiquettes ou son identifiant (`nomasx1-collect-all` → Nomasx-1) ; les autres vont dans **Framework**, en dernier.
 
 Dans chaque groupe, les tâches sont rangées sous leur **catégorie**, dans cet ordre :
 

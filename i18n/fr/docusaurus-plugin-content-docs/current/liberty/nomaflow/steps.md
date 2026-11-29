@@ -1,7 +1,7 @@
 ---
 title: Étapes
-description: "Les dix types d'étapes de Nomaflow — sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — ce que fait chacun, ses champs et leurs valeurs par défaut, et ce qu'il enregistre dans l'exécution."
-keywords: [Nomaflow, étapes, sql_query, sql_copy, file_load, python, http, ldap_sync, call_job, chargement de tableur, CSV, replace_partition, Liberty Next]
+description: "Les onze types d'étapes de Nomaflow — interface, sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — ce que fait chacun, ses champs et leurs valeurs par défaut, et ce qu'il enregistre dans l'exécution."
+keywords: [Nomaflow, étapes, interface, sql_query, sql_copy, file_load, python, http, ldap_sync, call_job, chargement de tableur, CSV, replace_partition, Liberty Next]
 ---
 
 # Étapes
@@ -10,6 +10,7 @@ Une **étape** est une unité de travail d'une tâche. Les étapes s'exécutent 
 
 | L'étape… | Type |
 |---|---|
+| exécute une interface — une source lue, transformée, écrite dans une cible | **`interface`** |
 | lance une requête nommée d'un connecteur SQL | **`sql_query`** |
 | copie une table entière d'un connecteur à un autre | **`sql_copy`** |
 | charge un classeur ou un fichier CSV dans une table | **`file_load`** |
@@ -21,7 +22,7 @@ Une **étape** est une unité de travail d'une tâche. Les étapes s'exécutent 
 | produit un fichier Excel ou PDF à partir d'une analyse enregistrée, d'un tableau de bord ou d'un rapport | **`report`** |
 | envoie un message, accompagné des fichiers de l'exécution | **`notify`** |
 
-Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types, exprimés en clair — *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer une autre tâche*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message* — et insère l'étape à cet endroit ; un clic sur la carte d'une étape ouvre ses champs à côté du flux. Les cartes et l'en-tête du formulaire présentent le type de la même façon. Chaque liste déroulante du formulaire d'une étape s'ouvre avec sa recherche prête : la saisie filtre aussitôt, et une liste de lignes *code — description* est triée sur le code, une description se retrouvant en la tapant.
+Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les onze types, exprimés en clair — *Exécuter une interface*, *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer une autre tâche*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message* — et insère l'étape à cet endroit ; un clic sur la carte d'une étape ouvre ses champs à côté du flux. Les cartes et l'en-tête du formulaire présentent le type de la même façon. Chaque liste déroulante du formulaire d'une étape s'ouvre avec sa recherche prête : la saisie filtre aussitôt, et une liste de lignes *code — description* est triée sur le code, une description se retrouvant en la tapant.
 
 ---
 
@@ -120,17 +121,18 @@ Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types,
   <rect x="462" y="336" width="60" height="26" rx="13" fill="rgba(50,215,75,0.10)" stroke="#334155" strokeWidth="1"/>
   <text x="476" y="353" fill="#4ade80" fontSize="9.5" fontFamily="system-ui, sans-serif">⚑</text>
   <text x="490" y="353" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Fin</text>
-  <rect x="387.0" y="363" width="170" height="200" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="399.0" y="382" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copier une table</text>
-  <text x="399.0" y="401" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une requête</text>
-  <text x="399.0" y="420" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une fonction</text>
-  <text x="399.0" y="439" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lire un annuaire</text>
-  <text x="399.0" y="458" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Appeler une adresse</text>
-  <text x="399.0" y="477" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer une autre tâche</text>
-  <text x="399.0" y="496" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Charger un fichier</text>
-  <text x="399.0" y="515" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exporter vers un fichier</text>
-  <text x="399.0" y="534" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produire un rapport</text>
-  <text x="399.0" y="553" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Envoyer un message</text>
+  <rect x="387.0" y="363" width="170" height="219" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="399.0" y="382" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une interface</text>
+  <text x="399.0" y="401" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Copier une table</text>
+  <text x="399.0" y="420" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une requête</text>
+  <text x="399.0" y="439" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une fonction</text>
+  <text x="399.0" y="458" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lire un annuaire</text>
+  <text x="399.0" y="477" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Appeler une adresse</text>
+  <text x="399.0" y="496" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer une autre tâche</text>
+  <text x="399.0" y="515" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Charger un fichier</text>
+  <text x="399.0" y="534" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exporter vers un fichier</text>
+  <text x="399.0" y="553" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produire un rapport</text>
+  <text x="399.0" y="572" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Envoyer un message</text>
   <rect x="584" y="122" width="496" height="660" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="598" y="134" width="99" height="16" rx="4" fill="#4ade80" fillOpacity="0.14" stroke="#4ade80" strokeOpacity="0.5" strokeWidth="1"/>
   <text x="605" y="145.5" fill="#4ade80" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Charger un fichier</text>
@@ -250,7 +252,7 @@ Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types,
   <line x1="200" y1="137.0" x2="400" y2="173" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
   <rect x="20" y="400" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="415" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Le menu +</text>
-  <text x="30" y="428" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les dix types, en clair</text>
+  <text x="30" y="428" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les onze types, en clair</text>
   <line x1="200" y1="417.0" x2="387.0" y2="458" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
   <rect x="20" y="600" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="615" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colonnes de la table</text>
@@ -293,7 +295,7 @@ Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types,
 | Champ | Défaut | Remarques |
 |---|---|---|
 | `name` | — | Affiché dans le détail de l'exécution ; unique dans la tâche. |
-| `type` | — | L'un des dix types. |
+| `type` | — | L'un des onze types. |
 | **Exécutée par défaut** — `enabled` | `true` | Décochée, l'étape est ignorée (enregistrée comme *skipped: disabled*), sauf si la personne qui lance la tâche la coche dans la fenêtre **Exécuter avec des paramètres**. |
 | **Arrêtée après (secondes)** — `timeout_seconds` | `3600` | L'étape est annulée passé ce délai. Vide : une heure. |
 | **Environnement** — `pool` | celui du connecteur | L'environnement (base ou serveur) sur lequel l'étape travaille, quand son connecteur en a plusieurs — voir [Connecteurs multi-pools](../framework/connectors.md#multi-pool). Laissé vide — sur une étape *Exécuter une fonction*, *Produire un rapport*, *Exécuter une requête* ou *Copier une table* : l'environnement de l'exécution — l'**Environnement** de la planification ou de la tâche, sinon le pool choisi sur la page d'où la tâche est lancée —, si le connecteur en dispose ; sinon la base principale du connecteur — voir [Créer une tâche](./jobs/create.md#environment). |
@@ -807,6 +809,18 @@ Planifier la tâche le premier du mois (cron `0 7 1 * *`) — voir [Planificatio
 | **Copier aussi dans ce dossier (optionnel)** | Un dossier du serveur où une copie est également écrite, créé s'il n'existe pas : `/data/out/${params.period}`. |
 
 Les lignes sont lues dans la base au fil de l'eau, dans la limite de lignes du connecteur — le journal indique quand l'export a été plafonné. La ligne d'en-tête porte les libellés des colonnes ; les colonnes masquées sont écartées. Le détail de l'exécution propose le fichier sous l'étape, et la rétention de la zone de travail s'y applique — pas à la copie dans l'autre dossier.
+
+---
+
+## Interface — `interface` \{#interface\}
+
+Exécute une **interface** construite dans **Liberty Next → Construire → Interfaces** : une source lue dans une base, ses lignes transformées, puis écrites dans une table d'une autre base — voir [Interfaces](../framework/interfaces.md). Une tâche qui alimente plusieurs tables enchaîne une étape par interface, dans l'ordre, selon ses planifications.
+
+| Champ (éditeur) | Remarques |
+|---|---|
+| **Interface** — `interface` | Obligatoire. L'interface exécutée, choisie dans une liste qui affiche pour chacune son nom, sa base source et sa table cible : *Clients vers l'entrepôt — jde_prod → dwh.customers*. |
+
+L'interface est relue à chaque exécution : une interface modifiée et enregistrée sur la page Interfaces est celle que prend l'exécution suivante. Elle désigne ses propres bases : l'**Environnement** de l'étape ne les change pas. Toutes ses lignes sont écrites, ou aucune : la première valeur qu'une règle ne peut pas convertir dans le type de sa colonne fait échouer l'étape, avec la ligne source et la colonne en cause. L'étape enregistre le nombre de lignes écrites. Une interface supprimée de la page fait échouer l'étape qui la désigne.
 
 ---
 

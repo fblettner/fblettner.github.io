@@ -1,7 +1,7 @@
 ---
 title: REST API reference
 description: "A map of the Liberty Next REST API by domain — health, sign-in, connectors and data, screens, dashboards, menus, reports, notifications, saved views, Nomaflow jobs, change packages, access and configuration — with the access rule of each family. The exact request and response shapes are in the built-in OpenAPI pages."
-keywords: [Liberty Next, REST API, OpenAPI, endpoints, auth, sql, screens, dashboards, jobs, changesets, access, admin config, Socket.IO]
+keywords: [Liberty Next, REST API, OpenAPI, endpoints, auth, sql, screens, dashboards, jobs, changesets, access, admin config, databases, interfaces, table structure, Socket.IO]
 ---
 
 # REST API reference
@@ -58,7 +58,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/connectors`, `/api/connectors/{connector}` | The connectors and their queries / endpoints. |
-| `GET` | `/api/sql/{connector}/{query}` | Run a read query; query-string parameters bind to it, with filters, paging and sorting. |
+| `GET` | `/api/sql/{connector}/{query}` | Run a read query; query-string parameters bind to it, with filters, paging and sorting. With `?_stream=1` the rows come back as NDJSON as the database sends them; when the client goes away — the request cancelled, the tab closed — the query is cancelled in the database. |
 | `POST` | `/api/sql/{connector}/{query}` | Run a write query with a JSON body. |
 | `GET` | `/api/sql/{connector}/_schemas`, `/_schema` | Schemas and tables of the connector's database. |
 | `POST` | `/api/sql/{connector}/_import` | Import rows (the grid's Excel import). |
@@ -125,6 +125,15 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | Notifications | `POST /admin/notify/test` | Send a test through the channels. |
 | Server log | `/admin/logs` (`GET`), `/admin/logs/export`, `/admin/logs/download`, `/admin/logs/levels` (`GET` / `POST`) | Search, export and download the server log; the level of each module. See [Server log](../monitoring/server-log.md). |
 | Retention | `/admin/retention` (`GET`), `/admin/retention/{store}/run` (`POST`, `dry_run=true` by default) | Every store's policy and size; preview or purge one. See [Retention](../monitoring/retention.md). |
+
+### Databases, tables and interfaces \{#admin-data\}
+
+| Family | Paths | Description |
+|---|---|---|
+| Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`) | Create, on the PostgreSQL server of `admin_pool`, the owner account, the database and an optional read-only account → `{steps, pool}`: what was done, and the pool that reaches the new database (password encrypted), for the editor to add and save. Nothing is saved by this call. See [Connectors](../framework/connectors.md). |
+| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`); `/admin/config/tables/owned?connector=` (`GET`) | A table's declared structure: what applying it would do (`{statements, refused, kept}`, reads only), apply it in one transaction, read an existing table as a declaration, load an xlsx / csv file into it (multipart: `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file`; all rows or none); the tables the application owning the connector's database declares in its models. See [A table's structure](../framework/table-structure.md). |
+| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`); `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` or `{interface}`); `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=` (`GET`) | Read and save the interfaces; preview the transformed rows without writing, list the source's columns, run a saved interface (`{read, written, mode, target, seconds}`, all rows or none); the pools, schemas, tables and columns the editor offers. See [Interfaces](../framework/interfaces.md). |
+| Databases | `/admin/databases?history_days=90` (`GET`), `/admin/databases/{pool}/backup` (`GET`), `/admin/databases/{pool}/drop` (`POST` `{confirm}`) | The analysis of the PostgreSQL databases the pools reach; a `pg_dump` of one (custom format; `503` where `pg_dump` is not installed beside the server); drop one, its name typed in `confirm` (`409` for Liberty's own databases). See [Databases](../monitoring/databases.md). |
 
 ---
 

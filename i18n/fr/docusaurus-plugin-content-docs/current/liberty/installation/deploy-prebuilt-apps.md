@@ -45,6 +45,16 @@ Sur une installation Python, les mêmes étapes tiennent en quelques commandes �
 | `--dry-run` | Affiche le plan de fusion et s'arrête : rien n'est écrit. |
 | `--force-config` | Actualise aussi les entités livrées modifiées localement sans être marquées `override`, et donne aux menus livrés l'ordre du wheel (voir plus bas). |
 
+### La version de Liberty Next requise \{#framework-version\}
+
+Chaque wheel d'applications demande une version minimale de Liberty Next, indiquée dans ses notes de version (*Nécessite liberty-next 7.0.104*). Avant toute écriture, l'installateur la compare à la version de Liberty Next avec laquelle il s'exécute — sous Docker, celle de l'image de l'installation — et s'arrête si celle-ci est plus ancienne : les menus des applications ouvriraient des pages absentes de ce framework. Le message donne les deux versions et la marche à suivre :
+
+```text
+error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
+```
+
+Mettre d'abord le framework à jour — `./liberty upgrade` sous Docker, `liberty-ops upgrade` sur une installation Python —, puis installer les applications. `./liberty upgrade --apps <wheel>` et `liberty-ops upgrade --apps <wheel>` enchaînent les deux dans cet ordre. Sur une installation Python, `liberty-apps install --any-framework` force l'installation : un avertissement remplace alors l'erreur.
+
 ---
 
 ## 3 — Connecter le système source \{#source\}
@@ -131,3 +141,4 @@ Les deux utilisent la même fusion entité par entité : une mise à jour du whe
 | `deploy-databases` échoue avec *permission denied* | Le pool `default` doit utiliser un rôle autorisé à créer des rôles et des bases. Dans l'installation complète, c'est le superutilisateur `liberty` fourni. |
 | Un nouvel écran de l'éditeur n'apparaît pas | Il a été conservé parce qu'il avait été modifié localement : voir la liste affichée en fin d'exécution, ou relancer avec `--force-config`. |
 | L'URL du wheel ne se télécharge pas | Le télécharger d'abord et passer le fichier local. |
+| *liberty-apps … needs liberty-next … or later* | Le framework est plus ancien que ce que demande le wheel : le mettre à jour, puis installer les applications — voir [La version de Liberty Next requise](#framework-version). |

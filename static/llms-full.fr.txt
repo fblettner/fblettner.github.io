@@ -308,6 +308,7 @@ Pour JD Edwards, les applications prêtes à l'emploi couvrent les besoins coura
 |---|---|
 | Tâches planifiées par cron ou lancées à la main, avec nouvelles tentatives (attente fixe ou exponentielle) et délai maximal | [Planifications](../nomaflow/jobs/schedules.md), [Étapes](../nomaflow/steps.md#retry) |
 | Étapes : requête SQL, copie SQL entre bases, chargement de fichier, appel HTTP, synchronisation LDAP, Python, appel d'une autre tâche | [Étapes](../nomaflow/steps.md) |
+| Interfaces : une table et ses jointures, ou une requête, lues dans une base, transformées colonne par colonne et écrites dans une table d'une autre base — avec aperçu, exécution manuelle ou par l'étape *Exécuter une interface* d'une tâche | [Interfaces](./interfaces.md) |
 | Connecteurs API avec authentification Basic, Bearer, clé d'API ou OAuth2 | [Connecteurs](./connectors.md) |
 | Historique par étape, journal en direct | [Historique des exécutions](../nomaflow/runs/history.md) |
 | Notifications en cas d'échec, de succès ou de planification manquée — dans l'application, par e-mail ou par un connecteur | [Notifications](../nomaflow/notifications.md) |
@@ -390,6 +391,7 @@ Nomaflow est le planificateur de tâches intégré à Liberty Next : des tâches
 | Besoin | Avec Nomaflow |
 |---|---|
 | Copier chaque nuit une table d'une base de production vers une base de reporting | Une étape `sql_copy`, planifiée à 02:00. Voir [Synchronisation planifiée](./workflows/scheduled-sync.md). |
+| Alimenter un entrepôt à partir d'une table et de ses jointures, colonnes renommées et codes traduits, en fusion sur des clés | Une étape `interface` qui exécute une [interface](../framework/interfaces.md) construite dans Liberty Next → Construire → Interfaces. Voir [Étapes](./steps.md#interface). |
 | Charger des classeurs mensuels dans une table de faits, en rejouant un mois erroné | Une étape `file_load` en mode `replace_partition`, avec une requête de refus pour les périodes clôturées. Voir [Étapes](./steps.md#file-load). |
 | Traiter les fichiers déposés dans un dossier partagé | `file_load` avec un dossier surveillé : chaque fichier est chargé, puis déplacé dans `done/` ou `failed/`. |
 | Récupérer des données d'une API REST | Une étape `python` qui appelle l'API et écrit par une requête d'un connecteur. Voir [Récupération d'API](./workflows/api-pull.md). |
@@ -3947,6 +3949,16 @@ Sur une installation Python, les mêmes étapes tiennent en quelques commandes �
 | `--dry-run` | Affiche le plan de fusion et s'arrête : rien n'est écrit. |
 | `--force-config` | Actualise aussi les entités livrées modifiées localement sans être marquées `override`, et donne aux menus livrés l'ordre du wheel (voir plus bas). |
 
+### La version de Liberty Next requise \{#framework-version\}
+
+Chaque wheel d'applications demande une version minimale de Liberty Next, indiquée dans ses notes de version (*Nécessite liberty-next 7.0.104*). Avant toute écriture, l'installateur la compare à la version de Liberty Next avec laquelle il s'exécute — sous Docker, celle de l'image de l'installation — et s'arrête si celle-ci est plus ancienne : les menus des applications ouvriraient des pages absentes de ce framework. Le message donne les deux versions et la marche à suivre :
+
+```text
+error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
+```
+
+Mettre d'abord le framework à jour — `./liberty upgrade` sous Docker, `liberty-ops upgrade` sur une installation Python —, puis installer les applications. `./liberty upgrade --apps <wheel>` et `liberty-ops upgrade --apps <wheel>` enchaînent les deux dans cet ordre. Sur une installation Python, `liberty-apps install --any-framework` force l'installation : un avertissement remplace alors l'erreur.
+
 ---
 
 ## 3 — Connecter le système source \{#source\}
@@ -4033,6 +4045,7 @@ Les deux utilisent la même fusion entité par entité : une mise à jour du whe
 | `deploy-databases` échoue avec *permission denied* | Le pool `default` doit utiliser un rôle autorisé à créer des rôles et des bases. Dans l'installation complète, c'est le superutilisateur `liberty` fourni. |
 | Un nouvel écran de l'éditeur n'apparaît pas | Il a été conservé parce qu'il avait été modifié localement : voir la liste affichée en fin d'exécution, ou relancer avec `--force-config`. |
 | L'URL du wheel ne se télécharge pas | Le télécharger d'abord et passer le fichier local. |
+| *liberty-apps … needs liberty-next … or later* | Le framework est plus ancien que ce que demande le wheel : le mettre à jour, puis installer les applications — voir [La version de Liberty Next requise](#framework-version). |
 
 ---
 
@@ -4579,6 +4592,8 @@ L'interruption de service dure le temps de redémarrer le conteneur, en généra
 
 Framework et applications sont mis à jour en une seule exécution. Pour actualiser seulement les applications, sans nouvelle image du framework : `./liberty apps <wheel>`.
 
+Un wheel qui demande une version de Liberty Next plus récente que celle sur laquelle il est installé est refusé avant toute écriture. Avec `./liberty upgrade --apps`, le wheel est installé après la nouvelle image du framework, et c'est cette image qui sert de comparaison — voir [La version de Liberty Next requise](./deploy-prebuilt-apps.md#framework-version).
+
 Ce qui appartient à l'installation reste inchangé, `--force-config` compris : les pools, la **Database** et les **Other databases** d'un connecteur SQL (une par environnement), le serveur et les environnements d'un connecteur API. Voir [Applications sous licence](./deploy-prebuilt-apps.md).
 
 ---
@@ -4622,6 +4637,11 @@ Le framework crée et complète ses propres tables au démarrage. Les bases des 
 - `./liberty status`, `./liberty doctor` et le journal du serveur au démarrage signalent celles en attente ;
 - `./liberty migrate --dry-run` les liste, `./liberty migrate` les applique ;
 - avec `LIBERTY_AUTO_MIGRATE=1` dans `.env`, le serveur les applique lui-même au démarrage.
+
+Une exécution ne se limite pas aux migrations en attente :
+
+- **Elle répare le schéma d'une application.** Même sans migration en attente, la mise à jour de chaque application s'exécute : une table déclarée dans ses modèles et absente de la base est créée, une colonne manquante est ajoutée. Sur une base déjà à jour, rien ne change et le résultat indique *up-to-date*.
+- **Elle applique les tables déclarées.** Une table dont la structure est déclarée dans un connecteur (son étape *Structure*) est créée, ou complétée de ce qui lui manque, sur chaque base du connecteur ; une modification qui ferait perdre des données est refusée et signalée. Voir [La structure d'une table](../framework/table-structure.md). `--dry-run` compte une telle table parmi les changements en attente.
 
 Chaque exécution est enregistrée dans **Liberty Next → Déployer → Historique → Upgrades**. Pour une base dont la version enregistrée est en avance sur ses tables réelles, `liberty-admin migrate --app nomasx1 --stamp <révision>` enregistre la version sans rien exécuter, puis applique ce qui reste — voir [CLI](../references/cli.md#migrate).
 
@@ -5351,7 +5371,7 @@ Le seul code écrit est du SQL.
 ## L'espace Liberty Next
 Source: https://docs.nomana-it.fr/fr/liberty/framework/configuration/settings-ui/
 
-L'espace Liberty Next réservé aux superutilisateurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement.
+L'espace Liberty Next réservé aux superutilisateurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, interfaces, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement.
 
 Les pages propres au framework — les éditeurs de la configuration, l'administration de l'installation, son exploitation, son déploiement et sa documentation — forment un espace à part entière, **Liberty Next**, proposé aux superutilisateurs dans le sélecteur d'applications, après les applications. Les menus des applications gardent ainsi leur place pour les utilisateurs finaux.
 
@@ -5378,6 +5398,7 @@ Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une applic
 |---|---|---|---|
 | — | **Vue d'ensemble** | Les applications de l'installation et les huit étapes de construction d'une application. | [Vue d'ensemble et Studio](../studio.md#overview) |
 | **Construire** | **Studio** | La carte d'une application — menu, écrans, données, services —, modifiée sur place. | [Vue d'ensemble et Studio](../studio.md#studio) |
+| | **Interfaces** | Une source lue dans une base, transformée, écrite dans une table d'une autre base. | [Interfaces](../interfaces.md) |
 | | **Assistant** | Ouvre l'Assistant de création d'écran. | [Assistant de création d'écran](../build/screen-assistant.md) |
 | **Données** | **Connecteurs** | Requêtes, tables, séquences et lookups des connecteurs SQL ; points d'accès des connecteurs API ; réglages des connecteurs. | [Connecteurs](../connectors.md), [Requêtes](../build/queries/overview.md), [Points d'accès d'API](../build/api-endpoints.md) |
 | | **Dictionnaire** | Entrées, énumérations, lookups, séquences. | [Dictionnaire](../dictionary.md) |
@@ -5396,6 +5417,7 @@ Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une applic
 | | **Thème** | Palette, police et taille du texte, avec un aperçu en sombre et en clair. | — |
 | **Exploiter** | **Résultats des tests** | Le bilan des tests, exécution après exécution. | [Résultats des tests](../../monitoring/test-results.md) |
 | | **Surveillance** | La vue en direct de l'instance. | [La page Surveillance](../../monitoring/dashboard.md) |
+| | **Bases de données** | Les bases PostgreSQL des pools : taille, croissance, autovacuum, connexions ; sauvegarde et suppression. | [Bases de données](../../monitoring/databases.md) |
 | | **Tâches** | Les tâches Nomaflow. | [Tâches](../../nomaflow/jobs/catalog.md) |
 | **Déployer** | **Intégrité** | Les contrôles croisés de toute la configuration : vérifier, puis livrer. | — |
 | | **Paquet**, **Modifications**, **Historique** | Les paquets, les paquets de modifications, l'historique de la configuration. | [Paquets](../build/packages.md), [Paquets de modifications](../../nomaflow/change-packages.md), [Historique de la configuration](./config-history.md) |
@@ -5568,6 +5590,198 @@ Un enregistrement refusé dans l'un de ces éditeurs le laisse ouvert au-dessus 
 
 ---
 
+## Liberty Next — Interfaces
+Source: https://docs.nomana-it.fr/fr/liberty/framework/interfaces/
+
+Liberty Next → Construire → Interfaces, le petit ETL du framework : lire une source dans une base — une table et ses jointures, ou une requête libre —, transformer chaque colonne par une règle ou la reprendre telle quelle, puis l'écrire dans une table d'une autre base, en ajout, en remplacement, en fusion sur des clés ou en recréation ; aperçu sans écriture, exécution immédiate ou planifiée dans une tâche Nomaflow.
+
+Une **interface** fait passer des données d'une base à une autre. Elle lit une **source** — une table et ses jointures, ou une requête libre — dans un pool, **transforme** chaque colonne par une règle ou la reprend telle quelle, puis écrit les lignes dans une table **cible**, sur le même pool ou sur un autre. Elle se construit sur une seule page, sous la forme de son flux ; un aperçu la vérifie sans rien écrire, elle s'exécute depuis la page ou dans une tâche Nomaflow planifiée.
+
+Accès : **Liberty Next → Construire → Interfaces**, réservé aux superutilisateurs.
+
+---
+
+## Vue d'ensemble
+
+---
+
+## La liste des interfaces \{#list\}
+
+La colonne de gauche présente les interfaces par nom, chacune avec ce qu'elle lit et ce qu'elle écrit — `crm.CONTACTS → dwh.contacts` ; une source écrite sous forme de requête affiche `query` à la place de sa table. Un clic ouvre l'interface à droite.
+
+| Bouton | Effet |
+|---|---|
+| **Nouvelle interface** | Demande son nom — *ce qu'elle amène où* — et ajoute une interface qui lit et écrit le pool `default`, à compléter. Son identifiant est tiré du nom : minuscules, lettres, chiffres et `_`. |
+| **Abandonner** | Revient aux interfaces telles qu'enregistrées. |
+| **Enregistrer** | Enregistre toutes les interfaces. Une interface incomplète bloque l'enregistrement : elle est sélectionnée et la page indique *… n'est pas complète : voyez ce qui lui manque ci-dessous*. |
+| 🗑 (à côté de **Exécuter maintenant**) | Supprime l'interface, après confirmation : *Une étape de tâche qui l'exécute échouera*. La suppression est enregistrée avec **Enregistrer**. |
+
+*modifications non enregistrées* s'affiche à côté des boutons tant qu'un changement reste à enregistrer ; quitter la page demande alors confirmation.
+
+Au-dessus du flux, **Nom** et **Description** disent ce que l'interface amène où. **Aperçu** et **Exécuter maintenant** restent grisés tant qu'il manque quelque chose : un bandeau jaune sous le flux le précise — *Choisissez la base source*, *Nommez la table source, ou donnez la requête*, *Une jointure demande sa table, son nom court et sa condition*, *Choisissez la base et la table cibles*, *Une fusion nomme ses clés*, *Une ligne de correspondance nomme sa colonne cible*, *Une colonne cible est reprise deux fois*.
+
+---
+
+## Le flux \{#flow\}
+
+L'interface se lit de gauche à droite : **Source**, avec en dessous un cadre par table jointe → **Transformation** → **Cible**. Chaque cadre résume sa partie — la table, le pool et le filtre de la source ; le type, la table, le nom court et la condition d'une jointure ; le nombre de colonnes et de règles (ou *Une simple copie*) ; la table, le pool et le mode d'écriture de la cible. Un clic sur un cadre ouvre ses réglages sous le flux.
+
+---
+
+## La source \{#source\}
+
+| Champ | Contenu |
+|---|---|
+| **Base (pool)** | Le pool lu. La liste reprend les pools de bases de données — ni les serveurs HTTP ni les annuaires —, chacun avec son type de base. |
+| **Lire** | *Une table et ses jointures*, ou *Une requête à moi*. |
+
+### Une table et ses jointures \{#source-table\}
+
+| Champ | Contenu |
+|---|---|
+| **Schéma**, **Table** | La table lue — voir [Choisir une table](#table-picker). Son nom court est `t`. |
+| **Colonnes lues** | Vide : toutes les colonnes. Sinon les colonnes, séparées par des virgules, préfixées par le nom court de leur table et renommées avec `AS` au besoin : `t.ABAN8, t.ABALPH, j1.ALCTY1 AS CITY`. |
+| **Lignes lues (une condition)** | Une condition `WHERE` : `t.ABAT1 IN ('C','V')`. |
+
+**Joindre une table** ajoute une jointure et l'ouvre. Une jointure comporte :
+
+| Champ | Contenu |
+|---|---|
+| **Schéma**, **Table** | La table jointe. |
+| **Nom court** | Son nom dans les colonnes, la condition et les autres jointures — `j1`, `j2`… par défaut. |
+| **Jointure** | *Lignes trouvées des deux côtés* (jointure interne) ou *Toutes les lignes de la première* (jointure externe gauche). |
+| **Jointe sur** | La condition : `j1.ALAN8 = t.ABAN8` ; plusieurs conditions s'écrivent avec `AND`. |
+
+**Retirer la jointure** la supprime.
+
+### Une requête libre \{#source-query\}
+
+**La requête (un SELECT)** fournit les lignes : tout `SELECT` accepté par la base, pour une source qu'une table et ses jointures ne décrivent pas — une union, un agrégat, une sous-requête. Les noms de colonnes sont ceux que portent les lignes.
+
+### Choisir une table \{#table-picker\}
+
+Une table se choisit dans deux listes, les mêmes pour la source, une jointure et la cible :
+
+- **Schéma** propose d'abord les schémas du pool — chaque `#SCHEMA.<CLÉ>#` défini par le pool, avec à côté le schéma qu'il désigne —, puis les autres schémas de la base. Un pool qui n'en définit aucun part de *Celui du compte* : le schéma de la connexion. Un pool qui en définit demande d'abord le schéma.
+- **Table** présente les tables et les vues de ce schéma, triées, avec ce qu'un connecteur du pool en dit — son libellé et sa description, sous *Décrite par un connecteur*. Un nom peut toujours être saisi.
+
+Choisi sous la forme `#SCHEMA.DTA#`, le schéma est celui que le pool désigne au moment de l'exécution : une interface sur JD Edwards lit le schéma de l'environnement visé par son pool, comme une requête, et la même interface sert en production comme en test. Les jetons sont reconnus dans les noms de tables, dans **Lignes lues** et dans la requête. Un jeton que le pool ne définit pas arrête l'exécution, avec son nom — voir [Jetons de schéma et de DB link](./connectors.md#schema-and-db-link-tokens).
+
+Dès que la source est complète — sa base et sa table, ou sa requête —, ses colonnes sont lues, sans aucune ligne, et proposées dans la correspondance.
+
+---
+
+## La transformation \{#transform\}
+
+**Sans correspondance, une simple copie.** Sans aucune ligne de correspondance, les colonnes communes à la source et à la cible sont copiées telles quelles ; le cadre indique *Une simple copie*.
+
+**Avec une correspondance.** Chaque ligne désigne une colonne cible, la colonne source qu'elle prend et ce qui lui est appliqué :
+
+| Colonne | Contenu |
+|---|---|
+| **Colonne cible** | Une colonne de la table cible, choisie dans la liste ou saisie — une table créée à la première exécution reprend les noms donnés ici. |
+| **Colonne source** | Une colonne de la source, telle que la portent les lignes. Vide pour une règle qui n'en a pas besoin : *Une valeur fixe*, *Colonnes jointes*. |
+| **Règle** | Le traitement appliqué à la valeur — voir [plus bas](#rules). |
+| **Ses réglages** | Les champs que demande la règle. |
+| **Type (à la création)** | Le type de la colonne quand l'interface crée la table cible : *Texte* (par défaut), *Nombre entier*, *Grand nombre entier*, *Nombre décimal*, *Date*, *Date et heure*, *Oui / non*. Une table existante garde ses propres types. |
+
+Sous les lignes : **Correspondance automatique**, **Ajouter une colonne** et **Revenir à une simple copie**, qui retire toutes les lignes.
+
+### Correspondance automatique \{#auto-map\}
+
+**Correspondance automatique** écrit une ligne par colonne de la table cible, dans l'ordre de la table, et lui associe la colonne source de même nom, sans tenir compte de la casse. Une ligne déjà présente est conservée telle quelle — sa source complétée si elle n'en avait pas —, et les lignes qui désignent une autre colonne restent à la suite. Tant que la table cible n'existe pas, elle ajoute plutôt une ligne par colonne source. Le bouton devient actif dès que les colonnes de la source ou de la cible sont connues.
+
+### Les règles \{#rules\}
+
+| Règle | Ses réglages | Résultat |
+|---|---|---|
+| *Telle quelle* | — | La valeur lue, inchangée. |
+| *Sans les espaces* | — | Le texte sans les espaces de début et de fin. |
+| *En majuscules*, *En minuscules* | — | Le texte en majuscules ou en minuscules. |
+| *Une valeur fixe* | valeur | La même valeur sur chaque ligne, quelle que soit la source. |
+| *Une valeur si vide* | valeur | La valeur lue, ou celle-ci quand elle est vide ou blanche. |
+| *Colonnes jointes* | colonnes, séparées par des virgules ; séparateur | Les valeurs de ces colonnes source, chacune sans ses espaces, mises bout à bout avec le séparateur : `ABALPH, ALCTY1` avec ` - `. |
+| *Une partie du texte* | à partir du caractère (1…) ; longueur | Le texte à partir de ce caractère — `1` pour le premier —, sur cette longueur (vide : jusqu'à la fin). |
+| *Remplacer un texte* | texte remplacé ; remplacé par | Chaque occurrence remplacée. |
+| *Valeurs transposées* | `C=client; V=fournisseur` ; sinon | La valeur lue, sans ses espaces, recherchée dans la liste ; absente : la valeur *sinon*, ou la valeur telle quelle si *sinon* est vide. |
+| *Date JD Edwards* | — | Une date julienne JD Edwards (`CYYDDD` : `126032` → 01/02/2026) convertie en date ; `0` ou vide donne une date vide. |
+| *Décimales implicites / divisée* | décimales (JD Edwards) ; ou divisée par | Un montant stocké sans sa virgule : `12345` avec `2` décimales → `123,45`. Sans décimales, la valeur divisée par le nombre indiqué. |
+| *Un nombre lu d'un texte* | séparateur décimal (`.`, `,` ou `auto`) | Un nombre écrit en texte. `.` ou `,` désigne le séparateur décimal, l'autre caractère servant de séparateur de milliers ; `auto` (par défaut) retient le dernier des deux quand les deux sont présents. |
+| *Une date lue d'un texte* | format (`%d/%m/%Y`) | Une date écrite en texte, dans ce format — `%Y-%m-%d` par défaut ; un format avec heures, minutes ou secondes donne une date et heure. |
+
+### Écriture des valeurs \{#values\}
+
+Chaque valeur est écrite sous la forme qu'accepte sa colonne. Un texte destiné à une colonne texte est conservé exactement tel que lu — espaces de tête compris, comme dans les codes cadrés à droite de JD Edwards ; toute autre valeur est convertie dans le type de la colonne : un nombre destiné à une colonne texte est écrit sous forme de texte, un texte destiné à une colonne numérique sous forme de nombre. Une valeur impossible à convertir arrête l'exécution, avec la ligne source et la colonne en cause — *rien n'a été écrit*.
+
+---
+
+## La cible \{#target\}
+
+| Champ | Contenu |
+|---|---|
+| **Base (pool)** | Le pool écrit. |
+| **Schéma**, **Table** | La table écrite — voir [Choisir une table](#table-picker). **Nouvelle…** nomme une table absente de la base (lettres, chiffres et `_`, en commençant par une lettre ; le nom de la table source est proposé) : elle est créée à la première exécution. |
+| **Écrite** | Le mode d'écriture des lignes — voir [plus bas](#modes). |
+| **Clés (fusion)** | Les colonnes qui identifient une ligne, pour *Fusionnée sur des clés* : à choisir parmi les colonnes cibles de la correspondance ou, pour une simple copie, parmi les colonnes communes à la source et à la cible. |
+| **Créer la table à partir de la correspondance quand elle n'existe pas** | Cochée : une table cible absente est créée à la première exécution. Cochée d'office au choix d'une table. |
+
+Sous les champs, une ligne rappelle les colonnes de la table — ou indique *Cette table n'est pas encore dans la base cible*.
+
+### Les modes d'écriture \{#modes\}
+
+| Écrite | Effet d'une exécution |
+|---|---|
+| *Ajoutée à la table* | Ajoute les lignes lues à celles déjà présentes. |
+| *En remplaçant ses lignes* | Vide la table, puis la remplit. |
+| *Fusionnée sur des clés* | Remplace les lignes qui ont les mêmes clés qu'une ligne lue, et ajoute les autres. |
+| *Supprimée et recréée* | Supprime la table, la recrée à partir de la correspondance — ou des types des lignes lues —, puis la remplit. |
+
+L'écriture se fait en **une seule transaction** : toutes les lignes sont écrites, ou aucune. *Supprimée et recréée* fait exception : la suppression vient en premier, si bien qu'une exécution qui échoue ensuite laisse la table vide — un bandeau jaune le signale à la place de la case de création. Ce mode convient à une table propre à l'interface : une table de Liberty, ou une table qu'une application déclare dans ses modèles — Nomasx-1, Nomajde —, n'est jamais supprimée, et l'exécution est refusée avec le nom de son propriétaire.
+
+### Table créée par l'interface \{#created\}
+
+Une table cible absente est créée à la première exécution quand la case de création est cochée — et toujours avec *Supprimée et recréée*. Ses colonnes sont les colonnes cibles de la correspondance, avec leur **Type (à la création)** ; pour une simple copie, les colonnes de la source. Une colonne sans type prend celui que suggèrent les lignes lues — nombre, date, date et heure, oui / non —, sinon texte. Avec *Fusionnée sur des clés*, les clés deviennent la clé de la table. Sans la case, une table absente arrête l'exécution.
+
+---
+
+## Aperçu et exécution \{#preview-run\}
+
+**Aperçu** transforme les 20 premières lignes de la source — l'interface telle qu'elle est à l'écran, enregistrée ou non — sans rien écrire. Il affiche le `SELECT` envoyé à la base source, jetons de schéma remplacés, puis les lignes telles qu'elles seraient écrites, sous *Les 20 premières lignes, transformées — rien n'est écrit* ; si la table cible n'existe pas encore, une ligne précise qu'elle sera créée à la première exécution.
+
+**Exécuter maintenant** exécute l'interface enregistrée : une interface modifiée demande d'abord à être enregistrée. Une confirmation rappelle l'opération — *Remplacer toutes les lignes de dwh.customers par celles de la source ? Toutes ou aucune.* —, puis la page donne le bilan : *12480 ligne(s) lue(s), 12480 écrite(s) en 3.4 s.* Les lignes sont lues et écrites par lots, dans la même transaction.
+
+---
+
+## Planification \{#schedule\}
+
+Une tâche Nomaflow exécute des interfaces avec l'étape **Exécuter une interface** : une étape par interface, dans l'ordre des étapes, selon les planifications de la tâche. L'étape relit l'interface à chaque exécution : une interface modifiée et enregistrée ici est celle que prend l'exécution suivante — voir [Étapes → Interface](../nomaflow/steps.md#interface).
+
+En arrière-plan, les interfaces sont enregistrées dans `interfaces.toml`, dans la configuration ; chaque **Enregistrer** réécrit le fichier et conserve la version précédente dans l'[historique de la configuration](./configuration/config-history.md).
+
+---
+
+## Accès \{#access\}
+
+La page, l'aperçu et l'exécution sont réservés aux superutilisateurs. En planification, une interface s'exécute comme étape d'une tâche Nomaflow, soumise aux droits propres aux tâches — voir [Administration](../nomaflow/administration.md#permissions).
+
+---
+
+## Conseils & bonnes pratiques \{#tips\}
+
+- Lancer un aperçu avant la première exécution : le SQL envoyé et les lignes transformées révèlent une jointure ou une règle erronée avant toute écriture.
+- Sur JD Edwards, choisir le schéma sous la forme d'un jeton `#SCHEMA.<CLÉ>#` : la même interface lit alors la production ou le test, selon son pool.
+- Préférer *Fusionnée sur des clés* pour une table que d'autres alimentent aussi, *En remplaçant ses lignes* pour une copie que l'interface est seule à remplir, et réserver *Supprimée et recréée* à une table de travail dont les colonnes suivent la correspondance.
+- Une interface est l'outil de la plateforme pour faire entrer, sortir et circuler les données entre ses bases — pas un produit ETL : pas d'exécution en parallèle, pas de recherche dans une autre base depuis une règle, pas de capture des changements. Pour copier une table entière telle quelle avec les conversions JD Edwards, l'étape [Copier une table](../nomaflow/steps.md#sql-copy) est plus simple.
+
+---
+
+## Voir aussi
+
+- [Étapes → Interface](../nomaflow/steps.md#interface) · [Créer une tâche](../nomaflow/jobs/create.md)
+- [Connecteurs → Jetons de schéma et de DB link](./connectors.md#schema-and-db-link-tokens) · [Vue d'ensemble et Studio](./studio.md)
+
+---
+
 ## Liberty Next — Assistant de création d'écran
 Source: https://docs.nomana-it.fr/fr/liberty/framework/build/screen-assistant/
 
@@ -5733,7 +5947,7 @@ Un pool est une connexion de l'installation, définie dans **Liberty Next → Ad
 | **Un serveur HTTP** | `http://…` ou `https://…` | Les connecteurs API et chacun de leurs environnements — voir [Un serveur HTTP](#pool-http). |
 | **Un annuaire LDAP** | `ldap://…` ou `ldaps://…` | L'étape `ldap_sync` d'une tâche et le code d'une application — voir [Un annuaire LDAP](#pool-ldap). |
 
-La liste indique la cible de chaque pool — `postgresql · hôte:5432 / base`, `http · hôte:8443/api/v2`, `ldap · hôte:636 / dc=example,dc=com` — et l'en-tête regroupe **＋ Ajouter un pool**, **Abandonner**, **Enregistrer** et **Recharger la config**. Un champ d'écran peut proposer les pools sous forme de liste : c'est la règle [`POOL`](./dictionary.md#rules) du dictionnaire.
+La liste indique la cible de chaque pool — `postgresql · hôte:5432 / base`, `http · hôte:8443/api/v2`, `ldap · hôte:636 / dc=example,dc=com` — et l'en-tête regroupe **＋ Ajouter un pool**, **Nouvelle base…** (voir [Une nouvelle base](#new-database)), **Abandonner**, **Enregistrer** et **Recharger la config**. Un champ d'écran peut proposer les pools sous forme de liste : c'est la règle [`POOL`](./dictionary.md#rules) du dictionnaire.
 
 #### Un pool, étape par étape \{#pool-stages\}
 
@@ -5809,11 +6023,29 @@ Ce qui lit un annuaire désigne le pool au lieu de porter un serveur et un compt
 
 Le client d'annuaire est une partie facultative du serveur : s'il manque, le test le signale et nomme l'extra `ldap` à installer.
 
+#### Une nouvelle base \{#new-database\}
+
+**Nouvelle base…**, dans l'en-tête de **Liberty Next → Administrer → Pools**, crée sur un serveur PostgreSQL la base d'une application, le compte qui en est propriétaire et, si besoin, un compte en lecture seule, puis ajoute à la page le pool qui y accède.
+
+| Champ | Effet |
+|---|---|
+| **Créée par le pool** | Le pool PostgreSQL enregistré dont le serveur reçoit la base — `default` s'il existe. Son compte doit pouvoir créer des rôles et des bases (`CREATEROLE` et `CREATEDB`), comme celui du pool `default` d'une installation initialisée par `liberty-admin init-db`. Sans aucun pool PostgreSQL, la fenêtre invite à déclarer d'abord le serveur. |
+| **Nom de la base (et du pool)** | La nouvelle base, et le nom du pool ajouté pour elle : minuscules, chiffres et `_`, en commençant par une lettre, 63 caractères au plus. Un nom déjà porté par un pool est refusé. |
+| **Compte (vide : le nom de la base)** | Le compte propriétaire de la base. Ses tables sont créées dans `public`, comme celles des applications. |
+| **Mot de passe** | Prérempli avec un mot de passe de 20 caractères tiré au hasard par le navigateur ; il peut être remplacé. |
+| **Aussi un compte en lecture seule (lit toutes les tables, y compris celles créées ensuite)** | Ajoute un second compte, **Compte en lecture seule** — `<base>_read` s'il reste vide —, avec son propre **Mot de passe**. Ce compte peut se connecter à la base et lire toutes les tables de `public`, y compris celles que le propriétaire créera plus tard : pour un outil de reporting, ou une personne qui ne doit rien modifier. Il doit être distinct du propriétaire. |
+
+**Créer** détaille ce qui a été fait, étape par étape — *account crm: created*, *database crm: created, owned by crm*, *account crm_read: reads every table of crm, those created later too* — et ajoute le pool `crm` à la liste, avec le compte propriétaire dans l'étape **Compte** et le mot de passe chiffré dans son champ. Il reste à **Enregistrer**, puis à **Tester la connexion**, comme pour tout pool.
+
+Rien n'est supprimé : un compte qui existe déjà reçoit le mot de passe saisi, et une base existante est conservée telle quelle. La base est ensuite prête pour l'installation d'une application, pour [une table déclarée dans la configuration](./table-structure.md), ou pour la restauration d'une [sauvegarde](../monitoring/databases.md#backup) avec `pg_restore`.
+
 ### Tables et requêtes à côté de leur liste \{#list-beside\}
 
 Les sections d'un connecteur SQL sont des cartes d'étape avec leur compteur : **Réglages** (son pool), **Tables**, **Requêtes**, **Séquences**, **Lookups**. Choisir une carte affiche son contenu ; **＋ Ajouter des requêtes** (Tables), **＋ Ajouter une requête**, **＋ Ajouter une séquence** ou **＋ Ajouter un lookup** se trouve dans l'en-tête du connecteur.
 
-Ouvrir une table garde la liste à côté : la liste se réduit à une colonne — les quatre requêtes de chaque table sous forme de points — et la table s'ouvre à droite, si bien que passer d'une table à la suivante prend un clic ; de même pour une requête, une séquence, un lookup. Les sections du connecteur et les étapes de la table se replient alors sur une ligne chacune, pour que l'instruction commence haut dans la page. Une table est dessinée par ses étapes — **Général**, puis **Lecture**, **Mise à jour**, **Insertion**, **Suppression** —, chacune indiquant si la requête est *réglée* ou *non réglée*, et en orange *non inscriptible : refusée à l'exécution* quand une requête d'écriture existe sans être autorisée. Ses actions forment une rangée d'icônes à côté de **Ouvrir l'éditeur visuel** (rechercher les usages, renommer, changer le type, déplacer, cloner, supprimer). Les fenêtres **Construire un SELECT / INSERT / UPDATE / DELETE** écrivent la requête à partir des colonnes de la table, avec un aperçu. Voir [Requêtes — vue d'ensemble](./build/queries/overview.md).
+Ouvrir une table garde la liste à côté : la liste se réduit à une colonne — les quatre requêtes de chaque table sous forme de points — et la table s'ouvre à droite, si bien que passer d'une table à la suivante prend un clic ; de même pour une requête, une séquence, un lookup. Les sections du connecteur et les étapes de la table se replient alors sur une ligne chacune, pour que l'instruction commence haut dans la page. Une table est dessinée par ses étapes — **Général**, **Structure**, puis **Lecture**, **Mise à jour**, **Insertion**, **Suppression** —, chaque étape de requête indiquant si la requête est *réglée* ou *non réglée*, et en orange *non inscriptible : refusée à l'exécution* quand une requête d'écriture existe sans être autorisée. Ses actions forment une rangée d'icônes à côté de **Ouvrir l'éditeur visuel** (rechercher les usages, renommer, changer le type, déplacer, cloner, supprimer). Les fenêtres **Construire un SELECT / INSERT / UPDATE / DELETE** écrivent la requête à partir des colonnes de la table, avec un aperçu. Voir [Requêtes — vue d'ensemble](./build/queries/overview.md).
+
+L'étape **Structure** contient les colonnes et les index de la table quand celle-ci appartient à l'application : le framework la crée alors dans la base et la tient à jour — colonne ou index manquant ajouté, texte ou nombre élargi —, à la demande et à chaque `liberty-admin migrate`. La carte de l'étape indique *N colonne(s) · créée et élargie par le framework*, *appartient à nomasx1* pour une table créée par les modèles d'une application, ou *pas celle de l'application* pour une table que le framework ne touche jamais (une table JD Edwards). La même étape permet de charger un tableur ou un fichier CSV dans la table. Voir [Une table déclarée dans la configuration](./table-structure.md).
 
 ## Connecteur SQL \{#sql\}
 
@@ -6042,6 +6274,196 @@ Connecteurs et pools sont enregistrés dans `connectors.toml`, dans le dossier d
 - [Dictionnaire](./dictionary.md) — libellés, formats et listes de valeurs des colonnes.
 - [Liaison de paramètres](./build/queries/parameter-binding.md) — paramètres, sources intégrées et jetons.
 - [Écrans](./build/screens/overview.md) — grilles et dialogues sur les requêtes.
+
+---
+
+## Liberty Next — La structure d'une table
+Source: https://docs.nomana-it.fr/fr/liberty/framework/table-structure/
+
+Liberty Next → Données → Connecteurs → une table → Structure : les colonnes et les index d'une table qui appartient à l'application, déclarés dans la configuration — comparés à la base, créés ou complétés sans perte de données, lus depuis une table existante, chargés depuis un tableur ou un fichier CSV — et les tables qu'une application installée crée elle-même, affichées en lecture seule.
+
+Une table d'un connecteur SQL peut porter sa **structure** — ses colonnes et ses index — quand elle appartient à l'application : une table de paramètres, de référentiel ou de résultats qu'aucun autre système ne crée. Le framework crée alors la table dans la base et la tient à jour : colonne ou index manquant ajouté, texte ou nombre élargi, à la demande depuis l'étape **Structure** de la table et à chaque `liberty-admin migrate`. Rien n'est jamais supprimé, rétréci ou retypé de lui-même. Une table sans structure — une table JD Edwards, la table d'un autre système — n'est jamais modifiée.
+
+Accès : **Liberty Next → Données → Connecteurs** → un connecteur SQL → **Tables** → une table → l'étape **Structure**, entre **Général** et **Lecture**.
+
+---
+
+## Vue d'ensemble
+
+---
+
+## Trois sortes de tables \{#kinds\}
+
+La carte de l'étape indique la sorte de table, et l'étape affiche ce qui lui correspond :
+
+| La carte indique | La table | L'étape affiche |
+|---|---|---|
+| *pas celle de l'application* | Ne déclare aucune structure : le framework ne la crée ni ne la modifie jamais (une table JD Edwards, la table d'un autre système). | Une courte explication, **Déclarer sa structure** et **La lire dans la base**. |
+| *N colonne(s) · créée et élargie par le framework* | Déclare sa structure. | L'éditeur des colonnes et des index, les boutons qui la comparent à la base et l'appliquent, et **Charger un fichier**. |
+| *N colonne(s) · appartient à nomasx1* | Appartient à une application installée, qui la crée et la modifie à chacune de ses mises à jour. | Ses colonnes et ses index, en lecture seule — voir [Les tables d'une application](#owned). |
+
+---
+
+## Déclarer une structure \{#declare\}
+
+Deux points de départ :
+
+- **Déclarer sa structure** commence par une colonne, `id`, de type **Grand nombre entier**, qui sert de clé.
+- **La lire dans la base** remplit la structure à partir de la table déjà présente dans la base — ses colonnes, leurs types et tailles, la clé, les index. C'est la méthode habituelle pour une table créée à la main ou par un script, dont le framework doit prendre en charge la structure.
+
+Au-dessus des colonnes, deux champs :
+
+| Champ | Effet |
+|---|---|
+| **Son nom dans la base (vide : le nom de la table)** | Le nom de la table dans la base, quand il diffère de son nom dans le connecteur. |
+| **Schéma (vide : celui de la connexion)** | Le schéma de la base qui contient la table. Vide, le schéma de travail du compte du pool. |
+
+La structure est enregistrée avec le connecteur par **Enregistrer**, sur la page des connecteurs. La déclarer, la modifier ou l'oublier ne change rien dans la base : seuls [Appliquer à la base](#apply) et le prochain `liberty-admin migrate` le font.
+
+### Colonnes \{#columns\}
+
+| Colonne | Effet |
+|---|---|
+| **Nom** | Le nom de la colonne dans la base : lettres, chiffres et `_`, en commençant par une lettre. |
+| **Type** | **Texte**, **Nombre entier**, **Grand nombre entier**, **Nombre décimal**, **Date**, **Date et heure**, **Oui / non**, **Texte long** — traduit dans le type propre à chaque base. |
+| **Taille / chiffres** | Pour un **Texte** : le nombre maximal de caractères, 255 si le champ est vide (4 000 au plus). Pour un **Nombre décimal** : le nombre total de chiffres (38 au plus) ; vide, autant que la base le permet. |
+| **Décimales** | Pour un **Nombre décimal** : les chiffres après la virgule. |
+| **Clé** | La colonne fait partie de la clé primaire. Une colonne de clé est toujours obligatoire. Aucune numérotation automatique : la valeur d'une clé vient des données ou d'une séquence, comme l'attendent les écrans. |
+| **Obligatoire** | La colonne ne peut pas rester vide. |
+| **Valeur par défaut** | La valeur écrite quand une ligne n'en donne pas — un nombre en chiffres, un texte tel quel. |
+| **Élément du dictionnaire** | L'entrée du [dictionnaire](./dictionary.md) qui donne son libellé et son format à la colonne dans les écrans. |
+
+Les flèches montent ou descendent une colonne ; la corbeille la retire de la structure — pas de la base. **Ajouter une colonne** ajoute une colonne **Texte** à la fin.
+
+### Index \{#indexes\}
+
+Chaque index a un **Nom** (proposé sous la forme `<table>_ix1`, `<table>_ix2`…), ses **Colonnes, séparées par des virgules**, dans l'ordre, et **Unique** quand deux lignes ne peuvent pas partager les mêmes valeurs. **Ajouter un index** en ajoute un.
+
+### Contrôles \{#checks\}
+
+Un bandeau signale ce qui empêche de comparer ou d'appliquer la structure ; les boutons restent désactivés jusqu'à la correction :
+
+| Message | Cause |
+|---|---|
+| *Déclarez au moins une colonne.* | La structure ne contient aucune colonne. |
+| *Colonne X : lettres, chiffres et _ seulement.* | Un nom de colonne est vide ou contient un autre caractère. |
+| *La colonne X est déclarée deux fois.* | Deux colonnes portent le même nom (sans tenir compte de la casse). |
+| *Index X : donnez-lui un nom et des colonnes de la table.* | Un index n'a pas de nom, pas de colonne, ou cite une colonne absente de la structure. |
+
+---
+
+## Comparer et appliquer \{#apply\}
+
+| Bouton | Effet |
+|---|---|
+| **Voir les changements** | Compare la structure, telle qu'elle est sur la page — enregistrée ou non —, avec la table de la base du connecteur, et affiche les instructions qui l'y amèneraient. Lecture seule. |
+| **Appliquer à la base** | Affiche les mêmes instructions dans une confirmation ; une fois confirmées, les exécute dans une seule transaction — toutes ou aucune. |
+
+La réponse est un bandeau, suivi des instructions :
+
+- *customers est telle que déclarée : rien à faire.*
+- *customers n'existe pas : 3 instruction(s) la créent.* — la table avec sa clé, puis ses index.
+- *2 instruction(s) amènent customers à ce qui est déclaré.*
+- *customers : 2 instruction(s) appliquée(s).*
+
+Les instructions sont écrites dans le dialecte de la base du connecteur — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… Sous SQLite, qui n'impose pas la taille d'une colonne, rien n'est élargi.
+
+L'étape travaille sur le pool propre au connecteur. Pour un [connecteur sur plusieurs bases](./connectors.md#multi-pool), les autres bases reçoivent la structure au prochain `liberty-admin migrate`, qui l'applique sur chacune.
+
+### Ce qui est fait \{#done\}
+
+| Dans la structure | Dans la base |
+|---|---|
+| Une table absente de la base | Créée, avec sa clé et ses index. |
+| Une colonne absente de la table | Ajoutée. Une colonne obligatoire demande aussi une **Valeur par défaut** : une table qui contient déjà des lignes la refuserait. |
+| Un **Texte** de plus grande taille | Élargi. |
+| Un **Nombre décimal** avec plus de chiffres | Élargi. |
+| Une colonne décochée **Obligatoire** | Rendue facultative. |
+| Un index absent de la table | Créé. |
+
+### Ce qui est refusé \{#refused\}
+
+Un changement qui pourrait perdre des données, ou échouer sur les lignes existantes, n'est pas effectué. Le bandeau le cite avec sa raison, et le reste est appliqué :
+
+| Changement | Raison affichée |
+|---|---|
+| Une colonne rétrécie — moins de caractères ou moins de chiffres | *a column is not narrowed* / *a number is not narrowed* |
+| Une colonne d'un autre type | *a type is not changed* — sauf une colonne **Nombre entier** de la base déclarée en **Grand nombre entier** ou en **Nombre décimal**, acceptée telle quelle. |
+| Une colonne facultative dans la base, déclarée **Obligatoire** | *made required by hand once every row has a value* |
+| Une nouvelle colonne **Obligatoire** sans **Valeur par défaut** | *a new column that may not be empty needs a default* |
+| Une autre clé primaire | *a key is not changed* |
+
+Une colonne présente dans la base et absente de la structure est conservée, et signalée : *Conservées, non déclarées : legacy_code.* Ces changements se font à la main sur la base ; **La lire dans la base** réaligne ensuite la structure.
+
+---
+
+## Écrire les instructions \{#statements\}
+
+**Écrire les instructions** rédige les quatre requêtes de la table — **Lecture**, **Mise à jour**, **Insertion**, **Suppression** — à partir de ses colonnes, selon les conventions des écrans : paramètres en majuscules (`:NAME`) et ligne retrouvée par la valeur d'origine de sa clé (`:CUSTOMER_ID_ORIGINAL`). Les requêtes d'écriture sont marquées inscriptibles. Une table sans clé ne reçoit que la **Lecture**. Si la table a déjà des requêtes, une confirmation cite celles qui seront remplacées.
+
+---
+
+## Oublier la structure \{#forget\}
+
+**Oublier la structure** retire la déclaration du connecteur, après confirmation. La table reste telle quelle dans la base ; le framework ne la crée ni ne la modifie.
+
+---
+
+## Charger un fichier \{#load\}
+
+**Charger un fichier**, en bas de l'étape, remplit la table à partir d'un tableur (`.xlsx`, `.xlsm`) ou d'un fichier délimité (`.csv`, `.txt`, `.tsv`) — valeurs de référence, paramètres initiaux :
+
+- la première ligne nomme les colonnes ; chaque colonne du fichier va dans la colonne de même nom de la table, ses valeurs converties au type de la colonne ;
+- toutes les lignes entrent, ou aucune : la première ligne illisible arrête le chargement et est citée — *customers.csv, line 42: … — nothing was loaded* ;
+- **Vider la table d'abord** supprime les lignes de la table avant le chargement, dans la même transaction ;
+- la table doit exister dans la base — appliquer d'abord sa structure ; un fichier de plus de 200 000 lignes est refusé.
+
+La réponse indique les lignes chargées et les colonnes remplies : *1 240 ligne(s) chargée(s) (customer_id, name, country).* Pour un fichier qui revient chaque jour ou chaque mois, l'outil adapté est une tâche Nomaflow avec une [étape `file_load`](../nomaflow/steps.md#file-load) : rejets conservés, partitions, dossier surveillé.
+
+---
+
+## Les tables d'une application \{#owned\}
+
+Une application installée — Nomasx-1, Nomajde — crée et modifie ses propres tables à chacune de ses mises à jour. Sur un connecteur qui accède à la base d'une telle application, une table qu'elle possède affiche, dans son étape **Structure**, les colonnes que l'application lui donne — **Nom**, **Type**, **Clé**, **Obligatoire** — et ses index, en lecture seule, sous le bandeau *L'application nomasx1 possède cette table…*. Pour changer une telle table, il faut changer l'application : une structure déclarée par-dessus entrerait en concurrence avec ses mises à jour.
+
+**Écrire les instructions** et **Charger un fichier** restent disponibles sur ces tables.
+
+---
+
+## À chaque mise à jour \{#migrate\}
+
+`liberty-admin migrate` — exécuté par chaque mise à jour, `./liberty upgrade` comme `liberty-ops upgrade` — applique chaque table déclarée sur chaque base de son connecteur, comme le fait **Appliquer à la base** : les tables manquantes sont créées, ce qui leur manque est ajouté, les changements refusés sont listés. `--dry-run` recense les tables qui changeraient, sans les modifier. Une table en erreur n'arrête pas les autres. Quand la commande est limitée à une application (`--app`), les tables déclarées sont laissées de côté. Voir [Migrations de schéma](../installation/upgrading.md#migrations) et la [CLI](../references/cli.md#migrate).
+
+---
+
+## Sous le capot \{#under-the-hood\}
+
+La structure est enregistrée avec la table dans `connectors.toml`, sous la clé `structure` de la table. L'étape Structure est le moyen de la modifier.
+
+---
+
+## Accès \{#access\}
+
+La page des connecteurs fait partie de l'espace Liberty Next : elle est réservée aux superutilisateurs. Le serveur le vérifie à chaque appel — aperçu, application, lecture, chargement.
+
+---
+
+## Conseils & bonnes pratiques \{#tips\}
+
+- **Partir de la base** : pour une table qui existe déjà, **La lire dans la base** donne les colonnes et la clé exactes ; il ne reste qu'à ajuster.
+- **Voir les changements avant d'appliquer**, sur chaque environnement : une table peut différer d'une base à l'autre.
+- **Donner une valeur par défaut à une colonne obligatoire** quand la table contient déjà des lignes — ou l'ajouter facultative, la remplir, puis la rendre obligatoire à la main.
+- **Renseigner l'élément du dictionnaire** de chaque colonne : les écrans affichent alors son libellé et son format sans autre réglage.
+- **Charger les valeurs de référence avec Charger un fichier** une fois ; pour un fichier récurrent, passer par une tâche Nomaflow.
+
+---
+
+## Voir aussi
+
+- [Connecteurs](./connectors.md#list-beside) — les étapes et les requêtes d'une table.
+- [Une nouvelle base](./connectors.md#new-database) — la base dans laquelle les tables sont créées.
+- [Dictionnaire](./dictionary.md) — les libellés et les formats des colonnes.
+- [Mise à jour](../installation/upgrading.md#migrations) — ce qu'applique `liberty-admin migrate`.
 
 ---
 
@@ -7648,6 +8070,16 @@ Les réglages d'un écran, regroupés par finalité, sous les libellés du conce
 ## Mode lecture seule
 
 Cocher **Read only** sur un écran (une case à cocher de l'étape *Ce qu'il est*) pour rendre toute la vue non modifiable. Le titre du dialogue commence alors par **Consulter** au lieu de **Modifier** (*Consulter · Clients*) ; le réglage masque les boutons *Enregistrer*, *Supprimer* et *Dupliquer* du dialogue, les boutons *Ajouter* et *Supprimer la sélection* de la grille, l'édition de cellule en ligne, le collage et l'import Excel — dans les éditeurs de tables imbriquées aussi. C'est plus fort que *No new record* (qui ne bloque que les insertions) : c'est le bon réglage pour un écran de référence ou d'audit qui ne doit jamais être modifié depuis l'interface. Les permissions côté serveur s'appliquent en plus, indépendamment.
+
+---
+
+## Arrêter une lecture longue \{#stop-read\}
+
+Les lignes d'un écran arrivent dans la grille au fur et à mesure que la base les envoie. Pendant la lecture, le bouton **Exécuter** affiche *Exécution… N lignes*, et un bouton **Arrêter** apparaît à côté. **Arrêter** met fin à la lecture : la base interrompt la requête, les lignes déjà reçues restent dans la grille et un message le signale — *Arrêtée par vous après N lignes : la requête a été annulée dans la base.* **Exécuter** relance la lecture depuis le début.
+
+Quitter la lecture arrête aussi la requête dans la base : fermer l'onglet, changer de page ou relancer l'écran pendant une lecture. Le serveur constate en moins d'une seconde que plus personne n'attend les lignes et annule l'instruction, au lieu de la laisser s'exécuter jusqu'au bout.
+
+**Arrêter** n'est proposé que pour une requête de lecture.
 
 ---
 
@@ -14589,7 +15021,7 @@ Surveiller un serveur Liberty Next en fonctionnement : la page Surveillance pour
 |---|---|---|
 | **La page Surveillance** | Ce qui se passe maintenant : utilisateurs connectés, verrous d'enregistrement, pools de base, runtime, journal en direct. | Les superutilisateurs, depuis **Liberty Next → Exploiter → Surveillance**. Voir [La page Surveillance](./dashboard.md). |
 | **Journal du serveur**, **Usage de l'IA** et **Rétention** | Toutes les lignes écrites par le serveur, avec recherche ; qui utilise l'assistant IA, avec ses jetons et ses appels d'outils ; ce que le serveur conserve et la place occupée. | Les superutilisateurs, dans les trois autres vues de la page Surveillance. Voir [Journal du serveur](./server-log.md), [Usage de l'IA](./ai-usage.md) et [Rétention](./retention.md). |
-| **Bases de Liberty** | Taille, croissance, vacuum et connexions des bases PostgreSQL de la plateforme. | Les superutilisateurs, depuis **Nomaflow → Bases de Liberty**. Voir [Bases de Liberty](../nomaflow/liberty-databases.md). |
+| **Bases de données** | Taille, croissance, vacuum et connexions des bases PostgreSQL des pools ; sauvegarde ou suppression de chacune. | Les superutilisateurs, depuis **Liberty Next → Exploiter → Bases de données**. Voir [Bases de données](./databases.md). |
 | **Points de santé** | `/health` (le processus fonctionne), `/ready` (la base du framework répond), `/info` (version et compteurs). | Répartiteurs de charge, contrôles de santé des conteneurs, sondes externes. Voir [Points de santé](./health-endpoints.md). |
 | **`./liberty status` / `doctor`** | Versions, santé, migrations en attente, problèmes de configuration. | Les administrateurs sur le serveur. Voir [Exploitation](../installation/operations.md). |
 
@@ -14602,7 +15034,7 @@ Surveiller un serveur Liberty Next en fonctionnement : la page Surveillance pour
 | Les utilisateurs trouvent l'application lente | **Database pools** : toutes les connexions *In use*, ou *Overflow* supérieur à 0. |
 | Une erreur sur un écran | Le [journal du serveur](./server-log.md), en cherchant l'identifiant de requête donné par le message de l'utilisateur. |
 | Le disque se remplit | La [rétention](./retention.md) : la taille de chaque stockage, puis **Aperçu** et **Purger**. |
-| La base grossit ou ralentit | [Bases de Liberty](../nomaflow/liberty-databases.md#findings) : autovacuum en retard, transaction restée ouverte. |
+| La base grossit ou ralentit | [Bases de données](./databases.md#findings) : autovacuum en retard, transaction restée ouverte. |
 | Un enregistrement ne peut pas être sauvegardé | **Record locks** : quelqu'un d'autre l'a peut-être ouvert. |
 | Le serveur semble bloqué | `/ready`, puis `./liberty status`. |
 | Une tâche planifiée ne s'est pas exécutée | L'[historique des exécutions](../nomaflow/runs/history.md) Nomaflow — une exécution **MISSED** l'enregistre. |
@@ -14672,6 +15104,187 @@ Chaque suite a son bloc : son libellé, son nom et son connecteur, puis *quand �
 
 - [Tests](../framework/build/tests.md) — écrire et jouer les cas.
 - [La page Surveillance](./dashboard.md) — la vue en direct de l'instance.
+
+---
+
+## Liberty Next — Bases de données
+Source: https://docs.nomana-it.fr/fr/liberty/monitoring/databases/
+
+Liberty Next → Exploiter → Bases de données : chaque base PostgreSQL désignée par les pools, lue dans les statistiques de PostgreSQL — taille et croissance, plus grosses tables, lignes mortes, dernier vacuum et dernière analyse, connexions, lectures servies par la mémoire — avec les constats en tête et les tâches des 30 derniers jours ; une sauvegarde pg_dump et une suppression protégée pour chaque base ; la tâche de relevé quotidien qui conserve la croissance.
+
+**Liberty Next → Exploiter → Bases de données** présente les bases PostgreSQL désignées par les pools de l'installation, telles que PostgreSQL les voit au moment de la lecture : la base `liberty` du framework, qui contient l'historique des tâches, les bases des applications comme `nomasx1` et `nomajde`, et toute autre base PostgreSQL atteinte par un pool (`crm`, `dwh`…). Ce que désignent les chiffres vient en premier — autovacuum arrêté ou en retard, table jamais analysée, transaction restée ouverte, connexions proches de la limite, base qui grossit vite —, puis la taille et la croissance de chaque base, ses plus grosses tables et les tâches des 30 derniers jours.
+
+Les chiffres sont seulement lus. PostgreSQL fait lui-même le vacuum et l'analyse de chaque table (autovacuum) ; rien n'est donc planifié pour le faire : la page montre s'il suit. Deux boutons agissent sur la base de chaque ligne : **Sauvegarder** en télécharge une copie, **Supprimer** la retire de son serveur.
+
+---
+
+## Vue d'ensemble
+
+---
+
+## Les bases lues \{#databases\}
+
+La page reprend chaque base PostgreSQL désignée par les pools de l'installation — ceux de **Liberty Next → Administrer → Pools** (voir [Pools](../framework/connectors.md#pools)). Une base n'apparaît qu'une fois : les pools qui y mènent sont regroupés dans la colonne **Pools**, et le premier d'entre eux qui répond sert à la lire — c'est aussi par lui que passent **Sauvegarder** et **Supprimer**. Les pools d'un autre moteur de base de données, les serveurs HTTP et les annuaires LDAP sont écartés.
+
+Une base illisible est signalée dans les constats, avec ses pools et l'erreur ; les autres sont lues malgré tout.
+
+Chaque chiffre est celui de PostgreSQL au moment de la lecture. **Relire**, en haut à droite, les relit.
+
+---
+
+## Les trois onglets \{#tabs\}
+
+| Onglet | Contenu |
+|---|---|
+| **Vue d'ensemble** — les bases, leur taille et leur croissance | Les chiffres clés, les constats sur les bases et une ligne par base. |
+| **Tables** — les plus grosses tables, vacuum et analyse | Les constats sur le vacuum et l'analyse, et les plus grosses tables de chaque base. |
+| **Tâches** — les exécutions des 30 derniers jours | Les constats sur les tâches, les exécutions par état et les tâches en échec, sous leur nom. |
+
+La carte de chaque onglet compte ses alertes (*N à revoir*). La page retient, dans le navigateur, le dernier onglet ouvert.
+
+### Vue d'ensemble \{#overview\}
+
+Les chiffres clés :
+
+| Chiffre | Valeur |
+|---|---|
+| **Bases** | Les bases lues sur celles qui sont listées — en orange si l'une n'a pas pu être lue. |
+| **Au total** | La taille cumulée des bases lues. |
+| **Tables** | Leur nombre de tables. |
+| **Connexions (serveur)** | Les connexions ouvertes sur le serveur PostgreSQL, rapportées à son `max_connections` — en orange à partir de 80 %. |
+| **Jours d'historique** | Les jours conservés par la [tâche de relevé](#snapshot) sur les 90 derniers jours. |
+
+Puis une ligne par base :
+
+| Colonne | Contenu |
+|---|---|
+| **Base**, **Pools** | Le nom de la base et les pools qui y mènent. |
+| **Taille** | Sa taille actuelle. |
+| **Croissance (jusqu'à 30 jours)** | Sa taille actuelle comparée au premier relevé des 30 derniers jours — en orange à partir de +50 %. Tant que l'historique couvre moins de 30 jours, le plus ancien relevé sert de référence et la cellule précise sur combien de jours (*en 12 jours*). Un tiret faute de relevé antérieur à aujourd'hui. |
+| **Taille, 90 derniers jours** | Une courbe tracée à partir des relevés ; *pas encore d'instantané* tant que la tâche n'a pas été exécutée deux fois. |
+| **Lignes mortes** | Les lignes supprimées ou modifiées que le vacuum n'a pas encore nettoyées, toutes tables confondues. |
+| **Connexions** | Les connexions ouvertes sur cette base. |
+| **Lu en mémoire** | La part des blocs lus trouvés dans la mémoire de PostgreSQL. |
+| **Version** | La version de PostgreSQL du serveur. |
+| **Sauvegarder**, **Supprimer** | La [sauvegarde de la base](#backup) et sa [suppression](#drop). **Supprimer** n'est pas proposé sur les bases propres à Liberty. |
+
+### Tables \{#tables\}
+
+Un bloc par base, avec en titre sa taille et son nombre de tables, liste ses 15 plus grosses tables (index compris) : **Table** (précédée de son schéma s'il n'est pas `public`), **Taille**, **Lignes**, **Lignes mortes** (en orange quand autovacuum est en retard sur la table), **Modifiées depuis** — les lignes modifiées depuis la dernière analyse —, **Dernier vacuum** et **Dernière analyse**, en retenant le plus récent du manuel et de l'automatique.
+
+### Tâches \{#jobs\}
+
+Les exécutions des tâches Nomaflow sur les 30 derniers jours : un chiffre par état d'exécution (*réussies*, *en échec*, *manquées*…), puis les tâches en échec, sous leur nom, de la plus touchée à la moins touchée, avec leurs exécutions en échec sur leur total. Le détail de chaque exécution se trouve dans **Exploitation → Exécutions** — voir [Historique des exécutions](../nomaflow/runs/history.md).
+
+---
+
+## Sauvegarder une base \{#backup\}
+
+**Sauvegarder**, sur la ligne d'une base, télécharge une copie de la base produite par `pg_dump` au format *custom* — celui que lit `pg_restore` —, dans un fichier nommé `<base>-<date>-<heure>.dump`. La copie passe par le pool qui a lu la base, avec le compte de ce pool : ce compte doit pouvoir lire toutes ses tables. Pendant la sauvegarde, le bouton affiche *sauvegarde…* et les boutons **Sauvegarder** des autres lignes attendent la fin.
+
+`pg_dump` doit être installé à côté du serveur, dans la version majeure du serveur PostgreSQL ou une version plus récente. S'il manque, un bandeau le signale et indique la marche à suivre :
+
+| Installation | Sauvegarde |
+|---|---|
+| **Docker** | L'image ne contient pas `pg_dump` : `./liberty backup` sauvegarde toutes les bases de la pile — voir [Sauvegarde et restauration](../installation/operations.md#backup). |
+| **Installation Python** | Installer les outils clients PostgreSQL (`postgresql16` ou plus récent) sur le serveur, puis cliquer de nouveau sur **Sauvegarder**. |
+
+Le fichier se restaure avec `pg_restore` sur le serveur PostgreSQL, dans une base vide — par exemple une base créée avec [Nouvelle base…](../framework/connectors.md#new-database).
+
+---
+
+## Supprimer une base \{#drop\}
+
+**Supprimer** retire une base de son serveur PostgreSQL : toutes ses tables et toutes ses lignes disparaissent, définitivement. Une sauvegarde préalable s'impose si la base peut encore servir.
+
+La fenêtre demande le nom de la base ; toute autre saisie est refusée. Ensuite :
+
+1. Liberty ferme ses propres connexions à la base — les pools qui y mènent —, pour qu'aucune ne la garde ouverte.
+2. La base est supprimée depuis la base de maintenance du serveur (`postgres`, à défaut `template1`) ; les autres sessions ouvertes dessus sont d'abord terminées.
+3. Un bandeau confirme la suppression et cite les pools qui pointent encore sur la base. Ils restent dans la configuration : les retirer dans **Liberty Next → Administrer → Pools**.
+
+Les comptes de la base sont conservés, car une autre base peut les utiliser. Une base déjà absente du serveur est signalée comme telle, sans erreur. Le compte du pool doit être propriétaire de la base ou superutilisateur PostgreSQL.
+
+### Ce qui n'est jamais supprimé \{#drop-refused\}
+
+| Base | Raison |
+|---|---|
+| Les bases propres à Liberty | La base du pool `default`, et celles des pools qui contiennent les comptes, l'historique des tâches, les notifications et les paquets de modifications. **Supprimer** n'est pas proposé sur leur ligne et le serveur les refuse — y compris une base qu'un tel pool partage avec d'autres pools. |
+| Les bases de maintenance du serveur | `postgres`, `template0` et `template1` sont refusées par le serveur. |
+
+---
+
+## Ce que disent les chiffres \{#findings\}
+
+Chaque constat a un niveau — orange à revoir, bleu pour information, vert quand une base ou les tâches n'ont rien à signaler — et un domaine ; les alertes viennent en premier.
+
+| Domaine | Constat | Condition |
+|---|---|---|
+| Bases | *n'a pas pu être lue* | Aucun pool de la base ne répond ; l'erreur est indiquée. |
+| Maintenance | *autovacuum est arrêté* | Le paramètre `autovacuum` du serveur est désactivé : les lignes mortes ne sont jamais nettoyées et les statistiques vieillissent. |
+| Maintenance | *autovacuum est en retard* | Une table compte au moins 10 000 lignes mortes, soit plus de 20 % de ses lignes vivantes. |
+| Maintenance | *n'a jamais été analysée* (information) | Une table d'au moins 10 000 lignes n'a jamais été analysée : ses plans de requête sont devinés. |
+| Maintenance | *transactions depuis le dernier gel* | La plus ancienne transaction non gelée de la base date d'un milliard de transactions — à mi-chemin de la limite où PostgreSQL s'arrête pour se protéger. |
+| Activité | *une transaction est ouverte depuis N minutes* | Une transaction est ouverte depuis une heure ou plus : le vacuum ne peut pas nettoyer ce qu'elle peut encore voir. |
+| Activité | *requête(s) en cours depuis plus de 5 minutes* (information) | Une requête s'exécute depuis plus de 5 minutes. |
+| Activité | *connexions sur les N que leur serveur permet* | Les connexions du serveur atteignent 80 % de `max_connections`. Le constat est donné une fois par serveur, avec les bases qu'il héberge (*liberty, nomajde : 85 connexions sur les 100 que leur serveur permet.*). |
+| Activité | *session(s) d'autres comptes que le compte du pool ne voit pas* (information) | PostgreSQL masque au compte du pool l'activité des sessions des autres comptes : une transaction ouverte ou une requête longue dans ces sessions échappe au contrôle. Accorder `pg_read_all_stats` à ce compte permet à la page de les voir. |
+| Activité | *% des lectures viennent de la mémoire* (information) | Moins de 95 % des lectures sont servies par la mémoire, sur au moins 100 000 blocs lus : le serveur manque peut-être de mémoire pour ses données. |
+| Taille | *a grossi de N % en N jours* (information) | Une base a grossi de 50 % ou plus en 30 jours — ou sur les jours d'historique conservés, s'il y en a moins —, d'après les relevés. |
+| Tâches | *a échoué N fois* | Une tâche, désignée par son nom, a échoué au moins une fois sur les 30 derniers jours. |
+| Tâches | *exécution(s) planifiée(s) n'ont pas eu lieu* | Des exécutions planifiées ont été manquées sur les 30 derniers jours — voir [Planifications manquées](../nomaflow/jobs/schedules.md#missed). |
+
+---
+
+## La tâche de relevé \{#snapshot\}
+
+La croissance provient de la tâche **Instantané des bases de données** (`liberty-databases-snapshot`, catégorie *Supervision*). Le framework l'ajoute à chaque installation : la page des tâches (**Liberty Next → Exploiter → Tâches**) la classe sous **Framework**, et aucune application ne la livre. Une fois par jour, elle conserve pour chaque base sa taille, son nombre de tables, de lignes et de lignes mortes, et ses connexions — une ligne par base et par jour, à côté de l'historique des tâches. Relancée le même jour, elle remplace la ligne du jour. Elle ne fait que lire et conserve 400 jours.
+
+| | |
+|---|---|
+| Planification livrée | *Every night*, à 02:40 (fuseau horaire du serveur), active. |
+| Étape | Une étape Python, `snapshot`, interrompue au bout de 10 minutes. |
+| Conservation | 400 jours ; la tâche supprime elle-même les lignes plus anciennes. |
+
+Sa planification se modifie, se suspend ou se reprend comme toute autre — voir [Planifications](../nomaflow/jobs/schedules.md). La tâche peut être suspendue, pas supprimée. Sans elle, la page lit toujours chaque base ; seules **Croissance (jusqu'à 30 jours)**, **Taille, 90 derniers jours** et **Jours d'historique** restent vides.
+
+---
+
+## Ce que la page ne fait pas \{#limits\}
+
+- Elle n'effectue aucune maintenance : ni vacuum, ni analyse, ni paramètre modifié, ni session interrompue. Ce qu'appelle un constat se fait sur le serveur PostgreSQL ; l'autovacuum de PostgreSQL traite chaque table au fil de ses modifications, et la page montre s'il suit.
+- Elle ne restaure pas une sauvegarde : c'est le rôle de `pg_restore`, sur le serveur PostgreSQL.
+- Elle ne crée pas de base : c'est le rôle de [Nouvelle base…](../framework/connectors.md#new-database) dans **Liberty Next → Administrer → Pools**.
+- Elle ne lit pas la base JD Edwards : c'est le rôle de l'[Audit de la base de données](../nomajde/monitoring/database-audit.md) de Nomajde.
+- Elle ne montre pas les pools de connexions du processus serveur : c'est le panneau **Pools de base de données** de [la page Surveillance](./dashboard.md#pools).
+
+---
+
+## Accès \{#access\}
+
+La page fait partie de l'espace Liberty Next : elle est réservée aux superutilisateurs. Le serveur le vérifie à chaque appel — lecture des bases, sauvegarde, suppression.
+
+---
+
+## Conseils & bonnes pratiques \{#tips\}
+
+- **Commencer par les alertes.** Une table sur laquelle autovacuum est en retard, ou une transaction ouverte depuis des heures, ralentit chaque écran qui la lit bien avant que le disque ne se remplisse.
+- **Une transaction restée ouverte** vient souvent d'une session laissée inactive en cours de transaction par un outil ou un script : l'interrompre sur le serveur PostgreSQL, puis vérifier que les lignes mortes diminuent au vacuum suivant.
+- **Voir toutes les sessions.** PostgreSQL ne montre le début de transaction d'un autre compte qu'à ce compte, à un superutilisateur ou à un membre de `pg_read_all_stats` : la page indique combien de sessions lui échappent, et accorder `pg_read_all_stats` au compte des pools lui permet de contrôler chaque transaction ouverte.
+- **Garder la tâche de relevé active** : la croissance sur 30 jours demande 30 jours de relevés ; d'ici là, elle se mesure sur les jours conservés.
+- **Sauvegarder avant de supprimer**, et conserver le fichier hors du serveur : une base supprimée ne revient que depuis une sauvegarde.
+- **Retirer les pools d'une base supprimée** dans **Administrer → Pools** : un écran, une tâche ou un connecteur qui les cite encore échoue sur une base qui n'existe plus.
+
+---
+
+## Voir aussi
+
+- [Tableau de bord Vue d'ensemble](../nomaflow/dashboard.md) — l'état de l'ordonnanceur.
+- [Tâches livrées](../nomaflow/bundled-jobs.md) — les tâches livrées par les applications.
+- [Pools](../framework/connectors.md#pools) — les connexions lues par la page, et la création d'une base.
+- [Surveillance — vue d'ensemble](./overview.md) — la surveillance propre au serveur.
+- [Rétention](./retention.md) — ce que le serveur conserve et la place que cela prend.
+- [Sauvegarde et restauration](../installation/operations.md#backup) — `./liberty backup` sous Docker.
 
 ---
 
@@ -15441,12 +16054,14 @@ liberty-admin migrate [--app X]… [--dry-run] [--target-connector C] [--revisio
                       [--plugins-dir D] [--stamp REV]
 ```
 
-Applique les migrations de schéma en attente de chaque application sous licence (les modules `plugins/<application>/db`) et enregistre chaque exécution dans **Liberty Next → Déployer → Historique → Upgrades**.
+Applique les migrations de schéma en attente de chaque application sous licence (les modules `plugins/<application>/db`) et enregistre chaque exécution dans **Liberty Next → Déployer → Historique → Upgrades**. Sans migration en attente, la mise à jour de chaque application s'exécute quand même, en réparation : une table déclarée dans ses modèles et absente de la base est créée, une colonne manquante est ajoutée ; une base déjà à jour reste telle quelle (*up-to-date*).
+
+Sans `--app`, la commande applique ensuite les **tables déclarées** — celles dont un connecteur SQL déclare la structure (voir [La structure d'une table](../framework/table-structure.md)) — sur chaque base du connecteur : une table absente est créée, ce qui lui manque est ajouté, une modification qui ferait perdre des données est refusée et signalée. Le JSON affiché contient `apps` et `tables` ; chaque ligne de table indique le connecteur, le pool, la table, le statut (`applied`, `up-to-date`, `pending`, `error`), les instructions exécutées et celles refusées. L'échec d'une table n'empêche pas le traitement des autres.
 
 | Option | Effet |
 |---|---|
-| `--dry-run` | Liste les migrations en attente. Code de sortie `2` s'il y en a, `0` si tout est à jour, `1` en cas d'erreur. |
-| `--app nomasx1` | Cette application uniquement (répétable). |
+| `--dry-run` | Liste les migrations en attente et les tables déclarées qui changeraient, sans rien exécuter. Code de sortie `2` s'il reste quelque chose à appliquer, `0` si tout est à jour, `1` en cas d'erreur. |
+| `--app nomasx1` | Cette application uniquement (répétable). Les tables déclarées sont alors laissées de côté. |
 | `--target-connector C` | Le connecteur de la base à migrer (par défaut : celui de l'application). |
 | `--revision R` | S'arrêter à cette révision au lieu de la dernière. |
 | `--plugins-dir D` | L'emplacement du code des applications (par défaut : `plugins/` à côté de `LIBERTY_APPS_DIR`). |
@@ -15555,7 +16170,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | Méthode | Chemin | Description |
 |---|---|---|
 | `GET` | `/api/connectors`, `/api/connectors/{connector}` | Les connecteurs et leurs requêtes / endpoints. |
-| `GET` | `/api/sql/{connector}/{query}` | Exécute une requête de lecture ; les paramètres de l'URL s'y lient, avec filtres, pagination et tri. |
+| `GET` | `/api/sql/{connector}/{query}` | Exécute une requête de lecture ; les paramètres de l'URL s'y lient, avec filtres, pagination et tri. Avec `?_stream=1`, les lignes sont renvoyées en NDJSON au fil de l'envoi par la base ; si le client se déconnecte — requête annulée, onglet fermé —, la requête est annulée dans la base. |
 | `POST` | `/api/sql/{connector}/{query}` | Exécute une requête d'écriture avec un corps JSON. |
 | `GET` | `/api/sql/{connector}/_schemas`, `/_schema` | Schémas et tables de la base du connecteur. |
 | `POST` | `/api/sql/{connector}/_import` | Importe des lignes (l'import Excel de la grille). |
@@ -15622,6 +16237,15 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | Notifications | `POST /admin/notify/test` | Envoie un test par les canaux. |
 | Journal du serveur | `/admin/logs` (`GET`), `/admin/logs/export`, `/admin/logs/download`, `/admin/logs/levels` (`GET` / `POST`) | Rechercher, exporter et télécharger le journal du serveur ; le niveau de chaque module. Voir [Journal du serveur](../monitoring/server-log.md). |
 | Rétention | `/admin/retention` (`GET`), `/admin/retention/{store}/run` (`POST`, `dry_run=true` par défaut) | La politique et la taille de chaque stockage ; aperçu ou purge de l'un d'eux. Voir [Rétention](../monitoring/retention.md). |
+
+### Bases de données, tables et interfaces \{#admin-data\}
+
+| Famille | Chemins | Description |
+|---|---|---|
+| Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`) | Crée, sur le serveur PostgreSQL de `admin_pool`, le compte propriétaire, la base et, en option, un compte en lecture seule → `{steps, pool}` : ce qui a été fait, et le pool qui atteint la nouvelle base (mot de passe chiffré), que l'éditeur ajoute puis enregistre. Cet appel n'enregistre rien. Voir [Connecteurs](../framework/connectors.md). |
+| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`) ; `/admin/config/tables/owned?connector=` (`GET`) | La structure déclarée d'une table : ce que son application changerait (`{statements, refused, kept}`, en lecture seule), son application en une transaction, la lecture d'une table existante sous forme de déclaration, le chargement d'un fichier xlsx / csv (multipart : `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file` ; toutes les lignes ou aucune) ; les tables que l'application propriétaire de la base du connecteur déclare dans ses modèles. Voir [La structure d'une table](../framework/table-structure.md). |
+| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`) ; `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` ou `{interface}`) ; `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=` (`GET`) | Lecture et enregistrement des interfaces ; aperçu des lignes transformées sans écriture, colonnes de la source, exécution d'une interface enregistrée (`{read, written, mode, target, seconds}`, toutes les lignes ou aucune) ; les pools, schémas, tables et colonnes proposés par l'éditeur. Voir [Interfaces](../framework/interfaces.md). |
+| Bases de données | `/admin/databases?history_days=90` (`GET`), `/admin/databases/{pool}/backup` (`GET`), `/admin/databases/{pool}/drop` (`POST` `{confirm}`) | L'analyse des bases PostgreSQL atteintes par les pools ; un `pg_dump` de l'une d'elles (format custom ; `503` si `pg_dump` n'est pas installé à côté du serveur) ; la suppression d'une base, son nom saisi dans `confirm` (`409` pour les bases propres à Liberty). Voir [Bases de données](../monitoring/databases.md). |
 
 ---
 
@@ -16423,7 +17047,7 @@ Une **tâche** est une entrée de `jobs.toml` : un **identifiant** (lettres, chi
 
 ## Étape \{#step\}
 
-Une **étape** est une unité de travail, de l'un des dix types : `sql_query`, `sql_copy`, `file_load`, `file_export`, `python`, `http`, `ldap_sync`, `call_job`, `report`, `notify` ([Étapes](./steps.md)). Les étapes s'exécutent dans l'ordre ; une étape en échec arrête la tâche, et les suivantes sont enregistrées comme sautées.
+Une **étape** est une unité de travail, de l'un des onze types : `interface`, `sql_query`, `sql_copy`, `file_load`, `file_export`, `python`, `http`, `ldap_sync`, `call_job`, `report`, `notify` ([Étapes](./steps.md)). Les étapes s'exécutent dans l'ordre ; une étape en échec arrête la tâche, et les suivantes sont enregistrées comme sautées.
 
 ## Planification \{#schedule\}
 
@@ -16508,146 +17132,7 @@ La page s'ouvre sur **7 derniers jours** ; le sélecteur de période de la barre
 
 Le détail d'une exécution se trouve dans **Exploitation → Exécutions** — voir [Historique des exécutions](./runs/history.md). La même carte des tâches peut être ajoutée à n'importe quel tableau de bord — voir [Tableaux de bord → Tâches](../framework/dashboards.md#jobs).
 
-Les bases de la plateforme elles-mêmes sont présentées dans [Bases de Liberty](./liberty-databases.md).
-
----
-
-## Nomaflow — Bases de Liberty
-Source: https://docs.nomana-it.fr/fr/liberty/nomaflow/liberty-databases/
-
-Nomaflow → Bases de Liberty : chaque base PostgreSQL de l'installation Liberty (liberty, nomasx1, nomajde…) lue dans les statistiques de Postgres — taille et croissance, plus grosses tables, lignes mortes, dernier vacuum et dernière analyse, connexions, lectures servies par la mémoire — avec les constats en tête et les tâches des 30 derniers jours ; la tâche de relevé quotidien qui conserve la croissance.
-
-**Nomaflow → Bases de Liberty** présente les bases propres à la plateforme telles que PostgreSQL les voit au moment de la lecture : toutes les bases utilisées par l'installation — la base `liberty` du framework, qui contient l'historique des tâches, et les bases des applications comme `nomasx1` et `nomajde`. Ce que désignent les chiffres vient en premier — autovacuum arrêté ou en retard, table jamais analysée, transaction restée ouverte, connexions proches de la limite, base qui grossit vite —, puis la taille et la croissance de chaque base, ses plus grosses tables et les tâches des 30 derniers jours.
-
-La page ne fait que lire. Postgres fait lui-même le vacuum et l'analyse de chaque table (autovacuum) ; rien n'est donc planifié pour le faire : la page montre s'il suit.
-
----
-
-## Vue d'ensemble
-
----
-
-## Les bases lues \{#databases\}
-
-La page liste chaque base PostgreSQL vers laquelle pointent les pools de l'installation — ceux de **Liberty Next → Données → Connecteurs** (voir [Pools](../framework/connectors.md#pools)). Une base n'apparaît qu'une fois : les pools qui y mènent sont regroupés dans la colonne **Pools**, et le premier d'entre eux qui répond sert à la lire. Les pools d'un autre moteur de base de données, les serveurs HTTP et les annuaires LDAP sont écartés.
-
-Une base illisible est signalée dans les constats, avec ses pools et l'erreur ; les autres sont lues malgré tout.
-
-Chaque chiffre est celui de Postgres au moment de la lecture. **Relire**, en haut à droite, les relit.
-
----
-
-## Les trois onglets \{#tabs\}
-
-| Onglet | Contenu |
-|---|---|
-| **Vue d'ensemble** — les bases, leur taille et leur croissance | Les chiffres clés, les constats sur les bases et une ligne par base. |
-| **Tables** — les plus grosses tables, vacuum et analyse | Les constats sur le vacuum et l'analyse, et les plus grosses tables de chaque base. |
-| **Tâches** — les exécutions des 30 derniers jours | Les constats sur les tâches, les exécutions par état et les tâches en échec, sous leur nom. |
-
-La carte de chaque onglet compte ses alertes (*N à revoir*). La page retient, dans le navigateur, le dernier onglet ouvert.
-
-### Vue d'ensemble \{#overview\}
-
-Les chiffres clés :
-
-| Chiffre | Valeur |
-|---|---|
-| **Bases** | Les bases lues sur celles qui sont listées — en orange si l'une n'a pas pu être lue. |
-| **Au total** | La taille cumulée des bases lues. |
-| **Tables** | Leur nombre de tables. |
-| **Connexions (serveur)** | Les connexions ouvertes sur le serveur Postgres, rapportées à son `max_connections` — en orange à partir de 80 %. |
-| **Jours d'historique** | Les jours conservés par la [tâche de relevé](#snapshot) sur les 90 derniers jours. |
-
-Puis une ligne par base :
-
-| Colonne | Contenu |
-|---|---|
-| **Base**, **Pools** | Le nom de la base et les pools qui y mènent. |
-| **Taille** | Sa taille actuelle. |
-| **Croissance (jusqu'à 30 jours)** | Sa taille actuelle comparée au premier relevé des 30 derniers jours — en orange à partir de +50 %. Tant que l'historique couvre moins de 30 jours, le plus ancien relevé sert de référence et la cellule précise sur combien de jours (*en 12 jours*). Un tiret faute de relevé antérieur à aujourd'hui. |
-| **Taille, 90 derniers jours** | Une courbe tracée à partir des relevés ; *pas encore d'instantané* tant que la tâche n'a pas été exécutée deux fois. |
-| **Lignes mortes** | Les lignes supprimées ou modifiées que le vacuum n'a pas encore nettoyées, toutes tables confondues. |
-| **Connexions** | Les connexions ouvertes sur cette base. |
-| **Lu en mémoire** | La part des blocs lus trouvés dans la mémoire de Postgres. |
-| **Version** | La version de Postgres du serveur. |
-
-### Tables \{#tables\}
-
-Un bloc par base, avec en titre sa taille et son nombre de tables, liste ses 15 plus grosses tables (index compris) : **Table** (précédée de son schéma s'il n'est pas `public`), **Taille**, **Lignes**, **Lignes mortes** (en orange quand autovacuum est en retard sur la table), **Modifiées depuis** — les lignes modifiées depuis la dernière analyse —, **Dernier vacuum** et **Dernière analyse**, en retenant le plus récent du manuel et de l'automatique.
-
-### Tâches \{#jobs\}
-
-Les exécutions des tâches Nomaflow sur les 30 derniers jours : un chiffre par état d'exécution (*réussies*, *en échec*, *manquées*…), puis les tâches en échec, sous leur nom, de la plus touchée à la moins touchée, avec leurs exécutions en échec sur leur total. Le détail de chaque exécution se trouve dans **Exploitation → Exécutions** — voir [Historique des exécutions](./runs/history.md).
-
----
-
-## Ce que disent les chiffres \{#findings\}
-
-Chaque constat a un niveau — orange à revoir, bleu pour information, vert quand une base ou les tâches n'ont rien à signaler — et un domaine ; les alertes viennent en premier.
-
-| Domaine | Constat | Condition |
-|---|---|---|
-| Bases | *n'a pas pu être lue* | Aucun pool de la base ne répond ; l'erreur est indiquée. |
-| Maintenance | *autovacuum est arrêté* | Le paramètre `autovacuum` du serveur est désactivé : les lignes mortes ne sont jamais nettoyées et les statistiques vieillissent. |
-| Maintenance | *autovacuum est en retard* | Une table compte au moins 10 000 lignes mortes, soit plus de 20 % de ses lignes vivantes. |
-| Maintenance | *n'a jamais été analysée* (information) | Une table d'au moins 10 000 lignes n'a jamais été analysée : ses plans de requête sont devinés. |
-| Maintenance | *transactions depuis le dernier gel* | La plus ancienne transaction non gelée de la base date d'un milliard de transactions — à mi-chemin de la limite où Postgres s'arrête pour se protéger. |
-| Activité | *une transaction est ouverte depuis N minutes* | Une transaction est ouverte depuis une heure ou plus : le vacuum ne peut pas nettoyer ce qu'elle peut encore voir. |
-| Activité | *requête(s) en cours depuis plus de 5 minutes* (information) | Une requête s'exécute depuis plus de 5 minutes. |
-| Activité | *connexions sur les N que leur serveur permet* | Les connexions du serveur atteignent 80 % de `max_connections`. Le constat est donné une fois par serveur, avec les bases qu'il héberge (*liberty, nomajde : 85 connexions sur les 100 que leur serveur permet.*). |
-| Activité | *session(s) d'autres comptes que le compte du pool ne voit pas* (information) | Postgres masque au compte du pool l'activité des sessions des autres comptes : une transaction ouverte ou une requête longue dans ces sessions échappe au contrôle. Accorder `pg_read_all_stats` à ce compte permet à la page de les voir. |
-| Activité | *% des lectures viennent de la mémoire* (information) | Moins de 95 % des lectures sont servies par la mémoire, sur au moins 100 000 blocs lus : le serveur manque peut-être de mémoire pour ses données. |
-| Taille | *a grossi de N % en N jours* (information) | Une base a grossi de 50 % ou plus en 30 jours — ou sur les jours d'historique conservés, s'il y en a moins —, d'après les relevés. |
-| Jobs | *a échoué N fois* | Une tâche, désignée par son nom, a échoué au moins une fois sur les 30 derniers jours. |
-| Jobs | *exécution(s) planifiée(s) n'ont pas eu lieu* | Des exécutions planifiées ont été manquées sur les 30 derniers jours — voir [Planifications manquées](./jobs/schedules.md#missed). |
-
----
-
-## La tâche de relevé \{#snapshot\}
-
-La croissance provient de la tâche **Relevé des bases de Liberty** (`nomaflow-databases-snapshot`, catégorie *Supervision*). Une fois par jour, elle conserve pour chaque base sa taille, son nombre de tables, de lignes et de lignes mortes, et ses connexions — une ligne par base et par jour, à côté de l'historique des tâches. Relancée le même jour, elle remplace la ligne du jour. Elle ne fait que lire et conserve 400 jours.
-
-| | |
-|---|---|
-| Planification livrée | Chaque jour à 02:30 (Europe/Paris), active. |
-| Étape | Une étape Python, `snapshot`, interrompue au bout de 5 minutes. |
-| Conservation | 400 jours ; la tâche supprime elle-même les lignes plus anciennes. |
-
-Sa planification se modifie, se suspend ou se reprend comme toute autre — voir [Planifications](./jobs/schedules.md). Sans elle, la page lit toujours chaque base ; seules **Croissance (jusqu'à 30 jours)**, **Taille, 90 derniers jours** et **Jours d'historique** restent vides.
-
----
-
-## Ce que la page ne fait pas \{#limits\}
-
-- Elle ne modifie rien : ni vacuum, ni analyse, ni paramètre, ni session interrompue. Ce qu'appelle un constat se fait sur le serveur Postgres.
-- Elle ne planifie aucune maintenance : l'autovacuum de Postgres traite chaque table au fil de ses modifications, et la page montre s'il suit.
-- Elle ne lit pas la base JD Edwards : c'est le rôle de l'[Audit de la base de données](../nomajde/monitoring/database-audit.md) de Nomajde.
-- Elle ne montre pas les pools de connexions du processus serveur : c'est le panneau **Pools de base de données** de [la page Surveillance](../monitoring/dashboard.md#pools).
-
----
-
-## Accès \{#access\}
-
-Les superutilisateurs voient la page. Pour un autre rôle, l'entrée **Bases de Liberty** du menu Nomaflow donne accès à la page (`page:nomaflow:databases`) ; les chiffres sont lus par une fonction de Nomaflow, qui demande une règle **Motif (expert)** `plugin:nomaflow.databases:*` dans *Au-delà des menus* — voir [Rôles et permissions](../framework/build/secure/roles-and-permissions.md#access).
-
----
-
-## Conseils & bonnes pratiques \{#tips\}
-
-- **Commencer par les alertes.** Une table sur laquelle autovacuum est en retard, ou une transaction ouverte depuis des heures, ralentit chaque écran qui la lit bien avant que le disque ne se remplisse.
-- **Une transaction restée ouverte** vient souvent d'une session laissée inactive en cours de transaction par un outil ou un script : l'interrompre sur le serveur Postgres, puis vérifier que les lignes mortes diminuent au vacuum suivant.
-- **Voir toutes les sessions.** Postgres ne montre le début de transaction d'un autre compte qu'à ce compte, à un superutilisateur ou à un membre de `pg_read_all_stats` : la page indique combien de sessions lui échappent, et accorder `pg_read_all_stats` au compte des pools lui permet de contrôler chaque transaction ouverte.
-- **Garder la tâche de relevé active** : la croissance sur 30 jours demande 30 jours de relevés ; d'ici là, elle se mesure sur les jours conservés.
-
----
-
-## Voir aussi
-
-- [Tableau de bord Vue d'ensemble](./dashboard.md) — l'état de l'ordonnanceur.
-- [Tâches livrées](./bundled-jobs.md#shipped-reports) — les tâches de supervision.
-- [Surveillance — vue d'ensemble](../monitoring/overview.md) — la surveillance propre au serveur.
-- [Rétention](../monitoring/retention.md) — ce que le serveur conserve et la place que cela prend.
+Les bases de la plateforme elles-mêmes sont présentées dans [Liberty Next → Exploiter → Bases de données](../monitoring/databases.md).
 
 ---
 
@@ -16683,7 +17168,7 @@ La recherche et les filtres sont conservés par le navigateur d'une visite à l'
 ## Groupes et catégories \{#groups\}
 
 - **Tâches principales** vient en tête : les tâches portant l'étiquette `main`, celles que les exploitants lancent le plus souvent — la collecte d'une application, une synchronisation de nuit.
-- Viennent ensuite un groupe par **application**, par ordre alphabétique : une tâche appartient à l'application que nomment ses étiquettes ou son identifiant (`nomasx1-collect-all` → Nomasx-1) ; les autres vont dans **Framework**, en dernier.
+- Viennent ensuite un groupe par **application**, par ordre alphabétique : une tâche appartient à la première application que désigne son champ **Applications** — voir [Créer une tâche](./create.md#sections) — ; sans application désignée, à celle que nomment ses étiquettes ou son identifiant (`nomasx1-collect-all` → Nomasx-1) ; les autres vont dans **Framework**, en dernier.
 
 Dans chaque groupe, les tâches sont rangées sous leur **catégorie**, dans cet ordre :
 
@@ -16782,7 +17267,7 @@ Seules les tâches modifiées sont réécrites : les autres tâches de `jobs.tom
 | **Description** | Affichée sur la ligne de la tâche et sur sa page. |
 | **Fuseau horaire** | Choisi dans la liste des fuseaux (`Europe/Paris`, `America/New_York`) : le fuseau des planifications de la tâche qui n'en précisent pas. |
 | **Étiquettes** | Libellés libres, utilisés par le filtre de la page des Tâches. |
-| **Applications** | Les applications sous licence dont la tâche fait partie, choisies parmi les connecteurs ou saisies : la tâche est affichée, planifiée et exécutée si la licence couvre l'une d'elles. Vide : toujours proposée. Voir [Ce que couvre une clé](../../framework/build/secure/license-key.md#jobs). |
+| **Applications** | Les applications sous licence dont la tâche fait partie, choisies parmi les connecteurs ou saisies : la tâche est affichée, planifiée et exécutée si la licence couvre l'une d'elles, et la page des Tâches la range sous la première. Vide : toujours proposée. Voir [Ce que couvre une clé](../../framework/build/secure/license-key.md#jobs). |
 | **Environnement** | Affiché quand un connecteur s'exécute sur plusieurs bases : le pool sur lequel travaille la tâche — voir [plus bas](#environment). Vide : *celui de la page, sinon la base principale*. |
 | **Délai maximal (secondes)** | Une exécution encore en cours après ce délai est arrêtée. Vide : 4 heures. |
 | **Ce que contient le journal** | *Les problèmes seulement*, *Les étapes et leurs chiffres (habituel)* ou *Tout, avec chaque instruction* — le niveau des exécutions planifiées. Une exécution lancée à la main peut en demander plus ou moins dans **Exécuter avec des paramètres**. |
@@ -16840,7 +17325,7 @@ La corbeille de la carte retire le paramètre. L'enregistrement écrit exactemen
 
 ### Étapes
 
-Le **+** d'un lien du flux insère une étape à cet endroit, parmi dix types exprimés en clair — *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer une autre tâche*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message*. Un clic sur la carte d'une étape l'ouvre à côté du flux : son **Nom de l'étape**, les champs de son type, et ses icônes — **Monter**, **Descendre**, **Cloner l'étape**, **Supprimer**. Une étape peut être *Désactivée pour cette installation* : elle ne s'exécute jamais, même si une exécution ou un préréglage sélectionne toutes les étapes. **Autres réglages**, replié tant qu'aucun n'est renseigné, regroupe ce que toute étape possède : **Exécutée par défaut**, **Arrêtée après (secondes)** et **Environnement** — voir [Étapes → Champs communs](../steps.md#common). Un flux long continue sur la ligne suivante, et le zoom (− / % / +) est mémorisé sur le poste. Les champs de chaque type sont décrits dans [Étapes](../steps.md).
+Le **+** d'un lien du flux insère une étape à cet endroit, parmi onze types exprimés en clair — *Exécuter une interface*, *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer une autre tâche*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message*. Un clic sur la carte d'une étape l'ouvre à côté du flux : son **Nom de l'étape**, les champs de son type, et ses icônes — **Monter**, **Descendre**, **Cloner l'étape**, **Supprimer**. Une étape peut être *Désactivée pour cette installation* : elle ne s'exécute jamais, même si une exécution ou un préréglage sélectionne toutes les étapes. **Autres réglages**, replié tant qu'aucun n'est renseigné, regroupe ce que toute étape possède : **Exécutée par défaut**, **Arrêtée après (secondes)** et **Environnement** — voir [Étapes → Champs communs](../steps.md#common). Un flux long continue sur la ligne suivante, et le zoom (− / % / +) est mémorisé sur le poste. Les champs de chaque type sont décrits dans [Étapes](../steps.md).
 
 ---
 
@@ -16919,12 +17404,13 @@ L'éditeur de tâche suit la règle de tous les éditeurs de Liberty Next — le
 ## Nomaflow — Étapes
 Source: https://docs.nomana-it.fr/fr/liberty/nomaflow/steps/
 
-Les dix types d'étapes de Nomaflow — sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — ce que fait chacun, ses champs et leurs valeurs par défaut, et ce qu'il enregistre dans l'exécution.
+Les onze types d'étapes de Nomaflow — interface, sql_query, sql_copy, file_load, file_export, python, http, ldap_sync, call_job, report, notify — ce que fait chacun, ses champs et leurs valeurs par défaut, et ce qu'il enregistre dans l'exécution.
 
 Une **étape** est une unité de travail d'une tâche. Les étapes s'exécutent dans l'ordre ; quand l'une échoue, les suivantes sont enregistrées comme *skipped: earlier step failed*.
 
 | L'étape… | Type |
 |---|---|
+| exécute une interface — une source lue, transformée, écrite dans une cible | **`interface`** |
 | lance une requête nommée d'un connecteur SQL | **`sql_query`** |
 | copie une table entière d'un connecteur à un autre | **`sql_copy`** |
 | charge un classeur ou un fichier CSV dans une table | **`file_load`** |
@@ -16936,7 +17422,7 @@ Une **étape** est une unité de travail d'une tâche. Les étapes s'exécutent 
 | produit un fichier Excel ou PDF à partir d'une analyse enregistrée, d'un tableau de bord ou d'un rapport | **`report`** |
 | envoie un message, accompagné des fichiers de l'exécution | **`notify`** |
 
-Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types, exprimés en clair — *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer une autre tâche*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message* — et insère l'étape à cet endroit ; un clic sur la carte d'une étape ouvre ses champs à côté du flux. Les cartes et l'en-tête du formulaire présentent le type de la même façon. Chaque liste déroulante du formulaire d'une étape s'ouvre avec sa recherche prête : la saisie filtre aussitôt, et une liste de lignes *code — description* est triée sur le code, une description se retrouvant en la tapant.
+Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les onze types, exprimés en clair — *Exécuter une interface*, *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer une autre tâche*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message* — et insère l'étape à cet endroit ; un clic sur la carte d'une étape ouvre ses champs à côté du flux. Les cartes et l'en-tête du formulaire présentent le type de la même façon. Chaque liste déroulante du formulaire d'une étape s'ouvre avec sa recherche prête : la saisie filtre aussitôt, et une liste de lignes *code — description* est triée sur le code, une description se retrouvant en la tapant.
 
 ---
 
@@ -16949,7 +17435,7 @@ Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types,
 | Champ | Défaut | Remarques |
 |---|---|---|
 | `name` | — | Affiché dans le détail de l'exécution ; unique dans la tâche. |
-| `type` | — | L'un des dix types. |
+| `type` | — | L'un des onze types. |
 | **Exécutée par défaut** — `enabled` | `true` | Décochée, l'étape est ignorée (enregistrée comme *skipped: disabled*), sauf si la personne qui lance la tâche la coche dans la fenêtre **Exécuter avec des paramètres**. |
 | **Arrêtée après (secondes)** — `timeout_seconds` | `3600` | L'étape est annulée passé ce délai. Vide : une heure. |
 | **Environnement** — `pool` | celui du connecteur | L'environnement (base ou serveur) sur lequel l'étape travaille, quand son connecteur en a plusieurs — voir [Connecteurs multi-pools](../framework/connectors.md#multi-pool). Laissé vide — sur une étape *Exécuter une fonction*, *Produire un rapport*, *Exécuter une requête* ou *Copier une table* : l'environnement de l'exécution — l'**Environnement** de la planification ou de la tâche, sinon le pool choisi sur la page d'où la tâche est lancée —, si le connecteur en dispose ; sinon la base principale du connecteur — voir [Créer une tâche](./jobs/create.md#environment). |
@@ -17246,6 +17732,18 @@ Planifier la tâche le premier du mois (cron `0 7 1 * *`) — voir [Planificatio
 | **Copier aussi dans ce dossier (optionnel)** | Un dossier du serveur où une copie est également écrite, créé s'il n'existe pas : `/data/out/${params.period}`. |
 
 Les lignes sont lues dans la base au fil de l'eau, dans la limite de lignes du connecteur — le journal indique quand l'export a été plafonné. La ligne d'en-tête porte les libellés des colonnes ; les colonnes masquées sont écartées. Le détail de l'exécution propose le fichier sous l'étape, et la rétention de la zone de travail s'y applique — pas à la copie dans l'autre dossier.
+
+---
+
+## Interface — `interface` \{#interface\}
+
+Exécute une **interface** construite dans **Liberty Next → Construire → Interfaces** : une source lue dans une base, ses lignes transformées, puis écrites dans une table d'une autre base — voir [Interfaces](../framework/interfaces.md). Une tâche qui alimente plusieurs tables enchaîne une étape par interface, dans l'ordre, selon ses planifications.
+
+| Champ (éditeur) | Remarques |
+|---|---|
+| **Interface** — `interface` | Obligatoire. L'interface exécutée, choisie dans une liste qui affiche pour chacune son nom, sa base source et sa table cible : *Clients vers l'entrepôt — jde_prod → dwh.customers*. |
+
+L'interface est relue à chaque exécution : une interface modifiée et enregistrée sur la page Interfaces est celle que prend l'exécution suivante. Elle désigne ses propres bases : l'**Environnement** de l'étape ne les change pas. Toutes ses lignes sont écrites, ou aucune : la première valeur qu'une règle ne peut pas convertir dans le type de sa colonne fait échouer l'étape, avec la ligne source et la colonne en cause. L'étape enregistre le nombre de lignes écrites. Une interface supprimée de la page fait échouer l'étape qui la désigne.
 
 ---
 
@@ -17836,7 +18334,7 @@ Chaque tâche est une fine enveloppe autour d'un appelable Python livré dans le
 | **Audit trail** | Capture des modifications via LogMiner depuis la base source d'audit. | [Tâches d'audit trail](#audit-trail) |
 | **Maintenance** | Rafraîchissement des vues matérialisées, références croisées, dictionnaire de données, purge des versions de configuration. | [Tâches de maintenance](#maintenance) |
 
-Chaque tâche livrée porte un **nom** et une **catégorie**, sous lesquels la page des Tâches la range — voir [Les tâches livrées](#shipped). Leurs planifications livrées sont **désactivées**, à l'exception de deux tâches d'entretien : l'opérateur active une planification dans **Planifier une tâche** — ou lance la tâche à la demande — une fois l'installation câblée.
+Chaque tâche livrée porte un **nom** et une **catégorie**, sous lesquels la page des Tâches la range — voir [Les tâches livrées](#shipped). Leurs planifications livrées sont **désactivées**, à l'exception d'une tâche d'entretien, la purge des anciennes versions de configuration : l'opérateur active une planification dans **Planifier une tâche** — ou lance la tâche à la demande — une fois l'installation câblée.
 
 ---
 
@@ -17873,7 +18371,6 @@ Les tâches telles que la page des Tâches les présente, par catégorie. Une pl
 | Supervision | Surveiller les instances | `nomajde-instances-watch` | Nomajde | toutes les 15 minutes, inactive |
 | Supervision | Relevé de la plateforme | `nomajde-platform-snapshot` | Nomajde | chaque heure, inactive |
 | Supervision | Lecture de la plateforme (réponses conservées) | [`nomajde-platform-reading`](#nomajde-platform-reading) | Nomajde | chaque jour à 06:00, inactive |
-| Supervision | Relevé des bases de Liberty | `nomaflow-databases-snapshot` | Nomaflow | chaque jour à 02:30, **active** |
 
 ### Outils, installation et démonstration \{#shipped-tools\}
 
@@ -17897,7 +18394,10 @@ Les tâches telles que la page des Tâches les présente, par catégorie. Une pl
 
 Les noms sont livrés en anglais et en français ; la page des Tâches les affiche dans la langue du lecteur. Les entrées de menu qui lancent une tâche portent le nom de cette tâche.
 
-Sur une installation sous licence, la page des Tâches présente aussi *Rapport d'utilisation de la licence* (`liberty-usage-report`, chaque nuit à 04:17, **active**) sous **Framework** : le framework l'ajoute lui-même, elle ne fait pas partie du `jobs.toml` des applications — voir [Rapport d'usage](../framework/build/secure/license-key.md#usage-report).
+Deux tâches appartiennent au framework et non au `jobs.toml` des applications : le framework les ajoute lui-même, sous **Framework**.
+
+- *Instantané des bases de données* (`liberty-databases-snapshot`, catégorie *Supervision*, chaque nuit à 02:40, **active**), sur toutes les installations : une fois par jour, elle conserve la taille, les tables, les lignes, les lignes mortes et les connexions de chaque base PostgreSQL des pools — la croissance affichée sur [Bases de données](../monitoring/databases.md). Lecture seule ; 400 jours conservés.
+- *Rapport d'utilisation de la licence* (`liberty-usage-report`, chaque nuit à 04:17, **active**), sur une installation sous licence — voir [Rapport d'usage](../framework/build/secure/license-key.md#usage-report).
 
 ### Tâches retirées \{#withdrawn\}
 
@@ -17908,6 +18408,7 @@ Une mise à jour des applications retire une tâche livrée qu'elles ne contienn
 | `nomasx1-init-db`, `nomasx1-init-schema-1`, `nomasx1-upgrade-schema-1` | [`deploy-databases`](#deploy-databases) crée le schéma de Nomasx-1 ; la mise à jour du serveur (`./liberty upgrade` — voir la [CLI](../references/cli.md)) le met à niveau. |
 | `nomasx1-roles` | Les rôles prédéfinis, ajoutés dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** — voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined). |
 | `nomasx1-xref-dump-object-1` | [`nomasx1-xref-object`](#nomasx1-xref) relit un objet. |
+| `nomaflow-databases-snapshot` (*Relevé des bases de Liberty*) | La tâche du framework [`liberty-databases-snapshot`](#shipped), qui poursuit le relevé quotidien dans la même table. |
 | `nomajde-daily-sync` (*Copier des tables JDE vers nomajde*) | Rien : les pages de Nomajde lisent JD Edwards directement. Pour une table dont un rapport ou un écran a besoin dans une base Liberty, cloner [`nomajde-copy-table`](#nomajde-copy-table). |
 
 ---

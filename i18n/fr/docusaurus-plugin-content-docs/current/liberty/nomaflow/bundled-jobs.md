@@ -20,7 +20,7 @@ Chaque tâche est une fine enveloppe autour d'un appelable Python livré dans le
 | **Audit trail** | Capture des modifications via LogMiner depuis la base source d'audit. | [Tâches d'audit trail](#audit-trail) |
 | **Maintenance** | Rafraîchissement des vues matérialisées, références croisées, dictionnaire de données, purge des versions de configuration. | [Tâches de maintenance](#maintenance) |
 
-Chaque tâche livrée porte un **nom** et une **catégorie**, sous lesquels la page des Tâches la range — voir [Les tâches livrées](#shipped). Leurs planifications livrées sont **désactivées**, à l'exception de deux tâches d'entretien : l'opérateur active une planification dans **Planifier une tâche** — ou lance la tâche à la demande — une fois l'installation câblée.
+Chaque tâche livrée porte un **nom** et une **catégorie**, sous lesquels la page des Tâches la range — voir [Les tâches livrées](#shipped). Leurs planifications livrées sont **désactivées**, à l'exception d'une tâche d'entretien, la purge des anciennes versions de configuration : l'opérateur active une planification dans **Planifier une tâche** — ou lance la tâche à la demande — une fois l'installation câblée.
 
 ---
 
@@ -171,7 +171,6 @@ Les tâches telles que la page des Tâches les présente, par catégorie. Une pl
 | Supervision | Surveiller les instances | `nomajde-instances-watch` | Nomajde | toutes les 15 minutes, inactive |
 | Supervision | Relevé de la plateforme | `nomajde-platform-snapshot` | Nomajde | chaque heure, inactive |
 | Supervision | Lecture de la plateforme (réponses conservées) | [`nomajde-platform-reading`](#nomajde-platform-reading) | Nomajde | chaque jour à 06:00, inactive |
-| Supervision | Relevé des bases de Liberty | `nomaflow-databases-snapshot` | Nomaflow | chaque jour à 02:30, **active** |
 
 ### Outils, installation et démonstration \{#shipped-tools\}
 
@@ -195,7 +194,10 @@ Les tâches telles que la page des Tâches les présente, par catégorie. Une pl
 
 Les noms sont livrés en anglais et en français ; la page des Tâches les affiche dans la langue du lecteur. Les entrées de menu qui lancent une tâche portent le nom de cette tâche.
 
-Sur une installation sous licence, la page des Tâches présente aussi *Rapport d'utilisation de la licence* (`liberty-usage-report`, chaque nuit à 04:17, **active**) sous **Framework** : le framework l'ajoute lui-même, elle ne fait pas partie du `jobs.toml` des applications — voir [Rapport d'usage](../framework/build/secure/license-key.md#usage-report).
+Deux tâches appartiennent au framework et non au `jobs.toml` des applications : le framework les ajoute lui-même, sous **Framework**.
+
+- *Instantané des bases de données* (`liberty-databases-snapshot`, catégorie *Supervision*, chaque nuit à 02:40, **active**), sur toutes les installations : une fois par jour, elle conserve la taille, les tables, les lignes, les lignes mortes et les connexions de chaque base PostgreSQL des pools — la croissance affichée sur [Bases de données](../monitoring/databases.md). Lecture seule ; 400 jours conservés.
+- *Rapport d'utilisation de la licence* (`liberty-usage-report`, chaque nuit à 04:17, **active**), sur une installation sous licence — voir [Rapport d'usage](../framework/build/secure/license-key.md#usage-report).
 
 ### Tâches retirées \{#withdrawn\}
 
@@ -206,6 +208,7 @@ Une mise à jour des applications retire une tâche livrée qu'elles ne contienn
 | `nomasx1-init-db`, `nomasx1-init-schema-1`, `nomasx1-upgrade-schema-1` | [`deploy-databases`](#deploy-databases) crée le schéma de Nomasx-1 ; la mise à jour du serveur (`./liberty upgrade` — voir la [CLI](../references/cli.md)) le met à niveau. |
 | `nomasx1-roles` | Les rôles prédéfinis, ajoutés dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** — voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined). |
 | `nomasx1-xref-dump-object-1` | [`nomasx1-xref-object`](#nomasx1-xref) relit un objet. |
+| `nomaflow-databases-snapshot` (*Relevé des bases de Liberty*) | La tâche du framework [`liberty-databases-snapshot`](#shipped), qui poursuit le relevé quotidien dans la même table. |
 | `nomajde-daily-sync` (*Copier des tables JDE vers nomajde*) | Rien : les pages de Nomajde lisent JD Edwards directement. Pour une table dont un rapport ou un écran a besoin dans une base Liberty, cloner [`nomajde-copy-table`](#nomajde-copy-table). |
 
 ---

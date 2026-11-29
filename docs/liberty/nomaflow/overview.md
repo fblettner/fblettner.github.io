@@ -58,6 +58,7 @@ keywords: [Nomaflow, scheduler, jobs, runs, ETL, cron, file load, Liberty Next]
 | Need | With Nomaflow |
 |---|---|
 | Copy a table every night from a production database to a reporting database | A `sql_copy` step, scheduled at 02:00. See [Scheduled sync](./workflows/scheduled-sync.md). |
+| Bring a table into a warehouse with its joins, its columns renamed and its codes translated, merged on keys | An `interface` step that runs an [interface](../framework/interfaces.md) built in Liberty Next → Build → Interfaces. See [Steps](./steps.md#interface). |
 | Load monthly spreadsheets into a facts table, replaying a wrong month | A `file_load` step in `replace_partition` mode, a refuse query for closed periods. See [Steps](./steps.md#file-load). |
 | Pick up files dropped in a shared folder | `file_load` with a watched folder: each file is loaded, then moved to `done/` or `failed/`. |
 | Pull data from a REST API | A `python` step that calls the API and writes through a connector's query. See [API pull](./workflows/api-pull.md). |

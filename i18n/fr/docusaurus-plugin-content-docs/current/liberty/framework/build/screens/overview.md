@@ -343,6 +343,60 @@ Cocher **Read only** sur un écran (une case à cocher de l'étape *Ce qu'il est
 
 ---
 
+## Arrêter une lecture longue \{#stop-read\}
+
+Les lignes d'un écran arrivent dans la grille au fur et à mesure que la base les envoie. Pendant la lecture, le bouton **Exécuter** affiche *Exécution… N lignes*, et un bouton **Arrêter** apparaît à côté. **Arrêter** met fin à la lecture : la base interrompt la requête, les lignes déjà reçues restent dans la grille et un message le signale — *Arrêtée par vous après N lignes : la requête a été annulée dans la base.* **Exécuter** relance la lecture depuis le début.
+
+<svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="scstop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="scstop-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="scstop-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="scstop-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="280" rx="14" fill="url(#scstop-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Clients</text>
+  <text x="350" y="48" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">crm · customers</text>
+  <text x="240" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PENDANT LA LECTURE</text>
+  <rect x="240" y="90" width="162" height="22" rx="5" fill="url(#scstop-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="321.0" y="104.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">◌ Exécution… 12480 lignes</text>
+  <rect x="410" y="90" width="72" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="446.0" y="104.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">■ Arrêter</text>
+  <rect x="850" y="90" width="110" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="860" y="104.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Lignes max  50000</text>
+  <rect x="240" y="122" width="720" height="40" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="146" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">les lignes arrivent dans la grille au fil de l'envoi par la base…</text>
+  <text x="240" y="194" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">APRÈS « ARRÊTER »</text>
+  <rect x="240" y="204" width="78" height="22" rx="5" fill="url(#scstop-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="279.0" y="218.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▷ Exécuter</text>
+  <rect x="240" y="236" width="720" height="26" rx="6" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="252" y="253" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">Arrêtée par vous après 12480 lignes : la requête a été annulée dans la base.</text>
+  <text x="240" y="284" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Les 12480 lignes reçues restent dans la grille : tri, filtres, export.</text>
+  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exécuter, en cours</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le nombre de lignes reçues</text>
+  <line x1="200" y1="101.0" x2="240" y2="101" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+  <rect x="1000" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Arrêter</text>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une requête de lecture</text>
+  <line x1="1000" y1="77.0" x2="446.0" y2="90" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+  <rect x="1000" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Quitter l'arrête aussi</text>
+  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">onglet fermé, page quittée…</text>
+  <line x1="1000" y1="167.0" x2="960" y2="142" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ce qui a été arrêté</text>
+  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lignes gardées, requête annulée</text>
+  <line x1="200" y1="247.0" x2="240" y2="249" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+</svg>
+
+Quitter la lecture arrête aussi la requête dans la base : fermer l'onglet, changer de page ou relancer l'écran pendant une lecture. Le serveur constate en moins d'une seconde que plus personne n'attend les lignes et annule l'instruction, au lieu de la laisser s'exécuter jusqu'au bout.
+
+**Arrêter** n'est proposé que pour une requête de lecture.
+
+---
+
 ## Types d'écrans — selon les champs renseignés
 
 Il n'y a pas de discriminant `kind` ; les différentes formes d'écran proviennent des champs que l'on remplit :

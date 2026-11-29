@@ -87,6 +87,8 @@ L'interruption de service dure le temps de redémarrer le conteneur, en généra
 
 Framework et applications sont mis à jour en une seule exécution. Pour actualiser seulement les applications, sans nouvelle image du framework : `./liberty apps <wheel>`.
 
+Un wheel qui demande une version de Liberty Next plus récente que celle sur laquelle il est installé est refusé avant toute écriture. Avec `./liberty upgrade --apps`, le wheel est installé après la nouvelle image du framework, et c'est cette image qui sert de comparaison — voir [La version de Liberty Next requise](./deploy-prebuilt-apps.md#framework-version).
+
 Ce qui appartient à l'installation reste inchangé, `--force-config` compris : les pools, la **Database** et les **Other databases** d'un connecteur SQL (une par environnement), le serveur et les environnements d'un connecteur API. Voir [Applications sous licence](./deploy-prebuilt-apps.md).
 
 ---
@@ -130,6 +132,11 @@ Le framework crée et complète ses propres tables au démarrage. Les bases des 
 - `./liberty status`, `./liberty doctor` et le journal du serveur au démarrage signalent celles en attente ;
 - `./liberty migrate --dry-run` les liste, `./liberty migrate` les applique ;
 - avec `LIBERTY_AUTO_MIGRATE=1` dans `.env`, le serveur les applique lui-même au démarrage.
+
+Une exécution ne se limite pas aux migrations en attente :
+
+- **Elle répare le schéma d'une application.** Même sans migration en attente, la mise à jour de chaque application s'exécute : une table déclarée dans ses modèles et absente de la base est créée, une colonne manquante est ajoutée. Sur une base déjà à jour, rien ne change et le résultat indique *up-to-date*.
+- **Elle applique les tables déclarées.** Une table dont la structure est déclarée dans un connecteur (son étape *Structure*) est créée, ou complétée de ce qui lui manque, sur chaque base du connecteur ; une modification qui ferait perdre des données est refusée et signalée. Voir [La structure d'une table](../framework/table-structure.md). `--dry-run` compte une telle table parmi les changements en attente.
 
 Chaque exécution est enregistrée dans **Liberty Next → Déployer → Historique → Upgrades**. Pour une base dont la version enregistrée est en avance sur ses tables réelles, `liberty-admin migrate --app nomasx1 --stamp <révision>` enregistre la version sans rien exécuter, puis applique ce qui reste — voir [CLI](../references/cli.md#migrate).
 

@@ -1,6 +1,6 @@
 ---
 title: L'espace Liberty Next
-description: "L'espace Liberty Next réservé aux superutilisateurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement."
+description: "L'espace Liberty Next réservé aux superutilisateurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, interfaces, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement."
 keywords: [Liberty Next, espace, paramètres, Construire, Administrer, Exploiter, Déployer, Documenter, éditeurs, connecteurs, écrans, paramètres de l'application, recharger la config, superutilisateur]
 ---
 
@@ -158,6 +158,7 @@ Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une applic
 |---|---|---|---|
 | — | **Vue d'ensemble** | Les applications de l'installation et les huit étapes de construction d'une application. | [Vue d'ensemble et Studio](../studio.md#overview) |
 | **Construire** | **Studio** | La carte d'une application — menu, écrans, données, services —, modifiée sur place. | [Vue d'ensemble et Studio](../studio.md#studio) |
+| | **Interfaces** | Une source lue dans une base, transformée, écrite dans une table d'une autre base. | [Interfaces](../interfaces.md) |
 | | **Assistant** | Ouvre l'Assistant de création d'écran. | [Assistant de création d'écran](../build/screen-assistant.md) |
 | **Données** | **Connecteurs** | Requêtes, tables, séquences et lookups des connecteurs SQL ; points d'accès des connecteurs API ; réglages des connecteurs. | [Connecteurs](../connectors.md), [Requêtes](../build/queries/overview.md), [Points d'accès d'API](../build/api-endpoints.md) |
 | | **Dictionnaire** | Entrées, énumérations, lookups, séquences. | [Dictionnaire](../dictionary.md) |
@@ -176,6 +177,7 @@ Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une applic
 | | **Thème** | Palette, police et taille du texte, avec un aperçu en sombre et en clair. | — |
 | **Exploiter** | **Résultats des tests** | Le bilan des tests, exécution après exécution. | [Résultats des tests](../../monitoring/test-results.md) |
 | | **Surveillance** | La vue en direct de l'instance. | [La page Surveillance](../../monitoring/dashboard.md) |
+| | **Bases de données** | Les bases PostgreSQL des pools : taille, croissance, autovacuum, connexions ; sauvegarde et suppression. | [Bases de données](../../monitoring/databases.md) |
 | | **Tâches** | Les tâches Nomaflow. | [Tâches](../../nomaflow/jobs/catalog.md) |
 | **Déployer** | **Intégrité** | Les contrôles croisés de toute la configuration : vérifier, puis livrer. | — |
 | | **Paquet**, **Modifications**, **Historique** | Les paquets, les paquets de modifications, l'historique de la configuration. | [Paquets](../build/packages.md), [Paquets de modifications](../../nomaflow/change-packages.md), [Historique de la configuration](./config-history.md) |

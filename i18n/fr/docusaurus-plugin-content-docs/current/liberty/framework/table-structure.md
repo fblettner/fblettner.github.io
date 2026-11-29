@@ -1,0 +1,397 @@
+---
+title: La structure d'une table
+description: "Liberty Next → Données → Connecteurs → une table → Structure : les colonnes et les index d'une table qui appartient à l'application, déclarés dans la configuration — comparés à la base, créés ou complétés sans perte de données, lus depuis une table existante, chargés depuis un tableur ou un fichier CSV — et les tables qu'une application installée crée elle-même, affichées en lecture seule."
+keywords: [Liberty Next, structure de table, table déclarée, colonnes, index, clé primaire, ALTER TABLE, CREATE TABLE, liberty-admin migrate, données initiales, charger un fichier, xlsx, csv, PostgreSQL, Oracle, SQL Server]
+---
+
+# La structure d'une table
+
+Une table d'un connecteur SQL peut porter sa **structure** — ses colonnes et ses index — quand elle appartient à l'application : une table de paramètres, de référentiel ou de résultats qu'aucun autre système ne crée. Le framework crée alors la table dans la base et la tient à jour : colonne ou index manquant ajouté, texte ou nombre élargi, à la demande depuis l'étape **Structure** de la table et à chaque `liberty-admin migrate`. Rien n'est jamais supprimé, rétréci ou retypé de lui-même. Une table sans structure — une table JD Edwards, la table d'un autre système — n'est jamais modifiée.
+
+Accès : **Liberty Next → Données → Connecteurs** → un connecteur SQL → **Tables** → une table → l'étape **Structure**, entre **Général** et **Lecture**.
+
+---
+
+## Vue d'ensemble
+
+<svg viewBox="0 0 1320 696" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="tst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="tst-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="tst-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="tst-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="880" height="656" rx="14" fill="url(#tst-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="44" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="ui-monospace, monospace">customers</text>
+  <text x="320" y="44" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">· connecteur crm · pool crm</text>
+  <rect x="240" y="58" width="80" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="74" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Général</text>
+  <rect x="326" y="58" width="270" height="40" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="336" y="74" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Structure</text>
+  <text x="336" y="89" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">5 colonne(s) · créée et élargie par le framework</text>
+  <rect x="602" y="58" width="110" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="612" y="74" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lecture</text>
+  <text x="612" y="89" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">réglée</text>
+  <rect x="718" y="58" width="120" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="728" y="74" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Mise à jour</text>
+  <text x="728" y="89" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">réglée</text>
+  <rect x="844" y="58" width="110" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="854" y="74" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Insertion</text>
+  <text x="854" y="89" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">réglée</text>
+  <rect x="960" y="58" width="110" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="970" y="74" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Suppression</text>
+  <text x="970" y="89" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">réglée</text>
+  <line x1="220" y1="108" x2="1100" y2="108" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="126" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">La table que possède l'application : le framework la crée, ajoute une colonne ou un index manquant, élargit un texte ou un nombre — à la demande ici</text>
+  <text x="240" y="139" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">et à chaque mise à jour (liberty-admin migrate). Rien n'est supprimé, rétréci ou retypé de lui-même.</text>
+  <rect x="240" y="148" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="162.5" fill="#475569" fontSize="10" fontFamily="ui-monospace, monospace">customers</text>
+  <rect x="468" y="148" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="478" y="162.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Schéma (vide : celui de la connexion)</text>
+  <text x="240" y="192" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colonnes</text>
+  <text x="246" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM</text>
+  <text x="366" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
+  <text x="506" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TAILLE / CHIFFRES</text>
+  <text x="590" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DÉCIMALES</text>
+  <text x="660" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CLÉ</text>
+  <text x="708" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OBLIGATOIRE</text>
+  <text x="778" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALEUR PAR DÉFAUT</text>
+  <text x="878" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ÉLÉMENT DU DICTIONNAIRE</text>
+  <text x="1006" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
+  <rect x="243" y="220" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customer_id</text>
+  <rect x="363" y="220" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Grand nombre entier  ▾</text>
+  <rect x="668" y="225" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M670.5,230.5 L672.8,232.8 L676.8,228" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="685" y="234" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="225" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M718.5,230.5 L720.8,232.8 L724.8,228" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="733" y="234" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="220" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="875" y="220" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">CUSTOMER_ID</text>
+  <text x="1006" y="234" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="244" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">name</text>
+  <rect x="363" y="244" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Texte  ▾</text>
+  <rect x="503" y="244" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="513" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">120</text>
+  <rect x="587" y="244" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="597" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="668" y="249" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="258" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="249" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M718.5,254.5 L720.8,256.8 L724.8,252" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="733" y="258" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="244" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="875" y="244" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">NAME</text>
+  <text x="1006" y="258" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="268" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">country</text>
+  <rect x="363" y="268" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Texte  ▾</text>
+  <rect x="503" y="268" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="513" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="587" y="268" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="597" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="668" y="273" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="282" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="273" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="733" y="282" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="268" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">FR</text>
+  <rect x="875" y="268" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">COUNTRY</text>
+  <text x="1006" y="282" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="292" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">credit_limit</text>
+  <rect x="363" y="292" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Nombre décimal  ▾</text>
+  <rect x="503" y="292" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="513" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">15</text>
+  <rect x="587" y="292" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="597" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="668" y="297" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="306" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="297" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="733" y="306" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="292" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="875" y="292" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
+  <text x="1006" y="306" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="316" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">created_at</text>
+  <rect x="363" y="316" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Date et heure  ▾</text>
+  <rect x="668" y="321" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="330" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="321" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="733" y="330" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="316" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="875" y="316" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
+  <text x="1006" y="330" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="240" y="342" width="127" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="303.5" y="355.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une colonne</text>
+  <text x="240" y="380" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Index</text>
+  <rect x="240" y="388" width="200" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="401.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customers_ix1</text>
+  <rect x="448" y="388" width="340" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="458" y="401.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">country</text>
+  <rect x="800" y="393" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="817" y="402" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Unique</text>
+  <rect x="240" y="414" width="112" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="296.0" y="427.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un index</text>
+  <rect x="240" y="446" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="310.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Voir les changements</text>
+  <rect x="389" y="446" width="147" height="22" rx="5" fill="url(#tst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="462.5" y="460.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Appliquer à la base</text>
+  <rect x="544" y="446" width="159" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="623.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Écrire les instructions</text>
+  <rect x="711" y="446" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="781.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">La lire dans la base</text>
+  <rect x="860" y="446" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="930.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Oublier la structure</text>
+  <rect x="240" y="480" width="840" height="62" rx="8" fill="rgba(255,159,10,0.08)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="252" y="497" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">2 instruction(s) amènent customers à ce qui est déclaré.</text>
+  <text x="260" y="513" fill="#fb923c" fontSize="9" fontFamily="system-ui, sans-serif">• country: 3 characters in the database, 2 declared — a column is not narrowed</text>
+  <text x="252" y="530" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Conservées, non déclarées : legacy_code.</text>
+  <rect x="240" y="550" width="840" height="44" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="567" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">ALTER TABLE customers ADD credit_limit NUMERIC(15, 2) DEFAULT 0;</text>
+  <text x="252" y="584" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">CREATE INDEX customers_ix1 ON customers (country)</text>
+  <text x="240" y="616" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Charger un fichier</text>
+  <text x="240" y="631" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Un tableur ou un fichier délimité, sa première ligne nommant les colonnes : toutes les lignes entrent, ou aucune.</text>
+  <rect x="240" y="640" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="654.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customers.xlsx</text>
+  <rect x="512" y="646" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="529" y="655" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Vider la table d'abord</text>
+  <rect x="653.88" y="640" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="693.88" y="654.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">⤒ Charger</text>
+  <rect x="20" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Étape Structure</text>
+  <text x="30" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">entre Général et Lecture</text>
+  <line x1="200" y1="77.0" x2="326" y2="78" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="146" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="161" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Nom dans la base</text>
+  <text x="30" y="174" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vide : celui de la table</text>
+  <line x1="200" y1="163.0" x2="240" y2="159" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colonnes</text>
+  <text x="30" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">type, taille, clé, obligatoire, défaut</text>
+  <line x1="200" y1="253.0" x2="243" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="374" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="389" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Index</text>
+  <text x="30" y="402" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nom, colonnes, unique</text>
+  <line x1="200" y1="391.0" x2="240" y2="398" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="490" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="505" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Refusé, avec la raison</text>
+  <text x="30" y="518" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rétréci, retypé, clé changée</text>
+  <line x1="200" y1="507.0" x2="260" y2="510" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="626" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="641" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Charger un fichier</text>
+  <text x="30" y="654" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">xlsx / csv, tout ou rien</text>
+  <line x1="200" y1="643.0" x2="240" y2="651" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Élément du dictionnaire</text>
+  <text x="1130" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">libellé et règles de la colonne</text>
+  <line x1="1120" y1="253.0" x2="912" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="440" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="455" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Voir les changements</text>
+  <text x="30" y="468" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lecture seule, liste ce qui manque</text>
+  <line x1="200" y1="457.0" x2="240" y2="457" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="384" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="399" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Appliquer à la base</text>
+  <text x="1130" y="412" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">instructions affichées, puis exécutées</text>
+  <line x1="1120" y1="401.0" x2="462.5" y2="446" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="486" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="501" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">La lire dans la base</text>
+  <text x="1130" y="514" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une table déjà présente</text>
+  <line x1="1120" y1="503.0" x2="781.5" y2="468" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="550" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="565" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Les instructions</text>
+  <text x="1130" y="578" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans le dialecte de la base</text>
+  <line x1="1120" y1="567.0" x2="1080" y2="572" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+</svg>
+
+---
+
+## Trois sortes de tables \{#kinds\}
+
+La carte de l'étape indique la sorte de table, et l'étape affiche ce qui lui correspond :
+
+| La carte indique | La table | L'étape affiche |
+|---|---|---|
+| *pas celle de l'application* | Ne déclare aucune structure : le framework ne la crée ni ne la modifie jamais (une table JD Edwards, la table d'un autre système). | Une courte explication, **Déclarer sa structure** et **La lire dans la base**. |
+| *N colonne(s) · créée et élargie par le framework* | Déclare sa structure. | L'éditeur des colonnes et des index, les boutons qui la comparent à la base et l'appliquent, et **Charger un fichier**. |
+| *N colonne(s) · appartient à nomasx1* | Appartient à une application installée, qui la crée et la modifie à chacune de ses mises à jour. | Ses colonnes et ses index, en lecture seule — voir [Les tables d'une application](#owned). |
+
+---
+
+## Déclarer une structure \{#declare\}
+
+Deux points de départ :
+
+- **Déclarer sa structure** commence par une colonne, `id`, de type **Grand nombre entier**, qui sert de clé.
+- **La lire dans la base** remplit la structure à partir de la table déjà présente dans la base — ses colonnes, leurs types et tailles, la clé, les index. C'est la méthode habituelle pour une table créée à la main ou par un script, dont le framework doit prendre en charge la structure.
+
+Au-dessus des colonnes, deux champs :
+
+| Champ | Effet |
+|---|---|
+| **Son nom dans la base (vide : le nom de la table)** | Le nom de la table dans la base, quand il diffère de son nom dans le connecteur. |
+| **Schéma (vide : celui de la connexion)** | Le schéma de la base qui contient la table. Vide, le schéma de travail du compte du pool. |
+
+La structure est enregistrée avec le connecteur par **Enregistrer**, sur la page des connecteurs. La déclarer, la modifier ou l'oublier ne change rien dans la base : seuls [Appliquer à la base](#apply) et le prochain `liberty-admin migrate` le font.
+
+### Colonnes \{#columns\}
+
+| Colonne | Effet |
+|---|---|
+| **Nom** | Le nom de la colonne dans la base : lettres, chiffres et `_`, en commençant par une lettre. |
+| **Type** | **Texte**, **Nombre entier**, **Grand nombre entier**, **Nombre décimal**, **Date**, **Date et heure**, **Oui / non**, **Texte long** — traduit dans le type propre à chaque base. |
+| **Taille / chiffres** | Pour un **Texte** : le nombre maximal de caractères, 255 si le champ est vide (4 000 au plus). Pour un **Nombre décimal** : le nombre total de chiffres (38 au plus) ; vide, autant que la base le permet. |
+| **Décimales** | Pour un **Nombre décimal** : les chiffres après la virgule. |
+| **Clé** | La colonne fait partie de la clé primaire. Une colonne de clé est toujours obligatoire. Aucune numérotation automatique : la valeur d'une clé vient des données ou d'une séquence, comme l'attendent les écrans. |
+| **Obligatoire** | La colonne ne peut pas rester vide. |
+| **Valeur par défaut** | La valeur écrite quand une ligne n'en donne pas — un nombre en chiffres, un texte tel quel. |
+| **Élément du dictionnaire** | L'entrée du [dictionnaire](./dictionary.md) qui donne son libellé et son format à la colonne dans les écrans. |
+
+Les flèches montent ou descendent une colonne ; la corbeille la retire de la structure — pas de la base. **Ajouter une colonne** ajoute une colonne **Texte** à la fin.
+
+### Index \{#indexes\}
+
+Chaque index a un **Nom** (proposé sous la forme `<table>_ix1`, `<table>_ix2`…), ses **Colonnes, séparées par des virgules**, dans l'ordre, et **Unique** quand deux lignes ne peuvent pas partager les mêmes valeurs. **Ajouter un index** en ajoute un.
+
+### Contrôles \{#checks\}
+
+Un bandeau signale ce qui empêche de comparer ou d'appliquer la structure ; les boutons restent désactivés jusqu'à la correction :
+
+| Message | Cause |
+|---|---|
+| *Déclarez au moins une colonne.* | La structure ne contient aucune colonne. |
+| *Colonne X : lettres, chiffres et _ seulement.* | Un nom de colonne est vide ou contient un autre caractère. |
+| *La colonne X est déclarée deux fois.* | Deux colonnes portent le même nom (sans tenir compte de la casse). |
+| *Index X : donnez-lui un nom et des colonnes de la table.* | Un index n'a pas de nom, pas de colonne, ou cite une colonne absente de la structure. |
+
+---
+
+## Comparer et appliquer \{#apply\}
+
+| Bouton | Effet |
+|---|---|
+| **Voir les changements** | Compare la structure, telle qu'elle est sur la page — enregistrée ou non —, avec la table de la base du connecteur, et affiche les instructions qui l'y amèneraient. Lecture seule. |
+| **Appliquer à la base** | Affiche les mêmes instructions dans une confirmation ; une fois confirmées, les exécute dans une seule transaction — toutes ou aucune. |
+
+La réponse est un bandeau, suivi des instructions :
+
+- *customers est telle que déclarée : rien à faire.*
+- *customers n'existe pas : 3 instruction(s) la créent.* — la table avec sa clé, puis ses index.
+- *2 instruction(s) amènent customers à ce qui est déclaré.*
+- *customers : 2 instruction(s) appliquée(s).*
+
+Les instructions sont écrites dans le dialecte de la base du connecteur — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… Sous SQLite, qui n'impose pas la taille d'une colonne, rien n'est élargi.
+
+L'étape travaille sur le pool propre au connecteur. Pour un [connecteur sur plusieurs bases](./connectors.md#multi-pool), les autres bases reçoivent la structure au prochain `liberty-admin migrate`, qui l'applique sur chacune.
+
+### Ce qui est fait \{#done\}
+
+| Dans la structure | Dans la base |
+|---|---|
+| Une table absente de la base | Créée, avec sa clé et ses index. |
+| Une colonne absente de la table | Ajoutée. Une colonne obligatoire demande aussi une **Valeur par défaut** : une table qui contient déjà des lignes la refuserait. |
+| Un **Texte** de plus grande taille | Élargi. |
+| Un **Nombre décimal** avec plus de chiffres | Élargi. |
+| Une colonne décochée **Obligatoire** | Rendue facultative. |
+| Un index absent de la table | Créé. |
+
+### Ce qui est refusé \{#refused\}
+
+Un changement qui pourrait perdre des données, ou échouer sur les lignes existantes, n'est pas effectué. Le bandeau le cite avec sa raison, et le reste est appliqué :
+
+| Changement | Raison affichée |
+|---|---|
+| Une colonne rétrécie — moins de caractères ou moins de chiffres | *a column is not narrowed* / *a number is not narrowed* |
+| Une colonne d'un autre type | *a type is not changed* — sauf une colonne **Nombre entier** de la base déclarée en **Grand nombre entier** ou en **Nombre décimal**, acceptée telle quelle. |
+| Une colonne facultative dans la base, déclarée **Obligatoire** | *made required by hand once every row has a value* |
+| Une nouvelle colonne **Obligatoire** sans **Valeur par défaut** | *a new column that may not be empty needs a default* |
+| Une autre clé primaire | *a key is not changed* |
+
+Une colonne présente dans la base et absente de la structure est conservée, et signalée : *Conservées, non déclarées : legacy_code.* Ces changements se font à la main sur la base ; **La lire dans la base** réaligne ensuite la structure.
+
+---
+
+## Écrire les instructions \{#statements\}
+
+**Écrire les instructions** rédige les quatre requêtes de la table — **Lecture**, **Mise à jour**, **Insertion**, **Suppression** — à partir de ses colonnes, selon les conventions des écrans : paramètres en majuscules (`:NAME`) et ligne retrouvée par la valeur d'origine de sa clé (`:CUSTOMER_ID_ORIGINAL`). Les requêtes d'écriture sont marquées inscriptibles. Une table sans clé ne reçoit que la **Lecture**. Si la table a déjà des requêtes, une confirmation cite celles qui seront remplacées.
+
+---
+
+## Oublier la structure \{#forget\}
+
+**Oublier la structure** retire la déclaration du connecteur, après confirmation. La table reste telle quelle dans la base ; le framework ne la crée ni ne la modifie.
+
+---
+
+## Charger un fichier \{#load\}
+
+**Charger un fichier**, en bas de l'étape, remplit la table à partir d'un tableur (`.xlsx`, `.xlsm`) ou d'un fichier délimité (`.csv`, `.txt`, `.tsv`) — valeurs de référence, paramètres initiaux :
+
+- la première ligne nomme les colonnes ; chaque colonne du fichier va dans la colonne de même nom de la table, ses valeurs converties au type de la colonne ;
+- toutes les lignes entrent, ou aucune : la première ligne illisible arrête le chargement et est citée — *customers.csv, line 42: … — nothing was loaded* ;
+- **Vider la table d'abord** supprime les lignes de la table avant le chargement, dans la même transaction ;
+- la table doit exister dans la base — appliquer d'abord sa structure ; un fichier de plus de 200 000 lignes est refusé.
+
+La réponse indique les lignes chargées et les colonnes remplies : *1 240 ligne(s) chargée(s) (customer_id, name, country).* Pour un fichier qui revient chaque jour ou chaque mois, l'outil adapté est une tâche Nomaflow avec une [étape `file_load`](../nomaflow/steps.md#file-load) : rejets conservés, partitions, dossier surveillé.
+
+---
+
+## Les tables d'une application \{#owned\}
+
+Une application installée — Nomasx-1, Nomajde — crée et modifie ses propres tables à chacune de ses mises à jour. Sur un connecteur qui accède à la base d'une telle application, une table qu'elle possède affiche, dans son étape **Structure**, les colonnes que l'application lui donne — **Nom**, **Type**, **Clé**, **Obligatoire** — et ses index, en lecture seule, sous le bandeau *L'application nomasx1 possède cette table…*. Pour changer une telle table, il faut changer l'application : une structure déclarée par-dessus entrerait en concurrence avec ses mises à jour.
+
+**Écrire les instructions** et **Charger un fichier** restent disponibles sur ces tables.
+
+---
+
+## À chaque mise à jour \{#migrate\}
+
+`liberty-admin migrate` — exécuté par chaque mise à jour, `./liberty upgrade` comme `liberty-ops upgrade` — applique chaque table déclarée sur chaque base de son connecteur, comme le fait **Appliquer à la base** : les tables manquantes sont créées, ce qui leur manque est ajouté, les changements refusés sont listés. `--dry-run` recense les tables qui changeraient, sans les modifier. Une table en erreur n'arrête pas les autres. Quand la commande est limitée à une application (`--app`), les tables déclarées sont laissées de côté. Voir [Migrations de schéma](../installation/upgrading.md#migrations) et la [CLI](../references/cli.md#migrate).
+
+---
+
+## Sous le capot \{#under-the-hood\}
+
+La structure est enregistrée avec la table dans `connectors.toml`, sous la clé `structure` de la table. L'étape Structure est le moyen de la modifier.
+
+---
+
+## Accès \{#access\}
+
+La page des connecteurs fait partie de l'espace Liberty Next : elle est réservée aux superutilisateurs. Le serveur le vérifie à chaque appel — aperçu, application, lecture, chargement.
+
+---
+
+## Conseils & bonnes pratiques \{#tips\}
+
+- **Partir de la base** : pour une table qui existe déjà, **La lire dans la base** donne les colonnes et la clé exactes ; il ne reste qu'à ajuster.
+- **Voir les changements avant d'appliquer**, sur chaque environnement : une table peut différer d'une base à l'autre.
+- **Donner une valeur par défaut à une colonne obligatoire** quand la table contient déjà des lignes — ou l'ajouter facultative, la remplir, puis la rendre obligatoire à la main.
+- **Renseigner l'élément du dictionnaire** de chaque colonne : les écrans affichent alors son libellé et son format sans autre réglage.
+- **Charger les valeurs de référence avec Charger un fichier** une fois ; pour un fichier récurrent, passer par une tâche Nomaflow.
+
+---
+
+## Voir aussi
+
+- [Connecteurs](./connectors.md#list-beside) — les étapes et les requêtes d'une table.
+- [Une nouvelle base](./connectors.md#new-database) — la base dans laquelle les tables sont créées.
+- [Dictionnaire](./dictionary.md) — les libellés et les formats des colonnes.
+- [Mise à jour](../installation/upgrading.md#migrations) — ce qu'applique `liberty-admin migrate`.

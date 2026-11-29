@@ -343,6 +343,60 @@ Tick **Read only** on a screen (a checkbox of the *What it is* stage) to make th
 
 ---
 
+## Stop a long read \{#stop-read\}
+
+A screen's rows reach the grid as the database sends them: while the read runs, its **Run** button reads *Running… N rows*, and a **Stop** button stands beside it. **Stop** ends the read: the database stops the query, the rows received so far stay in the grid, and a line says so — *Stopped by you after N rows: the query was cancelled in the database.* **Run** reads again from the start.
+
+<svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="scstop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="scstop-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="scstop-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="scstop-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="280" rx="14" fill="url(#scstop-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Customers</text>
+  <text x="350" y="48" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">crm · customers</text>
+  <text x="240" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">WHILE THE READ RUNS</text>
+  <rect x="240" y="90" width="139" height="22" rx="5" fill="url(#scstop-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="309.5" y="104.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">◌ Running… 12480 rows</text>
+  <rect x="387" y="90" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="414.5" y="104.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">■ Stop</text>
+  <rect x="850" y="90" width="110" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="860" y="104.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Max rows  50000</text>
+  <rect x="240" y="122" width="720" height="40" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="146" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">rows arrive in the grid as the database sends them…</text>
+  <text x="240" y="194" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">AFTER STOP</text>
+  <rect x="240" y="204" width="50" height="22" rx="5" fill="url(#scstop-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="265.0" y="218.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▷ Run</text>
+  <rect x="240" y="236" width="720" height="26" rx="6" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="252" y="253" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">Stopped by you after 12480 rows: the query was cancelled in the database.</text>
+  <text x="240" y="284" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">The 12480 rows received stay in the grid: sort, filter, export.</text>
+  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Run, while it reads</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the count of rows received</text>
+  <line x1="200" y1="101.0" x2="240" y2="101" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+  <rect x="1000" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Stop</text>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a read query only</text>
+  <line x1="1000" y1="77.0" x2="414.5" y2="90" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+  <rect x="1000" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Leaving also stops it</text>
+  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">tab closed, page left, new run</text>
+  <line x1="1000" y1="167.0" x2="960" y2="142" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What was stopped</text>
+  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rows kept, query cancelled</text>
+  <line x1="200" y1="247.0" x2="240" y2="249" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#scstop-arrow)"/>
+</svg>
+
+Leaving the read also stops the query in the database: closing the tab, leaving the page, or running the screen again while a read is under way. The server notices within a second that nobody waits for the rows and cancels the statement, instead of letting it run to its end.
+
+**Stop** is offered on a read query only.
+
+---
+
 ## Screen kinds — by what's set
 
 There's no `kind` discriminator; you get different screen shapes by which fields you fill in:

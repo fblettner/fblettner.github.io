@@ -58,6 +58,7 @@ keywords: [Nomaflow, planificateur, tâches, exécutions, ETL, cron, chargement 
 | Besoin | Avec Nomaflow |
 |---|---|
 | Copier chaque nuit une table d'une base de production vers une base de reporting | Une étape `sql_copy`, planifiée à 02:00. Voir [Synchronisation planifiée](./workflows/scheduled-sync.md). |
+| Alimenter un entrepôt à partir d'une table et de ses jointures, colonnes renommées et codes traduits, en fusion sur des clés | Une étape `interface` qui exécute une [interface](../framework/interfaces.md) construite dans Liberty Next → Construire → Interfaces. Voir [Étapes](./steps.md#interface). |
 | Charger des classeurs mensuels dans une table de faits, en rejouant un mois erroné | Une étape `file_load` en mode `replace_partition`, avec une requête de refus pour les périodes clôturées. Voir [Étapes](./steps.md#file-load). |
 | Traiter les fichiers déposés dans un dossier partagé | `file_load` avec un dossier surveillé : chaque fichier est chargé, puis déplacé dans `done/` ou `failed/`. |
 | Récupérer des données d'une API REST | Une étape `python` qui appelle l'API et écrit par une requête d'un connecteur. Voir [Récupération d'API](./workflows/api-pull.md). |

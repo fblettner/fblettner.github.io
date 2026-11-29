@@ -20,7 +20,7 @@ Each job is a thin wrapper over a Python callable shipped in the **`nomasx1`** p
 | **Audit trail** | LogMiner-driven change capture from the audit-source DB. | [Audit-trail jobs](#audit-trail) |
 | **Maintenance** | Materialised-view refresh, cross reference, data dictionary, configuration versions purge. | [Maintenance jobs](#maintenance) |
 
-Each shipped job has a **name** and a **category**, under which the Jobs page lists it — see [The shipped jobs](#shipped). Their shipped schedules are **switched off**, but for two housekeeping ones: the operator switches a schedule on in **Schedule a job** — or runs the job on demand — once the install is wired.
+Each shipped job has a **name** and a **category**, under which the Jobs page lists it — see [The shipped jobs](#shipped). Their shipped schedules are **switched off**, but for one housekeeping job, the purge of old configuration versions: the operator switches a schedule on in **Schedule a job** — or runs the job on demand — once the install is wired.
 
 ---
 
@@ -171,7 +171,6 @@ The jobs as the Jobs page lists them, by category. A shipped schedule carries th
 | Monitoring | Watch the instances | `nomajde-instances-watch` | Nomajde | every 15 minutes, off |
 | Monitoring | Platform snapshot | `nomajde-platform-snapshot` | Nomajde | every hour, off |
 | Monitoring | Platform reading (kept answers) | [`nomajde-platform-reading`](#nomajde-platform-reading) | Nomajde | every day at 06:00, off |
-| Monitoring | Liberty databases snapshot | `nomaflow-databases-snapshot` | Nomaflow | every day at 02:30, **on** |
 
 ### Tools, installation and demonstration \{#shipped-tools\}
 
@@ -195,7 +194,10 @@ The jobs as the Jobs page lists them, by category. A shipped schedule carries th
 
 The names are given in English and French; the Jobs page shows them in the reader's language. The menu entries that start a job carry the job's name.
 
-On a licensed installation, the Jobs page also lists *Licence usage report* (`liberty-usage-report`, every night at 04:17, **on**) under **Framework**: the framework adds it itself, it is not part of the applications' `jobs.toml` — see [Usage report](../framework/build/secure/license-key.md#usage-report).
+Two jobs are the framework's own, not part of the applications' `jobs.toml`: the framework adds them itself, under **Framework**.
+
+- *Databases snapshot* (`liberty-databases-snapshot`, category *Monitoring*, every night at 02:40, **on**), on every installation: once a day, it keeps the size, tables, rows, dead rows and connections of each PostgreSQL database of the pools — the growth shown on [Databases](../monitoring/databases.md). Reading only; 400 days kept.
+- *Licence usage report* (`liberty-usage-report`, every night at 04:17, **on**), on a licensed installation — see [Usage report](../framework/build/secure/license-key.md#usage-report).
 
 ### Withdrawn jobs \{#withdrawn\}
 
@@ -206,6 +208,7 @@ An upgrade of the applications removes a shipped job they do not carry, unless t
 | `nomasx1-init-db`, `nomasx1-init-schema-1`, `nomasx1-upgrade-schema-1` | [`deploy-databases`](#deploy-databases) creates the Nomasx-1 schema; the server's upgrade (`./liberty upgrade` — see the [CLI](../references/cli.md)) brings it up to date. |
 | `nomasx1-roles` | The predefined roles, added under **Liberty Next → Administer → Access → Roles → Add a predefined role…** — see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined). |
 | `nomasx1-xref-dump-object-1` | [`nomasx1-xref-object`](#nomasx1-xref) reads one object again. |
+| `nomaflow-databases-snapshot` (*Liberty databases snapshot*) | The framework's own [`liberty-databases-snapshot`](#shipped), which keeps the daily line in the same table. |
 | `nomajde-daily-sync` (*Copy JDE tables to nomajde*) | Nothing: the Nomajde pages read JD Edwards directly. For a table a report or a screen needs in a Liberty database, clone [`nomajde-copy-table`](#nomajde-copy-table). |
 
 ---

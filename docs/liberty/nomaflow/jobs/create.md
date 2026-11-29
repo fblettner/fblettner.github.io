@@ -195,7 +195,7 @@ Only the jobs that changed are rewritten: the other jobs of `jobs.toml` keep the
 | **Description** | Shown on the job's line and on its page. |
 | **Timezone** | Picked in the list of time zones (`Europe/Paris`, `America/New_York`): the time zone of the job's schedules that name none. |
 | **Tags** | Free labels, used by the filter of the Jobs page. |
-| **Applications** | The licensed applications the job belongs to, picked among the connectors or typed: the job is listed, scheduled and run when the licence covers one of them. Empty: always offered. See [What a key covers](../../framework/build/secure/license-key.md#jobs). |
+| **Applications** | The licensed applications the job belongs to, picked among the connectors or typed: the job is listed, scheduled and run when the licence covers one of them, and the Jobs page lists it under the first one. Empty: always offered. See [What a key covers](../../framework/build/secure/license-key.md#jobs). |
 | **Environment** | Shown when a connector runs on several databases: the pool the job works on — see [below](#environment). Blank: *the page's, else the main database*. |
 | **Timeout (seconds)** | A run still going after this is stopped. Blank: 4 hours. |
 | **What the run log holds** | *Problems only*, *The steps and their figures (usual)* or *Everything, with each statement* — the level of the scheduled runs. A run started by hand can ask for more or less in **Run with parameters**. |
@@ -378,7 +378,7 @@ The card's bin removes the parameter. Saving writes exactly what was loaded plus
 
 ### Steps
 
-The **+** on a link of the flow inserts a step at that place, among ten kinds said in words — *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message*. A click on a step's card opens it beside the flow: its **Step name**, the fields of its type, and its icons — **Up**, **Down**, **Clone step**, **Delete**. A step can be *Turned off for this install*: it never runs, even when a run or a preset selects every step. **More settings**, folded until one of them is set, holds what every step has: **Runs by default**, **Stopped after (seconds)** and **Environment** — see [Steps → Common fields](../steps.md#common). A long flow continues on the next row, and the zoom (− / % / +) is kept on the device. The fields of each type are on [Steps](../steps.md).
+The **+** on a link of the flow inserts a step at that place, among eleven kinds said in words — *Run an interface*, *Copy a table*, *Run a query*, *Run a function*, *Read a directory*, *Call an address*, *Start another job*, *Load a file*, *Export to a file*, *Produce a report*, *Send a message*. A click on a step's card opens it beside the flow: its **Step name**, the fields of its type, and its icons — **Up**, **Down**, **Clone step**, **Delete**. A step can be *Turned off for this install*: it never runs, even when a run or a preset selects every step. **More settings**, folded until one of them is set, holds what every step has: **Runs by default**, **Stopped after (seconds)** and **Environment** — see [Steps → Common fields](../steps.md#common). A long flow continues on the next row, and the zoom (− / % / +) is kept on the device. The fields of each type are on [Steps](../steps.md).
 
 ---
 

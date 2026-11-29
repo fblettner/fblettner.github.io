@@ -192,4 +192,4 @@ La page s'ouvre sur **7 derniers jours** ; le sélecteur de période de la barre
 
 Le détail d'une exécution se trouve dans **Exploitation → Exécutions** — voir [Historique des exécutions](./runs/history.md). La même carte des tâches peut être ajoutée à n'importe quel tableau de bord — voir [Tableaux de bord → Tâches](../framework/dashboards.md#jobs).
 
-Les bases de la plateforme elles-mêmes sont présentées dans [Bases de Liberty](./liberty-databases.md).
+Les bases de la plateforme elles-mêmes sont présentées dans [Liberty Next → Exploiter → Bases de données](../monitoring/databases.md).

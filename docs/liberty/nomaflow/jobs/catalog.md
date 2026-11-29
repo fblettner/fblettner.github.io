@@ -160,7 +160,7 @@ The search and the filters are kept in the browser from one visit to the next. T
 ## Groups and categories \{#groups\}
 
 - **Main jobs** comes first: the jobs tagged `main`, the ones operators run most — the collection of an application, a nightly sync.
-- Then one group per **application**, in alphabetical order: a job belongs to the application its tags or its id name (`nomasx1-collect-all` → Nomasx-1); the others go to **Framework**, last.
+- Then one group per **application**, in alphabetical order: a job belongs to the first application its **Applications** field names — see [Create a job](./create.md#sections) —; a job that names none, to the application its tags or its id name (`nomasx1-collect-all` → Nomasx-1); the others go to **Framework**, last.
 
 Inside each group, the jobs are listed under their **category**, in this order:
 
