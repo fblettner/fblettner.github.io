@@ -250,6 +250,64 @@ Une installation Docker Swarm n'a pas besoin de ce service : le swarm relance lu
 
 ---
 
+## Libérer de l'espace disque \{#disk-space\}
+
+Chaque mise à jour conserve l'image en service jusque-là (`rollback-<date>`), supprime les images de retour arrière plus anciennes et prend une sauvegarde, gardée 30 jours par défaut. Les sauvegardes, les images des versions précédentes des autres produits et le cache de construction peuvent malgré tout remplir le disque. Toutes les commandes ci-dessous se lancent dans le dossier `release/`.
+
+### Ce qui occupe la place \{#disk-check\}
+
+```bash
+df -h .                                  # le disque du dossier de la livraison
+docker system df                         # images, conteneurs, volumes, cache de construction
+du -sh backups/* 2>/dev/null | tail -5   # les dernières sauvegardes
+```
+
+### Anciennes images de retour arrière \{#disk-rollback-images\}
+
+`./liberty rollback` revient d'une seule mise à jour : il n'utilise que l'image désignée dans `.env` par `LIBERTY_ROLLBACK_TAG`. `./liberty upgrade` supprime les autres étiquettes `rollback-…`. Pour le faire à la main — par exemple sur un dossier de livraison dont les scripts n'ont pas été mis à jour —, cette commande garde celle-là et supprime les autres :
+
+```bash
+keep=$(grep '^LIBERTY_ROLLBACK_TAG=' .env | cut -d= -f2); echo "conservée : $keep"
+docker images ghcr.io/fblettner/liberty-next --format '{{.Tag}}' | grep '^rollback-' | grep -vx "$keep" \
+  | xargs -r -I{} docker rmi ghcr.io/fblettner/liberty-next:{}
+```
+
+Une étiquette qui désigne l'image en service ne libère rien : Docker garde l'image tant qu'un conteneur l'utilise.
+
+### Images que la pile n'utilise plus \{#disk-unused-images\}
+
+Les fichiers compose fixent la version de chaque image (PostgreSQL, Traefik, pgAdmin, Portainer). Les images des versions précédentes restent sur le disque après une mise à jour. Lister celles qu'utilise la pile, puis les images présentes :
+
+```bash
+docker compose config --images           # les images des fichiers compose enregistrés
+docker images                            # toutes les images du serveur
+```
+
+Supprimer par `docker rmi <image>:<étiquette>` les images de ces produits que la première liste ne cite pas ; Docker refuse de supprimer une image encore utilisée par un conteneur. Garder `alpine` : les sauvegardes et les restaurations s'exécutent dedans. Supprimer ensuite les couches d'image sans étiquette et le cache de construction :
+
+```bash
+docker image prune -f
+docker builder prune -f
+```
+
+:::warning[Ne jamais supprimer les volumes]
+`docker volume prune`, `docker system prune --volumes` et `docker compose down -v` suppriment les volumes — la base, la configuration, les fichiers. Seuls les images et le cache de construction sont supprimés ici.
+:::
+
+### Sauvegardes \{#disk-backups\}
+
+Chaque mise à jour écrit une sauvegarde dans `backups/` (ou dans le dossier donné à `./liberty backup`) et supprime celles de plus de `--keep` jours — 30 par défaut. Pour en garder moins, ou les placer sur un autre disque :
+
+```bash
+./liberty backup --keep 7                          # une sauvegarde maintenant, celles de plus de 7 jours supprimées
+./liberty backup /mnt/nas/liberty --keep 60        # les sauvegardes sur un autre disque
+./liberty upgrade --keep 7                         # la prochaine mise à jour garde 7 jours
+```
+
+Conserver la sauvegarde prise avant la dernière mise à jour (`LIBERTY_LAST_BACKUP` dans `.env`) tant qu'un [retour arrière](./upgrading.md#rollback) peut être nécessaire : `./liberty rollback` la restaure.
+
+---
+
 ## Docker Swarm \{#swarm\}
 
 `docker-compose.swarm.yml` est l'installation complète adaptée à `docker stack deploy` : mêmes cinq services, réseau overlay, chaque service placé sur un nœud manager.

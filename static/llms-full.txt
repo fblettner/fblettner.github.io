@@ -3625,6 +3625,64 @@ A Docker Swarm install needs no such service: the swarm restarts its services it
 
 ---
 
+## Free disk space \{#disk-space\}
+
+Each upgrade keeps the image that was running (`rollback-<date>`), removes the older rollback images, and takes a backup, kept 30 days by default. The backups, the images of earlier versions of the other products and the build cache can still fill the disk. Everything below runs in the `release/` folder.
+
+### See what takes the space \{#disk-check\}
+
+```bash
+df -h .                                  # the disk of the release folder
+docker system df                         # images, containers, volumes, build cache
+du -sh backups/* 2>/dev/null | tail -5   # the latest backups
+```
+
+### Old rollback images \{#disk-rollback-images\}
+
+`./liberty rollback` goes back one upgrade: it uses only the image that `.env` names in `LIBERTY_ROLLBACK_TAG`. `./liberty upgrade` removes the older `rollback-…` tags. To do it by hand — on a release folder whose scripts have not been brought up to date, for instance — this keeps that one and removes the others:
+
+```bash
+keep=$(grep '^LIBERTY_ROLLBACK_TAG=' .env | cut -d= -f2); echo "keeping $keep"
+docker images ghcr.io/fblettner/liberty-next --format '{{.Tag}}' | grep '^rollback-' | grep -vx "$keep" \
+  | xargs -r -I{} docker rmi ghcr.io/fblettner/liberty-next:{}
+```
+
+A tag that points to the image running frees nothing: Docker keeps the image as long as a container uses it.
+
+### Images the stack no longer uses \{#disk-unused-images\}
+
+The compose files pin the version of each image (PostgreSQL, Traefik, pgAdmin, Portainer). The images of earlier versions stay on the disk after an upgrade. List those the stack uses, then the images present:
+
+```bash
+docker compose config --images           # the images of the recorded compose files
+docker images                            # every image on the server
+```
+
+Remove with `docker rmi <image>:<tag>` the images of these products that the first list does not name; Docker refuses to remove an image a container still uses. Keep `alpine`: backups and restores run in it. Then remove the image layers without a tag and the build cache:
+
+```bash
+docker image prune -f
+docker builder prune -f
+```
+
+:::warning[Never remove the volumes]
+`docker volume prune`, `docker system prune --volumes` and `docker compose down -v` delete the volumes — the database, the configuration, the files. Only images and the build cache are removed here.
+:::
+
+### Backups \{#disk-backups\}
+
+Each upgrade writes a backup into `backups/` (or the folder given to `./liberty backup`), and removes those older than `--keep` days — 30 by default. To keep fewer, or to send them to another disk:
+
+```bash
+./liberty backup --keep 7                          # a backup now, older than 7 days removed
+./liberty backup /mnt/nas/liberty --keep 60        # backups on another disk
+./liberty upgrade --keep 7                         # the next upgrade keeps 7 days
+```
+
+Keep the backup taken before the last upgrade (`LIBERTY_LAST_BACKUP` in `.env`) as long as a [rollback](./upgrading.md#rollback) may be needed: `./liberty rollback` restores it.
+
+---
+
 ## Docker Swarm \{#swarm\}
 
 `docker-compose.swarm.yml` is the full layout adapted to `docker stack deploy`: same five services, overlay network, every service placed on a manager node.
@@ -4534,7 +4592,7 @@ What the command does, in order:
 | Step | Detail |
 |---|---|
 | 1. Check | Runs `doctor`. Problems are reported but do not stop the upgrade — an upgrade is often what fixes them. |
-| 2. Keep the image | The image now running is tagged locally `rollback-<date>` so that it can be started again. |
+| 2. Keep the image | The image now running is tagged locally `rollback-<date>` so that it can be started again, and the older `rollback-…` images are removed: only this one is kept, the one `./liberty rollback` goes back to. See also [Free disk space](./docker.md#disk-space). |
 | 3. Backup | `backup` of every volume and of the apps folder, kept `--keep` days (30 by default). **If the backup fails, the upgrade stops and nothing is changed.** |
 | 4. Pull and recreate | The new image is pulled and the containers recreated with the recorded compose files — HTTPS and the licensed apps stay in place. |
 | 5. Apps and migrations | With `--apps <wheel>`, the new apps bundle is installed (with its [merge plan](./deploy-prebuilt-apps.md#merge)); then the pending schema migrations are applied. |

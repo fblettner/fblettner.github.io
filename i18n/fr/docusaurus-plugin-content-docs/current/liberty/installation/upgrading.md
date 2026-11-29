@@ -71,7 +71,7 @@ Ce que fait la commande, dans l'ordre :
 | Étape | Détail |
 |---|---|
 | 1. Contrôle | Lance `doctor`. Les problèmes sont signalés mais n'arrêtent pas la mise à jour — c'est souvent elle qui les corrige. |
-| 2. Garder l'image | L'image en service est étiquetée localement `rollback-<date>` pour pouvoir être relancée. |
+| 2. Garder l'image | L'image en service est étiquetée localement `rollback-<date>` pour pouvoir être relancée, et les images `rollback-…` plus anciennes sont supprimées : seule celle-ci est conservée, celle vers laquelle revient `./liberty rollback`. Voir aussi [Libérer de l'espace disque](./docker.md#disk-space). |
 | 3. Sauvegarde | `backup` de chaque volume et du dossier des applications, conservée `--keep` jours (30 par défaut). **Si la sauvegarde échoue, la mise à jour s'arrête et rien n'est modifié.** |
 | 4. Téléchargement et recréation | La nouvelle image est téléchargée et les conteneurs recréés avec les fichiers compose enregistrés — le HTTPS et les applications sous licence restent en place. |
 | 5. Applications et migrations | Avec `--apps <wheel>`, le nouveau paquet d'applications est installé (avec son [plan de fusion](./deploy-prebuilt-apps.md#merge)) ; puis les migrations de schéma en attente sont appliquées. |

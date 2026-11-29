@@ -71,7 +71,7 @@ What the command does, in order:
 | Step | Detail |
 |---|---|
 | 1. Check | Runs `doctor`. Problems are reported but do not stop the upgrade — an upgrade is often what fixes them. |
-| 2. Keep the image | The image now running is tagged locally `rollback-<date>` so that it can be started again. |
+| 2. Keep the image | The image now running is tagged locally `rollback-<date>` so that it can be started again, and the older `rollback-…` images are removed: only this one is kept, the one `./liberty rollback` goes back to. See also [Free disk space](./docker.md#disk-space). |
 | 3. Backup | `backup` of every volume and of the apps folder, kept `--keep` days (30 by default). **If the backup fails, the upgrade stops and nothing is changed.** |
 | 4. Pull and recreate | The new image is pulled and the containers recreated with the recorded compose files — HTTPS and the licensed apps stay in place. |
 | 5. Apps and migrations | With `--apps <wheel>`, the new apps bundle is installed (with its [merge plan](./deploy-prebuilt-apps.md#merge)); then the pending schema migrations are applied. |
