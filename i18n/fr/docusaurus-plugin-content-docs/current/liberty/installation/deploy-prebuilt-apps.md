@@ -44,6 +44,7 @@ Sur une installation Python, les mêmes étapes tiennent en quelques commandes �
 |---|---|
 | `--dry-run` | Affiche le plan de fusion et s'arrête : rien n'est écrit. |
 | `--force-config` | Actualise aussi les entités livrées modifiées localement sans être marquées `override`, et donne aux menus livrés l'ordre du wheel (voir plus bas). |
+| `--any-framework` | Installe les applications même sur un Liberty Next plus ancien que la version demandée par le wheel (voir plus bas). |
 
 ### La version de Liberty Next requise \{#framework-version\}
 
@@ -53,7 +54,11 @@ Chaque wheel d'applications demande une version minimale de Liberty Next, indiqu
 error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
 ```
 
-Mettre d'abord le framework à jour — `./liberty upgrade` sous Docker, `liberty-ops upgrade` sur une installation Python —, puis installer les applications. `./liberty upgrade --apps <wheel>` et `liberty-ops upgrade --apps <wheel>` enchaînent les deux dans cet ordre. Sur une installation Python, `liberty-apps install --any-framework` force l'installation : un avertissement remplace alors l'erreur.
+Mettre d'abord le framework à jour — `./liberty upgrade` sous Docker, `liberty-ops upgrade` sur une installation Python —, puis installer les applications. `./liberty upgrade --apps <wheel>` et `liberty-ops upgrade --apps <wheel>` enchaînent les deux dans cet ordre.
+
+`--any-framework` force l'installation : un avertissement remplace alors l'erreur. L'option est acceptée par toutes les commandes d'installation : `./liberty apps`, `./install-apps.sh` et `./liberty upgrade --apps` sous Docker, `liberty-ops upgrade --apps` et `liberty-apps install` sur une installation Python.
+
+Si l'image Liberty Next est introuvable et ne peut pas être téléchargée, `./install-apps.sh` décompresse le wheel avec une image Python standard. Le contrôle porte alors sur la version de l'image utilisée par l'installation (`LIBERTY_IMAGE_TAG`), à condition qu'elle désigne une version précise, comme `7.0.104` ; avec `latest`, la version n'est pas contrôlée.
 
 ---
 

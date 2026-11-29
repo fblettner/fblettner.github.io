@@ -215,7 +215,7 @@ Puis une ligne par base :
 | **Connexions** | Les connexions ouvertes sur cette base. |
 | **Lu en mémoire** | La part des blocs lus trouvés dans la mémoire de PostgreSQL. |
 | **Version** | La version de PostgreSQL du serveur. |
-| **Sauvegarder**, **Supprimer** | La [sauvegarde de la base](#backup) et sa [suppression](#drop). **Supprimer** n'est pas proposé sur les bases propres à Liberty. |
+| **Sauvegarder**, **Supprimer** | La [sauvegarde de la base](#backup) et sa [suppression](#drop). **Supprimer** n'est proposé ni sur les bases propres à Liberty, ni sur celles de PostgreSQL (`postgres`, `template0`, `template1`). |
 
 ### Tables \{#tables\}
 
@@ -259,7 +259,7 @@ Le fichier se restaure avec `pg_restore` sur le serveur PostgreSQL, dans une bas
   <line x1="300" y1="60" x2="900" y2="60" stroke="#1f2937" strokeWidth="1"/>
   <text x="320" y="82" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Toutes les tables et lignes de dwh disparaissent, définitivement : sauvegardez-la</text>
   <text x="320" y="97" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">d'abord si elle peut servir. Les sessions ouvertes dessus sont terminées ; ses comptes</text>
-  <text x="320" y="112" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">sont conservés. Les pools dwh restent dans la configuration. Tapez son nom pour la supprimer.</text>
+  <text x="320" y="112" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">sont conservés. Le pool dwh reste dans la configuration. Tapez son nom pour la supprimer.</text>
   <rect x="320" y="132" width="560" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="330" y="148.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">dwh</text>
   <rect x="808" y="176" width="72" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
@@ -284,7 +284,7 @@ La fenêtre demande le nom de la base ; toute autre saisie est refusée. Ensuite
 
 1. Liberty ferme ses propres connexions à la base — les pools qui y mènent —, pour qu'aucune ne la garde ouverte.
 2. La base est supprimée depuis la base de maintenance du serveur (`postgres`, à défaut `template1`) ; les autres sessions ouvertes dessus sont d'abord terminées.
-3. Un bandeau confirme la suppression et cite les pools qui pointent encore sur la base. Ils restent dans la configuration : les retirer dans **Liberty Next → Administrer → Pools**.
+3. Un bandeau confirme la suppression et cite le ou les pools qui pointent encore sur la base. Ils restent dans la configuration : les retirer dans **Liberty Next → Administrer → Pools**.
 
 Les comptes de la base sont conservés, car une autre base peut les utiliser. Une base déjà absente du serveur est signalée comme telle, sans erreur. Le compte du pool doit être propriétaire de la base ou superutilisateur PostgreSQL.
 
@@ -293,7 +293,7 @@ Les comptes de la base sont conservés, car une autre base peut les utiliser. Un
 | Base | Raison |
 |---|---|
 | Les bases propres à Liberty | La base du pool `default`, et celles des pools qui contiennent les comptes, l'historique des tâches, les notifications et les paquets de modifications. **Supprimer** n'est pas proposé sur leur ligne et le serveur les refuse — y compris une base qu'un tel pool partage avec d'autres pools. |
-| Les bases de maintenance du serveur | `postgres`, `template0` et `template1` sont refusées par le serveur. |
+| Les bases propres à PostgreSQL | `postgres`, `template0` et `template1` : **Supprimer** n'est pas proposé sur leur ligne et le serveur les refuse. |
 
 ---
 

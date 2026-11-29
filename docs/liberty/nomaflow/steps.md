@@ -818,9 +818,9 @@ Runs an **interface** made in **Liberty Next → Build → Interfaces**: a sourc
 
 | Field (editor) | Notes |
 |---|---|
-| **Interface** — `interface` | Required. The interface run, picked in a list that shows each one's name, its source database and its target table: *Customers to the warehouse — jde_prod → dwh.customers*. |
+| **Interface** — `interface` | Required. The interface run, picked in a list that shows each one's name — in the reader's language when it has one —, its source database and its target table: *Customers to the warehouse — jde_prod → dwh.customers*. The list is offered to whoever edits jobs (`nomaflow:edit`); when the interfaces cannot be read, the reason shows under the field. |
 
-The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written. An interface deleted from the page fails the step that names it.
+The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written. As long as a step runs it, the interface cannot be deleted from the Interfaces page, which names the jobs concerned.
 
 ---
 

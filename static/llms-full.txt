@@ -3977,6 +3977,7 @@ On a Python install, the same steps are a few commands — see [Python server](.
 |---|---|
 | `--dry-run` | Prints the merge plan and stops: nothing is written. |
 | `--force-config` | Also refreshes the vendor entities you changed without marking them as yours, and gives the delivered menus the wheel's order (see below). |
+| `--any-framework` | Installs the apps even on a Liberty Next older than the wheel needs (see below). |
 
 ### The Liberty Next version the apps need \{#framework-version\}
 
@@ -3986,7 +3987,11 @@ Each apps wheel needs a minimum Liberty Next version, given in its release notes
 error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
 ```
 
-Upgrade the framework first — `./liberty upgrade` on Docker, `liberty-ops upgrade` on a Python install — then install the apps. `./liberty upgrade --apps <wheel>` and `liberty-ops upgrade --apps <wheel>` do both in that order. On a Python install, `liberty-apps install --any-framework` installs anyway, with a warning instead of the error.
+Upgrade the framework first — `./liberty upgrade` on Docker, `liberty-ops upgrade` on a Python install — then install the apps. `./liberty upgrade --apps <wheel>` and `liberty-ops upgrade --apps <wheel>` do both in that order.
+
+`--any-framework` installs anyway, with a warning instead of the error. Every way in accepts it: `./liberty apps`, `./install-apps.sh` and `./liberty upgrade --apps` on Docker, `liberty-ops upgrade --apps` and `liberty-apps install` on a Python install.
+
+When the Liberty Next image cannot be found or pulled, `./install-apps.sh` unpacks the wheel with a plain Python image instead. The check then uses the image tag the installation runs (`LIBERTY_IMAGE_TAG`) when it names a version, such as `7.0.104`; with `latest`, the version is not checked.
 
 ---
 
@@ -4621,7 +4626,7 @@ Downtime is the time the container takes to restart, usually well under a minute
 
 Framework and apps are upgraded in one run. To refresh the apps alone, without a new framework image: `./liberty apps <wheel>`.
 
-A wheel that needs a more recent Liberty Next than the one it is installed on is refused before anything is written. In `./liberty upgrade --apps`, the wheel is installed after the new framework image, and that image is the one compared — see [The Liberty Next version the apps need](./deploy-prebuilt-apps.md#framework-version).
+A wheel that needs a more recent Liberty Next than the one it is installed on is refused before anything is written. In `./liberty upgrade --apps`, the wheel is installed after the new framework image, and that image is the one compared — see [The Liberty Next version the apps need](./deploy-prebuilt-apps.md#framework-version). `--any-framework` (`./liberty upgrade --apps <wheel> --any-framework`, `liberty-ops upgrade --apps <wheel> --any-framework`) installs the wheel anyway.
 
 What belongs to the installation stays as it is, `--force-config` included: the pools, a SQL connector's **Database** and **Other databases** (one per environment), and an API connector's server and environments. See [Licensed apps](./deploy-prebuilt-apps.md).
 
@@ -5636,18 +5641,18 @@ Access: **Liberty Next → Build → Interfaces**, for superusers.
 
 ## The list of interfaces \{#list\}
 
-The left column lists the interfaces by name, each with where it reads and where it writes — `crm.CONTACTS → dwh.contacts`; a source written as a query shows `query` in place of its table. A click opens the interface on the right.
+The left column lists the interfaces by name, each with where it reads and where it writes — `crm.CONTACTS → dwh.contacts`; a source written as a query shows `query` in place of its table. As soon as one interface names an **Application**, the list is grouped by application, those without one under *No application*. A click opens the interface on the right.
 
 | Button | What it does |
 |---|---|
-| **New interface** | Asks for its name — *what it brings where* — and adds an interface reading and writing the `default` pool, to fill in. Its identifier is made from the name: lower case, letters, digits and `_`. |
+| **New interface** | Asks for its name — *what it copies, and where to* — and adds an interface reading and writing the `default` pool, to fill in. Its identifier is made from the name: lower case, letters, digits and `_`. |
 | **Discard** | Goes back to the interfaces as last saved. |
 | **Save** | Saves every interface. An incomplete one is not saved: it is selected and the page says *… is not complete: see what it lacks below*. |
-| 🗑 (beside **Run now**) | Deletes the interface, after a confirmation: *A job step that runs it will fail*. The deletion is written at **Save**. |
+| 🗑 (beside **Run now**) | Deletes the interface, after a confirmation; the deletion is written at **Save**. An interface a job runs is not deleted: the page names the jobs — *… is run by the job … : remove that step first, then delete the interface* —, and **Save** refuses its removal as long as a job step runs it. |
 
 *unsaved changes* shows beside the buttons as long as something is not saved; leaving the page then asks first.
 
-Above the flow, **Name** and **Description** say what the interface brings where. **Preview** and **Run now** are greyed while the interface lacks something: a yellow band under the flow says what — *Pick the source database*, *Name the source table, or give the query*, *A join needs its table, its short name and its condition*, *Pick the target database and table*, *A merge names its keys*, *A mapping line names its target column*, *A target column is mapped twice*.
+Above the flow, **Name** and **Description** say what the interface copies, and where to. **Application** ties it to an application — picked among the connectors and the applications other interfaces name, or typed; *No application* leaves it out. Once a name is given, **In the other languages** holds its name in each language of the installation; left blank, the name above is shown. **Preview** and **Run now** are greyed while the interface lacks something: a yellow band under the flow says what — *Pick the source database*, *Name the source table, or give the query*, *A join needs its table, its short name and its condition*, *Pick the target database and table*, *A merge names its keys*, *A mapping line names its target column*, *A target column is mapped twice*. With *Drop and create anew*, a target table that Liberty or an application owns is refused at **Preview** and at **Save** as well as at the run — see [The ways of writing](#modes).
 
 ---
 
@@ -5662,7 +5667,7 @@ The interface is drawn from left to right: **Source**, with one box per joined t
 | Field | What it holds |
 |---|---|
 | **Database (pool)** | The pool read. The list holds the database pools — not the HTTP servers nor the directories —, each with its kind of database. |
-| **Read** | *A table and its joins*, or *A query of my own*. |
+| **Read** | *A table and its joins*, or *A query written here*. |
 
 ### A table and its joins \{#source-table\}
 
@@ -5679,11 +5684,11 @@ The interface is drawn from left to right: **Source**, with one box per joined t
 | **Schema**, **Table** | The table joined. |
 | **Short name** | Its name in the columns, the condition and the other joins — `j1`, `j2`… by default. |
 | **Join** | *Rows found on both sides* (inner join) or *Every row of the first* (left join). |
-| **Joined on** | The condition: `j1.ALAN8 = t.ABAN8`; several conditions are written with `AND`. |
+| **Join condition** | The condition: `j1.ALAN8 = t.ABAN8`; several conditions are written with `AND`. |
 
 **Remove the join** takes it away.
 
-### A query of my own \{#source-query\}
+### A query written here \{#source-query\}
 
 **The query (a SELECT)** gives the rows: any `SELECT` the database accepts, for a source a table and its joins do not describe — a union, an aggregate, a sub-query. Its column names are the ones the rows carry.
 
@@ -5712,7 +5717,7 @@ As soon as the source is complete — its database and table, or its query —, 
 | **Source column** | A column of the source, as the rows carry it. Empty for a rule that needs none: *A fixed value*, *Columns joined*. |
 | **Rule** | What is done to the value — see [below](#rules). |
 | **Its settings** | The fields the rule asks for. |
-| **Type (when created)** | The column's type when the interface creates the target table: *Text* (default), *Whole number*, *Large whole number*, *Decimal number*, *Date*, *Date and time*, *Yes / no*. A table already there keeps its own types. |
+| **Type (when created)** | The column's type when the interface creates the target table: *Text* (default), *Whole number*, *Large whole number*, *Decimal number*, *Date*, *Date and time*, *Yes / no*. A text column has a second box beside it, *Its size when the table is created (text)*: 4000 characters when left blank. A table already there keeps its own types. |
 
 Under the lines: **Auto map**, **Add a column** and **Back to a plain copy**, which removes every line.
 
@@ -5750,26 +5755,27 @@ Each value is written as its column takes it. A text going into a text column is
 |---|---|
 | **Database (pool)** | The pool written. |
 | **Schema**, **Table** | The table written — see [Picking a table](#table-picker). **New…** names a table not in the database yet (letters, digits and `_`, starting with a letter; the source table's name is proposed): it is created at the first run. |
-| **Written** | How the rows are written — see [below](#modes). |
-| **Keys (merge)** | The columns that identify a row, for *Merged on keys*: picked among the mapping's target columns or, for a plain copy, the columns the source and the target share. |
+| **Write mode** | How the rows are written — see [below](#modes). |
+| **Keys (merge)** | The columns that identify a row, for *Merge on keys*: picked among the mapping's target columns or, for a plain copy, the columns the source and the target share. |
 | **Create the table from the mapping when it is missing** | Ticked: a missing target table is created at the first run. Ticked by itself when a table is picked. |
+| **Rows per batch** | The rows read and written at a time: 10 to 50,000; 1,000 when left blank. |
 
 Under the fields, a line gives the columns of the table — or says *This table is not in the target database yet*.
 
 ### The ways of writing \{#modes\}
 
-| Written | What a run does |
+| Write mode | What a run does |
 |---|---|
-| *Added to the table* | Adds the rows read to those already there. |
-| *Replacing its rows* | Empties the table, then fills it. |
-| *Merged on keys* | Replaces the rows that have the same keys as a row read, and adds the others. |
-| *Dropped and created anew* | Drops the table, creates it from the mapping — or from the types of the rows read —, then fills it. |
+| *Add to the table* | Adds the rows read to those already there. |
+| *Replace its rows* | Empties the table, then fills it. |
+| *Merge on keys* | Replaces the rows that have the same keys as a row read, and adds the others. |
+| *Drop and create anew* | Drops the table, creates it from the mapping — or from the types of the rows read —, then fills it. |
 
-The writing is **one transaction**: every row is written, or none. *Dropped and created anew* is the exception: the drop comes first, so a run that fails after it leaves the table empty — a yellow band says so in place of the creation box. It is meant for a table the interface owns: one of Liberty's own tables, or a table an application declares in its models — Nomasx-1, Nomajde —, is never dropped, and the run is refused, naming its owner.
+The writing is **one transaction**: every row is written, or none. *Drop and create anew* is the exception: the drop comes first, so a run that fails after it leaves the table empty — a yellow band says so in place of the creation box. It is meant for a table the interface owns: one of Liberty's own tables, or a table an application declares in its models — Nomasx-1, Nomajde —, is never dropped: the mode is refused, naming the owner, at **Save**, at **Preview** and at the run.
 
 ### A table created by the interface \{#created\}
 
-A missing target table is created at the first run when the creation box is ticked — and always with *Dropped and created anew*. Its columns are the mapping's target columns with their **Type (when created)**; for a plain copy, the source's columns. A column given no type takes the one the rows read suggest — a number, a date, a date and time, a yes / no —, text otherwise. With *Merged on keys*, the keys become the table's key. Without the box, a missing table stops the run.
+A missing target table is created at the first run when the creation box is ticked — and always with *Drop and create anew*. Its columns are the mapping's target columns with their **Type (when created)** and, for a text, their size; for a plain copy, the source's columns. A column given no type takes the one the rows read suggest — a number, a date, a date and time, a yes / no —, text otherwise. With *Merge on keys*, the keys become the table's key. Without the box, a missing table stops the run.
 
 ---
 
@@ -5777,7 +5783,7 @@ A missing target table is created at the first run when the creation box is tick
 
 **Preview** transforms the first 20 rows of the source — the interface as it is on screen, saved or not — and writes nothing. It shows the `SELECT` sent to the source database, its schema tokens replaced, then the rows as they would be written, under *The first 20 row(s), transformed — nothing written*; when the target table does not exist yet, a line says it will be created at the first run.
 
-**Run now** runs the saved interface: an interface with unsaved changes asks to be saved first. A confirmation recalls what is about to happen — *Replace every row of dwh.customers with the source's? All of them or none.* —, then the page gives the count: *12480 row(s) read, 12480 written in 3.4 s.* The rows are read and written in batches, in the same transaction.
+**Run now** runs the saved interface: an interface with unsaved changes asks to be saved first. A confirmation recalls what is about to happen — *Replace every row of dwh.customers with the source's? All of them or none.* —, then the page gives the count: *12,480 row(s) read, 12,480 written in 3.4 s.*, the figures written in the reader's language. The rows are read and written in batches of **Rows per batch**, in the same transaction.
 
 ---
 
@@ -5791,7 +5797,7 @@ Under the hood, the interfaces are saved in `interfaces.toml`, in the configurat
 
 ## Access \{#access\}
 
-The page, its preview and its run are for superusers. On a schedule, an interface runs as a step of a Nomaflow job, which the job's own permissions govern — see [Administration](../nomaflow/administration.md#permissions).
+The page, its preview and its run are for superusers. Putting an interface in a job is open to whoever edits jobs (*Create and edit jobs*, `nomaflow:edit`): the step's list of interfaces comes from the jobs' own routes. On a schedule, the interface runs as a step of that job — see [Administration](../nomaflow/administration.md#permissions).
 
 ---
 
@@ -5799,7 +5805,7 @@ The page, its preview and its run are for superusers. On a schedule, an interfac
 
 - Preview before the first run: the SQL sent and the rows transformed show a wrong join or a wrong rule before anything is written.
 - On JD Edwards, pick the schema as a `#SCHEMA.<KEY>#` token: the same interface then reads production or test, following its pool.
-- Prefer *Merged on keys* for a table others also write to, *Replacing its rows* for a copy the interface alone fills, and keep *Dropped and created anew* for a work table whose columns change with the mapping.
+- Prefer *Merge on keys* for a table others also write to, *Replace its rows* for a copy the interface alone fills, and keep *Drop and create anew* for a work table whose columns change with the mapping.
 - An interface is the platform's own way to bring data in, out and across its databases — not an ETL product: no parallel runs, no lookups in another database from within a rule, no change capture. For a whole table copied as it is with the JD Edwards conversions, the [Copy a table](../nomaflow/steps.md#sql-copy) step is the simpler tool.
 
 ---
@@ -6397,7 +6403,9 @@ The answer is a banner, with the statements beneath it:
 
 The statements are written in the dialect of the connector's database — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… On SQLite, which does not enforce a column's size, nothing is widened.
 
-The stage works on the connector's own pool. On a [connector on several databases](./connectors.md#multi-pool), the other databases receive the structure at the next `liberty-admin migrate`, which applies it on each of them.
+### Several databases \{#database\}
+
+When the connector serves several databases — [a connector on several databases](./connectors.md#multi-pool) —, a **Database** picker appears under the stage's explanation, set to the connector's own pool at first: *Checked, applied, read and loaded on this one.* **Preview the changes**, **Apply to the database**, **Read it from the database** and **Load a file** work on the database picked. `liberty-admin migrate` applies the structure to every database of the connector.
 
 ### What is done \{#done\}
 
@@ -6480,7 +6488,7 @@ The Connectors page belongs to the Liberty Next workspace: superusers only. The 
 ## Tips & best practices \{#tips\}
 
 - **Start from the database**: for a table that already exists, **Read it from the database** gives the exact columns and key; then adjust.
-- **Preview before applying**, on each environment: a table may differ from one database to another.
+- **Preview before applying**, on each database of the connector — pick it in **Database**: a table may differ from one database to another.
 - **Give a required column a default** when the table already has rows — or add it optional, fill it, then make it required by hand.
 - **Fill the Dictionary item** of each column: the screens then show its label and format without more work.
 - **Load reference values with Load a file** once; for a file that keeps coming, use a Nomaflow job.
@@ -15185,7 +15193,7 @@ Then one row per database:
 | **Connections** | The connections open on this database. |
 | **Read from memory** | The share of the blocks read that were found in PostgreSQL's memory. |
 | **Version** | The PostgreSQL version of the server. |
-| **Back up**, **Drop** | [Back up the database](#backup) and [drop it](#drop). **Drop** is not offered on Liberty's own databases. |
+| **Back up**, **Drop** | [Back up the database](#backup) and [drop it](#drop). **Drop** is not offered on Liberty's own databases nor on PostgreSQL's (`postgres`, `template0`, `template1`). |
 
 ### Tables \{#tables\}
 
@@ -15220,7 +15228,7 @@ The dialog asks for the database's name; anything else is refused. Then:
 
 1. Liberty closes its own connections to the database — the pools that reach it — so that none keeps it open.
 2. The database is dropped from the server's maintenance database (`postgres`, else `template1`); the other sessions on it are ended first.
-3. A banner says that the database is dropped and names the pools that still point at it. They stay in the configuration: remove them in **Liberty Next → Administer → Pools**.
+3. A banner says that the database is dropped and names the pool or pools that still point at it. They stay in the configuration: remove them in **Liberty Next → Administer → Pools**.
 
 The accounts of the database are kept, since another database may use them. A database already gone from the server is said, not an error. The pool's account must own the database or be a PostgreSQL superuser.
 
@@ -15229,7 +15237,7 @@ The accounts of the database are kept, since another database may use them. A da
 | Database | Why |
 |---|---|
 | Liberty's own databases | The database of the `default` pool, and those of the pools that hold the accounts, the job history, the notifications and the change packages. **Drop** is not offered on their row, and the server refuses them — including a database that such a pool shares with other pools. |
-| The server's maintenance databases | `postgres`, `template0` and `template1` are refused by the server. |
+| PostgreSQL's own databases | `postgres`, `template0` and `template1`: **Drop** is not offered on their row, and the server refuses them. |
 
 ---
 
@@ -16262,8 +16270,8 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | Family | Paths | Description |
 |---|---|---|
 | Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`) | Create, on the PostgreSQL server of `admin_pool`, the owner account, the database and an optional read-only account → `{steps, pool}`: what was done, and the pool that reaches the new database (password encrypted), for the editor to add and save. Nothing is saved by this call. See [Connectors](../framework/connectors.md). |
-| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`); `/admin/config/tables/owned?connector=` (`GET`) | A table's declared structure: what applying it would do (`{statements, refused, kept}`, reads only), apply it in one transaction, read an existing table as a declaration, load an xlsx / csv file into it (multipart: `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file`; all rows or none); the tables the application owning the connector's database declares in its models. See [A table's structure](../framework/table-structure.md). |
-| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`); `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` or `{interface}`); `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=` (`GET`) | Read and save the interfaces; preview the transformed rows without writing, list the source's columns, run a saved interface (`{read, written, mode, target, seconds}`, all rows or none); the pools, schemas, tables and columns the editor offers. See [Interfaces](../framework/interfaces.md). |
+| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`); `/admin/config/tables/owned?connector=` (`GET`) | A table's declared structure, on the connector's database named by `pool` (its main one by default): what applying it would do (`{statements, refused, kept}`, reads only), apply it in one transaction, read an existing table as a declaration, load an xlsx / csv file into it (multipart: `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file`; all rows or none); the tables the application owning the connector's database declares in its models. See [A table's structure](../framework/table-structure.md). |
+| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`); `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` or `{interface}`); `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=`, `/admin/interfaces/usages` (`GET`) | Read and save the interfaces — a save that removes an interface a job runs is refused with `409`, the jobs named, and *Drop and create anew* on a table Liberty or an application owns with `422`; preview the transformed rows without writing, list the source's columns, run a saved interface (`{read, written, mode, target, seconds}`, all rows or none); the pools, schemas, tables and columns the editor offers; the jobs that run each interface (`{usages: {interface: [{id, label}]}}`). See [Interfaces](../framework/interfaces.md). |
 | Databases | `/admin/databases?history_days=90` (`GET`), `/admin/databases/{pool}/backup` (`GET`), `/admin/databases/{pool}/drop` (`POST` `{confirm}`) | The analysis of the PostgreSQL databases the pools reach; a `pg_dump` of one (custom format; `503` where `pg_dump` is not installed beside the server); drop one, its name typed in `confirm` (`409` for Liberty's own databases). See [Databases](../monitoring/databases.md). |
 
 ---
@@ -16280,6 +16288,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `GET` | `/admin/jobs/runs/{run_id}/files/{name}` | Download a run's file (rejected rows). |
 | `GET` | `/admin/jobs/cron-preview?schedule=…&timezone=…&count=5` | The next runs of a cron. |
 | `GET` | `/admin/jobs/callables` | Python functions available to `python` steps. |
+| `GET` | `/admin/jobs/interfaces` | The interfaces an `interface` step may run: `{interfaces: {id: {label, source, target}}}`, the label in the language of `X-Liberty-Lang`. Open to the holders of `nomaflow:edit`. |
 | `GET` / `POST` | `/admin/jobs/retention`, `/admin/jobs/retention/sweep` | Retention status; run a clean-up now. |
 | `GET` / `POST` | `/admin/jobs/missed`, `/admin/jobs/missed/check` | Missed-schedule status; run a check now. |
 | `POST` | `/admin/jobs/{job_id}/enabled` | `{enabled}`: switches all the job's schedules off or on. `422` when switching on would leave a required parameter empty. |
@@ -17760,9 +17769,9 @@ Runs an **interface** made in **Liberty Next → Build → Interfaces**: a sourc
 
 | Field (editor) | Notes |
 |---|---|
-| **Interface** — `interface` | Required. The interface run, picked in a list that shows each one's name, its source database and its target table: *Customers to the warehouse — jde_prod → dwh.customers*. |
+| **Interface** — `interface` | Required. The interface run, picked in a list that shows each one's name — in the reader's language when it has one —, its source database and its target table: *Customers to the warehouse — jde_prod → dwh.customers*. The list is offered to whoever edits jobs (`nomaflow:edit`); when the interfaces cannot be read, the reason shows under the field. |
 
-The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written. An interface deleted from the page fails the step that names it.
+The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written. As long as a step runs it, the interface cannot be deleted from the Interfaces page, which names the jobs concerned.
 
 ---
 

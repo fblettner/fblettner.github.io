@@ -345,7 +345,7 @@ Cocher **Read only** sur un écran (une case à cocher de l'étape *Ce qu'il est
 
 ## Arrêter une lecture longue \{#stop-read\}
 
-Les lignes d'un écran arrivent dans la grille au fur et à mesure que la base les envoie. Pendant la lecture, le bouton **Exécuter** affiche *Exécution… N lignes*, et un bouton **Arrêter** apparaît à côté. **Arrêter** met fin à la lecture : la base interrompt la requête, les lignes déjà reçues restent dans la grille et un message le signale — *Arrêtée par vous après N lignes : la requête a été annulée dans la base.* **Exécuter** relance la lecture depuis le début.
+Les lignes d'un écran arrivent dans la grille au fur et à mesure que la base les envoie. Pendant la lecture, le bouton **Exécuter** affiche *Exécution… N lignes*, et un bouton **Arrêter** apparaît à côté. **Arrêter** met fin à la lecture : la base interrompt la requête, les lignes déjà reçues restent dans la grille et un message le signale — *Lecture arrêtée après N lignes : la requête a été annulée dans la base.* **Exécuter** relance la lecture depuis le début.
 
 <svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -371,7 +371,7 @@ Les lignes d'un écran arrivent dans la grille au fur et à mesure que la base l
   <rect x="240" y="204" width="78" height="22" rx="5" fill="url(#scstop-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="279.0" y="218.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▷ Exécuter</text>
   <rect x="240" y="236" width="720" height="26" rx="6" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="252" y="253" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">Arrêtée par vous après 12480 lignes : la requête a été annulée dans la base.</text>
+  <text x="252" y="253" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">Lecture arrêtée après 12480 lignes : la requête a été annulée dans la base.</text>
   <text x="240" y="284" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Les 12480 lignes reçues restent dans la grille : tri, filtres, export.</text>
   <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exécuter, en cours</text>

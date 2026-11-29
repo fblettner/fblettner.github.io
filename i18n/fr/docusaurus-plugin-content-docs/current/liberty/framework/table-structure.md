@@ -14,7 +14,7 @@ Accès : **Liberty Next → Données → Connecteurs** → un connecteur SQL →
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1320 696" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1320 726" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="tst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="tst-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -22,9 +22,9 @@ Accès : **Liberty Next → Données → Connecteurs** → un connecteur SQL →
     <marker id="tst-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="880" height="656" rx="14" fill="url(#tst-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="880" height="686" rx="14" fill="url(#tst-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="44" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="ui-monospace, monospace">customers</text>
-  <text x="320" y="44" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">· connecteur crm · pool crm</text>
+  <text x="320" y="44" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">· connecteur crm</text>
   <rect x="240" y="58" width="80" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="250" y="74" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Général</text>
   <rect x="326" y="58" width="270" height="40" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
@@ -45,180 +45,188 @@ Accès : **Liberty Next → Données → Connecteurs** → un connecteur SQL →
   <line x1="220" y1="108" x2="1100" y2="108" stroke="#1f2937" strokeWidth="1"/>
   <text x="240" y="126" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">La table que possède l'application : le framework la crée, ajoute une colonne ou un index manquant, élargit un texte ou un nombre — à la demande ici</text>
   <text x="240" y="139" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">et à chaque mise à jour (liberty-admin migrate). Rien n'est supprimé, rétréci ou retypé de lui-même.</text>
-  <rect x="240" y="148" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="162.5" fill="#475569" fontSize="10" fontFamily="ui-monospace, monospace">customers</text>
-  <rect x="468" y="148" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="478" y="162.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Schéma (vide : celui de la connexion)</text>
-  <text x="240" y="192" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colonnes</text>
-  <text x="246" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM</text>
-  <text x="366" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
-  <text x="506" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TAILLE / CHIFFRES</text>
-  <text x="590" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DÉCIMALES</text>
-  <text x="660" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CLÉ</text>
-  <text x="708" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OBLIGATOIRE</text>
-  <text x="778" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALEUR PAR DÉFAUT</text>
-  <text x="878" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ÉLÉMENT DU DICTIONNAIRE</text>
-  <text x="1006" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
-  <rect x="243" y="220" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="253" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customer_id</text>
-  <rect x="363" y="220" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="373" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Grand nombre entier  ▾</text>
-  <rect x="668" y="225" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M670.5,230.5 L672.8,232.8 L676.8,228" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="685" y="234" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="716" y="225" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M718.5,230.5 L720.8,232.8 L724.8,228" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="733" y="234" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="775" y="220" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="785" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="875" y="220" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="885" y="233.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">CUSTOMER_ID</text>
-  <text x="1006" y="234" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
-  <rect x="243" y="244" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="253" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">name</text>
-  <rect x="363" y="244" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="373" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Texte  ▾</text>
-  <rect x="503" y="244" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="513" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">120</text>
-  <rect x="587" y="244" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="597" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="668" y="249" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="685" y="258" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="716" y="249" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M718.5,254.5 L720.8,256.8 L724.8,252" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="733" y="258" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="775" y="244" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="785" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="875" y="244" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="885" y="257.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">NAME</text>
-  <text x="1006" y="258" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
-  <rect x="243" y="268" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="253" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">country</text>
-  <rect x="363" y="268" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="373" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Texte  ▾</text>
-  <rect x="503" y="268" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="513" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
-  <rect x="587" y="268" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="597" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="668" y="273" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="685" y="282" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="716" y="273" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="733" y="282" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="775" y="268" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="785" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">FR</text>
-  <rect x="875" y="268" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="885" y="281.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">COUNTRY</text>
-  <text x="1006" y="282" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
-  <rect x="243" y="292" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="253" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">credit_limit</text>
-  <rect x="363" y="292" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="373" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Nombre décimal  ▾</text>
-  <rect x="503" y="292" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="513" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">15</text>
-  <rect x="587" y="292" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="597" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
-  <rect x="668" y="297" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="685" y="306" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="716" y="297" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="733" y="306" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="775" y="292" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="785" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">0</text>
-  <rect x="875" y="292" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="885" y="305.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
-  <text x="1006" y="306" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
-  <rect x="243" y="316" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="253" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">created_at</text>
-  <rect x="363" y="316" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="373" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Date et heure  ▾</text>
-  <rect x="668" y="321" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="685" y="330" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="716" y="321" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="733" y="330" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="775" y="316" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="785" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <rect x="875" y="316" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="885" y="329.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
-  <text x="1006" y="330" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
-  <rect x="240" y="342" width="127" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="303.5" y="355.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une colonne</text>
-  <text x="240" y="380" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Index</text>
-  <rect x="240" y="388" width="200" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="401.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customers_ix1</text>
-  <rect x="448" y="388" width="340" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="458" y="401.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">country</text>
-  <rect x="800" y="393" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="817" y="402" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Unique</text>
-  <rect x="240" y="414" width="112" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="296.0" y="427.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un index</text>
-  <rect x="240" y="446" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="310.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Voir les changements</text>
-  <rect x="389" y="446" width="147" height="22" rx="5" fill="url(#tst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="462.5" y="460.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Appliquer à la base</text>
-  <rect x="544" y="446" width="159" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="623.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Écrire les instructions</text>
-  <rect x="711" y="446" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="781.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">La lire dans la base</text>
-  <rect x="860" y="446" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="930.5" y="460.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Oublier la structure</text>
-  <rect x="240" y="480" width="840" height="62" rx="8" fill="rgba(255,159,10,0.08)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="252" y="497" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">2 instruction(s) amènent customers à ce qui est déclaré.</text>
-  <text x="260" y="513" fill="#fb923c" fontSize="9" fontFamily="system-ui, sans-serif">• country: 3 characters in the database, 2 declared — a column is not narrowed</text>
-  <text x="252" y="530" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Conservées, non déclarées : legacy_code.</text>
-  <rect x="240" y="550" width="840" height="44" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="567" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">ALTER TABLE customers ADD credit_limit NUMERIC(15, 2) DEFAULT 0;</text>
-  <text x="252" y="584" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">CREATE INDEX customers_ix1 ON customers (country)</text>
-  <text x="240" y="616" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Charger un fichier</text>
-  <text x="240" y="631" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Un tableur ou un fichier délimité, sa première ligne nommant les colonnes : toutes les lignes entrent, ou aucune.</text>
-  <rect x="240" y="640" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="654.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customers.xlsx</text>
-  <rect x="512" y="646" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="529" y="655" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Vider la table d'abord</text>
-  <rect x="653.88" y="640" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="693.88" y="654.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">⤒ Charger</text>
+  <text x="240" y="163" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Base</text>
+  <rect x="273.28" y="150" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="283.28" y="164.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">crm_test  ▾</text>
+  <text x="435.28" y="164" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Vérifiée, appliquée, lue et chargée sur celle-ci. Une mise à jour (liberty-admin migrate) applique la structure à toutes les bases du connecteur.</text>
+  <rect x="240" y="178" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="192.5" fill="#475569" fontSize="10" fontFamily="ui-monospace, monospace">customers</text>
+  <rect x="468" y="178" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="478" y="192.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Schéma (vide : celui de la connexion)</text>
+  <text x="240" y="222" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colonnes</text>
+  <text x="246" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM</text>
+  <text x="366" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
+  <text x="506" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TAILLE / CHIFFRES</text>
+  <text x="590" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DÉCIMALES</text>
+  <text x="660" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CLÉ</text>
+  <text x="708" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OBLIGATOIRE</text>
+  <text x="778" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALEUR PAR DÉFAUT</text>
+  <text x="878" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ÉLÉMENT DU DICTIONNAIRE</text>
+  <text x="1006" y="242" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
+  <rect x="243" y="250" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="263.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customer_id</text>
+  <rect x="363" y="250" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="263.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Grand nombre entier  ▾</text>
+  <rect x="668" y="255" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M670.5,260.5 L672.8,262.8 L676.8,258" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="685" y="264" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="255" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M718.5,260.5 L720.8,262.8 L724.8,258" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="733" y="264" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="250" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="263.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="875" y="250" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="263.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">CUSTOMER_ID</text>
+  <text x="1006" y="264" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="274" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="287.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">name</text>
+  <rect x="363" y="274" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="287.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Texte  ▾</text>
+  <rect x="503" y="274" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="513" y="287.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">120</text>
+  <rect x="587" y="274" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="597" y="287.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="668" y="279" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="288" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="279" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M718.5,284.5 L720.8,286.8 L724.8,282" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="733" y="288" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="274" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="287.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="875" y="274" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="287.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">NAME</text>
+  <text x="1006" y="288" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="298" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="311.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">country</text>
+  <rect x="363" y="298" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="311.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Texte  ▾</text>
+  <rect x="503" y="298" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="513" y="311.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="587" y="298" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="597" y="311.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="668" y="303" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="312" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="303" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="733" y="312" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="298" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="311.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">FR</text>
+  <rect x="875" y="298" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="311.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">COUNTRY</text>
+  <text x="1006" y="312" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="322" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="335.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">credit_limit</text>
+  <rect x="363" y="322" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="335.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Nombre décimal  ▾</text>
+  <rect x="503" y="322" width="76" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="513" y="335.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">15</text>
+  <rect x="587" y="322" width="62" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="597" y="335.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="668" y="327" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="336" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="327" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="733" y="336" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="322" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="335.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="875" y="322" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="335.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
+  <text x="1006" y="336" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="243" y="346" width="112" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="253" y="359.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">created_at</text>
+  <rect x="363" y="346" width="132" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="373" y="359.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Date et heure  ▾</text>
+  <rect x="668" y="351" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="685" y="360" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="716" y="351" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="733" y="360" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="775" y="346" width="92" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="785" y="359.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="875" y="346" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="885" y="359.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
+  <text x="1006" y="360" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">↑  ↓  🗑</text>
+  <rect x="240" y="372" width="127" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="303.5" y="385.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une colonne</text>
+  <text x="240" y="410" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Index</text>
+  <rect x="240" y="418" width="200" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="431.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customers_ix1</text>
+  <rect x="448" y="418" width="340" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="458" y="431.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">country</text>
+  <rect x="800" y="423" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="817" y="432" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Unique</text>
+  <rect x="240" y="444" width="112" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="296.0" y="457.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un index</text>
+  <rect x="240" y="476" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="310.5" y="490.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Voir les changements</text>
+  <rect x="389" y="476" width="147" height="22" rx="5" fill="url(#tst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="462.5" y="490.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Appliquer à la base</text>
+  <rect x="544" y="476" width="159" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="623.5" y="490.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Écrire les instructions</text>
+  <rect x="711" y="476" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="781.5" y="490.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">La lire dans la base</text>
+  <rect x="860" y="476" width="141" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="930.5" y="490.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Oublier la structure</text>
+  <rect x="240" y="510" width="840" height="62" rx="8" fill="rgba(255,159,10,0.08)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="252" y="527" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">2 instruction(s) amènent customers à ce qui est déclaré.</text>
+  <text x="260" y="543" fill="#fb923c" fontSize="9" fontFamily="system-ui, sans-serif">• country: 3 characters in the database, 2 declared — a column is not narrowed</text>
+  <text x="252" y="560" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Conservées, non déclarées : legacy_code.</text>
+  <rect x="240" y="580" width="840" height="44" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="597" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">ALTER TABLE customers ADD credit_limit NUMERIC(15, 2) DEFAULT 0;</text>
+  <text x="252" y="614" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">CREATE INDEX customers_ix1 ON customers (country)</text>
+  <text x="240" y="646" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Charger un fichier</text>
+  <text x="240" y="661" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Un tableur ou un fichier délimité, sa première ligne nommant les colonnes : toutes les lignes entrent, ou aucune.</text>
+  <rect x="240" y="670" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="684.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">customers.xlsx</text>
+  <rect x="512" y="676" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="529" y="685" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Vider la table d'abord</text>
+  <rect x="653.88" y="670" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="693.88" y="684.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">⤒ Charger</text>
   <rect x="20" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Étape Structure</text>
   <text x="30" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">entre Général et Lecture</text>
   <line x1="200" y1="77.0" x2="326" y2="78" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="20" y="146" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="161" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Nom dans la base</text>
-  <text x="30" y="174" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vide : celui de la table</text>
-  <line x1="200" y1="163.0" x2="240" y2="159" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="20" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colonnes</text>
-  <text x="30" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">type, taille, clé, obligatoire, défaut</text>
-  <line x1="200" y1="253.0" x2="243" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="20" y="374" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="389" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Index</text>
-  <text x="30" y="402" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nom, colonnes, unique</text>
-  <line x1="200" y1="391.0" x2="240" y2="398" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="20" y="490" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="505" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Refusé, avec la raison</text>
-  <text x="30" y="518" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rétréci, retypé, clé changée</text>
-  <line x1="200" y1="507.0" x2="260" y2="510" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="20" y="626" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="641" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Charger un fichier</text>
-  <text x="30" y="654" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">xlsx / csv, tout ou rien</text>
-  <line x1="200" y1="643.0" x2="240" y2="651" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="1120" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Élément du dictionnaire</text>
-  <text x="1130" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">libellé et règles de la colonne</text>
-  <line x1="1120" y1="253.0" x2="912" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="20" y="440" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="455" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Voir les changements</text>
-  <text x="30" y="468" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lecture seule, liste ce qui manque</text>
-  <line x1="200" y1="457.0" x2="240" y2="457" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="1120" y="384" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="399" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Appliquer à la base</text>
-  <text x="1130" y="412" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">instructions affichées, puis exécutées</text>
-  <line x1="1120" y1="401.0" x2="462.5" y2="446" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="1120" y="486" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="501" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">La lire dans la base</text>
-  <text x="1130" y="514" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une table déjà présente</text>
-  <line x1="1120" y1="503.0" x2="781.5" y2="468" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
-  <rect x="1120" y="550" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="565" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Les instructions</text>
-  <text x="1130" y="578" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans le dialecte de la base</text>
-  <line x1="1120" y1="567.0" x2="1080" y2="572" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="176" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="191" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Nom dans la base</text>
+  <text x="30" y="204" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vide : celui de la table</text>
+  <line x1="200" y1="193.0" x2="240" y2="189" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="266" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="281" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colonnes</text>
+  <text x="30" y="294" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">type, taille, clé, obligatoire, défaut</text>
+  <line x1="200" y1="283.0" x2="243" y2="280" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="404" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="419" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Index</text>
+  <text x="30" y="432" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nom, colonnes, unique</text>
+  <line x1="200" y1="421.0" x2="240" y2="428" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="520" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="535" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Refusé, avec la raison</text>
+  <text x="30" y="548" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rétréci, retypé, clé changée</text>
+  <line x1="200" y1="537.0" x2="260" y2="540" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="656" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="671" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Charger un fichier</text>
+  <text x="30" y="684" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">xlsx / csv, tout ou rien</text>
+  <line x1="200" y1="673.0" x2="240" y2="681" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="266" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="281" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Élément du dictionnaire</text>
+  <text x="1130" y="294" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">libellé et règles de la colonne</text>
+  <line x1="1120" y1="283.0" x2="912" y2="280" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="20" y="470" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="485" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Voir les changements</text>
+  <text x="30" y="498" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lecture seule, liste ce qui manque</text>
+  <line x1="200" y1="487.0" x2="240" y2="487" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="414" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="429" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Appliquer à la base</text>
+  <text x="1130" y="442" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">instructions affichées, puis exécutées</text>
+  <line x1="1120" y1="431.0" x2="462.5" y2="476" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="516" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="531" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">La lire dans la base</text>
+  <text x="1130" y="544" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une table déjà présente</text>
+  <line x1="1120" y1="533.0" x2="781.5" y2="498" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="580" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="595" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Les instructions</text>
+  <text x="1130" y="608" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans le dialecte de la base</text>
+  <line x1="1120" y1="597.0" x2="1080" y2="602" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
+  <rect x="1120" y="120" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="135" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Base</text>
+  <text x="1130" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">si le connecteur en a plusieurs</text>
+  <line x1="1120" y1="137.0" x2="411.28" y2="156" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#tst-arrow)"/>
 </svg>
 
 ---
@@ -299,7 +307,9 @@ La réponse est un bandeau, suivi des instructions :
 
 Les instructions sont écrites dans le dialecte de la base du connecteur — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… Sous SQLite, qui n'impose pas la taille d'une colonne, rien n'est élargi.
 
-L'étape travaille sur le pool propre au connecteur. Pour un [connecteur sur plusieurs bases](./connectors.md#multi-pool), les autres bases reçoivent la structure au prochain `liberty-admin migrate`, qui l'applique sur chacune.
+### Plusieurs bases \{#database\}
+
+Quand le connecteur dessert plusieurs bases — [un connecteur sur plusieurs bases](./connectors.md#multi-pool) —, un sélecteur **Base** apparaît sous l'explication de l'étape, positionné d'abord sur le pool propre au connecteur : *Vérifiée, appliquée, lue et chargée sur celle-ci.* **Voir les changements**, **Appliquer à la base**, **La lire dans la base** et **Charger un fichier** agissent sur la base choisie. `liberty-admin migrate` applique la structure à toutes les bases du connecteur.
 
 ### Ce qui est fait \{#done\}
 
@@ -382,7 +392,7 @@ La page des connecteurs fait partie de l'espace Liberty Next : elle est réserv�
 ## Conseils & bonnes pratiques \{#tips\}
 
 - **Partir de la base** : pour une table qui existe déjà, **La lire dans la base** donne les colonnes et la clé exactes ; il ne reste qu'à ajuster.
-- **Voir les changements avant d'appliquer**, sur chaque environnement : une table peut différer d'une base à l'autre.
+- **Voir les changements avant d'appliquer**, sur chaque base du connecteur — à choisir dans **Base** : une table peut différer d'une base à l'autre.
 - **Donner une valeur par défaut à une colonne obligatoire** quand la table contient déjà des lignes — ou l'ajouter facultative, la remplir, puis la rendre obligatoire à la main.
 - **Renseigner l'élément du dictionnaire** de chaque colonne : les écrans affichent alors son libellé et son format sans autre réglage.
 - **Charger les valeurs de référence avec Charger un fichier** une fois ; pour un fichier récurrent, passer par une tâche Nomaflow.

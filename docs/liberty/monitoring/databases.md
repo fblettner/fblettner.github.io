@@ -213,7 +213,7 @@ Then one row per database:
 | **Connections** | The connections open on this database. |
 | **Read from memory** | The share of the blocks read that were found in PostgreSQL's memory. |
 | **Version** | The PostgreSQL version of the server. |
-| **Back up**, **Drop** | [Back up the database](#backup) and [drop it](#drop). **Drop** is not offered on Liberty's own databases. |
+| **Back up**, **Drop** | [Back up the database](#backup) and [drop it](#drop). **Drop** is not offered on Liberty's own databases nor on PostgreSQL's (`postgres`, `template0`, `template1`). |
 
 ### Tables \{#tables\}
 
@@ -256,7 +256,7 @@ The file is restored with `pg_restore` on the PostgreSQL server, into an empty d
   <text x="320" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Drop the database dwh?</text>
   <line x1="300" y1="60" x2="900" y2="60" stroke="#1f2937" strokeWidth="1"/>
   <text x="320" y="82" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Every table and row of dwh is gone, for good: back it up first if it may be needed.</text>
-  <text x="320" y="97" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">The sessions on it are ended; its accounts are kept. The pools dwh stay in the</text>
+  <text x="320" y="97" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">The sessions on it are ended; its accounts are kept. The pool dwh stays in the</text>
   <text x="320" y="112" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">configuration. Type its name to drop it.</text>
   <rect x="320" y="132" width="560" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="330" y="148.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">dwh</text>
@@ -282,7 +282,7 @@ The dialog asks for the database's name; anything else is refused. Then:
 
 1. Liberty closes its own connections to the database — the pools that reach it — so that none keeps it open.
 2. The database is dropped from the server's maintenance database (`postgres`, else `template1`); the other sessions on it are ended first.
-3. A banner says that the database is dropped and names the pools that still point at it. They stay in the configuration: remove them in **Liberty Next → Administer → Pools**.
+3. A banner says that the database is dropped and names the pool or pools that still point at it. They stay in the configuration: remove them in **Liberty Next → Administer → Pools**.
 
 The accounts of the database are kept, since another database may use them. A database already gone from the server is said, not an error. The pool's account must own the database or be a PostgreSQL superuser.
 
@@ -291,7 +291,7 @@ The accounts of the database are kept, since another database may use them. A da
 | Database | Why |
 |---|---|
 | Liberty's own databases | The database of the `default` pool, and those of the pools that hold the accounts, the job history, the notifications and the change packages. **Drop** is not offered on their row, and the server refuses them — including a database that such a pool shares with other pools. |
-| The server's maintenance databases | `postgres`, `template0` and `template1` are refused by the server. |
+| PostgreSQL's own databases | `postgres`, `template0` and `template1`: **Drop** is not offered on their row, and the server refuses them. |
 
 ---
 

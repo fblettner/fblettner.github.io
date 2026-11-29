@@ -3948,6 +3948,7 @@ Sur une installation Python, les mêmes étapes tiennent en quelques commandes �
 |---|---|
 | `--dry-run` | Affiche le plan de fusion et s'arrête : rien n'est écrit. |
 | `--force-config` | Actualise aussi les entités livrées modifiées localement sans être marquées `override`, et donne aux menus livrés l'ordre du wheel (voir plus bas). |
+| `--any-framework` | Installe les applications même sur un Liberty Next plus ancien que la version demandée par le wheel (voir plus bas). |
 
 ### La version de Liberty Next requise \{#framework-version\}
 
@@ -3957,7 +3958,11 @@ Chaque wheel d'applications demande une version minimale de Liberty Next, indiqu
 error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
 ```
 
-Mettre d'abord le framework à jour — `./liberty upgrade` sous Docker, `liberty-ops upgrade` sur une installation Python —, puis installer les applications. `./liberty upgrade --apps <wheel>` et `liberty-ops upgrade --apps <wheel>` enchaînent les deux dans cet ordre. Sur une installation Python, `liberty-apps install --any-framework` force l'installation : un avertissement remplace alors l'erreur.
+Mettre d'abord le framework à jour — `./liberty upgrade` sous Docker, `liberty-ops upgrade` sur une installation Python —, puis installer les applications. `./liberty upgrade --apps <wheel>` et `liberty-ops upgrade --apps <wheel>` enchaînent les deux dans cet ordre.
+
+`--any-framework` force l'installation : un avertissement remplace alors l'erreur. L'option est acceptée par toutes les commandes d'installation : `./liberty apps`, `./install-apps.sh` et `./liberty upgrade --apps` sous Docker, `liberty-ops upgrade --apps` et `liberty-apps install` sur une installation Python.
+
+Si l'image Liberty Next est introuvable et ne peut pas être téléchargée, `./install-apps.sh` décompresse le wheel avec une image Python standard. Le contrôle porte alors sur la version de l'image utilisée par l'installation (`LIBERTY_IMAGE_TAG`), à condition qu'elle désigne une version précise, comme `7.0.104` ; avec `latest`, la version n'est pas contrôlée.
 
 ---
 
@@ -4592,7 +4597,7 @@ L'interruption de service dure le temps de redémarrer le conteneur, en généra
 
 Framework et applications sont mis à jour en une seule exécution. Pour actualiser seulement les applications, sans nouvelle image du framework : `./liberty apps <wheel>`.
 
-Un wheel qui demande une version de Liberty Next plus récente que celle sur laquelle il est installé est refusé avant toute écriture. Avec `./liberty upgrade --apps`, le wheel est installé après la nouvelle image du framework, et c'est cette image qui sert de comparaison — voir [La version de Liberty Next requise](./deploy-prebuilt-apps.md#framework-version).
+Un wheel qui demande une version de Liberty Next plus récente que celle sur laquelle il est installé est refusé avant toute écriture. Avec `./liberty upgrade --apps`, le wheel est installé après la nouvelle image du framework, et c'est cette image qui sert de comparaison — voir [La version de Liberty Next requise](./deploy-prebuilt-apps.md#framework-version). `--any-framework` (`./liberty upgrade --apps <wheel> --any-framework`, `liberty-ops upgrade --apps <wheel> --any-framework`) force l'installation du wheel.
 
 Ce qui appartient à l'installation reste inchangé, `--force-config` compris : les pools, la **Database** et les **Other databases** d'un connecteur SQL (une par environnement), le serveur et les environnements d'un connecteur API. Voir [Applications sous licence](./deploy-prebuilt-apps.md).
 
@@ -5607,18 +5612,18 @@ Accès : **Liberty Next → Construire → Interfaces**, réservé aux superutil
 
 ## La liste des interfaces \{#list\}
 
-La colonne de gauche présente les interfaces par nom, chacune avec ce qu'elle lit et ce qu'elle écrit — `crm.CONTACTS → dwh.contacts` ; une source écrite sous forme de requête affiche `query` à la place de sa table. Un clic ouvre l'interface à droite.
+La colonne de gauche présente les interfaces par nom, chacune avec ce qu'elle lit et ce qu'elle écrit — `crm.CONTACTS → dwh.contacts` ; une source écrite sous forme de requête affiche `query` à la place de sa table. Dès qu'une interface désigne une **Application**, la liste est regroupée par application, celles qui n'en ont pas sous *Sans application*. Un clic ouvre l'interface à droite.
 
 | Bouton | Effet |
 |---|---|
-| **Nouvelle interface** | Demande son nom — *ce qu'elle amène où* — et ajoute une interface qui lit et écrit le pool `default`, à compléter. Son identifiant est tiré du nom : minuscules, lettres, chiffres et `_`. |
+| **Nouvelle interface** | Demande son nom — *ce qu'elle copie, et vers où* — et ajoute une interface qui lit et écrit le pool `default`, à compléter. Son identifiant est tiré du nom : minuscules, lettres, chiffres et `_`. |
 | **Abandonner** | Revient aux interfaces telles qu'enregistrées. |
 | **Enregistrer** | Enregistre toutes les interfaces. Une interface incomplète bloque l'enregistrement : elle est sélectionnée et la page indique *… n'est pas complète : voyez ce qui lui manque ci-dessous*. |
-| 🗑 (à côté de **Exécuter maintenant**) | Supprime l'interface, après confirmation : *Une étape de tâche qui l'exécute échouera*. La suppression est enregistrée avec **Enregistrer**. |
+| 🗑 (à côté de **Exécuter maintenant**) | Supprime l'interface, après confirmation ; la suppression est enregistrée avec **Enregistrer**. Une interface exécutée par une tâche n'est pas supprimée : la page nomme les tâches — *… est exécutée par la tâche … : retirez d'abord cette étape, puis supprimez l'interface* —, et **Enregistrer** refuse sa suppression tant qu'une étape de tâche l'exécute. |
 
 *modifications non enregistrées* s'affiche à côté des boutons tant qu'un changement reste à enregistrer ; quitter la page demande alors confirmation.
 
-Au-dessus du flux, **Nom** et **Description** disent ce que l'interface amène où. **Aperçu** et **Exécuter maintenant** restent grisés tant qu'il manque quelque chose : un bandeau jaune sous le flux le précise — *Choisissez la base source*, *Nommez la table source, ou donnez la requête*, *Une jointure demande sa table, son nom court et sa condition*, *Choisissez la base et la table cibles*, *Une fusion nomme ses clés*, *Une ligne de correspondance nomme sa colonne cible*, *Une colonne cible est reprise deux fois*.
+Au-dessus du flux, **Nom** et **Description** disent ce que l'interface copie, et vers où. **Application** la rattache à une application — choisie parmi les connecteurs et les applications que désignent les autres interfaces, ou saisie ; *Sans application* l'en détache. Une fois le nom renseigné, **Dans les autres langues** reçoit son nom dans chaque langue de l'installation ; laissé vide, c'est le nom ci-dessus qui s'affiche. **Aperçu** et **Exécuter maintenant** restent grisés tant qu'il manque quelque chose : un bandeau jaune sous le flux le précise — *Choisissez la base source*, *Nommez la table source, ou donnez la requête*, *Une jointure demande sa table, son nom court et sa condition*, *Choisissez la base et la table cibles*, *Une fusion nomme ses clés*, *Une ligne de correspondance nomme sa colonne cible*, *Une colonne cible est reprise deux fois*. En *Suppression et recréation*, une table cible propre à Liberty ou à une application est refusée dès l'aperçu et l'enregistrement, comme à l'exécution — voir [Les modes d'écriture](#modes).
 
 ---
 
@@ -5633,7 +5638,7 @@ L'interface se lit de gauche à droite : **Source**, avec en dessous un cadre pa
 | Champ | Contenu |
 |---|---|
 | **Base (pool)** | Le pool lu. La liste reprend les pools de bases de données — ni les serveurs HTTP ni les annuaires —, chacun avec son type de base. |
-| **Lire** | *Une table et ses jointures*, ou *Une requête à moi*. |
+| **Lire** | *Une table et ses jointures*, ou *Une requête SQL saisie*. |
 
 ### Une table et ses jointures \{#source-table\}
 
@@ -5650,11 +5655,11 @@ L'interface se lit de gauche à droite : **Source**, avec en dessous un cadre pa
 | **Schéma**, **Table** | La table jointe. |
 | **Nom court** | Son nom dans les colonnes, la condition et les autres jointures — `j1`, `j2`… par défaut. |
 | **Jointure** | *Lignes trouvées des deux côtés* (jointure interne) ou *Toutes les lignes de la première* (jointure externe gauche). |
-| **Jointe sur** | La condition : `j1.ALAN8 = t.ABAN8` ; plusieurs conditions s'écrivent avec `AND`. |
+| **Condition de jointure** | La condition : `j1.ALAN8 = t.ABAN8` ; plusieurs conditions s'écrivent avec `AND`. |
 
 **Retirer la jointure** la supprime.
 
-### Une requête libre \{#source-query\}
+### Une requête SQL saisie \{#source-query\}
 
 **La requête (un SELECT)** fournit les lignes : tout `SELECT` accepté par la base, pour une source qu'une table et ses jointures ne décrivent pas — une union, un agrégat, une sous-requête. Les noms de colonnes sont ceux que portent les lignes.
 
@@ -5683,7 +5688,7 @@ Dès que la source est complète — sa base et sa table, ou sa requête —, se
 | **Colonne source** | Une colonne de la source, telle que la portent les lignes. Vide pour une règle qui n'en a pas besoin : *Une valeur fixe*, *Colonnes jointes*. |
 | **Règle** | Le traitement appliqué à la valeur — voir [plus bas](#rules). |
 | **Ses réglages** | Les champs que demande la règle. |
-| **Type (à la création)** | Le type de la colonne quand l'interface crée la table cible : *Texte* (par défaut), *Nombre entier*, *Grand nombre entier*, *Nombre décimal*, *Date*, *Date et heure*, *Oui / non*. Une table existante garde ses propres types. |
+| **Type (à la création)** | Le type de la colonne quand l'interface crée la table cible : *Texte* (par défaut), *Nombre entier*, *Grand nombre entier*, *Nombre décimal*, *Date*, *Date et heure*, *Oui / non*. Une colonne texte comporte une seconde case, *Sa taille à la création de la table (texte)* : 4000 caractères si elle reste vide. Une table existante garde ses propres types. |
 
 Sous les lignes : **Correspondance automatique**, **Ajouter une colonne** et **Revenir à une simple copie**, qui retire toutes les lignes.
 
@@ -5721,26 +5726,27 @@ Chaque valeur est écrite sous la forme qu'accepte sa colonne. Un texte destiné
 |---|---|
 | **Base (pool)** | Le pool écrit. |
 | **Schéma**, **Table** | La table écrite — voir [Choisir une table](#table-picker). **Nouvelle…** nomme une table absente de la base (lettres, chiffres et `_`, en commençant par une lettre ; le nom de la table source est proposé) : elle est créée à la première exécution. |
-| **Écrite** | Le mode d'écriture des lignes — voir [plus bas](#modes). |
-| **Clés (fusion)** | Les colonnes qui identifient une ligne, pour *Fusionnée sur des clés* : à choisir parmi les colonnes cibles de la correspondance ou, pour une simple copie, parmi les colonnes communes à la source et à la cible. |
+| **Mode d'écriture** | La façon d'écrire les lignes — voir [plus bas](#modes). |
+| **Clés (fusion)** | Les colonnes qui identifient une ligne, pour *Fusion sur des clés* : à choisir parmi les colonnes cibles de la correspondance ou, pour une simple copie, parmi les colonnes communes à la source et à la cible. |
 | **Créer la table à partir de la correspondance quand elle n'existe pas** | Cochée : une table cible absente est créée à la première exécution. Cochée d'office au choix d'une table. |
+| **Lignes par lot** | Les lignes lues et écrites à la fois : de 10 à 50 000 ; 1 000 si le champ reste vide. |
 
 Sous les champs, une ligne rappelle les colonnes de la table — ou indique *Cette table n'est pas encore dans la base cible*.
 
 ### Les modes d'écriture \{#modes\}
 
-| Écrite | Effet d'une exécution |
+| Mode d'écriture | Effet d'une exécution |
 |---|---|
-| *Ajoutée à la table* | Ajoute les lignes lues à celles déjà présentes. |
-| *En remplaçant ses lignes* | Vide la table, puis la remplit. |
-| *Fusionnée sur des clés* | Remplace les lignes qui ont les mêmes clés qu'une ligne lue, et ajoute les autres. |
-| *Supprimée et recréée* | Supprime la table, la recrée à partir de la correspondance — ou des types des lignes lues —, puis la remplit. |
+| *Ajout à la table* | Ajoute les lignes lues à celles déjà présentes. |
+| *Remplacement de ses lignes* | Vide la table, puis la remplit. |
+| *Fusion sur des clés* | Remplace les lignes qui ont les mêmes clés qu'une ligne lue, et ajoute les autres. |
+| *Suppression et recréation* | Supprime la table, la recrée à partir de la correspondance — ou des types des lignes lues —, puis la remplit. |
 
-L'écriture se fait en **une seule transaction** : toutes les lignes sont écrites, ou aucune. *Supprimée et recréée* fait exception : la suppression vient en premier, si bien qu'une exécution qui échoue ensuite laisse la table vide — un bandeau jaune le signale à la place de la case de création. Ce mode convient à une table propre à l'interface : une table de Liberty, ou une table qu'une application déclare dans ses modèles — Nomasx-1, Nomajde —, n'est jamais supprimée, et l'exécution est refusée avec le nom de son propriétaire.
+L'écriture se fait en **une seule transaction** : toutes les lignes sont écrites, ou aucune. *Suppression et recréation* fait exception : la suppression vient en premier, si bien qu'une exécution qui échoue ensuite laisse la table vide — un bandeau jaune le signale à la place de la case de création. Ce mode convient à une table propre à l'interface : une table de Liberty, ou une table qu'une application déclare dans ses modèles — Nomasx-1, Nomajde —, n'est jamais supprimée : le mode est refusé, avec le nom du propriétaire, à l'enregistrement, à l'aperçu et à l'exécution.
 
 ### Table créée par l'interface \{#created\}
 
-Une table cible absente est créée à la première exécution quand la case de création est cochée — et toujours avec *Supprimée et recréée*. Ses colonnes sont les colonnes cibles de la correspondance, avec leur **Type (à la création)** ; pour une simple copie, les colonnes de la source. Une colonne sans type prend celui que suggèrent les lignes lues — nombre, date, date et heure, oui / non —, sinon texte. Avec *Fusionnée sur des clés*, les clés deviennent la clé de la table. Sans la case, une table absente arrête l'exécution.
+Une table cible absente est créée à la première exécution quand la case de création est cochée — et toujours en *Suppression et recréation*. Ses colonnes sont les colonnes cibles de la correspondance, avec leur **Type (à la création)** et, pour un texte, leur taille ; pour une simple copie, les colonnes de la source. Une colonne sans type prend celui que suggèrent les lignes lues — nombre, date, date et heure, oui / non —, sinon texte. En *Fusion sur des clés*, les clés deviennent la clé de la table. Sans la case, une table absente arrête l'exécution.
 
 ---
 
@@ -5748,7 +5754,7 @@ Une table cible absente est créée à la première exécution quand la case de 
 
 **Aperçu** transforme les 20 premières lignes de la source — l'interface telle qu'elle est à l'écran, enregistrée ou non — sans rien écrire. Il affiche le `SELECT` envoyé à la base source, jetons de schéma remplacés, puis les lignes telles qu'elles seraient écrites, sous *Les 20 premières lignes, transformées — rien n'est écrit* ; si la table cible n'existe pas encore, une ligne précise qu'elle sera créée à la première exécution.
 
-**Exécuter maintenant** exécute l'interface enregistrée : une interface modifiée demande d'abord à être enregistrée. Une confirmation rappelle l'opération — *Remplacer toutes les lignes de dwh.customers par celles de la source ? Toutes ou aucune.* —, puis la page donne le bilan : *12480 ligne(s) lue(s), 12480 écrite(s) en 3.4 s.* Les lignes sont lues et écrites par lots, dans la même transaction.
+**Exécuter maintenant** exécute l'interface enregistrée : une interface modifiée demande d'abord à être enregistrée. Une confirmation rappelle l'opération — *Remplacer toutes les lignes de dwh.customers par celles de la source ? Toutes ou aucune.* —, puis la page donne le bilan : *12 480 ligne(s) lue(s), 12 480 écrite(s) en 3,4 s.*, les nombres étant écrits dans la langue du lecteur. Les lignes sont lues et écrites par lots de **Lignes par lot**, dans la même transaction.
 
 ---
 
@@ -5762,7 +5768,7 @@ En arrière-plan, les interfaces sont enregistrées dans `interfaces.toml`, dans
 
 ## Accès \{#access\}
 
-La page, l'aperçu et l'exécution sont réservés aux superutilisateurs. En planification, une interface s'exécute comme étape d'une tâche Nomaflow, soumise aux droits propres aux tâches — voir [Administration](../nomaflow/administration.md#permissions).
+La page, l'aperçu et l'exécution sont réservés aux superutilisateurs. L'ajout d'une interface dans une tâche est ouvert à quiconque modifie les tâches (*Créer et modifier les tâches*, `nomaflow:edit`) : la liste des interfaces de l'étape passe par les accès propres aux tâches. En planification, l'interface s'exécute comme étape de cette tâche — voir [Administration](../nomaflow/administration.md#permissions).
 
 ---
 
@@ -5770,7 +5776,7 @@ La page, l'aperçu et l'exécution sont réservés aux superutilisateurs. En pla
 
 - Lancer un aperçu avant la première exécution : le SQL envoyé et les lignes transformées révèlent une jointure ou une règle erronée avant toute écriture.
 - Sur JD Edwards, choisir le schéma sous la forme d'un jeton `#SCHEMA.<CLÉ>#` : la même interface lit alors la production ou le test, selon son pool.
-- Préférer *Fusionnée sur des clés* pour une table que d'autres alimentent aussi, *En remplaçant ses lignes* pour une copie que l'interface est seule à remplir, et réserver *Supprimée et recréée* à une table de travail dont les colonnes suivent la correspondance.
+- Préférer *Fusion sur des clés* pour une table que d'autres alimentent aussi, *Remplacement de ses lignes* pour une copie que l'interface est seule à remplir, et réserver *Suppression et recréation* à une table de travail dont les colonnes suivent la correspondance.
 - Une interface est l'outil de la plateforme pour faire entrer, sortir et circuler les données entre ses bases — pas un produit ETL : pas d'exécution en parallèle, pas de recherche dans une autre base depuis une règle, pas de capture des changements. Pour copier une table entière telle quelle avec les conversions JD Edwards, l'étape [Copier une table](../nomaflow/steps.md#sql-copy) est plus simple.
 
 ---
@@ -6368,7 +6374,9 @@ La réponse est un bandeau, suivi des instructions :
 
 Les instructions sont écrites dans le dialecte de la base du connecteur — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… Sous SQLite, qui n'impose pas la taille d'une colonne, rien n'est élargi.
 
-L'étape travaille sur le pool propre au connecteur. Pour un [connecteur sur plusieurs bases](./connectors.md#multi-pool), les autres bases reçoivent la structure au prochain `liberty-admin migrate`, qui l'applique sur chacune.
+### Plusieurs bases \{#database\}
+
+Quand le connecteur dessert plusieurs bases — [un connecteur sur plusieurs bases](./connectors.md#multi-pool) —, un sélecteur **Base** apparaît sous l'explication de l'étape, positionné d'abord sur le pool propre au connecteur : *Vérifiée, appliquée, lue et chargée sur celle-ci.* **Voir les changements**, **Appliquer à la base**, **La lire dans la base** et **Charger un fichier** agissent sur la base choisie. `liberty-admin migrate` applique la structure à toutes les bases du connecteur.
 
 ### Ce qui est fait \{#done\}
 
@@ -6451,7 +6459,7 @@ La page des connecteurs fait partie de l'espace Liberty Next : elle est réserv�
 ## Conseils & bonnes pratiques \{#tips\}
 
 - **Partir de la base** : pour une table qui existe déjà, **La lire dans la base** donne les colonnes et la clé exactes ; il ne reste qu'à ajuster.
-- **Voir les changements avant d'appliquer**, sur chaque environnement : une table peut différer d'une base à l'autre.
+- **Voir les changements avant d'appliquer**, sur chaque base du connecteur — à choisir dans **Base** : une table peut différer d'une base à l'autre.
 - **Donner une valeur par défaut à une colonne obligatoire** quand la table contient déjà des lignes — ou l'ajouter facultative, la remplir, puis la rendre obligatoire à la main.
 - **Renseigner l'élément du dictionnaire** de chaque colonne : les écrans affichent alors son libellé et son format sans autre réglage.
 - **Charger les valeurs de référence avec Charger un fichier** une fois ; pour un fichier récurrent, passer par une tâche Nomaflow.
@@ -8075,7 +8083,7 @@ Cocher **Read only** sur un écran (une case à cocher de l'étape *Ce qu'il est
 
 ## Arrêter une lecture longue \{#stop-read\}
 
-Les lignes d'un écran arrivent dans la grille au fur et à mesure que la base les envoie. Pendant la lecture, le bouton **Exécuter** affiche *Exécution… N lignes*, et un bouton **Arrêter** apparaît à côté. **Arrêter** met fin à la lecture : la base interrompt la requête, les lignes déjà reçues restent dans la grille et un message le signale — *Arrêtée par vous après N lignes : la requête a été annulée dans la base.* **Exécuter** relance la lecture depuis le début.
+Les lignes d'un écran arrivent dans la grille au fur et à mesure que la base les envoie. Pendant la lecture, le bouton **Exécuter** affiche *Exécution… N lignes*, et un bouton **Arrêter** apparaît à côté. **Arrêter** met fin à la lecture : la base interrompt la requête, les lignes déjà reçues restent dans la grille et un message le signale — *Lecture arrêtée après N lignes : la requête a été annulée dans la base.* **Exécuter** relance la lecture depuis le début.
 
 Quitter la lecture arrête aussi la requête dans la base : fermer l'onglet, changer de page ou relancer l'écran pendant une lecture. Le serveur constate en moins d'une seconde que plus personne n'attend les lignes et annule l'instruction, au lieu de la laisser s'exécuter jusqu'au bout.
 
@@ -15166,7 +15174,7 @@ Puis une ligne par base :
 | **Connexions** | Les connexions ouvertes sur cette base. |
 | **Lu en mémoire** | La part des blocs lus trouvés dans la mémoire de PostgreSQL. |
 | **Version** | La version de PostgreSQL du serveur. |
-| **Sauvegarder**, **Supprimer** | La [sauvegarde de la base](#backup) et sa [suppression](#drop). **Supprimer** n'est pas proposé sur les bases propres à Liberty. |
+| **Sauvegarder**, **Supprimer** | La [sauvegarde de la base](#backup) et sa [suppression](#drop). **Supprimer** n'est proposé ni sur les bases propres à Liberty, ni sur celles de PostgreSQL (`postgres`, `template0`, `template1`). |
 
 ### Tables \{#tables\}
 
@@ -15201,7 +15209,7 @@ La fenêtre demande le nom de la base ; toute autre saisie est refusée. Ensuite
 
 1. Liberty ferme ses propres connexions à la base — les pools qui y mènent —, pour qu'aucune ne la garde ouverte.
 2. La base est supprimée depuis la base de maintenance du serveur (`postgres`, à défaut `template1`) ; les autres sessions ouvertes dessus sont d'abord terminées.
-3. Un bandeau confirme la suppression et cite les pools qui pointent encore sur la base. Ils restent dans la configuration : les retirer dans **Liberty Next → Administrer → Pools**.
+3. Un bandeau confirme la suppression et cite le ou les pools qui pointent encore sur la base. Ils restent dans la configuration : les retirer dans **Liberty Next → Administrer → Pools**.
 
 Les comptes de la base sont conservés, car une autre base peut les utiliser. Une base déjà absente du serveur est signalée comme telle, sans erreur. Le compte du pool doit être propriétaire de la base ou superutilisateur PostgreSQL.
 
@@ -15210,7 +15218,7 @@ Les comptes de la base sont conservés, car une autre base peut les utiliser. Un
 | Base | Raison |
 |---|---|
 | Les bases propres à Liberty | La base du pool `default`, et celles des pools qui contiennent les comptes, l'historique des tâches, les notifications et les paquets de modifications. **Supprimer** n'est pas proposé sur leur ligne et le serveur les refuse — y compris une base qu'un tel pool partage avec d'autres pools. |
-| Les bases de maintenance du serveur | `postgres`, `template0` et `template1` sont refusées par le serveur. |
+| Les bases propres à PostgreSQL | `postgres`, `template0` et `template1` : **Supprimer** n'est pas proposé sur leur ligne et le serveur les refuse. |
 
 ---
 
@@ -16243,8 +16251,8 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | Famille | Chemins | Description |
 |---|---|---|
 | Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`) | Crée, sur le serveur PostgreSQL de `admin_pool`, le compte propriétaire, la base et, en option, un compte en lecture seule → `{steps, pool}` : ce qui a été fait, et le pool qui atteint la nouvelle base (mot de passe chiffré), que l'éditeur ajoute puis enregistre. Cet appel n'enregistre rien. Voir [Connecteurs](../framework/connectors.md). |
-| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`) ; `/admin/config/tables/owned?connector=` (`GET`) | La structure déclarée d'une table : ce que son application changerait (`{statements, refused, kept}`, en lecture seule), son application en une transaction, la lecture d'une table existante sous forme de déclaration, le chargement d'un fichier xlsx / csv (multipart : `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file` ; toutes les lignes ou aucune) ; les tables que l'application propriétaire de la base du connecteur déclare dans ses modèles. Voir [La structure d'une table](../framework/table-structure.md). |
-| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`) ; `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` ou `{interface}`) ; `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=` (`GET`) | Lecture et enregistrement des interfaces ; aperçu des lignes transformées sans écriture, colonnes de la source, exécution d'une interface enregistrée (`{read, written, mode, target, seconds}`, toutes les lignes ou aucune) ; les pools, schémas, tables et colonnes proposés par l'éditeur. Voir [Interfaces](../framework/interfaces.md). |
+| Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`) ; `/admin/config/tables/owned?connector=` (`GET`) | La structure déclarée d'une table, sur la base du connecteur désignée par `pool` (sa base principale par défaut) : ce que son application changerait (`{statements, refused, kept}`, en lecture seule), son application en une transaction, la lecture d'une table existante sous forme de déclaration, le chargement d'un fichier xlsx / csv (multipart : `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file` ; toutes les lignes ou aucune) ; les tables que l'application propriétaire de la base du connecteur déclare dans ses modèles. Voir [La structure d'une table](../framework/table-structure.md). |
+| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`) ; `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` ou `{interface}`) ; `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=`, `/admin/interfaces/usages` (`GET`) | Lecture et enregistrement des interfaces — un enregistrement qui retire une interface exécutée par une tâche est refusé (`409`, tâches citées), de même que le mode *Suppression et recréation* sur une table propre à Liberty ou à une application (`422`) ; aperçu des lignes transformées sans écriture, colonnes de la source, exécution d'une interface enregistrée (`{read, written, mode, target, seconds}`, toutes les lignes ou aucune) ; les pools, schémas, tables et colonnes proposés par l'éditeur ; les tâches qui exécutent chaque interface (`{usages: {interface: [{id, label}]}}`). Voir [Interfaces](../framework/interfaces.md). |
 | Bases de données | `/admin/databases?history_days=90` (`GET`), `/admin/databases/{pool}/backup` (`GET`), `/admin/databases/{pool}/drop` (`POST` `{confirm}`) | L'analyse des bases PostgreSQL atteintes par les pools ; un `pg_dump` de l'une d'elles (format custom ; `503` si `pg_dump` n'est pas installé à côté du serveur) ; la suppression d'une base, son nom saisi dans `confirm` (`409` pour les bases propres à Liberty). Voir [Bases de données](../monitoring/databases.md). |
 
 ---
@@ -16261,6 +16269,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | `GET` | `/admin/jobs/runs/{run_id}/files/{name}` | Télécharge un fichier de l'exécution (lignes rejetées). |
 | `GET` | `/admin/jobs/cron-preview?schedule=…&timezone=…&count=5` | Les prochaines exécutions d'un cron. |
 | `GET` | `/admin/jobs/callables` | Les fonctions Python disponibles pour les étapes `python`. |
+| `GET` | `/admin/jobs/interfaces` | Les interfaces qu'une étape `interface` peut exécuter : `{interfaces: {id: {label, source, target}}}`, le libellé dans la langue de `X-Liberty-Lang`. Ouvert aux détenteurs de `nomaflow:edit`. |
 | `GET` / `POST` | `/admin/jobs/retention`, `/admin/jobs/retention/sweep` | État de la rétention ; nettoyage immédiat. |
 | `GET` / `POST` | `/admin/jobs/missed`, `/admin/jobs/missed/check` | État des planifications manquées ; contrôle immédiat. |
 | `POST` | `/admin/jobs/{job_id}/enabled` | `{enabled}` : désactive ou réactive toutes les planifications de la tâche. `422` quand la réactivation laisserait vide un paramètre obligatoire. |
@@ -17741,9 +17750,9 @@ Exécute une **interface** construite dans **Liberty Next → Construire → Int
 
 | Champ (éditeur) | Remarques |
 |---|---|
-| **Interface** — `interface` | Obligatoire. L'interface exécutée, choisie dans une liste qui affiche pour chacune son nom, sa base source et sa table cible : *Clients vers l'entrepôt — jde_prod → dwh.customers*. |
+| **Interface** — `interface` | Obligatoire. L'interface exécutée, choisie dans une liste qui affiche pour chacune son nom — dans la langue du lecteur quand il est traduit —, sa base source et sa table cible : *Clients vers l'entrepôt — jde_prod → dwh.customers*. La liste est proposée à quiconque modifie les tâches (`nomaflow:edit`) ; si les interfaces ne peuvent pas être lues, la raison s'affiche sous le champ. |
 
-L'interface est relue à chaque exécution : une interface modifiée et enregistrée sur la page Interfaces est celle que prend l'exécution suivante. Elle désigne ses propres bases : l'**Environnement** de l'étape ne les change pas. Toutes ses lignes sont écrites, ou aucune : la première valeur qu'une règle ne peut pas convertir dans le type de sa colonne fait échouer l'étape, avec la ligne source et la colonne en cause. L'étape enregistre le nombre de lignes écrites. Une interface supprimée de la page fait échouer l'étape qui la désigne.
+L'interface est relue à chaque exécution : une interface modifiée et enregistrée sur la page Interfaces est celle que prend l'exécution suivante. Elle désigne ses propres bases : l'**Environnement** de l'étape ne les change pas. Toutes ses lignes sont écrites, ou aucune : la première valeur qu'une règle ne peut pas convertir dans le type de sa colonne fait échouer l'étape, avec la ligne source et la colonne en cause. L'étape enregistre le nombre de lignes écrites. Tant qu'une étape l'exécute, l'interface ne peut pas être supprimée de la page Interfaces, qui nomme les tâches concernées.
 
 ---
 

@@ -818,9 +818,9 @@ Exécute une **interface** construite dans **Liberty Next → Construire → Int
 
 | Champ (éditeur) | Remarques |
 |---|---|
-| **Interface** — `interface` | Obligatoire. L'interface exécutée, choisie dans une liste qui affiche pour chacune son nom, sa base source et sa table cible : *Clients vers l'entrepôt — jde_prod → dwh.customers*. |
+| **Interface** — `interface` | Obligatoire. L'interface exécutée, choisie dans une liste qui affiche pour chacune son nom — dans la langue du lecteur quand il est traduit —, sa base source et sa table cible : *Clients vers l'entrepôt — jde_prod → dwh.customers*. La liste est proposée à quiconque modifie les tâches (`nomaflow:edit`) ; si les interfaces ne peuvent pas être lues, la raison s'affiche sous le champ. |
 
-L'interface est relue à chaque exécution : une interface modifiée et enregistrée sur la page Interfaces est celle que prend l'exécution suivante. Elle désigne ses propres bases : l'**Environnement** de l'étape ne les change pas. Toutes ses lignes sont écrites, ou aucune : la première valeur qu'une règle ne peut pas convertir dans le type de sa colonne fait échouer l'étape, avec la ligne source et la colonne en cause. L'étape enregistre le nombre de lignes écrites. Une interface supprimée de la page fait échouer l'étape qui la désigne.
+L'interface est relue à chaque exécution : une interface modifiée et enregistrée sur la page Interfaces est celle que prend l'exécution suivante. Elle désigne ses propres bases : l'**Environnement** de l'étape ne les change pas. Toutes ses lignes sont écrites, ou aucune : la première valeur qu'une règle ne peut pas convertir dans le type de sa colonne fait échouer l'étape, avec la ligne source et la colonne en cause. L'étape enregistre le nombre de lignes écrites. Tant qu'une étape l'exécute, l'interface ne peut pas être supprimée de la page Interfaces, qui nomme les tâches concernées.
 
 ---
 

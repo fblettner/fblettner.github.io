@@ -44,6 +44,7 @@ On a Python install, the same steps are a few commands — see [Python server](.
 |---|---|
 | `--dry-run` | Prints the merge plan and stops: nothing is written. |
 | `--force-config` | Also refreshes the vendor entities you changed without marking them as yours, and gives the delivered menus the wheel's order (see below). |
+| `--any-framework` | Installs the apps even on a Liberty Next older than the wheel needs (see below). |
 
 ### The Liberty Next version the apps need \{#framework-version\}
 
@@ -53,7 +54,11 @@ Each apps wheel needs a minimum Liberty Next version, given in its release notes
 error: liberty-apps 0.1.50 needs liberty-next 7.0.104 or later; this one is 7.0.101. Upgrade the framework first …
 ```
 
-Upgrade the framework first — `./liberty upgrade` on Docker, `liberty-ops upgrade` on a Python install — then install the apps. `./liberty upgrade --apps <wheel>` and `liberty-ops upgrade --apps <wheel>` do both in that order. On a Python install, `liberty-apps install --any-framework` installs anyway, with a warning instead of the error.
+Upgrade the framework first — `./liberty upgrade` on Docker, `liberty-ops upgrade` on a Python install — then install the apps. `./liberty upgrade --apps <wheel>` and `liberty-ops upgrade --apps <wheel>` do both in that order.
+
+`--any-framework` installs anyway, with a warning instead of the error. Every way in accepts it: `./liberty apps`, `./install-apps.sh` and `./liberty upgrade --apps` on Docker, `liberty-ops upgrade --apps` and `liberty-apps install` on a Python install.
+
+When the Liberty Next image cannot be found or pulled, `./install-apps.sh` unpacks the wheel with a plain Python image instead. The check then uses the image tag the installation runs (`LIBERTY_IMAGE_TAG`) when it names a version, such as `7.0.104`; with `latest`, the version is not checked.
 
 ---
 
