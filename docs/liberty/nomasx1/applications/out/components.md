@@ -164,7 +164,7 @@ Click the **···** button at the start of a row, or right-click the row, to op
 
 | Action | Where it lands |
 |---|---|
-| **OUT - Users** | *License - Object Usage Tracking - Users / Roles*, filtered on the row's application: one line per user and tracking date, with the role and the environment the user signed in with — the most recent first. |
+| **OUT - Users** | [OUT — Users / Roles](./users-roles.md), filtered on the row's application and component: the users of that module only, as the menu's **OUT - Users** shows them. |
 | **OUT - Details** | [OUT — Details](./details.md), filtered on the row's application and component: one line per user, object and version, with the last usage. |
 | **OUT - Objects** | [OUT — Objects](./objects.md), filtered on the row's application and component: the objects of the component actually run. |
 

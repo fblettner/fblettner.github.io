@@ -182,7 +182,7 @@ The page opens on **Last 7 days**; the period control in the bar offers the othe
 | **Failures** — runs that ended in error | The failed runs, the number of jobs concerned and the missed schedules. |
 | **In flight** — right now | Running · queued. |
 | **Average duration** — completed runs | The average duration, and the longest. |
-| **Scheduled jobs** | What runs next: each scheduled job with its next run or *Paused*, its schedule in words and its last state, and the buttons **Run now**, **Pause the schedule** and **Resume the schedule**. Superusers only. |
+| **Scheduled jobs** | What runs next: each job that has schedules, by its name, with its next run or *Paused*, its schedule in words (or *N schedules*) and its last state, and the buttons **Run now**, **Pause its schedules** and **Resume its schedules** — which switch all the job's schedules off or on; **Resume** is refused, with the schedule and the parameter named on the card, while a schedule would leave a [required parameter](./jobs/schedules.md#required) empty. Superusers only. |
 | **Runs per day** | One bar per day, by outcome. |
 | **What needs attention** | Per job: the failures with their last error, the missed schedules, the runs going for more than an hour — red for a failure, orange for the rest, with the date of the last occurrence. |
 | **Runs per job** | The share of the runs of each job over the period. |
@@ -191,3 +191,5 @@ The page opens on **Last 7 days**; the period control in the bar offers the othe
 | **Last success per job** | Every job with its last successful run, the failures since and its last state: the failing jobs first, a job without a success for a week in orange; the figure is the days since the last success. |
 
 The detail of a run is in **Operations → Job Runs** — see [Run history](./runs/history.md). The same jobs card can be added to any dashboard — see [Dashboards → Jobs](../framework/dashboards.md#jobs).
+
+The platform's databases themselves are on [Liberty databases](./liberty-databases.md).

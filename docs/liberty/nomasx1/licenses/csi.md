@@ -234,7 +234,7 @@ The contract identity.
 
 ### Tab 2 — Applications
 
-Grid linking the CSI to the applications it covers (*CSI Number*, *Application ID*, with the application's type and database, read-only: they come from [Applications](../settings/global/applications.md)). On a saved line, *CSI Number* and *Application ID* are read-only. Add one row per application with **Add row**: an entry here is what makes the contract count for that application in the [Licensing review](../licensing-review.md) and the [licence audit report](../reports/audit-licences.md). Hidden on **Add**.
+Grid linking the CSI to the applications it covers (*CSI Number*, *Application ID*, with the application's type and database, read-only: they come from [Applications](../settings/global/applications.md)). On a saved line, *CSI Number* and *Application ID* are read-only. Add one row per application with **Add row**: an entry here is what makes the contract count for that application in the [Licensing review](../licensing-review.md) and the [licence audit report](../reports/audit-licences.md). A contract linked to several applications is counted once when the review reads [all applications](../licensing-review.md#all) together. Hidden on **Add**.
 
 ### Tab 3 — Components
 

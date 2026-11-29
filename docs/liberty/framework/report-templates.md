@@ -199,6 +199,8 @@ Under the editor, **Test parameters** takes a value per parameter, and **Test re
 
 The **Reports** page lists the reports the user may run, operator-written ones included. **Run** opens a form with the parameters and the format (PDF or markdown); **Run & download** produces the file. The PDF follows the install's branding — [Liberty Next → Administer → App → PDF branding](./build/settings-app.md#branding).
 
+When the application runs on several databases, the report reads the environment picked under the application list — see [A connector on several databases](./connectors.md#pool-follows).
+
 ---
 
 ## Access \{#access\}

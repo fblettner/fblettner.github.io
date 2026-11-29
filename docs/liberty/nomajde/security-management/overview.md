@@ -197,6 +197,23 @@ Changes made in a grid wait for **Save**; **Discard** drops them. Leaving the us
 
 ---
 
+## UDO tables in another library \{#udo-libraries\}
+
+Nomajde reads the UDO security (F00950W) in the system library and the UDO catalogue (F9860W, F9861W) in the Object Librarian's library. On a JD Edwards migrated from 9.1, the system library may still hold an old F00950W without the 9.2 columns, the real one being elsewhere: Security Management, [Simulate Security](../reviews/simulate-security.md), the **UDO Security** screen and the merges then fail with a database error on a missing column (`ORA-00904: "WSWOBNM"` on Oracle).
+
+Such an installation names the right libraries on its JD Edwards database, in **Liberty Next → Administer → Pools → the pool → Schemas**:
+
+| Schema name | Value |
+|---|---|
+| `UDO_SEC` | The library that holds F00950W. |
+| `UDO_OL` | The library that holds F9860W and F9861W — only when they are not in the Object Librarian's library either. |
+
+Without these lines, nothing changes: the system library and the Object Librarian's are read, as on most installations — see [Optional schema names](../../framework/connectors.md#schema-defaults). When the database is reached through a database link, a link may be set under the same name in **Database links**.
+
+To find the right library, the screen [UDO libraries](../security-maintenance/udo-libraries.md) (**Security Maintenance → UDO libraries**) lists, in the environment picked, every library that holds one of the three tables, and marks the ones with the 9.2 layout. Nomasx-1 reads the same tables with its own setting (**JDE_UDO_SEC** and **JDE_UDO_OL** in its JD Edwards settings): the same libraries go there.
+
+---
+
 ## Access \{#access\}
 
 The predefined roles **Security administrator** and **Administrator** include the page with the right to change, and the **Security Maintenance** screens the changes go through (see [Predefined roles](../overview.md#roles)).

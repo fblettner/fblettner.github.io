@@ -64,9 +64,12 @@ async def purge_audit(*, connector: str, days: int, threshold: int, connectors: 
 ```toml title="jobs.toml"
 [[jobs]]
 id = "purge-audit"
-schedule = "30 3 * * *"
 timezone = "Europe/Paris"
 tags = ["housekeeping"]
+
+[[jobs.schedules]]
+name = "Every night"
+schedule = "30 3 * * *"
 
 [[jobs.steps]]
 type = "python"

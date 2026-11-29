@@ -1,6 +1,6 @@
 ---
 title: Historique des exécutions
-description: "Où sont enregistrées les exécutions Nomaflow et comment les lire : la page Exécutions (recherche, filtres, effectifs par état, exécutions par jour, avancement en direct), les états d'exécution, la page Détail de l'exécution (résumé, paramètres de l'exécution, étapes, fichier envoyé, journal avec Suivre et Télécharger), et la durée de conservation de l'historique."
+description: "Où sont enregistrées les exécutions Nomaflow et comment les lire : la page Exécutions (recherche, filtres, effectifs par état, exécutions par jour, avancement en direct), les états d'exécution, la page Détail de l'exécution (résumé avec l'environnement, paramètres de l'exécution, étapes, fichier envoyé, journal avec Suivre et Télécharger), et la durée de conservation de l'historique."
 keywords: [Nomaflow, historique des exécutions, détail de l'exécution, états, journal, MISSED, CANCELED, rétention, Liberty Next]
 ---
 
@@ -161,7 +161,7 @@ Les filtres sont conservés par le navigateur. Les exécutions sont groupées pa
 
 - l'état et l'heure de début ;
 - la tâche et les paramètres de l'exécution : pour une tâche exécutée par application, l'application traitée ;
-- son origine : la planification, un utilisateur, ou la tâche appelante ;
+- son origine : la planification, un utilisateur, ou la tâche appelante — suivie de l'environnement concerné, quand ce n'est pas la base principale (` · jde_test`) ;
 - la durée — qui s'incrémente pendant l'exécution, avec une barre des étapes terminées —, les lignes traitées, et sous une exécution en échec son erreur.
 
 Tant qu'une exécution est en cours, la page se rafraîchit d'elle-même (*en direct*). Un clic sur une ligne ouvre le détail de l'exécution ; **Afficher plus** charge les plus anciennes. Le détail d'une exécution s'ouvre aussi depuis l'état de la dernière exécution sur la [page des Tâches](../jobs/catalog.md#card) et depuis le lien d'une notification.
@@ -189,7 +189,7 @@ La page se rafraîchit toutes les deux secondes tant que l'exécution est en cou
 
 | Partie | Contenu |
 |---|---|
-| **Résumé** | Tâche, Déclencheur (`scheduled` ou `manual`, et qui l'a lancée — un nom d'utilisateur, ou `call_job:<tâche>@<exécution>` pour une tâche lancée par une autre), Démarrée, Terminée, Lignes affectées. |
+| **Résumé** | Tâche, Déclencheur (`scheduled` ou `manual`, et qui ou quoi l'a lancée — `schedule:<nom>` pour l'une des planifications de la tâche, un nom d'utilisateur, ou `call_job:<tâche>@<exécution>` pour une tâche lancée par une autre), **Environnement** (le pool sur lequel l'exécution a travaillé, ou *la base principale*), Démarrée, Terminée, Lignes affectées. |
 | **Exécuter avec des paramètres** | Affiché quand l'exécution a été lancée avec des valeurs particulières : celles choisies pour cette exécution (paramètres partagés, arguments des étapes, étapes sautées, niveau de journal). |
 | **Étapes** | Une ligne par étape : n°, nom, Type, Tentative, État, Erreur. Une étape `file_load` affiche aussi *N read · N inserted · N rejected*, le fichier envoyé pour cette exécution — un clic le télécharge à nouveau — et, si besoin, **Rejected rows (csv)**. |
 | **Journal** | Les lignes écrites pendant l'exécution, au niveau de journal de l'exécution. **Suivre** garde les dernières lignes visibles (**Pause** l'arrête) ; **Télécharger** enregistre le journal complet. |

@@ -140,10 +140,10 @@ keywords: [Nomajde, vue d'ensemble, accueil, points d'entrée, JD Edwards, JDE, 
   <rect x="929.9999999999999" y="360" width="20" height="16" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="939.9999999999999" y="371.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">▷</text>
   <circle cx="741.3333333333333" cy="392" r="3" fill="#4ade80"/>
-  <text x="749.3333333333333" y="395" fill="#e2e8f0" fontSize="8" fontFamily="ui-monospace, monospace">nomajde-daily-sync</text>
-  <rect x="844.6133333333332" y="385" width="52" height="13" rx="6.5" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="870.6133333333332" y="394.7" fill="#4ade80" fontSize="6.8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">SUCCEEDED</text>
-  <text x="749.3333333333333" y="406" fill="#64748b" fontSize="7" fontFamily="system-ui, sans-serif">chaque jour à 02:30</text>
+  <text x="749.3333333333333" y="395" fill="#e2e8f0" fontSize="8" fontFamily="ui-monospace, monospace">nomajde-report-upgrade</text>
+  <rect x="859" y="385" width="52" height="13" rx="6.5" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="885" y="394.7" fill="#4ade80" fontSize="6.8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">SUCCEEDED</text>
+  <text x="749.3333333333333" y="406" fill="#64748b" fontSize="7" fontFamily="system-ui, sans-serif">chaque lundi à 07:00</text>
   <rect x="929.9999999999999" y="386" width="20" height="16" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="939.9999999999999" y="397.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">▷</text>
   <circle cx="741.3333333333333" cy="418" r="3" fill="#f87171"/>

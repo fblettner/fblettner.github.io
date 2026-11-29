@@ -1,6 +1,6 @@
 ---
 title: Lecture d'un contrat
-description: "Comment la revue des licences de Nomasx-1 lit un contrat Oracle pour JD Edwards : qui est compté, comment un utilisateur est placé sur les bundles et les lignes de module, les lignes au chiffre d'affaires, aux employés et au processeur, le facteur de cœur d'Oracle et les clusters VMware, les Named User Plus d'une base de données, les composants inclus dans un autre, les modules qu'aucune ligne ne couvre. Une hypothèse aux prix publics, jamais une position certifiée."
+description: "Comment la revue des licences de Nomasx-1 lit un contrat Oracle pour JD Edwards : qui est compté, comment un utilisateur est placé sur les bundles et les lignes de module, les lignes au chiffre d'affaires, aux employés et au processeur, le facteur de cœur d'Oracle et les clusters VMware, les Named User Plus d'une base de données, les composants inclus dans un autre, les modules qu'aucune ligne ne couvre, les lignes au-delà de leur souscription et les options de la base utilisées sans ligne. Une hypothèse aux prix publics, jamais une position certifiée."
 keywords: [Nomasx-1, revue des licences, contrat Oracle, bundle, Application User, Enterprise $M, employés, licence processeur, facteur de cœur, cluster VMware, Named User Plus, minimum par processeur, Technology Foundation, JD Edwards]
 ---
 
@@ -123,6 +123,10 @@ Une ligne en **Enterprise $M** couvre ses modules pour tous les utilisateurs. La
 
 Un chiffre par contrat et par métrique : quand plusieurs lignes d'un contrat sont comptées au chiffre d'affaires, la souscription retenue est la plus grande de leurs quantités. Un chiffre non déclaré affiche *non déclaré*.
 
+### Au-delà de la souscription \{#beyond\}
+
+Le dépassement d'une ligne comptée autrement s'estime comme une licence manquante : pour **chaque module de la ligne** — le composant d'une ligne sur un composant (ce qu'il inclut ne se rachète pas), chaque module d'un bundle —, le dépassement × (prix public + 3 × support annuel) de ce module **pour la métrique de la ligne** : par employé, par processeur, par million de chiffre d'affaires. Les lignes au chiffre d'affaires et aux employés sont estimées dans l'onglet *Risque financier*, les lignes au processeur dans l'onglet *Base de données et autres produits*.
+
 ---
 
 ## Processeurs \{#processors\}
@@ -134,6 +138,8 @@ Une ligne au **Processor** sur la base de données se compare aux licences proce
 - une **machine virtuelle qui n'est pas une partition matérielle** (VMware et équivalents) compte **tous les hôtes physiques de son cluster**, quelle que soit sa propre taille. Un cluster est compté une seule fois, quel que soit le nombre de machines du produit qui s'y exécutent.
 
 Les machines, leur famille de processeur, leur virtualisation et leur cluster se saisissent dans [Taille des serveurs](../nomajde/monitoring/server-sizes.md) de Nomajde ; les serveurs de base de données sont ceux dont le rôle porte une base, les hôtes d'un cluster ceux qui ont le rôle *Hôte physique d'un cluster (hyperviseur)*. Sans serveur saisi, la lecture reprend le nombre de CPU donné par la base lors de sa collecte, considéré comme x86. Un cluster dont les hôtes ne sont pas saisis, ou un serveur sans taille, fait du chiffre **un minimum**, et la page le signale.
+
+Le dépassement s'estime comme pour les [lignes au chiffre d'affaires et aux employés](#beyond), au prix au processeur de chaque module — sauf pour un module que le contrat compte aussi en Named User Plus : il n'est estimé que sur cette ligne, jamais deux fois, et la ligne au processeur affiche *estimé sur sa ligne Named User Plus*.
 
 ---
 
@@ -149,7 +155,34 @@ Une base de données, ses options et ses packs de gestion licenciés en **Named 
 
 Les comptes propres à la base sont lus avec ses propriétés lors de la collecte de la base. Tant que cette collecte n'a pas eu lieu, tous les comptes ouverts sont comptés, y compris ceux d'Oracle, et la page le signale.
 
-Le dépassement est chiffré dans l'onglet *Risque financier* au prix public Named User Plus avec trois ans de support.
+Le dépassement est chiffré dans l'onglet *Base de données et autres produits* au prix public Named User Plus avec trois ans de support.
+
+---
+
+## Options de la base utilisées sans ligne \{#options\}
+
+La collecte de la base indique quelles options et quels packs de la base ont été **utilisés**. Celui qu'aucune ligne des contrats ne couvre est listé et estimé dans l'onglet *Base de données et autres produits*, licencié **comme sa base** :
+
+- la base est licenciée en Named User Plus : l'option compte le même nombre — le comptage de la base, jamais sous son minimum ;
+- sinon : les processeurs des serveurs de base de données ;
+- au prix public de l'option pour cette métrique, avec trois ans de support ; une option sans prix affiche *pas de prix*.
+
+Les éditions suivent leur ordre : une ligne sur **Enterprise Edition** couvre l'usage de **Standard Edition**. Ce que la collecte a trouvé activé et utilisé se consulte dans [Licences → Oracle](./licenses/oracle.md) ; une option peut être activée, ou utilisée une fois par un outil, sans que l'application en ait besoin — à qualifier avant toute discussion.
+
+---
+
+## Plusieurs applications lues ensemble \{#several\}
+
+La revue des licences et son PDF peuvent lire **toutes les applications JD Edwards ensemble** (voir [Toutes les applications](./licensing-review.md#all)). Chaque application est d'abord lue seule — ses utilisateurs, sur la base qui lui correspond (les modules utilisés là où Object Usage Tracking a des données, sinon les modules que leur sécurité autorise, sur la période propre à l'application) —, puis les lectures sont réunies :
+
+- **chaque contrat** lié à l'une des applications est compté une fois — un contrat lié à deux d'entre elles n'apporte ses lignes qu'une fois ;
+- **un identifiant** présent dans plusieurs applications est **une seule personne**, avec ce dont elle a besoin dans l'une ou l'autre, placée une seule fois sur les lignes, comme [plus haut](#placing) ;
+- **un numéro d'employé** est un seul employé, sur la dernière collecte de chaque application ;
+- **les processeurs de la base** collectés pour chaque application s'additionnent, chaque application ayant sa propre base ;
+- une base licenciée en **Named User Plus** est comptée une fois par contrat, avec les utilisateurs de toutes ses applications ;
+- **une option de la base utilisée** sur la base de l'une des applications n'apparaît qu'une fois.
+
+Tenir un identifiant commun à plusieurs applications pour une seule personne est une hypothèse, et la page comme le PDF le disent. Une telle lecture n'est enregistrée comme le chiffre d'aucune application.
 
 ---
 
@@ -159,7 +192,8 @@ Le dépassement est chiffré dans l'onglet *Risque financier* au prix public Nam
 |---|---|
 | Une licence manquante, un utilisateur sur un module qu'aucune ligne ne couvre | Un *Application User* : prix public + 3 × support annuel du module. |
 | Named User Plus au-delà de la souscription | Chacun : prix public + 3 × support annuel de la base, de l'option ou du pack. |
+| Chiffre d'affaires, employés, processeurs au-delà de la souscription | Pour chaque module de la ligne : le dépassement × (prix public + 3 × support annuel) au prix de cette métrique. |
+| Une option de la base utilisée sans ligne | Le nombre de Named User Plus de sa base, sinon ses processeurs, × (prix public + 3 × support annuel) de l'option. |
 | Data Integrator, Analytics Server | Les montants de leurs constats. |
-| Chiffre d'affaires, employés, processeurs au-delà de la souscription | Non chiffrés : signalés sur la page. |
 
 Les prix sont ceux de [Prix public](./settings/pricing/pricing.md) ; un module sans prix n'ajoute rien et affiche *pas de prix*.

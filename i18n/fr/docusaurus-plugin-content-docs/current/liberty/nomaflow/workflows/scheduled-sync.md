@@ -19,7 +19,7 @@ Chaque nuit, copier les tables `orders` et `customers` de la base opérationnell
 
 ## La tâche \{#job\}
 
-**+ Nouvelle tâche** : identifiant `nightly-reporting-sync`, étiquette `etl`, **Planification (cron)** *Certains jours, à heure fixe* à 02:00, aucun jour choisi (`0 2 * * *`), **Fuseau horaire** `Europe/Paris`. Puis trois étapes :
+**+ Nouvelle tâche** : identifiant `nightly-reporting-sync`, étiquette `etl`, **Fuseau horaire** `Europe/Paris` ; sous **Planifications**, **Ajouter une planification** *Chaque nuit* : *Certains jours, à heure fixe* à 02:00, aucun jour choisi (`0 2 * * *`). Puis trois étapes :
 
 | N° | Type | Réglages |
 |---|---|---|
@@ -36,7 +36,6 @@ Chaque nuit, copier les tables `orders` et `customers` de la base opérationnell
 ```toml title="jobs.toml"
 [[jobs]]
 id = "nightly-reporting-sync"
-schedule = "0 2 * * *"
 timezone = "Europe/Paris"
 tags = ["etl"]
 
@@ -44,6 +43,10 @@ tags = ["etl"]
 attempts = 3
 backoff = "exponential"
 base_seconds = 60
+
+[[jobs.schedules]]
+name = "Every night"
+schedule = "0 2 * * *"
 
 [[jobs.steps]]
 type = "sql_copy"
@@ -72,7 +75,7 @@ query = "daily_totals_refresh"
 
 ## Être prévenu \{#notify\}
 
-Dans **Liberty Next → Logique → Notifications**, une règle sur *A job event* : tâche `nightly-reporting-sync`, événements `failure` et `missed`, canal `email`, destinataire `role:ops`, objet `{JOB} : {STATE}`, corps `{ERROR}`. Voir [Notifications](../notifications.md).
+Dans **Liberty Next → Logique → Notifications**, une règle sur *Un événement de tâche* : tâche `nightly-reporting-sync`, événements `failure` et `missed`, canal `email`, destinataire `role:ops`, objet `{JOB} : {STATE}`, corps `{ERROR}`. Voir [Notifications](../notifications.md).
 
 ---
 

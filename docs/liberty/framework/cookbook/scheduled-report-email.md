@@ -49,7 +49,7 @@ GROUP BY stage
 
 In Nomaflow, a job `crm-daily-pipeline` with:
 
-- a schedule `0 8 * * 0-4` — 08:00 Monday to Friday (in Liberty Next's cron, day 0 is Monday; see [Schedules → Cron](../../nomaflow/jobs/schedules.md#cron));
+- a schedule (job editor → **Schedules** → **Add a schedule**) `0 8 * * 0-4` — 08:00 Monday to Friday (in Liberty Next's cron, day 0 is Monday; see [Schedules → Cron](../../nomaflow/jobs/schedules.md#cron));
 - a `sql_query` step running `compute_daily_pipeline`.
 
 **Run now** checks it at once. See [Create a job](../../nomaflow/jobs/create.md).
@@ -96,5 +96,5 @@ The notification rule on the job's success is then no longer needed. See [Steps 
 ## What's next
 
 - [Notifications](../../nomaflow/notifications.md) — rules, channels, recipients, placeholders.
-- [Schedules](../../nomaflow/jobs/schedules.md) — cron and presets.
+- [Schedules](../../nomaflow/jobs/schedules.md) — a job's schedules, cron and presets.
 - [Dashboards](../dashboards.md) — show the figures.

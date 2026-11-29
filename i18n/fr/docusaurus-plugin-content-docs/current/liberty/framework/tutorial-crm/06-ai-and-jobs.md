@@ -110,16 +110,16 @@ Ajouter `STALLED = 'N'` à `deals_put` : toute modification d'une affaire efface
 
 ### La tâche
 
-**Nomaflow → Jobs → + New job** :
+**Nomaflow → Tâches → Nouvelle tâche** :
 
 | Champ | Valeur |
 |---|---|
-| Id | `crm-stalled-deals` |
+| Identifiant | `crm-stalled-deals` |
 | Description | `Signale les affaires sans nouvelles depuis 14 jours.` |
-| Schedule | `0 8 * * 0-4` — 8 h, du lundi au vendredi (le jour 0 est le lundi) |
-| Timezone | `Europe/Paris` |
-| Étape | **Add step: `sql_query`**, nom `flag-stalled`, connecteur `crm`, requête `flag_stalled_deals`. |
-| Alerts | **Send alerts**, **On failure**, destinataires `user:<identifiant>`. |
+| Planifications | **Ajouter une planification** *Jours ouvrés* : `0 8 * * 0-4` — 8 h, du lundi au vendredi (le jour 0 est le lundi) |
+| Fuseau horaire | `Europe/Paris` |
+| Étape | **+** sur le flux, *Exécuter une requête* : nom `flag-stalled`, connecteur `crm`, requête `flag_stalled_deals`. |
+| Alertes | **Envoyer des alertes**, **En cas d'échec**, destinataires `user:<identifiant>`. |
 
 Enregistrer, puis **Exécuter avec des paramètres** pour l'exécuter une fois : le détail de l'exécution indique les lignes mises à jour. Voir [Créer une tâche](../../nomaflow/jobs/create.md).
 

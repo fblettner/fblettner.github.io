@@ -49,7 +49,7 @@ GROUP BY stage
 
 Dans Nomaflow, une tâche `crm-daily-pipeline` avec :
 
-- une planification `0 8 * * 0-4` — 8 h du lundi au vendredi (dans le cron de Liberty Next, le jour 0 est le lundi ; voir [Planifications → Cron](../../nomaflow/jobs/schedules.md#cron)) ;
+- une planification (éditeur de tâche → **Planifications** → **Ajouter une planification**) `0 8 * * 0-4` — 8 h du lundi au vendredi (dans le cron de Liberty Next, le jour 0 est le lundi ; voir [Planifications → Cron](../../nomaflow/jobs/schedules.md#cron)) ;
 - une étape `sql_query` qui exécute `compute_daily_pipeline`.
 
 **Run now** permet de la vérifier aussitôt. Voir [Créer une tâche](../../nomaflow/jobs/create.md).
@@ -96,5 +96,5 @@ La règle de notification sur la réussite de la tâche devient alors inutile. V
 ## Pour aller plus loin
 
 - [Notifications](../../nomaflow/notifications.md) — règles, canaux, destinataires, variables.
-- [Planifications](../../nomaflow/jobs/schedules.md) — cron et préréglages.
+- [Planifications](../../nomaflow/jobs/schedules.md) — les planifications d'une tâche, le cron et les préréglages.
 - [Tableaux de bord](../dashboards.md) — présenter les chiffres.

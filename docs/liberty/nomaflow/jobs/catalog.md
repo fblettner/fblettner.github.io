@@ -1,18 +1,18 @@
 ---
 title: The Jobs page
-description: "The Nomaflow Jobs page: search and filters, the jobs grouped by application with the main jobs first, what a job line shows, switching a job on or off, Run now and Run with parameters (presets, parameters, several values, steps, file uploads, log level), Cancel, Clone, Delete and Export."
-keywords: [Nomaflow, jobs, catalogue, run now, run with parameters, presets, cancel, clone, delete, export, retention, missed schedules, Liberty Next]
+description: "The Nomaflow Jobs page: search and filters, the jobs grouped by application then by category with the main jobs first, each job by its name, when it runs and its schedules, Schedule a job, Run now and Run with parameters (presets, parameters, several values, steps, file uploads, log level), Cancel, Clone, Delete and Export."
+keywords: [Nomaflow, jobs, catalogue, job name, job category, schedules, schedule a job, run now, run with parameters, presets, cancel, clone, delete, export, retention, missed schedules, Liberty Next]
 ---
 
 # The Jobs page
 
-The **Jobs** page lists every job of `jobs.toml`, one line per job, grouped by application, with its last run, its schedule and its actions. Open it from **Operations → Jobs** in the Nomaflow menu. Superusers see it, and the roles granted *Follow the jobs* (`nomaflow:view`) — see [Administration](../administration.md#permissions).
+The **Jobs** page lists every job of `jobs.toml`, one line per job, grouped by application and, inside each application, by category — each job by its name, with its last run, when it runs and its actions. Open it from **Operations → Jobs** in the Nomaflow menu. Superusers see it, and the roles granted *Follow the jobs* (`nomaflow:view`) — see [Administration](../administration.md#permissions).
 
 ---
 
 ## At a glance
 
-<svg viewBox="0 0 1320 520" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1320 452" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="nfjl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="nfjl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -20,155 +20,123 @@ The **Jobs** page lists every job of `jobs.toml`, one line per job, grouped by a
     <marker id="nfjl-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="880" height="480" rx="14" fill="url(#nfjl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="880" height="408" rx="14" fill="url(#nfjl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#4a9eff" fontSize="13" fontFamily="system-ui, sans-serif">⛓</text>
   <text x="262" y="44" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Jobs</text>
   <text x="262" y="60" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">nomaflow — scheduled ETL + task jobs</text>
   <line x1="220" y1="74" x2="1100" y2="74" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="240" y="86" width="72" height="22" rx="5" fill="url(#nfjl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="276.0" y="100.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ New job</text>
-  <rect x="320" y="86" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="353.0" y="100.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Schedule</text>
-  <rect x="394" y="86" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="427.0" y="100.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↻ Reload</text>
-  <rect x="240" y="120" width="300" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="135.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">⌕  Search jobs (id, description, tag)…</text>
-  <rect x="550" y="120" width="150" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="560" y="135.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">All applications</text>
-  <text x="688" y="136" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⌄</text>
-  <rect x="708" y="120" width="130" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="718" y="135.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Any status</text>
-  <text x="826" y="136" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⌄</text>
-  <rect x="846" y="120" width="120" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="856" y="135.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Any tag</text>
-  <text x="954" y="136" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="1080" y="136" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">9 of 9 jobs</text>
-  <rect x="240" y="156" width="840" height="26" rx="7" fill="rgba(168,85,247,0.05)" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="173" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="266" y="173" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">▤</text>
-  <text x="282" y="173" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Run history retention</text>
-  <text x="399.84000000000003" y="173" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">· 30 d · 100 per job at most · every 60 min</text>
-  <rect x="240" y="188" width="840" height="26" rx="7" fill="rgba(168,85,247,0.05)" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="205" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="266" y="205" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">⊘</text>
-  <text x="282" y="205" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Missed schedules</text>
-  <text x="374.64" y="205" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">· grace 10 min · every 5 min</text>
-  <rect x="932.0" y="194" width="138.0" height="14" rx="3" fill="none" stroke="#334155" strokeWidth="1"/>
-  <text x="1001.0" y="204" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="ui-monospace, monospace">checked 2m ago · 0 missed</text>
-  <rect x="240" y="226" width="840" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="244" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="268" y="244" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">☆</text>
-  <text x="284" y="244" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Main jobs</text>
-  <text x="344.4" y="244" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
-  <rect x="240" y="254" width="840" height="30" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="273" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">crm-daily-sync</text>
-  <text x="440" y="273" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Nightly copy of the CRM tables</text>
-  <rect x="658" y="261" width="58" height="16" rx="3" fill="#4ade80" fillOpacity="0.12" stroke="#4ade80" strokeOpacity="0.55" strokeWidth="1"/>
-  <text x="687.0" y="272.5" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">SUCCEEDED</text>
-  <text x="750" y="273" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 2 ∗ ∗ ∗</text>
-  <rect x="860" y="260" width="72" height="18" rx="4" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="896" y="272.5" fill="#4a9eff" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">enabled</text>
-  <text x="942" y="273" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="273" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="273" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="273" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="273" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="284" width="840" height="30" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="303" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">sales-monthly-load</text>
-  <text x="440" y="303" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Monthly sales file into the facts table</text>
-  <rect x="658" y="291" width="43" height="16" rx="3" fill="#f87171" fillOpacity="0.12" stroke="#f87171" strokeOpacity="0.55" strokeWidth="1"/>
-  <text x="679.5" y="302.5" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">FAILED</text>
-  <text x="750" y="303" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Manual only</text>
-  <rect x="860" y="290" width="72" height="18" rx="4" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="302.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">disabled</text>
-  <text x="942" y="303" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="303" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="303" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="303" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="303" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="324" width="840" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="342" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="268" y="342" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">crm</text>
-  <text x="294.8" y="342" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">3</text>
-  <rect x="240" y="352" width="840" height="30" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="371" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">crm-archive</text>
-  <text x="440" y="371" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Archive closed deals</text>
-  <rect x="658" y="359" width="53" height="16" rx="3" fill="#fb923c" fillOpacity="0.12" stroke="#fb923c" strokeOpacity="0.55" strokeWidth="1"/>
-  <text x="684.5" y="370.5" fill="#fb923c" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">CANCELED</text>
-  <text x="750" y="371" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Manual only</text>
-  <rect x="860" y="358" width="72" height="18" rx="4" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="370.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">disabled</text>
-  <text x="942" y="371" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="371" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="371" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="371" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="371" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="382" width="840" height="30" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="401" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">crm-daily-sync</text>
-  <text x="440" y="401" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Nightly copy of the CRM tables</text>
-  <rect x="658" y="389" width="58" height="16" rx="3" fill="#4ade80" fillOpacity="0.12" stroke="#4ade80" strokeOpacity="0.55" strokeWidth="1"/>
-  <text x="687.0" y="400.5" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">SUCCEEDED</text>
-  <text x="750" y="401" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 2 ∗ ∗ ∗</text>
-  <rect x="860" y="388" width="72" height="18" rx="4" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="896" y="400.5" fill="#4a9eff" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">enabled</text>
-  <text x="942" y="401" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="401" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="401" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="401" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="401" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="412" width="840" height="30" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="431" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">crm-stalled-deals</text>
-  <text x="440" y="431" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Flag the deals without news</text>
-  <rect x="658" y="419" width="58" height="16" rx="3" fill="#4ade80" fillOpacity="0.12" stroke="#4ade80" strokeOpacity="0.55" strokeWidth="1"/>
-  <text x="687.0" y="430.5" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">SUCCEEDED</text>
-  <text x="750" y="431" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 8 ∗ ∗ mon-fri</text>
-  <rect x="860" y="418" width="72" height="18" rx="4" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="896" y="430.5" fill="#4a9eff" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">enabled</text>
-  <text x="942" y="431" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="431" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="431" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="431" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="431" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="452" width="840" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="470" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="268" y="470" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Framework</text>
-  <text x="328.4" y="470" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">4</text>
-  <rect x="20" y="70" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="85" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Toolbar</text>
-  <text x="30" y="98" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">new job, schedule view, reload</text>
-  <line x1="200" y1="87.0" x2="240" y2="97" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="20" y="132" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="147" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Search and filters</text>
-  <text x="30" y="160" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">kept in the browser</text>
-  <line x1="200" y1="149.0" x2="240" y2="132" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Two shared policies</text>
-  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">retention, missed schedules</text>
-  <line x1="200" y1="213.0" x2="240" y2="182" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Main jobs first</text>
-  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the jobs tagged main</text>
-  <line x1="200" y1="267.0" x2="240" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="20" y="380" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One group per application</text>
-  <text x="30" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click folds it</text>
-  <line x1="200" y1="397.0" x2="240" y2="338" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="20" y="450" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="465" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Framework last</text>
-  <text x="30" y="478" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the jobs of no application</text>
-  <line x1="200" y1="467.0" x2="240" y2="466" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="1120" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Last run</text>
-  <text x="1130" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click opens its detail</text>
-  <line x1="1120" y1="253.0" x2="710" y2="270" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="1120" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">enabled / disabled</text>
-  <text x="1130" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">switches the job's own schedule</text>
-  <line x1="1120" y1="337.0" x2="932" y2="300" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
-  <rect x="1120" y="410" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="425" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Actions</text>
-  <text x="1130" y="438" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">run, edit, clone, export, delete</text>
-  <line x1="1120" y1="427.0" x2="1030" y2="372" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="240" y="88" width="72" height="22" rx="5" fill="url(#nfjl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="276.0" y="102.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ New job</text>
+  <rect x="320" y="88" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="359.0" y="102.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦ Schedule</text>
+  <rect x="406" y="88" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="439.0" y="102.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↻ Reload</text>
+  <rect x="240" y="120" width="290" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="134.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Search jobs (name, id, description, tag)…</text>
+  <rect x="538" y="120" width="160" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="548" y="134.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">All applications ▾</text>
+  <rect x="706" y="120" width="110" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="716" y="134.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Any status ▾</text>
+  <rect x="824" y="120" width="120" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="834" y="134.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Any tag ▾</text>
+  <text x="1080" y="135" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">24 of 24 jobs</text>
+  <rect x="240" y="156" width="840" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="173" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="268" y="173" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">☆</text>
+  <text x="284" y="173" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Main jobs</text>
+  <text x="344.4" y="173" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="240" y="182" width="840" height="20" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="196" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="274" y="196" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Daily work</text>
+  <text x="338.44800000000004" y="196" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="240" y="202" width="840" height="34" fill="#0d1220" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="217" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Collect everything</text>
+  <text x="260" y="229" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">nomasx1-collect-all</text>
+  <text x="450" y="223" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Collect everything nomasx1 needs for one…</text>
+  <rect x="698" y="211" width="58" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="727.0" y="222.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Succeeded</text>
+  <text x="780" y="219" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">⏱ 2 schedules</text>
+  <text x="792" y="231" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">next in 9 h</text>
+  <text x="950" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <text x="974" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="998" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1022" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
+  <text x="1046" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
+  <text x="1070" y="223" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <rect x="240" y="236" width="840" height="20" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="250" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="274" y="250" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Reports</text>
+  <text x="321.5136" y="250" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="240" y="256" width="840" height="34" fill="#0d1220" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="271" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Licence audit report</text>
+  <text x="260" y="283" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">nomasx1-report-licences</text>
+  <text x="450" y="277" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Monthly licence audit report (PDF…</text>
+  <text x="710" y="277" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
+  <text x="780" y="273" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">⏱ on day 1 of each month at 06:00</text>
+  <text x="792" y="285" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">next in 3 d</text>
+  <text x="950" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <text x="974" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="998" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1022" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
+  <text x="1046" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
+  <text x="1070" y="277" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <rect x="240" y="290" width="840" height="34" fill="#0d1220" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="305" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Security &amp; SoD report</text>
+  <text x="260" y="317" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">nomasx1-report-security-sox</text>
+  <text x="450" y="311" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Monthly security &amp; segregation-of-duties…</text>
+  <text x="710" y="311" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
+  <text x="780" y="311" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">⏱ on day 1 of each month at 06:00</text>
+  <line x1="792" y1="308" x2="937.08" y2="308" stroke="#64748b" strokeWidth="0.8"/>
+  <text x="950" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <text x="974" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="998" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1022" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
+  <text x="1046" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
+  <text x="1070" y="311" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <rect x="240" y="332" width="840" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="349" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
+  <text x="268" y="349" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">nomajde</text>
+  <text x="317.2" y="349" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">15</text>
+  <rect x="240" y="366" width="840" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="383" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="268" y="383" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Framework</text>
+  <text x="328.4" y="383" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="240" y="392" width="840" height="20" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="406" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">›</text>
+  <text x="274" y="406" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Installation and maintenance</text>
+  <text x="440.0544" y="406" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="20" y="156" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="171" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Main jobs first</text>
+  <text x="30" y="184" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">then one group per application</text>
+  <line x1="200" y1="173.0" x2="240" y2="169" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="20" y="214" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="229" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A category</text>
+  <text x="30" y="242" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Daily work, Reports…</text>
+  <line x1="200" y1="231.0" x2="274" y2="192" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="20" y="276" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="291" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Name, id under it</text>
+  <text x="30" y="304" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click opens the editor</text>
+  <line x1="200" y1="293.0" x2="260" y2="219" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="20" y="385" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="400" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Opens closed</text>
+  <text x="30" y="413" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">installation, demonstration</text>
+  <line x1="200" y1="402.0" x2="274" y2="402" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="1120" y="24" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="39" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Schedule</text>
+  <text x="1130" y="52" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the day-by-day view</text>
+  <line x1="1120" y1="41.0" x2="360" y2="88" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="1120" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">When it runs</text>
+  <text x="1130" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click opens its schedules</text>
+  <line x1="1120" y1="177.0" x2="860" y2="219" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="1120" y="222" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="237" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Schedule a job</text>
+  <text x="1130" y="250" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a new schedule, the job picked</text>
+  <line x1="1120" y1="239.0" x2="974" y2="213" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
+  <rect x="1120" y="347" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="362" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Struck through</text>
+  <text x="1130" y="375" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">no schedule active</text>
+  <line x1="1120" y1="364.0" x2="880" y2="311" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfjl-arrow)"/>
 </svg>
 
 ---
@@ -177,24 +145,39 @@ The **Jobs** page lists every job of `jobs.toml`, one line per job, grouped by a
 
 | Element | Use |
 |---|---|
-| **Search** | Finds a job by its id, its description or a tag. |
-| **All applications**, **Any status**, **Any tag** | Narrow the list. Status: *Enabled*, *Disabled*, *Scheduled (enabled with a next run)*, *Running now*, *Last run failed*. |
+| **Search** | Finds a job by its id, its name, its description or a tag. |
+| **All applications**, **Any status**, **Any tag** | Narrow the list. Status: *Scheduled (a schedule is active)*, *Run by hand only*, *Running now*, *Last run failed*. |
 | **Clear** | Resets the search and the filters. |
 | *N of M jobs* | How many jobs the filters leave. |
 | **New job** | Opens the job editor — see [Create a job](./create.md). |
-| **Schedule** | Opens the day-by-day view of the schedules — see [Schedules](./schedules.md#schedule-view). |
+| **Schedule** | Opens the day-by-day view of the schedules, where a job is scheduled too — see [Schedules](./schedules.md#schedule-view). |
 | **Reload** | Reads the list again. |
 
 The search and the filters are kept in the browser from one visit to the next. Two folded panels hold the policies shared by every job: **Run history retention** ([Administration](../administration.md#retention)) and **Missed schedules** ([Schedules](./schedules.md#missed)).
 
 ---
 
-## Groups \{#groups\}
+## Groups and categories \{#groups\}
 
 - **Main jobs** comes first: the jobs tagged `main`, the ones operators run most — the collection of an application, a nightly sync.
 - Then one group per **application**, in alphabetical order: a job belongs to the application its tags or its id name (`nomasx1-collect-all` → Nomasx-1); the others go to **Framework**, last.
 
-A click on a group's title folds or unfolds it.
+Inside each group, the jobs are listed under their **category**, in this order:
+
+| Category | For |
+|---|---|
+| **Daily work** | What the users of the application start or schedule every day — a collection, a re-merge. |
+| **Data loads** | Loading files or copying tables. |
+| **Analyses** | Long readings that prepare a page — an upgrade analysis, a comparison. |
+| **Reports** | Documents rendered and sent. |
+| **Monitoring** | Checks and readings of a platform, usually on a short schedule. |
+| **Tools** | Jobs run now and then, by hand, with parameters. |
+| **Installation and maintenance** | What an installation or an upgrade runs once, and the housekeeping. |
+| **Demonstration** | What only a demonstration platform needs. |
+
+A category of the installation's own comes after these, by name; a job without a category is listed last, under **Other**. Inside a category, the jobs are sorted by name. The category is set in the job editor — see [Create a job](./create.md#sections).
+
+A click on a group's title or on a category folds or unfolds it. **Installation and maintenance** and **Demonstration** open closed; a search or a filter shows what it finds, whatever is closed.
 
 ---
 
@@ -202,20 +185,23 @@ A click on a group's title folds or unfolds it.
 
 | Element | Meaning |
 |---|---|
-| Id, description | A click on the id opens the job editor. |
+| Name, id | The job's name in the reader's language, its id under it — a job without a name shows its id only. A click opens the job editor. |
+| Description | The job's description, cut to the width of the line. |
 | Last run | The state of the last run; a click opens its detail. |
-| Schedule | The cron, or **Manual only**, with the next run. |
-| **enabled** / **disabled** | A click switches the job's own schedule on or off at once, without reloading the configuration. **Run now** works either way, and preset schedules are not affected. |
+| When it runs | *Run by hand only*, the job's one schedule in words (*every day at 02:30*), or *N schedules*; with the next run (*next in 9 h*) when one is active. Struck through when the job has schedules but none is active. A click opens [Schedule a job](./schedules.md#schedule-a-job) on the job's schedules. |
 
 The icons at the end of the line:
 
 | Icon | Effect |
 |---|---|
 | **Run now** | Runs the job. When there is something to choose — parameters, step arguments, several steps, a `file_load` step — it opens **Run with parameters** first. While the job runs, it becomes **Cancel**. |
+| **Schedule a job** | Opens [Schedule a job](./schedules.md#schedule-a-job) on a new schedule, the job already picked. |
 | **Edit** | Opens the job editor. |
-| **Clone** | Asks for a new id and creates a disabled copy without any schedule: neither the job's own nor its presets'. |
+| **Clone** | Asks for a new id, creates the copy and opens it in the editor. The copy has no schedule: it does not run alongside the original until it is given one of its own. |
 | **Export** | Downloads a ZIP with the job's `jobs.toml` entry and a `MANIFEST.md`. The connectors and queries it uses are not included. |
-| **Delete** | Removes the job from `jobs.toml` after confirmation. Its run history is kept. |
+| **Delete** | Removes the job from `jobs.toml` after confirmation — its schedules with it. Its run history is kept. |
+
+**Run now** shows for whoever may run the job; **Schedule a job**, **Edit**, **Clone** and **Delete** for the roles that may create and edit jobs; **Export** for superusers — see [Administration](../administration.md#permissions).
 
 ---
 

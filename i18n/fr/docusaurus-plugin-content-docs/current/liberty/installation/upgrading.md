@@ -87,9 +87,13 @@ L'interruption de service dure le temps de redémarrer le conteneur, en généra
 
 Framework et applications sont mis à jour en une seule exécution. Pour actualiser seulement les applications, sans nouvelle image du framework : `./liberty apps <wheel>`.
 
+Ce qui appartient à l'installation reste inchangé, `--force-config` compris : les pools, la **Database** et les **Other databases** d'un connecteur SQL (une par environnement), le serveur et les environnements d'un connecteur API. Voir [Applications sous licence](./deploy-prebuilt-apps.md).
+
 ---
 
 ## Installation Python \{#python\}
+
+Dans la session `liberty`, qui charge les secrets et règle le `PATH` — voir [Un profil de connexion](./python-server.md#login-profile) :
 
 ```bash
 liberty-ops upgrade                                       # framework vers la dernière version

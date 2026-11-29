@@ -1,7 +1,7 @@
 ---
 title: Tâches livrées
-description: "Le catalogue de tâches Nomaflow fourni avec le wheel liberty-apps — tâches d'installation, de préchargement, de synchronisation, de collecte, de rapport et d'audit qui pilotent Nomasx-1 et Nomajde sans qu'aucune ligne de TOML ne soit écrite par l'opérateur. Lancement depuis Nomaflow → Exploitation → Tâches → Exécuter, planification via le planificateur standard ou déclenchement depuis la CI."
-keywords: [Nomaflow, tâches livrées, jobs.toml, Nomasx-1, Nomajde, liberty-apps, préchargement, installation, rafraîchissement, synchronisation, SoD, audit trail, LDAP, deploy-databases, init-schema, security, license]
+description: "Le catalogue de tâches Nomaflow fourni avec le wheel liberty-apps — tâches d'installation, de préchargement, de copie, de collecte, de rapport et d'audit qui pilotent Nomasx-1 et Nomajde sans qu'aucune ligne de TOML ne soit écrite par l'opérateur. Lancement depuis Nomaflow → Exploitation → Tâches → Exécuter, planification via le planificateur standard ou déclenchement depuis la CI."
+keywords: [Nomaflow, tâches livrées, noms des tâches, catégories, planifications livrées, jobs.toml, Nomasx-1, Nomajde, liberty-apps, préchargement, installation, rafraîchissement, synchronisation, SoD, audit trail, Object Usage Tracking, OUT, LDAP, deploy-databases, security, license]
 ---
 
 # Tâches livrées
@@ -14,19 +14,19 @@ Chaque tâche est une fine enveloppe autour d'un appelable Python livré dans le
 |---|---|---|
 | **Installation** | Provisionnement unique des bases de données et du schéma. | [Tâches d'installation](#install) |
 | **Préchargement** | Export/import de données de référence curatées — pour les nouvelles installations client ou la promotion entre environnements. | [Tâches de préchargement](#preload) |
-| **Synchronisation** | Copie des tables de contrôle et de dictionnaire en amont vers le miroir Nomajde local. | [Tâches de synchronisation](#sync) |
-| **Collecte** | Une seule tâche collecte tout ce dont Nomasx-1 a besoin pour une ou plusieurs applications : sécurité JD Edwards, séparation des tâches, licences, Object Usage Tracking, et au besoin l'annuaire, le journal d'activité, les propriétés de la base Oracle et les références croisées. | [Tâche de collecte](#collect) |
+| **Copie et refusion** | Une tâche d'exemple qui copie une table JD Edwards dans une base Liberty ; la refusion de la sécurité JD Edwards. | [Tâches de copie et de refusion](#sync) |
+| **Collecte** | Une seule tâche collecte tout ce dont Nomasx-1 a besoin pour une ou plusieurs applications : sécurité JD Edwards, séparation des tâches, licences, Object Usage Tracking, et au besoin l'annuaire, le journal d'activité, les propriétés de la base Oracle et les références croisées ; une seconde collecte chaque jour l'Object Usage Tracking seul. | [Tâches de collecte](#collect) |
 | **Rapports** | Les deux rapports d'audit, produits chaque mois et envoyés aux auditeurs. | [Tâches de rapport](#reports) |
 | **Audit trail** | Capture des modifications via LogMiner depuis la base source d'audit. | [Tâches d'audit trail](#audit-trail) |
-| **Maintenance** | Rafraîchissement des vues matérialisées, extraction des références croisées, purge des versions de configuration. | [Tâches de maintenance](#maintenance) |
+| **Maintenance** | Rafraîchissement des vues matérialisées, références croisées, dictionnaire de données, purge des versions de configuration. | [Tâches de maintenance](#maintenance) |
 
-Toutes les tâches livrées arrivent avec **`enabled = false`** — elles apparaissent dans le catalogue mais ne se déclenchent pas automatiquement. L'opérateur active une planification (ou les exécute à la demande) une fois l'installation câblée.
+Chaque tâche livrée porte un **nom** et une **catégorie**, sous lesquels la page des Tâches la range — voir [Les tâches livrées](#shipped). Leurs planifications livrées sont **désactivées**, à l'exception de deux tâches d'entretien : l'opérateur active une planification dans **Planifier une tâche** — ou lance la tâche à la demande — une fois l'installation câblée.
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1320 448" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1320 452" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="nfbj-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="nfbj-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -39,117 +39,174 @@ Toutes les tâches livrées arrivent avec **`enabled = false`** — elles appara
   <text x="262" y="44" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches</text>
   <text x="262" y="60" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">nomaflow — tâches ETL planifiées</text>
   <line x1="220" y1="74" x2="1100" y2="74" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="240" y="90" width="840" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="108" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="268" y="108" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">☆</text>
-  <text x="284" y="108" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches principales</text>
-  <text x="394.8" y="108" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">4</text>
-  <rect x="240" y="118" width="840" height="30" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="137" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">nomajde-daily-sync</text>
-  <text x="440" y="137" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Synchro quotidienne des tables de contrôle JDE</text>
-  <text x="660" y="137" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
-  <text x="750" y="137" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">30 2 ∗ ∗ ∗</text>
-  <rect x="860" y="124" width="72" height="18" rx="4" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="136.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">désactivée</text>
-  <text x="942" y="137" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="137" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="137" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="137" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="137" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="148" width="840" height="30" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="167" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">nomasx1-collect-all</text>
-  <text x="440" y="167" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Collecter tout pour une application</text>
-  <text x="660" y="167" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
-  <text x="750" y="167" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Manuelle</text>
-  <rect x="860" y="154" width="72" height="18" rx="4" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="166.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">désactivée</text>
-  <text x="942" y="167" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="167" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="167" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="167" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="167" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="178" width="840" height="30" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="197" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">nomasx1-report-licences</text>
-  <text x="440" y="197" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Rapport mensuel d'audit des licences (PDF)</text>
-  <text x="660" y="197" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
-  <text x="750" y="197" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 6 1 ∗ ∗</text>
-  <rect x="860" y="184" width="72" height="18" rx="4" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="196.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">désactivée</text>
-  <text x="942" y="197" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="197" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="197" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="197" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="197" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="208" width="840" height="30" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="227" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">nomasx1-report-security-sox</text>
-  <text x="440" y="227" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Évaluation mensuelle sécurité et SoD (PDF)</text>
-  <text x="660" y="227" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
-  <text x="750" y="227" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 6 1 ∗ ∗</text>
-  <rect x="860" y="214" width="72" height="18" rx="4" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="226.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">désactivée</text>
-  <text x="942" y="227" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="227" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="227" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="227" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="227" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="248" width="840" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="266" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="268" y="266" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">nomasx1</text>
-  <text x="317.2" y="266" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">15</text>
-  <rect x="240" y="284" width="840" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="302" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="268" y="302" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">nomajde</text>
-  <text x="317.2" y="302" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">9</text>
-  <rect x="240" y="320" width="840" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="338" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="268" y="338" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Framework</text>
-  <text x="328.4" y="338" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">2</text>
-  <rect x="240" y="348" width="840" height="30" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="367" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">config-versions-purge</text>
-  <text x="440" y="367" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Purger les anciennes versions de configuration</text>
-  <rect x="658" y="355" width="58" height="16" rx="3" fill="#4ade80" fillOpacity="0.12" stroke="#4ade80" strokeOpacity="0.55" strokeWidth="1"/>
-  <text x="687.0" y="366.5" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">SUCCEEDED</text>
-  <text x="750" y="367" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 3 ∗ ∗ ∗</text>
-  <rect x="860" y="354" width="72" height="18" rx="4" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="896" y="366.5" fill="#4a9eff" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">activée</text>
-  <text x="942" y="367" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="367" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="367" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="367" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="367" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="378" width="840" height="30" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="397" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">deploy-databases</text>
-  <text x="440" y="397" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Création des bases au premier déploiement</text>
-  <text x="660" y="397" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
-  <text x="750" y="397" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Manuelle</text>
-  <rect x="860" y="384" width="72" height="18" rx="4" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="396.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="ui-monospace, monospace">désactivée</text>
-  <text x="942" y="397" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="966" y="397" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <text x="990" y="397" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
-  <text x="1014" y="397" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
-  <text x="1038" y="397" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches livrées</text>
-  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">issues du paquet liberty-apps</text>
-  <line x1="200" y1="117.0" x2="252" y2="135" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
-  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un groupe par application</text>
-  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Nomasx-1, Nomajde, démo…</text>
-  <line x1="200" y1="247.0" x2="240" y2="298" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
-  <rect x="1120" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Désactivées</text>
-  <text x="1130" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à activer une fois l'installation prête</text>
-  <line x1="1120" y1="127.0" x2="932" y2="135" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
-  <rect x="1120" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exécuter</text>
-  <text x="1130" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ouvre Exécuter avec des paramètres</text>
-  <line x1="1120" y1="227.0" x2="942" y2="165" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
-  <rect x="1120" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une tâche du framework, active</text>
-  <text x="1130" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">config-versions-purge, 03:00</text>
-  <line x1="1120" y1="317.0" x2="896" y2="363" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
+  <rect x="240" y="88" width="111" height="22" rx="5" fill="url(#nfbj-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="295.5" y="102.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Nouvelle tâche</text>
+  <rect x="359" y="88" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="398.0" y="102.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦ Planning</text>
+  <rect x="445" y="88" width="83" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="486.5" y="102.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↻ Recharger</text>
+  <rect x="240" y="120" width="290" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="134.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Chercher une tâche (nom, id, description, étiquette)…</text>
+  <rect x="538" y="120" width="160" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="548" y="134.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Toutes les applications ▾</text>
+  <rect x="706" y="120" width="110" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="716" y="134.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Tout statut ▾</text>
+  <rect x="824" y="120" width="120" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="834" y="134.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Toute étiquette ▾</text>
+  <text x="1080" y="135" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">24 sur 24 tâches</text>
+  <rect x="240" y="156" width="840" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="173" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="268" y="173" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">☆</text>
+  <text x="284" y="173" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches principales</text>
+  <text x="394.8" y="173" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="240" y="182" width="840" height="20" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="196" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="274" y="196" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Travail courant</text>
+  <text x="366.672" y="196" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="240" y="202" width="840" height="34" fill="#0d1220" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="217" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Tout collecter</text>
+  <text x="260" y="229" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">nomasx1-collect-all</text>
+  <text x="450" y="223" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Collect everything nomasx1 needs for one…</text>
+  <rect x="698" y="211" width="49" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="722.5" y="222.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Réussie</text>
+  <text x="780" y="223" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">⏱ Lancée à la main seulement</text>
+  <text x="950" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <text x="974" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="998" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1022" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
+  <text x="1046" y="223" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
+  <text x="1070" y="223" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <rect x="240" y="236" width="840" height="20" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="250" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="274" y="250" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Rapports</text>
+  <text x="327.15840000000003" y="250" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="240" y="256" width="840" height="34" fill="#0d1220" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="271" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Rapport d'audit des licences</text>
+  <text x="260" y="283" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">nomasx1-report-licences</text>
+  <text x="450" y="277" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Monthly licence audit report (PDF…</text>
+  <text x="710" y="277" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
+  <text x="780" y="277" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">⏱ le 1 de chaque mois à 06:00</text>
+  <line x1="792" y1="274" x2="918.04" y2="274" stroke="#64748b" strokeWidth="0.8"/>
+  <text x="950" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <text x="974" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="998" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1022" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
+  <text x="1046" y="277" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
+  <text x="1070" y="277" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <rect x="240" y="290" width="840" height="34" fill="#0d1220" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="305" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Rapport sécurité et SoD</text>
+  <text x="260" y="317" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">nomasx1-report-security-sox</text>
+  <text x="450" y="311" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Monthly security &amp; segregation-of-duties…</text>
+  <text x="710" y="311" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
+  <text x="780" y="311" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">⏱ le 1 de chaque mois à 06:00</text>
+  <line x1="792" y1="308" x2="918.04" y2="308" stroke="#64748b" strokeWidth="0.8"/>
+  <text x="950" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <text x="974" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="998" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1022" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉</text>
+  <text x="1046" y="311" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⇩</text>
+  <text x="1070" y="311" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <rect x="240" y="332" width="840" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="349" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
+  <text x="268" y="349" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">nomajde</text>
+  <text x="317.2" y="349" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">15</text>
+  <rect x="240" y="366" width="840" height="26" rx="6" fill="rgba(255,255,255,0.04)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="383" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
+  <text x="268" y="383" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Framework</text>
+  <text x="328.4" y="383" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="240" y="392" width="840" height="20" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="0.6"/>
+  <text x="260" y="406" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">›</text>
+  <text x="274" y="406" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Installation et maintenance</text>
+  <text x="434.40960000000007" y="406" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="20" y="156" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="171" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches livrées</text>
+  <text x="30" y="184" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nommées, dans leur catégorie</text>
+  <line x1="200" y1="173.0" x2="260" y2="219" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
+  <rect x="20" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un groupe par application</text>
+  <text x="30" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Nomasx-1, Nomajde, démo…</text>
+  <line x1="200" y1="307.0" x2="240" y2="344" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
+  <rect x="20" y="385" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="400" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Installation et maintenance</text>
+  <text x="30" y="413" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">repliée tant qu'on ne l'ouvre pas</text>
+  <line x1="200" y1="402.0" x2="274" y2="402" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
+  <rect x="1120" y="347" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="362" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Planification livrée, inactive</text>
+  <text x="1130" y="375" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à activer une fois branchée</text>
+  <line x1="1120" y1="364.0" x2="880" y2="311" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
+  <rect x="1120" y="180" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="195" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exécuter</text>
+  <text x="1130" y="208" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ouvre Exécuter avec des paramètres</text>
+  <line x1="1120" y1="197.0" x2="950" y2="223" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfbj-arrow)"/>
 </svg>
+
+---
+
+## Les tâches livrées \{#shipped\}
+
+Les tâches telles que la page des Tâches les présente, par catégorie. Une planification livrée porte le nom de sa tâche ; *inactive* signifie désactivée à la livraison — cocher **Active** dans [Planifier une tâche](./jobs/schedules.md#schedule-a-job) pour la démarrer.
+
+### Travail courant, chargements et analyses \{#shipped-daily\}
+
+| Catégorie | Nom | Identifiant | Application | Planification livrée |
+|---|---|---|---|---|
+| Travail courant | Tout collecter | [`nomasx1-collect-all`](#nomasx1-collect-all) | Nomasx-1 | — |
+| Travail courant | Collecter l'utilisation des objets (OUT) | [`nomasx1-collect-usage`](#nomasx1-collect-usage) | Nomasx-1 | chaque jour à 01:30, inactive |
+| Travail courant | Capture de la piste d'audit | [`nomasx1-audit-trail-1`](#nomasx1-audit-trail-1) | Nomasx-1 | toutes les 15 minutes, inactive |
+| Travail courant | Construire les références croisées | [`nomasx1-xref`](#nomasx1-xref) | Nomasx-1, Nomajde | — |
+| Travail courant | Refusionner la sécurité (paquet de changements) | [`nomajde-remerge-security`](#nomajde-remerge-security) | Nomajde | — |
+| Chargements de données | Charger le fichier des articles, Charger le fichier des sociétés, Charger un mois de ventes, Rafraîchir les périodes | [`nomademo-*`](#nomademo) | Démo des ventes | — |
+| Analyses | Montée de version 1 — charger la liste d'objets d'Oracle, Montée de version 2 — analyser un path code | [`nomajde-upgrade-load-release`, `nomajde-upgrade-collect`](#nomajde-upgrade) | Nomajde | — |
+| Analyses | Comparer avec le standard | `nomajde-standard-compare` | Nomajde | — |
+
+### Rapports et supervision \{#shipped-reports\}
+
+| Catégorie | Nom | Identifiant | Application | Planification livrée |
+|---|---|---|---|---|
+| Rapports | Rapport d'audit des licences, Rapport sécurité et SoD | [`nomasx1-report-licences`, `nomasx1-report-security-sox`](#nomasx1-reports) | Nomasx-1 | le 1er de chaque mois à 06:00, inactive |
+| Rapports | Rapport de synthèse de la plateforme | `nomajde-report-platform` | Nomajde | le 1er de chaque mois à 07:00, inactive |
+| Rapports | Rapport hebdomadaire de montée de version | `nomajde-report-upgrade` | Nomajde | chaque lundi à 07:00, inactive |
+| Rapports | Synthèse mensuelle | [`nomademo-monthly-digest`](#nomademo) | Démo des ventes | — |
+| Supervision | Contrôler les serveurs JDE | [`nomajde-jde-health`](#nomajde-jde-health) | Nomajde | toutes les 5 minutes, inactive |
+| Supervision | Surveiller les instances | `nomajde-instances-watch` | Nomajde | toutes les 15 minutes, inactive |
+| Supervision | Relevé de la plateforme | `nomajde-platform-snapshot` | Nomajde | chaque heure, inactive |
+| Supervision | Lecture de la plateforme (réponses conservées) | [`nomajde-platform-reading`](#nomajde-platform-reading) | Nomajde | chaque jour à 06:00, inactive |
+| Supervision | Relevé des bases de Liberty | `nomaflow-databases-snapshot` | Nomaflow | chaque jour à 02:30, **active** |
+
+### Outils, installation et démonstration \{#shipped-tools\}
+
+| Catégorie | Nom | Identifiant | Application | Planification livrée |
+|---|---|---|---|---|
+| Outils | Rafraîchir les références croisées d'un objet | [`nomasx1-xref-object`](#nomasx1-xref) | Nomasx-1, Nomajde | — |
+| Outils | Refusionner la sécurité (tous les rôles) | [`nomajde-remerge-security-all`](#nomajde-remerge-security-all) | Nomajde | — |
+| Outils | Lancer un état JDE, Exporter une table JDE | [`nomajde-ais-report`](#nomajde-ais-report), [`nomajde-ais-export`](#nomajde-ais-export) | Nomajde | — |
+| Outils | Lancer les tests | [`nomajde-jde-tests`](#nomajde-jde-tests) | Nomajde | — |
+| Outils | Copier une table JDE | [`nomajde-copy-table`](#nomajde-copy-table) | Nomajde | — |
+| Installation et maintenance | Créer les bases des applications | [`deploy-databases`](#deploy-databases) | Nomasx-1, Nomajde | — |
+| Installation et maintenance | Piste d'audit — vérifier les prérequis, réinitialiser le point de départ, purger les valeurs, reconstruire les valeurs | [`nomasx1-audit-trail-*`](#audit-trail) | Nomasx-1 | — |
+| Installation et maintenance | Rafraîchir les vues matérialisées | [`nomasx1-refresh-views`](#nomasx1-refresh-views) | Nomasx-1 | — |
+| Installation et maintenance | Exporter les données de référence, Importer les données de référence | [`nomasx1-export-reference`, `nomasx1-import-reference`](#preload) | Nomasx-1 | — |
+| Installation et maintenance | Rafraîchir le dictionnaire de données | [`nomajde-dictionary-refresh`](#nomajde-dictionary-refresh) | Nomajde | — |
+| Installation et maintenance | Créer les tables de démonstration | [`nomademo-init-db`](#nomademo) | Démo des ventes | — |
+| Installation et maintenance | Purger les anciennes versions de configuration | [`config-versions-purge`](#config-versions-purge) | Framework | chaque jour à 03:00, **active** |
+| Démonstration | Charger les fichiers d'exemple, Créer les comptes de démonstration | [`nomademo-*`](#nomademo) | Démo des ventes | — |
+| Démonstration | Contrat de licences de démonstration | `nomasx1-demo-licences` | Nomasx-1 | — voir [Tâches de Nomasx-1](../nomasx1/jobs.md#demo) |
+| Démonstration | [Plans de bascule d'exemple](../nomajde/reviews/cutover-plans.md#samples) | `nomajde-cutover-samples` | Nomajde | — |
+
+Les noms sont livrés en anglais et en français ; la page des Tâches les affiche dans la langue du lecteur. Les entrées de menu qui lancent une tâche portent le nom de cette tâche.
+
+Sur une installation sous licence, la page des Tâches présente aussi *Rapport d'utilisation de la licence* (`liberty-usage-report`, chaque nuit à 04:17, **active**) sous **Framework** : le framework l'ajoute lui-même, elle ne fait pas partie du `jobs.toml` des applications — voir [Rapport d'usage](../framework/build/secure/license-key.md#usage-report).
+
+### Tâches retirées \{#withdrawn\}
+
+Une mise à jour des applications retire une tâche livrée qu'elles ne contiennent pas, sauf si l'installation l'a modifiée — elle est alors conservée et signalée dans le compte rendu de la mise à jour. Tâches retirées et ce qui les remplace :
+
+| Tâche | À la place |
+|---|---|
+| `nomasx1-init-db`, `nomasx1-init-schema-1`, `nomasx1-upgrade-schema-1` | [`deploy-databases`](#deploy-databases) crée le schéma de Nomasx-1 ; la mise à jour du serveur (`./liberty upgrade` — voir la [CLI](../references/cli.md)) le met à niveau. |
+| `nomasx1-roles` | Les rôles prédéfinis, ajoutés dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** — voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined). |
+| `nomasx1-xref-dump-object-1` | [`nomasx1-xref-object`](#nomasx1-xref) relit un objet. |
+| `nomajde-daily-sync` (*Copier des tables JDE vers nomajde*) | Rien : les pages de Nomajde lisent JD Edwards directement. Pour une table dont un rapport ou un écran a besoin dans une base Liberty, cloner [`nomajde-copy-table`](#nomajde-copy-table). |
 
 ---
 
@@ -167,7 +224,7 @@ Procédure complète : [Installation → Déployer les applications préfabriqu�
 
 ### Modifier ou étendre le bundle
 
-Le `jobs.toml` livré est **modifiable par l'opérateur** — il se trouve dans le répertoire des plugins de l'installation après `liberty-apps install`. Ajoutez des tâches personnalisées en concaténant des blocs `[[jobs]]` ; les tâches du fournisseur cohabitent avec les vôtres. À la prochaine mise à niveau du wheel, l'installeur **remplace le fichier par défaut** : versionnez vos ajouts locaux dans un gestionnaire de sources ou déplacez-les dans un fichier `jobs.toml` séparé à côté de celui du bundle.
+Le `jobs.toml` livré se trouve dans le répertoire des plugins de l'installation après `liberty-apps install`, et se modifie depuis les pages des Tâches comme toute tâche. Une mise à jour des applications le fusionne : les tâches livrées sont rafraîchies en conservant leurs planifications, préréglages, alertes et autres réglages de l'installation, les tâches propres à l'installation restent après elles, et une tâche marquée **Garder cette tâche telle quelle à la mise à jour** reste telle qu'enregistrée — voir [Déployer les applications préfabriquées](../installation/deploy-prebuilt-apps.md#merge).
 
 Les appelables Python (`plugins/nomasx1/`) appartiennent au fournisseur et sont rafraîchis à chaque mise à niveau du wheel — ne les modifiez pas sur place.
 
@@ -179,12 +236,12 @@ La plupart des tâches du bundle partagent la même forme de paramètres sous `[
 
 | Paramètre | Défaut | Description |
 |---|---|---|
-| `apps_id` | `10` | Identifiant de l'application Nomasx-1 ciblée par la tâche. À surcharger en mode multi-tenant sur plusieurs applications `nomasx1`. |
+| `apps_id` | `all` ou vide | Les applications Nomasx-1 que traite la tâche, proposées en liste dans **Exécuter avec des paramètres**. Les tâches qui s'exécutent une fois par application — *Tout collecter*, *Collecter l'utilisation des objets (OUT)*, les deux rapports — prennent toutes les applications (`all`) ; les autres reçoivent l'application au lancement, et une planification de l'une d'elles la désigne dans ses **Paramètres**. Pour les tâches qui s'exécutent pour une seule application — celles de la piste d'audit, les deux tâches de références croisées, *Contrat de licences de démonstration* —, elle est obligatoire : la tâche ne démarre pas sans elle, et une planification activée sans elle est refusée ([Planifications](./jobs/schedules.md#required)). |
 | `source_connector` | variable | Connecteur de **lecture** — `jdedwards`, `unused` (pour les tâches sans lecture amont), `oracle-target` (pour les tâches d'introspection BDD). |
 | `target_connector` | `nomasx1` | Connecteur d'**écriture**. À surcharger pour une installation parallèle (`nomasx1-clone`). |
-| `target_schema` | `nomasx1` | Nom du schéma à l'intérieur du connecteur cible. |
+| `target_schema` | `public` | Nom du schéma à l'intérieur du connecteur cible. |
 
-Surcharges à l'exécution : **Exécuter**, sur la ligne de la tâche, ouvre *Exécuter avec des paramètres*. Surcharges par planification : les définir sur le bloc `[[jobs.schedules]]` dans le `jobs.toml` de surcharge.
+Surcharges à l'exécution : **Exécuter**, sur la ligne de la tâche, ouvre *Exécuter avec des paramètres*. Pour une planification : ses propres valeurs sous **Paramètres** dans [Planifier une tâche](./jobs/schedules.md#schedule-a-job).
 
 ---
 
@@ -214,64 +271,6 @@ Provisionnement unique. À lancer **une seule fois** au démarrage chez le clien
 
 ---
 
-### `nomasx1-init-db` \{#nomasx1-init-db\}
-
-**Mise en place unique d'un déploiement Nomasx-1 parallèle.** Clone la configuration de l'application `nomasx1` existante sous un nouveau nom (`nomasx1-clone`) — refuse si la cible existe déjà — et crée le schéma Nomasx-1 sur la base de cette application clonée. Sert à l'hébergement multi-tenant (une installation Liberty servant deux jeux de données client indépendants).
-
-| Étape | Appelable |
-|---|---|
-| `clone-app` | `liberty.web.clone:clone_app_step` — duplique les écrans, menus et liaisons de connecteur de l'application source sous le nouveau nom et le nouveau pool. |
-| `init-schema` | `nomasx1.db:init_schema` — bootstrap du schéma sur la nouvelle base. |
-
-**Paramètres**
-
-| Clé | Défaut | Description |
-|---|---|---|
-| `source_app` | `nomasx1` | Application à cloner. |
-| `new_app` | `nomasx1-clone` | Nom de la nouvelle application. Deviendra le nom du menu, des écrans et du connecteur. |
-| `new_pool` | `nomasx1-clone` | Nom du nouveau pool à câbler sous le connecteur cloné. |
-| `target_connector` *(étape init-schema)* | `nomasx1-clone` | Le connecteur de l'application clonée : à garder identique à `new_app`. |
-
-**Quand l'exécuter** — une fois par instance Nomasx-1 supplémentaire. Pour les **mises à niveau récurrentes du schéma** après modification des modèles Python, utiliser plutôt `nomasx1-init-schema-1` (ci-dessous) — il saute l'étape de clonage.
-
----
-
-### `nomasx1-init-schema-1` \{#nomasx1-init-schema-1\}
-
-**Création des tables et vues matérialisées Nomasx-1 manquantes sur `target_connector`.** Idempotent — relançable sans risque après les modifications de `models.py` qui ajoutent de nouvelles tables. Ne supprime PAS les colonnes disparues du modèle (utiliser `nomasx1-upgrade-schema-1` pour cela).
-
-| Étape | Appelable |
-|---|---|
-| `init-schema` | `nomasx1.db:init_schema` |
-
-**Paramètres**
-
-| Clé | Défaut | Description |
-|---|---|---|
-| `target_connector` | `nomasx1` | Base à laquelle ajouter les objets manquants. |
-
-**Quand l'exécuter** — après chaque mise à niveau du wheel qui ajoute de nouvelles tables (les notes de version le signaleront).
-
----
-
-### `nomasx1-upgrade-schema-1` \{#nomasx1-upgrade-schema-1\}
-
-**Application des migrations alembic en attente sur `target_connector`.** Exécute `alembic upgrade head` sur le schéma Nomasx-1. Sans effet en double — rien ne change si déjà à jour.
-
-| Étape | Appelable |
-|---|---|
-| `upgrade-schema` | `nomasx1.db:upgrade_schema` |
-
-**Paramètres**
-
-| Clé | Défaut | Description |
-|---|---|---|
-| `target_connector` | `nomasx1` | Base à mettre à niveau. |
-
-**Quand l'exécuter** — la mise à niveau du serveur (`./liberty upgrade`, ou `liberty-admin migrate` — voir la [CLI](../references/cli.md)) applique les mêmes migrations après chaque mise à niveau du framework ou des applications ; la tâche permet de les lancer depuis Nomaflow, par exemple quand une version ajoute une table comme l'inventaire des objets définis par l'utilisateur. À combiner avec une sauvegarde de la base ; les migrations ne vont que dans un sens.
-
----
-
 ### `nomasx1-audit-trail-precheck-1` \{#nomasx1-audit-trail-precheck-1\}
 
 **Vérification en lecture seule que la base source d'audit dispose de tous les prérequis AUDIT_TRAIL.** Contrôle la disponibilité de LogMiner, le mode archive-log, les paramètres de journalisation supplémentaire et les droits de schéma nécessaires au collecteur d'audit trail. Produit le SQL de remédiation pour chaque contrôle en échec.
@@ -284,7 +283,7 @@ Provisionnement unique. À lancer **une seule fois** au démarrage chez le clien
 
 | Clé | Défaut | Description |
 |---|---|---|
-| `apps_id` | `10` | Identifiant de l'application Nomasx-1. |
+| `apps_id` | vide | L'application Nomasx-1, choisie au lancement de la tâche. |
 | `source_connector` | `unused` | Non utilisé par le pré-contrôle — il lit via le connecteur source d'audit configuré dans les paramètres de l'application. |
 | `target_connector` | `nomasx1` | Destination du rapport de pré-contrôle. |
 
@@ -292,24 +291,9 @@ Provisionnement unique. À lancer **une seule fois** au démarrage chez le clien
 
 ---
 
-### `nomasx1-roles` \{#nomasx1-roles\}
-
-**Crée ou remet en état les rôles prédéfinis de Nomasx-1, tels que livrés.** Les quatre mêmes rôles s'ajoutent aussi un par un dans Accès → Rôles → *Ajouter un rôle prédéfini…* (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)). Une nouvelle exécution rend ses droits d'origine à un rôle modifié dans Accès ; les utilisateurs ne sont pas modifiés.
-
-| Rôle | Accorde |
-|---|---|
-| `nomasx1_auditor` | *Auditeur* — lit tout et lance les deux rapports d'audit ; les rapports mensuels lui sont envoyés. Ne modifie aucun réglage. |
-| `nomasx1_security_officer` | *Responsable sécurité* — sécurité et séparation des tâches en lecture et modification, avec leurs réglages, la collecte de la sécurité et son rapport ; le reste en lecture. |
-| `nomasx1_licence_manager` | *Gestionnaire des licences* — licences et base de données en lecture et modification, avec les réglages des licences, la collecte des licences et son rapport ; le reste en lecture. |
-| `nomasx1_admin` | *Administrateur* — tout dans l'application, réglages compris ; la tâche lui donne en plus toutes les tâches `nomasx1-*`. |
-
-À lancer une fois après l'installation ; attribuer ensuite les rôles aux utilisateurs dans **Liberty Next → Administrer → Accès**. Peut être relancée sans risque ; livrée désactivée.
-
----
-
 ## Tâches de préchargement \{#preload\}
 
-Le **bundle de référence** curaté est livré dans `${LIBERTY_APPS_DIR}/nomasx1-reference.tar.gz`. La tâche d'export construit le bundle depuis une installation source ; la tâche d'import le charge dans une installation cible.
+Le **bundle de référence** curaté est livré dans `${LIBERTY_APPS_DIR}/../data/nomasx1-reference.tar.gz`, à côté de la configuration des applications. La tâche d'export construit le bundle depuis une installation source ; la tâche d'import le charge dans une installation cible.
 
 ### `nomasx1-export-reference` \{#nomasx1-export-reference\}
 
@@ -324,8 +308,8 @@ Le **bundle de référence** curaté est livré dans `${LIBERTY_APPS_DIR}/nomasx
 | Clé | Défaut | Description |
 |---|---|---|
 | `source_connector` | `nomasx1` | Base où lire les lignes de référence. |
-| `schema` | `nomasx1` | Nom du schéma à l'intérieur du connecteur source. |
-| `output_path` | `/tmp/nomasx1-reference.tar.gz` | Emplacement d'écriture du bundle. L'utilisateur de service du framework doit y disposer d'un droit d'écriture. |
+| `schema` | `public` | Nom du schéma à l'intérieur du connecteur source. |
+| `output_path` | `${LIBERTY_APPS_DIR}/../data/nomasx1-reference.tar.gz` | Emplacement d'écriture du bundle. L'utilisateur de service du framework doit y disposer d'un droit d'écriture. |
 
 **Quand l'exécuter** — lors de la préparation d'une livraison fournisseur (interne NOMANA-IT) ; ne fait pas partie des opérations client habituelles.
 
@@ -344,42 +328,34 @@ Le **bundle de référence** curaté est livré dans `${LIBERTY_APPS_DIR}/nomasx
 | Clé | Défaut | Description |
 |---|---|---|
 | `target_connector` | `nomasx1` | Base de destination de l'import. |
-| `schema` | `nomasx1` | Nom du schéma à l'intérieur du connecteur cible. |
-| `bundle_path` | `/tmp/nomasx1-reference.tar.gz` | Bundle à charger. Après `liberty-apps install`, le bundle par défaut se trouve dans `${LIBERTY_APPS_DIR}/nomasx1-reference.tar.gz` — ajuster ce paramètre en conséquence. |
+| `schema` | `public` | Nom du schéma à l'intérieur du connecteur cible. |
+| `bundle_path` | `${LIBERTY_APPS_DIR}/../data/nomasx1-reference.tar.gz` | Bundle à charger — celui que `liberty-apps install` met en place, quel que soit l'emplacement des applications. |
 | `replace` | `false` | Si `true`, TRUNCATE de chaque table cible avant INSERT. À n'utiliser que pour un ré-amorçage propre. |
-| `target_apps_ids` | `""` | Identifiants d'applications séparés par des virgules pour restreindre l'import (par exemple `"10,20"`). Vide = toutes les applications du bundle. |
+| `target_apps_ids` | `1` | Identifiants d'applications séparés par des virgules pour restreindre l'import (par exemple `"10,20"`). Vide = toutes les applications du bundle. |
+| `only_if_empty` | `true` | Sans effet sur une base qui a déjà des applications : elle garde ses propres applications et données de référence — le bundle est destiné à une base neuve. Mettre `false` pour importer dans une base existante. |
 
 **Quand l'exécuter** — une fois après `deploy-databases`, pour amorcer la base SoD et les paramètres de référence. La tâche est sûre à relancer avec `replace = false` (n'ajoute que les lignes manquantes).
 
 ---
 
-## Tâches de synchronisation \{#sync\}
+## Tâches de copie et de refusion \{#sync\}
 
-Réplication des tables de contrôle et de dictionnaire en amont depuis JD Edwards vers la base Nomajde locale. À planifier quotidiennement — les données lues évoluent peu.
+Un exemple qui copie une table JD Edwards dans une base Liberty, et les deux tâches qui refusionnent la sécurité JD Edwards.
 
-### `nomajde-daily-sync` \{#nomajde-daily-sync\}
+### `nomajde-copy-table` \{#nomajde-copy-table\}
 
-**Synchronisation quotidienne des tables de contrôle et du dictionnaire de données JDE vers Nomajde.** Lit depuis le connecteur `jdedwards` configuré et écrase les tables correspondantes du connecteur `nomajde`. Chaque étape est un `sql_copy` mono-table avec `mode = "overwrite"` — rafraîchissement complet à chaque exécution.
+**Copier une table JD Edwards dans une base Liberty** — un exemple, sous **Outils**, pour une table dont un rapport ou un écran a besoin côté Liberty (une table spécifique `F55…`, par exemple). Le cloner, puis renseigner dans son étape `copy` la table source et le connecteur, le schéma et la table cibles. Une seule étape `sql_copy` en `mode = "overwrite"` : chaque exécution remplace la cible par une copie complète, écrite d'abord dans une nouvelle table substituée à la fin, si bien qu'une exécution en échec laisse la copie précédente en place.
 
-**Tables synchronisées**
-
-| Source (JDE) | Cible (Nomajde) | Contenu |
+| Côté | Livré avec | À renseigner |
 |---|---|---|
-| `PS920CTL.F0004` | `nomajde.f0004` | Types UDC. |
-| `PS920CTL.F0005` | `nomajde.f0005` | Valeurs UDC. Les espaces de fin sur `DRKY` sont supprimés via `strip_both_columns`. |
-| `DD920.F9200` | `nomajde.f9200` | Maître du dictionnaire de données. |
-| `DD920.F9202` | `nomajde.f9202` | Texte du dictionnaire de données. |
-| `DD920.F9210` | `nomajde.f9210` | Glossaire du dictionnaire de données. |
-| `OL920.F9860` | `nomajde.f9860` | Maître de l'Object Librarian. |
-| `OL920.F9865` | `nomajde.f9865` | Dépendances de l'Object Librarian. |
+| Source | `jdedwards`, schéma `#SCHEMA.DTA#`, table `F0006` | La table à copier, son schéma sous le nom que lui donne le pool (`#SCHEMA.DTA#`, `#SCHEMA.CTL#`…). |
+| Cible | `nomajde`, schéma `nomajde`, table `f0006` | Le connecteur, le schéma et la table où elle est écrite. |
 
-**Coercition de type**
+**Environnement** — la source est lue dans l'environnement où la tâche s'exécute : l'**Environnement** de la planification ou de la tâche, sinon le pool choisi sur la page d'où elle a été lancée ; `#SCHEMA.DTA#` désigne alors le schéma des données métier de cet environnement — voir [Étapes → Copie SQL](./steps.md#sql-copy).
 
-Chaque étape utilise `type_coercion = "jde"` et `decimal_mode = "truncate"` — les types de colonne JDE sont mis en correspondance avec du SQL standard à l'entrée (par exemple `JULIANDATE` → `DATE`, `STRING(N)` tronqué en `VARCHAR`), avec troncature plutôt qu'arrondi sur les décimales.
+**Coercition de type** — `type_coercion = "jde"` et `decimal_mode = "truncate"` : les dates JD Edwards, les décimales implicites et les codes complétés d'espaces sont convertis à l'entrée, les décimales tronquées plutôt qu'arrondies.
 
-**Planification** — `30 2 * * *` (02h30 chaque jour, fuseau Europe/Paris dans le bundle). `enabled = false` par défaut — à activer depuis la ligne de la tâche une fois `jdedwards` câblé et après une première exécution manuelle ▶ Exécuter réussie.
-
-**Reprise et alertes** — 2 tentatives de reprise, alerte quand l'exécution dépasse 120 minutes.
+**Reprise** — 2 tentatives. Livrée sans planification.
 
 ---
 
@@ -441,7 +417,7 @@ Ces tâches s'adressent directement aux serveurs JD Edwards : Server Manager pou
 | `auto_stop` | `false` | Arrête une instance démarrée en échec (`stopinstance`), ainsi que les instances démarrées d'un serveur enterprise en échec. |
 | `keep_days` | `30` | Les lignes plus anciennes sont supprimées à chaque exécution. |
 
-**Planification** — `*/5 * * * *` (Europe/Paris), `enabled = false` : renseigner l'adresse de Server Manager avec son compte (`jde_admin`) et son mot de passe dans le pool `jde_server_manager`, sous **Liberty Next → Administrer → Pools**, puis activer la tâche. *Nomajde → Tâches → Vérifier les serveurs JDE* la lance à la demande.
+**Planification** — *Check the JDE servers*, toutes les 5 minutes (Europe/Paris), livrée désactivée : renseigner l'adresse de Server Manager avec son compte (`jde_admin`) et son mot de passe dans le pool `jde_server_manager`, sous **Liberty Next → Administrer → Pools**, puis rendre la planification **Active**. *Nomajde → Tâches → Vérifier les serveurs JDE* la lance à la demande.
 
 **Alertes** — l'exécution échoue dès qu'une instance n'a pas réussi ses contrôles (`failed`, `down` ou `error`), après l'écriture des lignes ; les alertes `on_failure` sont actives.
 
@@ -451,7 +427,7 @@ Ces tâches s'adressent directement aux serveurs JD Edwards : Server Manager pou
 
 **Lecture anticipée de la plateforme.** Chaque étape exécute une lecture de la [Synthèse de la plateforme](../nomajde/synthesis.md) ou de l'une de ses pages et en conserve la réponse : ces pages s'ouvrent aussitôt, avec l'heure de la lecture ; leur bouton *Relire* interroge toujours la plateforme en direct. Étapes : `ARCHITECTURE`, `SERVERS`, `PERFORMANCE`, `DATABASE_INSTANCE`, `DATABASE_TABLESPACES`, `DATABASE_REDO`, `DATABASE_ACTIVITY`, `DATABASE_SESSIONS`, `DATABASE_OBJECTS`, `DATABASE_SIZE`, `CAPACITY` (30 jours), `HISTORY` (90 jours), `SIZES`, `PROPOSALS`. L'échec d'une étape n'interrompt pas les suivantes. Lecture seule côté JD Edwards.
 
-**Planification** — `0 6 * * *` (Europe/Paris), `enabled = false` : l'activer évite toute attente à la première personne qui ouvre ces pages le matin.
+**Planification** — *Platform reading (kept answers)*, chaque jour à 06:00 (Europe/Paris), livrée désactivée : la rendre **Active** évite toute attente à la première personne qui ouvre ces pages le matin. Chaque étape conserve une réponse pour chaque environnement JD Edwards du connecteur `jdedwards` (`every_pool_of`, voir [Étapes → Préparer une réponse conservée](./steps.md#kept)) : les pages s'ouvrent aussitôt quel que soit l'environnement choisi ; un environnement illisible est signalé dans l'exécution et les autres sont conservés.
 
 ---
 
@@ -468,7 +444,7 @@ Ces tâches s'adressent directement aux serveurs JD Edwards : Server Manager pou
 | `wait` | `true` | Attend la fin de l'état. |
 | `timeout_seconds` | `3600` | L'exécution échoue si l'état est toujours en cours au-delà de ce délai. |
 
-L'exécution échoue si l'état se termine en erreur. Le journal indique le numéro de travail, le serveur et le statut final. La tâche se lance à la main avec **Exécuter avec des paramètres**, ou se copie avec des paramètres fixes et une planification.
+L'exécution échoue si l'état se termine en erreur. Le journal indique le numéro de travail, le serveur et le statut final. La tâche se lance à la main avec **Exécuter avec des paramètres**, ou reçoit une planification avec ses propres valeurs de paramètres — une planification par état.
 
 ---
 
@@ -519,7 +495,7 @@ Conditions, options de traitement, paramètres, entrées, étapes et valeurs de 
 | `allow_writes` | `no` | `yes` joue les cas qui écrivent dans JD Edwards ; sinon ils sont ignorés. |
 | `fail_on_change` | `true` | Un cas qui diffère de la référence fait échouer l'exécution. |
 
-Livrée désactivée, sans planification. Voir [Nomajde → Tests](../nomajde/tests.md#job).
+Livrée sans planification. Voir [Nomajde → Tests](../nomajde/tests.md#job).
 
 ---
 
@@ -548,7 +524,7 @@ Paramètres de `nomajde-upgrade-collect` :
 
 ---
 
-## Tâche de collecte \{#collect\}
+## Tâches de collecte \{#collect\}
 
 ### `nomasx1-collect-all` \{#nomasx1-collect-all\}
 
@@ -568,7 +544,7 @@ Paramètres de `nomajde-upgrade-collect` :
 | Vues | `REFRESH_VIEWS` | Oui |
 | Réponses conservées | `KEEP_SOD_REVIEW`, `KEEP_WHAT_TO_FIX`, `KEEP_LICENSING_REVIEW` — préparent les réponses de la [Revue de la séparation des tâches](../nomasx1/sod-review.md), de la page [À corriger](../nomasx1/security-analysis.md) et de la [Revue des licences](../nomasx1/licensing-review.md), qui s'ouvrent ainsi aussitôt ; leur échec ne fait jamais échouer la collecte | Oui |
 
-**Préréglages**
+#### Préréglages \{#collect-presets\}
 
 | Préréglage | Exécute |
 |---|---|
@@ -578,13 +554,29 @@ Paramètres de `nomajde-upgrade-collect` :
 
 **Pages composites et pages E1** — pour les applications cochées *E1 Composite* / *E1 Pages*, `SECURITY_MENUS` lit tout ce qu'une page composite ou une page E1 permet d'exécuter : l'application ou l'état qu'ouvre une tuile, les formulaires affichés dans ses volets, les tâches placées sous le menu d'une page d'accueil, les applications et les états cités par le code d'une page E1. Ces chemins d'accès comptent dans les droits, la séparation des tâches et les chiffres de licences de la collecte.
 
-**Applications** — la tâche propose les applications de *Nomasx-1 → Paramètres → Global → Applications* en cases à cocher, avec **Tout**. Elle s'exécute une fois par application cochée, l'une après l'autre. Dans une planification ou un préréglage, `apps_id = "all"` collecte toutes les applications à chaque déclenchement.
+**Applications** — la tâche propose les applications de *Nomasx-1 → Paramètres → Global → Applications* en cases à cocher, avec **Tout**. Elle s'exécute une fois par application cochée, l'une après l'autre. La tâche prend toutes les applications par défaut (`apps_id = "all"`), planifications comprises ; une planification ou un préréglage qui en désigne certaines ne collecte que celles-là.
 
 **Paramètres** — `source_connector = jdedwards`, `target_connector = nomasx1`. Deux tentatives en cas d'échec ; une alerte au-delà de 90 minutes.
 
 **Menu** — *Nomasx-1 → Tâches → Collecter la sécurité et la SoD* et *Collecter les licences* lancent les deux préréglages. Voir [Tâches de Nomasx-1](../nomasx1/jobs.md).
 
-**Quand l'exécuter** — chaque jour sur une installation active, avec une planification sur un préréglage : *Security and SoD* chaque nuit, *Licences* chaque semaine.
+**Quand l'exécuter** — chaque jour sur une installation active, avec deux planifications : l'une lancée avec le préréglage *Security and SoD* chaque nuit, l'autre avec *Licences* chaque semaine. Livrée sans planification.
+
+---
+
+### `nomasx1-collect-usage` \{#nomasx1-collect-usage\}
+
+**Collecter l'utilisation des objets (OUT)** — l'Object Usage Tracking de JD Edwards seul, pour une ou plusieurs applications : qui a lancé quelle application ou quel état, et quand (F98911), les objets et les utilisateurs cités, puis la purge de ce qui est trop ancien. JD Edwards ne conserve cette table qu'un temps limité : lancée chaque jour, la tâche ne perd aucune utilisation entre deux collectes complètes.
+
+| Étapes | Fonction |
+|---|---|
+| `LICENSE_JDE_OUT`, `LICENSE_JDE_OUT_OBJECTS`, `LICENSE_JDE_OUT_USERS`, `LICENSE_JDE_OUT_PURGE` | `nomasx1.license:j_license_jde_out*` — les quatre mêmes étapes que dans `nomasx1-collect-all`. |
+
+**Applications** — proposées en cases à cocher, avec **Tout** ; une exécution par application cochée. Une étape en échec n'arrête pas les autres. Deux tentatives en cas d'échec.
+
+**Planification** — *Collect object usage (OUT)*, chaque jour à 01:30, livrée désactivée.
+
+**Menu** — *Nomasx-1 → Tâches → Collecter l'utilisation des objets (OUT)*, pour le gestionnaire des licences et l'administrateur. Voir [Tâches de Nomasx-1](../nomasx1/jobs.md#entries).
 
 ---
 
@@ -599,7 +591,7 @@ Paramètres de `nomajde-upgrade-collect` :
 | **Applications** | Une ou plusieurs applications, ou **Tout** — un rapport par application. |
 | **Language** | `fr` ou `en`. |
 
-**Planification** — le 1er de chaque mois à 06:00 (Europe/Paris) ; livrées désactivées. Les activer une fois le compte de messagerie renseigné dans les [notifications](./notifications.md#smtp).
+**Planification** — une par tâche, à son nom : le 1er de chaque mois à 06:00 (Europe/Paris), livrées désactivées. Les rendre **Actives** une fois le compte de messagerie renseigné dans les [notifications](./notifications.md#smtp).
 
 ---
 
@@ -619,7 +611,7 @@ Capture de données modifiées pilotée par LogMiner depuis la base source d'aud
 
 **Alerte d'exécution longue** — 30 minutes.
 
-**Quand l'exécuter** — généralement planifiée toutes les heures ou tous les quarts d'heure. Avant l'activation, exécuter [`nomasx1-audit-trail-precheck-1`](#nomasx1-audit-trail-precheck-1) et corriger les éventuels écarts signalés.
+**Quand l'exécuter** — généralement planifiée toutes les heures ou tous les quarts d'heure ; la planification livrée (tous les quarts d'heure, inactive) reçoit l'application dans ses **Paramètres** avant d'être rendue **Active** — activée sans application, elle est refusée. Avant l'activation, exécuter [`nomasx1-audit-trail-precheck-1`](#nomasx1-audit-trail-precheck-1) et corriger les éventuels écarts signalés.
 
 ---
 
@@ -705,7 +697,7 @@ Enregistre le nombre de lignes de valeurs écrites.
 | `nomasx1-xref` | `JDE_XREF_APPS`, `JDE_XREF_REPORTS`, `JDE_XREF_SPECS`, `JDE_UDO` | Construit les références croisées : ce que JD Edwards a modifié depuis la dernière exécution (`object_id = changed`, par défaut) ou tout (`all`). |
 | `nomasx1-xref-object` | `JDE_XREF_OBJECT` | Relit un seul objet (`object_id`, obligatoire : `P01012`, `R0006P`, `F0101`…) — quelques secondes. |
 
-Les deux demandent la source JD Edwards (`apps_id`, une liste des applications de Nomasx-1) dans **Exécuter avec des paramètres**. Livrées désactivées, sans planification.
+Les deux demandent la source JD Edwards (`apps_id`, une liste des applications de Nomasx-1, obligatoire) dans **Exécuter avec des paramètres**. Livrées sans planification.
 
 ---
 
@@ -721,25 +713,6 @@ Les tâches `nomademo-*` (création des tables, chargement des fichiers d'articl
 
 ---
 
-### `nomasx1-xref-dump-object-1` \{#nomasx1-xref-dump-object-1\}
-
-**Diagnostic : extraction de la définition brute d'un objet JD Edwards.** Écrit dans des fichiers le XML OMW décompressé des écrans de l'objet (F98751) et les textes qu'ils référencent (F98750), pour en examiner la structure brute — par exemple un onglet ou un identifiant de contrôle manquant. En lecture seule : rien n'est écrit dans la base cible.
-
-| Étape | Appelable |
-|---|---|
-| `JDE_XREF_DUMP_OBJECT` | `nomasx1.xref:j_jde_xref_dump_object` |
-
-**Paramètres** — forme standard, plus :
-
-| Paramètre | Défaut | Signification |
-|---|---|---|
-| `object_id` | `P01012` | L'objet à extraire — à renseigner dans *Exécuter avec des paramètres*. |
-| `output_dir` | `""` | Le dossier des fichiers. Vide : un dossier temporaire sur le serveur. |
-
-**Quand l'exécuter** — à la demande, pour analyser un manque dans les références croisées. Non planifiée.
-
----
-
 ### `config-versions-purge` \{#config-versions-purge\}
 
 **Purge des anciennes versions de configuration** conservées par l'[historique de configuration](../framework/configuration/config-history.md) — instantanés de fichiers et lots d'écrans. Pour chaque fichier, une version est supprimée quand elle dépasse les 20 plus récentes ou date de plus de 90 jours ; la version la plus récente de chaque fichier est toujours conservée, l'historique ne se vide donc jamais.
@@ -752,7 +725,7 @@ Les tâches `nomademo-*` (création des tables, chargement des fichiers d'articl
 
 Enregistre le nombre de versions supprimées. Deux tentatives au total en cas d'échec.
 
-**Planification** — **activée**, tous les jours à 3 h (Europe/Paris).
+**Planification** — *Purge old configuration versions*, tous les jours à 03:00 (Europe/Paris), livrée **active**.
 
 La taille des versions conservées, un aperçu à blanc de ce que la tâche supprimerait et une purge immédiate se trouvent dans [Surveillance → Rétention](../monitoring/retention.md#stores), avec les autres stockages du serveur.
 
@@ -764,14 +737,14 @@ Un rythme type sur une installation active :
 
 | Heure | Tâche |
 |---|---|
-| 02:30 | `nomajde-daily-sync` (planification livrée). |
-| 03:00 | `nomasx1-collect-all`, préréglage *Security and SoD*, toutes les applications. |
-| Dimanche 04:00 | `nomasx1-collect-all`, préréglage *Licences*. |
-| Le 1er du mois à 06:00 | Les deux tâches de rapport. |
+| 01:30 | *Collecter l'utilisation des objets (OUT)* (planification livrée), toutes les applications. |
+| 03:00 | *Tout collecter*, une planification lancée avec le préréglage *Security and SoD*, applications `all`. |
+| Dimanche 04:00 | *Tout collecter*, une seconde planification avec le préréglage *Licences*. |
+| Le 1er du mois à 06:00 | Les deux tâches de rapport (leurs planifications livrées). |
 
 L'audit trail (`nomasx1-audit-trail-1`) s'exécute en général toutes les 15 à 60 minutes — un rythme distinct de la collecte.
 
-Les tâches livrées sont **enabled = false** par défaut. Définir une planification dans l'éditeur de tâche, sur la tâche ou sur un préréglage, puis activer la tâche depuis sa ligne de la page des Tâches. Les principales — la collecte, les deux rapports, la synchronisation JD Edwards — figurent en tête de liste, dans **Tâches principales**.
+Les planifications livrées sont désactivées. En rendre une **Active**, ou en ajouter une, dans [Planifier une tâche](./jobs/schedules.md#schedule-a-job) — depuis la ligne de la tâche dans la page des Tâches, depuis la page Planning ou depuis l'éditeur de tâche. Les tâches principales — la collecte et les deux rapports — figurent en tête de liste, dans **Tâches principales**.
 
 ---
 
@@ -783,8 +756,8 @@ Les tâches livrées sont **enabled = false** par défaut. Définir une planific
 | Une tâche de collecte échoue avec `No module named 'nomasx1'`. | Le code du plugin n'est pas dans le chemin des plugins du framework. | Exécuter `liberty-apps install --target $LIBERTY_APPS_DIR` pour matérialiser la charge ; recharger le framework. |
 | `nomasx1-import-reference` échoue avec *« target application not found »*. | Application non créée dans *Nomasx-1 → Paramètres → Global → Applications*. | Créer d'abord l'application dans l'interface ; le pré-contrôle refuse de démarrer sinon. |
 | `deploy-databases` produit une erreur de droits refusés. | Le pool `default` ne peut créer ni bases, ni rôles. | Pointer temporairement `default` sur un superutilisateur Postgres ; revenir en arrière après l'exécution. |
-| Planification définie mais la tâche ne se déclenche pas. | La tâche est désactivée (le bundle livre `enabled = false`). | L'activer depuis sa ligne de la page des Tâches, une fois la planification définie. |
-| La synchronisation quotidienne s'exécute mais les tables Nomajde restent vides. | Le connecteur `jdedwards` n'est pas configuré (la tâche s'exécute silencieusement sur zéro ligne). | *Liberty Next → Données → Connecteurs → jdedwards* — tester la connexion depuis l'interface avant la prochaine exécution. |
+| Planification définie mais la tâche ne se déclenche pas. | La planification est désactivée (comme à la livraison) : son horaire est barré dans la page des Tâches. | Cocher **Active** dans [Planifier une tâche](./jobs/schedules.md#schedule-a-job). |
+| La copie d'une table JD Edwards échoue sur *no schema mapping*. | Le schéma source est écrit sous le nom que lui donne le pool (`#SCHEMA.DTA#`) et le pool de cet environnement ne définit pas ce nom. | Renseigner ce nom de schéma sur le pool, ou écrire le schéma lui-même dans l'étape. |
 | L'audit trail commence à produire des milliers de lignes par minute. | La tâche a démarré au SCN 0 — relecture de l'intégralité du journal d'archive. | Exécuter `nomasx1-audit-trail-reset-scn-1` (valeur par défaut `scn = 0` → la prochaine exécution reprend sur le SCN courant) pour repartir à neuf. |
 | Les vues matérialisées affichent des données obsolètes après une correction SQL manuelle. | L'étape REFRESH_VIEWS de fin de chaîne de la tâche de collecte ne s'est pas exécutée (vous l'avez court-circuitée). | Exécuter `nomasx1-refresh-views` manuellement. |
 
@@ -793,6 +766,7 @@ Les tâches livrées sont **enabled = false** par défaut. Définir une planific
 ## Pour la suite
 
 - [Déployer les applications préfabriquées](../installation/deploy-prebuilt-apps.md) — comment le bundle parvient à l'installation au départ.
-- [Nomaflow → Tâches → Catalogue](./jobs/catalog.md) — la page des Tâches : activation des planifications, exécution à la demande, *Exécuter avec des paramètres*.
+- [Nomaflow → Tâches → Catalogue](./jobs/catalog.md) — la page des Tâches : catégories, planifications, exécution à la demande, *Exécuter avec des paramètres*.
+- [Nomaflow → Planifications](./jobs/schedules.md) — les planifications d'une tâche et la fenêtre Planifier une tâche.
 - [Nomaflow → Exécutions → Historique](./runs/history.md) — la page de détail par exécution où atterrissent les sorties des tâches livrées.
 - [Nomaflow → Python personnalisé](./custom-python.md) — comment écrire vos propres appelables aux côtés de ceux livrés dans `nomasx1.*`.

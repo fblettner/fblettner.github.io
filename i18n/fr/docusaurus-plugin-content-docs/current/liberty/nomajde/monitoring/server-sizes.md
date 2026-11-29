@@ -103,6 +103,8 @@ Ces tailles sont lues par les onglets [Capacité](../synthesis.md#capacity) et [
 
 ## La grille \{#grid\}
 
+Les tailles sont conservées par JD Edwards : avec plusieurs JD Edwards derrière le connecteur, la grille affiche celles de l'[environnement choisi](../overview.md#environment), et deux environnements peuvent avoir chacun un serveur du même nom.
+
 | Colonne | Contenu |
 |---|---|
 | **Serveur** | Le nom de la machine. Il est rapproché des noms que trouve la lecture de l'[Architecture](./architecture.md) sans tenir compte de la casse, du domaine DNS ni d'un port : `JDEENT01.example.com`, `jdeent01` et `jdeent01:6017` désignent la même machine. |

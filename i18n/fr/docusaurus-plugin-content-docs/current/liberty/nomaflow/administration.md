@@ -86,7 +86,7 @@ Exécuter **une seule** instance de Liberty Next : le planificateur se déclench
 
 - Les exécutions en cours à l'arrêt du serveur sont clôturées **FAILED** avec *abandoned: process restart during run* au démarrage suivant.
 - Les heures planifiées tombées pendant l'arrêt sont enregistrées **MISSED** — voir [Planifications manquées](./jobs/schedules.md#missed). Elles ne sont pas relancées d'elles-mêmes : les lancer à la main si besoin.
-- Tâches, préréglages et politiques sont dans `jobs.toml` ; l'historique est en base — les deux survivent au redémarrage.
+- Tâches, planifications, préréglages et politiques sont dans `jobs.toml` ; l'historique est en base — les deux survivent au redémarrage.
 
 ---
 
@@ -120,7 +120,7 @@ Les superutilisateurs voient et font tout. Les autres utilisateurs reçoivent ce
 |---|---|
 | **nomaflow → Suivre les tâches** (`nomaflow:view`) | Les pages Tâches, Planning et Exécutions : les tâches, leurs planifications, leurs exécutions avec journaux et fichiers. |
 | **Tâche → Toutes les tâches** (`job:*`), ou une tâche (`job:<id>`) | Lancer la tâche — avec ses fichiers et paramètres — et annuler ses exécutions. |
-| **nomaflow → Créer et modifier les tâches** (`nomaflow:edit`) | Comprend *Suivre les tâches* ; créer, modifier, cloner, supprimer, suspendre et reprendre des tâches, enregistrer des préréglages. Les étapes exécutent SQL et Python sans le périmètre de données de l'utilisateur : à accorder avec prudence. |
+| **nomaflow → Créer et modifier les tâches** (`nomaflow:edit`) | Comprend *Suivre les tâches* ; créer, modifier, cloner, supprimer, planifier, suspendre et reprendre des tâches, enregistrer des préréglages. Les étapes exécutent SQL et Python sans le périmètre de données de l'utilisateur : à accorder avec prudence. |
 
 Les règles de rétention et de planifications manquées, ainsi que l'export d'une tâche, restent réservés aux superutilisateurs. Les autres utilisateurs sont informés des tâches par les règles de notification — voir [Notifications](./notifications.md).
 
@@ -142,6 +142,6 @@ Le `/ready` du serveur répond quand la base du framework — qui contient l'his
 
 | Tâche | Comment |
 |---|---|
-| Suspendre une tâche | Son switch **activée** dans la page des Tâches. |
+| Suspendre une tâche | Décocher **Active** sur ses planifications dans [Planifier une tâche](./jobs/schedules.md#pause), ou **Mettre ses planifications en pause** sur la carte des tâches d'un tableau de bord, qui les arrête toutes. |
 | Déplacer une tâche vers un autre serveur | La transporter dans un package — voir [Packages](../framework/build/packages.md). Les connecteurs et requêtes utilisés doivent y exister. |
 | Analyser une tâche sans arrêter les autres | La désactiver, la lancer à la main en `DEBUG`. |

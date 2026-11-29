@@ -1,7 +1,7 @@
 ---
 title: Python server
-description: "Install Liberty Next without Docker: pipx install from PyPI, secrets in an environment file, PostgreSQL bootstrap with liberty-admin init-db, the licensed apps, a systemd unit, and liberty-ops for status, backups and upgrades."
-keywords: [Liberty Next, pipx, PyPI, Python, systemd, liberty-ops, liberty-admin, init-db, run-install-jobs, LIBERTY_APPS_DIR, LIBERTY_MASTER_KEY, LIBERTY_JWT_SECRET, PostgreSQL]
+description: "Install Liberty Next without Docker: a service user with a login profile, pipx install from PyPI, secrets in an environment file, PostgreSQL bootstrap with liberty-admin init-db, the licensed apps, a systemd unit, and liberty-ops for status, backups and upgrades."
+keywords: [Liberty Next, pipx, PyPI, Python, RHEL, bash_profile, login profile, systemd, liberty-ops, liberty-admin, init-db, run-install-jobs, LIBERTY_APPS_DIR, LIBERTY_MASTER_KEY, LIBERTY_JWT_SECRET, PostgreSQL]
 ---
 
 # Python server
@@ -70,21 +70,94 @@ For hosts where Docker is not an option, Liberty Next installs from PyPI as a Py
 
 | Need | Detail |
 |---|---|
-| Python 3.12 or later | `python3 --version`. |
-| pipx | `apt install pipx` (Debian, Ubuntu), `brew install pipx` (macOS), or `python3 -m pip install --user pipx`; then `pipx ensurepath`. |
+| Python 3.12 or later | `python3 --version`. On RHEL, Rocky or Alma: `dnf install python3.12 python3.12-pip pango` (pango draws the PDF reports). |
+| pipx | `apt install pipx` (Debian, Ubuntu), `brew install pipx` (macOS); on RHEL `python3.12 -m pip install pipx`, as root (it lands in `/usr/local/bin`). |
 | PostgreSQL 13 or later | Needed for the licensed apps and the Nomaflow jobs. A local server, a managed service or an existing server — with a role allowed to create roles and databases. Without licensed apps, SQLite is enough for a trial. |
 | The apps wheel *(licensed only)* | `liberty_apps-<version>-py3-none-any.whl`, same version as the framework. |
 | systemd *(recommended)* | To run the server unattended; `liberty-ops start / stop / logs` drive it. |
 
+The steps go in this order: the service user comes first, because the package is installed as that user; the server runs under systemd before the licensed apps are added, because their pools are set in the browser.
+
 ---
 
-## 1 — Install the package \{#install\}
+## 1 — Create the system user and the secrets \{#secrets\}
+
+```bash
+sudo useradd --system --create-home --shell /usr/sbin/nologin liberty
+sudo install -d -m 0750 -o liberty -g liberty /etc/liberty /var/lib/liberty-next
+openssl rand -base64 48 | tr -d '\n=+/'     # run twice: one value per secret
+```
+
+Only these two folders are created by hand: the tools create the others, owned by `liberty`.
+
+```bash title="/etc/liberty/secrets.env  (mode 0640, owner root:liberty)"
+LIBERTY_MASTER_KEY=<first random value>
+LIBERTY_JWT_SECRET=<second random value>
+
+POSTGRES_USER=liberty
+POSTGRES_PASSWORD=<password of the liberty role>
+POSTGRES_HOST=db.example.com
+POSTGRES_PORT=5432
+POSTGRES_DB=liberty
+
+LIBERTY_APPS_DIR=/var/lib/liberty-next/apps/config
+
+# optional
+LIBERTY_AUTH_BACKEND=db
+LIBERTY_LICENSE_KEY=<the licence key>
+```
+
+| Variable | Role |
+|---|---|
+| `LIBERTY_MASTER_KEY` | Encrypts every `ENC:` value of the configuration. Generate it once and never change it — see [Architecture](./architecture.md#secrets). |
+| `LIBERTY_JWT_SECRET` | Signs the sessions. At least 32 characters. |
+| `POSTGRES_*` | Read once by `init-db` to write the `default` pool, with its password encrypted by the master key. |
+| `LIBERTY_APPS_DIR` | The folder of the configuration files (connectors, screens, menus…). The licensed apps' code goes next to it, in `../plugins`. `app.toml` and `auth.toml` stay in `config/` under the working directory, `/var/lib/liberty-next` — see [Architecture](./architecture.md#configuration). |
+| `LIBERTY_AUTH_BACKEND` | `db`: the accounts are kept in the database rather than in `auth.toml`. **Liberty Next → Administer → App** shows the backend in force and keeps it on save. |
+| `LIBERTY_LICENSE_KEY` | The licence key, instead of pasting it in **Administer → App → License**. |
+
+The server reads these values — and `ANTHROPIC_API_KEY` for the AI assistant — from its environment, or from the file a `NAME_FILE` variable points at. A value set in `app.toml` wins over the environment.
+
+### A login profile for the `liberty` user \{#login-profile\}
+
+Every command of this page runs **as `liberty`, with the secrets loaded, from the working directory**. The user's shell is `nologin`, and `sudo` drops `/usr/local/bin` and `~/.local/bin` from the `PATH` on RHEL: a login profile sets all three once.
+
+```bash title="/home/liberty/.bash_profile  (owner root:liberty, mode 0644)"
+set -a; . /etc/liberty/secrets.env; set +a
+PATH=$HOME/.local/bin:/usr/local/bin:$PATH
+cd /var/lib/liberty-next
+```
+
+```bash
+sudo tee /home/liberty/.bash_profile > /dev/null <<'PROFILE'
+set -a; . /etc/liberty/secrets.env; set +a
+PATH=$HOME/.local/bin:/usr/local/bin:$PATH
+cd /var/lib/liberty-next
+PROFILE
+sudo chown root:liberty /home/liberty/.bash_profile
+sudo chmod 0644 /home/liberty/.bash_profile
+```
+
+The file belongs to root: `liberty` reads it and cannot change it. Then open a session as `liberty`:
+
+```bash
+sudo su -s /bin/bash - liberty          # every liberty-* and pipx command is typed as it is
+exit                                    # back to your own account, for systemctl
+```
+
+A single command, without opening a session: `sudo su -s /bin/bash - liberty -c '<command>'`.
+
+---
+
+## 2 — Install the package \{#install\}
+
+In the `liberty` session:
 
 ```bash
 pipx install 'liberty-next[all]'
 ```
 
-On a server, install it as the service user created in [step 2](#secrets) — `sudo -u liberty pipx install 'liberty-next[all]'` — so that the systemd unit finds it in that user's home.
+The package goes into the user's home (`~/.local/bin`), where the systemd unit finds it. It holds the web interface of its version: nothing to build.
 
 `[all]` adds the optional parts: PDF reports, the LDAP job step and the schema migrations of the licensed apps. The drivers of PostgreSQL, Oracle and SQLite are always there; a pool on another database needs its own extra, added to the same install:
 
@@ -108,42 +181,6 @@ pipx puts these commands on the `PATH`:
 
 ---
 
-## 2 — Create the system user and the secrets \{#secrets\}
-
-```bash
-sudo useradd --system --create-home --shell /usr/sbin/nologin liberty
-sudo install -d -m 0750 -o liberty -g liberty /etc/liberty /var/lib/liberty-next /var/lib/liberty-next/apps/config
-openssl rand -base64 48 | tr -d '\n=+/'     # run twice: one value per secret
-```
-
-```bash title="/etc/liberty/secrets.env  (mode 0640, owner root:liberty)"
-LIBERTY_MASTER_KEY=<first random value>
-LIBERTY_JWT_SECRET=<second random value>
-
-POSTGRES_USER=liberty
-POSTGRES_PASSWORD=<password of the liberty role>
-POSTGRES_HOST=db.example.com
-POSTGRES_PORT=5432
-POSTGRES_DB=liberty
-
-LIBERTY_APPS_DIR=/var/lib/liberty-next/apps/config
-```
-
-| Variable | Role |
-|---|---|
-| `LIBERTY_MASTER_KEY` | Encrypts every `ENC:` value of the configuration. Generate it once and never change it — see [Architecture](./architecture.md#secrets). |
-| `LIBERTY_JWT_SECRET` | Signs the sessions. At least 32 characters. |
-| `POSTGRES_*` | Read once by `init-db` to write the `default` pool, with its password encrypted by the master key. |
-| `LIBERTY_APPS_DIR` | The folder of the configuration files (connectors, screens, menus…). The licensed apps' code goes next to it, in `../plugins`. `app.toml` and `auth.toml` stay in `config/` under the working directory, `/var/lib/liberty-next` — see [Architecture](./architecture.md#configuration). |
-
-Every command below runs **as the `liberty` user with this file loaded**:
-
-```bash
-sudo -u liberty bash -c 'set -a; . /etc/liberty/secrets.env; set +a; <command>'
-```
-
----
-
 ## 3 — Prepare PostgreSQL \{#postgres\}
 
 Once, with a PostgreSQL superuser:
@@ -155,31 +192,17 @@ CREATE DATABASE liberty OWNER liberty;
 
 `CREATEROLE` and `CREATEDB` let the licensed apps' installation create their own roles and databases (`nomasx1`, `nomajde`).
 
-Then create the framework tables and the first user:
+Then, in the `liberty` session, create the framework tables and the first user:
 
 ```bash
 liberty-admin init-db
 ```
 
-`init-db` writes the `default` pool, creates the framework tables and the `admin` superuser, and prints its password once. Run again, it changes nothing. To choose the password yourself: `liberty-admin init-db --password-env ADMIN_PASSWORD`.
+`init-db` creates `connectors.toml` in `$LIBERTY_APPS_DIR` when it is not there yet and writes the `default` pool into it (`seeded [pools.default]`), creates the framework tables and the `admin` superuser, and prints its password once. It needs no licensed app. Run again, it changes nothing. To choose the password yourself: `liberty-admin init-db --password-env ADMIN_PASSWORD`.
 
 ---
 
-## 4 — Add the licensed apps *(licensed only)* \{#apps\}
-
-```bash
-pipx inject liberty-next ./liberty_apps-<version>-py3-none-any.whl
-liberty-apps install --target "$LIBERTY_APPS_DIR"
-liberty-admin run-install-jobs
-```
-
-1. `pipx inject` adds the apps package to the same environment as the framework.
-2. `liberty-apps install` writes the configuration files into `$LIBERTY_APPS_DIR` and the Python code into `../plugins` next to it. On an existing folder it merges entity by entity and keeps your changes — see [Licensed apps](./deploy-prebuilt-apps.md#merge).
-3. `run-install-jobs` runs the installation jobs in order: `deploy-databases` (application roles and databases, then the Nomasx-1 schema) and `nomasx1-import-reference` (reference data). A job already completed is skipped; `--force` runs everything again.
-
----
-
-## 5 — Run under systemd \{#systemd\}
+## 4 — Run under systemd \{#systemd\}
 
 ```ini title="/etc/systemd/system/liberty-next.service"
 [Unit]
@@ -205,17 +228,38 @@ ReadWritePaths=/var/lib/liberty-next
 WantedBy=multi-user.target
 ```
 
-Adjust `ExecStart` to the path `which liberty-next` gives for the `liberty` user. Then:
+Adjust `ExecStart` to the path `which liberty-next` gives in the `liberty` session. With PostgreSQL on the same host, name its unit as it is installed — `postgresql-16.service` for the PostgreSQL packages on RHEL — in `After=` and in a `Requires=` line. Then, from your own account:
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now liberty-next
-liberty-ops status
+sudo su -s /bin/bash - liberty -c 'liberty-ops status'
 ```
 
 `liberty-ops` drives the unit named `liberty-next`; set `LIBERTY_SERVICE` if yours has another name.
 
-The server listens on `http://<host>:8000/` (the port of **Liberty Next → Administer → App**). Sign in as **`admin`**, then paste the licence key in **Liberty Next → Administer → App → License**. For HTTPS, put the reverse proxy of your choice in front and forward WebSocket traffic (`/socket.io`) as well.
+The server listens on `http://<host>:8000/` (the port of **Liberty Next → Administer → App**). Sign in as **`admin`**: with no licensed app installed yet, the superuser lands in the Liberty Next workspace (Overview, Build, Administer…), where the licence, the pools and the access are set. Paste the licence key in **Liberty Next → Administer → App → License**, unless `LIBERTY_LICENSE_KEY` holds it. For HTTPS, put the reverse proxy of your choice in front and forward WebSocket traffic (`/socket.io`) as well.
+
+---
+
+## 5 — Add the licensed apps *(licensed only)* \{#apps\}
+
+In the `liberty` session:
+
+```bash
+pipx inject --include-apps liberty-next ./liberty_apps-<version>-py3-none-any.whl
+liberty-apps install --target "$LIBERTY_APPS_DIR"
+exit
+sudo systemctl restart liberty-next
+sudo su -s /bin/bash - liberty -c 'liberty-admin run-install-jobs'
+```
+
+1. `pipx inject --include-apps` adds the apps package to the same environment as the framework, with its `liberty-apps` command (without `--include-apps`, the package is there but not the command).
+2. `liberty-apps install` writes the configuration files into `$LIBERTY_APPS_DIR` and the Python code into `../plugins` next to it, and keeps the `default` pool `init-db` wrote. On an existing folder it merges entity by entity and keeps your changes — see [Licensed apps](./deploy-prebuilt-apps.md#merge).
+3. The restart loads the applications.
+4. `run-install-jobs` runs the installation jobs in order: `deploy-databases` (application roles and databases, then the Nomasx-1 schema) and `nomasx1-import-reference` (reference data). A job already completed is skipped; `--force` runs everything again.
+
+Then set the pools of the source systems in **Liberty Next → Administer → Pools** — the JD Edwards database, its AIS and Server Manager servers… — and **Test connection** on each.
 
 ---
 
@@ -230,4 +274,4 @@ The server listens on `http://<host>:8000/` (the port of **Liberty Next → Admi
 | Upgrade | `liberty-ops upgrade` — see [Upgrade and rollback](./upgrading.md#python) |
 | New admin password | `liberty-admin set-password admin` (prints a random one) |
 
-Run them as the `liberty` user with the secrets loaded, as in [step 2](#secrets). The full list is on [Operations](./operations.md#liberty-ops).
+Run them in the `liberty` session — see [A login profile](#login-profile). The full list is on [Operations](./operations.md#liberty-ops).

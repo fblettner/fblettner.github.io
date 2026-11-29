@@ -215,6 +215,8 @@ keywords: [Nomajde, JD Edwards, JDE E1, montée de version, upgrade, retrofit, r
 
 L'en-tête indique le path code, la liste comparée et la date de l'analyse. Quand plusieurs path codes ont été analysés, une liste à côté des boutons permet de passer de l'un à l'autre.
 
+Avec plusieurs JD Edwards derrière le connecteur, une analyse est conservée pour chacun : la page, le rapport hebdomadaire, [Retour au standard](../reviews/back-to-standard.md) et les *objets de la montée de version* des [Références croisées](../cross-reference.md) lisent celle de l'[environnement choisi](../overview.md#environment), et **Lancer l'analyse** écrit celle de l'environnement pour lequel la tâche s'exécute. Deux JD Edwards peuvent alors avoir chacun un `PD920` : leurs objets et les décisions prises restent séparés.
+
 | Bouton | Rôle |
 |---|---|
 | **Charger la liste d'Oracle** | Ouvre la [tâche de chargement de la liste d'objets d'Oracle](#load). |
@@ -623,15 +625,15 @@ Quand la plateforme est déjà sur une mise à jour, charger deux listes : la ci
 | **Path code de départ de la montée de version** | `PD920` | Le path code dont les objets sont analysés. |
 | **Liste d'objets à comparer (son nom ; vide = aucune)** | vide | La liste cible. Sans elle, aucun objet n'est signalé comme modifié par Oracle. |
 | **Liste d'objets déjà en place chez le client** | vide | Facultatif. Avec elle, seul compte ce qu'Oracle a modifié **après** cette liste. |
-| **Schéma des objets centraux, s'il diffère de celui du pool (PD920)** | vide | Le schéma des objets centraux quand il n'est pas celui de la connexion. |
-| **JDE de nomasx1 à lire : utilisation conservée, références croisées, UDO (vide : le seul)** | vide | Le JD Edwards dont on lit l'historique d'utilisation, les références croisées et les objets définis par l'utilisateur, quand Nomasx-1 en collecte plusieurs. |
+| **Schéma des objets centraux, s'il diffère de celui du pool (PD920)** | vide | Vide : là où JD Edwards situe les objets centraux du path code — le propriétaire de sa source de données *Central Objects* —, à défaut celui du pool. À renseigner seulement si cette réponse est fausse. |
+| **JDE de nomasx1 à lire : utilisation conservée, références croisées, UDO (vide : le seul)** | vide | Le JD Edwards de Nomasx-1 dont on lit l'historique d'utilisation, les références croisées et les objets définis par l'utilisateur. Vide : le seul — ou, quand Nomasx-1 en collecte plusieurs, celui qu'il collecte dans la base lue par l'analyse. À renseigner quand aucun, ou plusieurs, ne correspondent. |
 
 L'exécution collecte, pour le path code : les objets ajoutés ou modifiés par le client dans l'Object Librarian, l'original de chaque copie, ce qui est réellement utilisé (suivi d'utilisation des objets et historique des travaux soumis), et les références croisées entre les objets du client. Elle peut être relancée à tout moment : la planification saisie sur la page est conservée.
 
 L'exécution lit aussi ce que Nomasx-1 collecte pour le même JD Edwards, s'il le collecte :
 
 - **les liens entre les objets du client** — règles d'événement qui appellent une fonction métier, lisent ou écrivent une table ou une vue, ouvrent l'écran d'une autre application, lancent un état ; les tables d'une vue ; la structure de données d'une fonction ou d'un écran. Les références croisées de JD Edwards sont souvent absentes : sans ces liens, **Attend**, **Utilise**, **Utilisé par** et les vagues restent vides ;
-- **l'utilisation conservée dans le temps** — la dernière utilisation connue du suivi de JD Edwards, des travaux soumis et de l'historique de Nomasx-1, qui remonte plus loin que la table purgée de JD Edwards ;
+- **l'utilisation conservée dans le temps** — la dernière utilisation connue du suivi de JD Edwards, des travaux soumis et de l'historique de Nomasx-1, qui remonte plus loin que la table purgée de JD Edwards (voir sa tâche *Collecter l'utilisation des objets (OUT)* dans les [Tâches de Nomasx-1](../../nomasx1/jobs.md)) ;
 - **les objets définis par l'utilisateur** posés sur un objet touché par la montée de version, ou qui l'affichent, l'ouvrent, l'exécutent ou le lisent (voir [Objets définis par l'utilisateur](#udos)).
 
 Ces éléments demandent que les références croisées et leur étape UDO aient d'abord été collectées dans Nomasx-1 ; relancer ensuite l'analyse pour les prendre en compte.

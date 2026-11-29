@@ -194,7 +194,7 @@ An installation belongs to a contract: **Contract** in the header picks it (`num
 
 Licences bought in two orders for the same machines, or Named User Plus added later by another contract: the installation is still described **once**, under one contract. In the **Subscribed** block of that contract, **another contract covers it too…** names the other contracts; their lines are then counted together with the installation's, each shown with its contract number, and **Remove** takes a contract out of the list. Only a contract that has no machine of its own for the product, and is not already counted with another installation, can be picked.
 
-Opened on a contract counted with another one, the page says so — *The lines of this contract are counted with the installation described under contract …* — and **Open contract …** goes to the installation; no machine can be stated there. On **Reviews → Licences**, the installation appears once, under its contracts joined by `+` (`10000001 + 10000002`).
+Opened on a contract counted with another one, the page says so — *The lines of this contract are counted with the installation described under contract …* — and **Open contract …** goes to the installation; no machine can be stated there. On the *Database and other products* tab of **Reviews → Licences**, the installation appears once, under its contracts joined by `+` (`10000001 + 10000002`).
 
 ---
 
@@ -263,7 +263,7 @@ Each machine's cores × the core factor of its chip, added up per factor before 
 | not known | No machine stated · a machine with no cores · a virtual machine whose cluster hosts are not stated (its own cores are only a floor) · a cluster host with no cores · a question not answered · no repository · an edition not stated. |
 | fine | Processor licences covered (*Processor licences: 1 needed, 2 subscribed — covered.*) · Named User Plus covered (needed, users, minimum, subscribed) · Repository within the 12 GB of Express Edition · database also used by JD Edwards (check the contract allows this use) · database covered by a line. |
 
-The same sentences, in the language of the reader, appear for the installation on **Reviews → Licences**, in its PDF and in the licence audit report; what it is short of is part of the estimated risk there.
+The same sentences, in the language of the reader, appear for the installation on the *Database and other products* tab of **Reviews → Licences**, in its PDF and in the licence audit report; what it is short of is part of the estimated risk there.
 
 ---
 

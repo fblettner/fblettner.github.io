@@ -189,7 +189,7 @@ Quand les comptes sont tenus dans un fichier (le réglage par défaut), l'instal
 
 Aucun chiffre des applications, aucun nom d'utilisateur, aucune donnée.
 
-Le rapport est envoyé par une tâche Nomaflow, `liberty-usage-report`, listée sous **Nomaflow → Tâches** et planifiée chaque jour à 04:17. Chaque exécution montre ce qui a été envoyé et la réponse de l'outil ; un envoi refusé ou sans réponse est l'erreur de l'exécution. La tâche se lance, se suspend et se replanifie comme les autres.
+Le rapport est envoyé par une tâche Nomaflow, `liberty-usage-report`, listée sous **Nomaflow → Tâches** et planifiée chaque jour à 04:17. Chaque exécution montre ce qui a été envoyé et la réponse de l'outil ; un envoi refusé ou sans réponse est l'erreur de l'exécution. La tâche se lance, se suspend et se replanifie comme les autres. Elle appartient au framework — les applications ne la livrent pas : elle n'est écrite dans `jobs.toml` qu'une fois modifiée (suspendue, son horaire déplacé…), et c'est alors cette version qui fait foi.
 
 La tâche existe tant qu'une clé de licence est installée et que l'**Adresse du rapport d'usage** (Liberty Next → Administrer → App → Licence) est renseignée ; une adresse vide, et rien n'est envoyé.
 

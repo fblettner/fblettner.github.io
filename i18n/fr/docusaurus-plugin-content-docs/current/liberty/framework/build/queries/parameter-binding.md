@@ -253,6 +253,18 @@ WHERE  invoice_id = :INVOICE_ID
 
 Dates et heures suivent l'heure locale du serveur, avec un seul instant par instruction. Dans `COLONNE = {{JETON}}`, la valeur prend le format de la colonne défini dans le dictionnaire (une colonne `jdedate` reçoit du CYYDDD). Un jeton inconnu fait échouer l'instruction : une faute de frappe ne passe pas inaperçue.
 
+### L'environnement choisi — `:LIBERTY_POOL` \{#liberty-pool\}
+
+Une application peut conserver ses propres lignes pour chaque environnement d'un autre connecteur — l'historique du système qu'elle lit, quand ce connecteur s'appuie sur [plusieurs bases](../../connectors.md#multi-pool). Ses requêtes utilisent alors le paramètre `:LIBERTY_POOL`, que le serveur renseigne avec l'environnement du moment : le pool choisi sous la liste des applications, ou celui de la tâche et de son étape — vide pour la base principale. La valeur éventuellement envoyée par l'appelant est ignorée.
+
+```sql
+SELECT object_name, status, decided_by
+FROM   upgrade_review
+WHERE  environment = :LIBERTY_POOL
+```
+
+Aucune liaison n'est à prévoir : ni entrée `param_binds`, ni valeur par défaut.
+
 ---
 
 ## Où se règlent les liaisons \{#where\}

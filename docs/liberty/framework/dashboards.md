@@ -250,7 +250,7 @@ The editor shows a live preview of the widget as soon as the connector, the quer
 
 ### Jobs \{#jobs\}
 
-A **Jobs** card puts the scheduler on a dashboard. Each line shows the job — a click opens it in Nomaflow —, its next run or *Paused*, its schedule in words (*every day at 03:00*), the state of its last run, and three buttons: **Run now** with the job's saved values, **Pause the schedule**, **Resume the schedule** — applied at once. Without ids, the card lists the scheduled jobs, the next to run first, optionally narrowed to some tags (`main`, `nomasx1`). The card refreshes itself while a run is going.
+A **Jobs** card puts the scheduler on a dashboard. Each line shows the job by its name — a click opens it in Nomaflow —, its next run or *Paused*, when it runs (*every day at 03:00*, or the number of its schedules), the state of its last run, and three buttons: **Run now** with the job's saved values, **Pause its schedules**, **Resume its schedules** — applied at once to every schedule of the job. Without ids, the card lists the scheduled jobs, the next to run first, optionally narrowed to some tags (`main`, `nomasx1`). The card refreshes itself while a run is going.
 
 The card is for superusers only: for anyone else, it does not show on the dashboard.
 

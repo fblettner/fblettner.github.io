@@ -1,7 +1,7 @@
 ---
 title: Connecteurs
 description: "Un connecteur est le moyen par lequel Liberty Next atteint une source de données : un connecteur SQL porte les requêtes nommées d'un pool de base de données, un connecteur API les points d'accès nommés d'une API web, son serveur étant un pool de type serveur HTTP. Les pools — bases de données, serveurs HTTP, annuaires LDAP — se règlent dans Liberty Next → Administrer → Pools, les connecteurs dans Liberty Next → Données → Connecteurs."
-keywords: [Liberty Next, connecteur, SQL, API, pool, serveur HTTP, annuaire LDAP, Active Directory, requête nommée, point d'accès, endpoint, tables, requêtes, séquences, lookups, permissions, multi-pools, Oracle thick]
+keywords: [Liberty Next, connecteur, SQL, API, pool, serveur HTTP, annuaire LDAP, Active Directory, requête nommée, point d'accès, endpoint, tables, requêtes, séquences, lookups, permissions, multi-pools, environnements, noms de schéma facultatifs, Oracle thick]
 ---
 
 # Connecteurs
@@ -389,12 +389,13 @@ La carte **Réglages** d'un connecteur SQL regroupe ses réglages de connexion.
 | Champ | Effet |
 |---|---|
 | **Database** | Le pool sur lequel s'exécutent les requêtes — une liste des pools définis dans *Liberty Next → Administrer → Pools*. Le connecteur reprend l'adresse, les identifiants et le type de base du pool. |
-| **Other databases** | Les pools supplémentaires sur lesquels les mêmes requêtes peuvent s'exécuter — voir [Connecteurs multi-pools](#multi-pool). |
+| **Other databases** | Les autres bases que l'utilisateur peut choisir — les mêmes écrans sur un autre environnement. Voir [Un connecteur sur plusieurs bases](#multi-pool). |
 | **Show in the application list** | Affiche le connecteur comme une application dans le sélecteur en haut du menu latéral — avec un menu, voir [Faire d'un connecteur une application](./build/menus/make-connector-an-app.md). |
 | **Home page** | L'entrée de menu ouverte quand l'application est choisie. |
 | **Home page per role** | Une entrée d'accueil par rôle : un utilisateur arrive sur l'entrée du premier de ses rôles listé ici, sinon sur **Home page**. |
 | **Serves the applications** | Les applications sous licence dont le connecteur fait partie : il est chargé si la licence couvre l'une d'elles. Vide : il est indépendant. Voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications). |
 | **Rows read at most** | Nombre maximal de lignes d'une lecture par défaut ; sinon celui du pool, puis 1 000. La limite d'un écran ou d'une requête l'emporte. |
+| **Optional schema names** | Les noms de schéma qu'une base n'est pas tenue de définir : un tel nom prend alors la valeur d'un autre (`UDO_SEC` = `SY`). Voir [Noms de schéma facultatifs](#schema-defaults). |
 | **Column prefix length** | Longueur du préfixe de table dans les noms de colonnes (JD Edwards : `2`, pour que `ABCO`, `MCCO` et `SDCO` portent tous l'élément `CO`). Utilisé par le [périmètre de données](./build/secure/roles-and-permissions.md#data-scope) des rôles. `0` : les noms de colonnes sont les éléments. |
 
 ### Éditeur de requête
@@ -422,6 +423,12 @@ Les deux jetons sont indépendants : `#SCHEMA.…#` préfixe la table, `#DBLINK.
 
 Une valeur de DB link non vide doit être une référence `@lien` nue (commence par `@`, puis uniquement lettres, chiffres, `_`, `$`, `#` et `.`). Toute autre valeur fait échouer la requête à son exécution — garde-fou contre une valeur qui tenterait d'introduire du SQL dans l'instruction.
 
+#### Noms de schéma facultatifs \{#schema-defaults\}
+
+Certaines tables se trouvent dans leur bibliothèque habituelle sur la plupart des installations, et ailleurs sur quelques-unes. Plutôt qu'une seconde requête, le connecteur déclare le nom de schéma comme facultatif, dans **Optional schema names** sur sa carte **Réglages** : une ligne par nom, avec le nom dont il reprend la valeur quand la base ne le définit pas — `UDO_SEC` = `SY`.
+
+`#SCHEMA.UDO_SEC#` vaut alors le `UDO_SEC` du pool quand celui-ci en définit un, et son `SY` sinon. Les liens de base suivent la même règle : `#DBLINK.UDO_SEC#` vaut le lien `UDO_SEC` du pool, à défaut son lien `SY`. Les requêtes nomment la table une seule fois ; seule l'installation qui diffère ajoute une ligne dans les **Schémas** de son pool (et dans ses **Liens de base**, si besoin).
+
 ### Mode thick d'Oracle \{#oracle-thick\}
 
 Le pilote Oracle fonctionne par défaut en mode *thin* : aucun client Oracle nécessaire, chaque appel s'exécute dans la boucle d'événements du serveur. Deux cas demandent le mode *thick*, qui passe par l'Oracle Instant Client :
@@ -433,18 +440,39 @@ Cocher **Oracle thick mode** dans **Liberty Next → Administrer → App** (sect
 
 ---
 
-### Connecteurs multi-pools \{#multi-pool\}
+### Un connecteur sur plusieurs bases \{#multi-pool\}
 
-Un même connecteur SQL peut desservir **plusieurs pools** — plusieurs bases ou instances JDE — sans cloner le connecteur ni dupliquer ses écrans. À côté du **Pool** par défaut, listez les autres dans **Pools** (deux listes déroulantes de pools configurés, sur la carte **Réglages** du connecteur) ; les mêmes requêtes nommées et les mêmes écrans s'exécutent alors sur n'importe quel pool de l'ensemble.
+Un même connecteur SQL peut s'appuyer sur **plusieurs bases** — une par environnement : production, recette, développement, ou deux installations JD Edwards — sans cloner le connecteur ni dupliquer ses écrans. **Database** désigne sa base principale ; **Other databases** liste les autres (deux listes des pools configurés, sur la carte **Réglages** du connecteur). Les mêmes requêtes nommées et les mêmes écrans s'exécutent alors sur n'importe laquelle de ces bases.
 
-Le pool se choisit à l'exécution :
+#### L'environnement choisi sous la liste des applications \{#pool-picker\}
 
-- **Dans l'application** — quand l'application courante passe par un connecteur multi-pools, un choix **Pool** apparaît dans le menu latéral, sous le sélecteur d'applications (*Default* désigne le pool propre du connecteur). Choisir un pool relance les écrans de l'application sur l'instance retenue. Le choix est conservé par application dans le navigateur, et ne s'applique qu'aux connecteurs qui déclarent réellement ce pool — les autres connecteurs (mono-pool) de l'application gardent leur pool par défaut au lieu d'échouer.
-- **Dans les tâches** — une étape `sql_copy` accepte `pool` dans son bloc `source` ou `target`, une étape `sql_query` accepte `pool`, pour cibler une instance précise sans nouveau connecteur ([étapes](../nomaflow/steps.md)). Ces clés se définissent dans `jobs.toml` ; l'éditeur d'étape ne les affiche pas.
+Quand les écrans de l'application courante utilisent un connecteur sur plusieurs bases, une liste **Pool** apparaît dans le menu latéral, sous la liste des applications :
 
-L'ensemble atteignable est le `pool` par défaut plus `pools` ; une requête ou une tâche ne peut jamais atteindre un pool en dehors, et seuls les **noms** de pool arrivent au sélecteur — jamais d'URL ni d'identifiants. Un connecteur avec un seul `pool` ne s'exécute que sur ce pool.
+- le premier choix est la **base principale, sous son nom** (`jde_prod`), présente une seule fois ; les autres bases suivent, par nom ;
+- quand les connecteurs multi-bases de l'application n'ont pas la même base principale, le premier choix s'intitule *Défaut* : chaque connecteur lit alors sa propre base principale ;
+- le choix est conservé par application dans le navigateur ; choisir la base principale revient à ne rien choisir ;
+- il ne s'applique qu'aux connecteurs qui possèdent cette base — les autres connecteurs de l'application restent sur leur base principale au lieu d'échouer.
 
-Un connecteur API appelé depuis ces écrans — AIS, pour JD Edwards — peut suivre les mêmes environnements : voir [Un serveur par environnement](#api-environments).
+#### Ce qui suit l'environnement choisi \{#pool-follows\}
+
+| Élément | Sur l'environnement choisi |
+|---|---|
+| **Écrans** | Leurs requêtes, listes de valeurs, fiches et enregistrements s'exécutent sur cette base. |
+| **Connecteurs API** à un serveur par environnement | L'appel est adressé au serveur de cet environnement — voir [Un serveur par environnement](#api-environments). |
+| **Pages des applications** | Les fonctions appelées par une page reçoivent chacun de ces connecteurs déjà placé sur la base choisie ; une base qui n'appartient pas au connecteur le laisse sur sa base principale. Une réponse conservée pour une page l'est par environnement, et une page ouverte redémarre quand un autre environnement est choisi — voir [Les pages d'une application](./apps/plugins.md#page-kept). |
+| **Data Explorer** | Les analyses lisent cette base. Voir [Data Explorer](./explorer/overview.md). |
+| **Rapports** | Un rapport lancé depuis la page **Rapports** lit cette base. |
+| **`:LIBERTY_POOL` dans une requête** | Renseigné par le serveur avec l'environnement choisi — vide pour la base principale. Voir [Liaison de paramètres](./build/queries/parameter-binding.md#liberty-pool). |
+
+#### Dans les tâches \{#pool-jobs\}
+
+Une étape qui nomme son propre **Environnement** travaille sur celui-ci (pour une copie SQL, un par côté). Sinon, les étapes — fonction, rapport, API, requête SQL et les deux côtés d'une copie SQL — travaillent sur l'**Environnement** de la planification ou de la tâche, à défaut sur le pool choisi sur la page d'où la tâche a été lancée, si leur connecteur en dispose ; un connecteur qui n'en dispose pas, ou une exécution planifiée sans aucun de ces réglages, lit la base principale. Une copie SQL peut désigner ses schémas sous le nom que leur donne le pool (`#SCHEMA.CTL#`), pour que la même étape suive les noms de schéma propres à chaque environnement. Voir [Étapes](../nomaflow/steps.md).
+
+#### Ce qui est accessible \{#pool-reach\}
+
+L'ensemble accessible est la **Database** plus les **Other databases** : une requête ou une tâche ne peut jamais atteindre un pool en dehors, et seuls les **noms** de pool arrivent dans la liste — jamais d'URL ni d'identifiants. Un connecteur sans autre base ne s'exécute que sur sa base principale. Un appel à l'API désigne l'environnement par l'en-tête `X-Liberty-Pool` — voir [API REST → Conventions](../references/rest-api.md#conventions).
+
+Un connecteur API appelé depuis ces écrans — AIS, pour JD Edwards — suit les mêmes environnements : voir [Un serveur par environnement](#api-environments).
 
 ---
 
@@ -645,7 +673,7 @@ Avec la méthode **Chaque utilisateur sous son nom (jeton signé)**, le connecte
   <text x="615" y="178" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">QUAND AUCUN UTILISATEUR NE PEUT ÊTRE NOMMÉ</text>
   <rect x="615" y="184" width="345" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="625" y="198.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Refuser l'appel  ⌄</text>
-  <text x="615" y="218" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Un traitement ou une planification n'a pas d'utilisateur ; un utilisateur</text>
+  <text x="615" y="218" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Une tâche ou une planification n'a pas d'utilisateur ; un utilisateur</text>
   <text x="615" y="229" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">peut ne pas avoir de nom sur le serveur.</text>
   <text x="615" y="252" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LE JETON</text>
   <line x1="615" y1="258" x2="960" y2="258" stroke="#1f2937" strokeWidth="1"/>
@@ -700,7 +728,7 @@ Avec la méthode **Chaque utilisateur sous son nom (jeton signé)**, le connecte
 | **Certificat (facultatif)** | — | Le certificat remis au serveur (son fichier, ou son texte PEM). Son empreinte est écrite dans le jeton (`x5t`) ; certains serveurs s'en servent pour choisir le certificat. C'est aussi un champ du pool quand le connecteur désigne un serveur. |
 | **Attribut de l'utilisateur** | `jde_user` | L'attribut de l'utilisateur Liberty qui porte son nom sur le serveur — renseigné par un administrateur dans les [attributs de périmètre de données](./build/secure/users.md#attributes) de l'utilisateur, jamais par l'utilisateur lui-même. Vide : le nom d'utilisateur Liberty. |
 | **Nom envoyé** | *En majuscules (JD Edwards)* | Ou *Tel qu'écrit*. |
-| **Quand aucun utilisateur ne peut être nommé** | *Refuser l'appel* | Ou *Utiliser le compte de service ci-dessous* : la section **Identifiants** apparaît alors, et l'appel part avec cet identifiant et ce mot de passe. Un traitement ou une planification n'a pas d'utilisateur ; un utilisateur peut ne pas avoir l'attribut. |
+| **Quand aucun utilisateur ne peut être nommé** | *Refuser l'appel* | Ou *Utiliser le compte de service ci-dessous* : la section **Identifiants** apparaît alors, et l'appel part avec cet identifiant et ce mot de passe. Une tâche ou une planification n'a pas d'utilisateur ; un utilisateur peut ne pas avoir l'attribut. |
 | **Champ qui porte l'utilisateur** | `sub` | La revendication (claim) du jeton qui contient le nom. |
 | **Signature** | `RS256` | `RS256`, `RS384` ou `RS512`. |
 | **Émetteur (iss)**, **Audience (aud)** | vide | Écrits dans le jeton quand le serveur les contrôle. |
@@ -717,7 +745,9 @@ Quand les écrans s'appuient sur un [connecteur multi-pools](#multi-pool) — pl
 | **Environnement (pool)** | L'environnement (pool) du serveur du connecteur — son **Serveur**, ou son **URL de base** et ses identifiants. Obligatoire dès qu'il y a un autre environnement. |
 | **Autres environnements** | Une entrée par autre pool : son **Serveur** — un pool de type serveur HTTP, dont sont alors lus l'adresse, le compte, les secrets et le contrôle TLS —, ou, réglés sur le connecteur, **URL de base**, **Identifiant**, **Mot de passe**, **Jeton**, **Vérification SSL**. Un champ vide reprend la valeur du connecteur. Mots de passe et jetons sont chiffrés à l'enregistrement. La ligne d'un environnement affiche `→ pool` ou son URL de base. |
 
-Personne ne choisit le serveur. Un appel suit l'environnement de l'écran — le **Pool** choisi dans la barre latérale, ou celui par défaut — et le `pool` d'une étape de tâche (tout type d'étape). Cela couvre les actions d'écran (`call_api`), les plugins, `/api/http` et l'assistant IA.
+Personne ne choisit le serveur. Un appel suit l'environnement de l'écran — le **Pool** choisi sous la liste des applications — ainsi que l'environnement d'une tâche ou de son étape. Cela couvre les actions d'écran (`call_api`), les fonctions et les pages des applications, `/api/http` et l'assistant IA.
+
+Sans pool choisi, les connecteurs SQL lisent leur base principale, et le connecteur API appelle le serveur de cette même base — et non le sien quand son **Environnement (pool)** en désigne une autre. Quand les deux diffèrent, le journal du serveur le signale au démarrage. (Si les connecteurs SQL de ses environnements n'ont pas la même base principale, c'est le serveur propre du connecteur qui est appelé.)
 
 Un appel fait pour un des environnements du connecteur sans serveur est **refusé** (« no target for pool … ») ; il n'est jamais envoyé au serveur du connecteur, qui est un autre environnement — souvent la production. Les environnements sont le pool du connecteur plus tous les pools des connecteurs SQL qui s'appuient dessus : un environnement JDE ajouté côté SQL et oublié ici est refusé lui aussi. La carte liste ces environnements sans serveur, *Paramètres → Intégrité* aussi.
 

@@ -129,7 +129,7 @@ Set on the **What it is** stage of the Screen Designer, `editable_when` says whe
 editable_when = [{ field = "PERIOD_STATUS", value = ["OPEN", "VALIDATED"] }]
 ```
 
-A row that does not match is read-only: plain cells in the grid, a view-only dialog without **Save** or **Delete**. The server refuses a change to such a row as well. Adding rows is not affected.
+A row that does not match is read-only: plain cells in the grid, a view-only dialog titled **View** (*View · Periods*) instead of **Edit**, without **Save** or **Delete**. The server refuses a change to such a row as well. Adding rows is not affected.
 
 ---
 

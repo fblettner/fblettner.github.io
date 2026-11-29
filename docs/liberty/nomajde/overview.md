@@ -325,12 +325,12 @@ The menu follows the work, from the way in to the maintenance jobs.
 | Section | What it covers |
 |---|---|
 | **Overview** | [The way in](./home.md): one group of links per thing a person comes to do, and the jobs with their last run. |
-| **Reviews** | Six pages that read the platform and its security for a decision. [Platform synthesis](./synthesis.md): six figures, what the server, performance and database analyses flag in one list, the architecture, one tab per analysis. [Prepare for upgrade](./upgrade/analysis.md): what has to be retrofitted for a release, how complex, for how many days, in which order and how far the work is — from Oracle's object list and the customer's own objects, with the user defined objects to test again. [Simulate Security](./reviews/simulate-security.md): a change of the security tried for a role, several roles, a user or a new role, before and after, then applied or kept as a test case. [Security consistency](./reviews/security-consistency.md): the lines that serve nothing or contradict each other. [Back to standard](./reviews/back-to-standard.md): the changed standard objects and the copies compared with Oracle's — which can go back as they are, which differ and by what. [Object Management Workbench](./reviews/omw.md): a project, an object or a user, and what was done. |
+| **Reviews** | Seven pages that read the platform and its security for a decision, or plan its go-live. [Platform synthesis](./synthesis.md): six figures, what the server, performance and database analyses flag in one list, the architecture, one tab per analysis. [Prepare for upgrade](./upgrade/analysis.md): what has to be retrofitted for a release, how complex, for how many days, in which order and how far the work is — from Oracle's object list and the customer's own objects, with the user defined objects to test again. [Simulate Security](./reviews/simulate-security.md): a change of the security tried for a role, several roles, a user or a new role, before and after, then applied or kept as a test case. [Security consistency](./reviews/security-consistency.md): the lines that serve nothing or contradict each other. [Back to standard](./reviews/back-to-standard.md): the changed standard objects and the copies compared with Oracle's — which can go back as they are, which differ and by what. [Object Management Workbench](./reviews/omw.md): a project, an object or a user, and what was done. [Cutover plans](./reviews/cutover-plans.md): the go-live of a Tools upgrade, an application upgrade or an implementation project, planned, rehearsed and run live. |
 | **Security Management** | [The security of a user, a role, an object, a table, a menu or a UDO on one page](./security-management/overview.md), and [a whole module secured for a role](./security-management/secure-a-module.md). |
 | **Data Explorer** | [Free analysis](./data-explorer.md) of the security, development and upgrade data, and of eighteen models on the JD Edwards modules. |
 | **Cross Reference** | [What is in a JD Edwards object and where it is used](./cross-reference.md): applications, reports, data items, views, tables, data structures, business functions, UDOs. |
-| **JD Edwards data** | **Master Data** — [UDC Types](./master-data/udc-types.md) and [UDC Code](./master-data/udc-codes.md), the [Address Book](./master-data/address-book.md) with customers and suppliers, [Companies and accounts, Items](./master-data/delivered-screens.md) — and [**Setup**](./master-data/delivered-screens.md#setup): payment terms, currencies and rates, tax areas, AAIs, next numbers, order activity rules, line types, document types, branch / plant constants. Read-only grids, delivered ready to use. |
-| **Security Maintenance** | User Management, User Preferences, Role Management, Role Relationships, Environments, Security Workbench, UDO Security, Menu Filtering. The JD Edwards security catalogue condensed into a few screens with grid editing. |
+| **JD Edwards data** | **Master Data** — [UDC Types](./master-data/udc-types.md) and [UDC Code](./master-data/udc-codes.md), the [Address Book](./master-data/address-book.md) with customers and suppliers, [Companies and accounts, Items](./master-data/delivered-screens.md) — and [**Setup**](./master-data/delivered-screens.md#setup): payment terms, currencies and rates, tax areas, AAIs, next numbers, order activity rules, line types, document types, branch / plant constants — and [**Servers and OCM**](./master-data/servers-and-ocm.md): the servers and their details, the data sources, the Object Configuration Manager. Read-only grids, delivered ready to use. |
+| **Security Maintenance** | User Management, User Preferences, Role Management, Role Relationships, Environments, Security Workbench, UDO Security, [UDO libraries](./security-maintenance/udo-libraries.md), Menu Filtering. The JD Edwards security catalogue condensed into a few screens with grid editing. |
 | **Development** | Object Librarian and Data Dictionary, read-only; [Menus](./development/menus.md): the tasks of the JD Edwards menus, where each is used, the menu as a tree; the Object Management Workbench screens — [OMW projects, project objects, log](./master-data/delivered-screens.md#omw). |
 | **Monitoring** | In the menu's order: [JDE Health Check](./monitoring/jde-servers.md): the health checks of the JD Edwards servers over a period, and the history of each one. [Server Manager](./monitoring/server-manager.md): seven screens read live from the console — instances (started, stopped or restarted from a row), connected users, enterprise servers, processes, business functions, web and AIS servers, JDBj caches. [Architecture](./monitoring/architecture.md): the platform drawn from what is found. [Platform analysis](./monitoring/platform-analysis.md), [Performance](./monitoring/performance.md) and [Database audit](./monitoring/database-audit.md): the platform read live as analyses and advice. [Server sizes](./monitoring/server-sizes.md): the size of each machine, as you state it. [OCI target](./monitoring/oci-target.md): the platform proposed on Oracle Cloud Infrastructure and its estimated cost. |
 | **Jobs** | [Re-merge the security, refresh the data dictionary, check the JDE servers](./jobs.md), keep the platform's figures, watch the instances, mail the platform synthesis and the weekly upgrade report, compare a path code with the standard — with a live log. |
@@ -338,6 +338,37 @@ The menu follows the work, from the way in to the maintenance jobs.
 | **JD Edwards services (AIS)** | The [catalogue of AIS services](./ais/services.md) and [Create from…](./ais/create-from.md): an endpoint or a whole screen from a JD Edwards application, form, table, report, business function or orchestration. |
 
 The [AI assistant](./ai-assistant.md) knows the cross reference, the upgrade and the platform's performance, with the same data as the pages.
+
+---
+
+## The JD Edwards environment picked \{#environment\}
+
+One Nomajde can serve several JD Edwards — production and test, two installations — when the JD Edwards connector runs on several databases (see [A connector on several databases](../framework/connectors.md#multi-pool)). A **Pool** list then shows in the sidebar, under the application list: the main database under its own name, then the others. Nothing shows with one JD Edwards, and nothing changes.
+
+### What follows the environment picked \{#environment-pages\}
+
+Everything Nomajde reads in JD Edwards reads the environment picked:
+
+- the screens — master data, setup, security maintenance, development, [Servers and OCM](./master-data/servers-and-ocm.md);
+- the pages — [Security Management](./security-management/overview.md), [Simulate Security](./reviews/simulate-security.md), [Security consistency](./reviews/security-consistency.md), [Menus](./development/menus.md), the [Object Management Workbench](./reviews/omw.md), the [Cross Reference](./cross-reference.md), the Monitoring pages;
+- the [Data Explorer](./data-explorer.md) and the reports.
+
+An open page starts again when another environment is picked. The security answers a page keeps for a few seconds are kept per environment, and so are the readings a page keeps in the browser (Platform synthesis, Architecture, Performance, Database audit, Platform analysis): one environment never shows another's.
+
+### What Nomajde keeps per environment \{#environment-kept\}
+
+What Nomajde keeps about a JD Edwards in its own database is kept for each environment — two JD Edwards may both have a `PD920` path code, or a server of the same name:
+
+| Kept | Read on |
+|---|---|
+| The upgrade analysis — its objects and decisions, its cross reference, its user defined objects, the objects of the other path codes, the weekly progress | [Prepare for upgrade](./upgrade/analysis.md), the [weekly report](./jobs.md#report-upgrade), [Back to standard](./reviews/back-to-standard.md), the [Cross Reference](./cross-reference.md)'s *objects of the upgrade* |
+| The comparisons with the standard | [Back to standard](./reviews/back-to-standard.md) |
+| The health checks of the JD Edwards servers | [JDE Health Check](./monitoring/jde-servers.md) |
+| The platform's figures over time, the instances restarted or started | The **Capacity** tab of the [Platform synthesis](./synthesis.md), the [instances watch](./jobs.md#instances-watch) |
+| The server sizes | [Server sizes](./monitoring/server-sizes.md) |
+| The platform reading kept ahead of time | The Monitoring pages — the [platform reading job](./jobs.md#platform-reading) keeps one for every database of the JD Edwards connector |
+
+A page reads what was kept for the environment picked; a job writes under the environment it runs for — its **Environment**, else the one picked on the page it was started from. What existed before a second JD Edwards was added belongs to the main database. Oracle's object lists are not tied to an installation: they are shared.
 
 ---
 
@@ -351,7 +382,7 @@ The [AI assistant](./ai-assistant.md) knows the cross reference, the upgrade and
 | **Upgrade project lead** | [Prepare for upgrade](./upgrade/analysis.md) — the objects to retrofit, the days by type and by assignee, the follow-up of the work. |
 | **Functional tester** | [Non-regression tests](./tests.md) — the cases that must keep working, played before and after an ESU or a tools release. |
 | **Integration developer** | [Create from…](./ais/create-from.md) — a Liberty screen on a JD Edwards form, without writing a call. |
-| **Ops engineer** | [Platform synthesis](./synthesis.md) and [Architecture](./monitoring/architecture.md) first; [JDE Health Check](./monitoring/jde-servers.md) and [Server Manager](./monitoring/server-manager.md) for the health of every server; [Performance](./monitoring/performance.md) for what slows the platform down. |
+| **Ops engineer** | [Platform synthesis](./synthesis.md) and [Architecture](./monitoring/architecture.md) first; [JDE Health Check](./monitoring/jde-servers.md) and [Server Manager](./monitoring/server-manager.md) for the health of every server; [Performance](./monitoring/performance.md) for what slows the platform down; [Servers and OCM](./master-data/servers-and-ocm.md) for the platform as JD Edwards itself declares it. |
 
 ---
 
@@ -363,14 +394,15 @@ Nomajde and [Nomasx-1](../nomasx1/overview.md) are licensed separately: a licenc
 
 ## Predefined roles \{#roles\}
 
-Nomajde ships five roles ready to add, in **Liberty Next → Administer → Access → Roles → Add a predefined role…**:
+Nomajde ships six roles ready to add, in **Liberty Next → Administer → Access → Roles → Add a predefined role…**:
 
 | Role | What it covers |
 |---|---|
 | **Master data steward** | The **Master Data** folder in read and change — the UDC, the Address Book, Companies and accounts, Items, and what later versions add to that folder; the **Setup** in read. |
 | **Security administrator** | JD Edwards users, roles, environments and security — [Security Management](./security-management/overview.md) and the **Security Maintenance** folder — in read and change; [Simulate Security](./reviews/simulate-security.md) and [Security consistency](./reviews/security-consistency.md) under **Reviews**; the two jobs that rebuild the merged security (*Re-merge security*); in read, the **Tests** (results and cases), and runs the test job — so it plays the cases it keeps from Simulate Security. |
-| **Developer** | In read: the **Development** folder (Object Librarian, Data Dictionary, the OMW screens) and, in change, its [Menus](./development/menus.md); under **Reviews**, [Back to standard](./reviews/back-to-standard.md) and the [Object Management Workbench](./reviews/omw.md) page with its actions; [Cross Reference](./cross-reference.md), [Prepare for upgrade](./upgrade/analysis.md) and the [Data Explorer](./data-explorer.md); runs the [weekly upgrade report](./jobs.md#report-upgrade) and the [comparison with the standard](./jobs.md#standard-compare). |
-| **Platform operator** | In read: [Platform synthesis](./synthesis.md), [Security consistency](./reviews/security-consistency.md), the **Monitoring** folder — servers, Server Manager, architecture, performance, platform and database analysis — and the **Tests**; runs the health check, the test suite, the [platform snapshot](./jobs.md#platform-snapshot), the [instances watch](./jobs.md#instances-watch), the [platform reading](./jobs.md#platform-reading) and the [platform report](./jobs.md#report-platform). |
+| **Developer** | In read: the **Development** folder (Object Librarian, Data Dictionary, the OMW screens) and, in change, its [Menus](./development/menus.md); under **Reviews**, [Back to standard](./reviews/back-to-standard.md) and the [Object Management Workbench](./reviews/omw.md) page with its actions; [Cross Reference](./cross-reference.md), [Prepare for upgrade](./upgrade/analysis.md) and the [Data Explorer](./data-explorer.md); runs the [weekly upgrade report](./jobs.md#report-upgrade) and the [comparison with the standard](./jobs.md#standard-compare); reads the [cutover plans](./reviews/cutover-plans.md). |
+| **Platform operator** | In read: [Platform synthesis](./synthesis.md), [Security consistency](./reviews/security-consistency.md), the **Monitoring** folder — servers, Server Manager, architecture, performance, platform and database analysis —, the [**Servers and OCM**](./master-data/servers-and-ocm.md) folder of JD Edwards data, and the **Tests**; runs the health check, the test suite, the [platform snapshot](./jobs.md#platform-snapshot), the [instances watch](./jobs.md#instances-watch), the [platform reading](./jobs.md#platform-reading) and the [platform report](./jobs.md#report-platform); reads the [cutover plans](./reviews/cutover-plans.md). |
+| **Cutover lead** | The [cutover plans](./reviews/cutover-plans.md) in read and change: the plans and their tasks, the rehearsals and the go-live followed live, the comparison of the runs. |
 | **Administrator** | Everything in the application: read and change, its jobs and its pages included. |
 
 Each of them opens the [Overview](./home.md) and the [AI assistant](./ai-assistant.md). A person may hold several: the rights add up — a security administrator who is also a developer sees both. A role names menu folders, not screens: it follows its folders when a later version adds screens to them.

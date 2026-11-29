@@ -41,7 +41,7 @@ Quand un besoin que le framework ne couvre pas apparaît (un widget sur mesure, 
 | **Équipes outils internes** qui construisent des applications d'administration sur des bases existantes. | Le chemin écran CRUD est à six clics ; pas de temps perdu à le réinventer. |
 | **Opérateurs JD Edwards / SAP / NetSuite** qui doivent administrer leur ERP depuis une UI moderne sans attendre l'éditeur. | Un pool vers la base de l'ERP, les bonnes requêtes, un écran par-dessus. |
 | **Équipes BI / analytics** qui consolident des rapports issus de plusieurs systèmes. | Tableaux de bord sur des requêtes SQL nommées, graphiques qui réutilisent les données, pas besoin d'outil BI distinct. |
-| **Équipes d'intégration** qui ont besoin d'une interface sur des chargements de données et des tâches planifiées. | Nomaflow exécute les jobs, le framework leur donne une UI ; l'assistant IA appelle les mêmes requêtes à la demande. |
+| **Équipes d'intégration** qui ont besoin d'une interface sur des chargements de données et des tâches planifiées. | Nomaflow exécute les tâches, le framework leur donne une interface ; l'assistant IA appelle les mêmes requêtes à la demande. |
 | **Éditeurs de logiciels** qui empaquettent des applications client au-dessus d'un produit base de données. | Le framework sert de châssis ; la configuration propre à chaque client se livre sous forme de package ZIP. |
 
 C'est **moins intéressant** pour :
@@ -79,7 +79,7 @@ Tout ce que fait le framework se compose à partir de cinq concepts :
 | **[Tableau de bord](./dashboards.md)** | Une mise en page de KPI et de graphiques sur les mêmes requêtes. | « Comment je résume ça pour quelqu'un qui veut juste l'essentiel ? » |
 | **[Menu](./build/menus/overview.md)** | L'arborescence latérale qui organise écrans et tableaux de bord en une application. | « Comment je rends ça navigable ? » |
 
-Autour de ces cinq concepts, les couches de support : le [dictionnaire](./dictionary.md) pour les libellés et les formats, l'[authentification et les rôles](./build/secure/sign-in.md) pour qui-voit-quoi, les [jobs](../nomaflow/overview.md) pour le travail planifié, l'[assistant IA](./ai-assistant.md) pour l'accès en langage naturel, les [plugins](./apps/plugins.md) pour du Python personnalisé.
+Autour de ces cinq concepts, les couches de support : le [dictionnaire](./dictionary.md) pour les libellés et les formats, l'[authentification et les rôles](./build/secure/sign-in.md) pour qui-voit-quoi, les [tâches](../nomaflow/overview.md) pour le travail planifié, l'[assistant IA](./ai-assistant.md) pour l'accès en langage naturel, les [plugins](./apps/plugins.md) pour du Python personnalisé.
 
 Chaque page de concept de ce site s'ouvre par **ce que c'est, pourquoi il existe, quand on en crée un, comment il s'imbrique avec les autres**. Une fois ces cinq pages lues, la surface du framework est pour l'essentiel cartographiée.
 
@@ -93,7 +93,7 @@ Trois façons d'aborder le framework, selon la manière de lire.
 
 ### 1. Tutoriels pratiques *(recommandé)*
 
-Le **[tutoriel Construire un CRM](./tutorial-crm/01-setup.md)** est un parcours en six étapes qui produit une application de gestion de la relation client opérationnelle — clients, affaires, activités, un tableau de bord du pipeline commercial, connexion OIDC, accès par rôle, l'assistant IA et un job planifié. Le domaine est générique ; aucune connaissance préalable n'est requise au-delà de SQL.
+Le **[tutoriel Construire un CRM](./tutorial-crm/01-setup.md)** est un parcours en six étapes qui produit une application de gestion de la relation client opérationnelle — clients, affaires, activités, un tableau de bord du pipeline commercial, connexion OIDC, accès par rôle, l'assistant IA et une tâche planifiée. Le domaine est générique ; aucune connaissance préalable n'est requise au-delà de SQL.
 
 Pour administrer JD Edwards, l'application **[Nomajde](../nomajde/overview.md)**, construite sur le framework, couvre le besoin de bout en bout, prête à l'emploi — utilisateurs, rôles, sécurité, file BIP, données de référence. Une fois installée et raccordée à la base JD Edwards, l'administration est opérationnelle sans rien construire.
 
@@ -117,7 +117,7 @@ Pour une lecture de bout en bout, la section **[Installation](../installation/ov
 | [Concepts](./connectors.md) | Les cinq primitives du framework + liaison des paramètres et conditions de formulaire, chacune avec une intro « Quoi / Pourquoi / Quand ». |
 | [Authentification](./build/secure/sign-in.md) | Utilisateurs locaux, OIDC, JWT, rôles, permissions, clés de licence. |
 | [Apps et Plugins](./apps/overview.md) | Organisation multi-apps, plugins Python personnalisés, internationalisation. |
-| [Jobs — Nomaflow](../nomaflow/overview.md) | Travail planifié, pipelines ETL, types d'étape, historique d'exécution. |
+| [Tâches — Nomaflow](../nomaflow/overview.md) | Travail planifié, pipelines ETL, types d'étape, historique d'exécution. |
 | [Assistant IA](./ai-assistant.md) | L'assistant en tool-use, comment il met à disposition les requêtes des connecteurs. |
 | [Cookbook](./cookbook/crud-existing-table.md) | Recettes courtes pour les patrons habituels — export Excel, upload de fichier, OIDC, journal d'audit, etc. |
 | [Référence CLI](../references/cli.md) | `liberty-admin`, `liberty-connectors`, `liberty-crypto`, `liberty-license`. |

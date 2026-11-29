@@ -1,7 +1,7 @@
 ---
 title: Connectors
 description: "A connector is how Liberty Next reaches a data source: a SQL connector holds the named queries of a database pool, an API connector the named endpoints of a web API, its server an HTTP server pool. Pools — databases, HTTP servers, LDAP directories — are set up in Liberty Next → Administer → Pools; connectors in Liberty Next → Data → Connectors."
-keywords: [Liberty Next, connector, SQL, API, pool, HTTP server, LDAP directory, Active Directory, named query, endpoint, tables, queries, sequences, lookups, permissions, multi-pool, Oracle thick]
+keywords: [Liberty Next, connector, SQL, API, pool, HTTP server, LDAP directory, Active Directory, named query, endpoint, tables, queries, sequences, lookups, permissions, multi-pool, environments, optional schema names, Oracle thick]
 ---
 
 # Connectors
@@ -389,12 +389,13 @@ The **Settings** card of a SQL connector holds its connection settings.
 | Field | Effect |
 |---|---|
 | **Database** | The pool the queries run on — a dropdown of the pools defined in *Liberty Next → Administer → Pools*. The connector takes the pool's address, credentials and database type. |
-| **Other databases** | Extra pools the same queries may run on — see [Multi-pool connectors](#multi-pool). |
+| **Other databases** | The other databases a user may switch to — the same screens on another environment. See [A connector on several databases](#multi-pool). |
 | **Show in the application list** | Shows the connector as an application in the switcher at the top of the sidebar — together with a menu, see [Make a connector an app](./build/menus/make-connector-an-app.md). |
 | **Home page** | The menu entry opened when the application is picked. |
 | **Home page per role** | A landing menu entry per role: a user lands on the entry of the first of their roles listed here, otherwise on **Home page**. |
 | **Serves the applications** | The licensed applications the connector belongs to: it is loaded when the licence covers one of them. Empty: it stands alone. See [What a key covers](./build/secure/license-key.md#connector-applications). |
 | **Rows read at most** | Default row limit of a read; otherwise the pool's, then 1 000. A screen's or a request's limit wins. |
+| **Optional schema names** | Schema names a database need not define: such a name then takes the value of another one (`UDO_SEC` = `SY`). See [Optional schema names](#schema-defaults). |
 | **Column prefix length** | Length of the table prefix in column names (JD Edwards: `2`, so `ABCO`, `MCCO` and `SDCO` all carry the dictionary item `CO`). Used by a role's [data scope](./build/secure/roles-and-permissions.md#data-scope). `0`: column names are the items. |
 
 ### Query editor
@@ -422,6 +423,12 @@ The two are position-independent: `#SCHEMA.…#` prefixes the table, `#DBLINK.�
 
 A non-empty DB-link value must be a bare `@link` reference (starts with `@`, letters, digits, `_`, `$`, `#` and `.` only). Anything else makes the query fail when it runs — a guard against a DB-link value that would try to smuggle SQL into the statement.
 
+#### Optional schema names \{#schema-defaults\}
+
+Some tables sit in their usual library on most installations and elsewhere on a few. Rather than a second query, the connector declares the schema name as optional, in **Optional schema names** on its **Settings** card: one line per name, with the name whose value it takes when the database does not define it — `UDO_SEC` = `SY`.
+
+`#SCHEMA.UDO_SEC#` is then the pool's `UDO_SEC` when the pool sets one, and its `SY` otherwise. The database links follow the same rule: `#DBLINK.UDO_SEC#` is the pool's `UDO_SEC` link, else its `SY` link. The queries name the table once; only the installation that differs adds a line to its pool's **Schemas** (and **Database links**, if needed).
+
 ### Oracle thick mode \{#oracle-thick\}
 
 The Oracle driver runs in *thin* mode by default: no Oracle client needed, every call on the server's event loop. Two cases need the *thick* mode, which goes through the Oracle Instant Client:
@@ -433,18 +440,39 @@ Tick **Oracle thick mode** in **Liberty Next → Administer → App** (section *
 
 ---
 
-### Multi-pool connectors \{#multi-pool\}
+### A connector on several databases \{#multi-pool\}
 
-One SQL connector can serve **several pools** — several database or JDE instances — without cloning the connector or duplicating its screens. Alongside the default **Pool**, list the extra ones in **Pools** (both are dropdowns of configured pools on the connector's **Settings** card); the same named queries and the same screens then run against any pool in the set.
+One SQL connector can run on **several databases** — one per environment: production, test, development, or two JD Edwards installations — without cloning the connector or duplicating its screens. **Database** is its main database; **Other databases** lists the others (both are dropdowns of the configured pools, on the connector's **Settings** card). The same named queries and the same screens then run on any of them.
 
-The pool is chosen at runtime:
+#### The environment picked under the application list \{#pool-picker\}
 
-- **In the app** — when the current app spans a multi-pool connector, a **Pool** picker appears in the sidebar, under the application picker (*Default* is the connector's own pool). Picking a pool re-runs that app's screens against the chosen instance. The choice is kept per app in the browser, and it applies only to the connectors that declare that pool — an app's other (single-pool) connectors keep their default rather than erroring.
-- **In jobs** — a `sql_copy` step takes `pool` in its `source` or `target` block, a `sql_query` step takes `pool`, to target a specific instance without a new connector ([steps](../nomaflow/steps.md)). These keys are set in `jobs.toml`; the step editor does not show them.
+When the screens of the current application use a connector on several databases, a **Pool** list appears in the sidebar, under the application list:
 
-The reachable set is the default `pool` plus `pools`; a request or a job can never reach a pool outside it, and only pool **names** reach the picker — never a URL or credentials. A connector with just a `pool` runs on that pool only.
+- its first choice is the **main database, under its name** (`jde_prod`), listed once; the other databases follow, by name;
+- when the application's connectors on several databases do not share the same main database, the first choice reads *Default*: each connector then reads its own main database;
+- the choice is kept per application in the browser; picking the main database is the same as picking nothing;
+- it applies only to the connectors that have that database — the application's other connectors keep their main database rather than fail.
 
-An API connector called from those screens — AIS, for JD Edwards — can follow the same environments: see [One server per environment](#api-environments).
+#### What follows the environment picked \{#pool-follows\}
+
+| What | On the environment picked |
+|---|---|
+| **Screens** | Their queries, lists, record forms and saves run on that database. |
+| **API connectors** with one server per environment | The call goes to that environment's server — see [One server per environment](#api-environments). |
+| **Application pages** | The functions a page calls are handed each such connector bound to the database picked; a database that is not one of the connector's leaves it on its main database. An answer kept for a page is kept per environment, and an open page starts again when another environment is picked — see [Pages an application ships](./apps/plugins.md#page-kept). |
+| **Data Explorer** | The analyses read that database. See [Data Explorer](./explorer/overview.md). |
+| **Reports** | A report run from the **Reports** page reads that database. |
+| **A query's `:LIBERTY_POOL`** | Set by the server to the environment picked — blank for the main database. See [Parameter binding](./build/queries/parameter-binding.md#liberty-pool). |
+
+#### In jobs \{#pool-jobs\}
+
+A step that names its own **Environment** works on it (for a SQL copy, one per side). Otherwise the steps — function, report, API, SQL query and both sides of a SQL copy — work on the schedule's or the job's **Environment**, else on the pool picked on the page the job was started from, when their connector runs on it; a connector that does not, or a scheduled run with none of these, reads the main database. A SQL copy may name its schemas as the pool does (`#SCHEMA.CTL#`), so that the same step follows each environment's own schema names. See [Steps](../nomaflow/steps.md).
+
+#### What can be reached \{#pool-reach\}
+
+The reachable set is the **Database** plus the **Other databases**; a request or a job can never reach a pool outside it, and only pool **names** reach the list — never a URL or credentials. A connector with no other database runs on its main database only. A call to the API names the environment in the `X-Liberty-Pool` header — see [REST API → Conventions](../references/rest-api.md#conventions).
+
+An API connector called from those screens — AIS, for JD Edwards — follows the same environments: see [One server per environment](#api-environments).
 
 ---
 
@@ -715,7 +743,9 @@ When the screens run on a [multi-pool connector](#multi-pool) — several JD Edw
 | **Environment (pool)** | The environment (pool) of the connector's own server — its **Server**, or its **Base URL** and credentials. Required as soon as there is another environment. |
 | **Other environments** | One entry per other pool: its **Server** — an HTTP server pool, whose address, account, secrets and TLS check are then read —, or, set on the connector, **Base URL**, **Username**, **Password**, **Token**, **SSL Verify**. A blank field takes the connector's value. Passwords and tokens are encrypted when saved. The line of an environment shows `→ pool` or its base URL. |
 
-Nobody chooses the server. A call follows the environment the screen runs on — the **Pool** picked in the sidebar, or the default — and a job step's `pool` (any step type). That covers screen actions (`call_api`), plugins, `/api/http` and the AI assistant.
+Nobody chooses the server. A call follows the environment the screen runs on — the **Pool** picked under the application list — and the environment of a job or of its step. That covers screen actions (`call_api`), the applications' functions and pages, `/api/http` and the AI assistant.
+
+With no pool picked, the SQL connectors read their main database, and the API connector calls the server of that same database — not its own when its **Environment (pool)** names another one. When the two differ, the server log says so at start. (When the SQL connectors of its environments have different main databases, the connector's own server is called.)
 
 A call made for one of the connector's environments with no server is **refused** ("no target for pool …"); it is never sent to the connector's own server, which is another environment — often production. The environments are the connector's pool plus every pool of the SQL connectors running on it, so a JDE environment added on the SQL side and forgotten here is refused too. The card lists those environments without a server, and so does *Settings → Integrity*.
 

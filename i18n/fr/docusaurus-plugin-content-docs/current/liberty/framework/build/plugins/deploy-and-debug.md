@@ -116,7 +116,7 @@ Ce que cela fait :
 - `--reload` redémarre le worker à chaque changement de fichier.
 - `--reload-dir plugins` ajoute le dossier des plugins à la liste de surveillance (par défaut, uvicorn surveille le répertoire courant, ce qui rate généralement le dépôt des applications).
 
-Le cycle devient : éditer un `.py` dans `plugins/` → uvicorn redémarre → l'exécution de job suivante prend le nouveau code.
+Le cycle devient : éditer un `.py` dans `plugins/` → uvicorn redémarre → l'exécution de tâche suivante prend le nouveau code.
 
 Garder la sortie du serveur ouverte dans un autre terminal : les lignes `liberty.plugins`, `liberty.etl` et `nomaflow` couvrent le chargement des plugins, les appels aux primitives ETL et l'exécution des étapes, plus ce que le plugin journalise sous son propre espace de noms enregistré.
 

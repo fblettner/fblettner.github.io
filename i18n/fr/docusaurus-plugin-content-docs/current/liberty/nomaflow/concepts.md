@@ -1,6 +1,6 @@
 ---
 title: Concepts
-description: "Le vocabulaire de Nomaflow : tâche, étape, planification, préréglage, déclencheur, exécution, paramètres, politique de réessai, niveau de journal, alertes — ce qu'est chacun et où il se règle."
+description: "Le vocabulaire de Nomaflow : tâche, étape, planification, préréglage, environnement, déclencheur, exécution, paramètres, politique de réessai, niveau de journal, alertes — ce qu'est chacun et où il se règle."
 keywords: [Nomaflow, concepts, tâche, étape, planification, préréglage, déclencheur, exécution, paramètres, op_kwargs, réessai, niveau de journal, Liberty Next]
 ---
 
@@ -60,7 +60,7 @@ keywords: [Nomaflow, concepts, tâche, étape, planification, préréglage, déc
 
 ## Tâche \{#job\}
 
-Une **tâche** est une entrée de `jobs.toml` : un **identifiant** (lettres, chiffres, `-`, `_` ; figé après création), une description, des étiquettes, une planification et un fuseau horaire, un switch d'activation, des paramètres partagés, des préréglages, une politique de réessai, des alertes, un niveau de journal, un délai maximal — et une suite ordonnée d'étapes. Elle se modifie dans les pages des Tâches ([Créer une tâche](./jobs/create.md)).
+Une **tâche** est une entrée de `jobs.toml` : un **identifiant** (lettres, chiffres, `-`, `_` ; figé après création), un **nom** par langue et une **catégorie** — ce que montrent les listes —, une description, des étiquettes, un fuseau horaire, un **environnement**, des paramètres partagés, des planifications, des préréglages, une politique de réessai, des alertes, un niveau de journal, un délai maximal — et une suite ordonnée d'étapes. Elle se modifie dans les pages des Tâches ([Créer une tâche](./jobs/create.md)).
 
 ## Étape \{#step\}
 
@@ -68,15 +68,15 @@ Une **étape** est une unité de travail, de l'un des dix types : `sql_query`, `
 
 ## Planification \{#schedule\}
 
-Un **cron** à cinq zones évalué dans le **fuseau horaire** de la tâche. Les jours de la semaine se comptent à partir de 0 = lundi : les écrire en toutes lettres (`mon-fri`). Sans planification, la tâche ne s'exécute qu'à la demande ([Planifications](./jobs/schedules.md)).
+Le moment où une tâche se lance, sous un **nom** : un **cron** à cinq zones évalué dans son **fuseau horaire** (celui de la tâche par défaut), le préréglage qu'elle applique, ses propres valeurs des paramètres partagés, son environnement, et son état **actif**. Une tâche en a autant qu'il en faut. Les jours de la semaine se comptent à partir de 0 = lundi : les écrire en toutes lettres (`mon-fri`). Sans planification, la tâche ne s'exécute qu'à la demande ([Planifications](./jobs/schedules.md)).
 
 ## Préréglage \{#preset\}
 
-Un jeu de valeurs d'exécution enregistré — paramètres partagés, arguments d'étapes, étapes désactivées, niveau de journal — créé depuis **Exécuter avec des paramètres**. Un préréglage peut avoir sa propre planification : une tâche, plusieurs planifications avec des entrées différentes.
+Un jeu de valeurs d'exécution enregistré — paramètres partagés, arguments d'étapes, étapes désactivées, niveau de journal — créé depuis **Exécuter avec des paramètres**, et choisi par son nom : à la main, depuis une entrée de menu ou par une planification. Une tâche, plusieurs planifications avec des entrées différentes.
 
 ## Déclencheur \{#trigger\}
 
-Ce qui a lancé une exécution : `scheduled` (la planification de la tâche ou d'un préréglage) ou `manual` (un utilisateur, enregistré par son nom). Une tâche lancée par une étape `call_job` enregistre `call_job:<tâche>@<exécution>` comme origine.
+Ce qui a lancé une exécution : `scheduled` (l'une des planifications de la tâche, enregistrée sous la forme `schedule:<nom>`) ou `manual` (un utilisateur, enregistré par son nom). Une tâche lancée par une étape `call_job` enregistre `call_job:<tâche>@<exécution>` comme origine.
 
 ## Exécution \{#run\}
 
@@ -108,4 +108,4 @@ Une tâche peut prévenir ses **destinataires** quand une exécution échoue, sa
 
 ## Un exemple \{#example\}
 
-La tâche `sales-load` a trois étapes : `file_load` (charger le fichier du mois), `sql_query` (rafraîchir les agrégats), `http` (appeler un service en aval). Sa planification est `0 2 * * *` en `Europe/Paris` ; un préréglage *fin-de-mois* la lance selon `0 6 1 * *` avec `period` égal au mois précédent. Chaque nuit, une exécution est enregistrée ; si le serveur était arrêté à 02:00, une exécution `MISSED` est enregistrée et le rôle `ops` reçoit un e-mail de la règle sur `missed`.
+La tâche `sales-load` a trois étapes : `file_load` (charger le fichier du mois), `sql_query` (rafraîchir les agrégats), `http` (appeler un service en aval). Une planification *Chaque nuit* la lance selon `0 2 * * *` en `Europe/Paris` ; une planification *Fin de mois* la lance selon `0 6 1 * *` avec le préréglage *fin-de-mois*, qui donne à `period` le mois précédent. Chaque nuit, une exécution est enregistrée ; si le serveur était arrêté à 02:00, une exécution `MISSED` est enregistrée et le rôle `ops` reçoit un e-mail de la règle sur `missed`.

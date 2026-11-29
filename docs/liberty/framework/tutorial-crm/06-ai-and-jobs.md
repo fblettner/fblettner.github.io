@@ -110,15 +110,15 @@ Add `STALLED = 'N'` to `deals_put` so that any change to a deal clears the flag.
 
 ### The job
 
-**Nomaflow → Jobs → + New job**:
+**Nomaflow → Jobs → New job**:
 
 | Field | Value |
 |---|---|
 | Id | `crm-stalled-deals` |
 | Description | `Flags deals without news for 14 days.` |
-| Schedule | `0 8 * * 0-4` — 08:00, Monday to Friday (day 0 is Monday) |
+| Schedules | **Add a schedule** *Weekdays*: `0 8 * * 0-4` — 08:00, Monday to Friday (day 0 is Monday) |
 | Timezone | `Europe/Paris` |
-| Step | **Add step: `sql_query`**, name `flag-stalled`, connector `crm`, query `flag_stalled_deals`. |
+| Step | **+** on the flow, *Run a query*: name `flag-stalled`, connector `crm`, query `flag_stalled_deals`. |
 | Alerts | **Send alerts**, **On failure**, recipients `user:<your user>`. |
 
 Save, then **Run with parameters** to run it once: the run detail shows the rows updated. See [Create a job](../../nomaflow/jobs/create.md).

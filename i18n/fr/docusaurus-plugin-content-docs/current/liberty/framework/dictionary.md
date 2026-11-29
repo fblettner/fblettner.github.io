@@ -313,7 +313,15 @@ La requête du lookup déclare ses propres `:params` ; leurs valeurs viennent du
 
 ### Une longue liste, en tableau \{#open-as-table\}
 
-Toute liste déroulante longue (40 lignes ou plus) ou dotée de colonnes supplémentaires se termine par **Ouvrir en tableau** — sur chaque écran, fiche, filtre et page d'application, sans rien à configurer. La boîte de dialogue — titrée du nom du champ, ou *Choisir dans la liste* — présente le code, la description et chaque colonne supplémentaire sous son en-tête, avec la même recherche et les mêmes pastilles de filtre que la liste, et la place de tout lire ; un clic sur une ligne la choisit.
+Toute liste déroulante longue (40 lignes ou plus) ou dotée de colonnes supplémentaires se termine par **Ouvrir en tableau** — sur chaque écran, fiche, filtre et page d'application, sans rien à configurer. La boîte de dialogue — titrée du nom du champ, ou *Choisir dans la liste* — affiche la liste dans la grille partagée de l'application : le code, la description et chaque colonne supplémentaire sous son en-tête, avec la place de tout lire. Un clic sur une ligne la choisit ; la ligne déjà choisie porte une coche.
+
+| Dans la boîte de dialogue | Effet |
+|---|---|
+| **Recherche** | Restreint les lignes sur n'importe quelle colonne. |
+| **Un filtre par colonne** | Sous chaque en-tête. Une colonne pour laquelle la liste propose des pastilles de filtre (**Columns to filter on**) reçoit une liste de ses valeurs. |
+| **Tri** | Un clic sur un en-tête. |
+| **Regroupement**, **colonnes affichées** | Comme dans toute grille de l'application. |
+| **Pagination** | Une longue liste se lit page par page. |
 
 Un lookup fournit aussi sa liste à un paramètre déclaré d'une requête ou d'un point d'accès : là où le paramètre se renseigne, sa valeur se choisit dans la liste du lookup — voir [Liaison de paramètres → Un paramètre choisi dans une liste](./build/queries/parameter-binding.md#param-lookup).
 

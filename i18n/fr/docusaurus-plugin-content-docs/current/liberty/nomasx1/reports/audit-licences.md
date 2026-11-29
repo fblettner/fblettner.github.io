@@ -6,7 +6,7 @@ keywords: [Nomasx-1, rapports, audit de licences, JD Edwards, Oracle, conformit�
 
 # Audit Licences JD Edwards
 
-L'**Audit Licences JD Edwards** est un rapport généré, pas une grille. Il s'exécute sur une application connectée et assemble un livrable complet de conformité et d'optimisation : ce qui est souscrit, ce qui est réellement utilisé, où se trouve le risque financier et comment le réduire. La sortie est un PDF soigné — ou un Markdown — prêt à remettre à un comité de pilotage.
+L'**Audit Licences JD Edwards** est un rapport généré, pas une grille. Il s'exécute sur une application connectée et assemble un livrable complet de conformité et d'optimisation : ce qui est souscrit, ce qui est réellement utilisé, où se trouve le risque financier et comment le réduire. La sortie est un PDF soigné — ou un Markdown — prêt à remettre à un comité de pilotage. Il reste par application : la lecture de toutes les applications JD Edwards ensemble revient à la [revue des licences](../licensing-review.md#all).
 
 Il s'appuie sur les données que Nomasx-1 collecte déjà — Object Usage Tracking, affectations de rôles et de droits, matrice de séparation des tâches et inventaire des licences par application — et les transforme en un document narratif unique.
 
@@ -146,17 +146,28 @@ Les graphiques s'affichent inline en sortie PDF comme en Markdown — pas d'imag
 
 Neuf sections, chacune construite à partir des données collectées par Nomasx-1 :
 
+### Synthèse, périmètre, méthode et licences \{#contents-scope\}
+
 1. **Synthèse** — résumé pour la direction : contexte et objectifs, les constats principaux assortis chacun d'un niveau de risque, le risque financier estimé et les recommandations clés.
 2. **Périmètre de l'audit** — composants audités, ce qui est hors périmètre, le tableau des environnements JD Edwards (production vs hors production) et l'**architecture technique** : versions logicielles, inventaire des serveurs et schéma d'architecture sur une page au format paysage (voir [La page d'architecture](#architecture)).
 3. **Méthodologie** — les outils et données utilisés, les règles d'analyse (l'usage se mesure à la consommation réelle, pas aux autorisations) et un tableau des **sources de données** qui date chaque entrée.
 4. **Licences acquises** — l'inventaire souscrit : Oracle Database Enterprise Edition (NUP), les options et packs, les composants détectés en usage, la *règle des minimas* et le minimum NUP calculé à partir du nombre de processeurs ; puis l'Oracle Technology Foundation de JD Edwards (§4.2) et les modules applicatifs (§4.3). Les lignes de contrat sur Oracle Data Integrator et Oracle Analytics Server ont leur propre tableau, **§4.4 Autres produits Oracle**, avec la métrique, la quantité et le numéro de contrat ; leur position est lue au §6.5.
+
+### Utilisation et conformité \{#contents-usage\}
+
 5. **Utilisation et conformité** — le cœur du rapport :
    - les modules JD Edwards croisés **OUT × transactions** — consommation réelle face à l'activité d'écriture — avec un détail sur les modules peu utilisés (quel utilisateur a touché quel objet) ;
    - les **autorisations face à l'usage réel** par module (utilisateurs autorisés vs utilisateurs réels vs utilisateurs avec transactions vs nombre de rôles), qui met en évidence des accès bien plus larges que l'usage effectif — voir [Qui est compté](#counted) ;
    - l'**analyse d'optimisation** (voir plus bas) ;
    - l'analyse des utilisateurs Oracle Technology Foundation (déclarés / actifs / désactivés, comptes techniques, affectations de rôles) et le décompte des utilisateurs de la base Oracle.
+
+### Risque financier \{#contents-risk\}
+
 6. **Risque financier** — la méthode de calcul (prix public Oracle plus trois ans d'arriérés de support), chaque risque identifié chiffré ligne à ligne, un montant consolidé et les leviers priorisés. Les risques viennent de la même position de licences que la [revue des licences](../licensing-review.md) : les licences manquantes par module et les modules qu'aucune ligne du contrat ne couvre, selon la [lecture d'un contrat](../how-a-contract-is-counted.md) — bundles, lignes au chiffre d'affaires, aux employés et au processeur compris. La section s'ouvre sur le même avertissement : une hypothèse aux prix publics, jamais une position certifiée.
    - **§6.5 Oracle Data Integrator et Oracle Analytics Server** — chaque installation décrite pour les contrats de l'application ([Oracle Data Integrator](../licenses/odi.md), [Oracle Analytics Server](../licenses/analytics-server.md)) : les licences processeur ou les Named User Plus nécessaires face à ce qui est souscrit, le risque estimé et les constats dans la langue du rapport — les mêmes phrases que sur leurs pages et dans la revue des licences. Une ligne de contrat sur l'un de ces produits est lue par son propre questionnaire : elle n'est jamais comparée aux serveurs de base de données ni aux utilisateurs JD Edwards. La section n'apparaît que si une telle installation est décrite.
+
+### Remédiation, plan d'action et annexes \{#contents-plan\}
+
 7. **Plan de remédiation** — un nettoyage concret : désactivation des comptes jamais utilisés, et rationalisation des rôles et des accès (suppression des rôles non affectés, revue des cumuls de rôles excessifs, alignement des accès sur l'usage réel).
 8. **Recommandations et plan d'action** — chaque action classée par priorité, effort et impact financier, un planning indicatif en quatre phases, et les indicateurs de suivi à surveiller ensuite.
 9. **Annexes** — la liste détaillée des utilisateurs à désactiver (avec dates de création et de dernière modification, et les précautions de validation à appliquer avant désactivation) et un glossaire.

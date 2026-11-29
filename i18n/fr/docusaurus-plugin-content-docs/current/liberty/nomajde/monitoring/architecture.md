@@ -215,7 +215,7 @@ Cinq chiffres ouvrent la page : **instances en marche** (sur celles que déclare
 
 En dessous, chaque source du schéma indique si elle a été lue : **Instances Server Manager**, **Appels de fonctions métier**, **Pool JD Edwards**, **Instance de la base**, **Sessions de la base** — *lu*, *non lu* ou *non lu sur cette base*. Une source qui n'a pas répondu est nommée dans un avertissement avec la raison, et le reste est tout de même dessiné.
 
-La page s'ouvre aussitôt sur la lecture que conserve le serveur — la dernière, faite par la [tâche de lecture de la plateforme](../jobs.md#platform-reading) ou par le dernier **Relire**, quel qu'en soit l'auteur — et l'en-tête en indique l'heure (*Lu à 14:02*, avec le jour quand elle date d'avant aujourd'hui) : un chiffre ancien n'est jamais pris pour l'état présent. **Relire** relit en direct, quelle que soit la durée, et remplace la lecture conservée pour tous les utilisateurs. Tant qu'aucune lecture n'est conservée, la première ouverture lit en direct. Les pages de la supervision — Synthèse de la plateforme, Architecture, Analyse de la plateforme, Performance et Audit de la base de données — partagent leurs lectures : ce qu'une page a lu, les autres l'affichent aussitôt, et ce qu'une page relit est à jour dans les autres.
+La page s'ouvre aussitôt sur la lecture que conserve le serveur — la dernière, faite par la [tâche de lecture de la plateforme](../jobs.md#platform-reading) ou par le dernier **Relire**, quel qu'en soit l'auteur — et l'en-tête en indique l'heure (*Lu à 14:02*, avec le jour quand elle date d'avant aujourd'hui) : un chiffre ancien n'est jamais pris pour l'état présent. **Relire** relit en direct, quelle que soit la durée, et remplace la lecture conservée pour tous les utilisateurs. Tant qu'aucune lecture n'est conservée, la première ouverture lit en direct. Les pages de la supervision — Synthèse de la plateforme, Architecture, Analyse de la plateforme, Performance et Audit de la base de données — partagent leurs lectures : ce qu'une page a lu, les autres l'affichent aussitôt, et ce qu'une page relit est à jour dans les autres. Avec plusieurs JD Edwards, les lectures sont conservées par [environnement](../overview.md#environment) : la page affiche celle de l'environnement choisi.
 
 ---
 
@@ -252,6 +252,8 @@ Rien n'est tracé par habitude : deux serveurs sans lien sont deux serveurs entr
 ### Le détail d'une carte \{#details\}
 
 Un clic sur une carte affiche à droite ce qui en est connu : son **État**, si elle est **Déclaré dans Server Manager** (*non — trouvé du côté de la base seulement* pour une carte en pointillés), son **Hôte**, son **Niveau**, puis ses propres informations (version, répertoire, type, port, sessions, programmes, comptes…), et **Ses lignes** — chaque lien qui part d'elle ou y arrive, avec sa preuve. Un second clic la referme. Les boutons **−** et **+** règlent le zoom du schéma.
+
+La carte *N autres machines* donne ses sessions puis, sous **Les machines (cliquez sur une pour ce qui en est connu)**, une branche par machine qu'elle regroupe, avec ses sessions ; un clic sur une machine affiche ce qui en est connu — **Sessions**, **Actives**, **Programmes**, **Comptes** —, un second clic le referme.
 
 ---
 

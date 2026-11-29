@@ -6,7 +6,7 @@ keywords: [Nomasx-1, reports, licence audit, JD Edwards, Oracle, compliance, opt
 
 # JD Edwards Licence Audit
 
-The **JD Edwards Licence Audit** is a generated report, not a grid. It runs against one connected application and assembles a full compliance-and-optimisation deliverable: what is subscribed, what is actually used, where the financial exposure sits, and how to close it. The output is a polished PDF — or Markdown — ready to hand to a steering committee.
+The **JD Edwards Licence Audit** is a generated report, not a grid. It runs against one connected application and assembles a full compliance-and-optimisation deliverable: what is subscribed, what is actually used, where the financial exposure sits, and how to close it. The output is a polished PDF — or Markdown — ready to hand to a steering committee. It stays per application: reading all JD Edwards applications together is the [Licensing review](../licensing-review.md#all)'s.
 
 It draws on the data Nomasx-1 already collects — Object Usage Tracking, role and permission assignments, the segregation-of-duties matrix and the per-application licence inventory — and turns it into a single narrative document.
 
@@ -146,17 +146,28 @@ The charts render inline in both PDF and Markdown output — no external image a
 
 Nine sections, each built from the data Nomasx-1 has collected:
 
+### Summary, scope, method and licences \{#contents-scope\}
+
 1. **Synthèse** — executive summary: context and objectives, the principal findings each with a risk level, the estimated financial exposure, and the key recommendations.
 2. **Périmètre de l'audit** — audited components, what is out of scope, the JD Edwards environments table (production vs non-production), and the **technical architecture**: software versions, a server inventory, and the architecture diagram on a landscape page of its own (see [The architecture page](#architecture)).
 3. **Méthodologie** — the tools and data used, the analysis rules (usage is measured from real consumption, not from authorisations), and a **data-sources** table that dates every input.
 4. **Licences acquises** — the subscribed inventory: Oracle Database Enterprise Edition (NUP), the options and packs, the components detected in use, the *règle des minimas* and the NUP minimum computed from the processor count; then the JD Edwards Oracle Technology Foundation (§4.2) and the application modules (§4.3). The contract lines on Oracle Data Integrator and Oracle Analytics Server have their own table, **§4.4 Other Oracle products**, with their metric, quantity and contract number; their position is read in §6.5.
+
+### Usage and compliance \{#contents-usage\}
+
 5. **Utilisation et conformité** — the core of the report:
    - JD Edwards modules cross-referenced **OUT × transactions** — real consumption versus write activity — with a drill-down on low-usage modules (which user touched which object);
    - **authorisations versus real usage** per module (authorised users vs real users vs transaction users vs number of roles), which surfaces access far wider than actual use — see [Who is counted](#counted);
    - the **optimisation analysis** (see below);
    - the Oracle Technology Foundation user analysis (declared / active / disabled, technical accounts, role assignments) and the Oracle database user count.
+
+### Financial risk \{#contents-risk\}
+
 6. **Risque financier** — the calculation method (Oracle public price list plus three years of support arrears), each identified risk costed line by line, a consolidated figure and the prioritised levers. The risks come from the same licence position as the [Licensing review](../licensing-review.md): the missing seats per module and the modules no line of the contract covers, read [the way a contract is counted](../how-a-contract-is-counted.md) — bundles, revenue, employee and processor lines included. The section opens on the same warning: an assumption at public list prices, never a certified position.
    - **§6.5 Oracle Data Integrator and Oracle Analytics Server** — each installation described for the application's contracts ([Oracle Data Integrator](../licenses/odi.md), [Oracle Analytics Server](../licenses/analytics-server.md)): the processor licences or Named User Plus it needs against what is subscribed, its estimated risk, and its findings in the report's language — the same sentences as their pages and the Licensing review. A contract line on one of these products is read by its own questionnaire, never compared with the database servers or the JD Edwards users. The section appears only when such an installation is described.
+
+### Remediation, action plan and annexes \{#contents-plan\}
+
 7. **Plan de remédiation** — concrete clean-up: deactivating never-used accounts, and rationalising roles and access (dropping unassigned roles, reviewing excessive role stacking, aligning access to real use).
 8. **Recommandations et plan d'action** — every action ranked by priority, effort and financial impact, an indicative four-phase schedule, and the follow-up indicators to track afterwards.
 9. **Annexes** — the detailed list of users to deactivate (with creation and last-update dates, and the validation cautions to apply before disabling) and a glossary.

@@ -143,6 +143,7 @@ const config: Config = {
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
+          {from: '/liberty/nomasx1/settings/global/udo-libraries', to: '/liberty/nomajde/security-maintenance/udo-libraries'},
           {from: '/liberty/nomajde/development/back-to-standard', to: '/liberty/nomajde/reviews/back-to-standard'},
           {from: '/liberty/nomajde/security-maintenance/workbench-consistency', to: '/liberty/nomajde/reviews/security-consistency'},
           {from: '/liberty/nomajde/security-maintenance/security-simulation', to: '/liberty/nomajde/reviews/simulate-security'},

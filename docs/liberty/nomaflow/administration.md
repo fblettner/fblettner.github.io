@@ -86,7 +86,7 @@ Run **one** Liberty Next instance: the scheduler fires from the server process, 
 
 - Runs in progress when the server stops are closed as **FAILED** with *abandoned: process restart during run* at the next start.
 - Scheduled times that fell while the server was down are recorded as **MISSED** — see [Missed schedules](./jobs/schedules.md#missed). They are not run again on their own: run them by hand if needed.
-- Jobs, presets and policies are in `jobs.toml`; the history is in the database — both survive the restart.
+- Jobs, their schedules, presets and policies are in `jobs.toml`; the history is in the database — both survive the restart.
 
 ---
 
@@ -120,7 +120,7 @@ Superusers see and do everything. Other users get what their roles grant, in **L
 |---|---|
 | **nomaflow → Follow the jobs** (`nomaflow:view`) | The Jobs, Schedule and Job Runs pages: the jobs, their schedules, their runs with logs and files. |
 | **Job → Every job** (`job:*`), or one job (`job:<id>`) | Run the job — with its files and parameters — and cancel its runs. |
-| **nomaflow → Create and edit jobs** (`nomaflow:edit`) | Includes *Follow the jobs*; create, change, clone, delete, pause and resume jobs, save presets. The steps run SQL and Python without the row scope of the user: grant it with care. |
+| **nomaflow → Create and edit jobs** (`nomaflow:edit`) | Includes *Follow the jobs*; create, change, clone, delete, schedule, pause and resume jobs, save presets. The steps run SQL and Python without the row scope of the user: grant it with care. |
 
 The retention and missed-schedule policies and the export of a job stay with the superusers. Notifications about jobs reach other users through notification rules — see [Notifications](./notifications.md).
 
@@ -142,6 +142,6 @@ The server's `/ready` answers when the framework database — which holds the hi
 
 | Task | How |
 |---|---|
-| Pause one job | Its **enabled** switch on the Jobs page. |
+| Pause one job | Untick **Active** on its schedules in [Schedule a job](./jobs/schedules.md#pause), or **Pause its schedules** on a dashboard's jobs card, which stops all of them. |
 | Move a job to another server | Carry it in a package — see [Packages](../framework/build/packages.md). The connectors and queries it uses must exist there. |
 | Investigate a job without stopping the others | Switch it off, run it by hand at `DEBUG`. |

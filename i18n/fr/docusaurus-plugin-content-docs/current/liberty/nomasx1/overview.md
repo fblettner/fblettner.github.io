@@ -468,7 +468,7 @@ Le menu s'ouvre sur la vue d'ensemble et les **Revues** — ce qu'on lit pour ju
 | **Base de données** | Propriétés Oracle (édition, packs, options, partitions), Audit Trail (changements issus des archive logs Oracle), Audit Lookup (avant / après ligne à ligne). |
 | **Licences** | Contrats CSI, photographie JD Edwards, licences Oracle requises, licences souscrites ; la revue des licences sous Revues. |
 | **Tâches** | [Collecter la sécurité et la SoD ou les licences, produire les deux rapports d'audit](./jobs.md), pour une ou plusieurs applications, avec un journal en direct. |
-| **Paramètres** | Définitions des sources (applications, schémas JDE et [bibliothèques UDO](./settings/global/udo-libraries.md), catalogues Oracle), mappage des départements LDAP, configuration SoD (processus, activités, risques, objets, matrice), catalogue de prix, sécurité et indicateurs AD. |
+| **Paramètres** | Définitions des sources (applications, schémas JDE, catalogues Oracle), mappage des départements LDAP, configuration SoD (processus, activités, risques, objets, matrice), catalogue de prix, sécurité et indicateurs AD. |
 
 ### Une licence propre \{#licence\}
 
@@ -502,6 +502,6 @@ Nomasx-1 livre quatre rôles prédéfinis :
 
 Chaque rôle désigne des dossiers du menu : il suit donc ces dossiers quand une version y ajoute des écrans. Une même personne peut en cumuler plusieurs — un responsable sécurité également gestionnaire des licences : les droits s'additionnent.
 
-Ils s'ajoutent un par un dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)), ou tous les quatre d'un coup avec la tâche [`nomasx1-roles`](../nomaflow/bundled-jobs.md#nomasx1-roles), qui donne en plus à l'administrateur toutes les tâches `nomasx1-*`. Relancée, la tâche rétablit les droits livrés sur un rôle modifié dans Accès ; les utilisateurs ne sont pas touchés.
+Ils s'ajoutent un par un dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)).
 
 Un déploiement typique sépare les auditeurs des administrateurs : la personne qui configure l'analyse n'est pas celle qui en examine les constats. Voir [Tâches](./jobs.md#access).

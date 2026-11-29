@@ -181,5 +181,6 @@ Chaque écran s'affiche pour les rôles qui détiennent son entrée de menu ou s
 ## Voir aussi
 
 - [Types UDC](./udc-types.md), [Codes UDC](./udc-codes.md), [Carnet d'adresses](./address-book.md) — le reste des données de base.
+- [Serveurs et OCM](./servers-and-ocm.md) — les serveurs, les sources de données et l'OCM de JD Edwards, dans le même dossier.
 - [Explorateur de données](../data-explorer.md) — totaux et tendances sur les mêmes modules.
 - [Vue d'ensemble](../home.md) — le groupe de liens *Données JD Edwards*.

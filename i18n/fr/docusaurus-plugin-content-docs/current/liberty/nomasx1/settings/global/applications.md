@@ -231,8 +231,8 @@ Les schémas qui situent les tables de JD Edwards EnterpriseOne, chacun avec son
 |---|---|
 | **JDE DTA**, **JDE CTL**, **JDE SY**, **JDE SVM**, **JDE CO**, **JDE OL** | Schémas des tables de données métier, de contrôle, système, server map, objets centraux et object librarian. |
 | **F00950** | Schéma de la table du security workbench. |
-| **JDE_UDO_SEC** | Schéma de la table de sécurité des objets utilisateur (F00950W) : ses lignes s'ajoutent à la sécurité collectée. Vide : ignorée. |
-| **JDE_UDO_OL** | Schéma de la bibliothèque des objets utilisateur (F9860W, F9861W), lue pour les pages composites, les E1 pages et l'inventaire des objets utilisateur. Vide : ces étapes ne font rien et le signalent. |
+| **Bibliothèque de sécurité UDO** (`JDE_UDO_SEC`) | Schéma de la table de sécurité des objets utilisateur (F00950W) : ses lignes s'ajoutent à la sécurité collectée. Vide : ignorée. |
+| **Bibliothèque Object Librarian UDO** (`JDE_UDO_OL`) | Schéma de la bibliothèque des objets utilisateur (F9860W, F9861W), lue pour les pages composites, les E1 pages et l'inventaire des objets utilisateur. Vide : ces étapes ne font rien et le signalent. |
 | **…_DBLINK** | À côté de chaque schéma : le lien de base qui y mène, vide quand les tables JDE sont locales. |
 | **Lecture LOB en mode thick (O/N)** | À cocher quand les tables JDE sont atteintes par un lien de base : les menus et les spécifications de la référence croisée (colonnes LOB) sont alors lus par un processus thick de courte durée. Laisser décoché pour une installation locale. |
 | **Menu standard (Y/N)**, **E1 Pages (Y/N)**, **E1 Composite (Y/N)** | Menus lus pour construire la sécurité : menus JDE standard, E1 pages et pages composites. Une page composite apporte ce qu'ouvrent ses tuiles, les écrans affichés dans ses volets et la tâche d'une tuile de tâche — pour une page d'accueil, toutes les tâches de son menu ; une E1 page apporte les applications et les états que son code appelle ou nomme. |

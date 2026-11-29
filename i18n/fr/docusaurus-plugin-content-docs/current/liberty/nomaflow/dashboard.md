@@ -182,7 +182,7 @@ La page s'ouvre sur **7 derniers jours** ; le sélecteur de période de la barre
 | **Échecs** — exécutions terminées en erreur | Les exécutions en échec, le nombre de tâches concernées et les planifications manquées. |
 | **En cours** — en ce moment | En exécution · en attente. |
 | **Durée moyenne** — exécutions terminées | La durée moyenne, et la plus longue. |
-| **Tâches planifiées** | Ce qui s'exécute ensuite : chaque tâche planifiée avec sa prochaine exécution ou *En pause*, sa planification en clair et son dernier état, et les boutons **Exécuter**, **Mettre la planification en pause** et **Reprendre la planification**. Réservé aux superutilisateurs. |
+| **Tâches planifiées** | Ce qui s'exécute ensuite : chaque tâche qui a des planifications, sous son nom, avec sa prochaine exécution ou *En pause*, son horaire en clair (ou *N planifications*) et son dernier état, et les boutons **Exécuter**, **Mettre ses planifications en pause** et **Reprendre ses planifications** — qui désactivent ou réactivent toutes les planifications de la tâche ; la reprise est refusée, la carte nommant la planification et le paramètre, tant qu'une planification laisserait vide un [paramètre obligatoire](./jobs/schedules.md#required). Réservé aux superutilisateurs. |
 | **Exécutions par jour** | Une barre par jour, par issue. |
 | **Ce qui demande attention** | Par tâche : les échecs avec leur dernière erreur, les planifications manquées, les exécutions en cours depuis plus d'une heure — en rouge pour un échec, en orange pour le reste, avec la date de la dernière occurrence. |
 | **Exécutions par tâche** | La part des exécutions de chaque tâche sur la période. |
@@ -191,3 +191,5 @@ La page s'ouvre sur **7 derniers jours** ; le sélecteur de période de la barre
 | **Dernière réussite par tâche** | Chaque tâche avec sa dernière exécution réussie, les échecs depuis et son dernier état : les tâches en échec d'abord, une tâche sans réussite depuis une semaine en orange ; le chiffre donne les jours depuis la dernière réussite. |
 
 Le détail d'une exécution se trouve dans **Exploitation → Exécutions** — voir [Historique des exécutions](./runs/history.md). La même carte des tâches peut être ajoutée à n'importe quel tableau de bord — voir [Tableaux de bord → Tâches](../framework/dashboards.md#jobs).
+
+Les bases de la plateforme elles-mêmes sont présentées dans [Bases de Liberty](./liberty-databases.md).

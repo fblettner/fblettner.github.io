@@ -1,12 +1,12 @@
 ---
 title: JD Edwards
-description: "Page Licences → JD Edwards de Nomasx-1 — les utilisateurs qu'une licence compte et, par module, qui est autorisé, qui l'a utilisé et qui a écrit des transactions, avec accès aux objets autorisés et aux transactions d'un module ou d'un utilisateur."
+description: "Page Licences → JD Edwards de Nomasx-1 — les utilisateurs qu'une licence compte et, par module, qui est autorisé, qui l'a utilisé et qui a écrit des transactions, avec accès aux objets autorisés, à l'utilisation et aux transactions d'un module ou d'un utilisateur."
 keywords: [Nomasx-1, licences, JD Edwards, licence JDE, utilisateurs activés, utilisateurs comptés, modules, objets autorisés, transactions, Object Usage Tracking]
 ---
 
 # JD Edwards
 
-La page **JD Edwards** présente, pour une application JD Edwards EnterpriseOne, **les utilisateurs qu'une licence compte** et, **par module, qui est autorisé, qui l'a utilisé et qui a écrit des transactions**. Les chiffres figurent en tête ; chaque liste qui les détaille occupe un onglet, avec sa propre grille. Chaque module et chaque utilisateur ouvre les deux écrans de détail — objets autorisés et transactions — déjà filtrés.
+La page **JD Edwards** présente, pour une application JD Edwards EnterpriseOne, **les utilisateurs qu'une licence compte** et, **par module, qui est autorisé, qui l'a utilisé et qui a écrit des transactions**. Les chiffres figurent en tête ; chaque liste qui les détaille occupe un onglet, avec sa propre grille. Chaque module et chaque utilisateur ouvre les trois écrans de détail — objets autorisés, utilisation et transactions — déjà filtrés.
 
 C'est l'endroit où vérifier d'où vient le décompte des licences avant de lire la position dans **Revues → Licences**, et où le comparer à ce que portent les contrats dans [Licences souscrites](./subscribed-licences.md).
 
@@ -96,28 +96,28 @@ La page liste les applications de type JD Edwards. *Ont utilisé* provient d'Obj
   <text x="610" y="279.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">64</text>
   <text x="680" y="279.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">58</text>
   <text x="755" y="279.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">51</text>
-  <text x="917" y="279.5" fill="#4a9eff" fontSize="9" fontFamily="system-ui, sans-serif">objets autorisés · transactions</text>
+  <text x="917" y="279.5" fill="#4a9eff" fontSize="7.5" fontFamily="system-ui, sans-serif">objets autorisés · utilisation · transactions</text>
   <rect x="240" y="292" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="250" y="307.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Sales Order Management</text>
   <text x="430" y="307.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Customer Relationship Management</text>
   <text x="610" y="307.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">42</text>
   <text x="680" y="307.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">37</text>
   <text x="755" y="307.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">33</text>
-  <text x="917" y="307.5" fill="#4a9eff" fontSize="9" fontFamily="system-ui, sans-serif">objets autorisés · transactions</text>
+  <text x="917" y="307.5" fill="#4a9eff" fontSize="7.5" fontFamily="system-ui, sans-serif">objets autorisés · utilisation · transactions</text>
   <rect x="240" y="320" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="250" y="335.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Inventory Management</text>
   <text x="430" y="335.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Manufacturing and Supply…</text>
   <text x="610" y="335.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">39</text>
   <text x="680" y="335.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">30</text>
   <text x="755" y="335.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">22</text>
-  <text x="917" y="335.5" fill="#4a9eff" fontSize="9" fontFamily="system-ui, sans-serif">objets autorisés · transactions</text>
+  <text x="917" y="335.5" fill="#4a9eff" fontSize="7.5" fontFamily="system-ui, sans-serif">objets autorisés · utilisation · transactions</text>
   <rect x="240" y="348" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="250" y="363.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Procurement and Subcontract…</text>
   <text x="430" y="363.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Manufacturing and Supply…</text>
   <text x="610" y="363.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">27</text>
   <text x="680" y="363.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">19</text>
   <text x="755" y="363.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">15</text>
-  <text x="917" y="363.5" fill="#4a9eff" fontSize="9" fontFamily="system-ui, sans-serif">objets autorisés · transactions</text>
+  <text x="917" y="363.5" fill="#4a9eff" fontSize="7.5" fontFamily="system-ui, sans-serif">objets autorisés · utilisation · transactions</text>
   <rect x="20" y="92" width="185" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="107" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Chiffres en tête</text>
   <text x="30" y="120" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">qui une licence compte</text>
@@ -140,8 +140,8 @@ La page liste les applications de type JD Edwards. *Ont utilisé* provient d'Obj
   <line x1="1115" y1="117.0" x2="1080" y2="117" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#jdel-arrow)"/>
   <rect x="1115" y="290" width="185" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1125" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Détail</text>
-  <text x="1125" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les deux écrans de détail, filtrés</text>
-  <line x1="1115" y1="307.0" x2="1060" y2="270" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#jdel-arrow)"/>
+  <text x="1125" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les trois écrans de détail, filtrés</text>
+  <line x1="1115" y1="307.0" x2="1070" y2="286" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#jdel-arrow)"/>
 </svg>
 
 ---
@@ -184,7 +184,7 @@ Les utilisateurs activés de l'application.
 | **Rôles** | Le nombre de rôles détenus. |
 | **Dernière connexion**, **Dernière transaction**, **Créé** | Les dates connues pour l'utilisateur. |
 | **Technique**, **Générique**, **Lié à** | Les indicateurs de [Propriétés utilisateurs](../settings/security/users-properties.md) ; *Lié à* nomme l'utilisateur auquel le compte est rattaché. |
-| **Détail** | **objets autorisés** et **transactions** : les deux écrans de détail, filtrés sur l'application et l'utilisateur. |
+| **Détail** | **objets autorisés**, **utilisation** et **transactions** : les trois écrans de détail, filtrés sur l'application et l'utilisateur. |
 
 ### Modules \{#tab-modules\}
 
@@ -196,7 +196,7 @@ Une ligne par module de licence, les plus autorisés en premier. Un programme ou
 | **Autorisés** | Utilisateurs activés dont la sécurité permet d'exécuter un programme du module. |
 | **Ont utilisé** | Utilisateurs ayant exécuté un programme du module, d'après Object Usage Tracking. |
 | **Ont écrit des transactions** | Utilisateurs ayant écrit dans une table du module au cours des 90 derniers jours. |
-| **Détail** | **objets autorisés** et **transactions** : les deux écrans de détail, filtrés sur l'application et le module. |
+| **Détail** | **objets autorisés**, **utilisation** et **transactions** : les trois écrans de détail, filtrés sur l'application et le module. |
 
 ### Non déclarés \{#tab-not-declared\}
 
@@ -213,7 +213,7 @@ Les deux écrans figurent aussi dans le menu, sous la page : **Licences → JD E
 | **JD Edwards - objets autorisés** | *ID application*, *Composant ID*, *Utilisateur ID*, *Technique (Y/N)*, *Lié (Y/N)*, *Objet* — chaque objet que la sécurité de l'utilisateur autorise, par module. |
 | **JD Edwards - transactions** | *ID application*, *Composant ID*, *Utilisateur ID*, *Objet* (la table écrite), *Dernière transaction*. |
 
-Les deux écrans sont en lecture seule.
+Les deux écrans sont en lecture seule. Le troisième lien d'une ligne, **utilisation**, ouvre le détail de la traçabilité des objets — [OUT — Détails](../applications/out/details.md) — pour cet utilisateur ou ce module : les objets exécutés, par qui et quand.
 
 ---
 

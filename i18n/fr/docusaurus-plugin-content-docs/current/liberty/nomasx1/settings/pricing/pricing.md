@@ -1,6 +1,6 @@
 ---
 title: Prix public
-description: "Prix public, minimum et coût de support par composant × métrique — la liste de prix dont la revue des licences de Nomasx-1 se sert pour estimer le coût des licences manquantes, des modules non couverts et des Named User Plus au-delà de la souscription."
+description: "Prix public, minimum et coût de support par composant × métrique — la liste de prix dont la revue des licences de Nomasx-1 se sert pour estimer le coût des licences manquantes, des modules non couverts, des Named User Plus et des autres lignes au-delà de la souscription, et des options de la base utilisées sans ligne."
 keywords: [Nomasx-1, paramètres, tarification, prix public, support, minimum par processeur, revue des licences, liste de prix]
 ---
 
@@ -8,7 +8,7 @@ keywords: [Nomasx-1, paramètres, tarification, prix public, support, minimum pa
 
 L'écran **Prix public** est la liste de prix dont Nomasx-1 se sert pour estimer le risque financier. Une ligne par `(Composant, Métrique)`. Chaque ligne porte le prix unitaire de liste, la quantité minimum qu'Oracle impose pour la métrique et le coût annuel de support.
 
-La [revue des licences](../../licensing-review.md#risk) chiffre chaque licence manquante et chaque utilisateur d'un module non couvert au prix *Application User* du module, plus trois ans de support, et les Named User Plus au-delà d'une souscription à leur propre prix ; le *Minimum* donne les Named User Plus par processeur (voir [Lecture d'un contrat](../../how-a-contract-is-counted.md#named)).
+La [revue des licences](../../licensing-review.md#risk) chiffre chaque licence manquante et chaque utilisateur d'un module non couvert au prix *Application User* du module, plus trois ans de support, les Named User Plus au-delà d'une souscription à leur propre prix, une ligne comptée en employés ou en processeurs au-delà de sa souscription au prix de chaque module pour cette métrique, et une option de la base utilisée sans ligne à son propre prix pour la métrique dans laquelle sa base est licenciée ; le *Minimum* donne les Named User Plus par processeur (voir [Lecture d'un contrat](../../how-a-contract-is-counted.md#named)).
 
 ---
 

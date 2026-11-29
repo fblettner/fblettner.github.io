@@ -197,6 +197,23 @@ Les modifications faites dans une grille attendent **Enregistrer** ; **Abandonne
 
 ---
 
+## Tables des UDO dans une autre bibliothèque \{#udo-libraries\}
+
+Nomajde lit la sécurité des UDO (F00950W) dans la bibliothèque système, et le catalogue des UDO (F9860W, F9861W) dans celle de l'Object Librarian. Sur un JD Edwards migré depuis la 9.1, la bibliothèque système peut encore contenir une ancienne F00950W, sans les colonnes de la 9.2, la vraie table se trouvant ailleurs : la Gestion de la sécurité, [Simuler la sécurité](../reviews/simulate-security.md), l'écran **Sécurité des UDO** et les fusions échouent alors sur une colonne absente (`ORA-00904: "WSWOBNM"` sur Oracle).
+
+Une telle installation indique les bonnes bibliothèques sur sa base JD Edwards, dans **Liberty Next → Administrer → Pools → le pool → Schémas** :
+
+| Nom de schéma | Valeur |
+|---|---|
+| `UDO_SEC` | La bibliothèque qui contient F00950W. |
+| `UDO_OL` | La bibliothèque qui contient F9860W et F9861W — seulement si elles ne sont pas non plus dans celle de l'Object Librarian. |
+
+Sans ces lignes, rien ne change : la bibliothèque système et celle de l'Object Librarian sont lues, comme sur la plupart des installations — voir [Noms de schéma facultatifs](../../framework/connectors.md#schema-defaults). Quand la base est atteinte par un lien de base de données, un lien peut être déclaré sous le même nom dans **Liens de base**.
+
+Pour trouver la bonne bibliothèque, l'écran [Bibliothèques UDO](../security-maintenance/udo-libraries.md) (**Maintenance de la sécurité → Bibliothèques UDO**) recense, dans l'environnement choisi, toutes les bibliothèques qui contiennent l'une des trois tables et marque celles qui ont la structure de la 9.2. Nomasx-1 lit les mêmes tables avec son propre réglage (**JDE_UDO_SEC** et **JDE_UDO_OL** dans ses paramètres JD Edwards) : les mêmes bibliothèques s'y indiquent.
+
+---
+
 ## Accès \{#access\}
 
 Les rôles prédéfinis **Administrateur de la sécurité** et **Administrateur** donnent la page avec le droit de modification, ainsi que les écrans de **Maintenance de la sécurité** par lesquels passent les modifications (voir [Rôles prédéfinis](../overview.md#roles)).

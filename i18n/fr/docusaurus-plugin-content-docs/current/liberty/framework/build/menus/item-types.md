@@ -212,7 +212,7 @@ Un tableau de bord est une page de graphiques et de KPI déclarée dans `[dashbo
 ### Quand l'utiliser
 
 - Vues d'ensemble pour la direction (revenu par région, pipeline par étape).
-- Tableaux de bord opérationnels (statut des jobs, santé du système).
+- Tableaux de bord opérationnels (état des tâches, santé du système).
 - Tout ce qui est une mise en page de graphiques plutôt qu'un seul tableau.
 
 ### Exemple

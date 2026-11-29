@@ -11,7 +11,7 @@ L'écran **Sécurité des UDO** (**Applications → Droits → Sécurité des UD
 Les droits n'en retiennent que les lignes de consultation des pages composites et des pages E1 — les chemins d'accès décrits dans [Tâches](../../jobs.md). Le reste est collecté pour l'examen de la sécurité elle-même, et lu par [À corriger](../../security-analysis.md).
 
 :::info[Spécifique à JDE]
-Les lignes viennent de la table de sécurité des UDO de JD Edwards (F00950W), lue dans la bibliothèque indiquée en **JDE_UDO_SEC** dans les [paramètres JD Edwards](../../settings/global/jd-edwards.md). Sans bibliothèque renseignée, rien n'est collecté. L'écran [Bibliothèques UDO](../../settings/global/udo-libraries.md) indique la bibliothèque qui contient la table.
+Les lignes viennent de la table de sécurité des UDO de JD Edwards (F00950W), lue dans la bibliothèque indiquée par le champ **Bibliothèque de sécurité UDO** des [paramètres JD Edwards](../../settings/global/jd-edwards.md). Sans bibliothèque renseignée, rien n'est collecté. Avec Nomajde, son écran [Bibliothèques UDO](../../../nomajde/security-maintenance/udo-libraries.md) indique la bibliothèque qui contient la table.
 :::
 
 ---
@@ -158,4 +158,4 @@ Les **Filtres avancés** au-dessus de la grille la restreignent avant **Exécute
 
 - **Filtrer sur une catégorie** — `COMPOSITE` ou `QUERY` — pour examiner qui peut consulter ou publier quels objets.
 - **Regarder d'abord les lignes `*PUBLIC`** : elles ouvrent une catégorie ou un objet à tout le monde.
-- **Vérifier JDE_UDO_SEC quand la grille reste vide** après une collecte : l'écran [Bibliothèques UDO](../../settings/global/udo-libraries.md) donne la bibliothèque à renseigner.
+- **Vérifier le champ Bibliothèque de sécurité UDO quand la grille reste vide** après une collecte : l'écran [Bibliothèques UDO](../../../nomajde/security-maintenance/udo-libraries.md) de Nomajde donne la bibliothèque à renseigner, à défaut l'administrateur JD Edwards.

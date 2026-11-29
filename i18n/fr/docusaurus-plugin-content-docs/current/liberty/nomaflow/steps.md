@@ -21,7 +21,7 @@ Une **étape** est une unité de travail d'une tâche. Les étapes s'exécutent 
 | produit un fichier Excel ou PDF à partir d'une analyse enregistrée, d'un tableau de bord ou d'un rapport | **`report`** |
 | envoie un message, accompagné des fichiers de l'exécution | **`notify`** |
 
-Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types, exprimés en clair — *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer un autre traitement*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message* — et insère l'étape à cet endroit ; un clic sur la carte d'une étape ouvre ses champs à côté du flux. Les cartes et l'en-tête du formulaire présentent le type de la même façon. Chaque liste déroulante du formulaire d'une étape s'ouvre avec sa recherche prête : la saisie filtre aussitôt, et une liste de lignes *code — description* est triée sur le code, une description se retrouvant en la tapant.
+Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types, exprimés en clair — *Copier une table*, *Exécuter une requête*, *Exécuter une fonction*, *Lire un annuaire*, *Appeler une adresse*, *Lancer une autre tâche*, *Charger un fichier*, *Exporter vers un fichier*, *Produire un rapport*, *Envoyer un message* — et insère l'étape à cet endroit ; un clic sur la carte d'une étape ouvre ses champs à côté du flux. Les cartes et l'en-tête du formulaire présentent le type de la même façon. Chaque liste déroulante du formulaire d'une étape s'ouvre avec sa recherche prête : la saisie filtre aussitôt, et une liste de lignes *code — description* est triée sur le code, une description se retrouvant en la tapant.
 
 ---
 
@@ -126,7 +126,7 @@ Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types,
   <text x="399.0" y="420" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une fonction</text>
   <text x="399.0" y="439" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lire un annuaire</text>
   <text x="399.0" y="458" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Appeler une adresse</text>
-  <text x="399.0" y="477" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer un autre traitement</text>
+  <text x="399.0" y="477" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer une autre tâche</text>
   <text x="399.0" y="496" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Charger un fichier</text>
   <text x="399.0" y="515" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exporter vers un fichier</text>
   <text x="399.0" y="534" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produire un rapport</text>
@@ -155,9 +155,9 @@ Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types,
   <text x="598" y="267" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">LE FICHIER</text>
   <text x="598" y="283" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">D'OÙ VIENT LE FICHIER</text>
   <rect x="598" y="288" width="468" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="608" y="302.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Donné par la personne qui lance le job</text>
+  <text x="608" y="302.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Donné par la personne qui lance la tâche</text>
   <text x="1054" y="302.5" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="598" y="322" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">La fenêtre de lancement du job demande le fichier. Rien d'autre à régler ici.</text>
+  <text x="598" y="322" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">La fenêtre de lancement de la tâche demande le fichier. Rien d'autre à régler ici.</text>
   <text x="598" y="346.5" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">COMMENT LE LIRE</text>
   <text x="598" y="362.5" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">FEUILLE (EXCEL)</text>
   <rect x="598" y="367.5" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
@@ -296,7 +296,7 @@ Dans l'éditeur de tâche, le **+** d'une liaison du flux propose les dix types,
 | `type` | — | L'un des dix types. |
 | **Exécutée par défaut** — `enabled` | `true` | Décochée, l'étape est ignorée (enregistrée comme *skipped: disabled*), sauf si la personne qui lance la tâche la coche dans la fenêtre **Exécuter avec des paramètres**. |
 | **Arrêtée après (secondes)** — `timeout_seconds` | `3600` | L'étape est annulée passé ce délai. Vide : une heure. |
-| **Environnement** — `pool` | celui du connecteur | L'environnement (base ou serveur) sur lequel l'étape travaille, quand son connecteur en a plusieurs — voir [Connecteurs multi-pools](../framework/connectors.md#multi-pool). |
+| **Environnement** — `pool` | celui du connecteur | L'environnement (base ou serveur) sur lequel l'étape travaille, quand son connecteur en a plusieurs — voir [Connecteurs multi-pools](../framework/connectors.md#multi-pool). Laissé vide — sur une étape *Exécuter une fonction*, *Produire un rapport*, *Exécuter une requête* ou *Copier une table* : l'environnement de l'exécution — l'**Environnement** de la planification ou de la tâche, sinon le pool choisi sur la page d'où la tâche est lancée —, si le connecteur en dispose ; sinon la base principale du connecteur — voir [Créer une tâche](./jobs/create.md#environment). |
 | `continue_on_failure` | `false` | `true` : quand l'étape échoue (après ses tentatives), les suivantes s'exécutent quand même et l'exécution finit en échec en la nommant — pour une tâche qui enchaîne des traitements indépendants. Une case à cocher dans l'éditeur d'étape ; pour toutes les étapes d'une tâche, `[jobs.step_defaults]`. |
 
 **Exécutée par défaut**, **Arrêtée après (secondes)** et **Environnement** se trouvent sous **Autres réglages** dans le formulaire de l'étape, replié tant qu'aucun n'est renseigné. **Environnement** propose les environnements du connecteur de l'étape, ou tous ceux de l'installation pour une étape qui ne désigne pas de connecteur ; *celui du connecteur* laisse le choix au connecteur. Une étape *Copier une table* désigne plutôt un environnement de chaque côté (voir [plus bas](#sql-copy)) ; une étape *Lire un annuaire* a son pool d'annuaire.
@@ -316,7 +316,7 @@ Lance une **requête nommée** d'un connecteur SQL — une requête définie sur
 | `connector` | oui | Le connecteur SQL. |
 | `query` | oui | Le nom de la requête, pas du texte SQL. |
 | `params` | non | Les valeurs liées aux paramètres de la requête. |
-| `pool` | non | **Environnement**, sous **Autres réglages** : un autre pool de l'ensemble du connecteur — voir [Connecteurs multi-pools](../framework/connectors.md#multi-pool). |
+| `pool` | non | **Environnement**, sous **Autres réglages** : un autre pool de l'ensemble du connecteur — voir [Connecteurs multi-pools](../framework/connectors.md#multi-pool). Vide : l'environnement dans lequel la tâche s'exécute, si le connecteur en dispose, sinon sa base principale. |
 
 Enregistre le nombre de lignes renvoyées ou modifiées. Pour rafraîchir une vue matérialisée, appeler une procédure ou purger une table, écrire l'instruction comme une requête du connecteur, puis l'appeler ici.
 
@@ -328,7 +328,7 @@ Transfère les lignes d'une table source vers une table cible, éventuellement s
 
 | Champ | Défaut | Remarques |
 |---|---|---|
-| `source` = `{connector, schema, table}` | — | Requis. **Schéma** et **Table** se choisissent dans la base du connecteur — les tables et vues du schéma, chacune avec son nombre de colonnes ; un nom peut toujours être saisi (une table pas encore créée, une base illisible). **Environnement** (`pool`) apparaît quand le connecteur en a plusieurs. |
+| `source` = `{connector, schema, table}` | — | Requis. **Schéma** et **Table** se choisissent dans la base du connecteur — les tables et vues du schéma, chacune avec son nombre de colonnes ; un nom peut toujours être saisi (une table pas encore créée, une base illisible). **Environnement** (`pool`) apparaît quand le connecteur en a plusieurs ; vide, ce côté suit l'environnement dans lequel la tâche s'exécute, si son connecteur en dispose, sinon sa base principale. Le schéma peut s'écrire sous le nom que lui donne le pool — `#SCHEMA.CTL#`, `#SCHEMA.DTA#` — : c'est alors le nom de schéma de la base lue, et la même étape copie depuis la production comme depuis le test ; un nom que le pool ne définit pas fait échouer l'étape — voir [Jetons de schéma et de DB link](../framework/connectors.md#schema-and-db-link-tokens). |
 | `target` = `{connector, schema, table}` | — | Requis. Idem. |
 | `mode` | `overwrite` | *Tout remplacer* (`overwrite`) : les lignes sont écrites dans une table de travail `<table>__new`, qui remplace ensuite la cible en une transaction — la cible n'est jamais vide pendant la copie. *Ajouter à l'existant* (`append`) : les lignes s'ajoutent à la cible telle quelle. |
 | `type_coercion` | `jde` | *Types JD Edwards (dates, montants)* (`jde`) applique les règles JD Edwards (décimales implicites, dates juliennes, codes complétés d'espaces) ; *Tels quels* (`none`) copie les valeurs sans les modifier. |
@@ -352,7 +352,7 @@ Le formulaire de l'étape pose cinq questions, dans l'ordre où on se les pose �
 
 | Choix | Champs | Remarques |
 |---|---|---|
-| *Donné par la personne qui lance le job* | — | La fenêtre de lancement demande le fichier : **Exécuter avec des paramètres** affiche un sélecteur de fichier pour chaque étape de ce type, de même que la page de la tâche ouverte [depuis le menu d'une application](./jobs/run-from-menu.md). Rien d'autre à régler. |
+| *Donné par la personne qui lance la tâche* | — | La fenêtre de lancement demande le fichier : **Exécuter avec des paramètres** affiche un sélecteur de fichier pour chaque étape de ce type, de même que la page de la tâche ouverte [depuis le menu d'une application](./jobs/run-from-menu.md). Rien d'autre à régler. |
 | *Un fichier sur le serveur* | **Fichier sur le serveur** (`path`) | Son chemin complet, qui peut contenir `${params.x}` (une valeur donnée au lancement), `${run.id}` et `${job.id}` : `/data/in/sales-${params.period}.xlsx`. |
 | *Un dossier surveillé* | **Dossier** (`watch_dir`), **Fichiers à prendre** (`watch_pattern`, `*` par défaut) | Chaque fichier correspondant est chargé dans l'ordre des noms, chacun dans sa propre transaction, puis déplacé dans son sous-dossier `done/` ou `failed/` sous un nom horodaté. Un fichier en échec arrête l'exécution ; les fichiers suivants restent dans le dossier. Un dossier vide n'est pas une erreur. |
 
@@ -511,8 +511,9 @@ Une page qui lit beaucoup s'ouvre aussitôt sur la [réponse conservée](../fram
 | `function` | La fonction de la page, `module:j_fonction` (`sales.review:j_review`). |
 | Les paramètres de la fonction | Les mêmes valeurs que celles envoyées par la page : une réponse est conservée par jeu de paramètres. Seuls les paramètres que déclare la fonction lui sont transmis — dont les paramètres partagés de la tâche (un `apps_id` pour une tâche exécutée une fois par application). |
 | `langs` | `en,fr` conserve une réponse par langue, transmise à la fonction dans `lang` — pour une fonction qui le déclare. |
+| `every_pool_of` | Un connecteur qui s'exécute sur plusieurs bases, une par environnement (`jdedwards`) : une réponse est conservée pour **chacune** de ses bases, si bien que la page s'ouvre aussitôt quel que soit l'environnement choisi. Un environnement illisible est signalé dans le détail de l'exécution (`not_kept`) et les autres sont conservés ; l'étape n'échoue que si aucun n'a pu être lu. Une exécution qui a son propre environnement — celui de la tâche ou de l'étape — ne conserve que celui-là. |
 
-L'étape exécute la fonction et conserve sa réponse — calculée sans périmètre de données, elle va aux utilisateurs qui n'en ont pas. Le détail de l'exécution indique chaque réponse conservée, ses paramètres et la durée du calcul. Une fonction qui ne renvoie pas un objet fait échouer l'étape.
+L'étape exécute la fonction et conserve sa réponse — calculée sans périmètre de données, elle va aux utilisateurs qui n'en ont pas. La réponse est conservée pour l'environnement de l'exécution — celui de l'étape, sinon celui de la tâche, sinon la base principale —, telle que la demande une page ouverte sur cet environnement. Le détail de l'exécution indique chaque réponse conservée, ses paramètres, son environnement et la durée du calcul. Une fonction qui ne renvoie pas un objet fait échouer l'étape.
 
 ```toml
 [[jobs.steps]]
@@ -520,6 +521,12 @@ name = "keep-review"
 type = "python"
 callable = "liberty.kept:j_keep"
 op_kwargs = { function = "sales.review:j_review", langs = "en,fr" }
+
+[[jobs.steps]]
+name = "keep-platform"
+type = "python"
+callable = "liberty.kept:j_keep"
+op_kwargs = { function = "erp.platform:j_overview", every_pool_of = "erp" }
 ```
 
 ---

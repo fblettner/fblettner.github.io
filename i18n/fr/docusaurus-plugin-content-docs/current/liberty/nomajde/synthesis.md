@@ -185,7 +185,7 @@ Tels que Server Manager les mesure : le **processeur** et la **mémoire** utilis
 
 Un petit graphique par chiffre conservé par les relevés — utilisateurs en ligne, sessions, réponse des fonctions métier, délais dépassés, requêtes en attente, processeur et mémoire du serveur d'entreprise, kernels, mémoire Java, succès du cache ; sessions, charge, succès du cache, sessions bloquées et taille de la base ; traitements batch du jour, en erreur et en attente, processus zombies, instances en marche — avec sa valeur **la plus basse** et **la plus haute**. L'en-tête indique le nombre de relevés conservés et la période couverte.
 
-Les relevés sont écrits par la tâche **Relevé de la plateforme** (toutes les heures telle que livrée, inactive tant qu'elle n'est pas activée) : une ligne par chiffre dans la base de Nomajde, conservée 400 jours par défaut. Sans relevé, le bloc le signale ; une évolution en demande au moins deux. **Ouvrir le job** ouvre la tâche (voir [Tâches](./jobs.md)).
+Les relevés sont écrits par la tâche **Relevé de la plateforme** (toutes les heures telle que livrée, inactive tant qu'elle n'est pas activée) : une ligne par chiffre dans la base de Nomajde, conservée 400 jours par défaut, pour l'environnement JD Edwards de la tâche — les graphiques affichent ceux de l'[environnement choisi](./overview.md#environment). Sans relevé, le bloc le signale ; une évolution en demande au moins deux. **Ouvrir le job** ouvre la tâche (voir [Tâches](./jobs.md)).
 
 ---
 

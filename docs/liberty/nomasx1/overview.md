@@ -468,7 +468,7 @@ The menu opens on the overview and the **Reviews** — what is read to judge the
 | **Database** | Oracle properties (edition, packs, options, partitions), Audit Trail (Oracle archive log changes), Audit Lookup (row-level before / after). |
 | **Licences** | CSI contracts, JD Edwards licence picture, Oracle licence requirements, Subscribed licences; the Licensing review under Reviews. |
 | **Jobs** | [Collect the security and SoD data or the licences, produce the two audit reports](./jobs.md), for one or several applications, with a live log. |
-| **Settings** | Source-system definitions (applications, JDE schemas and [UDO libraries](./settings/global/udo-libraries.md), Oracle catalogues), LDAP department mapping, SoD configuration (processes, activities, risks, objects, matrix), pricing catalogue, security and AD flags. |
+| **Settings** | Source-system definitions (applications, JDE schemas, Oracle catalogues), LDAP department mapping, SoD configuration (processes, activities, risks, objects, matrix), pricing catalogue, security and AD flags. |
 
 ### Licensed on its own \{#licence\}
 
@@ -502,6 +502,6 @@ Nomasx-1 ships four predefined roles:
 
 Each role names menu folders, so it follows them when a version adds screens to a folder. A person may hold several — a security officer who is also the licence manager: the rights add up.
 
-Add them one at a time under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined)), or all four at once with the [`nomasx1-roles`](../nomaflow/bundled-jobs.md#nomasx1-roles) job, which also gives the administrator every `nomasx1-*` job. Run again, the job puts the shipped rights back on a role changed in Access; users are not touched.
+Add them one at a time under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined)).
 
 A typical deployment keeps the auditors apart from the administrators: the person who configures the analysis is not the one who reviews its findings. See [Jobs](./jobs.md#access).

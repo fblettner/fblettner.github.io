@@ -103,6 +103,8 @@ These sizes are what the [Capacity](../synthesis.md#capacity) and [Improvements]
 
 ## The grid \{#grid\}
 
+The sizes are kept per JD Edwards: with several behind the connector, the grid shows those of the [environment picked](../overview.md#environment), and two environments may each have a server of the same name.
+
 | Column | Content |
 |---|---|
 | **Server** | The machine's name. It is matched with the names the [Architecture](./architecture.md) reading finds without the case, the DNS domain or a port: `JDEENT01.example.com`, `jdeent01` and `jdeent01:6017` are one machine. |

@@ -164,7 +164,7 @@ Le bouton **···** en début de ligne, ou un clic droit sur la ligne, ouvre so
 
 | Action | Vers où |
 |---|---|
-| **OUT - Utilisateurs** | *Licences - Traçabilité des objets - Utilisateurs / Rôles*, filtré sur l'application de la ligne : une ligne par utilisateur et date d'utilisation, avec le rôle et l'environnement de connexion — les plus récentes d'abord. |
+| **OUT - Utilisateurs** | [OUT — Utilisateurs / Rôles](./users-roles.md), filtré sur l'application et le composant de la ligne : les seuls utilisateurs de ce module, tels que les présente l'entrée de menu **OUT - Utilisateurs**. |
 | **OUT - Détails** | [OUT — Détails](./details.md), filtré sur l'application et le composant de la ligne : une ligne par utilisateur, objet et version, avec la dernière utilisation. |
 | **OUT - Objets** | [OUT — Objets](./objects.md), filtré sur l'application et le composant de la ligne : les objets du composant réellement exécutés. |
 

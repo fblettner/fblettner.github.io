@@ -76,7 +76,7 @@ Une première tâche : rafraîchir chaque nuit une table de synthèse, puis la l
   <text x="335.0" y="275" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exécuter une fonction</text>
   <text x="335.0" y="294" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lire un annuaire</text>
   <text x="335.0" y="313" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Appeler une adresse</text>
-  <text x="335.0" y="332" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer un autre traitement</text>
+  <text x="335.0" y="332" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Lancer une autre tâche</text>
   <text x="335.0" y="351" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Charger un fichier</text>
   <text x="335.0" y="370" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exporter vers un fichier</text>
   <text x="335.0" y="389" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Produire un rapport</text>
@@ -104,7 +104,7 @@ Une première tâche : rafraîchir chaque nuit une table de synthèse, puis la l
   <text x="738" y="319" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PARAMÈTRES</text>
   <rect x="738" y="325" width="126" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="801.0" y="338.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un paramètre</text>
-  <text x="738" y="371" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Un clic sur Début ramène les réglages de la tâche : identifiant, planning, Activée.</text>
+  <text x="738" y="371" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Un clic sur Début ramène les réglages de la tâche : identifiant, nom, planifications.</text>
   <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Début</text>
   <text x="30" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les réglages de la tâche</text>
@@ -138,11 +138,11 @@ Une première tâche : rafraîchir chaque nuit une table de synthèse, puis la l
 
 ## 1 — Ouvrir la page des Tâches \{#open\}
 
-Ouvrir **Exploitation → Tâches** dans le menu Nomaflow (adresse `/nomaflow`). Chaque tâche occupe une ligne, groupée par application ; la barre d'outils propose **Nouvelle tâche**, **Planning** et **Recharger**. Voir [Page des Tâches](./jobs/catalog.md).
+Ouvrir **Exploitation → Tâches** dans le menu Nomaflow (adresse `/nomaflow`). Chaque tâche occupe une ligne, rangée par application puis par catégorie ; la barre d'outils propose **Nouvelle tâche**, **Planning** et **Recharger**. Voir [Page des Tâches](./jobs/catalog.md).
 
 ## 2 — Créer la tâche \{#create\}
 
-**Nouvelle tâche** ouvre l'éditeur sur un flux vide — **Début**, **Fin** — avec les réglages de la **Tâche** à côté : **Identifiant** `daily-summary`, une **Description**, l'étiquette `reporting`, **Activée**.
+**Nouvelle tâche** ouvre l'éditeur sur un flux vide — **Début**, **Fin** — avec les réglages de la **Tâche** à côté : **Identifiant** `daily-summary`, **Nom** *Synthèse du jour*, **Catégorie** *Rapports*, une **Description**, l'étiquette `reporting`.
 
 ## 3 — Ajouter une étape \{#step\}
 
@@ -150,7 +150,7 @@ Cliquer sur le **+** de la liaison entre **Début** et **Fin**, puis sur *Exécu
 
 ## 4 — Définir la planification \{#schedule\}
 
-Un clic sur **Début** ramène aux réglages de la tâche : sous **Planification (cron)**, choisir *Certains jours, à heure fixe*, `à` 02:00 et aucun jour — *chaque jour à 02:00*, enregistré sous la forme `0 2 * * *` ; **Fuseau horaire** `Europe/Paris`. **Prochaines exécutions** liste les cinq prochaines nuits — les vérifier. Puis **Enregistrer** en haut : la tâche est écrite, et la page des Tâches s'ouvre avec la tâche et sa planification.
+Un clic sur **Début** ramène aux réglages de la tâche, puis **Ajouter une planification** dans la section **Planifications** : la fenêtre [Planifier une tâche](./jobs/schedules.md#schedule-a-job) s'ouvre, au nom de la tâche. Sous **Planification (cron)**, choisir *Certains jours, à heure fixe*, `à` 02:00 et aucun jour — *chaque jour à 02:00*, enregistré sous la forme `0 2 * * *` ; **Fuseau horaire** `Europe/Paris`, **Active** cochée. **Prochaines exécutions** liste les cinq prochaines nuits — les vérifier, puis **Appliquer**. Enfin **Enregistrer** en haut : la tâche est écrite avec sa planification, et la page des Tâches s'ouvre avec la tâche et *chaque jour à 02:00* sur sa ligne.
 
 ## 5 — La lancer à la main \{#run\}
 
@@ -158,12 +158,12 @@ Sur la ligne de la tâche, **Exécuter** (▶). La ligne affiche l'état de l'ex
 
 ## 6 — Être prévenu en cas d'échec \{#notify\}
 
-Dans **Liberty Next → Logique → Notifications**, ajouter une règle : déclencheur *A job event*, tâche `daily-summary`, événements `failure` et `missed`, canal `email`, destinataire `role:ops`. Voir [Notifications](./notifications.md).
+Dans **Liberty Next → Logique → Notifications**, ajouter une règle : déclencheur *Un événement de tâche*, tâche `daily-summary`, événements `failure` et `missed`, canal `email`, destinataire `role:ops`. Voir [Notifications](./notifications.md).
 
 ---
 
 ## Et ensuite \{#next\}
 
 - D'autres types d'étapes — charger des fichiers, copier des tables, appeler une API : [Étapes](./steps.md).
-- Lancer la même tâche avec d'autres paramètres selon plusieurs planifications : [Préréglages planifiables](./jobs/schedules.md#schedulable-presets).
+- Lancer la même tâche selon plusieurs planifications, avec d'autres paramètres ou sur un autre environnement : [Préréglages et planifications](./jobs/schedules.md#presets).
 - Des modèles prêts à adapter : [Recettes](./workflows/scheduled-sync.md).

@@ -38,7 +38,7 @@ The command:
 
 To install the apps together with the stack: `./liberty install full --apps ./liberty_apps-….whl`.
 
-On a Python install, the same steps are three commands — see [Python server](./python-server.md#apps).
+On a Python install, the same steps are a few commands — see [Python server](./python-server.md#apps).
 
 | Option | Effect |
 |---|---|
@@ -72,7 +72,7 @@ A new wheel brings new screens, menu items, dictionary entries, queries and dash
 | The **Server** an API connector names | Always yours, like the pools. |
 | `theme.toml` | Always yours. |
 
-**The Nomaflow jobs** are merged job by job. The product's part of a delivered job — its steps, description, tags, the parameters it offers — is refreshed; what you set on it is kept: enabled or not, schedule, timezone, presets, alerts, retry, log level, timeout and the values of its parameters. Your own jobs stay. A delivered job whose steps you changed is kept as it is and listed at the end; a job marked `override = true` in `jobs.toml` is always kept as saved.
+**The Nomaflow jobs** are merged job by job. The product's part of a delivered job — its steps, description, tags, the parameters it offers — is refreshed; what you set on it is kept: its schedules, timezone, presets, alerts, retry, log level, timeout and the values of its parameters. Your own jobs stay. A delivered job whose steps you changed is kept as it is and listed at the end; a job marked `override = true` in `jobs.toml` is always kept as saved.
 
 What was delivered is recorded under `config/.bundled/`, so the next upgrade knows "never changed" from "changed". The entities kept because they were changed locally are listed at the end of the run: mark them `override = true` to keep them for good, or install again with `--force-config` to take the vendor version.
 
@@ -107,7 +107,7 @@ The apps upgrade together with the framework with `./liberty upgrade --apps <whe
 
 ## A second Nomasx-1 side by side \{#second-instance\}
 
-To analyse two source systems separately on one server, the `nomasx1-init-db` job clones the Nomasx-1 configuration under a new name (`nomasx1-clone` by default) and creates the Nomasx-1 schema on that cloned application's database. See [Bundled jobs → nomasx1-init-db](../nomaflow/bundled-jobs.md#nomasx1-init-db).
+One Nomasx-1 analyses several source systems: each one is a line of **Settings → Global → Applications** (see [Applications](../nomasx1/settings/global/applications.md)), and its collections are run per application. A source system reached through several databases (production, test) is one connector with [several databases](../framework/connectors.md#multi-pool), picked under the application list.
 
 ---
 

@@ -141,7 +141,7 @@ keywords: [Nomajde, JD Edwards, supervision, Server Manager, contrôle de santé
 
 ## La grille \{#grid\}
 
-La grille, en consultation seule, liste toutes les vérifications conservées, de la plus récente à la plus ancienne. Elle s'ouvre sur celles des 7 derniers jours : la période sur **Vérifié le**, dans les filtres avancés, élargit ou restreint cette fenêtre (*Toutes les dates* affiche l'ensemble des vérifications conservées, voir `keep_days` dans [Paramètres](#parameters)).
+La grille, en consultation seule, liste toutes les vérifications conservées pour l'[environnement choisi](../overview.md#environment), de la plus récente à la plus ancienne. Elle s'ouvre sur celles des 7 derniers jours : la période sur **Vérifié le**, dans les filtres avancés, élargit ou restreint cette fenêtre (*Toutes les dates* affiche l'ensemble des vérifications conservées, voir `keep_days` dans [Paramètres](#parameters)).
 
 | Colonne | Contenu |
 |---|---|
@@ -176,7 +176,7 @@ La tâche `nomajde-jde-health` vérifie les serveurs au travers de l'API REST de
 
 1. Dans **Liberty Next → Administrer → Pools**, ouvrir le pool `jde_server_manager` et renseigner l'adresse de Server Manager avec son compte (`jde_admin`) et le mot de passe — voir [la connexion à Server Manager](./server-manager.md#connection).
 2. Dans **Nomaflow → Tâches**, ajuster au besoin les paramètres de `nomajde-jde-health`, puis l'activer.
-3. **Tâches → Vérifier les serveurs JDE**, dans le menu Nomajde, lance la vérification immédiatement, sans attendre la planification.
+3. **Tâches → Contrôler les serveurs JDE**, dans le menu Nomajde, lance la vérification immédiatement, sans attendre la planification.
 
 Chaque exécution demande à Server Manager la liste des instances et lance son contrôle de santé sur chaque instance démarrée. L'exécution **échoue** — et déclenche les alertes de la tâche — dès qu'une instance n'a pas réussi ses contrôles ; les lignes sont enregistrées auparavant, si bien que la grille affiche l'échec.
 
@@ -196,6 +196,6 @@ Détail de la tâche : [`nomajde-jde-health`](../../nomaflow/bundled-jobs.md#nom
 ## Voir aussi
 
 - [Server Manager](./server-manager.md) — les écrans en direct : instances, utilisateurs connectés, processus, mémoire Java.
-- [Tâches](../jobs.md) — les tâches Nomajde, dont *Vérifier les serveurs JDE*.
+- [Tâches](../jobs.md) — les tâches Nomajde, dont *Contrôler les serveurs JDE*.
 - [Notifications](../../nomaflow/notifications.md) — pour être alerté d'un échec de la vérification.
 - [Vue d'ensemble — le point d'entrée](../home.md).

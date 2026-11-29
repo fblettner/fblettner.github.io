@@ -47,7 +47,7 @@ Les étapes SQL, HTTP, de chargement de fichier et les fonctions Python `async` 
 
 | Vérification | Correction |
 |---|---|
-| La ligne de la tâche affiche **désactivée** ou **Manuelle** | Activer la tâche, ou lui donner une planification. |
+| La ligne de la tâche affiche son horaire barré, ou *Lancée à la main seulement* | Cocher **Active** sur la planification, ou en ajouter une — voir [Planifier une tâche](../jobs/schedules.md#schedule-a-job). |
 | Le jour est faux | Le planificateur numérote les jours de la semaine à partir de 0 = lundi. Écrire `mon-fri`, pas `1-5` — voir [Planifications](../jobs/schedules.md#cron). |
 | L'aperçu **Prochaines exécutions** n'est pas celui attendu | Corriger le cron ou le fuseau horaire. |
 | Le serveur était arrêté à ce moment-là | L'exécution est enregistrée **MISSED** ; la lancer à la main. |

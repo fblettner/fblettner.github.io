@@ -8,7 +8,7 @@ keywords: [Nomajde, JD Edwards, Server Manager, supervision, instances, utilisat
 
 **Supervision → Server Manager** affiche ce que connaît la console Server Manager de JD Edwards, dans sept grilles de Nomajde : les instances et leur état, les utilisateurs connectés, la charge des serveurs d'entreprise et de leurs processus, les appels et les erreurs des fonctions métier, la mémoire Java des serveurs web et AIS, les caches JDBj des serveurs HTML. Le menu d'une ligne démarre, arrête ou redémarre une instance, ou vide un cache. Les écrans interrogent la console **en direct** à chaque ouverture ou actualisation ; rien n'est stocké dans Nomajde.
 
-Pour la santé des serveurs dans le temps — contrôles toutes les cinq minutes, disponibilité, alertes —, voir [Contrôle de santé JDE](./jde-servers.md) ; pour surveiller les instances et redémarrer celle qui échoue, voir la tâche *Surveillance des instances* dans [Tâches](../jobs.md).
+Pour la santé des serveurs dans le temps — contrôles toutes les cinq minutes, disponibilité, alertes —, voir [Contrôle de santé JDE](./jde-servers.md) ; pour surveiller les instances et redémarrer celle qui échoue, voir la tâche *Surveiller les instances* dans [Tâches](../jobs.md).
 
 ---
 
@@ -264,7 +264,7 @@ L'écran **Instances** (*Instances JDE*) propose trois actions dans le menu de c
 
 Tout passe par l'API REST de Server Manager : rien n'est installé sur les serveurs JD Edwards.
 
-La tâche **Surveillance des instances** interroge chaque serveur d'entreprise, HTML et AIS sur son état et sur les contrôles de santé de la console, conserve ce qui ne va pas et déclenche une alerte ; elle peut aussi redémarrer une instance dont les contrôles échouent, dans certaines limites. Elle est décrite dans [Tâches](../jobs.md).
+La tâche **Surveiller les instances** interroge chaque serveur d'entreprise, HTML et AIS sur son état et sur les contrôles de santé de la console, conserve ce qui ne va pas et déclenche une alerte ; elle peut aussi redémarrer une instance dont les contrôles échouent, dans certaines limites. Elle est décrite dans [Tâches](../jobs.md).
 
 ---
 

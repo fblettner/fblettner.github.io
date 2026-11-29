@@ -203,6 +203,8 @@ Column visibility can also be overridden manually from the *Columns* button on t
 
 The **UDO Security** screen (**Security Maintenance → UDO Security**) holds the security lines of the user defined objects (`F00950W`) on a grid like this one, with the same export, bulk edit and load from a file. Its **Product Code** field reads its own list: **All Product Codes** (`*ALL`) first, then the product codes. A UDO line that is not tied to a product holds `*ALL` — the form's default, and most of the lines JD Edwards writes — so such a line is shown by its name and is imported from a file like any other.
 
+On a JD Edwards whose F00950W is not in the system library, the [UDO libraries](./udo-libraries.md) screen gives the library that holds it — see [UDO tables in another library](../security-management/overview.md#udo-libraries).
+
 The menu-filtering lines have their own grid, [Menu Filtering](./menu-filtering.md).
 
 ---

@@ -1,7 +1,7 @@
 ---
 title: Create a job
-description: "The Nomaflow job editor, a tab per job: the Job section (id, schedule said in words, timezone, tags, the applications it belongs to, timeout, what the run log holds, enabled, position in the installation, keep on upgrade), presets edited in place with their schedules, the retry policy, alerts, shared parameters, what the user may set when starting the job, the step pipeline — and how unsaved changes are kept."
-keywords: [Nomaflow, create job, job editor, schedule, timezone, timeout, log level, checks before saving, install_step, override, presets, retry policy, alerts, shared params, user parameters, user_params, for_each, unsaved changes, steps, jobs.toml, Liberty Next]
+description: "The Nomaflow job editor, a tab per job: the Job section (id, name and its translations, category, timezone, tags, the applications it belongs to, environment, timeout, what the run log holds, position in the installation, keep on upgrade), the job's named schedules, presets folded to one line and edited in place, the retry policy, alerts, shared parameters, what the user may set when starting the job, the step pipeline — and how unsaved changes are kept."
+keywords: [Nomaflow, create job, job editor, job name, category, environment, schedules, timezone, timeout, log level, checks before saving, install_step, override, presets, retry policy, alerts, shared params, user parameters, user_params, for_each, unsaved changes, steps, jobs.toml, Liberty Next]
 ---
 
 # Create a job
@@ -16,7 +16,7 @@ Only the jobs that changed are rewritten: the other jobs of `jobs.toml` keep the
 
 ## At a glance
 
-<svg viewBox="0 0 1320 728" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1320 788" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="nfed-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="nfed-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -24,206 +24,160 @@ Only the jobs that changed are rewritten: the other jobs of `jobs.toml` keep the
     <marker id="nfed-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="880" height="688" rx="14" fill="url(#nfed-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="880" height="744" rx="14" fill="url(#nfed-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#4a9eff" fontSize="13" fontFamily="system-ui, sans-serif">⛓</text>
-  <text x="262" y="44" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Job · sales-load</text>
+  <text x="262" y="44" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Job · nomasx1-collect-all</text>
   <text x="262" y="60" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Job-level settings + the step pipeline</text>
   <line x1="220" y1="74" x2="1100" y2="74" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="240" y="86" width="100" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="290.0" y="100.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Back to jobs</text>
-  <text x="1008" y="101" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">unsaved changes</text>
-  <rect x="1018" y="86" width="62" height="22" rx="5" fill="url(#nfed-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="1049.0" y="100.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
-  <rect x="240" y="122" width="400" height="566" rx="10" fill="#0b1020" stroke="#1f2937" strokeWidth="1"/>
-  <line x1="254" y1="140" x2="632" y2="140" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="162" x2="632" y2="162" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="184" x2="632" y2="184" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="206" x2="632" y2="206" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="228" x2="632" y2="228" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="250" x2="632" y2="250" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="272" x2="632" y2="272" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="294" x2="632" y2="294" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="316" x2="632" y2="316" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="338" x2="632" y2="338" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="360" x2="632" y2="360" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="382" x2="632" y2="382" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="404" x2="632" y2="404" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="426" x2="632" y2="426" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="448" x2="632" y2="448" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="470" x2="632" y2="470" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="492" x2="632" y2="492" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="514" x2="632" y2="514" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="536" x2="632" y2="536" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="558" x2="632" y2="558" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="580" x2="632" y2="580" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="602" x2="632" y2="602" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="624" x2="632" y2="624" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="646" x2="632" y2="646" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <line x1="254" y1="668" x2="632" y2="668" stroke="#263247" strokeWidth="1.6" strokeDasharray="1.6 20.4"/>
-  <rect x="544" y="132" width="84" height="22" rx="6" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="556" y="147" fill="#94a3b8" fontSize="11" fontFamily="system-ui, sans-serif">−</text>
-  <text x="586" y="147" fill="#cbd5e1" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace">100%</text>
-  <text x="614" y="147" fill="#94a3b8" fontSize="11" fontFamily="system-ui, sans-serif">+</text>
-  <rect x="256" y="180" width="72" height="26" rx="13" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1.4"/>
-  <text x="270" y="197" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">▶</text>
-  <text x="284" y="197" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Start</text>
-  <line x1="330" y1="193" x2="356" y2="193" stroke="#334155" strokeWidth="2"/>
-  <path d="M354,189 L360,193 L354,197 Z" fill="#334155"/>
-  <circle cx="343.0" cy="193" r="8" fill="#111827" stroke="#475569" strokeWidth="1"/>
-  <text x="343.0" y="196.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+</text>
-  <g>
-  <rect x="362" y="169" width="150" height="48" rx="9" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="372" y="183" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LOAD A FILE</text>
-  <text x="372" y="197" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">load-sales</text>
-  <text x="372" y="210" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">→ sales.fact_sales</text>
-  </g>
-  <line x1="256" y1="271" x2="282" y2="271" stroke="#334155" strokeWidth="2"/>
-  <path d="M280,267 L286,271 L280,275 Z" fill="#334155"/>
-  <circle cx="269.0" cy="271" r="8" fill="#111827" stroke="#475569" strokeWidth="1"/>
-  <text x="269.0" y="274.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+</text>
-  <g>
-  <rect x="288" y="247" width="150" height="48" rx="9" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="298" y="261" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RUN A QUERY</text>
-  <text x="298" y="275" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">refresh-totals</text>
-  <text x="298" y="288" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">sales.totals_refresh</text>
-  </g>
-  <line x1="256" y1="349" x2="282" y2="349" stroke="#334155" strokeWidth="2"/>
-  <path d="M280,345 L286,349 L280,353 Z" fill="#334155"/>
-  <circle cx="269.0" cy="349" r="8" fill="#111827" stroke="#475569" strokeWidth="1"/>
-  <text x="269.0" y="352.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+</text>
-  <g>
-  <rect x="288" y="325" width="150" height="48" rx="9" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="298" y="339" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEND A MESSAGE</text>
-  <text x="298" y="353" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">send</text>
-  <text x="298" y="366" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">role:management · Sal…</text>
-  </g>
-  <line x1="440" y1="349" x2="466" y2="349" stroke="#334155" strokeWidth="2"/>
-  <path d="M464,345 L470,349 L464,353 Z" fill="#334155"/>
-  <circle cx="453.0" cy="349" r="8" fill="#111827" stroke="#475569" strokeWidth="1"/>
-  <text x="453.0" y="352.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+</text>
-  <rect x="472" y="336" width="60" height="26" rx="13" fill="rgba(50,215,75,0.10)" stroke="#334155" strokeWidth="1"/>
-  <text x="486" y="353" fill="#4ade80" fontSize="9.5" fontFamily="system-ui, sans-serif">⚑</text>
-  <text x="500" y="353" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">End</text>
-  <rect x="654" y="122" width="426" height="566" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="668" y="144" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">⛓  Job</text>
-  <text x="668" y="164" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ID</text>
-  <rect x="668" y="169" width="193" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="678" y="183.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">sales-load</text>
-  <text x="873" y="175" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">The id is fixed once a job exists — it keys</text>
-  <text x="873" y="185.5" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">the run history.</text>
-  <text x="668" y="211" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
-  <rect x="668" y="216" width="398" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="678" y="230.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Monthly sales files into the facts table</text>
-  <text x="668" y="254" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Schedule (cron)</text>
-  <text x="668" y="260" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif"></text>
-  <rect x="668" y="265" width="196" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="678" y="279.5" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">On chosen days, at a set time</text>
-  <text x="852" y="279.5" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="872" y="283" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">at</text>
-  <rect x="886" y="265" width="70" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="896" y="279.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">02:00</text>
-  <text x="946" y="280" fill="#64748b" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">◷</text>
-  <rect x="668" y="294" width="40" height="18" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="688.0" y="306.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Monday</text>
-  <rect x="712" y="294" width="45" height="18" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="734.5" y="306.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Tuesday</text>
-  <rect x="761" y="294" width="54" height="18" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="788.0" y="306.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Wednesday</text>
-  <rect x="819" y="294" width="49" height="18" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="843.5" y="306.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Thursday</text>
-  <rect x="872" y="294" width="40" height="18" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="892.0" y="306.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Friday</text>
-  <rect x="916" y="294" width="49" height="18" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="940.5" y="306.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Saturday</text>
-  <rect x="969" y="294" width="40" height="18" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="989.0" y="306.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Sunday</text>
-  <text x="668" y="326" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">No day picked: every day.</text>
-  <text x="1066" y="326" fill="#94a3b8" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">every day at 02:00</text>
-  <text x="668" y="342" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">Next runs · 11/23/2026, 2:00:00 AM · 11/24/2026, 2:00:00 AM …</text>
-  <text x="668" y="358" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TIMEZONE</text>
-  <rect x="668" y="363" width="193" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="678" y="377.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Europe/Paris</text>
-  <text x="849" y="377.5" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="873" y="358" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TAGS</text>
-  <rect x="873" y="363" width="193" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="883" y="377.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <rect x="879" y="366" width="50" height="16" rx="4" fill="#4a9eff" fillOpacity="0.14" stroke="#4a9eff" strokeOpacity="0.5" strokeWidth="1"/>
-  <text x="886" y="377.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">sales ✕</text>
-  <rect x="934" y="366" width="40" height="16" rx="4" fill="#4a9eff" fillOpacity="0.14" stroke="#4a9eff" strokeOpacity="0.5" strokeWidth="1"/>
-  <text x="941" y="377.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">etl ✕</text>
-  <text x="668" y="400" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TIMEOUT (SECONDS)</text>
-  <rect x="668" y="405" width="193" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="678" y="419.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif">14400</text>
-  <text x="873" y="400" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">WHAT THE RUN LOG HOLDS</text>
-  <rect x="873" y="405" width="193" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="883" y="419.5" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">The steps and their figures (usu…</text>
-  <text x="1054" y="419.5" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="668" y="440" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">A run still going after this is stopped.</text>
-  <text x="668" y="450.5" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">Blank: 4 hours.</text>
-  <text x="873" y="440" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">A run started by hand can ask for more or</text>
-  <text x="873" y="450.5" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">less.</text>
-  <rect x="668" y="459" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M670.5,464.5 L672.8,466.8 L676.8,462" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="685" y="468" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Enabled</text>
-  <text x="668" y="484" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">RUN AT INSTALLATION, IN POSITION</text>
-  <rect x="668" y="489" width="193" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="678" y="503.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="873" y="489" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="890" y="498" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Keep this job as it is on upgrade</text>
-  <rect x="664" y="528" width="406" height="20" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="672" y="542" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Presets &amp; schedules</text>
-  <rect x="664" y="552" width="406" height="20" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="672" y="566" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Retry policy</text>
-  <rect x="664" y="576" width="406" height="20" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="672" y="590" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Alerts</text>
-  <rect x="664" y="600" width="406" height="20" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="672" y="614" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Shared params</text>
-  <rect x="664" y="624" width="406" height="20" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="672" y="638" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">What the user may set when starting it</text>
-  <rect x="20" y="120" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="135" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Start = the job</text>
-  <text x="30" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its settings open beside</text>
-  <line x1="200" y1="137.0" x2="260" y2="193" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="20" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">+ on a link</text>
-  <text x="30" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">inserts a step at that place</text>
-  <line x1="200" y1="227.0" x2="337.0" y2="199" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <rect x="240" y="88" width="100" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="290.0" y="102.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Back to jobs</text>
+  <rect x="1028" y="88" width="52" height="22" rx="5" fill="url(#nfed-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="1054.0" y="102.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <text x="1018" y="103" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">unsaved changes</text>
+  <rect x="240" y="124" width="380" height="624" rx="10" fill="#0a0e1a" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="254" y="148" width="70" height="26" rx="13" fill="rgba(74,158,255,0.15)" stroke="#4a9eff" strokeWidth="1.4"/>
+  <text x="289" y="165" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Start</text>
+  <rect x="340" y="138" width="120" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="350" y="152" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="350" y="165" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">JDE_OBJECTS</text>
+  <text x="350" y="177" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">nomasx1.security:j_jde_obj…</text>
+  <rect x="476" y="138" width="130" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="486" y="152" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="486" y="165" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">JDE_SEC_OBJECTS</text>
+  <text x="486" y="177" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">nomasx1.security:j_jde_sec…</text>
+  <rect x="280" y="208" width="150" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="222" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="290" y="235" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">SECURITY_USERS</text>
+  <text x="290" y="247" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">nomasx1.…</text>
+  <rect x="446" y="208" width="150" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="456" y="222" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="456" y="235" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">SECURITY_ROLES</text>
+  <text x="456" y="247" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">…</text>
+  <rect x="280" y="274" width="150" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="288" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="290" y="301" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">SOD_CONFLICT_DETAILS</text>
+  <text x="290" y="313" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">nomasx1.…</text>
+  <rect x="446" y="274" width="150" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="456" y="288" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="456" y="301" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">LICENSE_JDE_OUT</text>
+  <text x="456" y="313" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">…</text>
+  <rect x="280" y="340" width="150" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="354" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="290" y="367" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">REFRESH_VIEWS</text>
+  <text x="290" y="379" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">nomasx1.…</text>
+  <rect x="446" y="340" width="150" height="46" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="456" y="354" fill="#c084fc" fontSize="7.5" fontWeight="700" fontFamily="system-ui, sans-serif">RUN A FUNCTION</text>
+  <text x="456" y="367" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">KEEP_SOD_REVIEW</text>
+  <text x="456" y="379" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">…</text>
+  <rect x="280" y="416" width="60" height="26" rx="13" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.5)" strokeWidth="1"/>
+  <text x="310" y="433" fill="#4ade80" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⚑ End</text>
+  <rect x="632" y="124" width="448" height="624" rx="10" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="646" y="146" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">⛓ Job</text>
+  <text x="646" y="164" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ID</text>
+  <rect x="646" y="169" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="183.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">nomasx1-collect-all</text>
+  <text x="862" y="164" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NAME</text>
+  <rect x="862" y="169" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="872" y="183.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Collect everything</text>
+  <text x="646" y="204" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CATEGORY</text>
+  <rect x="646" y="209" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="223.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Daily work ▾</text>
+  <text x="862" y="204" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IN THE OTHER LANGUAGES</text>
+  <text x="862" y="224" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">French</text>
+  <rect x="912" y="209" width="154" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="922" y="223.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Tout collecter</text>
+  <text x="646" y="244" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
+  <rect x="646" y="249" width="420" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="263.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Collect everything nomasx1 needs for one application…</text>
+  <text x="646" y="284" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TIMEZONE</text>
+  <rect x="646" y="289" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="303.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Europe/Paris ▾</text>
+  <text x="862" y="284" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TAGS</text>
+  <rect x="862" y="291" width="60" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="892.0" y="303.2" fill="#4a9eff" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">nomasx1 ×</text>
+  <rect x="926" y="291" width="60" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="956.0" y="303.2" fill="#4a9eff" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">collect ×</text>
+  <rect x="990" y="291" width="46" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="1013.0" y="303.2" fill="#4a9eff" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">main ×</text>
+  <text x="646" y="324" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">APPLICATIONS</text>
+  <rect x="646" y="329" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="343.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">nomasx1 ×</text>
+  <text x="862" y="324" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENVIRONMENT</text>
+  <rect x="862" y="329" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="872" y="343.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">the page's, else the main database</text>
+  <text x="646" y="364" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TIMEOUT (SECONDS)</text>
+  <rect x="646" y="369" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="383.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">14400</text>
+  <text x="862" y="364" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT THE RUN LOG HOLDS</text>
+  <rect x="862" y="369" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="872" y="383.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">The steps and their figures (usual) ▾</text>
+  <text x="646" y="404" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RUN AT INSTALLATION, IN POSITION</text>
+  <rect x="646" y="409" width="204" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="423.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="862" y="415" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="879" y="424" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Keep this job as it is on upgrade</text>
+  <line x1="646" y1="442" x2="1066" y2="442" stroke="#1f2937" strokeWidth="1"/>
+  <text x="646" y="460" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">▦ Schedules</text>
+  <rect x="646" y="470" width="420" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="486" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Production nightly</text>
+  <text x="786" y="486" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">every day at 02:00 · Security and SoD · jde_prod</text>
+  <text x="1054" y="486" fill="#4ade80" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Active</text>
+  <rect x="646" y="498" width="420" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="656" y="514" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Test weekly</text>
+  <text x="786" y="514" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">every Sunday at 04:00 · jde_test</text>
+  <text x="1054" y="514" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">disabled</text>
+  <rect x="646" y="528" width="102" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="697.0" y="541.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add a schedule</text>
+  <line x1="646" y1="562" x2="1066" y2="562" stroke="#1f2937" strokeWidth="1"/>
+  <text x="646" y="580" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">▤ Presets</text>
+  <rect x="646" y="590" width="420" height="20" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="654" y="604" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">›</text>
+  <text x="666" y="604" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Security and SoD</text>
+  <text x="760.672" y="604" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">6 steps skipped</text>
+  <rect x="646" y="614" width="420" height="20" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="654" y="628" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">›</text>
+  <text x="666" y="628" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Licences</text>
+  <text x="718.336" y="628" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">21 steps skipped</text>
+  <rect x="646" y="638" width="420" height="20" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="654" y="652" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">›</text>
+  <text x="666" y="652" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Everything</text>
+  <text x="728.92" y="652" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">8 steps run</text>
+  <text x="646" y="668" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Retry policy</text>
+  <text x="646" y="684" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Alerts</text>
+  <text x="646" y="700" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Shared params</text>
+  <text x="646" y="716" fill="#cbd5e1" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">What the user may set when starting it</text>
+  <rect x="20" y="130" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="145" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Start = the job</text>
+  <text x="30" y="158" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its settings open beside</text>
+  <line x1="200" y1="147.0" x2="259" y2="161" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
   <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Long flows wrap</text>
-  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">on the next row; zoom − / % / +</text>
-  <line x1="200" y1="317.0" x2="254" y2="271" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="20" y="400" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="415" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A step card</text>
-  <text x="30" y="428" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click opens its fields here</text>
-  <line x1="200" y1="417.0" x2="306" y2="371" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="1120" y="76" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="91" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One Save</text>
-  <text x="1130" y="104" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">writes the job, back to the list</text>
-  <line x1="1120" y1="93.0" x2="1018" y2="97" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="1120" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The schedule in words</text>
-  <text x="1130" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">how often, then what it needs</text>
-  <line x1="1120" y1="177.0" x2="958" y2="276" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="1120" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Days of the week</text>
-  <text x="1130" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">none picked: every day</text>
-  <line x1="1120" y1="253.0" x2="1009" y2="303" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="1120" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Said back, then previewed</text>
-  <text x="1130" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the next five runs</text>
-  <line x1="1120" y1="317.0" x2="1066" y2="323" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A step card</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click opens its fields</text>
+  <line x1="200" y1="317.0" x2="280" y2="234" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <rect x="1120" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One Save</text>
+  <text x="1130" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">writes the job, back to the list</text>
+  <line x1="1120" y1="99.0" x2="1084.0" y2="99" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <rect x="1120" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Name and category</text>
+  <text x="1130" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">what the lists show</text>
+  <line x1="1120" y1="167.0" x2="1066" y2="180" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <rect x="1120" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Environment</text>
+  <text x="1130" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the pool its steps work on</text>
+  <line x1="1120" y1="267.0" x2="1066" y2="340" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
   <rect x="1120" y="380" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What the run log holds</text>
-  <text x="1130" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">problems · usual · everything</text>
-  <line x1="1120" y1="397.0" x2="1066" y2="416" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="1120" y="450" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="465" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Installation and upgrade</text>
-  <text x="1130" y="478" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">position · keep as it is</text>
-  <line x1="1120" y1="467.0" x2="1066" y2="500" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
-  <rect x="1120" y="540" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="555" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Presets, policies, alerts</text>
-  <text x="1130" y="568" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">further down the panel</text>
-  <line x1="1120" y1="557.0" x2="1070" y2="618" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <text x="1130" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Schedules</text>
+  <text x="1130" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">name, when, preset, environment</text>
+  <line x1="1120" y1="397.0" x2="1066" y2="482" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <rect x="1120" y="536" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="551" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Add a schedule</text>
+  <text x="1130" y="564" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">opens Schedule a job</text>
+  <line x1="1120" y1="553.0" x2="806" y2="538" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
+  <rect x="1120" y="610" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="625" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Presets, folded</text>
+  <text x="1130" y="638" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">name and what each changes</text>
+  <line x1="1120" y1="627.0" x2="1066" y2="626" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfed-arrow)"/>
 </svg>
 
 ---
@@ -234,28 +188,36 @@ Only the jobs that changed are rewritten: the other jobs of `jobs.toml` keep the
 
 | Field | Notes |
 |---|---|
-| **Id** | Letters, digits, `-` and `_`. Fixed once the job exists — it keys the run history. To rename, **Clone** under the new id, then delete the old job. |
+| **Id** | Letters, digits, `-` and `_`. Fixed once the job exists — it keys the run history. To rename, **Clone** under the new id — the copy comes without schedules: add them again —, then delete the old job. |
+| **Name** | *What the lists show in place of the id: a few words.* — on the Jobs page, the Schedule page, the dashboards' jobs card and the page a user runs the job from. Blank: the id. |
+| **Category** | *The group the job is listed under in its application.* Picked among the framework's — *Daily work*, *Data loads*, *Analyses*, *Reports*, *Monitoring*, *Tools*, *Installation and maintenance*, *Demonstration* — and those other jobs already name, or typed for one of your own. Blank: *Other*. See [The Jobs page](./catalog.md#groups). |
+| **In the other languages** | The name per language — left blank, the name above is shown. |
 | **Description** | Shown on the job's line and on its page. |
-| **Schedule (cron)** | The schedule said in words: *Only when started by hand*, *Every few minutes*, *Every hour, or every few hours*, *On chosen days, at a set time*, *Once a month*, or *Something else (typed)* for a cron expression — each choice shows only the fields it needs. The schedule is then said back in words (*every day at 02:00*) and **Next runs** previews the next five. See [Schedules](./schedules.md#editor). |
-| **Timezone** | Picked in the list of time zones (`Europe/Paris`, `America/New_York`); the schedule is evaluated in it. |
+| **Timezone** | Picked in the list of time zones (`Europe/Paris`, `America/New_York`): the time zone of the job's schedules that name none. |
 | **Tags** | Free labels, used by the filter of the Jobs page. |
 | **Applications** | The licensed applications the job belongs to, picked among the connectors or typed: the job is listed, scheduled and run when the licence covers one of them. Empty: always offered. See [What a key covers](../../framework/build/secure/license-key.md#jobs). |
+| **Environment** | Shown when a connector runs on several databases: the pool the job works on — see [below](#environment). Blank: *the page's, else the main database*. |
 | **Timeout (seconds)** | A run still going after this is stopped. Blank: 4 hours. |
 | **What the run log holds** | *Problems only*, *The steps and their figures (usual)* or *Everything, with each statement* — the level of the scheduled runs. A run started by hand can ask for more or less in **Run with parameters**. |
-| **Enabled** | Switches the job's own schedule on or off. |
 | **Run at installation, in position** | Blank: the job is not part of the installation. With a number, installing the application runs this job once, the lowest number first — the databases, then the schema, then the reference data. |
-| **Keep this job as it is on upgrade** | An upgrade of the application leaves the whole job as saved here. Unticked, its steps are refreshed from the product and only the installation's own settings are kept (enabled, schedule, presets…). |
+| **Keep this job as it is on upgrade** | An upgrade of the application leaves the whole job as saved here. Unticked, its steps are refreshed from the product and only the installation's own settings are kept (schedules, presets, alerts…). |
 
-### Presets & schedules \{#presets\}
+#### Environment \{#environment\}
 
-Presets are created from **Run with parameters → Save as preset…**; here each one is a card where it is renamed, changed or deleted:
+A job's **Environment** is the pool its steps work on — the database of a connector that runs on several, one per environment, or the server of an API connector with one per environment: the connectors a *Run a function* or *Produce a report* step calls, the connector of a *Run a query* step, and each side of a *Copy a table* step, when that connector runs on this environment (otherwise it keeps its main database). A step that names its own **Environment** keeps it ([Steps → Common fields](../steps.md#common)). Left blank, a run started from a page works on the pool picked on that page, and a scheduled run on each connector's main database. A job is thus copied for a second environment by changing this one field, and a [schedule](./schedules.md#schedule-a-job) can name another environment for its runs. The run history says which environment each run was for.
+
+### Schedules \{#schedules\}
+
+*When the job runs: each schedule has its name, the preset and the parameters it runs with, its environment.* One line per schedule — its name, when it runs in words, its preset and its environment, *Active* or *disabled*; a click opens it in [Schedule a job](./schedules.md#schedule-a-job). **Add a schedule** opens the same dialog on a new one. Here the dialog's button reads **Apply**: the schedules are saved with the job by **Save**, which refuses an active schedule that leaves a [required parameter](./schedules.md#required) empty. A job without any schedule runs only when someone starts it.
+
+### Presets \{#presets\}
+
+*A preset is a set of values and steps, picked by its name when the job is run by hand, from a menu entry or by a schedule.* Presets are created from **Run with parameters → Save as preset…**. Each one is folded to one line — its name and what it changes: *3 values given*, *6 steps skipped*, *8 steps run*, *values for 2 steps*, the log level, or *changes nothing yet* —; a click opens it, where it is renamed, changed or deleted:
 
 | Field | Notes |
 |---|---|
-| **Name of the preset** | The name it is picked and scheduled by. Two scheduled presets of a job cannot share a name. |
-| **Schedule enabled** | Shown once the preset has a schedule: switches that schedule on or off. |
-| **Delete this preset** | Asks first — *Delete the preset "…"? Its schedule goes with it.* |
-| **Schedule (cron)**, **Timezone** | The preset's own schedule, said in words like the job's, and its time zone — the job's by default. See [Schedulable presets](./schedules.md#schedulable-presets). |
+| **Name of the preset** | The name it is picked by — in **Run with parameters**, in a menu entry, in a schedule's **Run it with**. Two presets of a job cannot share a name. |
+| **Delete this preset** | Asks first. The schedules that run with it are deleted with it, and the confirmation names them: *Delete the preset "Licences"? The schedules that run with it are deleted with it: Every Sunday.* Nothing is written before **Save**. |
 | **What the run log holds** | The level of a run started with the preset; *as the job says* by default. |
 | **Values it gives** | The values a run started with this preset uses in place of the job's own (the shared params). |
 | **Steps it runs** | Only the steps the preset decides are listed, each *runs* or *is skipped* — every other step runs or not as the job is set up. **Decide for another step…** adds one. A step the preset still names but the job no longer has is marked *no longer a step of this job*, so that it can be removed. |
@@ -406,9 +368,9 @@ The parameters the job's page asks for when a user starts it [from an applicatio
 | **Name** | The argument the value is given to (`company`, `apps_id`). |
 | **Label**, then **In the other languages** | The label the page shows, then the same label per language — left blank, the label above is shown. Default: the name. |
 | **Goes to** | The step that receives the value; **Every step** by default. |
-| **Choices** | *A value typed freely*; *A fixed list* (**Values**, one per row: the page refuses any other value); *The rows of a query* (**Connector**, **Query**, **Value column**, **Label column**); *The Explorer models of an application* (**Application**); *The test suites* (**Of the connector**, or **Every suite**). |
+| **Choices** | *A value typed freely*; *A fixed list* (**Values**, one per row: the page refuses any other value); *The rows of a query* (**Connector**, **Query**, **Value column**, **Label column**); *The Explorer models of an application* (**Application**); *The test suites* (**Of the connector**, or **Every suite**); *The databases* (**Those the connector runs on** — its main database first —, or **Every database** of the installation); *The connectors* (**Of the type** *Databases (SQL)* or *Web services (API)*, or **Every connector**). |
 | **Default** | The pre-filled value. |
-| **Required** | The job does not start without a value. |
+| **Required** | The job does not start without a value. A switched-on schedule must give it one — itself, through its preset or from the job's value —, or it is refused: see [Schedules](./schedules.md#required). |
 | **Several values** | Shown as checkboxes, with **All**. |
 | **One run per value of** | Below the cards: a parameter that holds several values (or `all`) runs the job once per value, one after another. *None: one run* by default. |
 
@@ -428,9 +390,10 @@ The **+** on a link of the flow inserts a step at that place, among ten kinds sa
 |---|---|
 | *The job* | It has an id (*needs an id*), made of letters, digits, `-` and `_`, not the id of another job. |
 | *Step 2 "load-sales"* | It has a name, not the name of another step; it has what it acts on — *is missing its connector, its query* (a copy its source and target, a function step its function, a call its address, a message its recipients and subject…); a *Start another job* step names a job that exists; a report step has both fixed dates or neither. |
-| *Preset 1* | It has a name; a scheduled preset's name is its own. |
+| *Preset 1* | It has a name, not the name of another preset. |
+| *Schedule 1* | It has a name, not the name of another schedule; it says when it runs; it runs with a preset the job has. |
 
-**Open** on a line opens the step it is on, or the job's own settings. What the server refuses in spite of these checks is listed the same way, in the editor's words; a problem on another job of the file is named, without **Open**.
+**Open** on a line opens the step it is on, or the job's own settings. What the server refuses in spite of these checks is listed the same way, in the editor's words — among them an active schedule that leaves a [required parameter](./schedules.md#required) empty, named with the parameter; a problem on another job of the file is named, without **Open**.
 
 ---
 
@@ -441,8 +404,10 @@ Every field of the editor is saved in `jobs.toml`. A job written by hand follows
 ```toml title="jobs.toml"
 [[jobs]]
 id = "sales-load"
+label = "Load the sales"
+l = { fr = "Charger les ventes" }
+category = "load"
 description = "Monthly sales files into the facts table"
-schedule = "0 2 * * *"
 timezone = "Europe/Paris"
 tags = ["etl"]
 log_level = "INFO"
@@ -455,11 +420,17 @@ attempts = 3
 backoff = "exponential"
 base_seconds = 60
 
+[[jobs.schedules]]
+name = "Every night"
+schedule = "0 2 * * *"
+
 [[jobs.steps]]
 type = "file_load"
 name = "load-sales"
 # … see Steps → File load
 ```
+
+The framework's categories are written by their key: `daily`, `load`, `analysis`, `report`, `monitoring`, `tool`, `maintenance`, `demo`; any other text is a category of the installation's own. A schedule takes `preset`, `pool`, `timezone`, `enabled` and its own `params` beside `name` and `schedule`.
 
 ---
 
@@ -478,4 +449,5 @@ The job editor follows the rule of every editor of Liberty Next — the Settings
 
 - Give each step a short verb-noun name (`load-sales`, `refresh-totals`): it is what the run detail shows.
 - Keep one job per business flow; chain jobs with a `call_job` step rather than copying steps.
-- Save, then run once by hand with **Run with parameters** in `DEBUG` before enabling the schedule.
+- Save, then run once by hand with **Run with parameters** in `DEBUG` before adding a schedule.
+- One schedule per environment or per cadence (*Production nightly*, *Test weekly*) rather than a copy of the job.

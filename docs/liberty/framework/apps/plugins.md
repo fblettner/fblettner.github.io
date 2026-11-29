@@ -64,7 +64,7 @@ async def reissue_drafts(*, connectors, ctx, period: str, dry_run: bool = False,
 | Argument | Source |
 |---|---|
 | Its own parameters (`period`, `dry_run`) | The step's `op_kwargs`, or the action's `param_binds`. Values are converted to the annotated type (`int`, `bool`, dates…). |
-| **`connectors`** | Injected: every SQL and API connector. |
+| **`connectors`** | Injected: every SQL and API connector. A SQL connector on several databases comes bound to the environment of the moment — the pool picked on the page, or the one of the job and its step; a pool that is not one of the connector's leaves it on its main database. See [A connector on several databases](../connectors.md#pool-follows). |
 | **`ctx`** | Injected for a step: the run's context — `run_id`, `job_id`, `trigger`, `prev_rows_affected`, `parent_chain`. |
 | **`settings`** | Injected: the live configuration. |
 | **`changesets`** | Injected for a step: the change-package store. |
@@ -133,6 +133,7 @@ The object the page receives is a contract: a field is added, never renamed or r
 | `Record` | A screen's own record form, opened from the page — see [below](#page-record). | 8 |
 | `Import`, `workbook(name, sheets)` | The screens' import dialog, opened from the page; an Excel file of several sheets for the user — see [below](#page-import). | 9 |
 | `Grid` with `toolbarEnd`, `noExport` | Buttons at the end of the grid's toolbar, after *Export*; no export of the grid's own, when the page gives its own. | 9 |
+| `pool()` | The environment picked for the application — see [below](#page-pool). | 10 |
 
 #### The assistant on a page \{#page-assistant\}
 
@@ -153,10 +154,15 @@ Some pages read a whole platform, or every user and every rule, before they can 
 `callKept(fn, params, true)` is the re-reading the user asks for on the page (a *Read again* button): the function runs now, however long, and its answer replaces the kept one for everybody.
 
 - An answer is kept per function, parameters **and data scope**: what a user with a row-level [data scope](../build/secure/roles-and-permissions.md#data-scope) computed is never given to another scope. A job's answer — computed without a scope — goes to the users who have none.
+- It is kept per **environment** too, when the application runs on several databases: what was read on one database is never shown for another; with no environment picked, the answer is the main database's.
 - The permission `plugin:<reference>` is checked before anything kept is read.
 - Only an answer that is an object is kept.
 - A job prepares the answer, so the first person to open the page after the night's collection does not wait: the step `liberty.kept:j_keep` — see [Steps → Prepare a kept answer](../../nomaflow/steps.md#kept).
 - Outside a page, `POST /api/plugins/run` takes `kept: "use"` or `kept: "refresh"` in its body for the same behaviour.
+
+#### The environment picked \{#page-pool\}
+
+When the application runs on several databases, the page reads the one picked under the application list, as the screens do: the functions it calls are handed their connectors on that database, and an open page starts again when another one is picked — see [A connector on several databases](../connectors.md#pool-follows). `pool()` gives the name of the environment picked, `''` when none is (the connectors' main database). The server follows it by itself: a page needs it only to keep apart what it holds in the browser, one reading per environment.
 
 #### A screen's record form \{#page-record\}
 

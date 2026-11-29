@@ -201,7 +201,9 @@ La visibilité des colonnes peut aussi être forcée manuellement via le bouton 
 
 ## Sécurité des UDO : le code produit \{#udo-security-product-code\}
 
-L'écran **Sécurité des UDO** (**Maintenance de la sécurité → Sécurité des UDO**) présente les lignes de sécurité des objets définis par les utilisateurs (`F00950W`) dans une grille semblable à celle-ci, avec le même export, la même modification en lot et le même chargement depuis un fichier. Son champ **Product Code** lit sa propre liste : **All Product Codes** (`*ALL`) d'abord, puis les codes produit. Une ligne d'UDO qui n'est rattachée à aucun produit porte `*ALL` — la valeur par défaut du formulaire, et celle de la plupart des lignes écrites par JD Edwards : une telle ligne s'affiche donc avec son libellé et s'importe depuis un fichier comme toute autre.
+L'écran **Sécurité des UDO** (**Maintenance de la sécurité → Sécurité des UDO**) présente les lignes de sécurité des objets définis par les utilisateurs (`F00950W`) dans une grille semblable à celle-ci, avec le même export, la même modification en lot et le même chargement depuis un fichier. Son champ **Code produit** lit sa propre liste : **All Product Codes** (`*ALL`) d'abord, puis les codes produit. Une ligne d'UDO qui n'est rattachée à aucun produit porte `*ALL` — la valeur par défaut du formulaire, et celle de la plupart des lignes écrites par JD Edwards : une telle ligne s'affiche donc avec son libellé et s'importe depuis un fichier comme toute autre.
+
+Sur un JD Edwards dont la table F00950W n'est pas dans la bibliothèque système, l'écran [Bibliothèques UDO](./udo-libraries.md) donne la bibliothèque qui la contient — voir [Tables des UDO dans une autre bibliothèque](../security-management/overview.md#udo-libraries).
 
 Les lignes de filtrage des menus ont leur propre grille, [Filtrage des menus](./menu-filtering.md).
 

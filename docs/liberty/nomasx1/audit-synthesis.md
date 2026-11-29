@@ -276,9 +276,9 @@ keywords: [Nomasx-1, overview, audit synthesis, dashboard, segregation of duties
 | **Users** — declared accounts | The accounts collected. | Enabled · disabled · **dormant**: enabled without a login in the last 90 days. |
 | **Roles** — defined roles and their assignment | The roles defined. | Assigned · **orphan** (assigned to no user) · users holding more than 10 roles, with the maximum. |
 | **Segregation of duties** — users carrying a conflict | The users with at least one conflict. | Conflict lines · privileged users in conflict · business processes concerned. |
-| **Licence exposure** — what the licensing review finds beyond the subscription | The total of the [Licensing review](./licensing-review.md)'s lines beyond the subscription — missing seats, modules no line covers, Named User Plus, Data Integrator and Analytics Server — at the list price plus three years of support. | Lines beyond the subscription · users over. |
+| **Licence exposure** — what the licensing review finds beyond the subscription | The total of the [Licensing review](./licensing-review.md)'s lines beyond the subscription — missing seats, modules no line covers, Named User Plus, lines counted another way beyond their subscription, database options used without a line, Data Integrator and Analytics Server — at the list price plus three years of support. | Lines beyond the subscription · users over. |
 
-The card shows the review's last computing — the collection's or the last **Read again** of the review — and gives the same total as the review, line by line (see [One exposure everywhere](./licensing-review.md#exposure)). It stays empty until the collection has run or the review has been read again once.
+The card shows the review's last computing for the application — the collection's or the last **Read again** of the review; a reading of all applications together is not kept — and gives the same total as the review, line by line (see [One exposure everywhere](./licensing-review.md#exposure)). It stays empty until the collection has run or the review has been read again once.
 
 ---
 

@@ -152,7 +152,7 @@ Un clic sur une ligne ouvre la fiche de la tâche ; **Ajouter une tâche** l'ouv
   <text x="240" y="158" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE DE TÂCHE</text>
   <rect x="240" y="164" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="178.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Interactive Application ▾</text>
-  <text x="490" y="158" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OBJECT NAME</text>
+  <text x="490" y="158" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM D'OBJET</text>
   <rect x="490" y="164" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="500" y="178.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">P0411 ▾</text>
   <text x="740" y="158" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VERSION</text>
@@ -161,7 +161,7 @@ Un clic sur une ligne ouvre la fiche de la tâche ; **Ajouter une tâche** l'ouv
   <text x="240" y="204" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FORM NAME</text>
   <rect x="240" y="210" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="224.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">W0411G</text>
-  <text x="490" y="204" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PRODUCT CODE</text>
+  <text x="490" y="204" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE PRODUIT</text>
   <rect x="490" y="210" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="500" y="224.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">04 Accounts Payable ▾</text>
   <text x="740" y="204" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SYSTEM CODE PRODUIT</text>

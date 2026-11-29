@@ -129,7 +129,7 @@ Défini à l'étape **Ce qu'il est** du Concepteur d'écran, `editable_when` ind
 editable_when = [{ field = "PERIOD_STATUS", value = ["OPEN", "VALIDATED"] }]
 ```
 
-Une ligne qui ne remplit pas la condition passe en lecture seule : cellules non modifiables dans la grille, dialogue en consultation sans **Enregistrer** ni **Supprimer**. Le serveur refuse lui aussi toute modification de cette ligne. L'ajout de lignes n'est pas concerné.
+Une ligne qui ne remplit pas la condition passe en lecture seule : cellules non modifiables dans la grille, dialogue en consultation, intitulé **Consulter** (*Consulter · Périodes*) au lieu de **Modifier**, sans **Enregistrer** ni **Supprimer**. Le serveur refuse lui aussi toute modification de cette ligne. L'ajout de lignes n'est pas concerné.
 
 ---
 

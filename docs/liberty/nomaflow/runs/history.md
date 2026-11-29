@@ -1,6 +1,6 @@
 ---
 title: Run history
-description: "Where Nomaflow runs are recorded and how to read them: the Job Runs page (search, filters, state counts, runs by day, live progress), the run states, the Run detail page (summary, per-fire overrides, steps, uploaded file, log with Follow and Download), and how long the history is kept."
+description: "Where Nomaflow runs are recorded and how to read them: the Job Runs page (search, filters, state counts, runs by day, live progress), the run states, the Run detail page (summary with the environment, per-fire overrides, steps, uploaded file, log with Follow and Download), and how long the history is kept."
 keywords: [Nomaflow, run history, run detail, run states, log, MISSED, CANCELED, retention, Liberty Next]
 ---
 
@@ -161,7 +161,7 @@ The filters are kept in the browser. The runs are grouped by day — *Today*, *Y
 
 - the state and the start time;
 - the job and the parameters of the run: for a job run per application, the application it ran for;
-- what started it: the schedule, a user, or the job that called it;
+- what started it: the schedule, a user, or the job that called it — followed by the environment the run was for, when it was not the main database (` · jde_test`);
 - the duration — counting while the run goes, with a bar of the steps done —, the rows affected, and under a failed run its error.
 
 While a run is going, the page refreshes itself (*live*). A click on a line opens the run's detail; **Show more** loads the older runs. The detail of a run is also reached from the last-run state on the [Jobs page](../jobs/catalog.md#card) and from the link of a notification.
@@ -189,7 +189,7 @@ The page refreshes itself every two seconds while the run is in progress (*live*
 
 | Part | Content |
 |---|---|
-| **Summary** | Job, Trigger (`scheduled` or `manual`, and who started it — a user name, or `call_job:<job>@<run>` for a job called by another), Started, Finished, Rows affected. |
+| **Summary** | Job, Trigger (`scheduled` or `manual`, and who or what started it — `schedule:<name>` for one of the job's schedules, a user name, or `call_job:<job>@<run>` for a job called by another), **Environment** (the pool the run worked on, or *the main database*), Started, Finished, Rows affected. |
 | **Run with parameters** | Shown when the run was started with overrides: the values chosen for this run (shared parameters, step arguments, skipped steps, log level). |
 | **Steps** | One row per step: #, name, Type, Attempt, State, Error. A `file_load` step also shows *N read · N inserted · N rejected*, the file uploaded for this run — a click downloads it again — and, if needed, **Rejected rows (csv)**. |
 | **Log** | The lines written during the run, at the run's log level. **Follow** keeps the newest lines in view (**Pause** stops it); **Download** saves the whole log. |

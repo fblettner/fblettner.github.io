@@ -15,7 +15,7 @@ This page maps the endpoints by domain. The exact request and response shapes ar
 - **Authentication** — `Authorization: Bearer <access token>` on every call, except `/health`, `/ready`, `/info`, `/api/theme`, `POST /auth/login`, `POST /auth/refresh` and the OIDC pair.
 - **Access rules** — data endpoints check the permission of what they run (`sql:<connector>:<query>`, `api:<connector>:<endpoint>`), and SQL reads and writes apply the caller's [data scope](../framework/build/secure/roles-and-permissions.md#data-scope). Everything under **`/admin/`** is reserved to superusers.
 - **Language** — `X-Liberty-Lang: fr` (else `Accept-Language`) chooses the language of labels in screens, dictionary and menus.
-- **Pool** — `X-Liberty-Pool: <pool>` runs a multi-pool connector's queries on another pool of its set.
+- **Pool** — `X-Liberty-Pool: <pool>` names the environment of the call: a connector on several databases runs on that one when it is among its databases — its queries, the functions of `/api/plugins/run`, the Data Explorer, the reports — and an API connector with one server per environment calls that environment's server. Without the header, each connector reads its main database. See [A connector on several databases](../framework/connectors.md#multi-pool).
 - **Errors** — a JSON `{"detail": …}` body with a non-2xx status. A database error gives regular users the driver's message and an `error_id`; the statement itself is never echoed to them.
 - **Request id** — every response carries `X-Request-ID`; the server log lines of that request carry the same id.
 
@@ -64,7 +64,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `POST` | `/api/sql/{connector}/_import` | Import rows (the grid's Excel import). |
 | `POST` | `/api/http/{connector}/{endpoint}` | Call an API connector's endpoint. |
 | `GET` | `/api/actions`, `/api/actions/{action_id}` | Services (Logic → Services). |
-| `GET` / `POST` | `/api/plugins/callables`, `/api/plugins/run` | Plugin functions callable from screens. `kept: "use"` in the body of `run` returns the function's [kept answer](../framework/apps/plugins.md#page-kept) at once, `kept: "refresh"` computes it anew and keeps it. A function of an application the licence does not cover is refused. |
+| `GET` / `POST` | `/api/plugins/callables`, `/api/plugins/run` | Plugin functions callable from screens. `kept: "use"` in the body of `run` returns the function's [kept answer](../framework/apps/plugins.md#page-kept) at once, `kept: "refresh"` computes it anew and keeps it — one answer per environment named by `X-Liberty-Pool`. A function of an application the licence does not cover is refused. |
 
 ---
 
@@ -88,7 +88,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/api/reports`, `/api/reports/{scope}/{report_id}` | Reports and their parameters. |
-| `POST` | `/api/reports/{scope}/{report_id}/run` | Run a report (PDF or Markdown). |
+| `POST` | `/api/reports/{scope}/{report_id}/run` | Run a report (PDF or Markdown). A report's own refusal — no application picked, a value it cannot use — is answered `422` with its sentence in `detail`. |
 | `GET` | `/api/notifications` (`?unread=1`), `/api/notifications/unread_count` | The caller's notifications. |
 | `POST` | `/api/notifications/read` | Mark notifications read (`{ids}`, or all). |
 | `POST` | `/api/notify/fire` | Fire an action-kind notification rule (used by the `send_notification` screen action). |
@@ -142,8 +142,9 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `GET` | `/admin/jobs/callables` | Python functions available to `python` steps. |
 | `GET` / `POST` | `/admin/jobs/retention`, `/admin/jobs/retention/sweep` | Retention status; run a clean-up now. |
 | `GET` / `POST` | `/admin/jobs/missed`, `/admin/jobs/missed/check` | Missed-schedule status; run a check now. |
+| `POST` | `/admin/jobs/{job_id}/enabled` | `{enabled}`: switches all the job's schedules off or on. `422` when switching on would leave a required parameter empty. |
 
-Jobs themselves are edited through `/admin/config/jobs/parsed`.
+Jobs themselves are edited through `/admin/config/jobs/parsed`; a save whose changed jobs hold an active schedule that leaves a required parameter empty is refused with `422`, the job, the schedule and the parameter named — see [Schedules](../nomaflow/jobs/schedules.md#required).
 
 ---
 

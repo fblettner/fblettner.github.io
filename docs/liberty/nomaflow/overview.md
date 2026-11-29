@@ -73,7 +73,7 @@ keywords: [Nomaflow, scheduler, jobs, runs, ETL, cron, file load, Liberty Next]
 | Liberty Next piece | Used by Nomaflow for |
 |---|---|
 | Connectors and pools | Reaching the databases and APIs, through the same named queries and endpoints as the screens. |
-| `jobs.toml` | The jobs, their presets and the policies — edited from the Jobs pages, carried by packages and by the licensed apps. |
+| `jobs.toml` | The jobs, their schedules, their presets and the policies — edited from the Jobs pages, carried by packages and by the licensed apps. |
 | The framework database | The run history. |
 | Encrypted secrets | Pool passwords; other secrets written as `${VARIABLE}` in `jobs.toml`. |
 | Notifications | Telling people about failed, missed or long runs. |

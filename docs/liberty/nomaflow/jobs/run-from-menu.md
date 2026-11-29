@@ -106,7 +106,7 @@ A **job** menu item puts a Nomaflow job in an application's menu, for users who 
 
 | Part | Content |
 |---|---|
-| Title and description | The menu item's label, then the job's description. |
+| Title and description | The menu item's label — or, without one, the job's name in the reader's language —, then the job's description. |
 | Parameters | The [user parameters](#user-params) the job declares: a dropdown when the values are fixed, a text input otherwise, each pre-filled with its default. A required one carries `*`; an optional dropdown offers *(all)*. A parameter that accepts several values shows as checkboxes headed by **All**. |
 | Files | One picker per `file_load` step that needs a file — **File for the step “load”**, with the sheet when the step names one. Accepted: `.xlsx`, `.xlsm`, `.csv`, `.txt`, `.tsv`. A step with its own path or a watched folder asks for nothing: it reads its file. |
 | **Run** | Uploads the files and starts the run. *Pick the file(s) first.* or *“Company” is required.* when something is missing. One run at a time: while one is going, the button waits. |
@@ -126,7 +126,7 @@ In **Liberty Next → Screens → Menus**, add an item of type **Job (run it, fo
 
 ### A preset in the menu \{#preset\}
 
-An item can pin one of the job's [presets](./schedules.md#schedulable-presets) with `params = { preset = "Licences" }`: the page then runs the job with that preset's parameters and step switches. One job thus gives several menu entries — *Collect security and SoD*, *Collect licences* —, each a preset. The menu item's label names the page.
+An item can pin one of the job's [presets](./schedules.md#presets) with `params = { preset = "Licences" }`: the page then runs the job with that preset's parameters and step switches. One job thus gives several menu entries — *Collect security and SoD*, *Collect licences* —, each a preset. The menu item's label names the page.
 
 ### A link with values \{#link\}
 
@@ -154,7 +154,7 @@ What a user may set when running the job from its page is declared in the job ed
 | **Default** | `default` | The pre-filled value. |
 | **Required** | `required` | The job does not start without a value. |
 | **Choices** — *A fixed list* | `choices` | The page shows a dropdown and refuses any other value. |
-| **Choices** — *The rows of a query*, *The Explorer models of an application*, *The test suites* | `choices_from` | The rows of a read query, such as the applications of Nomasx-1; the Data Explorer models of an application; the suites of [Tests](../../framework/build/tests.md), of one API connector or all. |
+| **Choices** — *The rows of a query*, *The Explorer models of an application*, *The test suites*, *The databases*, *The connectors* | `choices_from` | The rows of a read query, such as the applications of Nomasx-1; the Data Explorer models of an application; the suites of [Tests](../../framework/build/tests.md), of one API connector or all; the databases a connector runs on — its main one first — or every pool of the installation (`pools:<connector>`, `pools`); the connectors of the installation, all of them or only the SQL or the API ones (`connectors`, `connectors:sql`, `connectors:api`). |
 | **Several values** | `multiple` | Several values may be ticked, with **All**. |
 | **One run per value of** | `for_each` | See below. |
 
@@ -177,6 +177,6 @@ A blank value means *not set*: the step's own default applies. The same paramete
 
 | Application | Folder | Jobs |
 |---|---|---|
-| Nomasx-1 | **Jobs** | Collect security and SoD, Collect licences, Licence audit report, Security & SoD report — see [Nomasx-1 jobs](../../nomasx1/jobs.md). |
-| Nomajde | **Jobs** | Re-merge security (change package), Re-merge security (all roles), Refresh data dictionary (Explorer models) — see [Nomajde jobs](../../nomajde/jobs.md). |
+| Nomasx-1 | **Jobs** | Collect security and SoD, Collect licences, Collect object usage (OUT), Licence audit report, Security & SoD report — see [Nomasx-1 jobs](../../nomasx1/jobs.md). |
+| Nomajde | **Jobs** | Re-merge security (change package), Re-merge security (all roles), Refresh the data dictionary, Check the JDE servers, Platform snapshot, Platform reading (kept answers), Watch the instances, Platform synthesis report, Weekly upgrade report, Compare with the standard — see [Nomajde jobs](../../nomajde/jobs.md). |
 | Sales demo | **Import** | Items file, Companies file, Sales file (one month), Refresh periods, Load the sample files — see [The sales demo](../../framework/demo-app.md#loads). |

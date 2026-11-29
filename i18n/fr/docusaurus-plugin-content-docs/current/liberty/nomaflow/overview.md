@@ -73,7 +73,7 @@ keywords: [Nomaflow, planificateur, tâches, exécutions, ETL, cron, chargement 
 | Élément de Liberty Next | Utilisé par Nomaflow pour |
 |---|---|
 | Connecteurs et pools | Atteindre les bases et les API, par les mêmes requêtes nommées et endpoints que les écrans. |
-| `jobs.toml` | Les tâches, leurs préréglages et les politiques — modifiés depuis les pages des Tâches, transportés par les packages et par les applications sous licence. |
+| `jobs.toml` | Les tâches, leurs planifications, leurs préréglages et les politiques — modifiés depuis les pages des Tâches, transportés par les packages et par les applications sous licence. |
 | La base du framework | L'historique des exécutions. |
 | Les secrets chiffrés | Les mots de passe des pools ; les autres secrets s'écrivent `${VARIABLE}` dans `jobs.toml`. |
 | Les notifications | Prévenir des exécutions en échec, manquées ou longues. |

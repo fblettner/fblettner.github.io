@@ -92,11 +92,14 @@ Un utilisateur sans conflit reçoit une note qui le dit — avec un rappel : vé
 
 ### La situation des licences \{#licence-position\}
 
-Pour une application, ou pour toutes celles que l'utilisateur peut voir, l'outil lit la même position que la [revue des licences](./licensing-review.md) et renvoie :
+Pour une application, ou pour toutes celles que l'utilisateur peut voir, l'outil lit la même position que la [revue des licences](./licensing-review.md), avec les mêmes règles, et renvoie :
 
-- **par application** : les personnes comptées et la base retenue — les modules qu'elles ont utilisés, ou ceux que leur sécurité autorise pour les utilisateurs connectés pendant la période de l'application —, les licences manquantes, les personnes sur un module qu'aucune ligne ne couvre, et l'**estimation** au prix public avec trois ans de support ;
+- **par application** : les personnes comptées et la base retenue — les modules qu'elles ont utilisés, ou ceux que leur sécurité autorise pour les utilisateurs connectés pendant la période de l'application —, les licences manquantes, les personnes sur un module qu'aucune ligne ne couvre, et l'**estimation** au prix public avec trois ans de support — tout le risque estimé de la page, base de données et autres produits compris ;
 - **les lignes pleines**, les **licences manquantes** et les **modules non couverts**, par module, avec leur estimation ;
-- **les lignes comptées autrement** — chiffre d'affaires, employés, processeurs, Named User Plus — face à ce qui est déclaré ou compté.
+- **les lignes comptées autrement** — chiffre d'affaires, employés, processeurs, Named User Plus — face à ce qui est déclaré ou compté, avec l'estimation du dépassement ;
+- **les options de la base utilisées et absentes de toute ligne des contrats**, avec leur mode de comptage (Named User Plus ou processeurs), leur nombre et leur estimation.
+
+Interrogé sur toutes les applications, l'outil donne **les chiffres de chacune** et, à côté, **les totaux de toutes lues comme une seule**, comme le fait [Toutes les applications](./licensing-review.md#all) dans la revue : un contrat commun à deux applications est compté une fois, un identifiant présent dans les deux est une seule personne. L'assistant lit les totaux à cet endroit, jamais comme la somme des applications.
 
 La réponse porte toujours le même avertissement que la page : une lecture des contrats appliquée à ce qui a été collecté, une hypothèse à discuter avec Oracle, jamais une position certifiée — et l'assistant le dit. Les règles sont celles de [Lecture d'un contrat](./how-a-contract-is-counted.md).
 

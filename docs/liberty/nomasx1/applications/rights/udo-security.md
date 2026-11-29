@@ -11,7 +11,7 @@ The **UDO security** screen (**Applications → Rights → UDO security**) lists
 The rights still take from it only the view lines of the composite pages and E1 pages — the access paths described in [Jobs](../../jobs.md). The rest is collected for the review of the security itself, and read by [What to fix](../../security-analysis.md).
 
 :::info[JDE-specific]
-The lines come from JD Edwards' UDO security table (F00950W), read from the library set as **JDE_UDO_SEC** in the [JD Edwards settings](../../settings/global/jd-edwards.md). With no library set, nothing is collected. The [UDO libraries](../../settings/global/udo-libraries.md) screen tells which library holds the table.
+The lines come from JD Edwards' UDO security table (F00950W), read from the library set in the **UDO security library** field of the [JD Edwards settings](../../settings/global/jd-edwards.md). With no library set, nothing is collected. With Nomajde, its [UDO libraries](../../../nomajde/security-maintenance/udo-libraries.md) screen tells which library holds the table.
 :::
 
 ---
@@ -158,4 +158,4 @@ The **Advanced filters** above the grid narrow it before **Run**: **Application 
 
 - **Filter on a category** — `COMPOSITE` or `QUERY` — to review who may see or publish which objects.
 - **Look at the `*PUBLIC` lines first**: they open a category or an object to everybody.
-- **Check JDE_UDO_SEC when the grid stays empty** after a collection: the [UDO libraries](../../settings/global/udo-libraries.md) screen gives the library to set.
+- **Check the UDO security library field when the grid stays empty** after a collection: Nomajde's [UDO libraries](../../../nomajde/security-maintenance/udo-libraries.md) screen gives the library to set, else the JD Edwards administrator.

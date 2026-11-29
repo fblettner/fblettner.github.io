@@ -1,6 +1,6 @@
 ---
 title: Cohérence de la sécurité
-description: "Revues → Cohérence de la sécurité dans Nomajde : douze contrôles sur le Security Workbench, les rôles et les affectations de rôles de JD Edwards EnterpriseOne — sécurité ouverte par défaut, lignes sans destinataire ou sans objet, lignes qui ne disent rien de nouveau, sécurité de ligne inopérante, rôles de même séquence, affectations sans effet — lus à l'ouverture de la page, chaque constat avec ce qu'il faut faire. Rien n'est modifié."
+description: "Revues → Cohérence de la sécurité dans Nomajde : douze contrôles sur le Security Workbench, les rôles et les affectations de rôles de JD Edwards EnterpriseOne — sécurité ouverte par défaut, lignes sans destinataire ou sans objet, lignes qui ne disent rien de nouveau, sécurité de ligne inopérante, rôles de même séquence, affectations sans effet — dernière lecture conservée et relue à la demande, chaque constat avec ce qu'il faut faire. Rien n'est modifié."
 keywords: [Nomajde, JD Edwards, JDE E1, cohérence de la sécurité, Security Workbench, F00950, F0092, F00926, F95921, sécurité de ligne, audit de la sécurité, "*PUBLIC", "*ALL", séquence des rôles]
 ---
 
@@ -8,7 +8,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, cohérence de la sécurité, Security Wo
 
 **Revues → Cohérence de la sécurité** relit la sécurité de JD Edwards EnterpriseOne pour repérer ce qui ne colle pas. Une sécurité construite sur plusieurs années accumule des lignes que personne n'écrirait plus : lignes pour des utilisateurs partis, lignes qui répètent ce qu'une autre dit déjà, sécurité de ligne qui ne restreint rien. Douze contrôles lisent le Security Workbench (`F00950`), les profils (`F0092`), les rôles et leur séquence (`F00926`) et les affectations de rôles (`F95921`), puis présentent chaque ligne à revoir **avec ce qu'il faut faire**.
 
-La lecture se fait à l'ouverture de la page : il n'y a rien à choisir. Rien n'est modifié : les corrections se font dans le [Security Workbench](../security-maintenance/security-workbench.md), les écrans de Maintenance de la sécurité ou la [Gestion de la sécurité](../security-management/overview.md).
+Il n'y a rien à choisir : la page s'ouvre sur sa dernière lecture et indique quand elle a été faite ; **Relire** en refait une. Rien n'est modifié : les corrections se font dans le [Security Workbench](../security-maintenance/security-workbench.md), les écrans de Maintenance de la sécurité ou la [Gestion de la sécurité](../security-management/overview.md).
 
 ---
 
@@ -25,6 +25,9 @@ La lecture se fait à l'ouverture de la page : il n'y a rien à choisir. Rien n'
   <rect x="220" y="20" width="760" height="322" rx="14" fill="url(#njcons-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Cohérence de la sécurité</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Les lignes de sécurité inutiles ou qui se contredisent.</text>
+  <text x="910" y="47.5" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Lu le 28 nov. à 06:10</text>
+  <rect x="918" y="34" width="44" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="940.0" y="47.5" fill="#e2e8f0" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Relire</text>
   <rect x="240.0" y="76" width="137.6" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
   <text x="250.0" y="100" fill="#fb923c" fontSize="15" fontWeight="700" fontFamily="system-ui, sans-serif">57</text>
   <text x="250.0" y="114" fill="#64748b" fontSize="7" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">À REVOIR</text>
@@ -87,15 +90,15 @@ La lecture se fait à l'ouverture de la page : il n'y a rien à choisir. Rien n'
   <text x="644" y="292.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">séquence 20, comme AR_CLERK</text>
   <text x="804" y="292.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Donnez à chaque rôle son…</text>
   <rect x="240" y="304" width="720" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Un rôle sans ligne</text>
+  <text x="250" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Un rôle sans ligne de sécurité</text>
   <text x="406" y="318.5" fill="#94a3b8" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">faible</text>
   <text x="460" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">FIN_CLOSE</text>
   <text x="570" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">—</text>
   <text x="644" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">aucune ligne dans le…</text>
-  <text x="804" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Donnez-lui sa sécurité ou…</text>
+  <text x="804" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Aucune ligne dans le Security…</text>
   <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lue à l'ouverture</text>
-  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rien à choisir, aucun bouton</text>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ouverte sur la dernière lecture</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">avec l'heure de lecture</text>
   <line x1="200" y1="99.0" x2="240" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
   <rect x="20" y="206" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="221" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une ligne par constat</text>
@@ -117,13 +120,19 @@ La lecture se fait à l'ouverture de la page : il n'y a rien à choisir. Rien n'
   <text x="1010" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Quoi faire</text>
   <text x="1010" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">pour chaque constat</text>
   <line x1="1000" y1="257.0" x2="840" y2="239" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
+  <rect x="1000" y="24" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="39" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Relire</text>
+  <text x="1010" y="52" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une nouvelle lecture, pour tous</text>
+  <line x1="1000" y1="41" x2="966" y2="44" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
 </svg>
 
 ---
 
 ## Lire la page \{#read\}
 
-Les douze contrôles s'exécutent à l'ouverture de la page ; *lecture…* s'affiche jusqu'à la fin. Les chiffres :
+La lecture est conservée, comme celle des pages de Monitoring : la page s'ouvre aussitôt sur la dernière, faite par le dernier **Relire** de quiconque, et la barre au-dessus des chiffres indique quand elle a été faite (*Lu à 06:10*, avec le jour quand elle date d'avant aujourd'hui). **Relire** exécute à nouveau les douze contrôles et remplace la lecture conservée pour tous ; *lecture…* s'affiche jusqu'à la fin, la lecture précédente restant affichée entre-temps. Sans lecture conservée, la première ouverture lit. Avec plusieurs JD Edwards, chaque [environnement](../overview.md#environment) conserve sa propre lecture.
+
+Les chiffres :
 
 | Chiffre | Contenu |
 |---|---|
@@ -133,7 +142,15 @@ Les douze contrôles s'exécutent à l'ouverture de la page ; *lecture…* s'aff
 | **dans la sécurité de ligne** | Les constats sur la sécurité de ligne. |
 | **rôles et affectations** | Les constats sur les rôles et leurs affectations. |
 
-La liste compte une ligne par constat : **Constat**, **Gravité**, **Utilisateur / rôle**, **Objet**, **Détail** (la ligne en clair) et **Quoi faire**. Elle est triée par gravité ; chaque contrôle affiche au plus 2 000 constats, les chiffres les comptent tous. Quand tous les contrôles reviennent vides, un bandeau indique *Rien à revoir*. Si l'Object Librarian ne peut pas être lu, un bandeau précise que les objets inexistants n'ont pas été contrôlés ; les autres contrôles s'exécutent normalement.
+La liste compte une ligne par constat : **Constat**, **Gravité**, **Utilisateur / rôle**, **Objet**, **Détail** (la ligne en clair) et **Quoi faire**. Elle est triée par gravité et contient tous les constats que les chiffres comptent ; la grille les présente page par page. Quand tous les contrôles reviennent vides, un bandeau indique *Rien à revoir*. Si l'Object Librarian (F9860) ou sa table des formulaires (F9865) ne peut pas être lu, un bandeau nomme les deux tables et précise que les objets inexistants n'ont pas été contrôlés ; les autres contrôles s'exécutent normalement. Sous les chiffres, une ligne indique le [mode de sécurité de ligne du système](#row-security-mode) : *exclusive* ou *inclusive*.
+
+### Nombre de lignes lues \{#read-limit\}
+
+Chaque lecture s'arrête au nombre de lignes que permet le connecteur JD Edwards : son **Rows read at most**, à défaut celui de son pool (voir [Réglages fins](../../framework/connectors.md#pool-tuning)), à défaut 1 000. Aucune autre limite ne s'applique : sur un gros système, ce réglage détermine si la page voit toute la sécurité.
+
+- Si la lecture des lignes du Security Workbench, des profils, des séquences de rôles ou des affectations de rôles atteint ce maximum, un bandeau le signale : *Une lecture s'est arrêtée à N lignes, le maximum que permet le pool JD Edwards … Augmentez-le pour tout lire.* Les constats sont alors incomplets ; il faut augmenter le **Rows read at most** du pool, puis cliquer sur **Relire**.
+- Si la liste des objets et des écrans (F9860 et F9865) atteint ce maximum, le contrôle *Une ligne sur un objet ou un écran qui n'existe pas* est écarté, avec le bandeau sur l'Object Librarian : sans cela, des objets présents mais non lus seraient signalés comme manquants.
+- Si la liste des rôles qui portent des lignes de filtrage des menus ou de sécurité des UDO atteint ce maximum, le contrôle *Un rôle sans ligne de sécurité* est écarté pour la même raison.
 
 ---
 
@@ -145,7 +162,7 @@ La liste compte une ligne par constat : **Constat**, **Gravité**, **Utilisateur
 |---|---|---|
 | **La sécurité est ouverte par défaut** — aucune ligne `*PUBLIC` ne ferme `*ALL` | élevée | Fermer `*ALL` pour `*PUBLIC` (type 3, exécution `N`), puis ouvrir ce dont chaque rôle a besoin : d'ici là, toute application que personne n'a nommée est permise. |
 | **Une ligne pour un utilisateur ou un rôle qui n'existe plus** | élevée | La supprimer : elle ne s'applique à personne. |
-| **Une ligne sur un objet qui n'existe pas** | moyenne | La supprimer ou corriger le nom de l'objet : elle ne sécurise rien. |
+| **Une ligne sur un objet ou un écran qui n'existe pas** — un nom inconnu de l'Object Librarian comme de sa table des écrans (F9865) | moyenne | La supprimer ou corriger le nom : elle ne sécurise rien. |
 | **Une ligne qui ne dit rien de nouveau** — le même rôle le dit déjà sur `*ALL`, ou `*PUBLIC` le dit | faible | La supprimer : moins de lignes, même sécurité. |
 | **Des actions données sur ce qui ne peut pas être exécuté** — ajout, modification ou suppression sur une application que le même utilisateur ou rôle ne peut pas exécuter | faible | Supprimer la ligne d'action, ou ouvrir l'application. |
 | **De la sécurité écrite sur un utilisateur** — sécurité application, action ou de ligne portée par un utilisateur plutôt que par un rôle | moyenne | Déplacer ces lignes sur un rôle et attribuer le rôle : les lignes d'un utilisateur sont oubliées quand la personne change de poste. |
@@ -156,21 +173,34 @@ La liste compte une ligne par constat : **Constat**, **Gravité**, **Utilisateur
 |---|---|---|
 | **Sécurité de ligne : le début est après la fin** | élevée | Corriger la plage : telle quelle, elle ne contient aucune valeur. |
 | **Sécurité de ligne : des plages qui se chevauchent et se contredisent** — deux plages d'une même table et d'un même item de données, pour le même utilisateur ou rôle, qui se recouvrent et disent des choses différentes | moyenne | Rendre les plages distinctes. |
-| **Une sécurité de ligne qui ne restreint rien** — des plages qui autorisent alors que rien n'est interdit sur cet item, pour personne | moyenne | Ajouter la ligne qui interdit (en général `*PUBLIC` sur toute la plage), ou supprimer celles-ci : JD Edwards permet ce qu'aucune règle n'interdit. |
+| **Une sécurité de ligne qui ne restreint rien** — des plages qui autorisent alors que rien n'est interdit sur cet item, pour personne ; signalé en mode exclusif seulement | moyenne | Ajouter la ligne qui interdit (en général `*PUBLIC` sur toute la plage), ou supprimer celles-ci : en sécurité de ligne exclusive, une plage permise seule ne change rien. |
+
+Une ligne de sécurité peut viser un écran (`W0411G`) plutôt qu'une application : le contrôle lit les écrans comme le fait la liste d'objets du Security Workbench, et reconnaît l'entrée du Data Browser (`DATABROWSE`).
+
+### Sécurité de ligne : exclusive ou inclusive \{#row-security-mode\}
+
+JD Edwards applique la sécurité de ligne selon l'un de deux modes, valable pour tout le système :
+
+| Mode | Fonctionnement |
+|---|---|
+| **Exclusive** — le mode par défaut de JD Edwards | Tout est ouvert ; les plages marquées `N` sont retirées. |
+| **Inclusive** | Tout est fermé ; seules les plages marquées `Y` sont admises. |
+
+La page lit le choix du système dans F00950 et l'affiche sous les chiffres. *Une sécurité de ligne qui ne restreint rien* n'est signalée qu'en mode exclusif : en mode inclusif, les plages qui autorisent sont précisément la restriction. Une plage interdite sur `*ALL` (toutes les tables) compte pour chaque table. L'enregistrement qui porte le choix du système n'est pas lu comme une ligne de sécurité.
 
 ### Rôles et affectations \{#checks-roles\}
 
 | Constat | Gravité | Quoi faire |
 |---|---|---|
 | **Des rôles de même séquence** | moyenne | Donner à chaque rôle son propre numéro de séquence : entre deux numéros égaux, l'ordre de lecture n'est pas défini. |
-| **Un rôle sans ligne** | faible | Lui donner sa sécurité ou le supprimer : il n'apporte rien à qui le détient. |
+| **Un rôle sans ligne de sécurité** — aucune ligne dans le Security Workbench, le filtrage des menus ou la sécurité des UDO | faible | Lui donner sa sécurité ou le supprimer : il n'apporte rien à qui le détient. |
 | **Une affectation sans effet** — expirée, ou pas encore en vigueur | faible | Supprimer celles qui ont expiré ; vérifier les dates de celles qui ne sont pas encore en vigueur. |
 
 ---
 
 ## Accès \{#access\}
 
-La page se trouve dans le dossier **Revues** du menu Nomajde. Les rôles prédéfinis **Administrateur de la sécurité**, **Exploitant de la plateforme** et **Administrateur** y ont accès (voir [Rôles prédéfinis](../overview.md#roles)). La connexion utilisée pour lire JD Edwards doit pouvoir lire `F00950`, `F0092`, `F00926`, `F95921` et l'Object Librarian (`F9860`).
+La page se trouve dans le dossier **Revues** du menu Nomajde. Les rôles prédéfinis **Administrateur de la sécurité**, **Exploitant de la plateforme** et **Administrateur** y ont accès (voir [Rôles prédéfinis](../overview.md#roles)). La connexion utilisée pour lire JD Edwards doit pouvoir lire `F00950`, `F0092`, `F00926`, `F95921`, l'Object Librarian (`F9860`) et sa table des écrans (`F9865`), le filtrage des menus (`F9006`) et la sécurité des UDO (`F00950W`).
 
 ---
 

@@ -185,7 +185,7 @@ As Server Manager measures them: the enterprise server's **processor** and **mem
 
 One small chart per figure kept by the snapshots — users online, sessions, business function response, timeouts, requests waiting, enterprise server processor and memory, kernels, Java heap, cache hits; the database's sessions, load, cache hits, blocked sessions and size; batch jobs of the day, in error and waiting, zombie processes, instances running — with its **lowest** and **highest** value. The heading says how many snapshots are kept and over which period.
 
-The snapshots are written by the **Platform snapshot** job (hourly as shipped, off until it is turned on): one row per figure in the Nomajde database, kept 400 days by default. Without a snapshot the block says so; a trend needs at least two. **Open the job** opens it (see [Jobs](./jobs.md)).
+The snapshots are written by the **Platform snapshot** job (hourly as shipped, off until it is turned on): one row per figure in the Nomajde database, kept 400 days by default, for the JD Edwards environment the job runs for — the charts show those of the [environment picked](./overview.md#environment). Without a snapshot the block says so; a trend needs at least two. **Open the job** opens it (see [Jobs](./jobs.md)).
 
 ---
 

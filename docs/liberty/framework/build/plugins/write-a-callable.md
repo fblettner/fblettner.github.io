@@ -51,7 +51,7 @@ Four kwargs are auto-injected **when the function declares them by name** (the e
 
 | Kwarg | Type | What it gives you |
 |---|---|---|
-| **`connectors`** | `ConnectorRegistry` | Access to every SQL and API pool defined in `connectors.toml`. `connectors.pools.engine("default")` returns the SQLAlchemy async engine of a database pool, `connectors.pools.directory("corp_directory")` what it takes to bind to an [LDAP directory pool](../../connectors.md#pool-ldap) (host, port, TLS, account, password, base), `connectors.pools.where(name)` where a pool points, without its account. |
+| **`connectors`** | `ConnectorRegistry` | Access to every SQL and API pool defined in `connectors.toml`. `connectors.pools.engine("default")` returns the SQLAlchemy async engine of a database pool, `connectors.pools.directory("corp_directory")` what it takes to bind to an [LDAP directory pool](../../connectors.md#pool-ldap) (host, port, TLS, account, password, base), `connectors.pools.where(name)` where a pool points, without its account. `connectors.sql(name)` gives a connector on several databases bound to the step's environment, else the job's — see [A connector on several databases](../../connectors.md#pool-jobs). |
 | **`ctx`** | `RunContext` | The per-run state: `ctx.run_id`, `ctx.job_id`, `ctx.trigger`, `ctx.prev_rows_affected`, `ctx.parent_chain`. Pass `ctx.run_id` to your logs / audit writes so they line up with the Nomaflow run record. |
 | **`settings`** | `Settings` | Live config — `settings.connectors.config_path`, `settings.app`, etc. Useful for callables that operate on the config files themselves. |
 | **`app_state`** | the server state | The running server's live state — the applications, the Data Explorer models, the dictionary. For callables that act on the live configuration, such as `liberty.jobs.dictionary:refresh_model_dictionary`. Absent outside a running server. |
@@ -80,7 +80,7 @@ The function gets `apps_id=10, max_age_days=30` in addition to the auto-injectio
 | Field | What it carries |
 |---|---|
 | `ctx.run_id` | The Nomaflow run id (`run_a8c4d`). Pass to logs / audit rows. |
-| `ctx.job_id` | The job id that produced this run (`nomajde-daily-sync`). |
+| `ctx.job_id` | The job id that produced this run (`nomasx1-collect-all`). |
 | `ctx.trigger` | The `Trigger` that fired the run — cron / manual / API / CLI. |
 | `ctx.prev_rows_affected` | Rows affected by the previous step in the same job (or `None` for the first step). |
 | `ctx.parent_chain` | When this run was spawned by a `call_job` step, the chain of `(job_id, run_id)` ancestors. Empty for top-level runs. |

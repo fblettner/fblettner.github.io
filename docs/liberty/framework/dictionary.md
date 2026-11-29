@@ -313,7 +313,15 @@ The lookup's query declares its own `:params`; their values come from the entry'
 
 ### A long list, as a table \{#open-as-table\}
 
-Every dropdown whose list is long (40 lines or more) or has extra columns ends with **Open as a table** — on every screen, record form, filter and application page, with nothing to configure. The dialog — headed by the field's name, or *Choose in the list* — shows the code, the description and each extra column under its heading, with the same search and filter chips as the list, and room to read; a click on a line picks it.
+Every dropdown whose list is long (40 lines or more) or has extra columns ends with **Open as a table** — on every screen, record form, filter and application page, with nothing to configure. The dialog — headed by the field's name, or *Choose in the list* — draws the list with the application's shared grid: the code, the description and each extra column under its heading, with room to read. A click on a line picks it; the line already picked carries a check mark.
+
+| In the dialog | What it does |
+|---|---|
+| **Search** | Narrows the lines on any column. |
+| **A filter per column** | Under each heading. A column the dropdown offers filter chips for (**Columns to filter on**) gets a pick list of its values. |
+| **Sort** | A click on a heading. |
+| **Grouping**, **columns shown** | As in any grid of the application. |
+| **Paging** | A long list is read page by page. |
 
 A lookup also gives its list to a declared parameter of a query or an endpoint: where the parameter is filled, its value is picked in the lookup's list — see [Parameter binding → A parameter picked in a list](./build/queries/parameter-binding.md#param-lookup).
 

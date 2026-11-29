@@ -189,7 +189,7 @@ Where the accounts are kept in a file (the default), the installation keeps its 
 
 No figure of the applications, no user name, no data.
 
-The report is sent by a Nomaflow job, `liberty-usage-report`, listed under **Nomaflow → Jobs** and scheduled every day at 04:17. Each run shows what was sent and what the tool answered; a refused or unreachable send is the run's error. The job is run, paused or rescheduled like any other.
+The report is sent by a Nomaflow job, `liberty-usage-report`, listed under **Nomaflow → Jobs** and scheduled every day at 04:17. Each run shows what was sent and what the tool answered; a refused or unreachable send is the run's error. The job is run, paused or rescheduled like any other. It is the framework's own — the applications do not ship it: it is written into `jobs.toml` only once it is changed (paused, its schedule moved…), and that version is then the job.
 
 The job exists while a licence key is installed and **Usage report address** (Liberty Next → Administer → App → License) is filled; blank the address and nothing is sent.
 

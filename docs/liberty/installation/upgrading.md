@@ -87,9 +87,13 @@ Downtime is the time the container takes to restart, usually well under a minute
 
 Framework and apps are upgraded in one run. To refresh the apps alone, without a new framework image: `./liberty apps <wheel>`.
 
+What belongs to the installation stays as it is, `--force-config` included: the pools, a SQL connector's **Database** and **Other databases** (one per environment), and an API connector's server and environments. See [Licensed apps](./deploy-prebuilt-apps.md).
+
 ---
 
 ## Python install \{#python\}
+
+In the `liberty` session, which loads the secrets and sets the `PATH` — see [A login profile](./python-server.md#login-profile):
 
 ```bash
 liberty-ops upgrade                                       # framework to the latest release

@@ -228,7 +228,7 @@ Chaque entrée enregistre aussi :
 | Non suivi | Pourquoi |
 |---|---|
 | Les écritures d'un écran avec `change_tracked = false`. | Comportement par défaut. Les tables d'audit (journal de notifications, statistiques de relance) ne doivent pas polluer les paquets de promotion. |
-| Les écritures d'un job Nomaflow, d'un import en masse, du CLI. | Le suivi est par écran et passe par le chemin d'écriture de l'écran. Les jobs utilisent les appelables `j_*` directement sur le connecteur. |
+| Les écritures d'une tâche Nomaflow, d'un import en masse, du CLI. | Le suivi est par écran et passe par le chemin d'écriture de l'écran. Les tâches utilisent les appelables `j_*` directement sur le connecteur. |
 | Les lectures — aucun SELECT n'est jamais capturé. | Le paquet est un journal de *modifications*. |
 | Les écritures de métadonnées propres au framework (tâches, utilisateurs, les paquets de modifications eux-mêmes). | La boucle de capture vérifie `change_tracked` sur l'écran du connecteur, pas sur la table. |
 
@@ -361,7 +361,7 @@ Sur l'instance de **production** :
 7. L'opérateur clique sur *Appliquer*. Toutes les lignes s'écrivent ; l'étape de post-application s'exécute en dernier et refusionne la sécurité des rôles parents concernés.
 8. Le journal d'import de la production enregistre le paquet avec sa somme de contrôle.
 
-Pour le détail du SQL de fusion exécuté par l'étape de post-application, voir [Nomaflow → Jobs intégrés → nomajde-remerge-security](./bundled-jobs.md#nomajde-remerge-security-all).
+Pour le détail du SQL de fusion exécuté par l'étape de post-application, voir [Nomaflow → Tâches livrées → nomajde-remerge-security](./bundled-jobs.md#nomajde-remerge-security-all).
 
 ---
 
@@ -449,6 +449,6 @@ Le framework livre le moteur pour ce qui suit, mais l'interface aujourd'hui est 
 
 ## Pour aller plus loin
 
-- [Nomaflow → Jobs intégrés → nomajde-remerge-security](./bundled-jobs.md#nomajde-remerge-security-all) — le plugin de re-fusion de sécurité le plus souvent câblé comme étape de post-application sur les promotions JDE.
+- [Nomaflow → Tâches livrées → nomajde-remerge-security](./bundled-jobs.md#nomajde-remerge-security-all) — le plugin de re-fusion de sécurité le plus souvent câblé comme étape de post-application sur les promotions JDE.
 - [Nomaflow → Concepts](./concepts.md) — le modèle mental Nomaflow plus large dans lequel s'inscrivent les Paquets de modifications.
 - [Liberty Next → Déployer → Paquet](../framework/build/packages.md) — l'équivalent configuration : expédier écrans / éléments de menu / tableaux de bord entre installations. Les deux canaux coexistent.

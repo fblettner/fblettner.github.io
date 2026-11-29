@@ -30,7 +30,7 @@ Dans Liberty Next, une **application** est un **connecteur doté d'un menu et af
   <text x="264" y="138" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">sales</text>
   <text x="254" y="190" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">Pool</text>
   <rect x="252" y="196" width="196" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="262" y="210.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Default ▾</text>
+  <text x="262" y="210.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">crm_prod ▾</text>
   <text x="260" y="250" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Pipeline</text>
   <text x="260" y="276" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">▾ Ventes</text>
   <text x="274" y="302" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Clients</text>
@@ -63,7 +63,7 @@ Dans Liberty Next, une **application** est un **connecteur doté d'un menu et af
   <line x1="210" y1="83.0" x2="252" y2="81" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#app-arrow)"/>
   <rect x="10" y="190" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="20" y="205" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Sélecteur de pool</text>
-  <text x="20" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">connecteurs multi-pools</text>
+  <text x="20" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la base principale en tête</text>
   <line x1="210" y1="207.0" x2="252" y2="207" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#app-arrow)"/>
   <rect x="10" y="290" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="20" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Le menu de l'app</text>
@@ -101,7 +101,7 @@ Le sélecteur se trouve en haut du menu latéral :
 - il liste les applications dont l'utilisateur voit le menu, et n'apparaît qu'à partir de deux applications ;
 - choisir une application bascule le menu latéral et les onglets de travail sur cette application — c'est un changement d'application, pas un filtre ;
 - le choix est conservé dans le navigateur ;
-- quand le connecteur de l'application a plusieurs pools, un sélecteur **Pool** placé à côté choisit l'instance de base de données sur laquelle s'exécutent tous les écrans — voir [Connecteurs → Connecteurs multi-pools](../connectors.md#multi-pool).
+- quand le connecteur de l'application s'appuie sur plusieurs bases, une liste **Pool** placée dessous choisit l'environnement — la base principale en tête, sous son nom. Les écrans, les pages de l'application, le Data Explorer et les rapports le suivent — voir [Un connecteur sur plusieurs bases](../connectors.md#multi-pool).
 
 Les réglages **show_in_switcher** (activé par défaut) et **home** du connecteur déterminent s'il est proposé dans le sélecteur et quelle entrée de menu s'ouvre en premier. Voir [Transformer un connecteur en application](../build/menus/make-connector-an-app.md).
 

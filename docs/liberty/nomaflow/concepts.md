@@ -1,6 +1,6 @@
 ---
 title: Concepts
-description: "The Nomaflow vocabulary: job, step, schedule, preset, trigger, run, parameters, retry policy, log level, alerts — what each one is and where it is set."
+description: "The Nomaflow vocabulary: job, step, schedule, preset, environment, trigger, run, parameters, retry policy, log level, alerts — what each one is and where it is set."
 keywords: [Nomaflow, concepts, job, step, schedule, preset, trigger, run, parameters, op_kwargs, retry, log level, Liberty Next]
 ---
 
@@ -60,7 +60,7 @@ keywords: [Nomaflow, concepts, job, step, schedule, preset, trigger, run, parame
 
 ## Job \{#job\}
 
-A **job** is an entry of `jobs.toml`: an **id** (letters, digits, `-`, `_`; fixed once created), a description, tags, a schedule and timezone, an enabled switch, shared parameters, presets, a retry policy, alerts, a log level, a timeout — and an ordered list of steps. It is edited on the Jobs pages ([Create a job](./jobs/create.md)).
+A **job** is an entry of `jobs.toml`: an **id** (letters, digits, `-`, `_`; fixed once created), a **name** per language and a **category** — what the lists show —, a description, tags, a timezone, an **environment**, shared parameters, schedules, presets, a retry policy, alerts, a log level, a timeout — and an ordered list of steps. It is edited on the Jobs pages ([Create a job](./jobs/create.md)).
 
 ## Step \{#step\}
 
@@ -68,15 +68,15 @@ A **step** is one unit of work, of one of ten types: `sql_query`, `sql_copy`, `f
 
 ## Schedule \{#schedule\}
 
-A five-field **cron** evaluated in the job's **timezone**. The days of the week count from 0 = Monday: write them as names (`mon-fri`). No schedule means the job runs only on demand ([Schedules](./jobs/schedules.md)).
+When a job runs, under a **name**: a five-field **cron** evaluated in its **timezone** (the job's by default), the preset it runs with, its own values of the shared parameters, its environment, and whether it is **active**. A job has as many as it needs. The days of the week count from 0 = Monday: write them as names (`mon-fri`). No schedule means the job runs only on demand ([Schedules](./jobs/schedules.md)).
 
 ## Preset \{#preset\}
 
-A saved set of run values — shared parameters, step arguments, steps switched off, log level — created from **Run with parameters**. A preset can carry its own schedule: one job, several schedules with different inputs.
+A saved set of run values — shared parameters, step arguments, steps switched off, log level — created from **Run with parameters**, and picked by its name: by hand, from a menu entry, or by a schedule. One job, several schedules with different inputs.
 
 ## Trigger \{#trigger\}
 
-What started a run: `scheduled` (the job's or a preset's schedule) or `manual` (a user, recorded by name). A job started by a `call_job` step records `call_job:<job>@<run>` as its starter.
+What started a run: `scheduled` (one of the job's schedules, recorded as `schedule:<name>`) or `manual` (a user, recorded by name). A job started by a `call_job` step records `call_job:<job>@<run>` as its starter.
 
 ## Run \{#run\}
 
@@ -108,4 +108,4 @@ A job can notify its **recipients** when a run fails, without any rule. Anything
 
 ## An example \{#example\}
 
-The job `sales-load` has three steps: `file_load` (load the month's file), `sql_query` (refresh the aggregates), `http` (call a downstream service). Its schedule is `0 2 * * *` in `Europe/Paris`; a preset *month-end* runs it on `0 6 1 * *` with `period` set to the previous month. Each night a run is recorded; when the server was down at 02:00, a `MISSED` run is recorded and the `ops` role receives an e-mail from the rule on `missed`.
+The job `sales-load` has three steps: `file_load` (load the month's file), `sql_query` (refresh the aggregates), `http` (call a downstream service). A schedule *Every night* runs it on `0 2 * * *` in `Europe/Paris`; a schedule *Month end* runs it on `0 6 1 * *` with the preset *month-end*, which sets `period` to the previous month. Each night a run is recorded; when the server was down at 02:00, a `MISSED` run is recorded and the `ops` role receives an e-mail from the rule on `missed`.

@@ -162,6 +162,12 @@ const sidebars: SidebarsConfig = {
           ],
         },
         'liberty/framework/report-templates',
+        {
+          type: 'category',
+          label: 'Cutover plans',
+          link: {type: 'doc', id: 'liberty/framework/cutover/overview'},
+          items: ['liberty/framework/cutover/views', 'liberty/framework/cutover/runs'],
+        },
       ],
     },
     {
@@ -246,6 +252,7 @@ const sidebars: SidebarsConfig = {
     'liberty/nomaflow/getting-started',
     'liberty/nomaflow/concepts',
     'liberty/nomaflow/dashboard',
+    'liberty/nomaflow/liberty-databases',
     {
       type: 'category',
       label: 'Jobs',
@@ -421,7 +428,6 @@ const sidebars: SidebarsConfig = {
             'liberty/nomasx1/settings/global/applications',
             'liberty/nomasx1/settings/global/custom-queries',
             'liberty/nomasx1/settings/global/jd-edwards',
-            'liberty/nomasx1/settings/global/udo-libraries',
             'liberty/nomasx1/settings/global/ldap',
           ],
         },
@@ -494,6 +500,7 @@ const sidebars: SidebarsConfig = {
         'liberty/nomajde/reviews/simulate-security',
         'liberty/nomajde/reviews/security-consistency',
         'liberty/nomajde/reviews/back-to-standard',
+        'liberty/nomajde/reviews/cutover-plans',
         'liberty/nomajde/reviews/omw',
       ],
     },
@@ -526,6 +533,7 @@ const sidebars: SidebarsConfig = {
           ],
         },
         'liberty/nomajde/master-data/delivered-screens',
+        'liberty/nomajde/master-data/servers-and-ocm',
       ],
     },
     {
@@ -537,6 +545,7 @@ const sidebars: SidebarsConfig = {
         'liberty/nomajde/security-maintenance/role-relationships',
         'liberty/nomajde/security-maintenance/environments',
         'liberty/nomajde/security-maintenance/security-workbench',
+        'liberty/nomajde/security-maintenance/udo-libraries',
         'liberty/nomajde/security-maintenance/menu-filtering',
       ],
     },

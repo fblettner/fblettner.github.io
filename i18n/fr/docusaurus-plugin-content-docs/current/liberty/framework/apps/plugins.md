@@ -64,7 +64,7 @@ async def reissue_drafts(*, connectors, ctx, period: str, dry_run: bool = False,
 | Argument | Origine |
 |---|---|
 | Ses propres paramètres (`period`, `dry_run`) | Les `op_kwargs` de l'étape, ou les `param_binds` de l'action. Les valeurs sont converties dans le type annoté (`int`, `bool`, dates…). |
-| **`connectors`** | Injecté : tous les connecteurs SQL et API. |
+| **`connectors`** | Injecté : tous les connecteurs SQL et API. Un connecteur SQL sur plusieurs bases arrive placé sur l'environnement du moment — le pool choisi sur la page, ou celui de la tâche et de son étape ; un pool qui n'appartient pas au connecteur le laisse sur sa base principale. Voir [Un connecteur sur plusieurs bases](../connectors.md#pool-follows). |
 | **`ctx`** | Injecté pour une étape : le contexte de l'exécution — `run_id`, `job_id`, `trigger`, `prev_rows_affected`, `parent_chain`. |
 | **`settings`** | Injecté : la configuration en cours. |
 | **`changesets`** | Injecté pour une étape : le stockage des paquets de modifications. |
@@ -133,6 +133,7 @@ L'objet que reçoit la page est un contrat : un champ s'y ajoute, il n'est jamai
 | `Record` | La fiche d'un écran, ouverte depuis la page — voir [plus bas](#page-record). | 8 |
 | `Import`, `workbook(name, sheets)` | La boîte d'import des écrans, ouverte depuis la page ; un fichier Excel de plusieurs feuilles remis à l'utilisateur — voir [plus bas](#page-import). | 9 |
 | `Grid` avec `toolbarEnd`, `noExport` | Des boutons en fin de barre d'outils de la grille, après *Exporter* ; pas d'export propre à la grille, quand la page fournit le sien. | 9 |
+| `pool()` | L'environnement choisi pour l'application — voir [plus bas](#page-pool). | 10 |
 
 #### L'assistant sur une page \{#page-assistant\}
 
@@ -153,10 +154,15 @@ Certaines pages lisent toute une plateforme, ou chaque utilisateur et chaque rè
 `callKept(fn, params, true)` est la relecture que l'utilisateur demande depuis la page (un bouton *Relire*) : la fonction s'exécute aussitôt, quelle que soit sa durée, et sa réponse remplace la réponse conservée pour tout le monde.
 
 - Une réponse est conservée par fonction, paramètres **et périmètre de données** : ce qu'a calculé un utilisateur doté d'un [périmètre de données](../build/secure/roles-and-permissions.md#data-scope) n'est jamais remis à un autre périmètre. La réponse d'une tâche — calculée sans périmètre — va aux utilisateurs qui n'en ont pas.
+- Elle est aussi conservée par **environnement**, quand l'application s'appuie sur plusieurs bases : ce qui a été lu sur une base n'est jamais présenté pour une autre ; sans environnement choisi, la réponse est celle de la base principale.
 - La permission `plugin:<référence>` est vérifiée avant toute lecture d'une réponse conservée.
 - Seule une réponse qui est un objet est conservée.
 - Une tâche prépare la réponse, pour que la première personne qui ouvre la page après la collecte de la nuit n'attende pas : l'étape `liberty.kept:j_keep` — voir [Étapes → Préparer une réponse conservée](../../nomaflow/steps.md#kept).
 - Hors d'une page, `POST /api/plugins/run` accepte `kept: "use"` ou `kept: "refresh"` dans son corps, avec le même comportement.
+
+#### L'environnement choisi \{#page-pool\}
+
+Quand l'application s'appuie sur plusieurs bases, la page lit celle choisie sous la liste des applications, comme les écrans : les fonctions qu'elle appelle reçoivent leurs connecteurs placés sur cette base, et une page ouverte redémarre quand une autre base est choisie — voir [Un connecteur sur plusieurs bases](../connectors.md#pool-follows). `pool()` renvoie le nom de l'environnement choisi, `''` quand aucun ne l'est (la base principale des connecteurs). Le serveur en tient compte de lui-même : la page n'en a besoin que pour séparer ce qu'elle garde dans le navigateur, une lecture par environnement.
 
 #### La fiche d'un écran \{#page-record\}
 

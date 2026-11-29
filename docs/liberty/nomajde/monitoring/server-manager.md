@@ -8,7 +8,7 @@ keywords: [Nomajde, JD Edwards, Server Manager, monitoring, instances, connected
 
 **Monitoring → Server Manager** shows what the JD Edwards Server Manager console knows, in seven Nomajde grids: the instances and their state, who is connected, the load of the enterprise servers and of their processes, the business function calls and errors, the Java memory of the web and AIS servers, the JDBj caches of the HTML servers. A row's menu starts, stops or restarts an instance, or clears a cache. The screens read the console **live** each time they are opened or refreshed; nothing is stored in Nomajde.
 
-For the health of the servers over time — checks every five minutes, availability, alerts — see [JDE Health Check](./jde-servers.md); to watch the instances and restart one that fails, see the *Instances watch* job in [Jobs](../jobs.md).
+For the health of the servers over time — checks every five minutes, availability, alerts — see [JDE Health Check](./jde-servers.md); to watch the instances and restart one that fails, see the *Watch the instances* job in [Jobs](../jobs.md).
 
 ---
 
@@ -264,7 +264,7 @@ The **Instances** screen (*JDE instances*) has three row actions in each row's m
 
 Everything goes through Server Manager's REST API: nothing is installed on the JD Edwards servers.
 
-The **Instances watch** job asks every enterprise, HTML and AIS server for its state and for the console's own health checks, keeps what is wrong and alerts; it can also restart an instance whose checks fail, within guards. It is described in [Jobs](../jobs.md).
+The **Watch the instances** job asks every enterprise, HTML and AIS server for its state and for the console's own health checks, keeps what is wrong and alerts; it can also restart an instance whose checks fail, within guards. It is described in [Jobs](../jobs.md).
 
 ---
 

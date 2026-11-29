@@ -250,7 +250,7 @@ L'éditeur affiche un aperçu du widget dès que le connecteur, la requête et l
 
 ### Tâches \{#jobs\}
 
-Une carte **Tâches** place l'ordonnanceur sur un tableau de bord. Chaque ligne présente la tâche — un clic l'ouvre dans Nomaflow —, sa prochaine exécution ou *En pause*, sa planification en clair (*chaque jour à 03:00*), l'état de sa dernière exécution, et trois boutons : **Exécuter** avec les valeurs enregistrées de la tâche, **Mettre la planification en pause**, **Reprendre la planification** — appliqués aussitôt. Sans identifiants, la carte liste les tâches planifiées, la plus proche d'abord, éventuellement limitées à certaines étiquettes (`main`, `nomasx1`). La carte se rafraîchit d'elle-même pendant une exécution.
+Une carte **Tâches** place l'ordonnanceur sur un tableau de bord. Chaque ligne présente la tâche par son nom — un clic l'ouvre dans Nomaflow —, sa prochaine exécution ou *En pause*, son rythme (*chaque jour à 03:00*, ou le nombre de ses planifications), l'état de sa dernière exécution, et trois boutons : **Exécuter** avec les valeurs enregistrées de la tâche, **Mettre ses planifications en pause**, **Reprendre ses planifications** — appliqués aussitôt à toutes les planifications de la tâche. Sans identifiants, la carte liste les tâches planifiées, la plus proche d'abord, éventuellement limitées à certaines étiquettes (`main`, `nomasx1`). La carte se rafraîchit d'elle-même pendant une exécution.
 
 La carte est réservée aux superutilisateurs : pour les autres, elle n'apparaît pas sur le tableau de bord.
 

@@ -694,5 +694,9 @@
   "sidebar.nomajdeSidebar.category.Tests": {
     "message": "Tests",
     "description": "The label for category Tests in sidebar nomajdeSidebar"
+  },
+  "sidebar.libertySidebar.category.Cutover plans": {
+    "message": "Plans de bascule",
+    "description": "The label for category 'Cutover plans' in sidebar 'libertySidebar'"
   }
 }

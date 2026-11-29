@@ -384,7 +384,7 @@ In the other direction, a form's **UDOs** tab lists the UDOs that sit on it, the
 | **Tabs** | One per kind of user: **Applications**, **Reports**, **Business views**, **Tables**, **Data structures**, **Event rules**, **UDOs** (the data requests, searches and form extensions that read or add the object) — and, for a table, its own **Columns**, **Indexes** and **Triggers**. |
 | **Totals** | In how many applications, forms and places the object is used, and as what: a field, a grid column, a label. |
 | **Only the customer's own objects (55 to 59)** | Keeps the objects of the customer's system codes. |
-| **Only the applications of the upgrade analysis** | Keeps the objects the [upgrade analysis](./upgrade/analysis.md) holds: the impact view of an upgrade. |
+| **Only the applications of the upgrade analysis** | Keeps the objects the [upgrade analysis](./upgrade/analysis.md) of the [environment picked](./overview.md#environment) holds: the impact view of an upgrade. |
 | **The list** | The applications or reports ranked by places; a click opens one. |
 
 **Back to …**, at the top, returns to where the search came from — same object, same form or section, same tab.

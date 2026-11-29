@@ -231,8 +231,8 @@ The schemas that locate the JD Edwards EnterpriseOne tables, each with its datab
 |---|---|
 | **JDE DTA**, **JDE CTL**, **JDE SY**, **JDE SVM**, **JDE CO**, **JDE OL** | Schemas of the business data, control, system, server map, central objects and object librarian tables. |
 | **F00950** | Schema of the security workbench table. |
-| **JDE_UDO_SEC** | Schema of the user defined objects' security table (F00950W): its rows are added to the security collected. Blank: skipped. |
-| **JDE_UDO_OL** | Schema of the user defined objects' librarian (F9860W, F9861W), read for the composite pages, the E1 pages and the inventory of user defined objects. Blank: those steps do nothing and say so. |
+| **UDO security library** (`JDE_UDO_SEC`) | Schema of the user defined objects' security table (F00950W): its rows are added to the security collected. Blank: skipped. |
+| **UDO Object Librarian library** (`JDE_UDO_OL`) | Schema of the user defined objects' librarian (F9860W, F9861W), read for the composite pages, the E1 pages and the inventory of user defined objects. Blank: those steps do nothing and say so. |
 | **…_DBLINK** | Next to each schema: the database link to reach it, blank when the JDE tables are local. |
 | **Thick LOB read (Y/N)** | Tick when the JDE tables are reached through a database link: the menus and the cross reference specifications (LOB columns) are then read by a short-lived thick-mode process. Leave cleared for a local install. |
 | **Standard Menu (Y/N)**, **E1 Pages (Y/N)**, **E1 Composite (Y/N)** | Which menus the security build reads: the standard JDE menus, the E1 pages and the composite pages. A composite page gives what its tiles open, the forms shown in its panes and the task of a task tile — for a landing page, every task under its menu; an E1 page gives the applications and reports its code calls or names. |

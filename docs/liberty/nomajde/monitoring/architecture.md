@@ -215,7 +215,7 @@ Five figures head the page: **instances running** (out of those Server Manager d
 
 Under them, each source of the diagram says whether it was read: **Server Manager instances**, **Business function calls**, **JD Edwards pool**, **Database instance**, **Database sessions** — *read*, *not read* or *not read on this database*. A source that did not answer is named in a warning with the reason, and the rest is still drawn.
 
-The page opens at once on the reading the server keeps — the last one, made by the [platform reading job](../jobs.md#platform-reading) or by anyone's last **Read again** — and the header says when it was made (*Read at 14:02*, with the day when it is older than today): an old figure is never taken for the present. **Read again** reads live, however long it takes, and replaces the kept reading for everybody. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others.
+The page opens at once on the reading the server keeps — the last one, made by the [platform reading job](../jobs.md#platform-reading) or by anyone's last **Read again** — and the header says when it was made (*Read at 14:02*, with the day when it is older than today): an old figure is never taken for the present. **Read again** reads live, however long it takes, and replaces the kept reading for everybody. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others. With several JD Edwards, readings are kept per [environment](../overview.md#environment): the page draws the one of the environment picked.
 
 ---
 
@@ -252,6 +252,8 @@ Nothing is drawn because it is usual: two servers without a line are servers bet
 ### A card's details \{#details\}
 
 A click on a card opens, on the right, what is known of it: its **State**, whether it is **Declared in Server Manager** (*no — found on the database side only* for a dashed card), its **Host**, its **Tier**, then its own facts (version, home, type, port, sessions, programs, accounts…), and **Its lines** — each line from or to it, with its evidence. A second click closes it. The **−** / **+** buttons zoom the diagram.
+
+The card *N other machines* gives its sessions, then, under **The machines (click one for what is known of it)**, a branch per machine it stands for, with its sessions; a click on a machine opens what is known of it — **Sessions**, **Active**, **Programs**, **Accounts** —, a second click closes it.
 
 ---
 

@@ -253,6 +253,18 @@ WHERE  invoice_id = :INVOICE_ID
 
 Dates and times use the server's local time, one instant per statement. In `COLUMN = {{TOKEN}}`, the value takes the column's format from the dictionary (a `jdedate` column receives CYYDDD). An unknown token makes the statement fail, so a typo does not go unnoticed.
 
+### The environment picked — `:LIBERTY_POOL` \{#liberty-pool\}
+
+An application may keep rows of its own for each environment of another connector — a history of the system it reads, when that connector runs on [several databases](../../connectors.md#multi-pool). Its queries name the bind `:LIBERTY_POOL`, and the server sets it to the environment of the moment: the pool picked under the application list, or the one of the job and its step — blank for the main database. Whatever the caller sends for it is ignored.
+
+```sql
+SELECT object_name, status, decided_by
+FROM   upgrade_review
+WHERE  environment = :LIBERTY_POOL
+```
+
+Nothing has to bind it: no `param_binds` entry, no default.
+
 ---
 
 ## Where bindings are set \{#where\}

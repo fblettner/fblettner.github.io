@@ -147,7 +147,7 @@ Open it from **Licences → Oracle**.
 |---|---|
 | **Components checked** | Every Oracle component the collection checked on the database. |
 | **In use** | The components found in use. |
-| **In use, not subscribed** | Found in use with no contract line for the application. Orange, with the reminder *to qualify before any estimate: an option can be on without being used by the application*. |
+| **In use, not subscribed** | Found in use with no contract line for the application. Orange, with the reminder *to qualify before any estimate: an option can be on without being used by the application*. The [Licensing review](../licensing-review.md#db-estimates) lists and estimates these on its *Database and other products* tab, as their database is licensed (see [Database options used without a line](../how-a-contract-is-counted.md#options)). |
 | **Subscribed, not in use** | A contract line exists and the component was not found in use. |
 
 ---

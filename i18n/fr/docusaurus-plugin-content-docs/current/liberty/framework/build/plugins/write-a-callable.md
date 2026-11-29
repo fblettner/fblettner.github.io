@@ -51,7 +51,7 @@ Quatre kwargs sont auto-injectés **quand la fonction les déclare par leur nom*
 
 | Kwarg | Type | Ce qu'il apporte |
 |---|---|---|
-| **`connectors`** | `ConnectorRegistry` | Accès à tous les pools SQL et API définis dans `connectors.toml`. `connectors.pools.engine("default")` retourne le moteur asynchrone SQLAlchemy d'un pool de base de données, `connectors.pools.directory("corp_directory")` ce qu'il faut pour s'authentifier sur un [pool d'annuaire LDAP](../../connectors.md#pool-ldap) (hôte, port, TLS, compte, mot de passe, base), `connectors.pools.where(name)` la cible d'un pool, sans son compte. |
+| **`connectors`** | `ConnectorRegistry` | Accès à tous les pools SQL et API définis dans `connectors.toml`. `connectors.pools.engine("default")` retourne le moteur asynchrone SQLAlchemy d'un pool de base de données, `connectors.pools.directory("corp_directory")` ce qu'il faut pour s'authentifier sur un [pool d'annuaire LDAP](../../connectors.md#pool-ldap) (hôte, port, TLS, compte, mot de passe, base), `connectors.pools.where(name)` la cible d'un pool, sans son compte. `connectors.sql(name)` renvoie un connecteur sur plusieurs bases placé sur l'environnement de l'étape, à défaut celui de la tâche — voir [Un connecteur sur plusieurs bases](../../connectors.md#pool-jobs). |
 | **`ctx`** | `RunContext` | L'état par exécution : `ctx.run_id`, `ctx.job_id`, `ctx.trigger`, `ctx.prev_rows_affected`, `ctx.parent_chain`. Passer `ctx.run_id` aux logs / écritures d'audit pour les aligner avec l'enregistrement d'exécution Nomaflow. |
 | **`settings`** | `Settings` | Configuration vivante — `settings.connectors.config_path`, `settings.app`, etc. Utile pour les callables qui opèrent sur les fichiers de configuration eux-mêmes. |
 | **`app_state`** | l'état du serveur | L'état vivant du serveur en cours d'exécution — les applications, les modèles de l'explorateur de données, le dictionnaire. Pour les callables qui agissent sur la configuration en service, comme `liberty.jobs.dictionary:refresh_model_dictionary`. Absent hors d'un serveur en cours d'exécution. |
@@ -80,9 +80,9 @@ La fonction reçoit `apps_id=10, max_age_days=30` en plus des auto-injections. L
 | Champ | Ce qu'il porte |
 |---|---|
 | `ctx.run_id` | L'id d'exécution Nomaflow (`run_a8c4d`). À transmettre aux logs / lignes d'audit. |
-| `ctx.job_id` | L'id du job qui a produit cette exécution (`nomajde-daily-sync`). |
+| `ctx.job_id` | L'identifiant de la tâche qui a produit cette exécution (`nomasx1-collect-all`). |
 | `ctx.trigger` | Le `Trigger` qui a déclenché l'exécution — cron / manuel / API / CLI. |
-| `ctx.prev_rows_affected` | Lignes affectées par l'étape précédente du même job (ou `None` pour la première étape). |
+| `ctx.prev_rows_affected` | Lignes affectées par l'étape précédente de la même tâche (ou `None` pour la première étape). |
 | `ctx.parent_chain` | Quand cette exécution a été créée par une étape `call_job`, la chaîne d'ancêtres `(job_id, run_id)`. Vide pour les exécutions de premier niveau. |
 
 L'usage couvre rarement tout — `ctx.run_id` est de loin le plus utilisé (journalisation d'audit, liaison de logs). Le reste est disponible quand le besoin se présente.

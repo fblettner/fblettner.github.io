@@ -187,7 +187,7 @@ Le contrat complet des variables d'environnement est documenté dans [Configurat
 
 ## Conventions de nommage
 
-- **Identifiant d'app** — chaque écran, menu et job porte un champ `app` (par exemple `nomajde`, `nomasx1`, `tutorial`). C'est l'espace de noms pour les identifiants d'écran et le préfixe de l'entrée du menu latéral.
+- **Identifiant d'app** — chaque écran, menu et tâche porte un champ `app` (par exemple `nomajde`, `nomasx1`, `tutorial`). C'est l'espace de noms pour les identifiants d'écran et le préfixe de l'entrée du menu latéral.
 - **Nom de connecteur** — court, en kebab-case (`jdedwards`, `tasks`, `crm-sql`). Le même nom apparaît dans la page catalogue, la liste d'outils de l'assistant IA et l'URL d'une requête.
 - **Nom de pool** — court, en minuscules. `default` est réservé au pool propre du framework.
 - **Code de permission** — `sql:<connector>:<query>` pour les requêtes SQL et `api:<connector>:<endpoint>` pour les endpoints HTTP/API. Les Paramètres les construisent d'eux-mêmes.

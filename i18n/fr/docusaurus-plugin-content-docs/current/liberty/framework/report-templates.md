@@ -199,6 +199,8 @@ Sous l'éditeur, **Paramètres de test** reçoit une valeur par paramètre, et *
 
 La page **Rapports** liste les rapports que l'utilisateur peut exécuter, y compris ceux des opérateurs. **Exécuter** ouvre un formulaire avec les paramètres et le format (PDF ou markdown) ; **Exécuter et télécharger** produit le fichier. Le PDF suit la charte de l'installation — [Liberty Next → Administrer → App → Charte des PDF](./build/settings-app.md#branding).
 
+Quand l'application s'appuie sur plusieurs bases, le rapport lit l'environnement choisi sous la liste des applications — voir [Un connecteur sur plusieurs bases](./connectors.md#pool-follows).
+
 ---
 
 ## Accès \{#access\}

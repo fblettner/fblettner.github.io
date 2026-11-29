@@ -92,11 +92,14 @@ A user with no conflict gets a note saying so — with a reminder to check the u
 
 ### Licence position \{#licence-position\}
 
-For one application, or every application the user may see, the tool reads the same position as the [Licensing review](./licensing-review.md) and returns:
+For one application, or every application the user may see, the tool reads the same position as the [Licensing review](./licensing-review.md), with the same rules, and returns:
 
-- **per application**: the people counted and on what basis — the modules they used, or the modules their security allows for those who signed in within the application's period —, the missing seats, the people on a module no line covers, and the **estimate** at public list price with three years of support;
+- **per application**: the people counted and on what basis — the modules they used, or the modules their security allows for those who signed in within the application's period —, the missing seats, the people on a module no line covers, and the **estimate** at public list price with three years of support — the whole estimated risk of the page, database and other products included;
 - **the lines that are full**, the **missing seats** and the **modules not covered**, per module, with their estimate;
-- **the lines counted another way** — revenue, employees, processors, Named User Plus — against what is declared or counted.
+- **the lines counted another way** — revenue, employees, processors, Named User Plus — against what is declared or counted, with the estimate of what goes beyond;
+- **the database options used and on no line of the contracts**, with how they are counted (Named User Plus or processors), their count and their estimate.
+
+Asked about every application, the tool gives **each one's figures** and, beside them, **the totals of all of them read as one**, as the review's [All applications](./licensing-review.md#all) does: a contract shared by two applications is counted once, a user ID present in both is one person. The assistant reads the totals there, never as the sum of the applications.
 
 The answer always carries the same warning as the page: a reading of the contracts applied to what was collected, an assumption to discuss with Oracle, never a certified position — and the assistant says so. The rules are those of [How a contract is counted](./how-a-contract-is-counted.md).
 

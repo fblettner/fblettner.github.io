@@ -394,9 +394,9 @@ La page comporte un en-tête et deux sections.
   <text x="280.0" y="403" fill="#c084fc" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">5</text>
   <text x="292.0" y="403" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ajouter la logique</text>
   <text x="250.0" y="424" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Un service, ce sont des étapes composées en un</text>
-  <text x="250.0" y="435" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">seul appel ; un job exécute des étapes selon un</text>
+  <text x="250.0" y="435" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">seul appel ; une tâche exécute des étapes selon un</text>
   <text x="250.0" y="446" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">planning ; une notification prévient quelqu'un.</text>
-  <text x="250.0" y="472" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">5 services · 4 jobs</text>
+  <text x="250.0" y="472" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">5 services · 4 tâches</text>
   <rect x="472.5" y="378" width="222.5" height="104" rx="9" fill="rgba(255,159,10,0.07)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="482.5" y="388" width="22" height="22" rx="5" fill="rgba(255,159,10,0.07)" stroke="#fb923c" strokeOpacity="0.5" strokeWidth="1"/>
   <rect x="488.0" y="393.5" width="11" height="11" rx="2" fill="none" stroke="#fb923c" strokeWidth="1.1"/>

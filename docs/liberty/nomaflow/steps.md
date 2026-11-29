@@ -296,7 +296,7 @@ In the job editor, the **+** on a link of the flow offers the ten types, said in
 | `type` | — | One of the ten types. |
 | **Runs by default** — `enabled` | `true` | Unticked, the step is skipped (recorded as *skipped: disabled*) unless the person who starts the job ticks it in the **Run with parameters** window. |
 | **Stopped after (seconds)** — `timeout_seconds` | `3600` | The step is cancelled after this time. Blank: one hour. |
-| **Environment** — `pool` | the connector's own | The environment (database or server) the step works on, when its connector runs on several — see [Multi-pool connectors](../framework/connectors.md#multi-pool). |
+| **Environment** — `pool` | the connector's own | The environment (database or server) the step works on, when its connector runs on several — see [Multi-pool connectors](../framework/connectors.md#multi-pool). Left blank — on a *Run a function*, *Produce a report*, *Run a query* or *Copy a table* step: the environment of the run — the schedule's or the job's **Environment**, else the pool picked on the page the job was started from —, when the connector runs on it; otherwise the connector's main database — see [Create a job](./jobs/create.md#environment). |
 | `continue_on_failure` | `false` | `true`: when the step fails (after its retries), the next steps run anyway and the run ends failed, naming it — for a job chaining independent work. A checkbox in the step editor; for every step of a job, `[jobs.step_defaults]`. |
 
 **Runs by default**, **Stopped after (seconds)** and **Environment** are under **More settings** in the step's form, folded until one of them is set. **Environment** lists the environments of the step's connector, or every environment of the installation for a step that names no connector; *the connector's own* leaves it to the connector. A *Copy a table* step names an environment on each side instead (see [below](#sql-copy)); a *Read a directory* step has its directory pool.
@@ -316,7 +316,7 @@ Runs one **named query** of a SQL connector — a query defined on the connector
 | `connector` | yes | The SQL connector. |
 | `query` | yes | The name of the query, not SQL text. |
 | `params` | no | Values bound to the query's parameters. |
-| `pool` | no | **Environment**, under **More settings**: another pool of the connector's set — see [Multi-pool connectors](../framework/connectors.md#multi-pool). |
+| `pool` | no | **Environment**, under **More settings**: another pool of the connector's set — see [Multi-pool connectors](../framework/connectors.md#multi-pool). Blank: the environment the job runs in, when the connector runs on it, else its main database. |
 
 Records the number of rows returned or affected. To refresh a materialised view, call a procedure or purge a table, write the statement as a query of the connector, then call it here.
 
@@ -328,7 +328,7 @@ Streams the rows of a source table to a target table, possibly on another databa
 
 | Field | Default | Notes |
 |---|---|---|
-| `source` = `{connector, schema, table}` | — | Required. **Schema** and **Table** are picked in the connector's database — the tables and views of the schema, each with its number of columns; a name can still be typed (a table not created yet, a database that cannot be read). **Environment** (`pool`) appears when the connector runs on several. |
+| `source` = `{connector, schema, table}` | — | Required. **Schema** and **Table** are picked in the connector's database — the tables and views of the schema, each with its number of columns; a name can still be typed (a table not created yet, a database that cannot be read). **Environment** (`pool`) appears when the connector runs on several; blank, the side follows the environment the job runs in, when its connector runs on it, else its main database. The schema may be written as the pool names it — `#SCHEMA.CTL#`, `#SCHEMA.DTA#` —: it is then the schema name of the database read, so the same step copies from production or from test; a name the pool does not set fails the step — see [Schema and DB-link tokens](../framework/connectors.md#schema-and-db-link-tokens). |
 | `target` = `{connector, schema, table}` | — | Required. Same. |
 | `mode` | `overwrite` | *Replace everything* (`overwrite`): the rows are written to a work table `<table>__new`, which then replaces the target in one transaction — the target is never empty during the copy. *Add to what is there* (`append`): rows are inserted into the target as it is. |
 | `type_coercion` | `jde` | *JD Edwards types (dates, amounts)* (`jde`) applies the JD Edwards rules (scaled decimals, Julian dates, padded codes); *As they are* (`none`) copies the values unchanged. |
@@ -511,8 +511,9 @@ A page that reads a lot opens at once on its function's [kept answer](../framewo
 | `function` | The page's function, `module:j_function` (`sales.review:j_review`). |
 | The function's parameters | The same values the page sends: an answer is kept per parameters. Only the parameters the function declares are passed — the job's shared parameters among them (an `apps_id` of a job run once per application). |
 | `langs` | `en,fr` keeps one answer per language, passed to the function as `lang` — for a function that declares it. |
+| `every_pool_of` | A connector that runs on several databases, one per environment (`jdedwards`): one answer is kept for **each** of its databases, so that the page opens at once whichever environment is picked. An environment that cannot be read is said in the run's details (`not_kept`) and the others are kept; the step fails only when none could be read. A run that has its own environment — the job's or the step's — keeps that one only. |
 
-The step runs the function and keeps its answer — computed without a data scope, it goes to the users who have none. The run's details list each answer kept, its parameters and how long it took. A function that answers something other than an object fails the step.
+The step runs the function and keeps its answer — computed without a data scope, it goes to the users who have none. An answer is kept for the environment of the run — the step's, else the job's, else the main database —, as a page opened on that environment asks for it. The run's details list each answer kept, its parameters, its environment and how long it took. A function that answers something other than an object fails the step.
 
 ```toml
 [[jobs.steps]]
@@ -520,6 +521,12 @@ name = "keep-review"
 type = "python"
 callable = "liberty.kept:j_keep"
 op_kwargs = { function = "sales.review:j_review", langs = "en,fr" }
+
+[[jobs.steps]]
+name = "keep-platform"
+type = "python"
+callable = "liberty.kept:j_keep"
+op_kwargs = { function = "erp.platform:j_overview", every_pool_of = "erp" }
 ```
 
 ---

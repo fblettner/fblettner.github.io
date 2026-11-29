@@ -1,12 +1,46 @@
 ---
 title: Jobs
-description: "The Jobs folder of the Nomajde menu: re-merge the JD Edwards security, refresh the data dictionary of the Explorer models, check the JD Edwards servers, keep the platform's figures, watch the instances and restart them when told, mail the platform synthesis and the weekly upgrade report, compare a path code with the standard — run on demand with a live log; and the AIS jobs that run a report or export a table from Nomaflow."
+description: "The Jobs folder of the Nomajde menu: re-merge the JD Edwards security, refresh the data dictionary of the Explorer models, check the JD Edwards servers, keep the platform's figures, watch the instances and restart them when told, mail the platform synthesis and the weekly upgrade report, compare a path code with the standard — run on demand with a live log; the AIS jobs that run a report or export a table from Nomaflow, and the sample that copies a JD Edwards table into a Liberty database."
 keywords: [Nomajde, jobs, re-merge security, change package, roles, data dictionary, Explorer, refresh, JD Edwards, Server Manager, health check, instances, restart, platform snapshot, capacity, platform synthesis, weekly upgrade report, PDF, back to standard, AIS, report, UBE, export, xlsx]
 ---
 
 # Jobs
 
 The **Jobs** folder, at the bottom of the Nomajde menu, runs the JD Edwards maintenance jobs on demand without opening Nomaflow. Each entry opens the job's page: its parameters, **Run**, the log followed live, the previous runs with who ran them. See [Run a job from an application's menu](../nomaflow/jobs/run-from-menu.md).
+
+---
+
+## On the Jobs page \{#names\}
+
+In **Nomaflow → Jobs**, the Nomajde jobs are listed inside the *nomajde* application by category, each under its name with its id beneath — see [The Jobs page](../nomaflow/jobs/catalog.md). Each menu entry carries the name of its job.
+
+| Category | Name | Id |
+|---|---|---|
+| Daily work | Re-merge security (change package) | `nomajde-remerge-security` |
+| Analyses | Upgrade 1 — load Oracle's object list | `nomajde-upgrade-load-release` |
+| Analyses | Upgrade 2 — analyse a path code | `nomajde-upgrade-collect` |
+| Analyses | Compare with the standard | `nomajde-standard-compare` |
+| Reports | Platform synthesis report | `nomajde-report-platform` |
+| Reports | Weekly upgrade report | `nomajde-report-upgrade` |
+| Monitoring | Check the JDE servers | `nomajde-jde-health` |
+| Monitoring | Platform snapshot | `nomajde-platform-snapshot` |
+| Monitoring | Platform reading (kept answers) | `nomajde-platform-reading` |
+| Monitoring | Watch the instances | `nomajde-instances-watch` |
+| Tools | Re-merge security (all roles) | `nomajde-remerge-security-all` |
+| Tools | Run a JDE report | `nomajde-ais-report` |
+| Tools | Export a JDE table | `nomajde-ais-export` |
+| Tools | Run the tests | `nomajde-jde-tests` |
+| Tools | Copy a JDE table | `nomajde-copy-table` |
+| Installation and maintenance | Refresh the data dictionary | `nomajde-dictionary-refresh` |
+| Demonstration | Sample cutover plans | `nomajde-cutover-samples` |
+
+The scheduled jobs come with one schedule each, named after the job and switched off: switch it on in **Nomaflow → Jobs** once the job's prerequisites are in place — see [Schedules](../nomaflow/jobs/schedules.md).
+
+## Several JD Edwards \{#environments\}
+
+With several JD Edwards behind the connector, a job works on one environment: the job's **Environment**, else the one picked on the page it was started from — a scheduled run with neither reads the main database. What it keeps is kept for that environment: the health checks, the platform's figures, the instances restarted, the server sizes, the upgrade analysis, the comparison with the standard (see [What Nomajde keeps per environment](./overview.md#environment-kept)). To follow two JD Edwards, give the job a schedule per environment rather than a copy of it.
+
+*Platform reading (kept answers)* needs nothing of the sort: one run keeps a reading for every database of the JD Edwards connector — an environment that cannot be read is named in the run, and the others are kept.
 
 ---
 
@@ -18,7 +52,7 @@ Re-merges the JD Edwards security — Security Workbench, UDO security, menu fil
 
 Re-merges the security of every active parent role, whatever the change package — after a bulk import, or to recover from a missed re-merge. On a large instance it takes several minutes. Details: [`nomajde-remerge-security-all`](../nomaflow/bundled-jobs.md#nomajde-remerge-security-all).
 
-## Refresh data dictionary (Explorer models) \{#dictionary\}
+## Refresh the data dictionary \{#dictionary\}
 
 Creates the dictionary entries the [Data Explorer](./data-explorer.md) models lack, from the JD Edwards data dictionary (F9200 / F9202 / F9210: description, type, decimals, UDC lookup), one scan per table. The labels show at once: no restart.
 
@@ -42,9 +76,9 @@ Hourly as shipped, **off** until it is turned on. A source that does not answer 
 
 Reads the platform ahead of time — the architecture (in English and in French), the servers, the performance, each section of the database audit, the capacity and its history, the server sizes and the proposed improvements — and keeps the answers. [Platform synthesis](./synthesis.md) and its pages then open at once on that reading, with the moment it was made; their **Read again** still reads live and replaces it for everybody.
 
-Daily at 06:00 as shipped, **off** until it is turned on. A part that fails does not stop the others. Read-only on JD Edwards. It is in the Jobs folder of the Nomajde menu as **Platform reading (kept answers)**, held by the predefined role **Platform operator**; turn it on from **Nomaflow → Jobs**. Details: [`nomajde-platform-reading`](../nomaflow/bundled-jobs.md#nomajde-platform-reading).
+Daily at 06:00 as shipped, **off** until its schedule is switched on. A part that fails does not stop the others. With several JD Edwards, one run keeps a reading for each database of the JD Edwards connector. Read-only on JD Edwards. It is in the Jobs folder of the Nomajde menu as **Platform reading (kept answers)**, held by the predefined role **Platform operator**; its schedule is switched on from **Nomaflow → Jobs**. Details: [`nomajde-platform-reading`](../nomaflow/bundled-jobs.md#nomajde-platform-reading).
 
-## Instances watch \{#instances-watch\}
+## Watch the instances \{#instances-watch\}
 
 Watches the JD Edwards instances through Server Manager — every enterprise server, HTML server and AIS server — every **15 minutes** as shipped, **off** until it is turned on. Everything goes through Server Manager's REST API: nothing is installed on the JD Edwards servers.
 
@@ -106,7 +140,7 @@ Not the list of the objects: **what moved this week, and what comes next** — s
 
 ## Upgrade and tests \{#upgrade-tests\}
 
-The two jobs of the upgrade analysis are started from the **Prepare for upgrade** page, with **Load Oracle's list** and **Run the analysis** — see [Prepare for upgrade](./upgrade/analysis.md#steps). **Tests → Run the tests** sits in the Tests folder of the menu — see [Non-regression tests](./tests.md#job).
+The two jobs of the upgrade analysis are started from the **Prepare for upgrade** page, with **Load Oracle's list** and **Run the analysis** — see [Prepare for upgrade](./upgrade/analysis.md#steps). The analysis finds by itself where the path code's central objects are — JD Edwards says it — and, when Nomasx-1 collects several JD Edwards, the one it collects from the same database; the two parameters remain for an installation where these answers are wrong. **Tests → Run the tests** sits in the Tests folder of the menu — see [Non-regression tests](./tests.md#job).
 
 ## Compare with the standard \{#standard-compare\}
 
@@ -116,8 +150,9 @@ Compares every standard object a path code holds as changed, and every copy of a
 |---|---|---|
 | **Path code to examine** | `PD920` | The path code whose changed objects and copies are compared. |
 | **Path code to compare with (PS920: Oracle's objects as delivered — or another)** | `PS920` | The reference. |
+| **Connector of that path code, when it is not installed in the database examined** | blank | A SQL connector of the installation, when the reference path code sits in another database — see [A pristine in another database](reviews/back-to-standard.md#pristine-elsewhere). Blank: the database examined. |
 
-No schedule: run it when needed, before an upgrade for instance. Read-only on JD Edwards; comparing a path code again replaces what was kept for it.
+No schedule: run it when needed, before an upgrade for instance. Read-only on JD Edwards; comparing a path code again replaces what was kept for it in that environment.
 
 ---
 
@@ -134,6 +169,19 @@ The same AIS calls — and a few more: count rows, call a business function, run
 
 ---
 
+## Copy a JDE table \{#copy-table\}
+
+*Copy a JDE table* (`nomajde-copy-table`, under **Tools**) is a sample, not in the Nomajde menu: it copies one JD Edwards table into a Liberty database, for a table a report or a screen needs on the Liberty side — a custom `F55…` table, say. The Nomajde pages and screens read JD Edwards directly and need no copy.
+
+To use it, **Clone** it in **Nomaflow → Jobs**, then in the clone's `copy` step:
+
+- set the **source** table, with its schema as the JD Edwards pool names it — `#SCHEMA.DTA#` for the business data, `#SCHEMA.CTL#` for the control tables…;
+- set the **target** connector, schema and table.
+
+Each run replaces the target with a full copy; a failed run leaves the previous copy in place. The source is read in the environment the job runs in — its **Environment**, else the one picked on the page it was started from —, so `#SCHEMA.DTA#` is that environment's own library. Shipped without a schedule. Details: [`nomajde-copy-table`](../nomaflow/bundled-jobs.md#nomajde-copy-table).
+
+---
+
 ## Who may run them \{#access\}
 
-An entry shows to whoever may run the job: a role that sets the entry — or its folder — to **Read and change**, or that holds the `job:<id>` permission (rule type **Job** in its *Beyond the menus* rules). **Read** alone never shows it: reading never starts anything. Each person who may run the job sees every run of it, not only their own. As shipped, the **Platform operator** role runs *Platform snapshot*, *Instances watch* and *Platform synthesis report*; the **Developer** role runs *Weekly upgrade report* and *Compare with the standard*; the **Administrator** runs them all — see [Predefined roles](./overview.md#roles).
+An entry shows to whoever may run the job: a role that sets the entry — or its folder — to **Read and change**, or that holds the `job:<id>` permission (rule type **Job** in its *Beyond the menus* rules). **Read** alone never shows it: reading never starts anything. Each person who may run the job sees every run of it, not only their own. As shipped, the **Platform operator** role runs *Platform snapshot*, *Watch the instances* and *Platform synthesis report*; the **Developer** role runs *Weekly upgrade report* and *Compare with the standard*; the **Administrator** runs them all — see [Predefined roles](./overview.md#roles).

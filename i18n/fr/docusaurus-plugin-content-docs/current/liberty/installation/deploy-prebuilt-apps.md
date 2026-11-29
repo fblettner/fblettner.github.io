@@ -38,7 +38,7 @@ La commande :
 
 Pour installer les applications en même temps que l'ensemble : `./liberty install full --apps ./liberty_apps-….whl`.
 
-Sur une installation Python, les mêmes étapes tiennent en trois commandes — voir [Serveur Python](./python-server.md#apps).
+Sur une installation Python, les mêmes étapes tiennent en quelques commandes — voir [Serveur Python](./python-server.md#apps).
 
 | Option | Effet |
 |---|---|
@@ -72,7 +72,7 @@ Un nouveau wheel apporte de nouveaux écrans, entrées de menu, éléments du di
 | Le **Serveur** que désigne un connecteur API | Toujours le vôtre, comme les pools. |
 | `theme.toml` | Toujours le vôtre. |
 
-**Les tâches Nomaflow** sont fusionnées tâche par tâche. La partie produit d'une tâche livrée — ses étapes, sa description, ses étiquettes, les paramètres qu'elle propose — est mise à jour ; ce qui a été réglé dessus est conservé : activation, planification, fuseau horaire, préréglages, alertes, réessais, niveau de journal, délai et valeurs de ses paramètres. Les tâches créées sur le serveur restent. Une tâche livrée dont les étapes ont été modifiées est conservée telle quelle et listée à la fin ; une tâche marquée `override = true` dans `jobs.toml` est toujours conservée telle qu'enregistrée.
+**Les tâches Nomaflow** sont fusionnées tâche par tâche. La partie produit d'une tâche livrée — ses étapes, sa description, ses étiquettes, les paramètres qu'elle propose — est mise à jour ; ce qui a été réglé dessus est conservé : ses planifications, fuseau horaire, préréglages, alertes, réessais, niveau de journal, délai et valeurs de ses paramètres. Les tâches créées sur le serveur restent. Une tâche livrée dont les étapes ont été modifiées est conservée telle quelle et listée à la fin ; une tâche marquée `override = true` dans `jobs.toml` est toujours conservée telle qu'enregistrée.
 
 Ce qui a été livré est enregistré sous `config/.bundled/` : la mise à jour suivante distingue ainsi « jamais modifié » de « modifié ». Les entités conservées parce qu'elles ont été modifiées localement sont listées en fin d'exécution : les marquer `override = true` pour les garder définitivement, ou relancer avec `--force-config` pour prendre la version de l'éditeur.
 
@@ -107,7 +107,7 @@ Les applications se mettent à jour en même temps que le framework avec `./libe
 
 ## Un second Nomasx-1 en parallèle \{#second-instance\}
 
-Pour analyser séparément deux systèmes sources sur un même serveur, la tâche `nomasx1-init-db` duplique la configuration de Nomasx-1 sous un autre nom (`nomasx1-clone` par défaut) et crée le schéma Nomasx-1 sur la base de cette application clonée. Voir [Tâches livrées → nomasx1-init-db](../nomaflow/bundled-jobs.md#nomasx1-init-db).
+Un seul Nomasx-1 analyse plusieurs systèmes sources : chacun fait l'objet d'une ligne de **Paramètres → Global → Applications** (voir [Applications](../nomasx1/settings/global/applications.md)), et ses collectes s'exécutent application par application. Un système source joint par plusieurs bases (production, test) correspond à un seul connecteur [sur plusieurs bases](../framework/connectors.md#multi-pool), choisies sous la liste des applications.
 
 ---
 

@@ -106,7 +106,7 @@ Une entrée de menu de type **job** place une tâche Nomaflow dans le menu d'une
 
 | Partie | Contenu |
 |---|---|
-| Titre et description | Le libellé de l'entrée de menu, puis la description de la tâche. |
+| Titre et description | Le libellé de l'entrée de menu — à défaut, le nom de la tâche dans la langue du lecteur —, puis la description de la tâche. |
 | Paramètres | Les [paramètres utilisateur](#user-params) déclarés par la tâche : une liste déroulante quand les valeurs sont fixées, une zone de saisie sinon, chacun prérempli de sa valeur par défaut. Un paramètre obligatoire porte `*` ; une liste facultative propose *(tous)*. Un paramètre qui accepte plusieurs valeurs s'affiche en cases à cocher précédées de **Tout**. |
 | Fichiers | Un sélecteur par étape `file_load` qui attend un fichier — **Fichier pour l'étape « load »**, avec la feuille quand l'étape en nomme une. Formats acceptés : `.xlsx`, `.xlsm`, `.csv`, `.txt`, `.tsv`. Une étape dotée de son propre chemin ou d'un dossier surveillé ne demande rien : elle lit son fichier. |
 | **Lancer** | Envoie les fichiers et démarre l'exécution. *Choisissez d'abord le ou les fichiers.* ou *« Société » est obligatoire.* quand un élément manque. Une seule exécution à la fois : tant qu'une exécution est en cours, le bouton reste en attente. |
@@ -126,7 +126,7 @@ Dans **Liberty Next → Écrans → Menus**, ajouter une entrée de type **Job (
 
 ### Un préréglage dans le menu \{#preset\}
 
-Une entrée peut fixer l'un des [préréglages](./schedules.md#schedulable-presets) de la tâche avec `params = { preset = "Licences" }` : la page lance alors la tâche avec les paramètres et les étapes actives de ce préréglage. Une même tâche donne ainsi plusieurs entrées de menu — *Collecter la sécurité et la SoD*, *Collecter les licences* —, chacune sur un préréglage. Le libellé de l'entrée de menu donne son titre à la page.
+Une entrée peut fixer l'un des [préréglages](./schedules.md#presets) de la tâche avec `params = { preset = "Licences" }` : la page lance alors la tâche avec les paramètres et les étapes actives de ce préréglage. Une même tâche donne ainsi plusieurs entrées de menu — *Collecter la sécurité et la SoD*, *Collecter les licences* —, chacune sur un préréglage. Le libellé de l'entrée de menu donne son titre à la page.
 
 ### Un lien avec des valeurs \{#link\}
 
@@ -154,7 +154,7 @@ Ce qu'un utilisateur peut régler en lançant la tâche depuis sa page se décla
 | **Valeur par défaut** | `default` | La valeur préremplie. |
 | **Obligatoire** | `required` | La tâche ne démarre pas sans valeur. |
 | **Choix** — *Une liste fixe* | `choices` | La page affiche une liste déroulante et refuse toute autre valeur. |
-| **Choix** — *Les lignes d'une requête*, *Les modèles Explorer d'une application*, *Les suites de tests* | `choices_from` | Les lignes d'une requête de lecture, comme les applications de Nomasx-1 ; les modèles de l'explorateur de données d'une application ; les suites des [Tests](../../framework/build/tests.md), d'un connecteur API ou de tous. |
+| **Choix** — *Les lignes d'une requête*, *Les modèles Explorer d'une application*, *Les suites de tests*, *Les bases de données*, *Les connecteurs* | `choices_from` | Les lignes d'une requête de lecture, comme les applications de Nomasx-1 ; les modèles de l'explorateur de données d'une application ; les suites des [Tests](../../framework/build/tests.md), d'un connecteur API ou de tous ; les bases sur lesquelles s'exécute un connecteur — sa base principale d'abord — ou tous les pools de l'installation (`pools:<connecteur>`, `pools`) ; les connecteurs de l'installation, tous ou seulement ceux de type SQL ou API (`connectors`, `connectors:sql`, `connectors:api`). |
 | **Plusieurs valeurs** | `multiple` | Plusieurs valeurs peuvent être cochées, avec **Tout**. |
 | **Une exécution par valeur de** | `for_each` | Voir ci-dessous. |
 
@@ -177,6 +177,6 @@ Une valeur vide signifie *non renseigné* : la valeur par défaut de l'étape s'
 
 | Application | Dossier | Tâches |
 |---|---|---|
-| Nomasx-1 | **Tâches** | Collecter la sécurité et la SoD, Collecter les licences, Rapport d'audit des licences, Rapport sécurité et SoD — voir [Tâches de Nomasx-1](../../nomasx1/jobs.md). |
-| Nomajde | **Tâches** | Refusionner la sécurité (paquet de changements), Refusionner la sécurité (tous les rôles), Rafraîchir le dictionnaire (modèles Explorateur) — voir [Tâches de Nomajde](../../nomajde/jobs.md). |
+| Nomasx-1 | **Tâches** | Collecter la sécurité et la SoD, Collecter les licences, Collecter l'utilisation des objets (OUT), Rapport d'audit des licences, Rapport sécurité et SoD — voir [Tâches de Nomasx-1](../../nomasx1/jobs.md). |
+| Nomajde | **Tâches** | Refusionner la sécurité (paquet de changements), Refusionner la sécurité (tous les rôles), Rafraîchir le dictionnaire de données, Vérifier les serveurs JDE, Relevé de la plateforme, Lecture de la plateforme (réponses conservées), Surveiller les instances, Rapport de synthèse de la plateforme, Rapport hebdomadaire de montée de version, Comparer au standard — voir [Tâches de Nomajde](../../nomajde/jobs.md). |
 | Démo des ventes | **Import** | Fichier articles, Fichier sociétés, Fichier ventes (un mois), Recalculer les périodes, Charger les fichiers d'exemple — voir [La démo des ventes](../../framework/demo-app.md#loads). |

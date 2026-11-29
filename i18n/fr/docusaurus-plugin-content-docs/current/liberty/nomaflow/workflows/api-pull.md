@@ -64,7 +64,6 @@ Enregistrer une fois le paquet pour que ses lignes arrivent dans le journal de l
 ```toml title="jobs.toml"
 [[jobs]]
 id = "pull-releases"
-schedule = "15 * * * *"
 timezone = "Europe/Paris"
 tags = ["integration"]
 
@@ -72,6 +71,10 @@ tags = ["integration"]
 attempts = 3
 backoff = "exponential"
 base_seconds = 30
+
+[[jobs.schedules]]
+name = "Every hour"
+schedule = "15 * * * *"
 
 [[jobs.steps]]
 type = "python"
@@ -89,5 +92,5 @@ Une erreur levée par `raise_for_status()` fait échouer l'étape ; la politique
 | Besoin | Modification |
 |---|---|
 | Résultats paginés | Boucler sur le lien de page suivante de l'API dans la fonction. |
-| Un autre dépôt selon une autre planification | Un préréglage avec son propre `repo` et sa planification — voir [Préréglages planifiables](../jobs/schedules.md#schedulable-presets). |
+| Un autre dépôt selon une autre planification | Un préréglage qui donne à l'étape son propre `repo`, et une seconde planification lancée avec lui — voir [Préréglages et planifications](../jobs/schedules.md#presets). |
 | Seulement vérifier qu'un service répond | Une étape `http` sur son URL de santé suffit. |

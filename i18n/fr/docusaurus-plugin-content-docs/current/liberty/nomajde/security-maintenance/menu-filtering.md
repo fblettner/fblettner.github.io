@@ -149,7 +149,7 @@ La grille n'est pas lue à l'ouverture de l'écran : renseigner les filtres, pui
 | **Tâche enfant** | La tâche masquée ou affichée, par son nom. |
 | **Object** | L'objet que lance la tâche enfant, s'il y en a un. En lecture seule. |
 | **Affichée** | Cochée : la tâche est affichée pour le rôle ; décochée : elle est masquée. Un dossier masqué masque tout ce qui est dessous. |
-| **User ID**, **Date Maj**, **Time Last Updated** | Qui a modifié la ligne et quand — renseignés à chaque enregistrement. En lecture seule. |
+| **User ID**, **Date Maj**, **Heure de dernière mise à jour** | Qui a modifié la ligne et quand — renseignés à chaque enregistrement. En lecture seule. |
 
 **Filtres avancés** : **Role**, **Vue de tâches**, **Object**.
 

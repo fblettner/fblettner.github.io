@@ -1,6 +1,6 @@
 ---
 title: Pricing
-description: "Unit list price, minimum and support fee per component × metric — the price book the Nomasx-1 Licensing review uses to estimate the cost of missing seats, modules not covered and Named User Plus beyond the subscription."
+description: "Unit list price, minimum and support fee per component × metric — the price book the Nomasx-1 Licensing review uses to estimate the cost of missing seats, modules not covered, Named User Plus and other lines beyond the subscription, and database options used without a line."
 keywords: [Nomasx-1, settings, pricing, list price, support fee, minimum per processor, licensing review, price book]
 ---
 
@@ -8,7 +8,7 @@ keywords: [Nomasx-1, settings, pricing, list price, support fee, minimum per pro
 
 The **Pricing** screen is the price book Nomasx-1 uses to estimate the financial risk. One line per `(Component, Metric)`. Each row carries the unit list price, the minimum quantity Oracle imposes on the metric, and the annual support fee.
 
-The [Licensing review](../../licensing-review.md#risk) prices each missing seat and each user of a module no line covers at the *Application User* price of the module plus three years of support, and the Named User Plus beyond a subscription at their own price; the *Minimum* gives the Named User Plus per processor (see [How a contract is counted](../../how-a-contract-is-counted.md#named)).
+The [Licensing review](../../licensing-review.md#risk) prices each missing seat and each user of a module no line covers at the *Application User* price of the module plus three years of support, the Named User Plus beyond a subscription at their own price, a line counted in employees or processors beyond its subscription at each module's price for that metric, and a database option used without a line at its own price for the metric its database is licensed in; the *Minimum* gives the Named User Plus per processor (see [How a contract is counted](../../how-a-contract-is-counted.md#named)).
 
 ---
 

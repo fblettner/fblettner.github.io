@@ -1,6 +1,6 @@
 ---
 title: Security consistency
-description: "Reviews → Security consistency in Nomajde: twelve checks on the JD Edwards EnterpriseOne Security Workbench, roles and role assignments — security open by default, lines for nobody or on nothing, lines that say nothing new, row security that cannot work, roles with the same sequence, assignments not in effect — read as the page opens, each finding with what to do. Nothing is changed."
+description: "Reviews → Security consistency in Nomajde: twelve checks on the JD Edwards EnterpriseOne Security Workbench, roles and role assignments — security open by default, lines for nobody or on nothing, lines that say nothing new, row security that cannot work, roles with the same sequence, assignments not in effect — the last reading kept and read again on demand, each finding with what to do. Nothing is changed."
 keywords: [Nomajde, JD Edwards, JDE E1, security consistency, Security Workbench, F00950, F0092, F00926, F95921, row security, security audit, "*PUBLIC", "*ALL", role sequence]
 ---
 
@@ -8,7 +8,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, security consistency, Security Workbench
 
 **Reviews → Security consistency** reads the JD Edwards EnterpriseOne security for what does not add up. A security that grew over years holds lines nobody would write again: lines for users who left, lines that repeat what another line says, row security that restricts nothing. Twelve checks read the Security Workbench (`F00950`), the profiles (`F0092`), the roles and their sequence (`F00926`) and the role assignments (`F95921`), and list each line to review **with what to do**.
 
-The page reads as it opens: there is nothing to choose. Nothing is changed: the corrections are made in the [Security Workbench](../security-maintenance/security-workbench.md), the Security Maintenance screens or [Security Management](../security-management/overview.md).
+There is nothing to choose: the page opens on its last reading and says when it was made; **Read again** reads anew. Nothing is changed: the corrections are made in the [Security Workbench](../security-maintenance/security-workbench.md), the Security Maintenance screens or [Security Management](../security-management/overview.md).
 
 ---
 
@@ -25,6 +25,9 @@ The page reads as it opens: there is nothing to choose. Nothing is changed: the 
   <rect x="220" y="20" width="760" height="322" rx="14" fill="url(#njcons-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Security consistency</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Security lines that serve nothing or contradict each other.</text>
+  <text x="894" y="47.5" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Read on 28 Nov at 06:10</text>
+  <rect x="902" y="34" width="60" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="932.0" y="47.5" fill="#e2e8f0" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read again</text>
   <rect x="240.0" y="76" width="137.6" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
   <text x="250.0" y="100" fill="#fb923c" fontSize="15" fontWeight="700" fontFamily="system-ui, sans-serif">57</text>
   <text x="250.0" y="114" fill="#64748b" fontSize="7" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TO REVIEW</text>
@@ -87,15 +90,15 @@ The page reads as it opens: there is nothing to choose. Nothing is changed: the 
   <text x="644" y="292.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">sequence 20, as AR_CLERK</text>
   <text x="804" y="292.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Give each role its own…</text>
   <rect x="240" y="304" width="720" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">A role with no line</text>
+  <text x="250" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">A role with no security line</text>
   <text x="406" y="318.5" fill="#94a3b8" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">low</text>
   <text x="460" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">FIN_CLOSE</text>
   <text x="570" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">—</text>
   <text x="644" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">no line in the workbench…</text>
-  <text x="804" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Give it its security or…</text>
+  <text x="804" y="318.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">No line in the Security Workbench…</text>
   <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Read as it opens</text>
-  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nothing to choose, no button</text>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Opens on the last reading</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">says when it was read</text>
   <line x1="200" y1="99.0" x2="240" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
   <rect x="20" y="206" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="221" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One row per finding</text>
@@ -117,13 +120,19 @@ The page reads as it opens: there is nothing to choose. Nothing is changed: the 
   <text x="1010" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What to do</text>
   <text x="1010" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">for each finding</text>
   <line x1="1000" y1="257.0" x2="840" y2="239" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
+  <rect x="1000" y="24" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="39" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Read again</text>
+  <text x="1010" y="52" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">reads anew, for everybody</text>
+  <line x1="1000" y1="41" x2="966" y2="44" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
 </svg>
 
 ---
 
 ## Reading the page \{#read\}
 
-The twelve checks run as the page opens; *reading…* shows until they are done. The figures:
+The reading is kept, as the Monitoring pages' are: the page opens at once on the last one, made by anyone's last **Read again**, and the bar above the figures says when it was made (*Read at 06:10*, with the day when it is older than today). **Read again** runs the twelve checks anew and replaces the kept reading for everybody; *reading…* shows until they are done, the previous reading staying on screen meanwhile. With no reading kept yet, the first opening reads. With several JD Edwards, each [environment](../overview.md#environment) keeps its own reading.
+
+The figures:
 
 | Figure | Content |
 |---|---|
@@ -133,7 +142,15 @@ The twelve checks run as the page opens; *reading…* shows until they are done.
 | **in row security** | Findings on row security. |
 | **roles and assignments** | Findings on the roles and their assignments. |
 
-The list gives one row per finding: **Finding**, **Severity**, **User / role**, **Object**, **Detail** (the line in words) and **What to do**. It is sorted by severity; each check lists 2,000 findings at most, while the figures count them all. When every check comes back empty, a banner says *Nothing to review*. When the Object Librarian cannot be read, a banner says that objects that do not exist were not checked; the other checks still run.
+The list gives one row per finding: **Finding**, **Severity**, **User / role**, **Object**, **Detail** (the line in words) and **What to do**. It is sorted by severity and holds every finding the figures count; the grid pages through them. When every check comes back empty, a banner says *Nothing to review*. When the Object Librarian (F9860) or its forms table (F9865) cannot be read, a banner names both tables and says that objects that do not exist were not checked; the other checks still run. Under the figures, one line says how [row security works on this system](#row-security-mode): *exclusive* or *inclusive*.
+
+### How many rows are read \{#read-limit\}
+
+Every read stops at the rows the JD Edwards connector allows: its **Rows read at most**, else its pool's (see [Tuning](../../framework/connectors.md#pool-tuning)), else 1 000. Nothing else limits them, so on a large system this setting decides whether the page sees the whole security.
+
+- When the read of the Security Workbench lines, the profiles, the role sequences or the role assignments reaches it, a banner says so: *A reading stopped at N rows, the most the JD Edwards pool allows … Raise it to read everything.* What the page finds is then incomplete; raise the pool's **Rows read at most** and **Read again**.
+- When the list of the objects (F9860 and F9865) reaches it, the check *A line on an object or a form that does not exist* is left out, with the banner on the Object Librarian, rather than report as missing objects that exist but were not read.
+- When the list of the roles that hold menu filtering or UDO security lines reaches it, the check *A role with no security line* is left out for the same reason.
 
 ---
 
@@ -145,7 +162,7 @@ The list gives one row per finding: **Finding**, **Severity**, **User / role**, 
 |---|---|---|
 | **The security is open by default** — no `*PUBLIC` line closes `*ALL` | high | Close `*ALL` for `*PUBLIC` (type 3, run `N`), then open what each role needs: until then every application nobody named is allowed. |
 | **A line for a user or role that no longer exists** | high | Delete it: it applies to nobody. |
-| **A line on an object that does not exist** | medium | Delete it, or correct the object name: it secures nothing. |
+| **A line on an object or a form that does not exist** — a name neither the Object Librarian nor its forms table (F9865) knows | medium | Delete it, or correct the name: it secures nothing. |
 | **A line that says nothing new** — the same role already says so on `*ALL`, or `*PUBLIC` does | low | Delete it: fewer lines, same security. |
 | **Actions given on what cannot be run** — add, change or delete on an application the same user or role may not run | low | Delete the action line, or open the application. |
 | **Security written on a user** — application, action or row security on a user rather than a role | medium | Move these lines to a role and give the role: lines on a user are forgotten when the person changes job. |
@@ -156,21 +173,34 @@ The list gives one row per finding: **Finding**, **Severity**, **User / role**, 
 |---|---|---|
 | **Row security: from is after thru** | high | Correct the range: as written it holds no value. |
 | **Row security: ranges that overlap and disagree** — two ranges of one table and data item, for the same user or role, that overlap and say different things | medium | Make the ranges distinct. |
-| **Row security that restricts nothing** — ranges that allow, while nothing is forbidden on that item for anybody | medium | Add the line that forbids (usually `*PUBLIC` on the whole range), or delete these: JD Edwards allows what no rule forbids. |
+| **Row security that restricts nothing** — ranges that allow, while nothing is forbidden on that item for anybody; reported only in exclusive mode | medium | Add the line that forbids (usually `*PUBLIC` on the whole range), or delete these: in exclusive row security an allowed range alone changes nothing. |
+
+A security line may name a form (`W0411G`) rather than an application: the check reads the forms as the Security Workbench's own list of objects does, and knows the Data Browser's entry (`DATABROWSE`).
+
+### Row security: exclusive or inclusive \{#row-security-mode\}
+
+JD Edwards applies row security in one of two ways, for the whole system:
+
+| Mode | How it works |
+|---|---|
+| **Exclusive** — JD Edwards' default | Everything is open; the ranges that say `N` are taken out. |
+| **Inclusive** | Everything is closed; only the ranges that say `Y` are let in. |
+
+The page reads the system's choice in F00950 and says it under the figures. *Row security that restricts nothing* is reported in exclusive mode only: in inclusive mode, the ranges that allow are the restriction itself. A range forbidden on `*ALL` tables counts for each table. The record that holds the system's choice is not read as a security line.
 
 ### Roles and assignments \{#checks-roles\}
 
 | Finding | Severity | What to do |
 |---|---|---|
 | **Roles with the same sequence** | medium | Give each role its own sequence number: between two equal ones, which is read first is not defined. |
-| **A role with no line** | low | Give it its security or delete it: it adds nothing to whoever holds it. |
+| **A role with no security line** — no line in the Security Workbench, the menu filtering or the UDO security | low | Give it its security or delete it: it adds nothing to whoever holds it. |
 | **An assignment not in effect** — expired, or not yet effective | low | Delete the expired ones; check the dates of those not yet effective. |
 
 ---
 
 ## Access \{#access\}
 
-The page is in the **Reviews** folder of the Nomajde menu. The predefined roles **Security administrator**, **Platform operator** and **Administrator** hold it (see [Predefined roles](../overview.md#roles)). The connection used to read JD Edwards needs read access to `F00950`, `F0092`, `F00926`, `F95921` and the Object Librarian (`F9860`).
+The page is in the **Reviews** folder of the Nomajde menu. The predefined roles **Security administrator**, **Platform operator** and **Administrator** hold it (see [Predefined roles](../overview.md#roles)). The connection used to read JD Edwards needs read access to `F00950`, `F0092`, `F00926`, `F95921`, the Object Librarian (`F9860`) and its forms (`F9865`), the menu filtering (`F9006`) and the UDO security (`F00950W`).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: How a contract is counted
-description: "How the Nomasx-1 Licensing review reads an Oracle contract for JD Edwards: who is counted, how a user is placed on bundles and module lines, revenue, employee and processor lines, Oracle's core factor and VMware clusters, Named User Plus on a database, components included in another, modules no line covers. An assumption at public list prices, never a certified position."
+description: "How the Nomasx-1 Licensing review reads an Oracle contract for JD Edwards: who is counted, how a user is placed on bundles and module lines, revenue, employee and processor lines, Oracle's core factor and VMware clusters, Named User Plus on a database, components included in another, modules no line covers, lines beyond their subscription and database options used without a line. An assumption at public list prices, never a certified position."
 keywords: [Nomasx-1, licensing review, Oracle contract, bundle, Application User, Enterprise $M, employees, processor licence, core factor, VMware cluster, Named User Plus, minimum per processor, Technology Foundation, JD Edwards]
 ---
 
@@ -123,6 +123,10 @@ A line in **Enterprise $M** covers its modules for every user. What is compared 
 
 One figure per contract and metric: when several lines of a contract are counted on the revenue, the subscription is the largest of their quantities. A figure that is not declared shows *not declared*.
 
+### Beyond the subscription \{#beyond\}
+
+What a line counted another way exceeds is estimated as a missing seat is: for **each module of the line** — the component of a line on a component (what it includes is not bought again), every module of a bundle —, what goes beyond × (list price + 3 × yearly support) of that module **for the line's metric**: per employee, per processor, per million of revenue. The revenue and employee lines are estimated on the *Financial risk* tab, the processor lines on the *Database and other products* tab.
+
 ---
 
 ## Processors \{#processors\}
@@ -134,6 +138,8 @@ A line per **Processor** on the database is compared with the processor licences
 - a **virtual machine that is not a hardware partition** (VMware and the like) counts **every physical host of its cluster**, whatever its own size. A cluster is counted once, however many machines of the product run on it.
 
 The machines, their processor family, their virtualisation and their cluster are stated in Nomajde's [Server sizes](../nomajde/monitoring/server-sizes.md); the database servers are those whose role carries a database, the hosts of a cluster those with the role *Physical host of a cluster (hypervisor)*. With no server stated, the reading takes the CPU count the database gave at its collection, read as x86. A cluster whose hosts are not stated, or a server with no size, makes the figure **a floor**, and the page says so.
+
+What exceeds the subscription is estimated as on the [revenue and employee lines](#beyond), at each module's processor price — except a module the contract also counts in Named User Plus: it is estimated on that line only, never twice, and the processor line says *estimated on its Named User Plus line*.
 
 ---
 
@@ -149,7 +155,34 @@ A database, its options and its management packs licensed per **Named User Plus*
 
 The database's own accounts are read with its properties at the database collection. Until that collection has run, every open account is counted, Oracle's own included, and the page says so.
 
-What exceeds the subscription is priced in the *Financial risk* tab at the Named User Plus list price with three years of support.
+What exceeds the subscription is priced on the *Database and other products* tab at the Named User Plus list price with three years of support.
+
+---
+
+## Database options used without a line \{#options\}
+
+The database collection says which options and packs of the database were **used**. One that no line of the contracts covers is listed and estimated on the *Database and other products* tab, licensed **as its database is**:
+
+- the database is licensed per Named User Plus: the option counts the same number — the database's count, never below its minimum;
+- otherwise: the processors of the database servers;
+- at the option's list price for that metric, with three years of support; an option with no price says *no price*.
+
+The editions follow their order: a line on **Enterprise Edition** covers the use of **Standard Edition**. What the collection found on and used is on [Licences → Oracle](./licenses/oracle.md); an option can be on, or used once by a tool, without the application needing it — to qualify before any discussion.
+
+---
+
+## Several applications read as one \{#several\}
+
+The Licensing review and its PDF can read **all JD Edwards applications together** (see [All applications](./licensing-review.md#all)). Each application is first read on its own — its users, on the basis that applies to it (the modules used where Object Usage Tracking has data, else the modules their security allows, within that application's period) — then the readings are put together:
+
+- **every contract** linked to one of the applications is counted once — a contract linked to two of them brings its lines once;
+- **a user ID** present in several applications is **one person**, who needs every module they need in any of them, and is placed once on the lines, as [above](#placing);
+- **an employee number** is one employee, over the latest collection of each application;
+- **the database processors** collected for each application are added up, each application having its own database;
+- a database licensed per **Named User Plus** is counted once per contract, with the users of all its applications;
+- **a database option used** on the database of any of the applications is listed once.
+
+Taking a user ID for one person across applications is an assumption, and the page and the PDF say so. Such a reading is not stored as any one application's figure.
 
 ---
 
@@ -159,7 +192,8 @@ What exceeds the subscription is priced in the *Financial risk* tab at the Named
 |---|---|
 | A missing seat, a user on a module no line covers | One *Application User*: list price + 3 × yearly support of the module. |
 | Named User Plus beyond the subscription | Each one: list price + 3 × yearly support of the database, option or pack. |
+| Revenue, employees, processors beyond the subscription | For each module of the line: what goes beyond × (list price + 3 × yearly support) at the price for that metric. |
+| A database option used without a line | Its database's Named User Plus count, else its processors, × (list price + 3 × yearly support) of the option. |
 | Data Integrator, Analytics Server | The amounts of their findings. |
-| Revenue, employees, processors beyond the subscription | Not priced: signalled on the page. |
 
 The prices are those of [Pricing](./settings/pricing/pricing.md); a module with no price adds nothing and says *no price*.

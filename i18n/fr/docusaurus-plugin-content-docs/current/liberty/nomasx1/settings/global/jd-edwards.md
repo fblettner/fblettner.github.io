@@ -182,16 +182,16 @@ Le champ **Application ID** au-dessus de la grille la restreint à une applicati
   <text x="451.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_F00950_DBLINK</text>
   <rect x="451.0" y="282" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="461.0" y="296.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <text x="667.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_SEC</text>
+  <text x="667.0" y="276" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">BIBLIOTHÈQUE DE SÉCURITÉ UDO</text>
   <rect x="667.0" y="282" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="677.0" y="296.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">SY920</text>
-  <text x="883.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_SEC_DBLINK</text>
+  <text x="883.0" y="276" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">BIBLIOTHÈQUE DE SÉCURITÉ UDO LIEN DE BASE</text>
   <rect x="883.0" y="282" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="893.0" y="296.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <text x="235.0" y="322" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_OL</text>
+  <text x="235.0" y="322" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">BIBLIOTHÈQUE OBJECT LIBRARIAN UDO</text>
   <rect x="235.0" y="328" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="245.0" y="342.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">OL920</text>
-  <text x="451.0" y="322" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_OL_DBLINK</text>
+  <text x="451.0" y="322" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">BIBLIOTHÈQUE OBJECT LIBRARIAN UDO LIEN DE BASE</text>
   <rect x="451.0" y="328" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="461.0" y="342.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
   <text x="667.0" y="322" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LECTURE LOB EN MODE THICK (O/N)</text>
@@ -269,8 +269,8 @@ Le champ **Application ID** au-dessus de la grille la restreint à une applicati
 | **JDE CO** | Schéma des objets centraux — les spécifications lues par la référence croisée. |
 | **JDE OL** | Schéma de l'Object Librarian (F9860, F9861) — catalogue des objets et menus. |
 | **F00950** | Schéma de la table du security workbench, quand ce n'est pas le schéma système. |
-| **JDE_UDO_SEC** | Schéma de la table de sécurité des objets utilisateur (F00950W) : ses lignes sont collectées dans la [sécurité des UDO](../../applications/rights/udo-security.md), et les lignes de consultation des pages composites et E1 alimentent les droits. Vide : ignorée. |
-| **JDE_UDO_OL** | Schéma de la bibliothèque des objets utilisateur (F9860W, F9861W), lue pour les pages composites, les E1 pages et l'inventaire des objets utilisateur. Vide : ces étapes ne font rien et le signalent. |
+| **Bibliothèque de sécurité UDO** (`JDE_UDO_SEC`) | Schéma de la table de sécurité des objets utilisateur (F00950W) : ses lignes sont collectées dans la [sécurité des UDO](../../applications/rights/udo-security.md), et les lignes de consultation des pages composites et E1 alimentent les droits. Vide : ignorée. |
+| **Bibliothèque Object Librarian UDO** (`JDE_UDO_OL`) | Schéma de la bibliothèque des objets utilisateur (F9860W, F9861W), lue pour les pages composites, les E1 pages et l'inventaire des objets utilisateur. Vide : ces étapes ne font rien et le signalent. |
 | **…_DBLINK** | À côté de chaque schéma : le lien de base qui y mène. Vide quand les tables JDE sont dans la base à laquelle Nomasx-1 se connecte. |
 | **Lecture LOB en mode thick (O/N)** | À cocher quand les tables JDE sont atteintes par un lien de base : les menus et les spécifications (colonnes LOB) sont alors lus par un processus thick de courte durée. |
 | **Menu standard (Y/N)** | Lire les menus JDE standard pour construire la sécurité. |
@@ -288,7 +288,7 @@ Les menus lus déterminent les chemins d'accès derrière *Menus*, *Droits*, la 
 ## Conseils & bonnes pratiques
 
 - **Demander à l'administrateur JDE** les noms des schémas et des liens de base : ils viennent de l'installation JDE (path code, sources de données).
-- **Vérifier d'abord la bibliothèque** dans l'écran [Bibliothèques UDO](./udo-libraries.md) : il recense chaque bibliothèque qui contient F00950W, F9860W et F9861W, et marque celle de structure 9.2 à indiquer dans **JDE_UDO_SEC** et **JDE_UDO_OL**.
-- **Renseigner JDE_UDO_OL** sur toute installation en Tools 9.2 : une grande part de ce que modifie un client est un objet utilisateur, et les pages composites donnent des chemins d'accès absents des menus standard.
+- **Vérifier d'abord la bibliothèque.** Avec Nomajde, son écran [Bibliothèques UDO](../../../nomajde/security-maintenance/udo-libraries.md) (**Maintenance de la sécurité → Bibliothèques UDO**) recense chaque bibliothèque qui contient F00950W, F9860W et F9861W, et marque celle de structure 9.2 à indiquer dans **Bibliothèque de sécurité UDO** et **Bibliothèque Object Librarian UDO**. Sans Nomajde, les deux champs se renseignent à la main, avec la bibliothèque communiquée par l'administrateur JD Edwards.
+- **Renseigner le champ Bibliothèque Object Librarian UDO** sur toute installation en Tools 9.2 : une grande part de ce que modifie un client est un objet utilisateur, et les pages composites donnent des chemins d'accès absents des menus standard.
 - **Ne cocher la lecture LOB en mode thick qu'avec un lien de base** ; une installation locale lit directement les colonnes LOB.
 - **Garder une rétention OUT plus longue que l'intervalle de collecte**, pour qu'aucune ligne d'utilisation ne soit purgée avant sa lecture par Nomasx-1.

@@ -204,11 +204,11 @@ A copy carries names of its own: `P550101` for `P0101`, its forms `W550101A` for
 
 ## The page \{#page\}
 
-The heading names the path code, the path code it was compared with and the date of the comparison. When several path codes were compared, a list next to the buttons switches from one to the other.
+The heading names the path code, the path code it was compared with — followed by the connector it was read through when it sits in [another database](#pristine-elsewhere) — and the date of the comparison. When several path codes were compared, a list next to the buttons switches from one to the other. With several JD Edwards, the page shows the comparisons of the [environment picked](../overview.md#environment): each environment keeps its own.
 
 | Button | Does |
 |---|---|
-| **Compare a path code** / **Compare again** | Opens the [comparison job](#job), with the path code and the reference already filled in. **Compare a path code** before the first comparison, **Compare again** after. Shows only to those who may run the job. |
+| **Compare a path code** / **Compare again** | Opens the [comparison job](#job), with the path code, the reference and the database it was read in already filled in. **Compare a path code** before the first comparison, **Compare again** after. Shows only to those who may run the job. |
 | **Read again** | Reads the list again — after a comparison, for instance. |
 
 Before the first comparison, the page says so: the comparison reads every standard object the path code holds as changed and compares it with the path code named, read-only, in a few minutes.
@@ -275,10 +275,19 @@ The job **Compare with the standard** (`nomajde-standard-compare`, menu **Jobs**
 |---|---|---|
 | **Path code to examine** | `PD920` | The path code whose changed objects and copies are compared. |
 | **Path code to compare with** | `PS920` | The reference: `PS920` for Oracle's objects as delivered, or another path code. |
+| **Connector of that path code, when it is not installed in the database examined** | blank | Where the reference path code is read when it sits in another database — see [below](#pristine-elsewhere). |
 
 The job is read-only on JD Edwards: it reads the specifications of the two path codes, runs no Oracle batch and adds nothing to JD Edwards. A path code cannot be compared with itself. It has no schedule: run it before an upgrade, or after a clean-up, to see where things stand.
 
 Opening a row does not need the job again: the comparison of that object is made on the spot.
+
+The job compares the path code of the JD Edwards it runs for — its **Environment**, or the [environment picked](../overview.md#environment) on the page it was started from — and keeps the verdicts for that environment: comparing a path code again replaces only what that environment held.
+
+### A pristine in another database \{#pristine-elsewhere\}
+
+The pristine path code is not always installed in the database examined: it may sit in a database of its own, kept for reference. **Connector of that path code** names it — a list of the installation's SQL connectors; one of the JD Edwards connector's other databases may be named too. The reference side is then read in that database, with its own schema names and database links, and its central objects where JD Edwards, in that database, says they are. The path code examined is still read where it always is.
+
+The connector is kept with the comparison: an object opened on the page is read in the same place, the heading names the reference side by that connector, as the job asks for it — *PD920 compared with PS920 (jde_pristine) on …* —, and **Compare again** opens the job with that connector already set. When one of the JD Edwards connector's other databases was named, the heading shows that database. Left blank, the reference is read in the database examined.
 
 ### A JD Edwards behind a database link \{#dblink\}
 
@@ -288,7 +297,7 @@ When Liberty reaches the JD Edwards libraries through a database link, the job a
 
 ## Access \{#access\}
 
-The page is in the **Development** folder of the Nomajde menu. The predefined roles **Developer** and **Administrator** hold it, and may run the comparison job (see [Predefined roles](../overview.md#roles)). The buttons that open the job show only to those who may run it. The connection used to read JD Edwards needs read access to the Object Librarian, the central objects of the two path codes and the OMW tables.
+The page is in the **Reviews** folder of the Nomajde menu. The predefined roles **Developer** and **Administrator** hold it, and may run the comparison job (see [Predefined roles](../overview.md#roles)). The buttons that open the job show only to those who may run it. The connection used to read JD Edwards needs read access to the Object Librarian, the central objects of the two path codes and the OMW tables.
 
 ---
 

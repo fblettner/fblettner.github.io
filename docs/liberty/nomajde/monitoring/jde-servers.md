@@ -141,7 +141,7 @@ keywords: [Nomajde, JD Edwards, monitoring, Server Manager, health check, enterp
 
 ## The grid \{#grid\}
 
-The grid is read-only and lists every check kept, newest first. It opens on the checks of the last 7 days: the period on **Checked at**, in the advanced filters, widens or narrows that window (*All dates* shows every check kept, see `keep_days` in [Parameters](#parameters)).
+The grid is read-only and lists every check kept for the [environment picked](../overview.md#environment), newest first. It opens on the checks of the last 7 days: the period on **Checked at**, in the advanced filters, widens or narrows that window (*All dates* shows every check kept, see `keep_days` in [Parameters](#parameters)).
 
 | Column | Content |
 |---|---|

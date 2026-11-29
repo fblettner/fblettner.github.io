@@ -194,7 +194,7 @@ Une installation est rattachée à un contrat : le champ **Contrat** de l'en-tê
 
 Licences achetées en deux commandes pour les mêmes machines, ou Named User Plus ajoutés plus tard par un autre contrat : l'installation n'est décrite **qu'une fois**, sous un seul contrat. Dans le bloc **Souscrit** de ce contrat, **un autre contrat la couvre aussi…** désigne les autres contrats ; leurs lignes sont alors comptées avec celles de l'installation, chacune précédée de son numéro de contrat, et **Retirer** enlève un contrat de la liste. Seul un contrat sans machine propre pour ce produit, et qui n'est pas déjà compté avec une autre installation, peut être choisi.
 
-Ouverte sur un contrat compté avec un autre, la page l'indique — *Les lignes de ce contrat sont comptées avec l'installation décrite sous le contrat …* — et **Ouvrir le contrat …** mène à l'installation ; aucune machine ne peut y être saisie. Dans **Revues → Licences**, l'installation apparaît une seule fois, sous ses contrats reliés par `+` (`10000001 + 10000002`).
+Ouverte sur un contrat compté avec un autre, la page l'indique — *Les lignes de ce contrat sont comptées avec l'installation décrite sous le contrat …* — et **Ouvrir le contrat …** mène à l'installation ; aucune machine ne peut y être saisie. Dans l'onglet *Base de données et autres produits* de **Revues → Licences**, l'installation apparaît une seule fois, sous ses contrats reliés par `+` (`10000001 + 10000002`).
 
 ---
 
@@ -263,7 +263,7 @@ Les cœurs de chaque machine sont additionnés par facteur de cœur, multipliés
 | non connu | Aucune machine saisie · une machine sans cœurs · une machine virtuelle dont les hôtes du cluster ne sont pas saisis (ses propres cœurs ne sont qu'un minimum) · un hôte de cluster sans cœurs · une question sans réponse · aucun référentiel · une édition non saisie. |
 | correct | Licences au processeur couvertes (*Licences au processeur : 1 nécessaires, 2 souscrites — couvert.*) · Named User Plus couverts (nécessaires, utilisateurs, minimum, souscrits) · Référentiel dans les 12 Go d'Express Edition · base également utilisée par JD Edwards (à vérifier : le contrat doit permettre cet usage) · base couverte par une ligne. |
 
-Les mêmes phrases, dans la langue du lecteur, accompagnent l'installation dans **Revues → Licences**, dans son PDF et dans le rapport d'audit des licences ; ce qui lui manque y entre dans le risque estimé.
+Les mêmes phrases, dans la langue du lecteur, accompagnent l'installation dans l'onglet *Base de données et autres produits* de **Revues → Licences**, dans son PDF et dans le rapport d'audit des licences ; ce qui lui manque y entre dans le risque estimé.
 
 ---
 

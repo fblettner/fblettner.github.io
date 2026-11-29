@@ -184,16 +184,16 @@ Click **Add row** to give an application its JD Edwards settings, or click a row
   <text x="451.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_F00950_DBLINK</text>
   <rect x="451.0" y="282" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="461.0" y="296.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <text x="667.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_SEC</text>
+  <text x="667.0" y="276" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">UDO SECURITY LIBRARY</text>
   <rect x="667.0" y="282" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="677.0" y="296.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">SY920</text>
-  <text x="883.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_SEC_DBLINK</text>
+  <text x="883.0" y="276" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">UDO SECURITY LIBRARY DB LINK</text>
   <rect x="883.0" y="282" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="893.0" y="296.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <text x="235.0" y="322" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_OL</text>
+  <text x="235.0" y="322" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">UDO OBJECT LIBRARIAN LIBRARY</text>
   <rect x="235.0" y="328" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="245.0" y="342.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">OL920</text>
-  <text x="451.0" y="322" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JDE_UDO_OL_DBLINK</text>
+  <text x="451.0" y="322" fill="#64748b" fontSize="7.5" letterSpacing="0.02em" fontFamily="system-ui, sans-serif">UDO OBJECT LIBRARIAN LIBRARY DB LINK</text>
   <rect x="451.0" y="328" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="461.0" y="342.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
   <text x="667.0" y="322" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">THICK LOB READ (Y/N)</text>
@@ -271,8 +271,8 @@ Click **Add row** to give an application its JD Edwards settings, or click a row
 | **JDE CO** | Schema of the central objects — the specifications read by the cross reference. |
 | **JDE OL** | Schema of the Object Librarian (F9860, F9861) — the objects catalogue and the menus. |
 | **F00950** | Schema of the security workbench table, when it is not the system one. |
-| **JDE_UDO_SEC** | Schema of the user defined objects' security table (F00950W): its lines are collected as the [UDO security](../../applications/rights/udo-security.md), and the view lines of the composite and E1 pages feed the rights. Blank: skipped. |
-| **JDE_UDO_OL** | Schema of the user defined objects' librarian (F9860W, F9861W), read for the composite pages, the E1 pages and the inventory of user defined objects. Blank: those steps do nothing and say so. |
+| **UDO security library** (`JDE_UDO_SEC`) | Schema of the user defined objects' security table (F00950W): its lines are collected as the [UDO security](../../applications/rights/udo-security.md), and the view lines of the composite and E1 pages feed the rights. Blank: skipped. |
+| **UDO Object Librarian library** (`JDE_UDO_OL`) | Schema of the user defined objects' librarian (F9860W, F9861W), read for the composite pages, the E1 pages and the inventory of user defined objects. Blank: those steps do nothing and say so. |
 | **…_DBLINK** | Next to each schema: the database link that reaches it. Blank when the JDE tables are in the database Nomasx-1 connects to. |
 | **Thick LOB read (Y/N)** | Tick when the JDE tables are reached through a database link: the menus and the specifications (LOB columns) are then read by a short-lived thick-mode process. |
 | **Standard Menu (Y/N)** | Read the standard JDE menus for the security build. |
@@ -290,7 +290,7 @@ The menus read decide the access paths behind *Menus*, *Rights*, the segregation
 ## Tips & best practices
 
 - **Ask the JDE administrator** for the schema names and the database links — they come from the JDE installation (path code, data sources).
-- **Check the library first** on the [UDO libraries](./udo-libraries.md) screen: it lists every library that holds F00950W, F9860W and F9861W, and marks the one with the 9.2 layout to put in **JDE_UDO_SEC** and **JDE_UDO_OL**.
-- **Fill JDE_UDO_OL** on any Tools 9.2 installation: much of what a customer changes is a user defined object, and composite pages give access paths the standard menus do not.
+- **Check the library first.** With Nomajde, its [UDO libraries](../../../nomajde/security-maintenance/udo-libraries.md) screen (**Security Maintenance → UDO libraries**) lists every library that holds F00950W, F9860W and F9861W, and marks the one with the 9.2 layout to put in **UDO security library** and **UDO Object Librarian library**. Without Nomajde, both fields are filled by hand, with the library the JD Edwards administrator gives.
+- **Fill the UDO Object Librarian library field** on any Tools 9.2 installation: much of what a customer changes is a user defined object, and composite pages give access paths the standard menus do not.
 - **Tick Thick LOB read only with a database link**; a local install reads the LOB columns directly.
 - **Keep the OUT retention longer than the collection interval**, so no usage row is purged before Nomasx-1 has read it.

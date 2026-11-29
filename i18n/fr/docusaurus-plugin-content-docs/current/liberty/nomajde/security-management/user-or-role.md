@@ -401,7 +401,7 @@ L'onglet **Applications** présente le Security Workbench de l'utilisateur ou du
   <text x="812.9616" y="121.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Supprimer</text>
   <rect x="846.9616" y="109" width="39" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="866.4616" y="121.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Vider</text>
-  <text x="484" y="148" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OBJECT NAME</text>
+  <text x="484" y="148" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM D'OBJET</text>
   <text x="558" y="148" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FROM DATA VALUE</text>
   <text x="664" y="148" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">INSTALL APPLICATION (Y/N)</text>
   <text x="792" y="148" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RUN APPLICATION (Y/N)</text>

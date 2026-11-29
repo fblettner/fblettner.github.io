@@ -147,7 +147,7 @@ Accès : **Licences → Oracle**.
 |---|---|
 | **Composants vérifiés** | Tous les composants Oracle que la collecte a vérifiés sur la base. |
 | **Utilisés** | Les composants trouvés en utilisation. |
-| **Utilisés, non souscrits** | Trouvés en utilisation sans ligne de contrat pour l'application. En orange, avec le rappel *à qualifier avant tout chiffrage : une option peut être active sans servir à l'application*. |
+| **Utilisés, non souscrits** | Trouvés en utilisation sans ligne de contrat pour l'application. En orange, avec le rappel *à qualifier avant tout chiffrage : une option peut être active sans servir à l'application*. La [revue des licences](../licensing-review.md#db-estimates) les liste et les estime dans son onglet *Base de données et autres produits*, comme leur base est licenciée (voir [Options de la base utilisées sans ligne](../how-a-contract-is-counted.md#options)). |
 | **Souscrits, non utilisés** | Une ligne de contrat existe et le composant n'a pas été trouvé en utilisation. |
 
 ---

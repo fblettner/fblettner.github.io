@@ -79,7 +79,7 @@ Le dossier **Carnet d'adresses**, sous **Données JD Edwards → Données de bas
   <line x1="241" y1="234" x2="959" y2="234" stroke="#1f2937" strokeWidth="1"/>
   <rect x="222" y="158" width="756" height="250" fill="#020617" fillOpacity="0.55"/>
   <rect x="340" y="168" width="560" height="226" rx="10" fill="#111827" stroke="#334155" strokeWidth="1.2"/>
-  <text x="356" y="190" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Modifier · Address Book</text>
+  <text x="356" y="190" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Consulter · Address Book</text>
   <line x1="341" y1="202" x2="899" y2="202" stroke="#1f2937" strokeWidth="1"/>
   <text x="356" y="220" fill="#e2e8f0" fontSize="8.2" fontWeight="700" fontFamily="system-ui, sans-serif">General</text>
   <rect x="354" y="225" width="36" height="2" fill="#4a9eff"/>
@@ -147,7 +147,7 @@ Une ligne par fiche du carnet d'adresses (F0101).
 
 La grille s'ouvre sur les colonnes principales — numéro, nom, type de recherche, adresse longue, numéro fiscal, unité d'activité — et propose le reste de la fiche dans son menu **Colonnes** : langue, message de crédit, codes catégorie 01 à 30, adresses liées.
 
-Un clic sur une ligne ouvre la fiche, en consultation :
+Un clic sur une ligne ouvre la fiche, en consultation — elle est titrée **Consulter** :
 
 | Onglet | Contenu |
 |---|---|

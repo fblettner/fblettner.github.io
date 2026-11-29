@@ -215,6 +215,8 @@ keywords: [Nomajde, JD Edwards, JDE E1, upgrade, retrofit, object list, release,
 
 The heading names the path code, the list it is compared with and the date of the analysis. When several path codes were analysed, a list next to the buttons switches from one to the other.
 
+With several JD Edwards behind the connector, an analysis is kept for each: the page, the weekly report, [Back to standard](../reviews/back-to-standard.md) and the [Cross Reference](../cross-reference.md)'s *objects of the upgrade* read the one of the [environment picked](../overview.md#environment), and **Run the analysis** writes the one of the environment the job runs for. Two JD Edwards may then both have a `PD920`: their objects and the decisions taken on them stay apart.
+
 | Button | Does |
 |---|---|
 | **Load Oracle's list** | Opens the [job that loads Oracle's object list](#load). |
@@ -623,15 +625,15 @@ Load two lists when the platform already runs an update: the target one (`UN9`) 
 | **Path code the upgrade starts from** | `PD920` | The path code whose objects are analysed. |
 | **Object list to compare with (its name; blank = none)** | blank | The target list. Without one, no object is marked as changed by Oracle. |
 | **Object list the customer already runs** | blank | Optional. With it, only what Oracle changed **after** that list counts. |
-| **Central objects schema, when not the pool's (PD920)** | blank | The schema of the central objects when it differs from the one of the connection. |
-| **JDE of nomasx1 to read: usage kept, cross reference, UDOs (blank: the only one)** | blank | The JD Edwards whose usage history, cross reference and user defined objects are read, when Nomasx-1 collects several. |
+| **Central objects schema, when not the pool's (PD920)** | blank | Blank: where JD Edwards says the path code's central objects are — the owner of its *Central Objects* data source —, else the pool's. Filled in only when that answer is wrong. |
+| **JDE of nomasx1 to read: usage kept, cross reference, UDOs (blank: the only one)** | blank | The JD Edwards of Nomasx-1 whose usage history, cross reference and user defined objects are read. Blank: the only one — or, when Nomasx-1 collects several, the one it collects from the database the analysis reads. Filled in when neither, or more than one, matches. |
 
 The run collects, for the path code: the objects added or changed by the customer in the Object Librarian, the original of each copy, what is really used (object usage tracking and the history of submitted jobs), and the cross reference between the customer's objects. It can be run again at any time: the planning typed on the page is kept.
 
 The run also reads what Nomasx-1 collects for the same JD Edwards, when it does:
 
 - **the links between the customer's objects** — event rules calling a business function, reading or writing a table or a view, opening another application's form, launching a report; a view's tables; a function's or a form's data structure. JD Edwards' own cross reference is often not built: without these links, **Waits for**, **Uses**, **Used by** and the waves stay empty;
-- **the usage kept over time** — the latest use known by JD Edwards' tracking, by the submitted jobs and by the history Nomasx-1 keeps, which reaches further back than JD Edwards' purged table;
+- **the usage kept over time** — the latest use known by JD Edwards' tracking, by the submitted jobs and by the history Nomasx-1 keeps, which reaches further back than JD Edwards' purged table (see its job *Collect object usage (OUT)* in [Nomasx-1 jobs](../../nomasx1/jobs.md));
 - **the user defined objects** that sit on, show, open, run or read an object the upgrade touches (see [User defined objects](#udos)).
 
 These need the cross reference and its UDO step collected first in Nomasx-1; run the analysis again to take them.

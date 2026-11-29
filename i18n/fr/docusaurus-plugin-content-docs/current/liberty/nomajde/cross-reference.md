@@ -384,7 +384,7 @@ Dans l'autre sens, l'onglet **UDO** d'un écran liste les UDO posés dessus, les
 | **Onglets** | Un par nature d'utilisateur : **Applications**, **États**, **Vues métier**, **Tables**, **Structures de données**, **Règles d'événement**, **UDO** (les demandes de données, recherches et extensions d'écran qui lisent ou ajoutent l'objet) — et, pour une table, ses propres **Colonnes**, **Index** et **Déclencheurs**. |
 | **Totaux** | Le nombre d'applications, d'écrans et d'endroits qui utilisent l'objet, et à quel titre : champ, colonne de grille, libellé. |
 | **Seulement les objets du client (55 à 59)** | Ne garde que les objets des codes système du client. |
-| **Seulement les applications de l'analyse de montée de version** | Ne garde que les objets de l'[analyse de montée de version](./upgrade/analysis.md) : la vue d'impact d'une montée de version. |
+| **Seulement les applications de l'analyse de montée de version** | Ne garde que les objets de l'[analyse de montée de version](./upgrade/analysis.md) de l'[environnement choisi](./overview.md#environment) : la vue d'impact d'une montée de version. |
 | **La liste** | Les applications ou les états classés par nombre d'endroits ; un clic en ouvre un. |
 
 **Retour à …**, en haut, revient au point de départ — même objet, même écran ou section, même onglet.

@@ -15,7 +15,7 @@ Cette page présente les points d'accès par domaine. Les formes exactes des req
 - **Authentification** — `Authorization: Bearer <jeton d'accès>` à chaque appel, sauf `/health`, `/ready`, `/info`, `/api/theme`, `POST /auth/login`, `POST /auth/refresh` et le couple OIDC.
 - **Règles d'accès** — les points d'accès aux données vérifient la permission de ce qu'ils exécutent (`sql:<connecteur>:<requête>`, `api:<connecteur>:<endpoint>`), et les lectures et écritures SQL appliquent le [périmètre de données](../framework/build/secure/roles-and-permissions.md#data-scope) de l'appelant. Tout ce qui se trouve sous **`/admin/`** est réservé aux superutilisateurs.
 - **Langue** — `X-Liberty-Lang: fr` (sinon `Accept-Language`) choisit la langue des libellés des écrans, du dictionnaire et des menus.
-- **Pool** — `X-Liberty-Pool: <pool>` exécute les requêtes d'un connecteur multi-pools sur un autre pool de son ensemble.
+- **Pool** — `X-Liberty-Pool: <pool>` désigne l'environnement de l'appel : un connecteur sur plusieurs bases s'exécute sur celle-ci quand elle fait partie de ses bases — ses requêtes, les fonctions de `/api/plugins/run`, le Data Explorer, les rapports —, et un connecteur API à un serveur par environnement appelle le serveur de cet environnement. Sans l'en-tête, chaque connecteur lit sa base principale. Voir [Un connecteur sur plusieurs bases](../framework/connectors.md#multi-pool).
 - **Erreurs** — un corps JSON `{"detail": …}` avec un code non 2xx. Une erreur de base de données donne aux utilisateurs ordinaires le message du pilote et un `error_id` ; l'instruction elle-même ne leur est jamais renvoyée.
 - **Identifiant de requête** — chaque réponse porte `X-Request-ID` ; les lignes du journal du serveur pour cette requête portent le même identifiant.
 
@@ -64,7 +64,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | `POST` | `/api/sql/{connector}/_import` | Importe des lignes (l'import Excel de la grille). |
 | `POST` | `/api/http/{connector}/{endpoint}` | Appelle un endpoint d'un connecteur API. |
 | `GET` | `/api/actions`, `/api/actions/{action_id}` | Les services (Logique → Services). |
-| `GET` / `POST` | `/api/plugins/callables`, `/api/plugins/run` | Les fonctions de plugin appelables depuis les écrans. `kept: "use"` dans le corps de `run` renvoie aussitôt la [réponse conservée](../framework/apps/plugins.md#page-kept) de la fonction, `kept: "refresh"` la recalcule et la conserve. Une fonction d'une application que la licence ne couvre pas est refusée. |
+| `GET` / `POST` | `/api/plugins/callables`, `/api/plugins/run` | Les fonctions de plugin appelables depuis les écrans. `kept: "use"` dans le corps de `run` renvoie aussitôt la [réponse conservée](../framework/apps/plugins.md#page-kept) de la fonction, `kept: "refresh"` la recalcule et la conserve — une réponse par environnement désigné par `X-Liberty-Pool`. Une fonction d'une application que la licence ne couvre pas est refusée. |
 
 ---
 
@@ -88,7 +88,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | Méthode | Chemin | Description |
 |---|---|---|
 | `GET` | `/api/reports`, `/api/reports/{scope}/{report_id}` | Les rapports et leurs paramètres. |
-| `POST` | `/api/reports/{scope}/{report_id}/run` | Exécute un rapport (PDF ou Markdown). |
+| `POST` | `/api/reports/{scope}/{report_id}/run` | Exécute un rapport (PDF ou Markdown). Le refus propre au rapport — aucune application choisie, une valeur qu'il ne peut pas utiliser — est renvoyé en `422`, avec sa phrase dans `detail`. |
 | `GET` | `/api/notifications` (`?unread=1`), `/api/notifications/unread_count` | Les notifications de l'appelant. |
 | `POST` | `/api/notifications/read` | Marque des notifications comme lues (`{ids}`, ou toutes). |
 | `POST` | `/api/notify/fire` | Déclenche une règle de notification de type action (utilisé par l'action d'écran `send_notification`). |
@@ -142,8 +142,9 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | `GET` | `/admin/jobs/callables` | Les fonctions Python disponibles pour les étapes `python`. |
 | `GET` / `POST` | `/admin/jobs/retention`, `/admin/jobs/retention/sweep` | État de la rétention ; nettoyage immédiat. |
 | `GET` / `POST` | `/admin/jobs/missed`, `/admin/jobs/missed/check` | État des planifications manquées ; contrôle immédiat. |
+| `POST` | `/admin/jobs/{job_id}/enabled` | `{enabled}` : désactive ou réactive toutes les planifications de la tâche. `422` quand la réactivation laisserait vide un paramètre obligatoire. |
 
-Les tâches elles-mêmes se modifient par `/admin/config/jobs/parsed`.
+Les tâches elles-mêmes se modifient par `/admin/config/jobs/parsed` ; un enregistrement dont les tâches modifiées contiennent une planification active laissant vide un paramètre obligatoire est refusé en `422`, avec la tâche, la planification et le paramètre nommés — voir [Planifications](../nomaflow/jobs/schedules.md#required).
 
 ---
 

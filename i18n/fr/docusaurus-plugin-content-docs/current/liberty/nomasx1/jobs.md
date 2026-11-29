@@ -1,7 +1,7 @@
 ---
 title: Tâches
-description: "Le dossier Tâches du menu de Nomasx-1 : collecter les données de sécurité et de séparation des tâches ou les données de licences d'une ou plusieurs applications, produire l'audit des licences et l'évaluation Sécurité & SoD puis les envoyer — à la demande avec un journal en direct, ou chaque mois selon une planification. Les quatre rôles prédéfinis."
-keywords: [Nomasx-1, tâches, collecter la sécurité, séparation des tâches, collecter les licences, rapport d'audit des licences, rapport sécurité et SoD, rapport mensuel, plusieurs applications, rôles, auditeur]
+description: "Le dossier Tâches du menu de Nomasx-1 : collecter les données de sécurité et de séparation des tâches, les données de licences ou l'utilisation des objets d'une ou plusieurs applications, produire l'audit des licences et l'évaluation Sécurité & SoD puis les envoyer — à la demande avec un journal en direct, ou chaque mois selon une planification. Les quatre rôles prédéfinis."
+keywords: [Nomasx-1, tâches, collecter la sécurité, séparation des tâches, collecter les licences, Object Usage Tracking, OUT, utilisation des objets, rapport d'audit des licences, rapport sécurité et SoD, rapport mensuel, plusieurs applications, rôles, auditeur]
 ---
 
 # Tâches
@@ -16,10 +16,11 @@ Le dossier **Tâches**, en bas du menu de Nomasx-1, permet à l'équipe conformi
 |---|---|
 | **Collecter la sécurité et la SoD** | Collecte les utilisateurs, rôles, affectations, menus et droits effectifs, puis calcule les conflits de séparation des tâches d'après la [matrice](./settings/sod/matrix.md) — tout ce qui figure sous **Sécurité**, **Applications** et dans le tableau de bord [Séparation des tâches](./sod-dashboard.md). |
 | **Collecter les licences** | Collecte les salariés, les transactions des utilisateurs et l'Object Usage Tracking — la base de **Licences** et du modèle *Licence compliance* de l'[explorateur de données](./data-explorer.md). |
+| **Collecter l'utilisation des objets (OUT)** | Collecte l'Object Usage Tracking seul — qui a lancé quelle application ou quel état, et quand —, puis purge ce qui est trop ancien. Assez rapide pour être lancée chaque jour, afin qu'aucune utilisation ne soit perdue entre deux collectes des licences. |
 | **Rapport d'audit des licences** | Produit l'[audit des licences](./reports/audit-licences.md) en PDF et l'envoie aux auditeurs. |
 | **Rapport sécurité et SoD** | Produit l'[évaluation Sécurité & SoD](./reports/security-sox.md) en PDF et l'envoie aux auditeurs. |
 
-**Applications** — chaque entrée propose les applications en cases à cocher, avec **Tout** : la tâche s'exécute une fois par application cochée, l'une après l'autre. Les deux rapports demandent aussi la **langue**, `fr` ou `en`.
+**Applications** — chaque entrée propose les applications en cases à cocher, avec **Tout**, coché par défaut : la tâche s'exécute une fois par application cochée, l'une après l'autre. En cocher certaines n'envoie que celles-là. Les deux rapports demandent aussi la **langue**, `fr` ou `en`.
 
 Après une collecte, **Dernière collecte** et la liste *Fraîcheur des données* de la [synthèse d'audit](./audit-synthesis.md) affichent la nouvelle date. Dans **Dernière collecte**, les lignes sont groupées par module, et un clic sur une ligne ouvre l'exécution qui l'a collectée.
 
@@ -33,9 +34,9 @@ Les droits effectifs comprennent les chemins d'accès des objets définis par l'
 
 ## Ce que lit une collecte \{#steps\}
 
-Les deux entrées de collecte lancent la même tâche avec un jeu d'étapes différent : **Collecter la sécurité et la SoD** écarte les étapes de licences, **Collecter les licences** écarte celles de sécurité et de SoD. Aucune des deux ne lit l'annuaire (LDAP), le journal d'activité, les propriétés de la base Oracle, la référence croisée des objets JD Edwards ni l'inventaire des objets définis par l'utilisateur. Les exploitants collectent les trois premiers avec le préréglage *Everything* de la tâche dans Nomaflow, ou par sa planification ; la référence croisée et l'inventaire des objets définis par l'utilisateur (étape `JDE_UDO`) viennent de la tâche [`nomasx1-xref`](../nomaflow/bundled-jobs.md#nomasx1-xref), que lisent les références croisées et l'analyse de montée de version de Nomajde. Tant que l'annuaire n'est pas lu, les contrôles d'annuaire de la [revue de sécurité](./security-review.md) affichent *Aucun annuaire collecté*.
+Les deux premières entrées de collecte lancent la même tâche, *Tout collecter*, avec un jeu d'étapes différent : **Collecter la sécurité et la SoD** écarte les étapes de licences, **Collecter les licences** écarte celles de sécurité et de SoD. **Collecter l'utilisation des objets (OUT)** est une tâche à part, *Collecter l'utilisation des objets (OUT)*, qui reprend les quatre étapes Object Usage Tracking de la collecte des licences : JD Edwards ne conserve sa table d'utilisation qu'un temps limité, et une exécution quotidienne garde chaque utilisation jusqu'à la collecte complète suivante. Aucune des deux ne lit l'annuaire (LDAP), le journal d'activité, les propriétés de la base Oracle, la référence croisée des objets JD Edwards ni l'inventaire des objets définis par l'utilisateur. Les exploitants collectent les trois premiers avec le préréglage *Everything* de la tâche dans Nomaflow, ou par sa planification ; la référence croisée et l'inventaire des objets définis par l'utilisateur (étape `JDE_UDO`) viennent de la tâche [`nomasx1-xref`](../nomaflow/bundled-jobs.md#nomasx1-xref), que lisent les références croisées et l'analyse de montée de version de Nomajde. Tant que l'annuaire n'est pas lu, les contrôles d'annuaire de la [revue de sécurité](./security-review.md) affichent *Aucun annuaire collecté*.
 
-Sur une application JD Edwards, deux étapes de la collecte de la sécurité suivent celle du Security Workbench : `JDE_SEC_ROWS` lit la **sécurité de ligne** et `JDE_SEC_UDO` toute la **sécurité des UDO** — chaque catégorie et chaque type de ligne —, chacune dans sa propre table, présentées dans [Sécurité de ligne](./applications/rights/row-security.md) et [Sécurité des UDO](./applications/rights/udo-security.md). Aucune ne modifie les droits, les chiffres de licences ni la séparation des tâches : la sécurité de ligne ne décide pas de ce qu'un utilisateur peut ouvrir, et les droits ne retiennent de la sécurité des UDO que les lignes de consultation des pages composites et E1. [À corriger](./security-analysis.md) lit les deux. La sécurité des UDO n'est lue que si **JDE_UDO_SEC** est renseigné dans les [paramètres JD Edwards](./settings/global/jd-edwards.md) ; l'écran [Bibliothèques UDO](./settings/global/udo-libraries.md) donne la bibliothèque à indiquer.
+Sur une application JD Edwards, deux étapes de la collecte de la sécurité suivent celle du Security Workbench : `JDE_SEC_ROWS` lit la **sécurité de ligne** et `JDE_SEC_UDO` toute la **sécurité des UDO** — chaque catégorie et chaque type de ligne —, chacune dans sa propre table, présentées dans [Sécurité de ligne](./applications/rights/row-security.md) et [Sécurité des UDO](./applications/rights/udo-security.md). Aucune ne modifie les droits, les chiffres de licences ni la séparation des tâches : la sécurité de ligne ne décide pas de ce qu'un utilisateur peut ouvrir, et les droits ne retiennent de la sécurité des UDO que les lignes de consultation des pages composites et E1. [À corriger](./security-analysis.md) lit les deux. La sécurité des UDO n'est lue que si la **Bibliothèque de sécurité UDO** est renseignée dans les [paramètres JD Edwards](./settings/global/jd-edwards.md) ; l'écran [Bibliothèques UDO](../nomajde/security-maintenance/udo-libraries.md) donne la bibliothèque à indiquer.
 
 Une étape en échec n'arrête pas les autres : l'exécution continue et se termine en échec en nommant l'étape.
 
@@ -59,7 +60,19 @@ Si les étapes de `nomasx1-collect-all` ont été modifiées sur la plateforme, 
 
 ## Selon une planification \{#reports\}
 
-Les exploitants planifient les mêmes tâches dans Nomaflow : la collecte chaque nuit sur toutes les applications, les deux rapports le 1er de chaque mois — envoyés aux titulaires du rôle `nomasx1_auditor`, PDF joint, une fois le compte de messagerie renseigné. Les tâches sont livrées désactivées. Voir [Tâches livrées](../nomaflow/bundled-jobs.md#collect).
+Les exploitants planifient les mêmes tâches dans Nomaflow, avec [Planifier une tâche](../nomaflow/jobs/schedules.md#schedule-a-job) : la collecte chaque nuit sur toutes les applications, l'utilisation des objets chaque jour, les deux rapports le 1er de chaque mois — envoyés aux titulaires du rôle `nomasx1_auditor`, PDF joint, une fois le compte de messagerie renseigné. L'utilisation des objets (chaque jour à 01:30) et les deux rapports (le 1er à 06:00) sont livrés avec une planification, désactivée ; la collecte est livrée sans planification. Ces tâches prennent toutes les applications par défaut, planifications comprises ; une planification qui ne doit en traiter que certaines les désigne dans ses **Paramètres**. Voir [Tâches livrées](../nomaflow/bundled-jobs.md#collect).
+
+### Tâches qui s'exécutent pour une application \{#one-application\}
+
+Certaines tâches de Nomasx-1 traitent **une seule** application et l'exigent : leur paramètre **Application** (**JDE** pour les tâches des références croisées) est obligatoire.
+
+| Tâches | Paramètre |
+|---|---|
+| *Capture de la piste d'audit* et les quatre tâches de maintenance de la piste d'audit (*vérifier les prérequis*, *réinitialiser le point de départ*, *purger les valeurs*, *reconstruire les valeurs*) — voir [Piste d'audit](./database/audit-trail.md) | **Application** |
+| *Construire les références croisées*, *Rafraîchir les références croisées d'un objet* | **JDE** |
+| *Contrat de licences de démonstration* — voir [Données de démonstration](#demo) | **Application** |
+
+Une planification **activée** de l'une de ces tâches doit indiquer cette application — dans ses propres **Paramètres**, ou par son préréglage. Sinon, elle est refusée à l'enregistrement, à sa réactivation et dans la fenêtre *Planifier une tâche*, qui nomme ce qui manque : *Donnez une valeur à Application (obligatoire), ou désactivez la planification.* Une planification désactivée s'enregistre telle quelle. La *Capture de la piste d'audit* est livrée avec une planification toutes les 15 minutes, désactivée : choisir l'application dans ses paramètres avant de l'activer.
 
 ---
 
@@ -69,7 +82,7 @@ Les exploitants planifient les mêmes tâches dans Nomaflow : la collecte chaque
 
 | Paramètre | Effet |
 |---|---|
-| **Application** | L'application qui reçoit la démonstration. |
+| **Application** | L'application qui reçoit la démonstration — à choisir à chaque exécution. |
 | **Écrire les données de démonstration, ou les retirer** | `add` les écrit (après avoir retiré une démonstration précédente) ; `remove` retire tout ce qu'elle a écrit. |
 
 Ce qu'écrit `add` lui est propre, sur un contrat dédié (*DEMO — licensing review*) : deux bundles — un petit dont les modules figurent aussi dans le grand —, des lignes au chiffre d'affaires avec un chiffre d'affaires déclaré supérieur à la souscription, une ligne aux employés, une ligne au processeur, une ligne de module, une base et un pack en Named User Plus avec des utilisateurs déclarés pour une autre application, des personnes qui utilisent un module qu'aucune ligne ne couvre, et une installation d'Oracle Data Integrator et d'Oracle Analytics Server avec leurs lignes de contrat. Quand Nomajde est installé, elle saisit aussi des machines de démonstration dans [Taille des serveurs](../nomajde/monitoring/server-sizes.md) — leur nom commence par `DEMO-`. Elle ne modifie jamais un contrat réel.
@@ -88,9 +101,9 @@ Nomasx-1 livre quatre rôles prédéfinis ; l'auditeur et les deux gestionnaires
 |---|---|
 | **Auditeur** (`nomasx1_auditor`) | Lit tout et lance les deux rapports d'audit. Ne modifie aucun réglage. Il reçoit les rapports mensuels. |
 | **Responsable sécurité** (`nomasx1_security_officer`) | Sécurité et séparation des tâches en lecture et modification, avec leurs réglages, la collecte de la sécurité et son rapport. Le reste en lecture. |
-| **Gestionnaire des licences** (`nomasx1_licence_manager`) | Licences et base de données en lecture et modification, avec les réglages des licences, la collecte des licences et son rapport. Le reste en lecture. |
+| **Gestionnaire des licences** (`nomasx1_licence_manager`) | Licences et base de données en lecture et modification, avec les réglages des licences, la collecte des licences, celle de l'utilisation des objets et le rapport des licences. Le reste en lecture. |
 | **Administrateur** (`nomasx1_admin`) | Tout dans l'application : lecture et modification, y compris les réglages et les tâches de son menu. |
 
 Chaque rôle désigne des dossiers du menu : il suit donc ces dossiers quand une version y ajoute des écrans. Une même personne peut en cumuler plusieurs — un responsable sécurité également gestionnaire des licences : les droits s'additionnent.
 
-Ils s'ajoutent un par un dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)), ou tous les quatre d'un coup avec la tâche [`nomasx1-roles`](../nomaflow/bundled-jobs.md#nomasx1-roles), qui donne en plus à l'administrateur toutes les tâches `nomasx1-*`. Relancée, la tâche rétablit les droits livrés sur un rôle modifié dans Accès ; les utilisateurs ne sont pas touchés.
+Ils s'ajoutent dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** — voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined).

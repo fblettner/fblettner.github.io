@@ -277,9 +277,9 @@ keywords: [Nomasx-1, vue d'ensemble, synthèse d'audit, tableau de bord, sépara
 | **Utilisateurs** — comptes déclarés | Les comptes collectés. | Actifs · désactivés · **dormants** : actifs sans connexion depuis 90 jours. |
 | **Rôles** — rôles définis et leur affectation | Les rôles définis. | Attribués · **orphelins** (attribués à personne) · utilisateurs titulaires de plus de 10 rôles, avec le maximum. |
 | **Séparation des tâches** — utilisateurs porteurs d'un conflit | Les utilisateurs porteurs d'au moins un conflit. | Lignes de conflit · utilisateurs privilégiés en conflit · processus métier concernés. |
-| **Exposition licences** — ce que la revue des licences trouve au-delà de la souscription | Le total des lignes de la [revue des licences](./licensing-review.md) au-delà de la souscription — licences manquantes, modules qu'aucune ligne ne couvre, Named User Plus, Data Integrator et Analytics Server — au prix catalogue plus trois ans de support. | Lignes au-delà de la souscription · utilisateurs en trop. |
+| **Exposition licences** — ce que la revue des licences trouve au-delà de la souscription | Le total des lignes de la [revue des licences](./licensing-review.md) au-delà de la souscription — licences manquantes, modules qu'aucune ligne ne couvre, Named User Plus, lignes comptées autrement au-delà de leur souscription, options de la base utilisées sans ligne, Data Integrator et Analytics Server — au prix catalogue plus trois ans de support. | Lignes au-delà de la souscription · utilisateurs en trop. |
 
-La carte affiche le dernier calcul de la revue — celui de la collecte ou du dernier **Relire** de la revue — et donne le même total que la revue, ligne à ligne (voir [Une seule exposition partout](./licensing-review.md#exposure)). Elle reste vide tant que la collecte n'a pas été exécutée ou que la revue n'a pas été relue une fois.
+La carte affiche le dernier calcul de la revue pour l'application — celui de la collecte ou du dernier **Relire** de la revue ; une lecture de toutes les applications ensemble n'est pas conservée — et donne le même total que la revue, ligne à ligne (voir [Une seule exposition partout](./licensing-review.md#exposure)). Elle reste vide tant que la collecte n'a pas été exécutée ou que la revue n'a pas été relue une fois.
 
 ---
 

@@ -181,5 +181,6 @@ Each screen shows to the roles that hold its menu entry or its folder. The prede
 ## Related
 
 - [UDC Types](./udc-types.md), [UDC Code](./udc-codes.md), [Address Book](./address-book.md) — the rest of Master Data.
+- [Servers and OCM](./servers-and-ocm.md) — the servers, data sources and OCM of JD Edwards, in the same folder.
 - [Data Explorer](../data-explorer.md) — totals and trends on the same modules.
 - [Overview](../home.md) — the *JD Edwards data* group of links.

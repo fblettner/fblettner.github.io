@@ -19,7 +19,7 @@ Every night, copy the `orders` and `customers` tables of the operational databas
 
 ## The job \{#job\}
 
-**+ New job**: id `nightly-reporting-sync`, tag `etl`, **Schedule (cron)** *On chosen days, at a set time* at 02:00, no day picked (`0 2 * * *`), **Timezone** `Europe/Paris`. Then three steps:
+**+ New job**: id `nightly-reporting-sync`, tag `etl`, **Timezone** `Europe/Paris`; under **Schedules**, **Add a schedule** *Every night*: *On chosen days, at a set time* at 02:00, no day picked (`0 2 * * *`). Then three steps:
 
 | # | Type | Settings |
 |---|---|---|
@@ -36,7 +36,6 @@ Every night, copy the `orders` and `customers` tables of the operational databas
 ```toml title="jobs.toml"
 [[jobs]]
 id = "nightly-reporting-sync"
-schedule = "0 2 * * *"
 timezone = "Europe/Paris"
 tags = ["etl"]
 
@@ -44,6 +43,10 @@ tags = ["etl"]
 attempts = 3
 backoff = "exponential"
 base_seconds = 60
+
+[[jobs.schedules]]
+name = "Every night"
+schedule = "0 2 * * *"
 
 [[jobs.steps]]
 type = "sql_copy"

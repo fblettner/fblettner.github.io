@@ -255,7 +255,7 @@ An entry is shown for what the user may open through it:
 | `screen` | The user holds the `sql:` permission of the screen's read query. |
 | `query`, `endpoint` | The user holds `sql:<connector>:<target>` / `api:<connector>:<target>`. |
 | `dashboard` | The user can read at least one of its data widgets, or holds `dashboard:<id>`. A dashboard of texts and links only is shown to everyone. |
-| `page` | Data Explorer, or an analysis or dashboard of it: the user may use the model (`explorer:<app>:<model>`). A page an application ships (`/app/<app>/<page>`): `page:<app>:<page>`. Nomaflow pages: `nomaflow:view`. Tests pages: `tests:view`. Any other page: everyone. |
+| `page` | Data Explorer, or an analysis or dashboard of it: the user may use the model (`explorer:<app>:<model>`). A page an application ships (`/app/<app>/<page>`): `page:<app>:<page>`. Nomaflow pages: `nomaflow:view`. Tests pages: `tests:view`. The cutover plans of an application (`/cutover/<app>`): `cutover:<app>`, with **Read and change** `cutover:<app>:change` — see [Cutover plans](../../cutover/overview.md#access). Any other page: everyone. |
 | `job` | The user may run the job: the entry or its folder in **Read and change**, or `job:<id>`. **Read** alone does not show it. |
 | `url` | Everyone. |
 

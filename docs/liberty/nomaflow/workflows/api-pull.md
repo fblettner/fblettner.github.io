@@ -64,7 +64,6 @@ Register the package once so that its lines reach the run log: `register_namespa
 ```toml title="jobs.toml"
 [[jobs]]
 id = "pull-releases"
-schedule = "15 * * * *"
 timezone = "Europe/Paris"
 tags = ["integration"]
 
@@ -72,6 +71,10 @@ tags = ["integration"]
 attempts = 3
 backoff = "exponential"
 base_seconds = 30
+
+[[jobs.schedules]]
+name = "Every hour"
+schedule = "15 * * * *"
 
 [[jobs.steps]]
 type = "python"
@@ -89,5 +92,5 @@ An error raised by `raise_for_status()` fails the step; the retry policy tries a
 | Need | Change |
 |---|---|
 | Pages of results | Loop on the API's next-page link inside the function. |
-| Another repository on another schedule | A preset with its own `repo` and schedule — see [Schedulable presets](../jobs/schedules.md#schedulable-presets). |
+| Another repository on another schedule | A preset that gives the step its own `repo`, and a second schedule that runs with it — see [Presets and schedules](../jobs/schedules.md#presets). |
 | Just check that a service answers | An `http` step on its health URL is enough. |

@@ -204,11 +204,11 @@ Une copie porte ses propres noms : `P550101` pour `P0101`, ses écrans `W550101A
 
 ## La page \{#page\}
 
-L'en-tête indique le path code, le path code auquel il a été comparé et la date de la comparaison. Quand plusieurs path codes ont été comparés, une liste à côté des boutons permet de passer de l'un à l'autre.
+L'en-tête indique le path code, le path code auquel il a été comparé — suivi du connecteur par lequel il a été lu quand il se trouve dans [une autre base](#pristine-elsewhere) — et la date de la comparaison. Quand plusieurs path codes ont été comparés, une liste à côté des boutons permet de passer de l'un à l'autre. Avec plusieurs JD Edwards, la page affiche les comparaisons de l'[environnement choisi](../overview.md#environment) : chaque environnement conserve les siennes.
 
 | Bouton | Rôle |
 |---|---|
-| **Comparer un path code** / **Comparer à nouveau** | Ouvre la [tâche de comparaison](#job), avec le path code et la référence déjà renseignés. **Comparer un path code** avant la première comparaison, **Comparer à nouveau** ensuite. N'apparaît qu'aux utilisateurs autorisés à lancer la tâche. |
+| **Comparer un path code** / **Comparer à nouveau** | Ouvre la [tâche de comparaison](#job), avec le path code, la référence et la base où elle a été lue déjà renseignés. **Comparer un path code** avant la première comparaison, **Comparer à nouveau** ensuite. N'apparaît qu'aux utilisateurs autorisés à lancer la tâche. |
 | **Relire** | Relit la liste — après une comparaison, par exemple. |
 
 Avant la première comparaison, la page l'indique : la comparaison lit chaque objet standard que le path code tient pour modifié et le compare au path code indiqué, en lecture seule, en quelques minutes.
@@ -269,16 +269,25 @@ Une longue liste est tronquée et le reste compté (*… et 12 de plus.*) ; une 
 
 ## La tâche de comparaison \{#job\}
 
-La tâche **Comparer au standard** (`nomajde-standard-compare`, menu **Tâches**) compare un path code et conserve le verdict de chaque objet ; la page affiche ce qu'a conservé la dernière exécution. Comparer à nouveau un path code remplace ce qu'il contenait. Elle dure quelques minutes — 350 objets en moins d'une minute sur un système de démonstration.
+La tâche **Comparer avec le standard** (`nomajde-standard-compare`, menu **Tâches**) compare un path code et conserve le verdict de chaque objet ; la page affiche ce qu'a conservé la dernière exécution. Comparer à nouveau un path code remplace ce qu'il contenait. Elle dure quelques minutes — 350 objets en moins d'une minute sur un système de démonstration.
 
 | Paramètre | Défaut | Rôle |
 |---|---|---|
 | **Path code à examiner** | `PD920` | Le path code dont les objets modifiés et les copies sont comparés. |
 | **Path code de comparaison** | `PS920` | La référence : `PS920` pour les objets d'Oracle tels que livrés, ou un autre path code. |
+| **Connecteur de ce path code, s'il n'est pas installé dans la base examinée** | vide | La base où lire le path code de référence quand il se trouve ailleurs — voir [plus bas](#pristine-elsewhere). |
 
 La tâche est en lecture seule sur JD Edwards : elle lit les spécifications des deux path codes, ne lance aucun traitement d'Oracle et n'ajoute rien dans JD Edwards. Un path code ne peut pas être comparé à lui-même. Elle n'a pas de planification : la lancer avant une montée de version, ou après un nettoyage, pour faire le point.
 
 L'ouverture d'une ligne ne demande pas de relancer la tâche : la comparaison de cet objet est faite sur le moment.
+
+La tâche compare le path code du JD Edwards pour lequel elle s'exécute — son **Environnement**, ou l'[environnement choisi](../overview.md#environment) sur la page d'où elle a été lancée — et conserve les verdicts pour cet environnement : comparer à nouveau un path code ne remplace que ce que cet environnement détenait.
+
+### Un pristine dans une autre base \{#pristine-elsewhere\}
+
+Le path code pristine n'est pas toujours installé dans la base examinée : il peut occuper une base à part, conservée comme référence. **Connecteur de ce path code** la désigne — une liste des connecteurs SQL de l'installation ; l'une des autres bases du connecteur JD Edwards peut aussi être indiquée. La référence est alors lue dans cette base, avec ses propres noms de schéma et liens de base de données, et ses objets centraux là où JD Edwards, dans cette base, les situe. Le path code examiné reste lu au même endroit.
+
+Le connecteur est conservé avec la comparaison : un objet ouvert sur la page est lu au même endroit, l'en-tête désigne le côté de référence par ce connecteur, tel que la tâche le demande — *PD920 comparé à PS920 (jde_pristine) le …* —, et **Comparer à nouveau** ouvre la tâche avec ce connecteur déjà renseigné. Quand l'une des autres bases du connecteur JD Edwards a été désignée, l'en-tête affiche cette base. Laissé vide, le champ fait lire la référence dans la base examinée.
 
 ### Un JD Edwards derrière un lien de base de données \{#dblink\}
 
@@ -288,7 +297,7 @@ Quand Liberty atteint les bibliothèques de JD Edwards par un lien de base de do
 
 ## Accès \{#access\}
 
-La page se trouve dans le dossier **Développement** du menu Nomajde. Les rôles prédéfinis **Développeur** et **Administrateur** y ont accès et peuvent lancer la tâche de comparaison (voir [Rôles prédéfinis](../overview.md#roles)). Les boutons qui ouvrent la tâche n'apparaissent qu'aux utilisateurs autorisés à la lancer. La connexion utilisée pour lire JD Edwards doit pouvoir lire l'Object Librarian, les objets centraux des deux path codes et les tables OMW.
+La page se trouve dans le dossier **Revues** du menu Nomajde. Les rôles prédéfinis **Développeur** et **Administrateur** y ont accès et peuvent lancer la tâche de comparaison (voir [Rôles prédéfinis](../overview.md#roles)). Les boutons qui ouvrent la tâche n'apparaissent qu'aux utilisateurs autorisés à la lancer. La connexion utilisée pour lire JD Edwards doit pouvoir lire l'Object Librarian, les objets centraux des deux path codes et les tables OMW.
 
 ---
 

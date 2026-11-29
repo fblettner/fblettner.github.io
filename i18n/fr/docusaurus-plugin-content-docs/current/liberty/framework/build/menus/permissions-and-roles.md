@@ -262,7 +262,7 @@ Une entrée est affichée d'après ce que l'utilisateur peut ouvrir par elle :
 | `screen` | L'utilisateur détient la permission `sql:` de la requête de lecture de l'écran. |
 | `query`, `endpoint` | L'utilisateur détient `sql:<connector>:<target>` / `api:<connector>:<target>`. |
 | `dashboard` | L'utilisateur peut lire au moins un de ses widgets de données, ou détient `dashboard:<id>`. Un tableau de bord fait uniquement de textes et de liens est affiché à tous. |
-| `page` | Explorateur de données, ou l'une de ses analyses ou tableaux de bord : l'utilisateur peut utiliser le modèle (`explorer:<app>:<modèle>`). Page livrée par une application (`/app/<app>/<page>`) : `page:<app>:<page>`. Pages Nomaflow : `nomaflow:view`. Pages de tests : `tests:view`. Toute autre page : tout le monde. |
+| `page` | Explorateur de données, ou l'une de ses analyses ou tableaux de bord : l'utilisateur peut utiliser le modèle (`explorer:<app>:<modèle>`). Page livrée par une application (`/app/<app>/<page>`) : `page:<app>:<page>`. Pages Nomaflow : `nomaflow:view`. Pages de tests : `tests:view`. Plans de bascule d'une application (`/cutover/<app>`) : `cutover:<app>`, et `cutover:<app>:change` en **Lecture et modification** — voir [Plans de bascule](../../cutover/overview.md#access). Toute autre page : tout le monde. |
 | `job` | L'utilisateur peut lancer la tâche : l'entrée ou son dossier en **Lecture et modification**, ou `job:<id>`. La **Lecture** seule ne l'affiche pas. |
 | `url` | Tout le monde. |
 

@@ -104,7 +104,7 @@ A first job: refresh a summary table every night, then run it by hand to check i
   <text x="738" y="319" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PARAMETERS</text>
   <rect x="738" y="325" width="93" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="784.5" y="338.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add parameter</text>
-  <text x="738" y="371" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">A click on Start brings back the job's settings: Id, schedule, Enabled.</text>
+  <text x="738" y="371" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">A click on Start brings back the job's settings: Id, Name, Schedules.</text>
   <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Start</text>
   <text x="30" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the job's own settings</text>
@@ -138,11 +138,11 @@ A first job: refresh a summary table every night, then run it by hand to check i
 
 ## 1 — Open the Jobs page \{#open\}
 
-Open **Operations → Jobs** in the Nomaflow menu (address `/nomaflow`). Each job is a line, grouped by application; the toolbar has **New job**, **Schedule** and **Reload**. See [Jobs page](./jobs/catalog.md).
+Open **Operations → Jobs** in the Nomaflow menu (address `/nomaflow`). Each job is a line, grouped by application and by category; the toolbar has **New job**, **Schedule** and **Reload**. See [Jobs page](./jobs/catalog.md).
 
 ## 2 — Create the job \{#create\}
 
-**New job** opens the editor on an empty flow — **Start**, **End** — with the **Job** settings beside it: **Id** `daily-summary`, a **Description**, the tag `reporting`, **Enabled** on.
+**New job** opens the editor on an empty flow — **Start**, **End** — with the **Job** settings beside it: **Id** `daily-summary`, **Name** *Daily summary*, **Category** *Reports*, a **Description**, the tag `reporting`.
 
 ## 3 — Add a step \{#step\}
 
@@ -150,7 +150,7 @@ Click the **+** on the link between **Start** and **End**, then *Run a query* (`
 
 ## 4 — Set the schedule \{#schedule\}
 
-Click **Start** to come back to the job's settings: under **Schedule (cron)**, pick *On chosen days, at a set time*, `at` 02:00 and no day — *every day at 02:00*, saved as `0 2 * * *`; **Timezone** `Europe/Paris`. **Next runs** lists the next five nights — check them. Then **Save** at the top: the job is written, and the Jobs page opens with the job and its schedule.
+Click **Start** to come back to the job's settings, then **Add a schedule** in the **Schedules** section: the [Schedule a job](./jobs/schedules.md#schedule-a-job) dialog opens, named after the job. Under **Schedule (cron)**, pick *On chosen days, at a set time*, `at` 02:00 and no day — *every day at 02:00*, saved as `0 2 * * *`; **Timezone** `Europe/Paris`, **Active** ticked. **Next runs** lists the next five nights — check them, then **Apply**. Finally **Save** at the top: the job is written with its schedule, and the Jobs page opens with the job and *every day at 02:00* on its line.
 
 ## 5 — Run it by hand \{#run\}
 
@@ -165,5 +165,5 @@ In **Liberty Next → Logic → Notifications**, add a rule: trigger *A job even
 ## What next \{#next\}
 
 - More step types — loading files, copying tables, calling an API: [Steps](./steps.md).
-- Run the same job with different parameters on several schedules: [Schedulable presets](./jobs/schedules.md#schedulable-presets).
+- Run the same job on several schedules, with different parameters or on another environment: [Presets and schedules](./jobs/schedules.md#presets).
 - Ready-made patterns: [Workflow recipes](./workflows/scheduled-sync.md).

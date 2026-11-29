@@ -245,7 +245,7 @@ Le MANIFEST est le premier élément à ouvrir sur la cible avant d'appliquer �
 | Liberty Next → Administrer → App | Propres à chaque installation — réglages de l'application, licence, connexion. Jamais regroupés. |
 | `auth.toml` / utilisateurs stockés en base | Propre à chaque installation — porte les empreintes de mot de passe Argon2. Jamais regroupé. |
 | Plugins Python | Livrés avec le [wheel liberty-apps](../../installation/deploy-prebuilt-apps.md) ou le canal de release propre au plugin. |
-| Contenu de base de données | Utiliser un dump de base (ou un [job de préchargement intégré](../../nomaflow/bundled-jobs.md)). |
+| Contenu de base de données | Utiliser un dump de base (ou une [tâche de préchargement livrée](../../nomaflow/bundled-jobs.md)). |
 
 ---
 
@@ -441,5 +441,5 @@ curl -X POST \
 ## Pour aller plus loin
 
 - [Deploy prebuilt apps](../../installation/deploy-prebuilt-apps.md) — quand le canal package ne suffit pas (lot complet = configuration + plugins Python), utiliser l'installeur wheel `liberty-apps`.
-- [Nomaflow → Bundled jobs](../../nomaflow/bundled-jobs.md) — les jobs prêts à l'emploi livrés avec `liberty-apps`, dont le job `nomasx1-import-reference` qui charge un lot de référence sélectionné.
+- [Nomaflow → Tâches livrées](../../nomaflow/bundled-jobs.md) — les tâches prêtes à l'emploi livrées avec `liberty-apps`, dont la tâche `nomasx1-import-reference` qui charge un lot de référence sélectionné.
 - [Encrypted secrets](./secure/encrypted-secrets.md) — ce que sont les valeurs `ENC:`, comment les faire tourner lors d'une promotion entre installations aux clés maîtres différentes.

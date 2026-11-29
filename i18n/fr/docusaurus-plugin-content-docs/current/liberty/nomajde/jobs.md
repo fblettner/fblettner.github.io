@@ -1,12 +1,46 @@
 ---
 title: Tâches
-description: "Le dossier Tâches du menu de Nomajde : refusionner la sécurité JD Edwards, rafraîchir le dictionnaire de données des modèles de l'explorateur, vérifier les serveurs JD Edwards, conserver les chiffres de la plateforme, surveiller les instances et les redémarrer sur demande, envoyer par e-mail la synthèse de la plateforme et le rapport hebdomadaire de montée de version, comparer un path code au standard — à la demande, avec un journal en direct ; et les tâches AIS qui lancent un état ou exportent une table depuis Nomaflow."
+description: "Le dossier Tâches du menu de Nomajde : refusionner la sécurité JD Edwards, rafraîchir le dictionnaire de données des modèles de l'explorateur, vérifier les serveurs JD Edwards, conserver les chiffres de la plateforme, surveiller les instances et les redémarrer sur demande, envoyer par e-mail la synthèse de la plateforme et le rapport hebdomadaire de montée de version, comparer un path code au standard — à la demande, avec un journal en direct ; les tâches AIS qui lancent un état ou exportent une table depuis Nomaflow, et l'exemple qui copie une table JD Edwards dans une base Liberty."
 keywords: [Nomajde, tâches, refusionner la sécurité, paquet de changements, rôles, dictionnaire de données, explorateur, rafraîchissement, JD Edwards, Server Manager, contrôle de santé, instances, redémarrage, relevé de la plateforme, capacité, synthèse de la plateforme, rapport hebdomadaire, montée de version, PDF, retour au standard, AIS, état, UBE, export, xlsx]
 ---
 
 # Tâches
 
 Le dossier **Tâches**, en bas du menu de Nomajde, lance à la demande les tâches de maintenance de JD Edwards sans ouvrir Nomaflow. Chaque entrée ouvre la page de la tâche : ses paramètres, **Lancer**, le journal suivi en direct, les exécutions précédentes avec leur auteur. Voir [Lancer une tâche depuis le menu d'une application](../nomaflow/jobs/run-from-menu.md).
+
+---
+
+## Sur la page Tâches \{#names\}
+
+Dans **Nomaflow → Tâches**, les tâches de Nomajde sont rangées dans l'application *nomajde* par catégorie, chacune sous son nom, avec son identifiant en dessous — voir [La page des Tâches](../nomaflow/jobs/catalog.md).
+
+| Catégorie | Nom | Identifiant |
+|---|---|---|
+| Travail courant | Refusionner la sécurité (paquet de changements) | `nomajde-remerge-security` |
+| Analyses | Montée de version 1 — charger la liste d'objets d'Oracle | `nomajde-upgrade-load-release` |
+| Analyses | Montée de version 2 — analyser un path code | `nomajde-upgrade-collect` |
+| Analyses | Comparer avec le standard | `nomajde-standard-compare` |
+| Rapports | Rapport de synthèse de la plateforme | `nomajde-report-platform` |
+| Rapports | Rapport hebdomadaire de montée de version | `nomajde-report-upgrade` |
+| Supervision | Contrôler les serveurs JDE | `nomajde-jde-health` |
+| Supervision | Relevé de la plateforme | `nomajde-platform-snapshot` |
+| Supervision | Lecture de la plateforme (réponses conservées) | `nomajde-platform-reading` |
+| Supervision | Surveiller les instances | `nomajde-instances-watch` |
+| Outils | Refusionner la sécurité (tous les rôles) | `nomajde-remerge-security-all` |
+| Outils | Lancer un état JDE | `nomajde-ais-report` |
+| Outils | Exporter une table JDE | `nomajde-ais-export` |
+| Outils | Lancer les tests | `nomajde-jde-tests` |
+| Outils | Copier une table JDE | `nomajde-copy-table` |
+| Installation et maintenance | Rafraîchir le dictionnaire de données | `nomajde-dictionary-refresh` |
+| Démonstration | Plans de bascule d'exemple | `nomajde-cutover-samples` |
+
+Les tâches planifiées sont livrées avec une planification chacune, au nom de la tâche et désactivée : l'activer dans **Nomaflow → Tâches** une fois les prérequis de la tâche en place — voir [Planifications](../nomaflow/jobs/schedules.md).
+
+## Plusieurs JD Edwards \{#environments\}
+
+Avec plusieurs JD Edwards derrière le connecteur, une tâche travaille sur un seul environnement : l'**Environnement** de la tâche, à défaut celui choisi sur la page d'où elle a été lancée — une exécution planifiée sans l'un ni l'autre lit la base principale. Ce qu'elle conserve l'est pour cet environnement : contrôles de santé, chiffres de la plateforme, instances redémarrées, taille des serveurs, analyse de montée de version, comparaison avec le standard (voir [Ce que Nomajde conserve par environnement](./overview.md#environment-kept)). Pour suivre deux JD Edwards, donner à la tâche une planification par environnement plutôt que d'en faire une copie.
+
+*Lecture de la plateforme (réponses conservées)* n'en a pas besoin : une seule exécution conserve une lecture pour chaque base du connecteur JD Edwards — un environnement illisible est signalé dans l'exécution, et les autres sont conservés.
 
 ---
 
@@ -18,7 +52,7 @@ Refusionne la sécurité JD Edwards — Security Workbench, sécurité UDO, filt
 
 Refusionne la sécurité de tous les rôles parents actifs, indépendamment du paquet de changements — après un import en masse, ou pour rattraper une refusion oubliée. Sur une instance volumineuse, l'opération prend plusieurs minutes. Détails : [`nomajde-remerge-security-all`](../nomaflow/bundled-jobs.md#nomajde-remerge-security-all).
 
-## Rafraîchir le dictionnaire (modèles Explorateur) \{#dictionary\}
+## Rafraîchir le dictionnaire de données \{#dictionary\}
 
 Crée les entrées de dictionnaire qui manquent aux modèles de l'[explorateur de données](./data-explorer.md), à partir du dictionnaire de données JD Edwards (F9200 / F9202 / F9210 : description, type, décimales, liste UDC), une analyse par table. Les libellés apparaissent aussitôt, sans redémarrage.
 
@@ -28,7 +62,7 @@ Crée les entrées de dictionnaire qui manquent aux modèles de l'[explorateur d
 
 Le journal liste, par modèle, les tables analysées et les entrées créées.
 
-## Vérifier les serveurs JDE \{#jde-health\}
+## Contrôler les serveurs JDE \{#jde-health\}
 
 Lance immédiatement le contrôle de santé des serveurs JD Edwards au travers de Server Manager, sans attendre la planification toutes les cinq minutes, et enregistre le résultat affiché dans [Supervision → Contrôle de santé JDE](./monitoring/jde-servers.md). L'exécution échoue dès qu'une instance n'a pas réussi ses contrôles. Détails : [`nomajde-jde-health`](../nomaflow/bundled-jobs.md#nomajde-jde-health).
 
@@ -42,9 +76,9 @@ Toutes les heures à la livraison, **désactivée** tant qu'elle n'est pas activ
 
 Lit la plateforme à l'avance — l'architecture (en anglais et en français), les serveurs, la performance, chaque section de l'audit de la base, la capacité et son historique, la taille des serveurs et les améliorations proposées — et conserve les réponses. La [synthèse de la plateforme](./synthesis.md) et ses pages s'ouvrent alors aussitôt sur cette lecture, avec son heure ; leur bouton **Relire** lit toujours en direct et la remplace pour tous les utilisateurs.
 
-Chaque jour à 06:00 à la livraison, **désactivée** tant qu'elle n'est pas activée. Une partie en échec n'arrête pas les autres. Lecture seule sur JD Edwards. Elle figure dans le dossier Tâches du menu de Nomajde sous le nom **Lecture de la plateforme (réponses conservées)**, accessible au rôle prédéfini **Exploitant de la plateforme** ; elle s'active depuis **Nomaflow → Tâches**. Détails : [`nomajde-platform-reading`](../nomaflow/bundled-jobs.md#nomajde-platform-reading).
+Chaque jour à 06:00 à la livraison, **désactivée** tant que sa planification n'est pas activée. Une partie en échec n'arrête pas les autres. Avec plusieurs JD Edwards, une seule exécution conserve une lecture pour chaque base du connecteur JD Edwards. Lecture seule sur JD Edwards. Elle figure dans le dossier Tâches du menu de Nomajde sous le nom **Lecture de la plateforme (réponses conservées)**, accessible au rôle prédéfini **Exploitant de la plateforme** ; sa planification s'active depuis **Nomaflow → Tâches**. Détails : [`nomajde-platform-reading`](../nomaflow/bundled-jobs.md#nomajde-platform-reading).
 
-## Surveillance des instances \{#instances-watch\}
+## Surveiller les instances \{#instances-watch\}
 
 Surveille les instances JD Edwards au travers de Server Manager — chaque serveur d'entreprise, serveur HTML et serveur AIS — toutes les **15 minutes** à la livraison, **désactivée** tant qu'elle n'est pas activée. Tout passe par l'API REST de Server Manager : rien n'est installé sur les serveurs JD Edwards.
 
@@ -106,9 +140,9 @@ Pas la liste des objets : **ce qui a bougé dans la semaine, et la suite** — v
 
 ## Montée de version et tests \{#upgrade-tests\}
 
-Les deux tâches de l'analyse de montée de version se lancent depuis la page **Préparer la montée de version**, avec **Charger la liste d'Oracle** et **Lancer l'analyse** — voir [Préparer la montée de version](./upgrade/analysis.md#steps). **Tests → Lancer les tests** se trouve dans le dossier Tests du menu — voir [Tests de non-régression](./tests.md#job).
+Les deux tâches de l'analyse de montée de version se lancent depuis la page **Préparer la montée de version**, avec **Charger la liste d'Oracle** et **Lancer l'analyse** — voir [Préparer la montée de version](./upgrade/analysis.md#steps). L'analyse trouve d'elle-même où se trouvent les objets centraux du path code — JD Edwards l'indique — et, quand Nomasx-1 collecte plusieurs JD Edwards, celui qu'il collecte dans la même base ; les deux paramètres correspondants restent disponibles pour une installation où ces réponses seraient fausses. **Tests → Lancer les tests** se trouve dans le dossier Tests du menu — voir [Tests de non-régression](./tests.md#job).
 
-## Comparer au standard \{#standard-compare\}
+## Comparer avec le standard \{#standard-compare\}
 
 Compare chaque objet standard qu'un path code tient pour modifié, et chaque copie d'un objet standard, à l'objet d'Oracle d'un autre path code — `PS920`, les objets d'Oracle tels que livrés, ou un autre —, enregistrement par enregistrement, et conserve le verdict de chacun : ceux qui sont identiques et peuvent revenir au standard, ceux qui diffèrent et dans quelle mesure. Le résultat se lit sur [Retour au standard](reviews/back-to-standard.md), dont le bouton **Comparer à nouveau** ouvre cette tâche avec ses valeurs déjà renseignées.
 
@@ -116,8 +150,9 @@ Compare chaque objet standard qu'un path code tient pour modifié, et chaque cop
 |---|---|---|
 | **Path code à examiner** | `PD920` | Le path code dont les objets modifiés et les copies sont comparés. |
 | **Path code de comparaison (PS920 : les objets d'Oracle tels que livrés — ou un autre)** | `PS920` | La référence. |
+| **Connecteur de ce path code, s'il n'est pas installé dans la base examinée** | vide | Un connecteur SQL de l'installation, quand le path code de référence se trouve dans une autre base — voir [Un pristine dans une autre base](reviews/back-to-standard.md#pristine-elsewhere). Vide : la base examinée. |
 
-Pas de planification : la lancer au besoin, avant une montée de version par exemple. Lecture seule sur JD Edwards ; comparer à nouveau un path code remplace ce qui était conservé pour lui.
+Pas de planification : la lancer au besoin, avant une montée de version par exemple. Lecture seule sur JD Edwards ; comparer à nouveau un path code remplace ce qui était conservé pour lui dans cet environnement.
 
 ---
 
@@ -134,6 +169,19 @@ Les mêmes appels AIS — et quelques autres : comptage de lignes, appel d'une f
 
 ---
 
+## Copier une table JDE \{#copy-table\}
+
+*Copier une table JDE* (`nomajde-copy-table`, dans **Outils**) est un exemple, absent du menu de Nomajde : la tâche copie une table JD Edwards dans une base Liberty, pour une table dont un rapport ou un écran a besoin côté Liberty — une table spécifique `F55…`, par exemple. Les pages et les écrans de Nomajde lisent JD Edwards en direct et n'ont besoin d'aucune copie.
+
+Pour s'en servir, la **Cloner** dans **Nomaflow → Tâches**, puis, dans l'étape `copy` du clone :
+
+- indiquer la table **source**, avec son schéma tel que le pool JD Edwards le nomme — `#SCHEMA.DTA#` pour les données métier, `#SCHEMA.CTL#` pour les tables de contrôle… ;
+- indiquer le connecteur, le schéma et la table **cible**.
+
+Chaque exécution remplace la cible par une copie complète ; une exécution en échec laisse la copie précédente en place. La source est lue dans l'environnement de la tâche — son **Environnement**, à défaut celui choisi sur la page d'où elle a été lancée —, si bien que `#SCHEMA.DTA#` désigne la bibliothèque propre à cet environnement. Livrée sans planification. Détails : [`nomajde-copy-table`](../nomaflow/bundled-jobs.md#nomajde-copy-table).
+
+---
+
 ## Qui peut les lancer \{#access\}
 
-Une entrée s'affiche pour qui peut lancer la tâche : un rôle qui place l'entrée — ou son dossier — en **Lecture et modification**, ou qui détient la permission `job:<id>` (type de règle **Tâche** dans ses règles *Au-delà des menus*). La seule **Lecture** ne l'affiche jamais : lire ne lance rien. Chaque personne autorisée voit toutes les exécutions de la tâche, pas seulement les siennes. À la livraison, le rôle **Exploitant de la plateforme** lance *Relevé de la plateforme*, *Surveillance des instances* et *Rapport de synthèse de la plateforme* ; le rôle **Développeur** lance *Rapport hebdomadaire de montée de version* et *Comparer au standard* ; l'**Administrateur** les lance toutes — voir [Rôles prédéfinis](./overview.md#roles).
+Une entrée s'affiche pour qui peut lancer la tâche : un rôle qui place l'entrée — ou son dossier — en **Lecture et modification**, ou qui détient la permission `job:<id>` (type de règle **Tâche** dans ses règles *Au-delà des menus*). La seule **Lecture** ne l'affiche jamais : lire ne lance rien. Chaque personne autorisée voit toutes les exécutions de la tâche, pas seulement les siennes. À la livraison, le rôle **Exploitant de la plateforme** lance *Relevé de la plateforme*, *Surveiller les instances* et *Rapport de synthèse de la plateforme* ; le rôle **Développeur** lance *Rapport hebdomadaire de montée de version* et *Comparer avec le standard* ; l'**Administrateur** les lance toutes — voir [Rôles prédéfinis](./overview.md#roles).

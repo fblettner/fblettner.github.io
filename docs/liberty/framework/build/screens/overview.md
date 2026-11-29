@@ -339,7 +339,7 @@ The settings of a screen, grouped by purpose, by the labels of the designer:
 
 ## Read-only mode
 
-Tick **Read only** on a screen (a checkbox of the *What it is* stage) to make the whole view non-editable. It hides the dialog's *Save*, *Delete* and *Duplicate*, the grid's *Add* and *Delete selected*, inline cell editing, paste and Excel import — in the nested-table editors too. It is stronger than *No new record* (which only blocks inserts) and is the right setting for a reference or audit screen that should never be changed from the UI. Server-side permissions still apply on top, independently.
+Tick **Read only** on a screen (a checkbox of the *What it is* stage) to make the whole view non-editable. The dialog's title then starts with **View** instead of **Edit** (*View · Customers*); the setting hides the dialog's *Save*, *Delete* and *Duplicate*, the grid's *Add* and *Delete selected*, inline cell editing, paste and Excel import — in the nested-table editors too. It is stronger than *No new record* (which only blocks inserts) and is the right setting for a reference or audit screen that should never be changed from the UI. Server-side permissions still apply on top, independently.
 
 ---
 
