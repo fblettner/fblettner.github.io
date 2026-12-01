@@ -180,6 +180,10 @@ A *View all* footer at the bottom of the dropdown links to `/notifications` for 
 
 The bell stays visible regardless of authentication state: when `global.authEnabled != "Y"`, the inbox shows the broadcast notifications written under the `NTUSER='*'` sentinel, and the bell counts them.
 
+### Notifications addressed to everyone \{#everyone\}
+
+A rule whose portal target is **Everyone** writes one shared row under the `*` sentinel, listed in every inbox — with sign-in on or off. With sign-in on, reading or dismissing such a notification (the row, the bell preview, *Mark all read*) applies to the user who does it only: the other users still see it unread in their own inbox. These per-user marks are kept in `notification-states.json` in the environment folder, not in `F564253`. Without sign-in there is a single shared inbox, and the row itself changes.
+
 ---
 
 ## Storage & retention
@@ -189,8 +193,8 @@ Every delivered notification is one row in **`F564253`** (Oracle + Postgres). Th
 | Column | Type | Role |
 |---|---|---|
 | `NTUKID` | numeric | Primary key. Unique across the whole table — the row addresses no longer carry the `(doc, dct, kco)` triplet. |
-| `NTUSER` | string | Resolved username, or `*` when running with auth disabled (broadcast). |
-| `NTEV01` | string | `0` for unread, `1` for read. The bell badge counts rows where `NTEV01 = 0`. |
+| `NTUSER` | string | Resolved username, or `*` for a notification addressed to everyone (always the case with auth disabled). |
+| `NTEV01` | string | `N` for unread, `Y` for read. The bell badge counts rows where `NTEV01 = 'N'`. On a shared `*` row with sign-in on, the read state of each user is kept per user instead (see [above](#everyone)). |
 | `NTSUBJ` / `NTMSGE` | string | Subject / message body. |
 | `NTK74MSG2` | string | Action audit footer written by the dispatcher (`OK / FAIL / STOP / SKIP` per call) — drives the chips section. |
 | `NTDOC / NTDCT / NTKCO` | mixed | The invoice triplet; nullable for system-level alerts that don't link to a specific invoice. |

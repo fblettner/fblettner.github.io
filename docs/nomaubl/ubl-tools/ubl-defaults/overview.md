@@ -113,6 +113,8 @@ A single **Save** button in the page header writes to the file matching the curr
 - **Defaults mode** — writes `ubl-defaults.xsl`.
 - **Document mode** — writes the selected template's `.xsl` (only the override layer is rewritten; the rest of the file is left untouched).
 
+After a save, the confirmation lists under *To review:* the rows the save left out and the companies it cannot write correctly — a rule with a condition without a field or without a result, a mapping row without a target, an allowance or charge reason without a source code, a buyer electronic address row without a transaction type or without any value, a company without a code or a name, or whose code another company already uses. Each is named by its list and its row (for example *Payment means — row 3: no target — not saved*); fix them and save again. Any character can be typed in a value — `&`, `<`, quotes, apostrophes — and is read back as typed.
+
 There is no auto-save; unsaved edits are lost on a page reload or file switch.
 
 ---

@@ -41,7 +41,7 @@ def clean(body, fr):
 
     def esc(line):  # MDX: escape {word} outside code spans
         parts = re.split(r"(`[^`]*`)", line)
-        return "".join(x if x.startswith("`") else re.sub(r"(?<!\\)\{(\w+)\}", r"\\{\1\\}", x) for x in parts)
+        return "".join(x if x.startswith("`") else re.sub(r"(?<!\\)\{([^{}\n]+)\}", r"\\{\1\\}", x) for x in parts)
 
     res, fence = [], False
     for line in body.split("\n"):

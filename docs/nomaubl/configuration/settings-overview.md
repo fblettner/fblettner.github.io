@@ -190,7 +190,7 @@ An editor with a single section — a global entry, which opens only its tab —
 
 ## Search
 
-The box above the navigation — *Search a setting, a field, a template…* — matches the labels and descriptions of the entries, the template names, and **every field label, hint and key** of the editors. Areas with a match open, and under each entry a line says which fields matched, with their group (up to three):
+The box above the navigation — *Search a setting, a field, a template…* — matches the labels and descriptions of the entries, the template names, and, for **every field** of the editors, its label, its key and the help text written under it. Areas with a match open, and under each entry a line says which fields matched, with their group (up to three):
 
 > ↳ Processing log (days) (Retention) · Step timings (days) (Retention) · Job runs (days) (Retention)
 
@@ -213,9 +213,41 @@ Settings rarely changed are folded under an **Advanced** line, closed by default
 | **Copy** | Duplicate the selected template under a new name. Not available on the system templates. |
 | **Remove** | Delete the selected template. Not available on the system templates. |
 | **Description (optional)** | Free description of the template, shown under its entry. |
-| **Save** | Save the template being edited. The status bar at the bottom of the editor reports the result. |
+| **Save** | Save the template being edited. The status bar at the bottom of the editor reports the result — a [refused save](#save-checks) with its reason. |
 
 Every save is recorded in [File versions](../management/file-versions.md), and the connectors, lists and settings templates — except the global settings and single sign-on — can be carried to another environment with [Promotion](../management/promotion.md).
+
+---
+
+## Passwords and keys \{#secrets\}
+
+Passwords, tokens, API keys, client secrets and the licence key never leave the server: wherever settings are read — the Settings page included — a stored value is shown as `********`.
+
+- **To change one**, type the new value over the mask, then save.
+- **To keep it**, leave the field as it is: a save that sends the mask back keeps the stored value.
+- **Copy** and a company override created from the default settings (e-invoicing, e-reporting) take the credentials of the template they start from.
+
+---
+
+## Checks on save \{#save-checks\}
+
+A save is checked by the server, whatever the screen it comes from.
+
+**Who may save.** Changing settings takes the *Settings access* feature, or the page that edits that kind of settings — documents from *Documents* or *Process Document*, PDF templates from *PDF Templates*, and so on (the full list is in [Roles](./security/roles.md#server-checks)). Without either, the save is refused: *Your role cannot change '…' (Settings access needed).*
+
+**What is refused.** A value the save changes is refused, with the reason, when it would break processing or be silently ignored later:
+
+| Check | Settings concerned |
+|---|---|
+| Regular expression that does not compile | The PDF reading rules of a document (page match, invoice key, table start / end / skip, VAT table, extraction fields written `Name\|expression`) and the invoice number pattern. |
+| JSON that does not parse | Processing and value rules of a document, PDF templates, entry forms, list views, batch job parameters. |
+| Time that is not `HH:mm`, number that is not a number | A batch job's daily time and the *Quiet window* of the polls; a batch job's interval (minutes); a watched folder's overlap (hours). |
+| Invalid file pattern | The file pattern of a watched folder. |
+| Name missing or used twice | An API connector endpoint, an action binding, a custom action. |
+| Unknown template | A default PDF template that does not exist. |
+| Invalid name | A new template name: letters, digits, dot, dash and underscore, 80 characters at most, starting with a letter or a digit. |
+
+Several problems are listed together in the status bar. Only the values a save changes are checked: a value stored earlier never blocks the save of another setting. The system templates cannot be removed.
 
 ---
 

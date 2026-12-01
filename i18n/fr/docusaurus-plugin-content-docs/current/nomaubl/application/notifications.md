@@ -178,6 +178,10 @@ Un lien *Voir toutes* en bas du menu ouvre `/notifications` pour la boîte compl
 
 La cloche reste visible quel que soit l'état d'authentification. Quand `global.authEnabled != "Y"`, la boîte affiche les notifications de diffusion écrites avec la sentinelle `NTUSER='*'`, et la cloche les compte.
 
+### Notifications adressées à tous \{#everyone\}
+
+Une règle dont la cible portail est **Tout le monde** écrit une seule ligne partagée sous la sentinelle `*`, présente dans toutes les boîtes, que la connexion soit activée ou non. Connexion activée, lire ou supprimer une telle notification (la ligne, l'aperçu de la cloche, *Tout marquer comme lu*) ne vaut que pour l'utilisateur qui le fait : les autres la voient toujours non lue dans leur propre boîte. Ces marques par utilisateur sont enregistrées dans `notification-states.json`, dans le dossier de l'environnement, et non dans `F564253`. Sans connexion, la boîte est unique et partagée : c'est la ligne elle-même qui change.
+
 ---
 
 ## Stockage et rétention
@@ -187,8 +191,8 @@ Chaque notification envoyée correspond à une ligne dans **`F564253`** (Oracle 
 | Colonne | Type | Rôle |
 |---|---|---|
 | `NTUKID` | numérique | Clé primaire. Unique sur l'ensemble de la table — la clé de ligne n'inclut plus le triplet `(doc, dct, kco)`. |
-| `NTUSER` | chaîne | Nom d'utilisateur résolu, ou `*` quand l'authentification est désactivée (diffusion). |
-| `NTEV01` | chaîne | `0` pour non lue, `1` pour lue. La pastille de la cloche compte les lignes où `NTEV01 = 0`. |
+| `NTUSER` | chaîne | Nom d'utilisateur résolu, ou `*` pour une notification adressée à tous (toujours le cas quand l'authentification est désactivée). |
+| `NTEV01` | chaîne | `N` pour non lue, `Y` pour lue. La pastille de la cloche compte les lignes où `NTEV01 = 'N'`. Sur une ligne partagée `*` avec connexion activée, l'état de lecture est conservé par utilisateur (voir [plus haut](#everyone)). |
 | `NTSUBJ` / `NTMSGE` | chaîne | Sujet et corps. |
 | `NTK74MSG2` | chaîne | Pied d'audit des actions écrit par le dispatcher (`OK / FAIL / STOP / SKIP` par appel) — alimente les pastilles. |
 | `NTDOC / NTDCT / NTKCO` | mixte | Triplet de la facture ; nullable pour les alertes système qui ne ciblent pas une facture précise. |

@@ -23,7 +23,7 @@ Cette section déroule chaque étape, d'un serveur Linux vierge jusqu'à un envi
 | **Un répertoire d'*environnement*** | L'état par instance sur disque — `config/`, `input/`, `process/`, `ubl/`, `single/`, `template/`, `xslt/`, `.versions/`. Créé par `<script> install <targetDir>` (qui appelle `-install` sur le JAR). |
 | **Ressources partagées** | Un niveau au-dessus de l'environnement — `fonts/` (génération PDF) et `images/` (ressources projet). Créées à l'installation. |
 
-Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod`) côte à côte, chacun avec son propre port et son propre fichier PID.
+Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod`) côte à côte, chacun avec son propre port et son propre fichier PID — ou derrière une seule adresse avec le [hub](./hub.md), qui sert chaque environnement sous son propre chemin (`/prod/`, `/test/`) et les administre depuis un seul écran.
 
 ---
 
@@ -84,6 +84,7 @@ Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod
 | **3** | [Configurer](./configure.md) — démarrer le service, se connecter, configurer les connecteurs et les paramètres système depuis l'interface. |
 | **4** | [Service et systemd](./service-and-systemd.md) — cycle de vie du script, unité systemd optionnelle (Linux) / service Windows (Windows), reverse proxy nginx optionnel. |
 | **5** | [Mise à niveau](./upgrade.md) — quand une nouvelle version sort, déposer le nouveau JAR et lancer `<script> upgrade <env>`. |
+| *Facultatif* | [Hub](./hub.md) — plusieurs environnements derrière une seule adresse, administrés depuis un seul écran, sur un ou plusieurs serveurs. |
 
 ---
 

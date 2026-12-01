@@ -288,6 +288,14 @@ Database rows kept per store by the daily **Retention purge** job. Off by defaul
 
 Before setting a value, the **Count only** button of the Retention purge job (or `java -jar nomaubl.jar -purge <configFile> --dry-run`) reports what each store would lose with the saved values.
 
+### Several servers \{#several-servers\}
+
+| Field | Description |
+|---|---|
+| **Run the jobs on one server only** | `N` *(default)* / `Y`. For servers sharing this database: the scheduled jobs and the polling command lines (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting`, `-fetch-all`) run on one of them; the others wait, and one of them takes over within two minutes if it stops, from where the jobs had got to — the progress marks never go back. The same cron line can therefore be set on every server. Before turning it off, switch the jobs off on the other servers. |
+
+With `Y`, the [Scheduled jobs](../../sync/scheduled-jobs/overview.md#several-servers) page says which server runs the jobs, a batch can still run on every server, and a command line takes `--every-server` to run anyway — see [Command line](../../management/command-line.md#every-server). The hub's Administration moves the jobs to another server and its sync then carries which jobs run and how often — see [Hub](../../installation/hub.md#one-server).
+
 ### BIP print queue
 
 | Field | Description |
@@ -325,8 +333,9 @@ Under the field, a line shows what the **saved** key gives — *Saved key: custo
 |---|---|
 | **Enable Authentication** | `Y` / `N` — turn on password-based user login. When `N`, NomaUBL runs without a login wall (typically dev / on-prem behind a corporate VPN). |
 | **Auth Mode** | `internal` / `oidc` / `both` — drives the login screen. `internal` *(default)* keeps the local username + password form. `oidc` switches to a single-sign-on button only. `both` shows the SSO button above the local form, so operators with a database account can still sign in if the IdP is unavailable. Pair with the [OIDC template](./oidc.md) to configure the SSO side. |
-| **Public address** | Address the users reach this instance at (`https://nomaubl.example.com`): the password reset links and [Claude's sign-in](../../application/claude-mcp.md#connect) use it. Blank = the address of the request. Set it behind a reverse proxy. |
+| **Public address** | Address the users reach this instance at (`https://nomaubl.example.com`): the password reset links and [Claude's sign-in](../../application/claude-mcp.md#connect) use it. Blank = the address of the request. Set it behind a reverse proxy. Behind the [hub](../../installation/hub.md), blank is enough: the links carry the environment's path; a set address includes it (`https://server/prod`). |
 | **Session Timeout (minutes)** | How long an authenticated user session remains valid. Default `480` (8 hours). |
+| **Acting user secret** | Secret shared with another application allowed to act for a user — a role with the **Act for a user** right. Blank = off. |
 
 :::info[Self-service password reset]
 With **Auth Mode = `internal`** (or `both`), the login screen exposes a *Forgot password?* link. The user is prompted for both username and email; if they match an active account, a one-shot link valid 60 minutes is sent to the email on file. The link lands on a dedicated page that lets the user choose a new password.

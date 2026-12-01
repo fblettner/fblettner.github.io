@@ -85,8 +85,11 @@ Disposer le JAR et un environnement par instance de service, puis piloter chaque
 | **`restart <env> [port]`** | Raccourci : `stop` puis `start`. |
 | **`status [env]`** | Avec un nom d'environnement, indique `running` (avec PID) ou `not running`. Sans argument, parcourt tous les `nomaubl-*.pid` et affiche l'état de chaque instance — et purge les PID obsolètes correspondant à des processus disparus. |
 | **`log <env>`** | Suivi en continu du fichier journal (`tail -f nomaubl-<env>.log`). |
+| **`hub …`** | Plusieurs environnements derrière une seule adresse — voir [`hub`](#hub). |
 | **`upgrade <env>`** | Mise à jour de bout en bout d'un environnement existant vers le JAR en place. Voir [`upgrade`](#upgrade) plus bas. |
 | **`backfill-vat <env> <dateDebut> <dateFin>`** | Reconstruit la table des détails TVA (`F564234`) pour chaque facture émise entre `dateDebut` et `dateFin` à partir du document UBL déjà conservé sur chaque en-tête. Voir [`backfill-vat`](#backfill-vat) plus bas. |
+
+### Formes courtes des modes du JAR \{#short-forms\}
 
 Au-delà du contrôle de service, le wrapper propose des **formes courtes** des modes de traitement et de synchronisation du JAR :
 
@@ -173,6 +176,34 @@ Autres cas courants :
 | `-Djava.io.tmpdir=/var/tmp/nomaubl` | Déplacer le répertoire temporaire hors de `/tmp` en cas de pression mémoire. |
 
 `JAVA_OPTS` n'apparaît pas dans la bannière `--help` — c'est un réglage exploitation, pas une option de ligne de commande.
+
+---
+
+## `hub` — plusieurs environnements derrière une seule adresse \{#hub\}
+
+`nomaubl.sh hub` présente un choix d'environnement et sert chaque environnement sous son propre chemin (`/<environnement>/`), avec un écran d'administration. Description complète : [Hub](../installation/hub.md).
+
+| Sous-commande | Effet |
+|---|---|
+| **`hub start [port]`** | Démarre le hub en arrière-plan — port indiqué, sinon celui du dernier démarrage, sinon `DEFAULT_PORT`. Les environnements réglés pour démarrer avec le hub démarrent avec lui. |
+| **`hub stop`** | Arrête le hub et les environnements qu'il a démarrés. |
+| **`hub restart [port]`** | Arrête puis redémarre — après l'installation d'une nouvelle version. |
+| **`hub status`** | Démarré ou non, PID et port. |
+| **`hub token`** | Affiche un nouveau jeton d'administration ; le serveur n'en garde que l'empreinte. |
+| **`hub log`** | Suit `nomaubl-hub.log`. |
+
+Le hub lit le même `nomaubl.conf` que les autres commandes : `ENV_HOME` désigne le dossier de ses environnements, et `JAVA_OPTS` — `%ENV%` et `%ENV_HOME%` remplacés pour chaque environnement — est transmis à chaque environnement qu'il démarre. Un environnement démarré par le hub apparaît démarré dans `nomaubl.sh status`, et `nomaubl.sh start` refuse d'en lancer une seconde copie : le démarrer, l'arrêter et le mettre à jour depuis l'administration du hub.
+
+### Plusieurs serveurs — `--every-server` \{#every-server\}
+
+Quand **Run the jobs on one server only** est activé ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting` et `-fetch-all` ne s'exécutent que sur le serveur qui exécute les traitements ; ailleurs, ils indiquent ce serveur et s'arrêtent sans rien faire. La même ligne cron peut donc figurer sur chaque serveur. `--every-server` force l'exécution, pour des dossiers propres à chaque serveur :
+
+```bash
+./nomaubl.sh watch-folders prod --every-server
+./nomaubl.sh fetch-import prod --every-server
+```
+
+`-process` n'est jamais retenu.
 
 ---
 

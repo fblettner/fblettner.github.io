@@ -23,7 +23,7 @@ This section walks every step from a fresh Linux server to a running environment
 | **An *environment* directory** | Per-instance state on disk — `config/`, `input/`, `process/`, `ubl/`, `single/`, `template/`, `xslt/`, `.versions/`. Created by `<wrapper> install <targetDir>` (which calls `-install` on the JAR). |
 | **Shared resources** | One level above the environment — `fonts/` (PDF generation) and `images/` (project assets). Created at install. |
 
-A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by side, each with its own port and PID file.
+A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by side, each with its own port and PID file — or behind one address with the [hub](./hub.md), which serves each environment under its own path (`/prod/`, `/test/`) and administers them from one screen.
 
 ---
 
@@ -84,6 +84,7 @@ A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by 
 | **3** | [Configure](./configure.md) — start the service, sign in, configure connectors and system settings through the UI. |
 | **4** | [Service and systemd](./service-and-systemd.md) — wrapper lifecycle, optional systemd unit (Linux) / Windows service (Windows), optional nginx reverse proxy. |
 | **5** | [Upgrade](./upgrade.md) — when a new release ships, drop the new JAR and run `<wrapper> upgrade <env>`. |
+| *Optional* | [Hub](./hub.md) — several environments behind one address, administered from one screen, on one or several servers. |
 
 ---
 

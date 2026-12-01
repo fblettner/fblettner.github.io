@@ -490,12 +490,13 @@ Esker prend la facture en deux appels, câblés comme un connecteur API `pa-defa
 
 | Étape | Endpoint | Ce qu'il fait |
 |---|---|---|
-| **Envoi** | `POST /api/v1/fileContent` | Un corps JSON porte l'UBL en base64 (`{{content}}`) ; la directive `decode=b64` placée dans ce corps indique à *Esker* que le contenu est en base64, donc aucun fichier temporaire n'est nécessaire. La réponse renvoie un id de fichier, mappé sur `uuid` dans *Response Mappings*. |
-| **Import status** | `POST /api/v1/process/{{processName}}` | Mappé sur le slot **import-status** — fetch-import l'appelle au prochain cycle. Il déclenche le traitement effectif en utilisant l'id de fichier de l'envoi. |
+| **import** | `POST /api/v1/fileContent` | Dépose le fichier : un corps JSON porte l'UBL en base64 (`{{content}}`) ; la directive `decode=b64` placée dans ce corps indique à *Esker* que le contenu est en base64, donc aucun fichier temporaire n'est nécessaire. **Then endpoint** = `import-submit`, **Id field** = `id` : l'id de fichier de la réponse est transmis au second appel. |
+| **import-submit** | `POST /api/v1/process/<nom du process>` | Soumet le fichier déposé, dans le même envoi : corps `{"document":{"id":"{{prevId}}"}}` (voir [Chaînage d'endpoints](#endpoint-chaining)). |
+
+Les deux appels forment un seul envoi : si le second échoue, la facture passe en erreur d'envoi (`9904`) avec sa cause : elle n'est pas comptée comme envoyée.
 
 L'authentification est `OAUTH2` avec un **Body Content-Type** form-urlencoded ; laisser le **Body template** vide laisse NomaUBL émettre seul `grant_type=client_credentials&client_id={{username}}&client_secret={{password}}`.
 
-Le slot import-status est repointé vers le second endpoint depuis le champ **Import status** dans [E-Invoicing → Actions](./system/einvoicing.md) — le nom du slot remplace l'endpoint par défaut du connecteur, de sorte que le même connecteur sert l'envoi et l'interrogation du statut.
 
 :::tip
 Les PA qui ne renvoient pas le vocabulaire standard `success/pending/failed` (Esker, IOPOLE, …) sont lues correctement par import-status : un vrai échec HTTP compte en erreur, tandis qu'un `2xx` sans champ `status` suit la branche optimiste (succès). Activer **Debug** à l'étape Connection pendant le câblage des deux endpoints pour suivre les traces.

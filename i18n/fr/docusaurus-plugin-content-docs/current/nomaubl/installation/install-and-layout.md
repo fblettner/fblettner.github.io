@@ -196,6 +196,8 @@ REM   [uat]   running  (PID 12346)
 REM   [prod]  running  (PID 12347)
 ```
 
+Sous Linux / macOS, le [hub](./hub.md) regroupe ces environnements derrière une seule adresse (`/demo/`, `/uat/`, `/prod/`) ; son écran d'administration les crée, les démarre, les met à jour et affiche leurs journaux.
+
 ---
 
 ## Relancer l'installation

@@ -194,7 +194,7 @@ Un éditeur à section unique — une entrée globale, qui n'ouvre que son ongle
 
 ## Recherche
 
-Le champ placé au-dessus de la navigation — *Search a setting, a field, a template…* — porte sur les libellés et descriptions des entrées, les noms de modèles et **les libellés, aides et clés de tous les champs** des éditeurs. Les domaines concernés se déplient, et une ligne sous chaque entrée indique les champs trouvés, avec leur groupe (trois au plus) :
+Le champ placé au-dessus de la navigation — *Search a setting, a field, a template…* — porte sur les libellés et descriptions des entrées, les noms de modèles et, pour **chaque champ** des éditeurs, son libellé, sa clé et le texte d'aide affiché sous lui. Les domaines concernés se déplient, et une ligne sous chaque entrée indique les champs trouvés, avec leur groupe (trois au plus) :
 
 > ↳ Processing log (days) (Retention) · Step timings (days) (Retention) · Job runs (days) (Retention)
 
@@ -217,9 +217,41 @@ Les réglages rarement modifiés sont repliés sous une ligne **Advanced**, ferm
 | **Copy** | Duplique le modèle sélectionné sous un nouveau nom. Indisponible sur les modèles système. |
 | **Remove** | Supprime le modèle sélectionné. Indisponible sur les modèles système. |
 | **Description (optional)** | Description libre du modèle, affichée sous son entrée. |
-| **Save** | Enregistre le modèle en cours de modification. La barre d'état en bas de l'éditeur indique le résultat. |
+| **Save** | Enregistre le modèle en cours de modification. La barre d'état en bas de l'éditeur indique le résultat, y compris le motif d'un [enregistrement refusé](#save-checks). |
 
 Chaque enregistrement est conservé dans les [versions de fichiers](../management/file-versions.md), et les connecteurs, listes et modèles de réglages — hors paramètres globaux et authentification unique — se transportent vers un autre environnement par la [promotion](../management/promotion.md).
+
+---
+
+## Mots de passe et clés \{#secrets\}
+
+Les mots de passe, jetons, clés d'API, secrets client et la clé de licence ne quittent jamais le serveur : partout où les paramètres sont lus, page Paramètres comprise, une valeur enregistrée s'affiche sous la forme `********`.
+
+- **Pour la modifier**, saisir la nouvelle valeur à la place du masque, puis enregistrer.
+- **Pour la conserver**, laisser le champ tel quel : un enregistrement qui renvoie le masque garde la valeur stockée.
+- **Copy**, tout comme une surcharge par société créée à partir des paramètres par défaut (e-invoicing, e-reporting), reprend les identifiants du modèle d'origine.
+
+---
+
+## Contrôles à l'enregistrement \{#save-checks\}
+
+Le serveur contrôle chaque enregistrement, quel que soit l'écran d'où il provient.
+
+**Qui peut enregistrer.** Modifier des paramètres demande la fonctionnalité *Accès aux paramètres*, ou la page qui modifie ce type de paramètres : les documents depuis *Documents* ou *Traiter Document*, les modèles PDF depuis *Modèles PDF*, etc. (liste complète dans [Rôles](./security/roles.md#server-checks)). Sans l'un ni l'autre, l'enregistrement est refusé : *Your role cannot change '…' (Settings access needed).*
+
+**Ce qui est refusé.** Une valeur modifiée par l'enregistrement est refusée, avec son motif, quand elle ferait échouer un traitement ou serait ignorée sans avertissement par la suite :
+
+| Contrôle | Paramètres concernés |
+|---|---|
+| Expression régulière invalide | Les règles de lecture PDF d'un document (correspondance de page, clé de facture, début / fin / lignes ignorées d'un tableau, tableau de TVA, champs d'extraction de la forme `Nom\|expression`) et le modèle de numéro de facture. |
+| JSON illisible | Règles de traitement et de valeur d'un document, modèles PDF, formulaires de saisie, vues de liste, paramètres d'un lot. |
+| Heure hors format `HH:mm`, nombre non numérique | Heure quotidienne d'un lot et *Quiet window* des interrogations ; intervalle d'un lot (minutes) ; chevauchement d'un dossier surveillé (heures). |
+| Motif de fichier invalide | Le motif de fichiers d'un dossier surveillé. |
+| Nom absent ou en double | Un point d'accès d'un connecteur API, une liaison d'action, une action personnalisée. |
+| Modèle inconnu | Un modèle PDF par défaut qui n'existe pas. |
+| Nom invalide | Le nom d'un nouveau modèle : lettres, chiffres, point, tiret et tiret bas, 80 caractères au plus, en commençant par une lettre ou un chiffre. |
+
+Quand plusieurs problèmes se présentent, la barre d'état les liste ensemble. Seules les valeurs modifiées par l'enregistrement sont contrôlées : une valeur enregistrée auparavant ne bloque jamais l'enregistrement d'un autre paramètre. Les modèles système ne peuvent pas être supprimés.
 
 ---
 

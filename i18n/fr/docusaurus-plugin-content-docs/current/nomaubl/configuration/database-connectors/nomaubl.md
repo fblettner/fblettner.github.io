@@ -174,7 +174,7 @@ L'éditeur présente ses **quatre sections sous forme de cartes d'étape**, alig
 | Champ | Description |
 |---|---|
 | **DB User** | Compte de base disposant des droits nécessaires pour lire et écrire dans toutes les tables NomaUBL (et les créer à l'initialisation). |
-| **DB Password** | Mot de passe du compte. Stocké encodé en Base64 dans le fichier de configuration. |
+| **DB Password** | Mot de passe du compte. Une fois enregistré, il s'affiche sous la forme `********` : saisir une nouvelle valeur à sa place pour le changer, ne pas y toucher pour le conserver. |
 
 ---
 
@@ -270,16 +270,16 @@ La vue **Tables** de la page [Développeur](../../references/developer.md) (*Doc
 
 ---
 
-## Carte 4 — Initialize
+## Carte 4 — Initialize \{#initialize\}
 
 Initialisation en un clic d'une base NomaUBL vierge.
 
 | Élément | Description |
 |---|---|
-| Bouton **Initialiser la base** | Crée toutes les tables NomaUBL absentes et provisionne l'utilisateur `admin` par défaut ainsi que les rôles `admin` et `viewer`. |
-| **Zone de log** | Affiche la sortie de l'exécution ligne à ligne, avec une couleur par préfixe : `OK:` vert pour les instructions exécutées, `EXISTS:` atténué pour les objets déjà présents, `FAIL:` / `ERROR:` rouge pour les échecs réels. La zone de log occupe désormais l'espace disponible (plus de plafond fixe à 200 px). |
+| Bouton **Initialiser la base** | Crée toutes les tables NomaUBL absentes et provisionne l'utilisateur `admin` par défaut ainsi que les rôles `admin` et `viewer`. Quand la connexion est activée, l'opération demande la fonctionnalité *Accès aux paramètres*. |
+| **Zone de log** | Affiche la sortie de l'exécution ligne à ligne, avec une couleur par préfixe : `OK:` vert pour les instructions exécutées, `EXISTS:` atténué pour les objets déjà présents, `FAIL:` / `ERROR:` rouge pour les échecs réels. La zone de log occupe toute la hauteur disponible. |
 
-L'opération **peut être relancée sans risque** — les tables et utilisateurs déjà présents ne sont pas modifiés ; chaque exécution post-montée de version se contente de créer les nouvelles tables et de recréer les autorisations par défaut manquantes. Cycle de vie typique :
+L'opération **peut être relancée sans risque** — les tables et utilisateurs déjà présents ne sont pas modifiés ; après une montée de version, chaque exécution se contente de créer les nouvelles tables et de recréer les autorisations par défaut manquantes : le rôle `admin` retrouve toutes les pages qui lui manquent, y compris celles qu'apporte une nouvelle version (par exemple la vue Utilisation de l'IA du Diagnostic). Cycle de vie typique :
 
 1. Nouveau déploiement → exécuter *Initialiser la base* une fois. Toutes les tables sont créées, l'utilisateur `admin` par défaut est provisionné.
 2. Montée de version qui ajoute des tables → relancer *Initialiser la base*. Seules les tables manquantes sont créées.

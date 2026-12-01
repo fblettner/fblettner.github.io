@@ -35,6 +35,7 @@ A separate **Date Input Format** sub-section sits below the header fields. It co
 | Format | Example | Notes |
 |---|---|---|
 | `dd/MM/yyyy` | `31/12/2024` | French / European common format. |
+| `dd/MM/yy` | `31/12/24` | Short year. |
 | `MM/dd/yyyy` | `12/31/2024` | US format. |
 | `dd-MM-yyyy` | `31-12-2024` | European with hyphens. |
 | `yyyy-MM-dd` | `2024-12-31` | ISO 8601 — **no conversion**, the source value is passed through as-is. |

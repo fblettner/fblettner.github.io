@@ -319,6 +319,14 @@ Inline feedback at the top of the main panel auto-clears after 4 seconds:
 
 ---
 
+## Access
+
+The page is granted by the **File Versions** page of [Roles](../configuration/security/roles.md). Uploading a new version (from the toolbar or the editor's **Save**), restoring a version, and exporting or importing a package need that page or the *Settings access* feature; the server checks it ([Rights checked by the server](../configuration/security/roles.md#server-checks)).
+
+Upload, restore and package import handle only the files of the environment's `config`, `template`, `ubl` and `xslt` folders. Hidden files, such as the master key, are never exported; a package entry outside these folders, or a hidden one, is skipped on import.
+
+---
+
 ## Tips & best practices
 
 - **Use the editor for in-place tweaks**, the upload for bulk replacements. The editor saves a new version with a clear `Edited in browser` comment, which is easy to spot in the history.

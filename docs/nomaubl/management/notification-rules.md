@@ -216,7 +216,7 @@ The recipient model has two independent halves: a **portal target** (user / role
 
 | Field | Description |
 |---|---|
-| **Portal target** | Picks the portal target — `User (by username)`, `Role`, or **Everyone** (empty). *Everyone* writes a single `F564253` row under the `*` sentinel, visible in every inbox — with sign-in enabled or not. |
+| **Portal target** | Picks the portal target — `User (by username)`, `Role`, or **Everyone** (empty). *Everyone* writes a single `F564253` row under the `*` sentinel, visible in every inbox — with sign-in enabled or not. With sign-in on, each user reads or dismisses it for themselves only (see [Notifications addressed to everyone](../application/notifications.md#everyone)). |
 | **Username / Role name** | The username or role name selected by *Portal target*. Free text — auto-completion comes from the connected database when available. |
 | **Email list** | Independent list of e-mail addresses, separated by `,` or `;`. Each address gets its own email (no shared `To:` header). Independent of the portal target above. |
 
@@ -282,7 +282,7 @@ Action calls run **before** the email channel, so a hung SMTP `transport.close()
 
 A synchronous *Test* runner. It accepts a `(doc, dct, kco)` triplet, optionally a status code and a custom message, and **actually fires the rule** through every enabled channel — the portal write lands in the inbox, the action chain executes, the e-mail goes out via SMTP. The resulting banner reports the dispatch counts (`✓ Dispatched · 1 portal · 2 email · 3 action(s) ran`) or the first error.
 
-The test panel does not save the rule — only fires whatever is currently in the form. Use it to validate edits before clicking *Save*.
+The test panel does not save the rule — only fires whatever is currently in the form. Use it to validate edits before clicking *Save*. Because it really sends, the server runs it only for a user with access to the Notification rules page or to the Settings.
 
 ---
 

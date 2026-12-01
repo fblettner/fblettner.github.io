@@ -490,12 +490,12 @@ Esker takes the invoice in two calls, wired as a `pa-default` API connector:
 
 | Step | Endpoint | What it does |
 |---|---|---|
-| **Send** | `POST /api/v1/fileContent` | A JSON body carries the base64 UBL (`{{content}}`); Esker's own `decode=b64` directive in that body tells *Esker* the content is base64, so no temporary file is needed. The response returns a file id, mapped to `uuid` in *Response Mappings*. |
-| **Import status** | `POST /api/v1/process/{{processName}}` | Mapped to the **import-status** slot — fetch-import invokes it on the next poll. It triggers the actual processing using the file id from the send. |
+| **import** | `POST /api/v1/fileContent` | Uploads the file: a JSON body carries the base64 UBL (`{{content}}`); Esker's own `decode=b64` directive in that body tells *Esker* the content is base64, so no temporary file is needed. **Then endpoint** = `import-submit`, **Id field** = `id`: the file id of the response is handed to the second call. |
+| **import-submit** | `POST /api/v1/process/<process name>` | Submits the uploaded file, in the same send: body `{"document":{"id":"{{prevId}}"}}` (see [Endpoint chaining](#endpoint-chaining)). |
+
+The two calls make one send: if the second one fails, the invoice goes to send error (`9904`) with its cause — it is not counted as sent.
 
 Authentication is `OAUTH2` with a form-urlencoded **Body Content-Type**; leaving the **Body template** empty lets NomaUBL emit `grant_type=client_credentials&client_id={{username}}&client_secret={{password}}` on its own.
-
-The import-status slot is repointed to the second endpoint from the **Import status** field in [E-Invoicing → Actions](./system/einvoicing.md) — the slot name overrides the connector's default, so the same connector serves the send and the status poll.
 
 :::tip
 PAs that don't return the standard `success/pending/failed` vocabulary (Esker, IOPOLE, …) are read correctly by import-status: a real HTTP failure counts as an error, while a `2xx` with no `status` field flows the optimistic success branch. Turn on **Debug** in the Connection step while wiring the two endpoints to watch the traces.

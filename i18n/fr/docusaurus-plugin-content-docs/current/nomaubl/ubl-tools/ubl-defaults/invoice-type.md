@@ -47,7 +47,7 @@ Sous la valeur par défaut, un éditeur de règles permet de faire varier le cod
 
 Chaque **règle** comporte :
 
-- Un **combinateur logique** — `AND` (toutes les conditions doivent être satisfaites) ou `OR` (au moins une).
+- Un **combinateur logique** — `ET` (toutes les conditions doivent être satisfaites) ou `OU` (au moins une).
 - Un **résultat** — le code de type à émettre quand la règle se déclenche (choisi dans la même liste *invoice-types*).
 - Une ou plusieurs **conditions**, chacune composée de :
   - Un **champ** — un nom de variable `TAG_*` (par ex. `TAG_TOTAL_HT`).
@@ -55,6 +55,8 @@ Chaque **règle** comporte :
   - Une **valeur** — requise pour `eq` / `ne` / `contains` / `not-contains` ; ignorée sinon.
 
 ### Opérateurs
+
+Les opérateurs et la logique s'affichent dans la langue de l'interface ; les codes entre parenthèses sont ceux qu'enregistre la feuille de style.
 
 | Opérateur | Signification | Valeur requise |
 |---|---|---|

@@ -108,10 +108,12 @@ Les sections sont listées à gauche sous forme de cartes, chacune avec son icô
 
 ## Comportement de l'enregistrement
 
-Un unique bouton **Save** dans l'en-tête de page écrit dans le fichier correspondant au mode courant :
+Un unique bouton **Enregistrer** dans l'en-tête de page écrit dans le fichier correspondant au mode courant :
 
 - **Mode defaults** — écrit `ubl-defaults.xsl`.
 - **Mode document** — écrit le `.xsl` du template sélectionné (seule la couche de surcharge est réécrite ; le reste du fichier est laissé intact).
+
+Après l'enregistrement, la confirmation énumère sous *À revoir :* les lignes que l'enregistrement a écartées et les sociétés qu'il ne peut pas écrire correctement : règle dont une condition n'a pas de champ ou sans résultat, ligne de correspondance sans cible, motif de remise ou de frais sans code source, adresse électronique de l'acheteur sans type de transaction ou sans aucune valeur, société sans code ou sans nom, ou dont le code est déjà pris par une autre société. Chacune est désignée par sa liste et son numéro de ligne (par exemple *Moyens de paiement — ligne 3 : pas de cible — non enregistrée*) ; il suffit de la corriger et d'enregistrer de nouveau. Une valeur accepte tous les caractères — `&`, `<`, guillemets, apostrophes — et se relit telle qu'elle a été saisie.
 
 Aucune sauvegarde automatique : les modifications non enregistrées sont perdues au rechargement de la page ou au changement de fichier.
 

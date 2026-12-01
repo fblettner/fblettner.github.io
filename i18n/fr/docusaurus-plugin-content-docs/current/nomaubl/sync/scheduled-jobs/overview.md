@@ -188,7 +188,19 @@ La barre d'outils filtre par **type**, rafraîchit le tableau (**Actualiser**, *
 
 - **Lancer maintenant** — exécute la tâche immédiatement, hors calendrier, après confirmation. La suspension et la fenêtre silencieuse sont ignorées pour cette exécution ; une tâche déjà en cours n'est pas relancée. L'exécution est enregistrée comme une exécution planifiée.
 - **Suspendre / Reprendre** — disponible sur toutes les tâches. Une tâche suspendue garde son calendrier mais ses déclenchements sont ignorés jusqu'à la reprise ou au redémarrage du serveur : une suspension ne peut donc pas être oubliée indéfiniment. *Lancer maintenant* ne tient pas compte de la suspension.
-- **Historique des exécutions** — ouvre les dernières exécutions de la tâche : quand, événement (début, fin, erreur), durée, résultat et identifiant d'exécution. Chaque exécution d'une tâche planifiée — déclenchée par le calendrier, par *Lancer maintenant* ou par la commande correspondante en ligne de commande — écrit une ligne de début et une ligne de fin ou d'erreur dans le journal des traitements. L'identifiant d'exécution figure aussi dans les lignes du journal serveur de cette exécution, ce qui permet de rapprocher les deux dans le [Journal serveur](../../application/diagnostics/server-log.md). Les exécutions en échec apparaissent dans [Diagnostic → Anomalies](../../application/diagnostics/failures.md).
+- **Historique des exécutions** — ouvre les dernières exécutions de la tâche : quand, événement (début, fin, erreur), durée, résultat et identifiant d'exécution. Chaque exécution d'une tâche planifiée — déclenchée par le calendrier, par *Lancer maintenant* ou par la commande correspondante en ligne de commande — écrit une ligne de début et une ligne de fin ou d'erreur dans le journal des traitements. L'identifiant d'exécution figure aussi dans les lignes du journal serveur de cette exécution, ce qui permet de rapprocher les deux dans le [Journal serveur](../../application/diagnostics/server-log.md). Un clic sur une ligne ouvre les lignes de cette exécution — *Exécution N de …*, avec son état (en cours, réussie, en échec) et toutes les lignes qu'elle a écrites, documents d'un lot compris, conservées aussi longtemps que les exécutions de tâches. Les exécutions en échec apparaissent dans [Diagnostic → Anomalies](../../application/diagnostics/failures.md).
+
+---
+
+## Plusieurs serveurs \{#several-servers\}
+
+Quand plusieurs serveurs partagent la base de l'environnement et que **Run the jobs on one server only** est activé ([Global → Several servers](../../configuration/system/global.md#several-servers)), une ligne sous la barre d'outils indique le serveur qui exécute les traitements :
+
+- *Plusieurs serveurs : ce serveur (srv-a) exécute les traitements planifiés.*
+- *Plusieurs serveurs : les traitements planifiés s'exécutent sur srv-b. Ici, ils attendent, sauf les lots réglés pour s'exécuter sur chaque serveur.*
+- *Plusieurs serveurs : impossible de savoir quel serveur exécute les traitements (…) ; rien ne s'exécute ici tant que ce n'est pas lisible.*
+
+Si le serveur qui exécute les traitements s'arrête, un autre prend le relais en moins de deux minutes. Avec le [hub](../../installation/hub.md#one-server), **Exécuter les traitements ici** les déplace vers le serveur choisi.
 
 ---
 
@@ -214,6 +226,7 @@ La **fenêtre silencieuse** est une plage horaire quotidienne pendant laquelle l
 | **Label** | Nom affiché dans la liste (par ex. `BIP invoices`). |
 | **Interval (min)** | Minutes entre deux exécutions. `0` = désactivé, sauf si une heure quotidienne est renseignée. |
 | **Daily at (HH:mm)** | Déclenche une fois par jour à cette heure locale au lieu de l'intervalle. Vide = l'intervalle s'applique. |
+| **Exécuter sur chaque serveur** | Case cochée : avec [plusieurs serveurs sur une même base](#several-servers), ce lot s'exécute sur chacun d'eux (dossiers propres à chaque serveur), et pas seulement sur celui qui exécute les traitements. |
 
 | Champ | Valeurs | Description |
 |---|---|---|

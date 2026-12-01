@@ -68,7 +68,7 @@ The rest of the Summary tab presents collapsible groups:
 - **Dates & Currency** — issue date, due date, currency, period start / end.
 - **Amounts** — total HT, total TTC, amount due.
 - **Payment** — payment means code, IBAN, account name, BIC, payment ID, payment terms.
-- **Document allowances / charges** — document-level discounts or charges with type, reason, amount, tax category.
+- **Document allowances / charges** — document-level discounts or charges with type, reason, amount, base amount and percentage when the invoice gives them, tax category.
 
 ## Parties tab
 
@@ -153,7 +153,8 @@ Sub-rows appear under each main row for:
 
 - Item description
 - Period (start → end)
-- Buyer / standard / classification item identifiers
+- Buyer and standard item identifiers
+- Item classifications (`BT-158`) — every code of the line, one row each, with its list ID and version in brackets
 - Line note (`BT-127`)
 - Price-level allowance / charge (`BT-147`)
 - Line-level allowances / charges (`BG-27` / `BG-28`)
@@ -215,7 +216,7 @@ Three sections in this tab:
 |---|---|
 | **Validate UBL** | Re-runs XSD + Schematron validation on the UBL stored in the database. The result is shown inline (valid / warning / error) with details when applicable. |
 | **Set status** | Opens the *Set Status modal* — see below. |
-| **Resend** | Submits the UBL to the Plateforme Agréée again. Confirms before running. |
+| **Resend** | Submits the UBL to the Plateforme Agréée again — a self-billed invoice through the connector's self-billing import when it defines one, as on its first send. Confirms before running. |
 | **Download UBL** | Saves the archived UBL of the invoice. |
 | **Download CII** | Shown when the document has a [post-transform](../ubl-tools/post-transform.md): the archived UBL converted on demand, named after the post-transform (*Download converted file* when it has no name). |
 

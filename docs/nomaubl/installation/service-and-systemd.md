@@ -320,7 +320,7 @@ server {
 |---|---|
 | **`client_max_body_size 64M`** | UBL invoice payloads + uploads of large XML spools need this. The default 1M is far too small. |
 | **`proxy_read_timeout 300s`** | Long-running batch operations (large `-fetch-all` runs, big UBL transformations) need a long read timeout. |
-| **`X-Forwarded-*` headers** | NomaUBL reads these for the audit trail — it logs the real client IP instead of the proxy's loopback. |
+| **`X-Forwarded-*` headers** | NomaUBL records the caller's address, not the proxy's. A request from this machine or a private network (a local proxy, the hub) is read through the first address of `X-Forwarded-For`, else `X-Real-IP`; a request straight from the internet keeps its connecting address and those headers are ignored, since a caller could forge them. |
 
 Get the cert from Let's Encrypt:
 
@@ -355,6 +355,21 @@ server {
 ```
 
 For TLS-per-env (each env on its own hostname), duplicate the `server {}` block per env — that pattern is cleaner.
+
+### The hub behind a reverse proxy \{#hub\}
+
+With the [hub](./hub.md), the paths are served by the hub itself: the proxy forwards everything to the hub's port, with no rewrite.
+
+```nginx
+    location / {
+        proxy_pass http://127.0.0.1:9000;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+```
+
+The hub passes the address and the protocol on to each environment, so the links an environment sends (password reset, Claude's sign-in) carry `https://` and the environment's path. The hub adds itself to the `X-Forwarded-For` chain instead of replacing it: the client address the outer proxy passes on is the one each environment records — in the [IT dashboard](../application/tech-dashboard.md) among others.
 
 ### Traefik / Caddy / Apache
 

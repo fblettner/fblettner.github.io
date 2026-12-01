@@ -65,7 +65,7 @@ Certaines lignes de la source ne sont pas des lignes de facture au sens de la no
   <text x="254" y="114" fill="#94a3b8" fontSize="12" fontFamily="system-ui, sans-serif">⠿</text>
   <text x="270" y="113" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Logique</text>
   <rect x="312" y="101" width="54" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="322" y="115.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">AND ▾</text>
+  <text x="322" y="115.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">ET ▾</text>
   <text x="380" y="113" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Résultat</text>
   <rect x="428" y="101" width="84" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="438" y="115.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Frais ▾</text>
@@ -87,7 +87,7 @@ Certaines lignes de la source ne sont pas des lignes de facture au sens de la no
   <text x="254" y="212" fill="#94a3b8" fontSize="12" fontFamily="system-ui, sans-serif">⠿</text>
   <text x="270" y="211" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Logique</text>
   <rect x="312" y="199" width="54" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="322" y="213.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">AND ▾</text>
+  <text x="322" y="213.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">ET ▾</text>
   <text x="380" y="211" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Résultat</text>
   <rect x="428" y="199" width="84" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="438" y="213.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Remise ▾</text>
@@ -137,7 +137,7 @@ Certaines lignes de la source ne sont pas des lignes de facture au sens de la no
 
 ### Règles
 
-Chaque règle comporte une **Logique** (AND / OR entre ses conditions), ses conditions et un **Résultat** :
+Chaque règle comporte une **Logique** (ET / OU entre ses conditions), ses conditions et un **Résultat** :
 
 | Partie | Description |
 |---|---|
@@ -154,6 +154,7 @@ Les règles se lisent de haut en bas et la première qui correspond s'applique :
 - Un code lu dans un champ passe par la **Correspondance des codes source** de son bloc, comme tout code source ; le motif suit les règles de [Choix du code et du motif](#how-the-code-and-the-text-are-chosen).
 - Les totaux suivent : somme des lignes (BT-106), des remises (BT-107), des frais (BT-108) et les totaux qui en découlent.
 - Le fichier source et le PDF lisible ne changent pas.
+- Quand toutes les lignes d'une facture correspondent — une facture composée uniquement de port, par exemple —, ses lignes restent des lignes de facture et aucun frais ni aucune remise de document n'est créé : une facture UBL doit compter au moins une ligne. Une facture qui comporte aussi d'autres lignes est traitée comme ci-dessus.
 
 Les règles définies dans les valeurs partagées s'appliquent à tous les documents ; un document peut les surcharger avec le reste de l'onglet.
 

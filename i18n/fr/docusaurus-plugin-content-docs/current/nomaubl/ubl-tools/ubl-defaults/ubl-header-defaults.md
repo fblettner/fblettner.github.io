@@ -35,6 +35,7 @@ Une sous-section **Date Input Format** distincte est placée sous les champs d'e
 | Format | Exemple | Remarques |
 |---|---|---|
 | `dd/MM/yyyy` | `31/12/2024` | Format français / européen courant. |
+| `dd/MM/yy` | `31/12/24` | Année sur deux chiffres. |
 | `MM/dd/yyyy` | `12/31/2024` | Format états-unien. |
 | `dd-MM-yyyy` | `31-12-2024` | Format européen à tirets. |
 | `yyyy-MM-dd` | `2024-12-31` | ISO 8601 — **pas de conversion**, la valeur source est transmise telle quelle. |

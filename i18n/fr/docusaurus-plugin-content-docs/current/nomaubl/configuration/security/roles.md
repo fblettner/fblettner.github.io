@@ -201,10 +201,11 @@ Quelques drapeaux binaires. Chaque ligne combine une case à cocher et un libell
 | **Accès aux paramètres** | *Peut ouvrir la page Paramètres (modèles, connecteurs)* | Ouvre l'intégralité du menu Configuration. Le rôle reçoit alors la pastille `Admin` dans la liste. |
 | **Lecture seule** | *Aucune modification, suppression ni renvoi, même sur les pages autorisées* | L'utilisateur peut consulter l'application, mais toutes les actions d'écriture sont désactivées — surcharge entièrement l'onglet *Actions*. |
 | **Accès MCP** | *Peut connecter Claude (Desktop, Code) à cette instance sous son compte* | Affiche l'onglet **Claude (MCP)** dans la fenêtre de profil et autorise le client Claude de l'utilisateur à appeler l'instance — voir [Claude (MCP)](../../application/claude-mcp.md). Aucun rôle ne l'a par défaut. |
+| **Agir pour un utilisateur** | *Une application connectée avec ce rôle peut ouvrir la boîte de notifications d'un utilisateur nommé, avec un jeton signé* | Pour une application qui appelle l'API de NomaUBL sous son propre compte : ce droit lui permet de lire les notifications d'un utilisateur donné, au moyen d'un jeton de courte durée signé avec le secret partagé avec NomaUBL (*Acting user secret*, [paramètres globaux](../system/global.md) › *Authentication*). Aucun rôle ne l'a par défaut. |
 
 ### Pages autorisées
 
-Les pages se présentent en **une carte par groupe du menu latéral** — mêmes groupes, même ordre, mêmes noms : *Navigation*, *Synchronisation*, *Traitement*, *UBL*, *Extraction*, *Gestion*, *Documentation*. Chaque page est une **pastille** portant son libellé de menu ; une pastille cochée affiche une coche, et son survol indique l'identifiant de la page. L'en-tête de la carte donne le nombre de pages accordées (`3/10`) et un lien **tout** / **aucun** qui bascule le groupe entier.
+Les pages se présentent en **une carte par groupe du menu latéral** — mêmes groupes, même ordre, mêmes noms : *Navigation*, *Synchronisation*, *Traitement*, *UBL*, *Extraction*, *Gestion*, *Documentation*. Chaque page est une **pastille** portant son libellé de menu ; une pastille cochée affiche une coche, et son survol indique l'identifiant de la page suivi d'une ligne qui décrit ce qu'elle donne (*La liste des factures : détail, cycle de vie, PDF et UBL, et les actions sur une facture.*). L'en-tête de la carte donne le nombre de pages accordées (`3/10`) et un lien **tout** / **aucun** qui bascule le groupe entier.
 
 <div style={{border: '1px solid rgba(148,163,184,0.25)', borderRadius: '12px', padding: '16px', margin: '24px 0', fontFamily: 'system-ui, sans-serif', fontSize: '12.5px'}}>
   <div style={{display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '10px'}}>
@@ -270,7 +271,7 @@ Règles :
 
 - **Toutes** / **Aucune**, au-dessus des cartes, accordent ou retirent toutes les pages d'un coup ; le lien **tout** / **aucun** d'une carte fait de même pour son groupe.
 - **Liste vide = toutes les pages autorisées.** Même convention que les autres listes : un rôle sans filtre voit tout.
-- Le rôle `admin` créé à l'initialisation reçoit tous les identifiants de page ci-dessus, y compris Déclaration de TVA, Rapports et Historique des mises à jour.
+- Le rôle `admin` créé à l'initialisation reçoit tous les identifiants de page ci-dessus, y compris Déclaration de TVA, Rapports, Historique des mises à jour et la vue Utilisation de l'IA. Sur une installation existante, **Initialiser la base** ([base NomaUBL](../database-connectors/nomaubl.md#initialize)) ajoute au rôle `admin` les pages qui lui manquent ; une page peut aussi être cochée à la main.
 
 ---
 
@@ -395,6 +396,43 @@ Liste les utilisateurs actuellement rattachés au rôle :
 | **Statut** | `Actif` (vert) ou `Inactif` (rouge). |
 
 Cette vue est **en lecture seule** — pour ajouter ou retirer un utilisateur d'un rôle, passer par l'éditeur *Configuration → Security → Utilisateurs*.
+
+---
+
+## Droits contrôlés par le serveur \{#server-checks\}
+
+Les droits ne se limitent pas à ce qu'affichent les écrans : le serveur les contrôle à chaque modification, quel que soit le client qui l'envoie. Quand la connexion est désactivée, aucun contrôle n'a lieu.
+
+### Comptes, rôles et base
+
+Créer, modifier ou supprimer un [compte utilisateur](./users.md) ou un rôle, et lancer **Initialiser la base**, demandent la fonctionnalité *Accès aux paramètres*. Chaque utilisateur peut toujours enregistrer son propre nom complet et son e-mail depuis sa fenêtre de profil.
+
+### Paramètres
+
+Modifier des paramètres demande la fonctionnalité *Accès aux paramètres*, ou la page qui modifie ce type de paramètres :
+
+| Paramètres | Page qui autorise aussi la modification |
+|---|---|
+| Paramétrage des documents | *Documents* ou *Traiter Document* |
+| Modèles PDF, et modèle PDF par défaut | *Modèles PDF* |
+| Règles de notification | *Règles de notification* |
+| Rapports quotidiens, reprises automatiques, contrôles du cycle de vie, lots | *Tâches planifiées* |
+| Dossiers surveillés | *Dossiers surveillés* |
+| Liaisons d'actions et actions personnalisées | *Actions* |
+| Tout le reste | — (*Accès aux paramètres* uniquement) |
+
+L'essai d'une règle de notification ou d'un rapport quotidien procède à un envoi réel : il demande *Règles de notification* (pour une règle) ou *Tâches planifiées* (pour un rapport), ou bien *Accès aux paramètres*. Le contenu admis à l'enregistrement est décrit dans [Contrôles à l'enregistrement](../settings-overview.md#save-checks).
+
+### Fichiers du serveur
+
+Les écrans n'accèdent qu'aux dossiers propres à l'environnement et à ceux que ses paramètres désignent ; un fichier caché (nom commençant par un point, comme la clé maître) et tout chemin contenant `..` sont refusés. La lecture reste ouverte à tout utilisateur connecté dans ces dossiers ; avec *Accès aux paramètres*, il reste possible de parcourir n'importe quel dossier du serveur pour en choisir un dans un éditeur de paramètres. L'écriture n'accepte que des feuilles de style et des fichiers de données — `xml`, `xsl`, `xslt`, `sch`, `json`, `txt`, `csv` — et demande *Accès aux paramètres* ou la page concernée :
+
+| Opération | Page qui l'autorise |
+|---|---|
+| Enregistrer une feuille de style ou un fichier XML | *Éditeur XSL*, *Visionneuse XML* ou *Défauts UBL* |
+| Copier un fichier (*New Transform*) | *Éditeur XSL* |
+| Déposer un fichier à traiter | *Traiter Document* ou *Validation UBL* |
+| Déposer ou restaurer une version, exporter ou importer un paquet | *Versions fichiers* |
 
 ---
 

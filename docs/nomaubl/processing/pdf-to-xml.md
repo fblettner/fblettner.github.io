@@ -232,7 +232,7 @@ A JD Edwards PDF can also be processed directly from [Process Document](./docume
 
 | Control | Description |
 |---|---|
-| **Invoice key** | For a report that does not follow the standard invoice layout: the `section:field` holding the invoice number, shown with the number of distinct values. Gives one `<Invoice>` per value (burst key `Invoice`). *None (standard sections)* keeps the standard layout. |
+| **Invoice key** | For a report that does not follow the standard invoice layout: the `section:field` holding the invoice number, shown with the number of distinct values. Gives one `<Invoice>` per value (burst key `Invoice`). *None (standard sections)* keeps the standard layout; a report that prints totals or lines before its first header converts as well, those blocks staying at the root of the XML. |
 | **Burst key**, **Document ID**, **Document type** | Picked among the elements of the XML. The count shows *N invoice(s)*. |
 
 ---

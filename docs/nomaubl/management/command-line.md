@@ -85,8 +85,11 @@ Lay out the JAR and one environment per service instance, then drive each one by
 | **`restart <env> [port]`** | Convenience: `stop` then `start`. |
 | **`status [env]`** | With an env name, reports `running` (with PID) or `not running`. With no argument, lists every `nomaubl-*.pid` and prints the state of each instance — and prunes stale PID files for processes that are no longer alive. |
 | **`log <env>`** | Tail the log file (`tail -f nomaubl-<env>.log`). |
+| **`hub …`** | Several environments behind one address — see [`hub`](#hub). |
 | **`upgrade <env>`** | End-to-end upgrade of an existing environment to the JAR currently in place. See [`upgrade`](#upgrade) below. |
 | **`backfill-vat <env> <fromDate> <toDate>`** | Rebuild the VAT detail table (`F564234`) for every invoice issued in `[fromDate, toDate]` from the UBL document already kept on each invoice. See [`backfill-vat`](#backfill-vat) below. |
+
+### Short forms of the JAR modes \{#short-forms\}
 
 Beyond service control, the wrapper exposes **short forms** of the JAR's processing and synchronisation modes:
 
@@ -173,6 +176,34 @@ Other common cases:
 | `-Djava.io.tmpdir=/var/tmp/nomaubl` | Steer the temp directory off `/tmp` when memory pressure mounts. |
 
 `JAVA_OPTS` is not visible in the `--help` banner — it's an operator concern, not a CLI flag.
+
+---
+
+## `hub` — several environments behind one address \{#hub\}
+
+`nomaubl.sh hub` serves an environment picker and each environment under its own path (`/<environment>/`), with an Administration screen. Full description: [Hub](../installation/hub.md).
+
+| Subcommand | Effect |
+|---|---|
+| **`hub start [port]`** | Starts the hub in the background — port given, else the one of the last start, else `DEFAULT_PORT`. The environments set to start with the hub start with it. |
+| **`hub stop`** | Stops the hub and the environments it started. |
+| **`hub restart [port]`** | Stops, then starts — after installing a new release. |
+| **`hub status`** | Running or not, PID and port. |
+| **`hub token`** | Prints a new administrator token for Administration; only its hash is kept. |
+| **`hub log`** | Follows `nomaubl-hub.log`. |
+
+The hub uses the same `nomaubl.conf` as the other commands: `ENV_HOME` is the folder of its environments, and `JAVA_OPTS` — `%ENV%` and `%ENV_HOME%` replaced per environment — is passed to each environment it starts. An environment started by the hub shows as running in `nomaubl.sh status`, and `nomaubl.sh start` refuses to start a second copy of it: start, stop and upgrade it from the hub's Administration.
+
+### Several servers — `--every-server` \{#every-server\}
+
+With **Run the jobs on one server only** set ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting` and `-fetch-all` run only on the server running the jobs; elsewhere they print which server runs them and do nothing. The same cron line can therefore be set on every server. `--every-server` runs the command anyway, for folders local to each server:
+
+```bash
+./nomaubl.sh watch-folders prod --every-server
+./nomaubl.sh fetch-import prod --every-server
+```
+
+`-process` is never held back.
 
 ---
 

@@ -56,18 +56,20 @@ Each **rule** has:
 
 ### Operators
 
+The operators and the logic are shown in the interface language — the codes in brackets are what the stylesheet stores.
+
 | Operator | Meaning | Value used? |
 |---|---|---|
 | `> 0` (`gt0`) | Numeric: greater than zero | no |
 | `< 0` (`lt0`) | Numeric: less than zero | no |
 | `≥ 0` (`ge0`) | Numeric: greater than or equal to zero | no |
 | `≤ 0` (`le0`) | Numeric: less than or equal to zero | no |
-| `= valeur` (`eq`) | String / numeric equality | yes |
-| `≠ valeur` (`ne`) | String / numeric inequality | yes |
-| `non vide` (`not-empty`) | Field is present and non-empty | no |
-| `vide` (`empty`) | Field is missing or empty | no |
-| `contient` (`contains`) | Field contains the value | yes |
-| `ne contient pas` (`not-contains`) | Field does not contain the value | yes |
+| `= value` (`eq`) | String / numeric equality | yes |
+| `≠ value` (`ne`) | String / numeric inequality | yes |
+| `not empty` (`not-empty`) | Field is present and non-empty | no |
+| `empty` (`empty`) | Field is missing or empty | no |
+| `contains` (`contains`) | Field contains the value | yes |
+| `does not contain` (`not-contains`) | Field does not contain the value | yes |
 
 ### Evaluation order
 

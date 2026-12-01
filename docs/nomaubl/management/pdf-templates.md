@@ -24,6 +24,7 @@ The page applies regardless of source system — JD Edwards, SAP, NetSuite or a 
 - Sidebar → **Management → PDF Templates**.
 - The page lists every layout in the catalogue. The entries **`built-in`** and **`built-in-modern`** are the two bundled factory layouts — the same sections drawn in the [classic and the modern style](#style), read-only and always present; `built-in` is the safety fallback.
 - The current default layout — i.e. what a document with no explicit `pdfTemplate` resolves to — is marked with a yellow ★ in the list.
+- The page and its visual builder follow the interface language (palette, inspector, labels panel, preview). The names of the sections and of their options follow it too.
 
 ---
 

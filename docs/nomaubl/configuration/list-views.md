@@ -6,7 +6,7 @@ keywords: [NomaUBL, list views, spec, column catalog, DataTableV2, invoices, int
 
 # List Views
 
-The **List Views** editor is the configuration page of the grids built on the shared data table — invoices, e-documents, e-reporting, the four views of [Diagnostics](../application/diagnostics/overview.md), the scheduled jobs and their runs, the views of the [Developer reference](../references/developer.md) and the import preview of [Promotion](../management/promotion.md); the full list is under [Views](#view-selector). One JSON spec per view drives the column shape on each grid — labels, type, format, alignment, width, default sort and the filter-row allow-list — and is editable here without touching code.
+The **List Views** editor is the configuration page of the grids built on the shared data table — invoices, e-documents, e-reporting, the views of [Diagnostics](../application/diagnostics/overview.md), the scheduled jobs and their runs, the views of the [Developer reference](../references/developer.md) and the import preview of [Promotion](../management/promotion.md); the full list is under [Views](#view-selector). One JSON spec per view drives the column shape on each grid — labels, type, format, alignment, width, default sort and the filter-row allow-list — and is editable here without touching code.
 
 A second concept lives next to the spec: the **column catalog**. Each view ships a catalog of every column the underlying tables can produce — the catalog is the source of truth for what is addressable, the spec picks a subset and presents it. The `+ Add column` picker is just a filtered view of the catalog.
 

@@ -24,6 +24,7 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
 - Barre latérale → **Gestion → Modèles PDF**.
 - La page liste toutes les mises en page du catalogue. Les entrées **`built-in`** et **`built-in-modern`** sont les deux mises en page livrées — les mêmes sections dessinées dans le [style classique et le style moderne](#style), en lecture seule et toujours présentes ; `built-in` sert de valeur de repli.
 - La mise en page par défaut courante — c'est-à-dire celle utilisée par tout document sans `pdfTemplate` explicite — est marquée d'une étoile jaune ★ dans la liste.
+- La page et son éditeur visuel suivent la langue de l'interface (palette, inspecteur, panneau des libellés, aperçu). Les noms des sections et de leurs options aussi.
 
 ---
 
@@ -74,7 +75,7 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
   <rect x="470" y="92" width="282" height="34" rx="6" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
   <text x="480" y="113" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="ui-monospace, monospace">facture-fr</text>
   <text x="566" y="113" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">Mise en page FR standard</text>
-  <rect x="700" y="100" width="44" height="20" rx="5" fill="url(#pdftpl-g-blue)"/><text x="722" y="113" fill="#fff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Save</text>
+  <rect x="692" y="100" width="60" height="20" rx="5" fill="url(#pdftpl-g-blue)"/><text x="722" y="113" fill="#fff" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Enregistrer</text>
 
   <text x="478" y="148" fill="#94a3b8" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif" letterSpacing="0.05em">SECTIONS</text>
   <rect x="500" y="138" width="62" height="18" rx="9" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1" strokeDasharray="2 2"/>

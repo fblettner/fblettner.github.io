@@ -320,7 +320,7 @@ server {
 |---|---|
 | **`client_max_body_size 64M`** | Les charges de factures UBL et les uploads de gros spools XML en ont besoin. La valeur par défaut de 1M est très en deçà. |
 | **`proxy_read_timeout 300s`** | Les opérations batch longues (gros `-fetch-all`, grosses transformations UBL) ont besoin d'un timeout de lecture étendu. |
-| **En-têtes `X-Forwarded-*`** | NomaUBL les lit pour la piste d'audit — il journalise l'IP cliente réelle au lieu de la loopback du proxy. |
+| **En-têtes `X-Forwarded-*`** | NomaUBL enregistre l'adresse de l'appelant, pas celle du proxy. Pour une requête venue de la machine ou d'un réseau privé (proxy local, hub), l'adresse est lue dans la première entrée de `X-Forwarded-For`, à défaut dans `X-Real-IP` ; pour une requête arrivée directement d'Internet, l'adresse de connexion est conservée et ces en-têtes sont ignorés, car un appelant pourrait les falsifier. |
 
 Obtenir le certificat depuis Let's Encrypt :
 
@@ -355,6 +355,21 @@ server {
 ```
 
 Pour TLS par environnement (chaque environnement sur son propre nom d'hôte), dupliquer le bloc `server {}` par environnement — ce pattern est plus propre.
+
+### Le hub derrière un proxy inverse \{#hub\}
+
+Avec le [hub](./hub.md), les chemins sont servis par le hub lui-même : le proxy transmet tout au port du hub, sans réécriture.
+
+```nginx
+    location / {
+        proxy_pass http://127.0.0.1:9000;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+```
+
+Le hub transmet l'adresse et le protocole à chaque environnement : les liens qu'un environnement envoie (réinitialisation de mot de passe, connexion depuis Claude) portent ainsi `https://` et le chemin de l'environnement. Le hub s'ajoute à la chaîne `X-Forwarded-For` au lieu de la remplacer : l'adresse du client transmise par le proxy extérieur est celle que chaque environnement enregistre, dans le [tableau de bord technique](../application/tech-dashboard.md) notamment.
 
 ### Traefik / Caddy / Apache
 

@@ -10,6 +10,8 @@ Cet écran gère les comptes utilisateurs NomaUBL : création de nouveaux utilis
 
 Les comptes utilisateurs sont applicatifs et indépendants de la source — ils s'appliquent indifféremment quand NomaUBL est connecté à JD Edwards, SAP, NetSuite ou un ERP personnalisé. Le compte `admin` par défaut (avec les rôles initiaux) est provisionné par l'action **Initialize Database** de *Database Connectors → NomaUBL*.
 
+Créer, modifier et supprimer des comptes demande la fonctionnalité *Accès aux paramètres*, contrôlée par le serveur (voir [Droits contrôlés par le serveur](./roles.md#server-checks)). Sans elle, un utilisateur peut tout de même enregistrer son propre nom complet et son e-mail depuis sa fenêtre de profil, mais pas son rôle ni son statut.
+
 ---
 
 ## Vue d'ensemble

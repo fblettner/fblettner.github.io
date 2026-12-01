@@ -76,7 +76,7 @@ Some source lines are not invoice lines for the standard: a freight line, a hand
   <rect x="254" y="130" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="264" y="144.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">ItemType</text>
   <rect x="412" y="130" width="100" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="422" y="144.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">= valeur ▾</text>
+  <text x="422" y="144.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">= value ▾</text>
   <rect x="520" y="130" width="80" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="530" y="144.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">FRT</text>
   <rect x="608" y="130" width="22" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
@@ -100,7 +100,7 @@ Some source lines are not invoice lines for the standard: a freight line, a hand
   <rect x="254" y="228" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="264" y="242.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">LineType</text>
   <rect x="412" y="228" width="100" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="422" y="242.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">= valeur ▾</text>
+  <text x="422" y="242.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">= value ▾</text>
   <rect x="520" y="228" width="80" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="530" y="242.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">DISC</text>
   <rect x="608" y="228" width="22" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
@@ -141,7 +141,7 @@ Each rule has a **Logic** (AND / OR between its conditions), its conditions and 
 
 | Part | Description |
 |---|---|
-| **Condition** | A field of the line — the name of an element of the source line, found in the line or below it —, an operator and a value. The operators are `> 0`, `< 0`, `≥ 0`, `≤ 0`, `= valeur`, `≠ valeur`, `non vide`, `vide`, `contient`, `ne contient pas`. **Add condition** adds one. |
+| **Condition** | A field of the line — the name of an element of the source line, found in the line or below it —, an operator and a value. The operators are `> 0`, `< 0`, `≥ 0`, `≤ 0`, `= value`, `≠ value`, `not empty`, `empty`, `contains`, `does not contain`. **Add condition** adds one. |
 | **Result — kind** | **Charge** or **Allowance**. |
 | **Result — reason code** | A code of the list (charge reasons UNTDID 7161, allowance reasons UNTDID 5189), **Reason code from a field of the line** followed by the name of that field, or **Default reason code** — the default code of the block above. |
 
@@ -154,6 +154,7 @@ Rules are read from top to bottom and the first match wins: the grip ⠿ reorder
 - A code read from a field goes through the **Source code mapping** of its block, like any source code; the reason text follows the rules of [How the code and the text are chosen](#how-the-code-and-the-text-are-chosen).
 - The totals follow: sum of the lines (BT-106), allowances (BT-107), charges (BT-108) and the totals computed from them.
 - The source file and the readable PDF are unchanged.
+- When every line of an invoice matches — an invoice made only of freight, for instance — its lines stay invoice lines and no document charge or allowance is made: a UBL invoice needs at least one line. An invoice that also has other lines is handled as above.
 
 The rules set in the shared defaults apply to every document; a document can override them with the rest of the tab.
 

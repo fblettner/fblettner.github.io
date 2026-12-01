@@ -68,7 +68,7 @@ Le reste de l'onglet Résumé se présente sous forme de groupes dépliables :
 - **Dates et devise** — date d'émission, date d'échéance, devise, période de début / fin.
 - **Montants** — total HT, total TTC, montant à payer.
 - **Paiement** — code de moyen de paiement, IBAN, nom du compte, BIC, identifiant de paiement, conditions de paiement.
-- **Remises / charges au niveau document** — remises ou charges au niveau du document avec type, motif, montant, catégorie de TVA.
+- **Remises / charges au niveau document** — remises ou charges au niveau du document avec type, motif, montant, montant de base et pourcentage quand la facture les donne, catégorie de TVA.
 
 ## Onglet Parties
 
@@ -153,7 +153,8 @@ Des sous-lignes apparaissent sous chaque ligne principale pour :
 
 - Description de l'article
 - Période (début → fin)
-- Identifiants article acheteur / standard / classification
+- Identifiants article acheteur et standard
+- Classifications de l'article (`BT-158`) — chaque code de la ligne sur sa propre ligne, avec l'identifiant de liste et la version entre crochets
 - Note de ligne (`BT-127`)
 - Remise / charge au niveau prix (`BT-147`)
 - Remises / charges au niveau ligne (`BG-27` / `BG-28`)
@@ -215,7 +216,7 @@ Trois sections dans cet onglet :
 |---|---|
 | **Valider l'UBL** | Relance la validation XSD + Schematron sur le document UBL stocké en base. Le résultat (valide / avertissement / erreur) s'affiche en ligne, avec le détail si nécessaire. |
 | **Modifier le statut** | Ouvre la *modale de modification de statut* — voir plus bas. |
-| **Renvoyer** | Redépose le document UBL sur la Plateforme Agréée. Une confirmation est demandée avant exécution. |
+| **Renvoyer** | Redépose le document UBL sur la Plateforme Agréée — une autofacture par l'import d'autofacturation du connecteur quand il est défini, comme lors de son premier envoi. Une confirmation est demandée avant exécution. |
 | **Télécharger UBL** | Enregistre l'UBL archivé de la facture. |
 | **Télécharger CII** | Affiché quand le document a une [post-transformation](../ubl-tools/post-transform.md) : l'UBL archivé converti à la demande, au nom de la post-transformation (*Télécharger fichier converti* quand elle n'a pas de nom). |
 

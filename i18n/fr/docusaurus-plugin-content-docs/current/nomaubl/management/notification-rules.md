@@ -216,7 +216,7 @@ Le modèle de destinataire comporte deux parties indépendantes : une **cible po
 
 | Champ | Description |
 |---|---|
-| **Cible portail** | Choisit la cible portail — `Utilisateur (par identifiant)`, `Rôle`, ou **Tout le monde** (vide). *Tout le monde* écrit une seule ligne `F564253` sous la sentinelle `*`, visible dans toutes les boîtes de réception, que l'authentification soit activée ou non. |
+| **Cible portail** | Choisit la cible portail — `Utilisateur (par identifiant)`, `Rôle`, ou **Tout le monde** (vide). *Tout le monde* écrit une seule ligne `F564253` sous la sentinelle `*`, visible dans toutes les boîtes de réception, que l'authentification soit activée ou non. Authentification activée, chaque utilisateur la lit ou la supprime pour lui seul (voir [Notifications adressées à tous](../application/notifications.md#everyone)). |
 | **Identifiant / Nom de rôle** | Identifiant ou nom de rôle sélectionné par *Cible portail*. Texte libre — l'auto-complétion vient de la base connectée quand elle est disponible. |
 | **Liste d'e-mails** | Liste indépendante d'adresses e-mail, séparées par `,` ou `;`. Chaque adresse reçoit son propre e-mail (pas d'en-tête `To:` partagé). Indépendante de la cible portail ci-dessus. |
 
@@ -282,7 +282,7 @@ Les appels d'action sont exécutés **avant** le canal e-mail : un `transport.cl
 
 Un runner *Test* synchrone. Il accepte un triplet `(doc, dct, kco)`, optionnellement un code statut et un message personnalisé, puis **exécute réellement la règle** sur tous les canaux activés — l'écriture portail arrive dans la boîte, la chaîne d'actions s'exécute, l'e-mail part par SMTP. La bannière de résultat indique les compteurs d'envoi (`✓ Émis · 1 portail · 2 e-mails · 3 action(s) exécutée(s)`) ou la première erreur.
 
-Le panneau de test n'enregistre pas la règle — il exécute uniquement ce qui figure actuellement dans le formulaire. Utile pour valider les modifications avant un clic sur *Enregistrer*.
+Le panneau de test n'enregistre pas la règle — il exécute uniquement ce qui figure actuellement dans le formulaire. Utile pour valider les modifications avant un clic sur *Enregistrer*. Comme il envoie réellement, le serveur ne l'exécute que pour un utilisateur qui a accès à la page Règles de notification ou aux Paramètres.
 
 ---
 

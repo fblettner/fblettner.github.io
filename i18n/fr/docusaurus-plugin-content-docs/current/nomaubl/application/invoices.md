@@ -206,7 +206,7 @@ Une étape sans facture sur la période est grisée. Un clic depuis un tableau d
 Un panneau **Filtres avancés** pliable se trouve sous la rangée des statuts. Il propose une ligne par colonne filtrable de la spec [Vues de liste](../configuration/list-views.md) active — par défaut *DOC*, *DCT*, *Société*, *Code Tiers*, *Tiers*, *Type doc.*, *Suivi*, *Statut*, *Type facture*, *Code activité*, *Code motif* — avec un sélecteur d'opérateur par colonne (`contains`, `equals`, `≠`, `<`, `≤`, `>`, `≥`, `between`, `empty`, `not empty`). Les modifications restent en brouillon tant que **Exécuter** ne les valide pas : la saisie dans le panneau ne sollicite pas le serveur.
 
 :::info[Comment les filtres texte trouvent les lignes]
-Un filtre texte correspond depuis le **début** de la valeur et utilise l'index de la colonne : la liste reste rapide sur une grande table. Pour chercher un texte n'importe où dans la valeur, l'encadrer de signes pourcent — `%acme%` trouve *acme* où qu'il apparaisse, au prix d'un parcours complet. Le filtre **DOC** prend un raccourci : une valeur entièrement numérique recherche directement le numéro de document. Les filtres sur les colonnes adossées à une liste de référence (statut, routage…) acceptent **plusieurs valeurs à la fois** et un opérateur — inclure, exclure, vide, non vide — décrit [plus bas](#list-filters).
+Un filtre texte correspond depuis le **début** de la valeur et utilise l'index de la colonne : la liste reste rapide sur une grande table. Pour chercher un texte n'importe où dans la valeur, l'encadrer de signes pourcent — `%acme%` trouve *acme* où qu'il apparaisse, au prix d'un parcours complet. Le filtre **DOC** part sur `=` et suit son opérateur : avec `=`, une valeur entièrement numérique recherche directement le numéro de document ; `≠` écarte ce numéro ; `~` (contient) cherche les chiffres n'importe où dans le numéro, au prix d'un parcours complet. Les filtres sur les colonnes adossées à une liste de référence (statut, routage…) acceptent **plusieurs valeurs à la fois** et un opérateur — inclure, exclure, vide, non vide — décrit [plus bas](#list-filters).
 :::
 
 L'ensemble des colonnes filtrables est défini par la liste blanche `filter: true` de la spec — chacun choisit les colonnes qu'il interroge réellement et retire les autres du panneau sans les perdre dans la grille. Voir [Vues de liste](../configuration/list-views.md) pour l'éditeur.
@@ -349,6 +349,7 @@ Le serveur applique ces règles à chaque renvoi et à chaque retraitement, quel
 | **Type de document** | Refusé quand l'indicateur d'envoi du [type de document](../configuration/system/document-types.md) est *Ne pas envoyer* (`FEEV10` = `2`). |
 | **UBL enregistré** | Refusé quand l'en-tête de la facture ne contient aucun UBL. |
 | **Utilisateur** | Action *Renvoyer à la PA* (`invoice.resend`) sur la page [Rôles](../configuration/security/roles.md), et facture visible par l'utilisateur. |
+| **Endpoint** | L'endpoint d'envoi du connecteur — pour une autofacture, son endpoint `import-selfbilled` quand il est défini, comme lors du premier envoi (fenêtre de la facture comme renvoi groupé). |
 
 La fenêtre facture masque **Renvoyer à la PA** dans tous les cas que le serveur refuserait : utilisateur sans la permission, type de document *Ne pas envoyer*, `9905`, statut déjà traité par la plateforme. Un appel passé malgré tout (API, écran antérieur) se termine par *Validation failed (status 9905) — correct the invoice before resending* ou *Already processed by the PA (status …) — resend refused*.
 
@@ -372,6 +373,23 @@ L'indicateur d'envoi du type de document n'entre pas en compte : un retraitement
 
 :::info[Tout autre statut]
 Une facture hors de ces règles — une `9904` pour une réimpression, un statut standard de la plateforme pour un renvoi — ne peut évoluer que par **Définir statut**. Une `9905` se corrige, puis se valide de nouveau à l'enregistrement ou au retraitement complet.
+:::
+
+### Nouvelle exécution de la source \{#source-rerun\}
+
+Une source livre souvent la même facture une seconde fois : un job JD Edwards relancé, un fichier déposé deux fois dans un dossier surveillé, une récupération qui reprend le même document. Avant de la traiter, le serveur consulte la facture déjà enregistrée sous les mêmes clés (DOC, DCT, société) :
+
+| Facture déjà enregistrée | Effet de la nouvelle exécution |
+|---|---|
+| Traitée par la plateforme — tout statut standard de la plateforme, `9911`, `9913` | Ignorée. **Remplacement** = *Y – Remplacer l'existant* est refusé aussi : rien n'écrase une facture que la plateforme a traitée. |
+| Envoyée, en attente de la plateforme — `9903` *Envoi à la PA*, `9906` *En attente de traitement par la PA* | Ignorée, sans nouvel envoi : la plateforme la recevrait deux fois. |
+| Jamais parvenue à la plateforme — tout autre statut interne `99xx` : créée ou validée (`9900`–`9902`), `9904` *Échec d'envoi à la PA*, `9905` *Échec de validation*, `9907` *Échec d'import par la PA*… | Traitée de nouveau et envoyée selon les paramètres, quelle que soit la valeur de **Remplacement**. |
+| Type de document réglé sur *Ne pas envoyer* | **Remplacement** décide : *N – Ignorer les doublons* la laisse en l'état, *Y – Remplacer l'existant* la remplace. |
+
+Une facture ignorée est signalée à deux endroits : dans le journal de l'exécution (`document already sent, awaiting the platform — skipped, not sent again`, avec les clés) et par un avertissement sur la facture (*Document déjà envoyé, en attente de la plateforme — ignoré (renvoi : Renvoyer à la PA)*). Un vrai renvoi reste possible depuis la fenêtre de la facture (**Renvoyer à la PA**), dans le respect des [règles de renvoi](#resend-reprocess-rules) ci-dessus.
+
+:::info[Plateformes qui reçoivent une facture en deux appels]
+Certaines plateformes reçoivent une facture en deux appels : le fichier est d'abord déposé, puis soumis (un endpoint enchaîné par **Then endpoint**, voir [Chaînage d'endpoints](../configuration/api-connectors.md#endpoint-chaining)). Si le second appel échoue, ou si la première réponse ne contient pas l'identifiant à transmettre, l'envoi échoue : la facture passe en `9904` *Échec d'envoi à la PA* avec la cause, et peut être renvoyée.
 :::
 
 ## Détail et actions

@@ -10,6 +10,8 @@ This screen manages NomaUBL user accounts: create new users, assign each one a *
 
 User accounts are application-wide and source-agnostic — they apply equally whether NomaUBL is plugged into JD Edwards, SAP, NetSuite or a custom ERP. The default `admin` user (and the seed roles) is provisioned by the **Initialize Database** action in *Database Connectors → NomaUBL*.
 
+Creating, changing and deleting accounts needs the *Settings access* feature, checked by the server ([Rights checked by the server](./roles.md#server-checks)). Without it, a user can still save their own full name and email from their profile window — not their role or their status.
+
 ---
 
 ## At a glance

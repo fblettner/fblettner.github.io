@@ -30149,7 +30149,7 @@ This section walks every step from a fresh Linux server to a running environment
 | **An *environment* directory** | Per-instance state on disk — `config/`, `input/`, `process/`, `ubl/`, `single/`, `template/`, `xslt/`, `.versions/`. Created by `<wrapper> install <targetDir>` (which calls `-install` on the JAR). |
 | **Shared resources** | One level above the environment — `fonts/` (PDF generation) and `images/` (project assets). Created at install. |
 
-A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by side, each with its own port and PID file.
+A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by side, each with its own port and PID file — or behind one address with the [hub](./hub.md), which serves each environment under its own path (`/prod/`, `/test/`) and administers them from one screen.
 
 ---
 
@@ -30167,6 +30167,7 @@ A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by 
 | **3** | [Configure](./configure.md) — start the service, sign in, configure connectors and system settings through the UI. |
 | **4** | [Service and systemd](./service-and-systemd.md) — wrapper lifecycle, optional systemd unit (Linux) / Windows service (Windows), optional nginx reverse proxy. |
 | **5** | [Upgrade](./upgrade.md) — when a new release ships, drop the new JAR and run `<wrapper> upgrade <env>`. |
+| *Optional* | [Hub](./hub.md) — several environments behind one address, administered from one screen, on one or several servers. |
 
 ---
 
@@ -30626,6 +30627,8 @@ REM   [uat]   running  (PID 12346)
 REM   [prod]  running  (PID 12347)
 ```
 
+On Linux / macOS, the [hub](./hub.md) puts these environments behind one address (`/demo/`, `/uat/`, `/prod/`) and creates, starts, upgrades them and reads their logs from its Administration screen.
+
 ---
 
 ## Re-running the install
@@ -31079,7 +31082,7 @@ server {
 |---|---|
 | **`client_max_body_size 64M`** | UBL invoice payloads + uploads of large XML spools need this. The default 1M is far too small. |
 | **`proxy_read_timeout 300s`** | Long-running batch operations (large `-fetch-all` runs, big UBL transformations) need a long read timeout. |
-| **`X-Forwarded-*` headers** | NomaUBL reads these for the audit trail — it logs the real client IP instead of the proxy's loopback. |
+| **`X-Forwarded-*` headers** | NomaUBL records the caller's address, not the proxy's. A request from this machine or a private network (a local proxy, the hub) is read through the first address of `X-Forwarded-For`, else `X-Real-IP`; a request straight from the internet keeps its connecting address and those headers are ignored, since a caller could forge them. |
 
 Get the cert from Let's Encrypt:
 
@@ -31114,6 +31117,21 @@ server {
 ```
 
 For TLS-per-env (each env on its own hostname), duplicate the `server {}` block per env — that pattern is cleaner.
+
+### The hub behind a reverse proxy \{#hub\}
+
+With the [hub](./hub.md), the paths are served by the hub itself: the proxy forwards everything to the hub's port, with no rewrite.
+
+```nginx
+    location / {
+        proxy_pass http://127.0.0.1:9000;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+```
+
+The hub passes the address and the protocol on to each environment, so the links an environment sends (password reset, Claude's sign-in) carry `https://` and the environment's path. The hub adds itself to the `X-Forwarded-For` chain instead of replacing it: the client address the outer proxy passes on is the one each environment records — in the [IT dashboard](../application/tech-dashboard.md) among others.
 
 ### Traefik / Caddy / Apache
 
@@ -31152,6 +31170,204 @@ For everything else (multi-environment, production-facing), both layers earn the
 - [Upgrade](./upgrade.md) — when a new release ships, drop the new JAR and run `<wrapper> upgrade <env>`.
 - [Monitoring → Overview](../monitoring/overview.md) — what to watch once it's running.
 - [Management → Command Line](../management/command-line.md) — every CLI mode in detail.
+
+---
+
+## NomaUBL — Hub — several environments behind one address
+Source: https://docs.nomana-it.fr/nomaubl/installation/hub/
+
+NomaUBL hub: nomaubl.sh hub serves an environment picker and every environment under its own path (/prod/, /test/), with an Administration screen to create, start, stop, restart and upgrade environments, set how each one starts, read its log, administer the hubs of other servers and copy the settings of a primary environment to the same environment on every server.
+
+The **hub** puts several NomaUBL environments behind a single address. Started with `nomaubl.sh hub start`, it serves an **environment picker** at its root and each environment under its own path — `https://server/prod/`, `https://server/test/`. Each environment stays its own Java process, with its own users, licence, master key and log, whatever the source system it processes (JD Edwards, SAP, NetSuite or a custom ERP).
+
+The hub's **Administration** screen creates, starts, stops, restarts and upgrades the environments, sets how each one starts, reads their logs, and — when the customer runs NomaUBL on several servers — administers the hubs of the other servers and copies the settings of an environment to the same environment on each of them.
+
+The hub is optional: an environment started with `nomaubl.sh start <env>` keeps working as described in [Service supervision](./service-and-systemd.md). The hub is driven by `nomaubl.sh` (`nomaubl.cmd` on Windows, same subcommands).
+
+---
+
+## At a glance
+
+---
+
+## How it works \{#how-it-works\}
+
+| Topic | Behaviour |
+|---|---|
+| **Environments** | Every folder of the environments folder (`ENV_HOME` of [`nomaubl.conf`](../management/command-line.md#nomaubl-conf), the script's folder by default) that holds `config/config.json`. An environment installed with `nomaubl.sh install` appears as well as one created from Administration; it is started by hand until **Start it with the hub** is ticked in its [start settings](#start-settings). |
+| **Address** | The hub listens on its own port; each environment opens under `/<environment>/`. A request to `/<environment>` is redirected to `/<environment>/`. |
+| **Internal port** | Without its [own port](#start-settings), an environment started by the hub gets a free port at each start, from `18101` upward, reachable from the server only — it is reached through the hub. The port is kept in its PID file `nomaubl-<environment>.pid`. |
+| **Log** | Each environment writes `nomaubl-<environment>.log` in the environments folder, as with `nomaubl.sh start`; the hub writes `nomaubl-hub.log`. |
+| **Links sent by an environment** | Password reset links and [Claude's sign-in](../application/claude-mcp.md#connect) carry the environment's path without any setting. |
+| **Promotion** | A [promotion target](../management/promotion.md#targets) served by a hub is given by the environment's address: `https://server/<environment>`. |
+| **Names** | Lower-case letters, digits, `-` and `_`, 40 characters at most, starting with a letter or a digit; `hub`, `api`, `static` and `assets` are reserved. |
+
+The hub itself answers in plain HTTP. For HTTPS, put a reverse proxy in front of the hub's port, as for one environment — see [Service supervision → Reverse proxy](./service-and-systemd.md#hub).
+
+---
+
+## Commands \{#commands\}
+
+| Command | Effect |
+|---|---|
+| `nomaubl.sh hub start [port]` | Starts the hub in the background. Port: the one given, else the one of the last start, else `DEFAULT_PORT` (`8090`). The environments set to start with the hub start with it. |
+| `nomaubl.sh hub stop` | Stops the hub and the environments it started. |
+| `nomaubl.sh hub restart [port]` | Stops, then starts — after installing a new release. |
+| `nomaubl.sh hub status` | Running or not, PID and port. |
+| `nomaubl.sh hub token` | Prints a new administrator token for Administration. |
+| `nomaubl.sh hub log` | Follows the hub's log (`tail -f nomaubl-hub.log`). |
+
+```bash title="Linux / macOS"
+./nomaubl.sh hub start 9000
+./nomaubl.sh hub token        # prints nmh_… — keep it, it is shown once
+./nomaubl.sh hub status
+```
+
+An environment started with `nomaubl.sh start` is never taken over by the hub: Administration lists it as **Outside the hub** until it is stopped with `nomaubl.sh stop <env>`.
+
+---
+
+## Environment picker \{#picker\}
+
+The hub's address opens **Choose an environment**: one card per environment, with its display name and colour (the **Environment** and **Theme colour** fields of [Settings › Global](../configuration/system/global.md)) and its path. A stopped environment is greyed out and marked **Stopped**. A click opens the environment's own sign-in page.
+
+Inside an environment served by the hub, **Switch environment** goes back to the picker: the grid icon of the top bar, and the link under the sign-in form.
+
+Sign-ins and preferences are kept **per environment** in the browser: signing in to `prod` does not sign in to `test`, and the two can stay open side by side in two tabs, each with its own session, assistant history and preferences.
+
+---
+
+## Administration \{#administration\}
+
+The **Administration** link under the picker asks for an **Administrator token** — one printed by `nomaubl.sh hub token`. Only the hash of a token is kept on the server; each call of the command adds a new token. As long as no token exists, Administration refuses every call. The token is kept for the browser tab; **Sign out** forgets it.
+
+The page shows the environments on the left, grouped by server, and the log of the selected one on the right. The top bar holds **Servers**, **New environment**, **Back to the environments** and **Sign out**.
+
+Each environment card shows:
+
+| Element | Content |
+|---|---|
+| **Name and path** | Display name, `/<environment>/`, then its own address when it has an own port (a link while it runs), or its internal port, then its memory and *started by hand* when it does not start with the hub. |
+| **State** | **Running**, **Stopped**, or **Outside the hub** for an environment started with `nomaubl.sh start` (*Started with nomaubl.sh start: stop it there to manage it here.*). |
+| **Jobs** | With [scheduled jobs on one server](#one-server): **Runs the jobs**, or *Jobs on* the server that runs them with **Run the jobs here**. |
+| **Primary** | **Primary** and **Sync** on the [primary environment](#sync); *Settings from* the primary server and the date on the others. |
+| **Buttons** | **Open** (running), **Restart** and **Stop** (running) or **Start** (stopped), **Upgrade**, **Settings**. |
+
+A click anywhere else on the card selects the environment and shows its log. **Open** opens the running environment in a new tab, through this hub or through the hub of its server.
+
+### Create an environment \{#create\}
+
+**New environment** opens the creation window:
+
+| Field | Description |
+|---|---|
+| **Server** | Shown when [other servers](#servers) are administered: where the environment is created. |
+| **Name (its path: /name/)** | Name of the environment and of its folder, e.g. `prod`. |
+| **Database** | PostgreSQL or Oracle. |
+| **JDBC address** | Address of the NomaUBL database. Blank: set it later in [Settings › NomaUBL database](../configuration/database-connectors/nomaubl.md). |
+| **User**, **Password**, **Schema** | Database account and schema (`public` by default for PostgreSQL). |
+| **Licence key (optional)** | The environment's licence. |
+| **Memory** | Java heap, e.g. `2g`, `512m`; blank: the JVM's default. |
+| **Its own port** | Blank: through the hub only. See [Start settings](#start-settings). |
+| **Start it once created** / **Start it with the hub** | Both ticked by default. |
+
+**Create** installs the environment (as `nomaubl.sh install`), writes its database connection and licence — the password encrypted with the environment's own master key —, prepares its database (tables, default roles, a first `admin` account) and starts it. The steps are shown in the window; the preparation can take a few minutes. Sign in with `admin` / `admin`: a new password is asked at the first sign-in. Without a JDBC address, the database is not prepared: set the connection in Settings, then run [Initialize](../configuration/database-connectors/nomaubl.md#initialize).
+
+### Start, stop, restart, upgrade \{#upgrade\}
+
+**Start**, **Stop** and **Restart** act at once; a line above the list gives the outcome.
+
+**Upgrade** asks for a confirmation: *the environment is stopped, upgraded to the release installed on its server (backup, database, settings, files), then started again if it was running. Its users are disconnected meanwhile.* The upgrade is the one of [`nomaubl.sh upgrade <env>`](./upgrade.md); its report replaces the log on the right (**Show the log** goes back). A failure says so and names the backup folder, `<environment>/backup/`. An environment started with `nomaubl.sh start` is upgraded with `nomaubl.sh upgrade`.
+
+### Start settings \{#start-settings\}
+
+**Settings** opens the start settings of the environment, applied at its next start or restart:
+
+| Field | Description |
+|---|---|
+| **Start it with the hub** | Started by `nomaubl.sh hub start`; otherwise it is started by hand from Administration (*started by hand* on its card). |
+| **Primary of its cluster** | Its settings are copied to the environment of the same name on the other servers — see [Same settings on every server](#sync). |
+| **Memory** | Java heap, e.g. `2g`, `512m`; blank: the JVM's default. |
+| **Its own port** | Blank: through the hub only. With a port, the environment also listens there, open to the network as with `nomaubl.sh start` — an address used before the hub keeps working, and the environment stays reachable and managed through the hub. Between `1024` and `65535`, neither the hub's port nor another environment's; a port taken by another program fails the start. Both addresses show on its card. |
+| **Extra Java options** | Added after the `JAVA_OPTS` of `nomaubl.conf`, e.g. `-Duser.timezone=Europe/Paris`. |
+
+### Log reader \{#log\}
+
+The right-hand pane reads the end of the selected environment's log, with the file's path and size:
+
+| Control | Effect |
+|---|---|
+| **All** / **Warnings and errors** / **Errors** | Level filter. Plain lines that read as a failure count as errors. |
+| **Search…** | Keeps the lines that contain the text. |
+| **200 / 500 / 2 000 / 10 000 lines** | Number of lines read from the end of the file (500 by default). |
+| **Auto-refresh**, **Refresh** | Reloads the lines; the view stays at the end while new lines come. |
+| **Download** | Saves the lines loaded as `<environment>.log`. |
+
+Lines with a level show it as a badge, with their module apart; the headings of an upgrade report show as sections. The counter gives the lines shown out of the lines loaded.
+
+---
+
+## Several servers \{#servers\}
+
+When the customer runs NomaUBL on several servers, each with its hub, one hub can administer the others. **Servers** opens:
+
+| Section | Content |
+|---|---|
+| **This server** | The name shown to the other servers (blank: the host name). |
+| **Other servers** | Each server added, with its address, release, *certificate not checked* when so, and its state: **Connected**, **Token refused**, **Unreachable** (with the reason). **Edit** changes it; **Remove** stops administering it — nothing changes on that server. |
+| **Add a server** | **Name**, **Address of its hub** (e.g. `https://srv-b:9000`), **Its administrator token** — printed by `nomaubl.sh hub token` on that server —, **Check its certificate** (untick for a self-signed or internal certificate). On a change, a blank token keeps the stored one. |
+
+The server must answer as a hub with that token to be added; its token is kept encrypted. In Administration, the environments then appear under each server's name with its release — *other release* when it differs from this server's — and are started, stopped, upgraded, opened and read through that server's hub; **New environment** offers the choice of the server. A server that does not answer is shown with the reason. Each server stays administrable from its own hub, and a server's own servers are administered from that server.
+
+---
+
+## Same settings on every server \{#sync\}
+
+The same environment — same name, same database — can run on several servers. One of them is marked **Primary of its cluster** in its [start settings](#start-settings): its card shows **Primary** and, while it runs, **Sync**.
+
+**Sync** asks each other server what the environment of the same name would receive, then shows a preview server by server:
+
+| Element | Content |
+|---|---|
+| **Summary** | Items changed, new, identical and *only there*, files changed and new. |
+| **Item list** | Kind, item, state — **changed**, **new**, **identical**, **extra** (found only on that server), **skipped** —, number of changes. |
+| **Differences** | A click on an item compares it field by field: key, change, value on that server, value of the primary. |
+| **Apply on n server(s)** | After a confirmation, the primary's settings replace those of the other servers; a version of each file is kept first, and the jobs there re-read their settings at once. |
+
+A sync carries the documents and their files, the connectors, the settings templates — Global and single sign-on included —, the PDF templates, entry forms, lists, digests, auto-retries, lifecycle checks, notification rules, the UBL defaults and the Explorer analyses and dashboards.
+
+Each server **keeps**:
+
+- its passwords, tokens and keys, its licence key, its environment name and colours;
+- its paths (the directories of Global, Ghostscript, XDO, logo) and its public address, the single sign-on return address;
+- the progress marks of its jobs;
+- which jobs run on it and how often — unless [the jobs run on one server only](#one-server), in which case these travel too.
+
+An item new on a server arrives **switched off** there; **nothing is removed** — an item found only on a server stays there. A server whose environment of that name uses **another database** refuses the sync: it is not the same environment, and nothing changes. A server without an environment of that name is listed as such, and there is one primary per cluster: an environment marked primary on the receiving server refuses the sync too. The sync works between environments started by their hub; on each receiving environment the card then shows *Settings from* the primary server and the date.
+
+---
+
+## Scheduled jobs on one server \{#one-server\}
+
+When several servers share the same database, **Settings › Global › Job defaults › Several servers › Run the jobs on one server only** runs the scheduled jobs and the polling command lines on one server only; another server takes over within two minutes if it stops, from where the jobs had got to — see [Global → Several servers](../configuration/system/global.md#several-servers).
+
+In Administration, the running environments show **Runs the jobs**, or *Jobs on* the server holding them with **Run the jobs here**: after a confirmation, the jobs move to this environment's server, the other one stops running them at its next check, and a run in progress there finishes. The [Scheduled jobs](../sync/scheduled-jobs/overview.md#several-servers) page of the environment says which server runs them.
+
+---
+
+## Access
+
+Administration only takes the hub's administrator token; no NomaUBL account is involved. Inside each environment, the users and [roles](../configuration/security/roles.md) are those of that environment.
+
+---
+
+## Tips & best practices
+
+- **Keep the administrator token in the team's password vault.** It is shown once; a new one is printed by `nomaubl.sh hub token` at any time.
+- **Give an own port to an environment already in use** when moving it behind the hub: the bookmarks and links to its former address keep working.
+- **Upgrade in order.** Install the new JAR and `nomaubl.sh` next to the hub, run `nomaubl.sh hub restart`, then **Upgrade** `test` before `prod`, reading each report.
+- **Preview before applying a sync**, server by server, and open the changed items to check their fields.
+- **Keep the servers' clocks in sync** (NTP) when the jobs run on one server only: the servers compare times to know who runs the jobs.
 
 ---
 
@@ -31288,6 +31504,24 @@ nomaubl.cmd upgrade prod
 ```
 
 Promote in the order your release process dictates (typically demo → uat → prod). Each run uses the **same JAR** — the JAR is shared across environments on the host.
+
+### Environments behind the hub \{#hub\}
+
+An environment started by the [hub](./hub.md) is upgraded from its Administration screen: **Upgrade** stops it, runs the same upgrade, starts it again if it was running and shows the report on the page. Install the new JAR and `nomaubl.sh`, run `nomaubl.sh hub restart`, then upgrade each environment in turn — see [Hub → Start, stop, restart, upgrade](./hub.md#upgrade).
+
+---
+
+## The database is checked \{#database-check\}
+
+Before the schema step, the install and the upgrade compare the **Database Type** of [Settings › NomaUBL database](../configuration/database-connectors/nomaubl.md) with the database actually reached. When they differ — a PostgreSQL database left on the Oracle type, for instance — nothing is run on the database and the report says what to set:
+
+```text
+db-nomaubl.dbType gives Oracle but the database is PostgreSQL: set dbType to the database's type, then run the upgrade again (nothing was run on the database)
+```
+
+The rest of the upgrade is applied and the result reads *OK with warnings*. Set the type, then run the upgrade again.
+
+Each report also compares the database with the tables of the release and lists, one *Schema check* line each, the **missing tables**, the **missing columns** of each table and the **columns of another type** than expected. A column of the right type but of another size is not reported — a column widened on purpose stays as it is. These lines show in the *Database schema not fully upgraded* section of the report.
 
 ---
 
@@ -32579,7 +32813,7 @@ A stage with no invoice on the period is greyed out. A dashboard click (a queue,
 A collapsible **Advanced Filters** panel sits below the status row. It offers one row per filterable column of the active [List Views](../configuration/list-views.md) spec — by default *DOC*, *DCT*, *Company*, *Party Number*, *Party Name*, *Bar code*, *Review*, *Status*, *Invoice type*, *Activity code*, *Reason code* — with a per-column operator picker (`contains`, `equals`, `≠`, `<`, `≤`, `>`, `≥`, `between`, `empty`, `not empty`). Edits stay as a draft until **Run** commits them, so typing in the panel does not spam the back-end.
 
 :::info[How the text filters match]
-A text filter matches from the **start** of the value and uses the column's index, so the list stays fast on a large table. To search for text anywhere in the value, wrap it in percent signs — `%acme%` matches *acme* wherever it appears, at the cost of a full scan. The **DOC** filter takes a shortcut: an all-digits value seeks the document number directly rather than scanning. Filters on columns backed by a reference list (status, routing…) accept **several values at once** and an operator — include, exclude, empty, not empty — described [below](#list-filters).
+A text filter matches from the **start** of the value and uses the column's index, so the list stays fast on a large table. To search for text anywhere in the value, wrap it in percent signs — `%acme%` matches *acme* wherever it appears, at the cost of a full scan. The **DOC** filter starts on `=` and follows its operator: with `=` an all-digits value seeks the document number directly rather than scanning, `≠` leaves that number out, and `~` (contains) looks for the digits anywhere in the number — a full scan. Filters on columns backed by a reference list (status, routing…) accept **several values at once** and an operator — include, exclude, empty, not empty — described [below](#list-filters).
 :::
 
 The set of columns that can be filtered is defined in the spec's `filter: true` allow-list — operators decide which columns they actually query and trim the rest from the panel without losing them from the grid. See [List Views](../configuration/list-views.md) for the editor.
@@ -32720,6 +32954,7 @@ The server checks these rules on every resend and every reprocess, whatever star
 | **Document type** | Refused when the send flag of the [document type](../configuration/system/document-types.md) is *Do not send* (`FEEV10` = `2`). |
 | **Stored UBL** | Refused when the invoice has no UBL stored in its header. |
 | **User** | The *Resend to PA* action (`invoice.resend`) on the [Roles](../configuration/security/roles.md) page, and the invoice must be visible to the user. |
+| **Endpoint** | The connector's send endpoint — for a self-billed invoice, its `import-selfbilled` endpoint when the connector defines one, as on the first send (invoice window and bulk resend alike). |
 
 The invoice window hides **Resend to PA** whenever the server would refuse it: user without the permission, *Do not send* document type, `9905`, status already processed by the platform. A call made anyway (API, older screen) ends with *Validation failed (status 9905) — correct the invoice before resending* or *Already processed by the PA (status …) — resend refused*.
 
@@ -32743,6 +32978,23 @@ The send flag of the document type plays no part in the eligibility: a reprocess
 
 :::info[Any other status]
 An invoice outside these rules — a `9904` for a reprint, a standard platform status for a resend — can only be moved on with **Set Status**. A `9905` is corrected, then validated again by the save or the full reprocess.
+:::
+
+### A new run of the source \{#source-rerun\}
+
+A source often delivers the same invoice again: a JD Edwards job run a second time, a file dropped twice in a watched folder, a fetch that picks up the same document. Before processing it, the server looks at the invoice already recorded under the same keys (DOC, DCT, company):
+
+| Invoice already recorded | What the new run does |
+|---|---|
+| Processed by the platform — any standard platform status, `9911`, `9913` | Skipped. **Replace** = *Y – Replace existing* is refused too: nothing overwrites an invoice the platform has processed. |
+| Sent and awaiting the platform — `9903` *Sent to PA*, `9906` *Pending PA processing* | Skipped, not sent again: the platform would receive it twice. |
+| Never reached the platform — any other internal `99xx` status: created or validated (`9900`–`9902`), `9904` *Send failed*, `9905` *Validation failed*, `9907` *PA import failed*… | Processed again and sent according to the settings, whatever **Replace** says. |
+| Document type set to *Do not send* | **Replace** decides: *N – Skip duplicates* leaves it, *Y – Replace existing* replaces it. |
+
+A skipped invoice is reported in two places: the run log (`document already sent, awaiting the platform — skipped, not sent again`, with the keys) and a warning on the invoice itself (*Document already sent, awaiting the platform — skipped (to send it again: Resend to the PA)*, shown in the interface language). A real resend stays available from the invoice window (**Resend to PA**), within the [resend rules](#resend-reprocess-rules) above.
+
+:::info[Platforms that take an invoice in two calls]
+Some platforms take an invoice in two calls — the file is uploaded, then submitted (an endpoint chained with **Then endpoint**, see [Endpoint chaining](../configuration/api-connectors.md#endpoint-chaining)). When the second call fails, or the first answer lacks the id to chain on, the send fails: the invoice goes to `9904` *Send failed* with the cause, and can be resent.
 :::
 
 ## Detail and actions
@@ -32827,7 +33079,7 @@ The rest of the Summary tab presents collapsible groups:
 - **Dates & Currency** — issue date, due date, currency, period start / end.
 - **Amounts** — total HT, total TTC, amount due.
 - **Payment** — payment means code, IBAN, account name, BIC, payment ID, payment terms.
-- **Document allowances / charges** — document-level discounts or charges with type, reason, amount, tax category.
+- **Document allowances / charges** — document-level discounts or charges with type, reason, amount, base amount and percentage when the invoice gives them, tax category.
 
 ## Parties tab
 
@@ -32908,7 +33160,8 @@ Sub-rows appear under each main row for:
 
 - Item description
 - Period (start → end)
-- Buyer / standard / classification item identifiers
+- Buyer and standard item identifiers
+- Item classifications (`BT-158`) — every code of the line, one row each, with its list ID and version in brackets
 - Line note (`BT-127`)
 - Price-level allowance / charge (`BT-147`)
 - Line-level allowances / charges (`BG-27` / `BG-28`)
@@ -32966,7 +33219,7 @@ Three sections in this tab:
 |---|---|
 | **Validate UBL** | Re-runs XSD + Schematron validation on the UBL stored in the database. The result is shown inline (valid / warning / error) with details when applicable. |
 | **Set status** | Opens the *Set Status modal* — see below. |
-| **Resend** | Submits the UBL to the Plateforme Agréée again. Confirms before running. |
+| **Resend** | Submits the UBL to the Plateforme Agréée again — a self-billed invoice through the connector's self-billing import when it defines one, as on its first send. Confirms before running. |
 | **Download UBL** | Saves the archived UBL of the invoice. |
 | **Download CII** | Shown when the document has a [post-transform](../ubl-tools/post-transform.md): the archived UBL converted on demand, named after the post-transform (*Download converted file* when it has no name). |
 
@@ -33170,7 +33423,9 @@ Opens from **+ New Invoice** in the toolbar, or from the **Edit UBL** / **Copy**
 
 The sections and fields shown depend on the user's role: a role granted [entry forms](../configuration/entry-forms.md) opens the editor on its default form — some fields read-only or hidden, defaults filled in, required fields checked on save — and a picker in the header switches between its forms. Without any form, the role keeps the complete editor. On a line, **+ Price** opens the price details (gross price, price discount, net price) and **+ Delivery** the line delivery block; the bin closes them.
 
-Editing an existing invoice no longer flips its `cbc:CustomizationID` back to the EN16931 default. The form now carries the `customizationId` value from the source UBL and writes it back verbatim — new invoices still default to `urn:cen.eu:en16931:2017`.
+Editing an existing invoice keeps its `cbc:CustomizationID`: the form carries the value of the source UBL and writes it back verbatim — a new invoice takes `urn:cen.eu:en16931:2017`.
+
+**Copy** opens the editor filled with the copied invoice — its seller, customer, lines and notes — with an empty invoice number, saved as a new invoice. A new invoice (**+ New Invoice**) starts from the first company of the [UBL defaults](../ubl-tools/ubl-defaults/suppliers-companies.md) and its default notes.
 
   
     📝 New invoice
@@ -33255,9 +33510,12 @@ The modal is split into vertical sections:
 - **Customer** — filled end to end from the company search: results show the badge, name and identifier on one line with the address below; searching a bare SIREN or SIRET lists every establishment (the same second INSEE lookup as [E-Directory](./edirectory.md)), and an optional SIRET field completes the SIREN. The electronic address is **not guessed** from the SIREN/SIRET — a PPF electronic-address list (opened automatically after picking a company, or anytime via the button next to the identifier field) shows the addresses registered for the SIREN with their active/disabled state; picking one fills the identifier and its scheme, then the list closes. An **Other ids (BT-46)** block adds any number of extra buyer identifiers, each with its scheme from the EAS list — a routing code or a second SIRET carried on the document is now visible, editable and removable instead of travelling invisibly.
 - **Delivery** — optional document-level delivery group (BG-13). It shows only the delivery set at document level; deliveries carried by the lines stay on the lines and are never copied up to the header.
 - **Payment** — payment means code, IBAN, BIC, mandate, terms.
-- **Allowances / charges** — document-level discounts / charges.
+- **Allowances / Charges** — document-level discounts / charges, one row each: **Type** (allowance or charge), reason **Code**, **Reason**, **Amount**, **Base** and **%** (BT-93 / BT-94 on an allowance, BT-100 / BT-101 on a charge), **Tax** category and **Rate %**. The base amount and the percentage are written in the UBL and kept through an edit; the amount is what counts in the totals — it is not computed from them, so keep it equal to base × percentage.
 - **Notes** — free-text notes per `BT-22` prefix.
-- **Lines** — invoice lines with item, quantity, unit, price, allowances, item properties. The unit-price input accepts fine precision (up to 6 decimals), to match prices that carry more than 2 decimals at source. A per-line **Price (BG-29)** block sets the gross unit price (**BT-148**) and the price discount (**BT-147**); the net price is derived and drives the line amount, and the line amount divides by the **price base quantity** (BT-149) so a price per 100 or 1,000 units is computed correctly. The line *References* block also holds per-line **Preceding invoice** references (EXT-FR-FE-136) — number, optional date and a **DocumentStatusCode** picked from `INFORMATION` / `DETAIL` / `GROUP`. Three quick-add buttons in the same block fill the **order references** of the line, all carried by `cac:OrderLineReference`: **Customer Order Reference** (the buyer's order number, EXT-FR-FE-135 — the key the PDF groups lines on), **Order number** (the seller's order number, EXT-FR-FE-144) and **Customer line no.** (the line number inside the buyer's order, BT-132). A fourth button, **Despatch advice**, adds the line's despatch advice reference and date (EXT-FR-FE-BG-07).
+
+#### Lines and totals
+
+- **Lines** — invoice lines with item, quantity, unit, price, allowances, item properties. Every item classification of a line (BT-158) has its own row — list ID, version and code — edited or removed one by one; **+ Classification** adds another, even when the line already has one, and the save writes them all. The unit-price input accepts fine precision (up to 6 decimals), to match prices that carry more than 2 decimals at source. A per-line **Price (BG-29)** block sets the gross unit price (**BT-148**) and the price discount (**BT-147**); the net price is derived and drives the line amount, and the line amount divides by the **price base quantity** (BT-149) so a price per 100 or 1,000 units is computed correctly. The line *References* block also holds per-line **Preceding invoice** references (EXT-FR-FE-136) — number, optional date and a **DocumentStatusCode** picked from `INFORMATION` / `DETAIL` / `GROUP`. Three quick-add buttons in the same block fill the **order references** of the line, all carried by `cac:OrderLineReference`: **Customer Order Reference** (the buyer's order number, EXT-FR-FE-135 — the key the PDF groups lines on), **Order number** (the seller's order number, EXT-FR-FE-144) and **Customer line no.** (the line number inside the buyer's order, BT-132). A fourth button, **Despatch advice**, adds the line's despatch advice reference and date (EXT-FR-FE-BG-07).
 - **VAT summary** — auto-computed from the lines (read-only — line edits are reflected here).
 - **Totals** — auto-computed (read-only).
 
@@ -33269,7 +33527,7 @@ A **fullscreen toggle** in the header swaps between windowed and full-screen edi
 
 ## Resend confirmation
 
-The **Resend** button (in the History tab, or via Seller actions when status is `9904`/`9907`) opens a confirmation dialog before re-submitting the UBL to the Plateforme Agréée, within the [resend rules](./invoices.md#resend-reprocess-rules) — the document is transmitted immediately and its status moves to *Pending* (`9906`). After confirmation, the invoice is re-submitted; an inline banner reports success or the error returned by the PA. The lifecycle is updated to reflect the new submission.
+The **Resend** button (in the History tab, or via Seller actions when status is `9904`/`9907`) opens a confirmation dialog before re-submitting the UBL to the Plateforme Agréée, within the [resend rules](./invoices.md#resend-reprocess-rules) — the document is transmitted immediately and its status moves to *Pending* (`9906`). A self-billed invoice (types 261, 389, 471, 473, 500, 501, 502) is resent through the connector's `import-selfbilled` endpoint when it defines one, as on its first send — see [Self-billed invoices](../configuration/system/einvoicing.md#self-billed-invoices-and-polling-intervals). After confirmation, the invoice is re-submitted; an inline banner reports success or the error returned by the PA. The lifecycle is updated to reflect the new submission.
 
 ---
 
@@ -33290,7 +33548,7 @@ Each row is a document as it was received; open it to see the **archived source 
 
 ## What each row shows
 
-The default columns are the archive fields: **document number**, **type**, **company**, **activity**, **sub-type**, a **send-to-PA** flag, **customer**, **amount**, **document date**, **archive date**, **source file** and the **PA UUID**. Filters cover **activity**, **customer**, **source file** and the usual **period range**.
+The default columns are the archive fields: **document number**, **type**, **company**, **activity**, **sub-type**, a **send-to-PA** flag, **customer**, **amount**, **document date**, **archive date**, **source file** and the **PA UUID**. Filters cover **activity**, **customer**, **source file** and the usual **period range**. Each filter takes an operator, as on [E-Invoicing](./invoices.md#advanced-filters): the document number (**DOC**) with `=` is found directly, `≠` leaves it out and `~` looks for the digits anywhere in the number; a date takes `=`, `≠`, `<`, `≤`, `>`, `≥` or a range `↔`.
 
 Columns and filters are configurable from *Settings → List Views → E-Documents* — the same list-view mechanism used elsewhere, so you can pin the columns your team scans and hide the rest. The catalog also carries the refusal fields — **rejection reason**, **expected action** and **status note** — so an archive view can surface why a document was refused as a column, without opening each one.
 
@@ -34550,6 +34808,10 @@ A *View all* footer at the bottom of the dropdown links to `/notifications` for 
 
 The bell stays visible regardless of authentication state: when `global.authEnabled != "Y"`, the inbox shows the broadcast notifications written under the `NTUSER='*'` sentinel, and the bell counts them.
 
+### Notifications addressed to everyone \{#everyone\}
+
+A rule whose portal target is **Everyone** writes one shared row under the `*` sentinel, listed in every inbox — with sign-in on or off. With sign-in on, reading or dismissing such a notification (the row, the bell preview, *Mark all read*) applies to the user who does it only: the other users still see it unread in their own inbox. These per-user marks are kept in `notification-states.json` in the environment folder, not in `F564253`. Without sign-in there is a single shared inbox, and the row itself changes.
+
 ---
 
 ## Storage & retention
@@ -34559,8 +34821,8 @@ Every delivered notification is one row in **`F564253`** (Oracle + Postgres). Th
 | Column | Type | Role |
 |---|---|---|
 | `NTUKID` | numeric | Primary key. Unique across the whole table — the row addresses no longer carry the `(doc, dct, kco)` triplet. |
-| `NTUSER` | string | Resolved username, or `*` when running with auth disabled (broadcast). |
-| `NTEV01` | string | `0` for unread, `1` for read. The bell badge counts rows where `NTEV01 = 0`. |
+| `NTUSER` | string | Resolved username, or `*` for a notification addressed to everyone (always the case with auth disabled). |
+| `NTEV01` | string | `N` for unread, `Y` for read. The bell badge counts rows where `NTEV01 = 'N'`. On a shared `*` row with sign-in on, the read state of each user is kept per user instead (see [above](#everyone)). |
 | `NTSUBJ` / `NTMSGE` | string | Subject / message body. |
 | `NTK74MSG2` | string | Action audit footer written by the dispatcher (`OK / FAIL / STOP / SKIP` per call) — drives the chips section. |
 | `NTDOC / NTDCT / NTKCO` | mixed | The invoice triplet; nullable for system-level alerts that don't link to a specific invoice. |
@@ -35404,6 +35666,7 @@ When the BIP source is used and processing succeeds, the **Apply post-generation
 - **Keep `Last Job Number` as the watermark.** The default value is the last successfully processed job number — leaving it untouched is the supported way to do incremental retrieval. Lowering it manually re-scans older jobs (useful for replays).
 - **Scan first, process second.** The two-step flow exists deliberately: a stale candidate list, an unintended template choice, or a wrong source mode shows up as zero / wrong rows in the candidate list before any side effect happens.
 - **`Select All` and `Deselect All` are top-of-list shortcuts.** When the candidate list runs into hundreds of rows, mass-toggle then fine-tune is faster than ticking individually.
+- **A replay does not send twice.** Lowering the watermark or ticking a document processed before is safe: an invoice already sent and awaiting the platform (`9903`, `9906`), or already processed by it, is skipped and its log says why. See [A new run of the source](../application/invoices.md#source-rerun).
 - **Untick rather than delete.** Removing the underlying file or BIP job to skip it is destructive; an untick on this page is reversible — the row reappears on the next Scan if the underlying source still has it.
 - **For BIP, `Apply post-generation` shifts the watermark.** A successful processed job updates `global.lastBipJobNumber` automatically — nothing to maintain by hand.
 
@@ -35667,7 +35930,19 @@ The toolbar filters by **kind**, refreshes the table (**Refresh**, **Auto-refres
 
 - **Run now** — runs the job at once, outside its schedule, after a confirmation. The pause switch and the quiet window are ignored for this run; a job already running is not started twice. The run is recorded like a scheduled one.
 - **Pause / Resume** — available on every job. A paused job keeps its schedule but its fires are skipped until it is resumed or the server restarts — a pause can therefore never be forgotten for good. *Run now* ignores the pause.
-- **Run history** — opens the last runs of the job: when, event (start, end, error), duration, result and run id. Every run of a scheduled job — fired by the schedule, by *Run now* or by the matching command-line switch — writes a start row and an end or error row in the runtime processing log. The run id also appears in the server log lines of that run, so the two can be joined in the [Server log](../../application/diagnostics/server-log.md). Failed runs show in [Diagnostics → Failures](../../application/diagnostics/failures.md).
+- **Run history** — opens the last runs of the job: when, event (start, end, error), duration, result and run id. Every run of a scheduled job — fired by the schedule, by *Run now* or by the matching command-line switch — writes a start row and an end or error row in the runtime processing log. The run id also appears in the server log lines of that run, so the two can be joined in the [Server log](../../application/diagnostics/server-log.md). A click on a row opens the run's own lines — *Run N of …*, with its state (running, succeeded, failed) and every line that run wrote, a batch's documents included, kept as long as the job runs are kept. Failed runs show in [Diagnostics → Failures](../../application/diagnostics/failures.md).
+
+---
+
+## Several servers \{#several-servers\}
+
+When several servers share the environment's database and **Run the jobs on one server only** is set ([Global → Several servers](../../configuration/system/global.md#several-servers)), a line under the toolbar says which server runs the jobs:
+
+- *Several servers: this server (srv-a) runs the scheduled jobs.*
+- *Several servers: the scheduled jobs run on srv-b. Here they wait, except the batches set to run on every server.*
+- *Several servers: who runs the jobs cannot be read (…); nothing runs here until it can.*
+
+Another server takes over within two minutes when the one running the jobs stops. With the [hub](../../installation/hub.md#one-server), **Run the jobs here** moves them to a chosen server.
 
 ---
 
@@ -35693,6 +35968,7 @@ The **quiet window** is a daily time range during which the import poll and the 
 | **Label** | Name shown in the list (e.g. `BIP invoices`). |
 | **Interval (min)** | Minutes between runs. `0` = disabled, unless a daily time is set. |
 | **Daily at (HH:mm)** | Fires once a day at this local time instead of the interval. Empty = use the interval. |
+| **Run on every server** | Ticked: with [several servers on one database](#several-servers), this batch runs on each of them (folders local to each server) instead of only on the server running the jobs. |
 
 | Field | Values | Description |
 |---|---|---|
@@ -36234,6 +36510,7 @@ Replaces the legacy `-xml` and `-ubl` flags. The CLI reads the template's `sourc
 - **Use *Validate only* before persisting.** When importing UBL files from a new upstream system, run *Validate only* first to surface XSD / Schematron failures without polluting the database.
 - **`AUTO` for production, explicit for debugging.** Production templates usually want `AUTO` so the document-types table drives the per-row dispatch. When debugging a single template, switch to the explicit `UBL` mode so the trace is unambiguous.
 - **`Replace = Overwrite` purges five tables.** Header (`F564231`), lines (`F564233`), VAT (`F564234`), lifecycle (`F564235`) and validation errors (`F564236`) — the previous run's lifecycle and errors won't bleed into the new run.
+- **A rerun never sends an invoice twice.** An invoice the platform has processed, or one sent and still awaiting it (`9903`, `9906`), is skipped whatever **Replace** says; one that never reached the platform is processed again. See [A new run of the source](../application/invoices.md#source-rerun).
 - **For batch unattended runs, prefer [Sync → Fetch Input](../sync/fetch-input.md).** This page is the right tool for ad-hoc one-document or one-spool runs. *Fetch Input* iterates the same pipeline on multiple files at once with the per-template config baked in.
 
 ---
@@ -36376,6 +36653,7 @@ If the extraction fails, the processing step is skipped — the chained run halt
 - **For a BIP-driven workflow, pick an XML-source document.** It runs `Apply post-generation` on success, which updates the JDE job status — without it, the same job will be re-extracted on the next run.
 - **The Extract Result keeps the raw API output.** When something goes wrong on the extraction side (missing job, file not found, SFTP credentials), the message returned by the extract API is the canonical diagnostic — read it before re-running.
 - **Skip sending while iterating on a template.** Both halves expose the option (`No send` / `Skip sending`) — use it during template development to avoid producing duplicate PA submissions across iterations.
+- **Extracting the same job again is safe.** An invoice already sent and awaiting the platform (`9903`, `9906`), or already processed by it, is skipped by the processing step and not sent again — the processing result and the invoice say why. See [A new run of the source](../application/invoices.md#source-rerun).
 
 ---
 
@@ -36528,7 +36806,7 @@ A JD Edwards PDF can also be processed directly from [Process Document](./docume
 
 | Control | Description |
 |---|---|
-| **Invoice key** | For a report that does not follow the standard invoice layout: the `section:field` holding the invoice number, shown with the number of distinct values. Gives one `<Invoice>` per value (burst key `Invoice`). *None (standard sections)* keeps the standard layout. |
+| **Invoice key** | For a report that does not follow the standard invoice layout: the `section:field` holding the invoice number, shown with the number of distinct values. Gives one `<Invoice>` per value (burst key `Invoice`). *None (standard sections)* keeps the standard layout; a report that prints totals or lines before its first header converts as well, those blocks staying at the root of the XML. |
 | **Burst key**, **Document ID**, **Document type** | Picked among the elements of the XML. The count shows *N invoice(s)*. |
 
 ---
@@ -36796,7 +37074,7 @@ This is the form-based mapping editor — the visual replacement for hand-writte
 | **Load XML Source** | Loads a sample XML file (browser-side) and extracts every element path. Paths populate the picker dropdowns next to each variable field, so values can be filled by clicking rather than typing. |
 | **Load connector sample** | When the active document has `source = Connector`, this button calls the configured SQL query or REST endpoint once and feeds the response into the same path picker. The XPath dropdowns then autocomplete against actual data — same UX as a real XML spool, no file needed. The button is hidden for `XML` and `UBL` templates. |
 | **AI Auto-Map** ✦ | Opens the *AI Auto-Map* modal. Provide a sample XML (and optionally a rendered PDF) — the AI returns a JSON mapping of `TAG_*` variables to XML paths, scoped correctly. See [AI Auto-Map](#ai-auto-map) below. |
-| **Save Mappings** | Writes the current values of all `TAG_*` variables back into the XSLT file. The dot indicator (`●`) appears when mappings have changed but are not saved. |
+| **Save Mappings** | Writes the current values of all `TAG_*` variables back into the XSLT file. Only the values change: a stylesheet aligned by hand keeps its spacing, and a save with no change leaves the file as it was. The dot indicator (`●`) appears when mappings have changed but are not saved. |
 | **Check mapping** | Lists the required fields of the rule set with no source and no default, then transforms the loaded sample with the mapping as edited and validates it — see [Rule sets](#rule-sets) below. |
 
 #### Rule sets \{#rule-sets\}
@@ -36834,7 +37112,7 @@ The form is organised by UBL document area. Each section appears only when at le
 | **Invoice Lines** | BT-126 to BT-161 | Line item details, including the per-line country of origin (BT-159), commodity classification (BT-158, a repeatable group of up to four codes), classification scheme version (BT-158-2), the **standard item identifier** (BT-157, `cac:Item/cac:StandardItemIdentification/cbc:ID`) — a registered code such as a GTIN, its value from a source field and its scheme picked from the ISO 6523 list (e.g. `0160` for GTIN), and the **gross price** (`TAG_LINE_GROSS_PRICE` → BT-148) with the **price base quantity** (`TAG_LINE_PRICE_BASE_QTY` → BT-149). A spool carrying gross + discount maps both and the net price is derived as gross − discount; a spool carrying net + discount emits its gross as net + discount; a spool carrying net + gross but no discount amount — the usual JDE spool — gets the price discount (BT-147) derived as gross − net, with the gross as base (no discount when the gross is not above the net). Line fields are grouped by theme (identification, quantities, prices, VAT, references, classification) — see [scoping](#scoping) below. Line numbers (BT-126) run on continuously across delivery groups, so they stay unique within the invoice. The line's **despatch advice** (EXT-FR-FE-BG-07, `cac:DespatchLineReference`) takes `TAG_LINE_DESPATCH_REF` (EXT-FR-FE-140), `TAG_LINE_DESPATCH_DATE` (EXT-FR-FE-201) and `TAG_LINE_DESPATCH_LINE_ID` — the despatch line number, the invoice line number when empty. |
 | **Item Properties** *(BG-32)* | BG-32 | Repeating product attributes attached to a line. |
 | **Document Allowances/Charges** *(BG-20 / BG-21)* | BT-92 to BT-98, BT-99 to BT-105 | Document-level discounts and charges. *Repeating AC element within invoice* gives the repeated source element (empty or `.`: one allowance or charge read from the invoice itself); then the *Charge indicator* (`true` / `1` / `Y` = charge, not mapped = allowance), *reason code* and *reason text*, *amount* (absolute value), *base amount*, *percentage*, *VAT rate* and *VAT category* (empty: those of the document). With a percentage between 0 and 100, a missing amount is derived from the base, or a missing base from the amount; a zero amount writes nothing. Codes and texts follow the [Allowances / Charges](./ubl-defaults/allowances-charges.md) defaults. The totals follow: allowance total (BT-107), charge total (BT-108) and sum of lines (BT-106 = BT-109 + allowances − charges). |
-| **Line Allowances/Charges** *(BG-27 / BG-28)* | BG-27 / BG-28 | Per-line discount or charge. Point the *Item AC* TAG at `.` (or leave it empty) when the allowance fields sit directly on the invoice line with no wrapper element — the framework then iterates the line itself. When the source carries only the percentage, the amount and base are derived from the line net amount; percentage + base derives the amount, percentage + amount derives the base. |
+| **Line Allowances/Charges** *(BG-27 / BG-28)* | BG-27 / BG-28 | Per-line discount or charge. Point the *Item AC* TAG at `.` (or leave it empty) when the allowance fields sit directly on the invoice line with no wrapper element — the framework then iterates the line itself. When the source carries only the percentage, the amount and base are derived from the line net amount; percentage + base derives the amount, percentage + amount derives the base. Each field appears only when the stylesheet declares its variable, so an older stylesheet may show fewer of them. |
 | **Line Document References** *(BT-128, BT-132)* | BT-128, BT-132, EXT-FR-FE-135, EXT-FR-FE-144 | Per-line document references — supporting documents (BT-128, UNTDID 1153 scheme) and three order references in the same `cac:OrderLineReference` group (EXT-FR-FE-BG-09, placed between InvoicePeriod and DocumentReference per the UBL 2.1 sequence): `TAG_LINE_ORDER_REF` → *Customer Order Reference*, the buyer's order number (EXT-FR-FE-135, `cac:OrderReference/cbc:ID`) that the PDF groups lines on; `TAG_LINE_SALES_ORDER_REF` → *Sales order*, the seller's order number (EXT-FR-FE-144, `cbc:SalesOrderID`); `TAG_LINE_ORDER_LINE_REF` → *Order line reference*, the line number inside the buyer's order (BT-132, `cbc:LineID`). When only the seller's order number is mapped, the mandatory order ID falls back to the header purchase order (BT-13). |
 | **Line Preceding Invoice** *(EXT-FR-FE-136)* | Line-level `cac:BillingReference` | Reference to a prior invoice at the line level — useful for line-level credits. Emits `cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID` (with an optional issue date) inside the line, at the correct schema position. |
 | **Line Delivery** *(EXT-FR-FE-BG-10)* | French extension | Per-line delivery group. |
@@ -37004,6 +37282,12 @@ The *New Transform* modal copies `ubl-template.xsl` to a new file name in the sa
 | **File name (without .xsl)** | The new transform's basename. The `.xsl` extension is added automatically. |
 
 After creation, the new file becomes the selected file and is loaded into the editor — ready for mapping.
+
+---
+
+## Access
+
+The page is granted by the **XSL Editor** page of [Roles](../configuration/security/roles.md). Saving a stylesheet and creating one with *New Transform* need that page or the *Settings access* feature, and are checked by the server ([Rights checked by the server](../configuration/security/roles.md#server-checks)). The editor reaches only the environment's folders and the folders its settings name, and writes only stylesheets and data files (`xsl`, `xslt`, `xml`, `sch`, `json`, `txt`, `csv`).
 
 ---
 
@@ -37318,6 +37602,8 @@ A single **Save** button in the page header writes to the file matching the curr
 - **Defaults mode** — writes `ubl-defaults.xsl`.
 - **Document mode** — writes the selected template's `.xsl` (only the override layer is rewritten; the rest of the file is left untouched).
 
+After a save, the confirmation lists under *To review:* the rows the save left out and the companies it cannot write correctly — a rule with a condition without a field or without a result, a mapping row without a target, an allowance or charge reason without a source code, a buyer electronic address row without a transaction type or without any value, a company without a code or a name, or whose code another company already uses. Each is named by its list and its row (for example *Payment means — row 3: no target — not saved*); fix them and save again. Any character can be typed in a value — `&`, `<`, quotes, apostrophes — and is read back as typed.
+
 There is no auto-save; unsaved edits are lost on a page reload or file switch.
 
 ---
@@ -37366,6 +37652,7 @@ A separate **Date Input Format** sub-section sits below the header fields. It co
 | Format | Example | Notes |
 |---|---|---|
 | `dd/MM/yyyy` | `31/12/2024` | French / European common format. |
+| `dd/MM/yy` | `31/12/24` | Short year. |
 | `MM/dd/yyyy` | `12/31/2024` | US format. |
 | `dd-MM-yyyy` | `31-12-2024` | European with hyphens. |
 | `yyyy-MM-dd` | `2024-12-31` | ISO 8601 — **no conversion**, the source value is passed through as-is. |
@@ -37491,18 +37778,20 @@ Each **rule** has:
 
 ### Operators
 
+The operators and the logic are shown in the interface language — the codes in brackets are what the stylesheet stores.
+
 | Operator | Meaning | Value used? |
 |---|---|---|
 | `> 0` (`gt0`) | Numeric: greater than zero | no |
 | `< 0` (`lt0`) | Numeric: less than zero | no |
 | `≥ 0` (`ge0`) | Numeric: greater than or equal to zero | no |
 | `≤ 0` (`le0`) | Numeric: less than or equal to zero | no |
-| `= valeur` (`eq`) | String / numeric equality | yes |
-| `≠ valeur` (`ne`) | String / numeric inequality | yes |
-| `non vide` (`not-empty`) | Field is present and non-empty | no |
-| `vide` (`empty`) | Field is missing or empty | no |
-| `contient` (`contains`) | Field contains the value | yes |
-| `ne contient pas` (`not-contains`) | Field does not contain the value | yes |
+| `= value` (`eq`) | String / numeric equality | yes |
+| `≠ value` (`ne`) | String / numeric inequality | yes |
+| `not empty` (`not-empty`) | Field is present and non-empty | no |
+| `empty` (`empty`) | Field is missing or empty | no |
+| `contains` (`contains`) | Field contains the value | yes |
+| `does not contain` (`not-contains`) | Field does not contain the value | yes |
 
 ### Evaluation order
 
@@ -38096,7 +38385,7 @@ Each rule has a **Logic** (AND / OR between its conditions), its conditions and 
 
 | Part | Description |
 |---|---|
-| **Condition** | A field of the line — the name of an element of the source line, found in the line or below it —, an operator and a value. The operators are `> 0`, `< 0`, `≥ 0`, `≤ 0`, `= valeur`, `≠ valeur`, `non vide`, `vide`, `contient`, `ne contient pas`. **Add condition** adds one. |
+| **Condition** | A field of the line — the name of an element of the source line, found in the line or below it —, an operator and a value. The operators are `> 0`, `< 0`, `≥ 0`, `≤ 0`, `= value`, `≠ value`, `not empty`, `empty`, `contains`, `does not contain`. **Add condition** adds one. |
 | **Result — kind** | **Charge** or **Allowance**. |
 | **Result — reason code** | A code of the list (charge reasons UNTDID 7161, allowance reasons UNTDID 5189), **Reason code from a field of the line** followed by the name of that field, or **Default reason code** — the default code of the block above. |
 
@@ -38109,6 +38398,7 @@ Rules are read from top to bottom and the first match wins: the grip ⠿ reorder
 - A code read from a field goes through the **Source code mapping** of its block, like any source code; the reason text follows the rules of [How the code and the text are chosen](#how-the-code-and-the-text-are-chosen).
 - The totals follow: sum of the lines (BT-106), allowances (BT-107), charges (BT-108) and the totals computed from them.
 - The source file and the readable PDF are unchanged.
+- When every line of an invoice matches — an invoice made only of freight, for instance — its lines stay invoice lines and no document charge or allowance is made: a UBL invoice needs at least one line. An invoice that also has other lines is handled as above.
 
 The rules set in the shared defaults apply to every document; a document can override them with the rest of the tab.
 
@@ -39060,6 +39350,7 @@ The page applies regardless of source system — JD Edwards, SAP, NetSuite or a 
 - Sidebar → **Management → PDF Templates**.
 - The page lists every layout in the catalogue. The entries **`built-in`** and **`built-in-modern`** are the two bundled factory layouts — the same sections drawn in the [classic and the modern style](#style), read-only and always present; `built-in` is the safety fallback.
 - The current default layout — i.e. what a document with no explicit `pdfTemplate` resolves to — is marked with a yellow ★ in the list.
+- The page and its visual builder follow the interface language (palette, inspector, labels panel, preview). The names of the sections and of their options follow it too.
 
 ---
 
@@ -39566,7 +39857,7 @@ The recipient model has two independent halves: a **portal target** (user / role
 
 | Field | Description |
 |---|---|
-| **Portal target** | Picks the portal target — `User (by username)`, `Role`, or **Everyone** (empty). *Everyone* writes a single `F564253` row under the `*` sentinel, visible in every inbox — with sign-in enabled or not. |
+| **Portal target** | Picks the portal target — `User (by username)`, `Role`, or **Everyone** (empty). *Everyone* writes a single `F564253` row under the `*` sentinel, visible in every inbox — with sign-in enabled or not. With sign-in on, each user reads or dismisses it for themselves only (see [Notifications addressed to everyone](../application/notifications.md#everyone)). |
 | **Username / Role name** | The username or role name selected by *Portal target*. Free text — auto-completion comes from the connected database when available. |
 | **Email list** | Independent list of e-mail addresses, separated by `,` or `;`. Each address gets its own email (no shared `To:` header). Independent of the portal target above. |
 
@@ -39632,7 +39923,7 @@ Action calls run **before** the email channel, so a hung SMTP `transport.close()
 
 A synchronous *Test* runner. It accepts a `(doc, dct, kco)` triplet, optionally a status code and a custom message, and **actually fires the rule** through every enabled channel — the portal write lands in the inbox, the action chain executes, the e-mail goes out via SMTP. The resulting banner reports the dispatch counts (`✓ Dispatched · 1 portal · 2 email · 3 action(s) ran`) or the first error.
 
-The test panel does not save the rule — only fires whatever is currently in the form. Use it to validate edits before clicking *Save*.
+The test panel does not save the rule — only fires whatever is currently in the form. Use it to validate edits before clicking *Save*. Because it really sends, the server runs it only for a user with access to the Notification rules page or to the Settings.
 
 ---
 
@@ -39994,6 +40285,14 @@ Inline feedback at the top of the main panel auto-clears after 4 seconds:
 
 ---
 
+## Access
+
+The page is granted by the **File Versions** page of [Roles](../configuration/security/roles.md). Uploading a new version (from the toolbar or the editor's **Save**), restoring a version, and exporting or importing a package need that page or the *Settings access* feature; the server checks it ([Rights checked by the server](../configuration/security/roles.md#server-checks)).
+
+Upload, restore and package import handle only the files of the environment's `config`, `template`, `ubl` and `xslt` folders. Hidden files, such as the master key, are never exported; a package entry outside these folders, or a hidden one, is skipped on import.
+
+---
+
 ## Tips & best practices
 
 - **Use the editor for in-place tweaks**, the upload for bulk replacements. The editor saves a new version with a clear `Edited in browser` comment, which is easy to spot in the history.
@@ -40213,8 +40512,11 @@ Lay out the JAR and one environment per service instance, then drive each one by
 | **`restart <env> [port]`** | Convenience: `stop` then `start`. |
 | **`status [env]`** | With an env name, reports `running` (with PID) or `not running`. With no argument, lists every `nomaubl-*.pid` and prints the state of each instance — and prunes stale PID files for processes that are no longer alive. |
 | **`log <env>`** | Tail the log file (`tail -f nomaubl-<env>.log`). |
+| **`hub …`** | Several environments behind one address — see [`hub`](#hub). |
 | **`upgrade <env>`** | End-to-end upgrade of an existing environment to the JAR currently in place. See [`upgrade`](#upgrade) below. |
 | **`backfill-vat <env> <fromDate> <toDate>`** | Rebuild the VAT detail table (`F564234`) for every invoice issued in `[fromDate, toDate]` from the UBL document already kept on each invoice. See [`backfill-vat`](#backfill-vat) below. |
+
+### Short forms of the JAR modes \{#short-forms\}
 
 Beyond service control, the wrapper exposes **short forms** of the JAR's processing and synchronisation modes:
 
@@ -40301,6 +40603,34 @@ Other common cases:
 | `-Djava.io.tmpdir=/var/tmp/nomaubl` | Steer the temp directory off `/tmp` when memory pressure mounts. |
 
 `JAVA_OPTS` is not visible in the `--help` banner — it's an operator concern, not a CLI flag.
+
+---
+
+## `hub` — several environments behind one address \{#hub\}
+
+`nomaubl.sh hub` serves an environment picker and each environment under its own path (`/<environment>/`), with an Administration screen. Full description: [Hub](../installation/hub.md).
+
+| Subcommand | Effect |
+|---|---|
+| **`hub start [port]`** | Starts the hub in the background — port given, else the one of the last start, else `DEFAULT_PORT`. The environments set to start with the hub start with it. |
+| **`hub stop`** | Stops the hub and the environments it started. |
+| **`hub restart [port]`** | Stops, then starts — after installing a new release. |
+| **`hub status`** | Running or not, PID and port. |
+| **`hub token`** | Prints a new administrator token for Administration; only its hash is kept. |
+| **`hub log`** | Follows `nomaubl-hub.log`. |
+
+The hub uses the same `nomaubl.conf` as the other commands: `ENV_HOME` is the folder of its environments, and `JAVA_OPTS` — `%ENV%` and `%ENV_HOME%` replaced per environment — is passed to each environment it starts. An environment started by the hub shows as running in `nomaubl.sh status`, and `nomaubl.sh start` refuses to start a second copy of it: start, stop and upgrade it from the hub's Administration.
+
+### Several servers — `--every-server` \{#every-server\}
+
+With **Run the jobs on one server only** set ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting` and `-fetch-all` run only on the server running the jobs; elsewhere they print which server runs them and do nothing. The same cron line can therefore be set on every server. `--every-server` runs the command anyway, for folders local to each server:
+
+```bash
+./nomaubl.sh watch-folders prod --every-server
+./nomaubl.sh fetch-import prod --every-server
+```
+
+`-process` is never held back.
 
 ---
 
@@ -40966,7 +41296,7 @@ An editor with a single section — a global entry, which opens only its tab —
 
 ## Search
 
-The box above the navigation — *Search a setting, a field, a template…* — matches the labels and descriptions of the entries, the template names, and **every field label, hint and key** of the editors. Areas with a match open, and under each entry a line says which fields matched, with their group (up to three):
+The box above the navigation — *Search a setting, a field, a template…* — matches the labels and descriptions of the entries, the template names, and, for **every field** of the editors, its label, its key and the help text written under it. Areas with a match open, and under each entry a line says which fields matched, with their group (up to three):
 
 > ↳ Processing log (days) (Retention) · Step timings (days) (Retention) · Job runs (days) (Retention)
 
@@ -40989,9 +41319,41 @@ Settings rarely changed are folded under an **Advanced** line, closed by default
 | **Copy** | Duplicate the selected template under a new name. Not available on the system templates. |
 | **Remove** | Delete the selected template. Not available on the system templates. |
 | **Description (optional)** | Free description of the template, shown under its entry. |
-| **Save** | Save the template being edited. The status bar at the bottom of the editor reports the result. |
+| **Save** | Save the template being edited. The status bar at the bottom of the editor reports the result — a [refused save](#save-checks) with its reason. |
 
 Every save is recorded in [File versions](../management/file-versions.md), and the connectors, lists and settings templates — except the global settings and single sign-on — can be carried to another environment with [Promotion](../management/promotion.md).
+
+---
+
+## Passwords and keys \{#secrets\}
+
+Passwords, tokens, API keys, client secrets and the licence key never leave the server: wherever settings are read — the Settings page included — a stored value is shown as `********`.
+
+- **To change one**, type the new value over the mask, then save.
+- **To keep it**, leave the field as it is: a save that sends the mask back keeps the stored value.
+- **Copy** and a company override created from the default settings (e-invoicing, e-reporting) take the credentials of the template they start from.
+
+---
+
+## Checks on save \{#save-checks\}
+
+A save is checked by the server, whatever the screen it comes from.
+
+**Who may save.** Changing settings takes the *Settings access* feature, or the page that edits that kind of settings — documents from *Documents* or *Process Document*, PDF templates from *PDF Templates*, and so on (the full list is in [Roles](./security/roles.md#server-checks)). Without either, the save is refused: *Your role cannot change '…' (Settings access needed).*
+
+**What is refused.** A value the save changes is refused, with the reason, when it would break processing or be silently ignored later:
+
+| Check | Settings concerned |
+|---|---|
+| Regular expression that does not compile | The PDF reading rules of a document (page match, invoice key, table start / end / skip, VAT table, extraction fields written `Name\|expression`) and the invoice number pattern. |
+| JSON that does not parse | Processing and value rules of a document, PDF templates, entry forms, list views, batch job parameters. |
+| Time that is not `HH:mm`, number that is not a number | A batch job's daily time and the *Quiet window* of the polls; a batch job's interval (minutes); a watched folder's overlap (hours). |
+| Invalid file pattern | The file pattern of a watched folder. |
+| Name missing or used twice | An API connector endpoint, an action binding, a custom action. |
+| Unknown template | A default PDF template that does not exist. |
+| Invalid name | A new template name: letters, digits, dot, dash and underscore, 80 characters at most, starting with a letter or a digit. |
+
+Several problems are listed together in the status bar. Only the values a save changes are checked: a value stored earlier never blocks the save of another setting. The system templates cannot be removed.
 
 ---
 
@@ -41848,6 +42210,14 @@ Database rows kept per store by the daily **Retention purge** job. Off by defaul
 
 Before setting a value, the **Count only** button of the Retention purge job (or `java -jar nomaubl.jar -purge <configFile> --dry-run`) reports what each store would lose with the saved values.
 
+### Several servers \{#several-servers\}
+
+| Field | Description |
+|---|---|
+| **Run the jobs on one server only** | `N` *(default)* / `Y`. For servers sharing this database: the scheduled jobs and the polling command lines (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting`, `-fetch-all`) run on one of them; the others wait, and one of them takes over within two minutes if it stops, from where the jobs had got to — the progress marks never go back. The same cron line can therefore be set on every server. Before turning it off, switch the jobs off on the other servers. |
+
+With `Y`, the [Scheduled jobs](../../sync/scheduled-jobs/overview.md#several-servers) page says which server runs the jobs, a batch can still run on every server, and a command line takes `--every-server` to run anyway — see [Command line](../../management/command-line.md#every-server). The hub's Administration moves the jobs to another server and its sync then carries which jobs run and how often — see [Hub](../../installation/hub.md#one-server).
+
 ### BIP print queue
 
 | Field | Description |
@@ -41885,8 +42255,9 @@ Under the field, a line shows what the **saved** key gives — *Saved key: custo
 |---|---|
 | **Enable Authentication** | `Y` / `N` — turn on password-based user login. When `N`, NomaUBL runs without a login wall (typically dev / on-prem behind a corporate VPN). |
 | **Auth Mode** | `internal` / `oidc` / `both` — drives the login screen. `internal` *(default)* keeps the local username + password form. `oidc` switches to a single-sign-on button only. `both` shows the SSO button above the local form, so operators with a database account can still sign in if the IdP is unavailable. Pair with the [OIDC template](./oidc.md) to configure the SSO side. |
-| **Public address** | Address the users reach this instance at (`https://nomaubl.example.com`): the password reset links and [Claude's sign-in](../../application/claude-mcp.md#connect) use it. Blank = the address of the request. Set it behind a reverse proxy. |
+| **Public address** | Address the users reach this instance at (`https://nomaubl.example.com`): the password reset links and [Claude's sign-in](../../application/claude-mcp.md#connect) use it. Blank = the address of the request. Set it behind a reverse proxy. Behind the [hub](../../installation/hub.md), blank is enough: the links carry the environment's path; a set address includes it (`https://server/prod`). |
 | **Session Timeout (minutes)** | How long an authenticated user session remains valid. Default `480` (8 hours). |
+| **Acting user secret** | Secret shared with another application allowed to act for a user — a role with the **Act for a user** right. Blank = off. |
 
 :::info[Self-service password reset]
 With **Auth Mode = `internal`** (or `both`), the login screen exposes a *Forgot password?* link. The user is prompted for both username and email; if they match an active account, a one-shot link valid 60 minutes is sent to the email on file. The link lands on a dedicated page that lets the user choose a new password.
@@ -42457,7 +42828,7 @@ Source: https://docs.nomana-it.fr/nomaubl/configuration/list-views/
 
 Edit the per-view column spec (labels, format, alignment, width, filter allow-list) for every NomaUBL list page — Invoices, Integration Errors, Processing Log, E-Reporting — and add new columns from the view's column catalog without writing code.
 
-The **List Views** editor is the configuration page of the grids built on the shared data table — invoices, e-documents, e-reporting, the four views of [Diagnostics](../application/diagnostics/overview.md), the scheduled jobs and their runs, the views of the [Developer reference](../references/developer.md) and the import preview of [Promotion](../management/promotion.md); the full list is under [Views](#view-selector). One JSON spec per view drives the column shape on each grid — labels, type, format, alignment, width, default sort and the filter-row allow-list — and is editable here without touching code.
+The **List Views** editor is the configuration page of the grids built on the shared data table — invoices, e-documents, e-reporting, the views of [Diagnostics](../application/diagnostics/overview.md), the scheduled jobs and their runs, the views of the [Developer reference](../references/developer.md) and the import preview of [Promotion](../management/promotion.md); the full list is under [Views](#view-selector). One JSON spec per view drives the column shape on each grid — labels, type, format, alignment, width, default sort and the filter-row allow-list — and is editable here without touching code.
 
 A second concept lives next to the spec: the **column catalog**. Each view ships a catalog of every column the underlying tables can produce — the catalog is the source of truth for what is addressable, the spec picks a subset and presents it. The `+ Add column` picker is just a filtered view of the catalog.
 
@@ -43122,12 +43493,12 @@ Esker takes the invoice in two calls, wired as a `pa-default` API connector:
 
 | Step | Endpoint | What it does |
 |---|---|---|
-| **Send** | `POST /api/v1/fileContent` | A JSON body carries the base64 UBL (`{{content}}`); Esker's own `decode=b64` directive in that body tells *Esker* the content is base64, so no temporary file is needed. The response returns a file id, mapped to `uuid` in *Response Mappings*. |
-| **Import status** | `POST /api/v1/process/{{processName}}` | Mapped to the **import-status** slot — fetch-import invokes it on the next poll. It triggers the actual processing using the file id from the send. |
+| **import** | `POST /api/v1/fileContent` | Uploads the file: a JSON body carries the base64 UBL (`{{content}}`); Esker's own `decode=b64` directive in that body tells *Esker* the content is base64, so no temporary file is needed. **Then endpoint** = `import-submit`, **Id field** = `id`: the file id of the response is handed to the second call. |
+| **import-submit** | `POST /api/v1/process/<process name>` | Submits the uploaded file, in the same send: body `{"document":{"id":"{{prevId}}"}}` (see [Endpoint chaining](#endpoint-chaining)). |
+
+The two calls make one send: if the second one fails, the invoice goes to send error (`9904`) with its cause — it is not counted as sent.
 
 Authentication is `OAUTH2` with a form-urlencoded **Body Content-Type**; leaving the **Body template** empty lets NomaUBL emit `grant_type=client_credentials&client_id={{username}}&client_secret={{password}}` on its own.
-
-The import-status slot is repointed to the second endpoint from the **Import status** field in [E-Invoicing → Actions](./system/einvoicing.md) — the slot name overrides the connector's default, so the same connector serves the send and the status poll.
 
 :::tip
 PAs that don't return the standard `success/pending/failed` vocabulary (Esker, IOPOLE, …) are read correctly by import-status: a real HTTP failure counts as an error, while a `2xx` with no `status` field flows the optimistic success branch. Turn on **Debug** in the Connection step while wiring the two endpoints to watch the traces.
@@ -43498,7 +43869,7 @@ The editor shows its **four sections as step cards** across the top. Each card g
 | Field | Description |
 |---|---|
 | **DB User** | Database account name with the privileges required to read/write all NomaUBL tables (and create them when initializing). |
-| **DB Password** | Password for the DB account. Stored Base64-encoded in the config file. |
+| **DB Password** | Password for the DB account. Once saved, it is shown as `********`: type a new value over it to change it, leave it untouched to keep it. |
 
 ---
 
@@ -43594,16 +43965,16 @@ The **Tables** view of the [Developer](../../references/developer.md) page (*Doc
 
 ---
 
-## Card 4 — Initialize
+## Card 4 — Initialize \{#initialize\}
 
 One-click bootstrap of a fresh NomaUBL database.
 
 | Element | Description |
 |---|---|
-| **Initialize Database** button | Creates every NomaUBL table that does not yet exist and bootstraps the default `admin` user along with the `admin` and `viewer` roles. |
-| **Log area** | Streams the output of the run line by line, with per-prefix colours: `OK:` green for executed statements, `EXISTS:` muted for already-present objects, `FAIL:` / `ERROR:` red for genuine failures. The log area now flexes to fill the available height (no more fixed 200 px cap). |
+| **Initialize Database** button | Creates every NomaUBL table that does not yet exist and bootstraps the default `admin` user along with the `admin` and `viewer` roles. With sign-in on, it needs the *Settings access* feature. |
+| **Log area** | Streams the output of the run line by line, with per-prefix colours: `OK:` green for executed statements, `EXISTS:` muted for already-present objects, `FAIL:` / `ERROR:` red for genuine failures. The log area fills the available height. |
 
-The operation is **safe to re-run** — existing tables and users are not modified, so each post-upgrade run only creates the new tables and re-seeds missing default grants. Typical lifecycle:
+The operation is **safe to re-run** — existing tables and users are not modified, so each post-upgrade run only creates the new tables and re-seeds missing default grants — the `admin` role gets back every page it lacks, a page added by a new release included (for example the AI usage view of Diagnostics). Typical lifecycle:
 
 1. Fresh deployment → run *Initialize Database* once. Every table is created, the default `admin` user is seeded.
 2. Upgrade to a new NomaUBL version that adds tables → run *Initialize Database* again. Only the missing tables are created.
@@ -43752,6 +44123,8 @@ Manage NomaUBL user accounts: create, edit, deactivate or delete users, assign t
 This screen manages NomaUBL user accounts: create new users, assign each one a **role** (defined in *Configuration → Security → Roles*), edit profile data, deactivate accounts and reset passwords.
 
 User accounts are application-wide and source-agnostic — they apply equally whether NomaUBL is plugged into JD Edwards, SAP, NetSuite or a custom ERP. The default `admin` user (and the seed roles) is provisioned by the **Initialize Database** action in *Database Connectors → NomaUBL*.
+
+Creating, changing and deleting accounts needs the *Settings access* feature, checked by the server ([Rights checked by the server](./roles.md#server-checks)). Without it, a user can still save their own full name and email from their profile window — not their role or their status.
 
 ---
 
@@ -43902,10 +44275,11 @@ A short list of binary feature flags. Each row carries a checkbox plus a one-lin
 | **Settings access** | *Can open the Settings page (template / connector editing).* | Opens the entire Configuration menu. The role is then displayed with the `Admin` badge in the list. |
 | **Read-only mode** | *No edit / delete / resend actions, even on permitted pages.* | Members can browse the application but every write action is disabled — overrides the *Actions* tab entirely. |
 | **MCP access** | *Can connect Claude (Desktop, Code) to this instance under their account* | Shows the **Claude (MCP)** tab in the profile window and lets the user's Claude client call the instance — see [Claude (MCP)](../../application/claude-mcp.md). No role has it by default. |
+| **Act for a user** | *An application signed in with this role may open a named user's notification inbox with a signed token* | For an application that calls NomaUBL's API under its own account: with this right, it may read a given user's notifications, through a short-lived token signed with the secret shared with NomaUBL (*Acting user secret*, [Global settings](../system/global.md) › *Authentication*). No role has it by default. |
 
 ### Allowed Pages
 
-The pages are laid out as **one card per group of the side menu** — same groups, same order, same names: *Navigation*, *Sync*, *Processing*, *UBL*, *Extract*, *Management*, *Documentation*. Each page is a **chip** carrying its menu label; a ticked chip shows a check mark, and hovering it shows the page id. The card header gives the number of pages granted (`3/10`) and an **all** / **none** link that flips the whole group.
+The pages are laid out as **one card per group of the side menu** — same groups, same order, same names: *Navigation*, *Sync*, *Processing*, *UBL*, *Extract*, *Management*, *Documentation*. Each page is a **chip** carrying its menu label; a ticked chip shows a check mark, and hovering it shows the page id followed by a one-line description of what the page gives (*The invoice list: detail, lifecycle, PDF and UBL, and the actions on an invoice.*). The card header gives the number of pages granted (`3/10`) and an **all** / **none** link that flips the whole group.
 
   
     Allowed Pages(empty = all pages allowed)
@@ -43969,7 +44343,7 @@ Rules:
 
 - **All** / **None** above the cards grant or revoke every page at once.
 - **Empty list = all pages allowed.** Same convention as the other lists: an unfiltered role sees everything.
-- The `admin` role created at initialisation receives every page id listed above, including VAT declaration, Reports and Upgrade History.
+- The `admin` role created at initialisation receives every page id listed above, including VAT declaration, Reports, Upgrade History and the AI usage view. On an existing installation, **Initialize Database** ([NomaUBL database](../database-connectors/nomaubl.md#initialize)) adds the pages the `admin` role lacks; a page can also be ticked by hand.
 
 ---
 
@@ -44094,6 +44468,43 @@ Lists every user currently bound to the role:
 | **Status** | `Active` (green) or `Inactive` (red). |
 
 This view is **read-only** — to add or remove a user from a role, edit the user from *Configuration → Security → Users*.
+
+---
+
+## Rights checked by the server \{#server-checks\}
+
+The grants are not only a matter of what the screens show: the server checks them on every change, whatever the client that sends it. With sign-in off, nothing is checked.
+
+### Accounts, roles and database
+
+Creating, changing or deleting a [user account](./users.md) or a role, and running **Initialize Database**, need the *Settings access* feature. Each user still saves their own full name and email from their profile window.
+
+### Settings
+
+Changing settings needs the *Settings access* feature, or the page that edits that kind of settings:
+
+| Settings | Page that also allows the change |
+|---|---|
+| Document settings | *Documents* or *Process Document* |
+| PDF templates, and the default PDF template | *PDF Templates* |
+| Notification rules | *Notification Rules* |
+| Daily digests, auto-retries, lifecycle checks, batch jobs | *Scheduled Jobs* |
+| Watched folders | *Watched Folders* |
+| Action bindings and custom actions | *Actions* |
+| Everything else | — (*Settings access* only) |
+
+Trying a notification rule or a digest really sends it: it needs *Notification Rules* (a rule) or *Scheduled Jobs* (a digest), or the *Settings access*. What a save may contain is described in [Checks on save](../settings-overview.md#save-checks).
+
+### Server files
+
+The screens reach only the environment's own folders and the folders its settings name; a hidden file (a name starting with a dot, such as the master key) and any path containing `..` are refused. Reading stays open to every signed-in user within those folders; with *Settings access*, any folder of the server can still be browsed to pick one in a settings editor. Writing takes only stylesheets and data files — `xml`, `xsl`, `xslt`, `sch`, `json`, `txt`, `csv` — and needs the *Settings access* or the page that does it:
+
+| Operation | Page that allows it |
+|---|---|
+| Save a stylesheet or an XML file | *XSL Editor*, *XML Viewer* or *UBL Defaults* |
+| Copy a file (*New Transform*) | *XSL Editor* |
+| Upload a file to process | *Process Document* or *UBL Validation* |
+| Upload or restore a version, export or import a package | *File Versions* |
 
 ---
 
@@ -44798,17 +45209,19 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
 
   
     Versions
+    2026.12.01.1 · 2026-12-01
+    2026.11.30.1 · 2026-11-30
     2026.11.27.1 · 2026-11-27
     2026.11.26.1 · 2026-11-26
     2026.11.25.1 · 2026-11-25
     2026.11.23.1 · 2026-11-23
-    2026.11.21.1 · 2026-11-21
-    2026.11.20.1 · 2026-11-20
   
   
-    All versions (139)
+    All versions (141)
     
       2026-11
+      2026.11.21.1 · 2026-11-21
+      2026.11.20.1 · 2026-11-20
       2026.11.19.1 · 2026-11-19
       2026.11.18.1 · 2026-11-18
       2026.11.16.1 · 2026-11-16
@@ -44967,6 +45380,82 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
   
 
 {/* versions:end */}
+
+---
+
+## 2026.12.01.1 — 2026-12-01 \{#v2026-12-01-1\}
+
+### Security
+
+- **A stored secret can no longer be read through a settings save.** The option that lets a secret follow its entry when a list is renumbered (`move`) could be pointed at an ordinary key, where the secret then showed in clear. It now only applies between two secret keys, which stay masked.
+
+### Fixes
+
+- **Document number filters use the index again.** Since the previous build, a document number typed in the invoice, document or integration-error lists searched the whole table; it now starts on "equals" and is found through the index. "Contains" stays in the operator menu.
+- **Interface language.** Access refusals, the PDF designer's sections and options, and the duplicate-document and processing-error messages follow the interface language; wording fixes (hub counts, diagnostics views, base amount).
+- **Environment creation** no longer offers SQL Server, which NomaUBL's own tables do not support (still available for SQL connectors).
+- **UBL defaults: special characters saved correctly.** A company name, street, note or rule value containing `&`, `<`, a quote or an apostrophe could produce a stylesheet that no longer compiled; they are now written and read back correctly. Two notes of the same type get distinct names instead of breaking the stylesheet, and an incomplete row (rule without field, mapping without target, company without code…) is listed after the save instead of being dropped silently.
+- **JD Edwards PDFs without an invoice key.** A report printing totals or lines before its first header (e.g. R5803B505A) now converts to a well-formed XML; it used to fail processing.
+- **Mapping values joined with ` + ` are read part by part.** A value starting with `//` or `sum(`, or starting and ending with the same quote (`` `Ref-` + DocNumber + ` EUR` ``), was read as a single piece and gave a wrong or empty result. Values that already worked are unchanged. Takes effect once the environment is upgraded.
+- **UBL spools no longer leave a working folder per file.** With the readable PDF (or a generated attachment) on a UBL-source document, every processed file left a folder holding its PDF under the process directory. The PDF and its folder are now removed once embedded. Folders left by earlier runs can be deleted.
+- **Invoice window, item classifications.** Every classification of a line is shown and can be edited or removed, and "+ Classification" adds another even when the line already has one. Saving an edited invoice used to keep only the first classification of each line; all are now kept.
+- **A self-billed invoice is resent through the self-billing import.** When the platform connector has a separate import for self-billed invoices, the resend (invoice window and bulk resend) now uses it, as the first send does; it used to go through the ordinary import.
+- **An invoice made only of freight keeps its lines.** With a rule carrying lines as a document charge or allowance (UBL defaults › Allowances / charges, e.g. freight → charge FC), an invoice whose every line matches the rule kept no invoice line and was refused by the UBL schema. Its lines now stay invoice lines and no document charge is made; an invoice that also has other lines is unchanged. Takes effect once the environment is upgraded.
+- **Copying an invoice keeps its seller and its notes.** Depending on loading order, the copy sometimes took the installation's first seller and default notes instead of the copied invoice's.
+- **XSL editor, new transform.** The new stylesheet is selected as soon as it is created; the selector used to stay blank until the page was reopened.
+- **XSL editor, line allowances.** The line allowance / charge fields are shown only when the stylesheet declares them; on an older stylesheet a value could be typed there and reported as saved while nothing was written.
+
+### Improvements
+
+- **PDF templates: texts with values.** A block's text may hold `{BT-xx}` or a path, printed with the template's date and number formats ("Delivered on \{BT-72\}"). New routes give the fields a block may show per context, the preview's sample invoice and four ready-made blocks (bank details, payment terms, delivery, item attributes).
+- **Invoice window, summary tab.** Document allowances and charges show their base and percentage when the invoice gives them.
+- **Scheduled jobs: each run's log.** The run history shows each run's number; clicking a row opens the lines that run wrote.
+- **Several servers and proxies.** `nomaubl.sh fetch-import` and `fetch-status` accept `--every-server`; behind a proxy or the hub, the IT dashboard shows the caller's address instead of the proxy's.
+- **Roles: each page says what it gives.** The page list of the roles editor shows a one-line description of every page, in English and French, also served to other clients.
+- **UBL defaults: rule operators and date formats follow the interface language** (they were French only).
+- **Editors served to other clients.** The UBL defaults module now carries the page's lists, starting values and pre-save checks; the document editor module carries a document's value and processing rules.
+- **Mapping check through the API returns the UBL.** `POST /api/xsl/check` with `"returnUbl": true` also returns the UBL the sample gave. The XSL editor module served to other clients now also reads a mapping value as the stylesheet does (its parts, what it gives on a sample, the path a click means).
+- **Follow one run of a job, with its log.** Running a job now returns the run's number, and each run keeps the lines it wrote (the same as the server log for that run, a batch's documents included), readable while it runs and afterwards, for as long as the job runs are kept. Through the API: `POST /api/scheduler/run` → `runId`, `GET /api/scheduler/runs/{runId}`.
+- **Document list filters through the API.** The document number takes every operator (equals, not equals, lower / greater, contains, starts with, ends with), any column of the list can be filtered (the customer name for instance), and a date takes a from / to pair or a comparison. The invoice list's document number takes the same operators.
+- **Editors for an application built on NomaUBL (Liberty), checked screen against API.** Each editor was compared, case by case, with what an application obtains through the API; the rules that only the screens knew are now served with the rest: PDF template builder and block editor, batch job parameters, enrichment rules, mapping slots and sample paths, new notes and companies of the UBL defaults, the JD Edwards invoice key of a PDF document. The roles catalogue states how a restriction of actions is stored, and the published description of the settings gained the conditions and fields it lacked.
+
+---
+
+## 2026.11.30.1 — 2026-11-30 \{#v2026-11-30-1\}
+
+### Security
+
+- **Secrets no longer leave the server.** Passwords, tokens, API keys, client secrets and the licence key are shown as `********` wherever settings are read, Settings included: to change one, type the new value over it; saving without touching it keeps the stored value. A company override created from the default settings still takes the default's credentials.
+- **Settings changes are checked by the server.** Changing settings now needs the Settings access, or the page that edits that kind of settings: Documents or Process Document (documents), PDF templates (PDF templates and the default PDF template), Notification rules, Scheduled jobs (digests, retries, checks and batch entries), Watched folders, Actions (action bindings). Until now only the screens enforced it.
+- **Accounts, roles and tests checked by the server.** Creating, changing or deleting an account or a role, and initialising the database, now need the Settings access (each user still saves their own name and email from their profile); testing a notification rule or a digest, which really sends, needs its page or the Settings access. The database initialisation no longer answers without sign-in when sign-in is on.
+- **Server files limited to the environment's folders.** Reading, downloading, writing and copying files from the screens now only reach the environment's own folders and the folders its settings name; hidden files (the master key, the hub's secret) and anything with `..` are refused everywhere. Writing only takes stylesheets and data files (xml, xsl, xslt, sch, json, txt, csv), never a script or a launcher setting. Writing, copying, installing the XSL framework, uploading a file to process, and the File versions page's upload, restore, export and import now need the Settings access or the page that does it (XSL editor, XML viewer, UBL defaults, Process document, UBL validation, File versions); until now any signed-in user could. With Settings access, any folder can still be browsed to pick one. The SFTP download and the mapping check also keep to the environment's folders.
+
+### Fixes
+
+- **AI usage view for the Administrator role.** The built-in admin role now includes the AI usage view of Diagnostics on new installations; on an existing one, tick it in the role, or run Initialize in Settings › NomaUBL database, which adds what the admin role lacks.
+- **Removing a promotion target keeps the other targets' passwords.** The targets after the one removed kept their own password only if it was typed again; otherwise the next target got the removed one's. A save through the API can say where a stored secret moved (`move`), for an application that renumbers a list too.
+- **No second send of an invoice already sent.** A new run of a source (a JD Edwards job run again, a file dropped twice, a fetch that picks the same document up) skips an invoice sent and still awaiting the platform (Sent to PA, Pending) instead of sending it again: the platform would have received it twice. The run log and the invoice say why it was skipped. A real resend stays possible from the invoice window (Resend to PA); invoices whose send failed are reprocessed as before.
+- **Two-step platform sends (Esker).** When the platform takes an invoice in two calls (upload the file, then submit it), a failure of the second call now leaves the invoice in send error with the cause, instead of counting as sent with the uploaded file's id.
+- **Trying a notification rule through the API.** The invoice number is read whether it is sent as a number or as text; sent as a number, it was ignored and the test ran without the invoice.
+
+### Improvements
+
+- **Reference documentation through the API.** Statuses, reason codes, the UBL field matrix and the business rules are served by `/api/reference/…`, for an application built on NomaUBL's API.
+- **Settings saves refuse values that would fail later.** A save is refused, with the reason, when a value it changes would break processing or be silently ignored: a regular expression that does not compile (PDF reading rules, invoice number pattern), JSON that does not parse (processing and activity rules, PDF templates, entry forms, list views), a batch time that is not HH:mm or an interval that is not a number, an invalid watched-folder pattern, an endpoint, action or custom action without a name or with the name of another, a default PDF template that does not exist. Values already stored are not re-checked. Every screen now shows a refused save instead of reporting it as saved.
+- **Several environments behind one address (hub).** `nomaubl.sh hub start [port]` serves an environment picker (`hub stop`, `hub restart`, `hub status`, `hub token`, `hub log`); each environment keeps its own process, users, licence and log, and opens under its own path (`/<environment>/`). Environments are created, started, stopped, restarted and upgraded to the release installed on the server (report shown) from the Administration screen or its API, which also sets how each one starts (with the hub or by hand, memory, extra Java options, its own port so an address used before the hub keeps working) and reads its log (token from `nomaubl.sh hub token`): creating one installs it, writes its database connection and licence, prepares its database (tables, first admin account, to change at first sign-in) and starts it. Sign-ins and preferences stay apart per environment in the browser. Existing installations started with `nomaubl.sh start` are unchanged. Links sent by an environment (password reset, Claude's sign-in) carry its path without any setting; promotion between environments uses the environment's address (`https://server/<environment>`).
+- **Several servers from one hub.** In Administration › Servers, a hub adds the hubs of the customer's other servers (address and that server's administrator token, from `nomaubl.sh hub token` there): their environments appear under each server's name with their release, and are created, started, stopped, upgraded and read from the same page. A server that does not answer is shown with the reason; each server stays administrable on its own.
+- **Same settings on every server.** An environment marked primary in its hub settings gets a Sync button: it shows, server by server, what the environment of the same name would receive (changed, new, items found only there, field by field), then applies it. Each server keeps its passwords and keys, its paths, its name and licence, its progress marks and which jobs run on it; an item new on a server arrives switched off there; nothing is removed. A server whose environment of that name uses another database refuses the sync (it is not the same environment). The environment must have been started by the hub.
+- **Scheduled jobs on one server only.** With several servers on the same database, Settings › Global › Job defaults › Several servers runs the scheduled jobs and the polling command lines (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting`, `-fetch-all`) on one server only: the others wait, and one of them takes over within two minutes if it stops, starting from where the jobs had got to. The same cron line can therefore be set on every server; `--every-server` runs one anyway, and a batch can be set to run on every server (folders local to each one). The Scheduled jobs page says which server runs them, and the hub's Administration moves them to another server (Run the jobs here). With this on, a sync also carries which jobs run and how often. Off by default: nothing changes until it is set.
+- **Notifications for an application built on NomaUBL (Liberty).** The inbox can be filtered (status, rule, invoice, company, since a date) and read page by page; each notification lists its actions with their outcome; a rule can be tried on an invoice without sending anything (who would receive it, subject and message, each action with its parameters), and so can a digest; the rules come with when they last fired, how often and their last error, and the names a subject or a message may use come as a list. An application signed in with a role allowed to act for a user can open that user's inbox with a short-lived token signed with a secret shared with NomaUBL (Settings › Global, Authentication: Acting user secret; role right Act for a user).
+- **A shared notification read or dismissed for yourself only.** With sign-in on, reading or dismissing a notification addressed to everyone no longer does it for the other users.
+- **Percentage on a document-level discount or charge.** The invoice editor's Allowances / Charges section takes a base amount and a percentage next to the amount, as a line's discount already did; they are written in the UBL and kept through an edit. The amount remains what counts in the totals.
+- **Settings search finds a setting by its help text.** The search of the Settings page also looks in the explanation under each field; the field descriptions published for applications built on NomaUBL now carry everything the screen shows (help, placeholder, default value, choices, when a field appears), lists of entries included (integrity checks, connector endpoints and queries, enrichment rules, batch jobs, watched folders, BIP reports), and the starting points of an integrity check are served to them, as is what the roles editor and the entry-form editor offer (pages, actions, row filters; sections and fields of a form), and the logic of the invoice editor and of the PDF to XML page as modules such an application loads.
+- **Settings by kind and partial saves through the API.** The settings list can be filtered by kind, and a save can change only the keys it names (`PATCH`), leaving the rest as stored.
+- **Install and upgrade check the database.** The schema step does not run when the database type set in the database connection differs from the database reached (a PostgreSQL database left on the default Oracle type would have received the Oracle script); the report says what to set. Each report now also lists the tables and columns missing from the database and the columns of another type than expected.
+- **Sign-in failure explained in the log.** When a sign-in is accepted but its session cannot be used, the log says why (session not found, or read back as already expired because the column keeps only the date).
+- **PDF template builder in French.** The PDF templates page and its visual builder now follow the interface language (section palette, inspector, labels panel, preview); they were shown in English only.
+- **Saving a mapping keeps the stylesheet's layout.** Saving the variable mappings in the XSL editor now changes only the values: a stylesheet aligned by hand keeps its spacing, and a save with no change leaves the file as it was.
+- **Core editors for an application built on NomaUBL (Liberty).** The reading and writing logic of the document editor, the XSL editor, UBL defaults and the PDF template builder is served by the API (`/api/ui/…`), so an application drawing its own screens stores exactly what NomaUBL stores. The published description of a document's settings follows the editor's seven steps, with when each field appears, the rule lists and the connector source.
 
 ---
 

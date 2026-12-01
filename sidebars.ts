@@ -588,6 +588,7 @@ const sidebars: SidebarsConfig = {
         'nomaubl/installation/install-and-layout',
         'nomaubl/installation/configure',
         'nomaubl/installation/service-and-systemd',
+        'nomaubl/installation/hub',
         'nomaubl/installation/upgrade',
         'nomaubl/installation/demo-corpus',
         'nomaubl/installation/desktop-app',

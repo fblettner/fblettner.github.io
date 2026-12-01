@@ -233,7 +233,7 @@ Un PDF JD Edwards se traite aussi directement depuis [Traitement de document](./
 
 | Commande | Description |
 |---|---|
-| **Clé de facture** | Pour un état qui ne suit pas la présentation standard de la facture : la `section:champ` qui porte le numéro de facture, affichée avec le nombre de valeurs distinctes. Donne un `<Invoice>` par valeur (clé de découpage `Invoice`). *Aucune (sections standard)* garde la présentation standard. |
+| **Clé de facture** | Pour un état qui ne suit pas la présentation standard de la facture : la `section:champ` qui porte le numéro de facture, affichée avec le nombre de valeurs distinctes. Donne un `<Invoice>` par valeur (clé de découpage `Invoice`). *Aucune (sections standard)* garde la présentation standard ; un état qui imprime des totaux ou des lignes avant son premier en-tête se convertit aussi, ces blocs restant à la racine du XML. |
 | **Clé de découpage**, **N° de document**, **Type de document** | Choisis parmi les éléments du XML. Le compteur affiche *N facture(s)*. |
 
 ---

@@ -316,9 +316,9 @@
     "/api/auth/users/{username}": {
       "put": {
         "tags": ["Auth"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature); without it, a user's own name and email only (same role, still active, no password)",
         "summary": "Update a user",
-        "description": "Updates an existing user's role, fullName, email, active status, and optionally resets their password (forcePasswordChange, default true, asks for a new one at the next local login).\n\nThe username is specified in the URL path. If newPassword is provided, the user's password is changed without requiring the old password (admin reset). Requires authentication.\n\n**Access:** settings (feature).",
+        "description": "Updates an existing user's role, fullName, email, active status, and optionally resets their password (forcePasswordChange, default true, asks for a new one at the next local login).\n\nThe username is specified in the URL path. If newPassword is provided, the user's password is changed without requiring the old password (admin reset). Requires authentication.\n\n**Access:** settings (feature); without it, a user's own name and email only (same role, still active, no password).",
         "parameters": [
           { "name": "username", "in": "path", "schema": { "type": "string" }, "description": "Username to update", "required": true }
         ],
@@ -345,6 +345,19 @@
           "200": {
             "description": "Success",
             "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" } } } } }
+          }
+        }
+      }
+    },
+    "/api/auth/roles/catalog": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "What a role can grant",
+        "description": "The roles editor's catalogue, labels in en and fr: pages (groups in the sidebar's order; a host page lists its views, which are the grants), features, actions per view (the server's AuthManager.ACTION_*), row filters (scopes, the doc / dct / kco keys under every list name, and this environment's columns flagged for row filters: one entry per field with its table, field and every list name reading it) rules (an empty list of pages / companies / row filters = everything; the actions list applies only when the feature actions-whitelist is granted, and is then literal, empty = no action; readonly refuses every action; no entry form granted = the Complete form) and save (the body of a create or an update).\n\nSame access as GET /api/auth/roles.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "pages": [ { "key": "navigation", "label": { "en": "Navigation", "fr": "Navigation" }, "entries": [ { "id": "invoices", "label": { "en": "E-Invoicing", "fr": "E-Invoicing" } } ] } ], "features": [ { "value": "settings", "label": { "en": "Settings access" } } ], "actions": [ { "view": "invoice", "actions": [ { "value": "invoice.create" } ] } ], "rowFilters": { "scopes": [], "keys": [], "keyNames": { "fedoc": "doc" }, "columns": [ { "id": "UH.UHAN8", "scope": "UH", "name": "customer", "names": [ "customer" ] } ] }, "rules": { "emptyPagesMeansAll": true } } } } }
           }
         }
       }
@@ -417,9 +430,9 @@
     "/api/init-database": {
       "post": {
         "tags": ["Auth"],
-        "security": [],
+        "x-permission": "settings (feature)",
         "summary": "Initialize authentication database",
-        "description": "Creates the authentication tables (users, roles, sessions) if they do not exist, and bootstraps a default admin user (admin/admin) if no users are found.\n\nThis endpoint is idempotent — calling it multiple times is safe. After initialization, the server reloads the auth configuration. Use this when setting up a new NomaUBL instance or after a database migration.\n\n**Access:** public, no token needed.",
+        "description": "Creates the authentication tables (users, roles, sessions) if they do not exist, and bootstraps a default admin user (admin/admin) if no users are found.\n\nThis endpoint is idempotent — calling it multiple times is safe. After initialization, the server reloads the auth configuration. Use this when setting up a new NomaUBL instance or after a database migration.\n\n**Access:** settings (feature).",
         "responses": {
           "200": {
             "description": "Success",
@@ -445,7 +458,7 @@
       "get": {
         "tags": ["Config"],
         "summary": "Get a template by name",
-        "description": "Returns a single template including all its properties. The template name is passed as a query parameter. Returns an error if the template does not exist.\n\n**Access:** any signed-in user.",
+        "description": "Returns a single template including all its properties.\n\nThe template name is passed as a query parameter. Returns an error if the template does not exist. Secrets (passwords, tokens, API keys, secrets, licence key) are returned as ******** ; a save that sends ******** back keeps the stored value.\n\n**Access:** any signed-in user.",
         "parameters": [
           { "name": "name", "in": "query", "schema": { "type": "string" }, "description": "Template name (e.g. global, e-invoicing, invoices)", "required": true }
         ],
@@ -456,11 +469,30 @@
           }
         }
       },
+      "patch": {
+        "tags": ["Config"],
+        "x-permission": "settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing)",
+        "summary": "Change some properties of a template",
+        "description": "Merge save: body {move: {from: to}, properties: {key: value}, remove: [key]}.\n\nOnly the keys given change; every other property stays as stored. A secret sent as ******** is left as stored. move (applied first, then remove, then properties): each target key takes the value stored at its source key, read before the save (so shifts and swaps work) — for a numbered list renumbered after a removal, so a secret sent masked at its new place keeps its own value (e.g. {\"instance.2.password\": \"instance.1.password\"}). The full save (PUT) takes the same move. Same rights as the full save (PUT).\n\n**Access:** settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing).",
+        "parameters": [
+          { "name": "name", "in": "query", "schema": { "type": "string" }, "description": "Template name", "required": true }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "move": { "instance.2.password": "instance.1.password" }, "properties": { "instance.1.name": "prod" }, "remove": ["instance.2.name", "instance.2.password"] } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" } } } } }
+          }
+        }
+      },
       "post": {
         "tags": ["Config"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing)",
         "summary": "Create a template",
-        "description": "Creates a new configuration template.\n\nThe template name must be unique. System template names (global, e-invoicing, e-directory) cannot be used for new templates. The template is persisted to config.json immediately.\n\n**Access:** settings (feature).",
+        "description": "Creates a new configuration template.\n\nThe template name must be unique. System template names (global, e-invoicing, e-directory) cannot be used for new templates; a name uses letters, digits, dot, dash and underscore (80 at most). The same checks as an update apply to the properties sent. The template is persisted to config.json immediately. copyFrom names the template the properties were read from: a secret sent as ******** is taken from it (else left out).\n\n**Access:** settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing).",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Template" } } }
@@ -474,9 +506,9 @@
       },
       "put": {
         "tags": ["Config"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing)",
         "summary": "Update a template",
-        "description": "Replaces all properties of an existing template with the provided values.\n\nThe template name is specified as a query parameter. If the template is e-invoicing, the server reloads PA API credentials after saving.\n\n**Access:** settings (feature).",
+        "description": "Replaces all properties of an existing template with the provided values (PATCH changes only the keys given).\n\nA secret sent as ******** keeps the stored value; with move {from: to}, the value stored at from (a list renumbered after a removal) instead of the one stored under the key itself. Checks, on the values the save changes only: regular expressions compile (idPattern, pdf.pageMatch, pdf.match, pdf.invoiceKey, pdf.tableStart / End / Skip, pdf.vatTableStart / End, the part after | of pdf.field.N); JSON values parse (processingRules, valueRules, a PDF template's template, an entry form's definition, view.* of the database connector, fetchAll.N.params); times are HH:mm (fetchAll.N.at, fetchQuietFrom / To); fetchAll.N.interval and folder.N.overlapHours are whole numbers; folder.N.pattern is a valid glob; endpoint.N.name, action.N.id and customAction.N.id are neither blank nor repeated; global.defaultPdfTemplate names an existing PDF template. A refused save answers success:false with error (every problem) and problems (one per line). Nothing else is checked: other values are read leniently at run time. The template name is specified as a query parameter. If the template is e-invoicing, the server reloads PA API credentials after saving.\n\n**Access:** settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing).",
         "parameters": [
           { "name": "name", "in": "query", "schema": { "type": "string" }, "description": "Template name to update", "required": true }
         ],
@@ -493,9 +525,9 @@
       },
       "delete": {
         "tags": ["Config"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing)",
         "summary": "Delete a template",
-        "description": "Permanently deletes a template from config.json.\n\nSystem templates (global, e-invoicing, e-directory) cannot be deleted and will return an error. Document templates can be deleted freely.\n\n**Access:** settings (feature).",
+        "description": "Permanently deletes a template from config.json.\n\nSystem templates (global, e-invoicing, e-directory) cannot be deleted and will return an error. Document templates can be deleted freely.\n\n**Access:** settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing).",
         "parameters": [
           { "name": "name", "in": "query", "schema": { "type": "string" }, "description": "Template name to delete", "required": true }
         ],
@@ -510,9 +542,9 @@
     "/api/config/template/copy": {
       "post": {
         "tags": ["Config"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing)",
         "summary": "Copy a template",
-        "description": "Duplicates an existing template under a new name.\n\nBoth the source (from) and destination (to) names are required. The destination name must not already exist. All properties from the source template are copied to the new template.\n\n**Access:** settings (feature).",
+        "description": "Duplicates an existing template under a new name.\n\nBoth the source (from) and destination (to) names are required. The destination name must not already exist. All properties from the source template are copied to the new template.\n\n**Access:** settings (feature), or the page writing that kind: documents / process (document), pdftemplates (and the default PDF template of global), notificationrules, scheduledjobs (digests, retries, checks; batch entries of global), watchfolders, actions (action bindings of e-invoicing).",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "from": "source_name", "to": "new_name" } } } }
@@ -823,7 +855,7 @@
         "tags": ["Scheduler"],
         "x-permission": "integration-run",
         "summary": "Run a scheduled job now",
-        "description": "Fires one background job immediately on the scheduler's executor, outside its cadence, ignoring the pause switch and the quiet window.\n\nThe run is recorded like a scheduled fire, so the Scheduled jobs page shows its outcome. job is the job id of the status payload: import, status, ereporting, received, notificationsRetention, fetchAll.<label>, digest.<name>, retry.<name>, statusCheck.<name>. A job already running is not started twice.\n\n**Access:** integration-run.",
+        "description": "Fires one background job immediately on the scheduler's executor, outside its cadence, ignoring the pause switch and the quiet window.\n\nThe run is recorded like a scheduled fire, so the Scheduled jobs page shows its outcome. job is the job id of the status payload: import, status, ereporting, received, notificationsRetention, fetchAll.<label>, digest.<name>, retry.<name>, statusCheck.<name>. A job already running is not started twice: the answer then names the run in progress. runId is the run's id (the id of its START row in GET /api/scheduler/runs; negative when runs are not recorded in the database, the run being then known until the server restarts): follow it with GET /api/scheduler/runs/{runId}.\n\n**Access:** integration-run.",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "job": "fetchAll.Nightly BIP" } } } }
@@ -831,7 +863,23 @@
         "responses": {
           "200": {
             "description": "Success",
-            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "job": "fetchAll.Nightly BIP" } } } }
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "job": "fetchAll.Nightly BIP", "runId": 4131 } } } }
+          }
+        }
+      }
+    },
+    "/api/scheduler/runs/{runId}": {
+      "get": {
+        "tags": ["Scheduler"],
+        "summary": "One run of a job, with its log",
+        "description": "The run started by POST /api/scheduler/run or by the scheduler: whether it is still running, how it ended (success, error, the one-line summary of its END row) and the lines it wrote — the same lines as the server log for that run, each with its time and, when the line is structured, its severity, module and submodule.\n\nA batch job's log also holds the lines of the documents it processed. While the run is in progress the lines come as they are written. They are kept in the environment's job-runs folder as long as the job runs are (global retentionJobRunsDays; at most 5000 lines per run), on the server that ran the job: asked elsewhere, or once purged, logs is empty. An unknown id answers success false with an error.\n\n**Access:** any signed-in user.",
+        "parameters": [
+          { "name": "runId", "in": "path", "schema": { "type": "integer" }, "description": "Run id, from POST /api/scheduler/run or GET /api/scheduler/runs", "required": true }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "id": 4131, "job": "fetchAll.Nightly BIP", "running": false, "success": true, "startedAt": "2026-11-30T21:05:01Z", "endedAt": "2026-11-30T21:05:09Z", "durationMs": 8120, "error": null, "summary": "Processed 3/3 document(s)", "logs": [ { "at": "2026-11-30T21:05:02Z", "severity": "INFO", "module": "SCHEDULER", "submodule": "BACKGROUND", "message": "[Nightly BIP] Processed 3/3 document(s) [run 4131]" } ] } } } }
           }
         }
       }
@@ -1665,9 +1713,9 @@
     "/api/fs/write": {
       "put": {
         "tags": ["Files"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the xsleditor / xmlviewer / ubldefaults page; this environment's folders only, xml / xsl / xslt / sch / json / txt / csv",
         "summary": "Write a text file",
-        "description": "Writes or overwrites a server-side text file with the supplied UTF-8 content.\n\nThe parent directory must exist. Supports %APP_HOME% and %PROCESS_HOME% placeholders. Use this for editing XSL templates, configuration files, or XML documents in place.\n\n**Access:** settings (feature).",
+        "description": "Writes or overwrites a server-side text file with the supplied UTF-8 content.\n\nThe parent directory must exist. Supports %APP_HOME% and %PROCESS_HOME% placeholders. Use this for editing XSL templates, configuration files, or XML documents in place.\n\n**Access:** settings (feature), or the xsleditor / xmlviewer / ubldefaults page; this environment's folders only, xml / xsl / xslt / sch / json / txt / csv.",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "path": "/data/config/template.xsl", "content": "<?xml version=..." } } } }
@@ -1683,9 +1731,9 @@
     "/api/fs/copy": {
       "post": {
         "tags": ["Files"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the xsleditor page; this environment's folders only",
         "summary": "Copy a file",
-        "description": "Copies a server-side file from source path to destination path.\n\nBoth paths support %APP_HOME% and %PROCESS_HOME% placeholders. The destination directory must exist. If the destination file already exists, it is overwritten.\n\n**Access:** settings (feature).",
+        "description": "Copies a server-side file from source path to destination path.\n\nBoth paths support %APP_HOME% and %PROCESS_HOME% placeholders. The destination directory must exist. If the destination file already exists, it is overwritten.\n\n**Access:** settings (feature), or the xsleditor page; this environment's folders only.",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "source": "/data/templates/original.xsl", "dest": "/data/templates/backup.xsl" } } } }
@@ -1701,9 +1749,9 @@
     "/api/upload": {
       "post": {
         "tags": ["Files"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the process / validate page",
         "summary": "Upload a file",
-        "description": "Uploads a file to the template's input directory (dirInput).\n\nThe file content is sent as the raw request body (not multipart). The template and filename are specified as query parameters. The dirInput path is resolved from the global template with placeholder substitution. Use this to upload XML files for processing via the /api/run endpoint.\n\n**Access:** settings (feature).",
+        "description": "Uploads a file to the template's input directory (dirInput).\n\nThe file content is sent as the raw request body (not multipart). The template and filename are specified as query parameters. The dirInput path is resolved from the global template with placeholder substitution. Use this to upload XML files for processing via the /api/run endpoint.\n\n**Access:** settings (feature), or the process / validate page.",
         "parameters": [
           { "name": "template", "in": "query", "schema": { "type": "string" }, "description": "Template name (determines target directory)", "required": true },
           { "name": "filename", "in": "query", "schema": { "type": "string" }, "description": "Target file name", "required": true }
@@ -2028,6 +2076,45 @@
         }
       }
     },
+    "/api/pdf-templates/fields": {
+      "get": {
+        "tags": ["PDF templates"],
+        "summary": "Fields a PDF block may show",
+        "description": "The invoice fields a block of a PDF template may show, as the renderer reads them: contexts (invoice, line, vatRow, allowance, charge, lineAllowance, lineCharge, itemProperty, classification; each with its parent and its path from the parent, for a repeat or an iterating table), fields (key, business term, label en / fr, group, context, path relative to the context, format for a field node: date | currency | number | '', kind, example) and slots (every block field of a section with the context it renders in: invoice; the free block's root option moves it).\n\nA text node's value may hold {BT-xx} or {path} tokens, resolved in the node's context and formatted with the template's date format and decimals; a token that finds nothing prints nothing.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "contexts": [ { "key": "line", "label": { "en": "Invoice line", "fr": "Ligne de facture" }, "parent": "invoice", "path": "cac:InvoiceLine|cac:CreditNoteLine" } ], "fields": [ { "key": "BT-72", "bt": "BT-72", "label": { "en": "Actual delivery date", "fr": "Date de livraison effective" }, "group": "delivery", "context": "invoice", "path": "cac:Delivery/cbc:ActualDeliveryDate", "format": "date", "kind": "date", "example": "2025-01-31" } ], "slots": [ { "section": "header", "field": "leftFooter", "label": "Left footer", "context": "invoice" } ] } } } }
+          }
+        }
+      }
+    },
+    "/api/pdf-templates/sample": {
+      "get": {
+        "tags": ["PDF templates"],
+        "summary": "Sample invoice of the PDF preview",
+        "description": "The UBL of the sample invoice the preview draws with useSample (application/xml), so an editor can show real values and pick a path before any invoice exists.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "the UBL text (application/xml)", "example": "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\">…</Invoice>" } } }
+          }
+        }
+      }
+    },
+    "/api/pdf-templates/blocks": {
+      "get": {
+        "tags": ["PDF templates"],
+        "summary": "Ready-made PDF blocks",
+        "description": "Blocks NomaUBL ships for a template's block fields: key, label and description en / fr, the context they are written for, and the block config (the same {root?, tree} a block section stores).\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "blocks": [ { "key": "paymentTerms", "label": { "en": "Payment terms", "fr": "Conditions de paiement" }, "context": "invoice", "config": { "tree": { "kind": "if", "xpath": "cac:PaymentTerms/cbc:Note", "child": { "kind": "text", "value": "{BT-20}" } } } } ] } } } }
+          }
+        }
+      }
+    },
     "/api/pdf-sections/catalog": {
       "get": {
         "tags": ["Config"],
@@ -2139,6 +2226,19 @@
           "200": {
             "description": "Success",
             "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "rows": [ { "activity": "SALES", "status": "10", "statusLabelFr": "Deposee", "statusLabelEn": "Deposited", "reason": "", "docType": "B2B", "count": 42, "amount": 125430.50 } ] } } } }
+          }
+        }
+      }
+    },
+    "/api/integrity/query-templates": {
+      "get": {
+        "tags": ["Reports"],
+        "summary": "Starting points of an integrity check",
+        "description": "The known JDE comparisons a check can start from (Settings › Integrity reports, Start from): key, label, values = the check.N.* fields to set (name, description, mode, keyColumns, sql, targetSql, compareColumns, tolerance, action…), pick = per connector field (connector, targetConnector) the word looked for in the database connector names — the first containing it, else the first connector; the caller picks.\n\nSchema prefixes and codes are the usual ones and meant to be edited.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "templates": [ { "key": "bip-jobs", "label": "BIP jobs not integrated (F986114 vs F564230)", "values": { "name": "missing-bip", "mode": "direct", "keyColumns": "BATCHID", "sql": "SELECT …", "action": "fetch-bip" }, "pick": { "connector": "jde" } } ] } } } }
           }
         }
       }
@@ -2349,6 +2449,19 @@
         }
       }
     },
+    "/api/entry-forms/catalog": {
+      "get": {
+        "tags": ["Invoices"],
+        "summary": "What an entry form can set",
+        "description": "The entry-form editor's catalogue, labels in en and fr: sections (fixed ones cannot be hidden, computed ones hold no input) and fields in the editor's order (section, kind, reference list, business term, takesDefault, takesRequired, startsFilled = a new invoice already has a value, defaultHint of a date default), the states shown / readonly / hidden, completeDefinition (the definition JSON a new form starts from) and defaultRuleSet.requiredBts (the business terms the default rule set requires: a required field a form hides, without a default nor a starting value, fails the validation at save).\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "sections": [ { "key": "document", "fixed": true } ], "fields": [ { "key": "header.issueDate", "section": "header", "kind": "date", "bt": "BT-2", "takesDefault": true, "takesRequired": true, "startsFilled": true } ], "states": [ "shown", "readonly", "hidden" ], "completeDefinition": "{…}", "defaultRuleSet": { "name": "fr-extended-ctc", "requiredBts": [ "BT-1" ] } } } } }
+          }
+        }
+      }
+    },
     "/api/entry-forms": {
       "get": {
         "tags": ["Invoices"],
@@ -2358,6 +2471,188 @@
           "200": {
             "description": "Success",
             "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "default": "simple", "forms": [ { "name": "simple", "labelEn": "Simple invoice", "labelFr": "Facture simple", "definition": "{…}" }, { "name": "complete", "complete": true, "labelEn": "Complete", "labelFr": "Complet" } ] } } } }
+          }
+        }
+      }
+    },
+    "/api/ui/invoice-form.js": {
+      "get": {
+        "tags": ["Invoices"],
+        "summary": "The invoice editor's logic as an ES module",
+        "description": "One self-contained ES module (text/javascript; no import, loadable from a blob URL; uses the browser's DOMParser), bundled at build from NomaUBL's own invoice editor: the form model and its empty values, UBL to form and form to UBL (the elements the form does not model put back), line amounts, VAT breakdown and totals, entry forms (defaults, required, shown / read-only / hidden), sellers, notes and VATEX mapping from ubl-defaults.xsl, the platform-protected statuses, the save checks.\n\nA client drawing its own window calls it, so it writes the UBL this instance writes. A contract: exports are added, never renamed or removed (GET /api/ui/invoice-form.json lists them with contractVersion). ETag = content hash.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "JavaScript (ES module), served as text/javascript", "example": "export const contractVersion = 1; export function parseUblXml(xml, doc, dct, kco) {…} export function buildUblXml(data) {…} …" } } }
+          }
+        }
+      }
+    },
+    "/api/ui/invoice-form.json": {
+      "get": {
+        "tags": ["Invoices"],
+        "summary": "Contract of the invoice-form module",
+        "description": "contractVersion, hash, size and export names of GET /api/ui/invoice-form.js.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "module": "invoice-form", "contractVersion": 1, "hash": "…", "exports": [ "buildUblXml", "parseUblXml", "computeTotals" ] } } } }
+          }
+        }
+      }
+    },
+    "/api/ui/pdf-to-xml.js": {
+      "get": {
+        "tags": ["Process"],
+        "summary": "The PDF to XML page's logic as an ES module",
+        "description": "Same mechanism as the invoice-form module, for the guided setup of a PDF-source document: rows and elements of the converted PDF, the anchor a clicked row gives, an invoice number parted from its type, the per-invoice summary, what a document's saved settings give the page (tableOf, keysOf, converterOf), what Save to document writes (documentPatch, jdePatch, newDocument) and the row clicks (linesTablePick, vatTablePick).\n\nGET /api/ui/pdf-to-xml.json lists the exports.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "JavaScript (ES module), served as text/javascript", "example": "export const contractVersion = 1; export function parsePdfRows(xml) {…} export function documentPatch(properties, o) {…} …" } } }
+          }
+        }
+      }
+    },
+    "/api/ui/pdf-to-xml.json": {
+      "get": {
+        "tags": ["Process"],
+        "summary": "Contract of the pdf-to-xml module",
+        "description": "contractVersion, hash, size and export names of GET /api/ui/pdf-to-xml.js.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "module": "pdf-to-xml", "contractVersion": 1, "hash": "…", "exports": [ "parsePdfRows", "documentPatch" ] } } } }
+          }
+        }
+      }
+    },
+    "/api/ui/document-editor.js": {
+      "get": {
+        "tags": ["Config"],
+        "summary": "The document editor's logic as an ES module",
+        "description": "Same mechanism as the invoice-form module, for a document template (its fields, steps and conditions are in the settings reference, GET /api/dev/developer, template <document>): the seven steps and one line per step saying what is set (stepSummaries; a step absent from the result is not shown), a sample's paths with a value for the element picker (extractXmlEntries), the invoice number's pattern suggested from a sample value and tried on one (suggestIdPattern, testIdPattern).\n\nGET /api/ui/document-editor.json lists the exports.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "JavaScript (ES module), served as text/javascript", "example": "export const contractVersion = 1; export function stepSummaries(properties) {…} export function extractXmlEntries(xml) {…} …" } } }
+          }
+        }
+      }
+    },
+    "/api/ui/document-editor.json": {
+      "get": {
+        "tags": ["Config"],
+        "summary": "Contract of the document-editor module",
+        "description": "contractVersion, hash, size and export names of GET /api/ui/document-editor.js.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "module": "document-editor", "contractVersion": 1, "hash": "…", "exports": [ "stepSummaries", "extractXmlEntries" ] } } } }
+          }
+        }
+      }
+    },
+    "/api/ui/xsl-editor.js": {
+      "get": {
+        "tags": ["Config"],
+        "summary": "The XSL editor's logic as an ES module",
+        "description": "Same mechanism as the invoice-form module, for a document's mapping stylesheet: the UBL variables (TAG_METADATA) and their groups, the slots holding a structure and their text ⇄ structure functions, a stylesheet read into what the page edits and written back with the rest untouched (parseMapping, serializeMapping; parseTagVars, applyTagVars for the plain map), what a rule set says of a variable (infoOf, visible, completeness, tagsOfBt), a sample's paths (extractXmlEntries), the AI mapping (readSample, buildPrompt, readAiAnswer, buildReview, addPdfFields) and labels(lang).\n\nThe module's head comment lists the routes the page calls. GET /api/ui/xsl-editor.json lists the exports.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "JavaScript (ES module), served as text/javascript", "example": "export const contractVersion = 1; export function parseMapping(xsl) {…} export function serializeMapping(xsl, model) {…} …" } } }
+          }
+        }
+      }
+    },
+    "/api/ui/xsl-editor.json": {
+      "get": {
+        "tags": ["Config"],
+        "summary": "Contract of the xsl-editor module",
+        "description": "contractVersion, hash, size and export names of GET /api/ui/xsl-editor.js.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "module": "xsl-editor", "contractVersion": 1, "hash": "…", "exports": [ "parseMapping", "serializeMapping", "labels" ] } } } }
+          }
+        }
+      }
+    },
+    "/api/ui/ubl-defaults.js": {
+      "get": {
+        "tags": ["Config"],
+        "summary": "The UBL defaults page's logic as an ES module",
+        "description": "Same mechanism as the invoice-form module, for ubl-defaults.xsl and a document's override block: the file read into the model the tabs edit and written back into the same text (parseXsl, serializeXsl; an older file is first brought up to date by the ensure* steps), the overrides of a document's stylesheet (parseDocOverrides, serializeDocFile), the notes (parseAllNotes, serializeNotes), the empty models and labels(lang).\n\nThe module's head comment lists the routes the page calls. GET /api/ui/ubl-defaults.json lists the exports.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "JavaScript (ES module), served as text/javascript", "example": "export const contractVersion = 1; export function parseXsl(xsl) {…} export function serializeXsl(xsl, data, reasonLists) {…} …" } } }
+          }
+        }
+      }
+    },
+    "/api/ui/ubl-defaults.json": {
+      "get": {
+        "tags": ["Config"],
+        "summary": "Contract of the ubl-defaults module",
+        "description": "contractVersion, hash, size and export names of GET /api/ui/ubl-defaults.js.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "module": "ubl-defaults", "contractVersion": 1, "hash": "…", "exports": [ "parseXsl", "serializeXsl", "labels" ] } } } }
+          }
+        }
+      }
+    },
+    "/api/ui/pdf-template.js": {
+      "get": {
+        "tags": ["PDF templates"],
+        "summary": "The PDF template builder's logic as an ES module",
+        "description": "Same mechanism as the invoice-form module, for a readable-PDF template: the block tree of a free-form section (parseConfig, stringifyConfig, newNode, addChild, removeAt, move, wrapWith, unwrap, transmuteKind, patchNode, nodeAt, parentOf, emptyConfig, KIND_LABELS), a section's fields grouped (splitLabel, groupByCategory) and labels(lang).\n\nThe sections come from GET /api/pdf-sections/catalog and the preview from POST /api/pdf-templates/preview: the module's head comment lists every route the builder calls. GET /api/ui/pdf-template.json lists the exports.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "JavaScript (ES module), served as text/javascript", "example": "export const contractVersion = 1; export function parseConfig(json) {…} export function stringifyConfig(cfg) {…} …" } } }
+          }
+        }
+      }
+    },
+    "/api/ui/pdf-template.json": {
+      "get": {
+        "tags": ["PDF templates"],
+        "summary": "Contract of the pdf-template module",
+        "description": "contractVersion, hash, size and export names of GET /api/ui/pdf-template.js.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "module": "pdf-template", "contractVersion": 1, "hash": "…", "exports": [ "parseConfig", "stringifyConfig", "labels" ] } } } }
+          }
+        }
+      }
+    },
+    "/api/ui/scheduled-jobs.js": {
+      "get": {
+        "tags": ["Scheduler"],
+        "summary": "The batch job editor's logic as an ES module",
+        "description": "Same mechanism as the invoice-form module, for a batch job (global fetchAll.N.*): its parameters read from the JSON text of fetchAll.N.params and written back as NomaUBL's editor writes them (parseFetchAllParams, serializeFetchAllParams, EMPTY_PARAMS = a new job).\n\nThe server refuses a job whose parameters do not name source. GET /api/ui/scheduled-jobs.json lists the exports.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "string", "description": "JavaScript (ES module), served as text/javascript", "example": "export const contractVersion = 1; export function serializeFetchAllParams(p) {…} …" } } }
+          }
+        }
+      }
+    },
+    "/api/ui/scheduled-jobs.json": {
+      "get": {
+        "tags": ["Scheduler"],
+        "summary": "Contract of the scheduled-jobs module",
+        "description": "contractVersion, hash, size and export names of GET /api/ui/scheduled-jobs.js.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "module": "scheduled-jobs", "contractVersion": 1, "hash": "…", "exports": [ "parseFetchAllParams", "serializeFetchAllParams" ] } } } }
           }
         }
       }
@@ -2688,9 +2983,9 @@
     "/api/versioning/upload": {
       "post": {
         "tags": ["Files"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the fileversions page",
         "summary": "Upload + version a file",
-        "description": "Auto-snapshots the previous live file (if any), then writes the uploaded bytes to the live path.\n\nBody is the raw file content; comment is taken from the {@code comment} query parameter.\n\n**Access:** settings (feature).",
+        "description": "Auto-snapshots the previous live file (if any), then writes the uploaded bytes to the live path.\n\nBody is the raw file content; comment is taken from the {@code comment} query parameter.\n\n**Access:** settings (feature), or the fileversions page.",
         "parameters": [
           { "name": "path", "in": "query", "schema": { "type": "string" }, "description": "Relative target path under the env directory", "required": true },
           { "name": "comment", "in": "query", "schema": { "type": "string" }, "description": "Optional version comment", "required": false }
@@ -2710,9 +3005,9 @@
     "/api/versioning/restore": {
       "post": {
         "tags": ["Files"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the fileversions page",
         "summary": "Restore a previous version",
-        "description": "Restores the snapshot identified by {@code versionId} to the live path, after auto-snapshotting whatever was live before the restore.\n\n**Access:** settings (feature).",
+        "description": "Restores the snapshot identified by {@code versionId} to the live path, after auto-snapshotting whatever was live before the restore.\n\n**Access:** settings (feature), or the fileversions page.",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "versionId": 42, "comment": "rolling back broken template" } } } }
@@ -2744,9 +3039,9 @@
     "/api/packaging/export": {
       "post": {
         "tags": ["Files"],
-        "x-permission": "any signed-in user",
+        "x-permission": "settings (feature), or the fileversions page",
         "summary": "Export selected files as a ZIP",
-        "description": "Streams a ZIP file containing the selected server-side paths (relative to the env directory). Path-traversal is rejected.\n\n**Access:** any signed-in user.",
+        "description": "Streams a ZIP file containing the selected server-side paths (relative to the env directory). Path-traversal is rejected.\n\n**Access:** settings (feature), or the fileversions page.",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "files": [ "config/config.json", "template/central/template.xsl" ] } } } }
@@ -2762,9 +3057,9 @@
     "/api/packaging/import": {
       "post": {
         "tags": ["Files"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the fileversions page",
         "summary": "Import a ZIP package",
-        "description": "Extracts a ZIP into the env directory, auto-snapshotting any pre-existing files before overwrite. Path-traversal is rejected. Body is the raw ZIP bytes.\n\n**Access:** settings (feature).",
+        "description": "Extracts a ZIP into the env directory, auto-snapshotting any pre-existing files before overwrite. Path-traversal is rejected. Body is the raw ZIP bytes.\n\n**Access:** settings (feature), or the fileversions page.",
         "parameters": [
           { "name": "comment", "in": "query", "schema": { "type": "string" }, "description": "Optional comment used for auto-snapshots before overwrite", "required": false }
         ],
@@ -2966,15 +3261,48 @@
       "get": {
         "tags": ["Notifications"],
         "summary": "List notifications inbox",
-        "description": "Returns the current user's notification inbox. Supports unread-only filter and a per-page cap (default 50, max 500).\n\n**Access:** any signed-in user.",
+        "description": "Returns the current user's notification inbox, newest first: their own rows and the broadcast rows (username *).\n\nWith sign-in on, reading or dismissing a broadcast is kept for the caller only. Optional filters; paging by before: a full page carries nextBefore, the before of the next page. Each item carries actions: the rule's action calls as data ({state: ok | failed | skipped | stopped, text}), besides the [Actions] lines of message. Acting user: an application signed in with a role that has the acting-user right may send the header X-Acting-User: a JWT signed HS256 with global.actingUserSecret, claims sub (a NomaUBL username, enabled) and exp (at most 600 s ahead); every /api/notifications route then works on that user's inbox. Nowhere else.\n\n**Access:** any signed-in user.",
         "parameters": [
           { "name": "unread", "in": "query", "schema": { "type": "boolean" }, "description": "If true, return only unread notifications", "required": false },
-          { "name": "limit", "in": "query", "schema": { "type": "integer" }, "description": "Max rows to return (1-500, default 50)", "required": false }
+          { "name": "limit", "in": "query", "schema": { "type": "integer" }, "description": "Max rows to return (1-500, default 50)", "required": false },
+          { "name": "before", "in": "query", "schema": { "type": "integer" }, "description": "Only notifications with a lower id (next page: nextBefore)", "required": false },
+          { "name": "status", "in": "query", "schema": { "type": "string" }, "description": "Status code of the notification", "required": false },
+          { "name": "rule", "in": "query", "schema": { "type": "string" }, "description": "Rule name", "required": false },
+          { "name": "doc", "in": "query", "schema": { "type": "integer" }, "description": "Invoice number", "required": false },
+          { "name": "dct", "in": "query", "schema": { "type": "string" }, "description": "Document type", "required": false },
+          { "name": "kco", "in": "query", "schema": { "type": "string" }, "description": "Company", "required": false },
+          { "name": "since", "in": "query", "schema": { "type": "string" }, "description": "Created on or after this date (yyyy-MM-dd)", "required": false }
         ],
         "responses": {
           "200": {
             "description": "Success",
-            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "items": [] } } } }
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "items": [ { "ntukid": 812, "rule": "invoice-refused", "subject": "Refusée", "message": "…\n[Actions]\nOK    · jde-ais/update · HTTP 200", "actions": [ { "state": "ok", "text": "jde-ais/update · HTTP 200" } ], "doc": 1028, "dct": "RI", "kco": "00030", "status": "210", "read": false, "created": "2026-11-30T09:12:00" } ], "nextBefore": 812 } } } }
+          }
+        }
+      }
+    },
+    "/api/notification-rules": {
+      "get": {
+        "tags": ["Notifications"],
+        "summary": "Notification rules and their state",
+        "description": "Every notification rule: description, enabled, triggers, channels, recipient, number of action calls, and its state as the server fired it (lastFired, timesFired, lastError, lastErrorAt; tests not counted).\n\nRule CRUD goes through /api/config/template (type notification-rule).\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "rules": [ { "name": "invoice-refused", "enabled": true, "triggerStatus": ["210"], "channels": ["portal", "email"], "recipientType": "role", "recipientValue": "accounting", "actions": 1, "lastFired": "2026-11-30T09:12:00", "timesFired": 42, "lastError": null, "lastErrorAt": null } ] } } } }
+          }
+        }
+      }
+    },
+    "/api/notification-rules/placeholders": {
+      "get": {
+        "tags": ["Notifications"],
+        "summary": "What a rule's subject, body or action parameter may name",
+        "description": "Each {name} with its English and French label: the status fields (group status) and every column of the invoice list (group invoice).\n\nIn the action calls after call N, {call.N.<field>} names a field of its answer. Roles a rule may name: GET /api/auth/roles; users: GET /api/auth/users.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "placeholders": [ { "name": "doc", "labelEn": "Document number", "labelFr": "Numéro du document", "group": "status" }, { "name": "customerName", "labelEn": "Customer", "labelFr": "Client", "group": "invoice" } ] } } } }
           }
         }
       }
@@ -3043,15 +3371,15 @@
     "/api/notification-rules/{name}/test": {
       "post": {
         "tags": ["Notifications"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the notificationrules page",
         "summary": "Synchronously fire a notification rule",
-        "description": "Fires the rule's channels (portal + email + action) once with synthetic invoice data, so the user can verify the wiring without waiting for a real status change.\n\nReturns a summary string describing what fired.\n\n**Access:** settings (feature).",
+        "description": "Fires the rule's channels (portal + email + action) once with synthetic invoice data, so the user can verify the wiring without waiting for a real status change.\n\nReturns a summary string describing what fired. With dryRun: true nothing is sent and no action runs: the answer says whether the rule matches the invoice (status: the one given, else the invoice's, else the rule's first trigger; why when it does not), the recipients per channel, the subject, email subject and body rendered, and each action call with its parameters rendered ({call.N.…} left as written). Needs the Notification rules page or Settings.\n\n**Access:** settings (feature), or the notificationrules page.",
         "parameters": [
           { "name": "name", "in": "path", "schema": { "type": "string" }, "description": "Notification-rule template name", "required": true }
         ],
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "type": "object", "example": { "doc": 12345, "dct": "RI", "kco": "00070", "status": "9904", "message": "test" } } } }
+          "content": { "application/json": { "schema": { "type": "object", "example": { "doc": 12345, "dct": "RI", "kco": "00070", "status": "9904", "message": "test", "dryRun": true } } } }
         },
         "responses": {
           "200": {
@@ -3313,12 +3641,16 @@
     "/api/daily-digest/{name}/test": {
       "post": {
         "tags": ["System"],
-        "x-permission": "settings (feature)",
+        "x-permission": "settings (feature), or the scheduledjobs page",
         "summary": "Fire a daily digest on demand",
-        "description": "Runs the named daily-digest resource immediately and returns the one-line summary the scheduler would log — useful for verifying the SMTP route and recipient list without waiting for the scheduled hour.\n\nDigest CRUD goes through the standard /api/config/template endpoints; this endpoint only exposes the test trigger.\n\n**Access:** settings (feature).",
+        "description": "Runs the named daily-digest resource immediately and returns the one-line summary the scheduler would log — useful for verifying the SMTP route and recipient list without waiting for the scheduled hour.\n\nDigest CRUD goes through the standard /api/config/template endpoints; this endpoint only exposes the test trigger. Body {dryRun: true}: built as a run, not sent — the answer gives to, subject, body and the attachment (name, bytes), or wouldSend false with the reason in summary. Needs the Scheduled jobs page or Settings.\n\n**Access:** settings (feature), or the scheduledjobs page.",
         "parameters": [
           { "name": "name", "in": "path", "schema": { "type": "string" }, "description": "daily-digest template name", "required": true }
         ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "dryRun": true } } } }
+        },
         "responses": {
           "200": {
             "description": "Success",
@@ -3634,6 +3966,22 @@
         }
       }
     },
+    "/api/reference/{name}": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Reference documentation",
+        "description": "The data of the reference pages, as the application's own pages use it: statuses (the lifecycle statuses with phase, actors, conditions and expected actions; phases), reasons (reason codes, their categories and the statuses they apply to), ubl-fields (the UBL field matrix: BT, path, labels, cardinality, profile, section; sections) and business-rules (the French business rules, their families, the guidance topics and the date they were checked).\n\nTexts in English and French; colours are CSS values with a fallback.\n\n**Access:** any signed-in user.",
+        "parameters": [
+          { "name": "name", "in": "path", "schema": { "type": "string" }, "description": "statuses, reasons, ubl-fields or business-rules", "required": true }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "reasons": [ { "code": "NON_TRANSMISE", "category": "refusal", "statuses": [200], "label": { "fr": "Destinataire non connecté", "en": "Recipient not connected" }, "desc": { "fr": "…", "en": "…" } } ], "categories": { "refusal": { "label": { "en": "Refusal B2B", "fr": "Refus B2B" } } }, "statuses": { "200": { "fr": "Déposée", "en": "Deposited" } } } } } }
+          }
+        }
+      }
+    },
     "/api/rulesets/{id}": {
       "get": {
         "tags": ["System"],
@@ -3655,7 +4003,7 @@
         "tags": ["System"],
         "x-permission": "any signed-in user",
         "summary": "Check a mapping against a rule set",
-        "description": "Body {file, ruleSet, tagVars, sampleXml, template}.\n\nLists the required fields of the set the mapping leaves blank (no source, not filled by the UBL defaults), then, when a sample is given, transforms it with the template as edited (the tag values of the body replace the file's, in a temporary copy next to it) and validates the UBL with the standard packs plus the template's custom ones. Each finding carries the BT read from its rule id or message.\n\n**Access:** any signed-in user.",
+        "description": "Body {file, ruleSet, tagVars, sampleXml, template}.\n\nLists the required fields of the set the mapping leaves blank (no source, not filled by the UBL defaults), then, when a sample is given, transforms it with the template as edited (the tag values of the body replace the file's, in a temporary copy next to it) and validates the UBL with the standard packs plus the template's custom ones. Each finding carries the BT read from its rule id or message. With \"returnUbl\": true, an answer whose transform succeeded also carries \"ubl\": the UBL the sample gave.\n\n**Access:** any signed-in user.",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "file": "/app/nomaubl/demo/ubl/invoice.xsl", "ruleSet": "en16931", "tagVars": { "TAG_DOCUMENT_ID": "Invoice_Number_ID27" }, "sampleXml": "<Report>…</Report>", "template": "invoices" } } } }
@@ -3875,18 +4223,26 @@
         "properties": {
           "name": { "type": "string", "description": "Unique role identifier" },
           "description": { "type": "string", "description": "Human-readable description of the role's purpose" },
-          "pages": { "type": "string", "description": "Comma-separated list of allowed page identifiers, or '*' for all pages" },
-          "companies": { "type": "string", "description": "Comma-separated list of allowed company codes (UHKCO), or '*' for all" },
-          "settings": { "type": "string", "description": "Whether this role can access configuration management ('true' or 'false')" }
+          "pages": { "type": "array", "description": "Page and view ids granted (strings, from GET /api/auth/roles/catalog); empty = every page" },
+          "companies": { "type": "array", "description": "Company codes granted (strings); empty = every company" },
+          "features": { "type": "array", "description": "Feature values (settings, readonly, mcp, acting-user) and actions-whitelist when the actions below are restricted" },
+          "rowFilters": { "type": "array", "description": "Row filters, one string per value: column=value; empty = every row" },
+          "actions": { "type": "array", "description": "Action values allowed. Applied only when features holds actions-whitelist (then literal: empty = no action); without it every action is allowed" },
+          "entryForms": { "type": "array", "description": "Entry-form names granted (complete = the built-in form); empty = the Complete form only" },
+          "entryFormDefault": { "type": "string", "description": "The granted form a new invoice opens on, or blank" }
         }
       },
       "UpdateRoleRequest": {
         "type": "object",
         "properties": {
           "description": { "type": "string", "description": "Human-readable description of the role's purpose" },
-          "pages": { "type": "string", "description": "Comma-separated list of allowed page identifiers, or '*' for all pages" },
-          "companies": { "type": "string", "description": "Comma-separated list of allowed company codes (UHKCO), or '*' for all" },
-          "settings": { "type": "string", "description": "Whether this role can access configuration management ('true' or 'false')" }
+          "pages": { "type": "array", "description": "Page and view ids granted (strings, from GET /api/auth/roles/catalog); empty = every page" },
+          "companies": { "type": "array", "description": "Company codes granted (strings); empty = every company" },
+          "features": { "type": "array", "description": "Feature values (settings, readonly, mcp, acting-user) and actions-whitelist when the actions below are restricted" },
+          "rowFilters": { "type": "array", "description": "Row filters, one string per value: column=value; empty = every row" },
+          "actions": { "type": "array", "description": "Action values allowed. Applied only when features holds actions-whitelist (then literal: empty = no action); without it every action is allowed" },
+          "entryForms": { "type": "array", "description": "Entry-form names granted (complete = the built-in form); empty = the Complete form only" },
+          "entryFormDefault": { "type": "string", "description": "The granted form a new invoice opens on, or blank" }
         }
       },
       "Template": {

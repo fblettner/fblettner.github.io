@@ -290,6 +290,14 @@ Lignes de base conservées par table par la tâche quotidienne **Purge de réten
 
 Avant de saisir une valeur, le bouton **Compter seulement** de la tâche Purge de rétention (ou `java -jar nomaubl.jar -purge <configFile> --dry-run`) indique ce que chaque table perdrait avec les valeurs enregistrées.
 
+### Several servers \{#several-servers\}
+
+| Champ | Description |
+|---|---|
+| **Run the jobs on one server only** | `N` *(défaut)* / `Y`. Pour des serveurs qui partagent cette base : les traitements planifiés et les lignes de commande de relève (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting`, `-fetch-all`) s'exécutent sur un seul d'entre eux ; les autres attendent, et l'un d'eux prend le relais en moins de deux minutes si ce serveur s'arrête, à partir du point atteint — les points d'avancement ne reculent jamais. La même ligne cron peut donc figurer sur chaque serveur. Avant de repasser à `N`, désactiver les traitements sur les autres serveurs. |
+
+Avec `Y`, la page [Tâches planifiées](../../sync/scheduled-jobs/overview.md#several-servers) indique le serveur qui exécute les traitements, un lot peut toujours s'exécuter sur chaque serveur, et une ligne de commande accepte `--every-server` pour s'exécuter malgré tout — voir [Ligne de commande](../../management/command-line.md#every-server). L'administration du hub déplace les traitements vers un autre serveur, et sa synchronisation recopie alors le choix des traitements exécutés et leur fréquence — voir [Hub](../../installation/hub.md#one-server).
+
 ### BIP print queue
 
 | Champ | Description |
@@ -327,8 +335,9 @@ Sous le champ, une ligne indique ce que donne la clé **enregistrée** — *Save
 |---|---|
 | **Enable Authentication** | `Y` / `N` — active la connexion utilisateur par mot de passe. À `N`, NomaUBL s'exécute sans contrôle d'authentification préalable (typiquement en environnement de développement ou en installation interne derrière un VPN d'entreprise). |
 | **Auth Mode** | `internal` / `oidc` / `both` — pilote l'écran de connexion. `internal` *(défaut)* conserve le formulaire local nom d'utilisateur + mot de passe. `oidc` bascule sur un bouton de connexion unique (SSO). `both` affiche le bouton SSO au-dessus du formulaire local, ce qui laisse une porte de secours pour un administrateur disposant d'un compte en base si le fournisseur d'identité est indisponible. À coupler avec le [template OIDC](./oidc.md) pour configurer le SSO côté NomaUBL. |
-| **Public address** | Adresse à laquelle les utilisateurs joignent cette instance (`https://nomaubl.example.com`) : les liens de réinitialisation de mot de passe et la [connexion depuis Claude](../../application/claude-mcp.md#connect) s'appuient dessus. Vide = l'adresse de la requête. À renseigner derrière un proxy inverse. |
+| **Public address** | Adresse à laquelle les utilisateurs joignent cette instance (`https://nomaubl.example.com`) : les liens de réinitialisation de mot de passe et la [connexion depuis Claude](../../application/claude-mcp.md#connect) s'appuient dessus. Vide = l'adresse de la requête. À renseigner derrière un proxy inverse. Derrière le [hub](../../installation/hub.md), le laisser vide suffit : les liens reprennent le chemin de l'environnement ; une adresse saisie doit l'inclure (`https://serveur/prod`). |
 | **Session Timeout (minutes)** | Durée de validité d'une session utilisateur authentifiée, exprimée en minutes. Valeur par défaut `480` (8 heures). |
+| **Acting user secret** | Secret partagé avec une autre application autorisée à agir pour un utilisateur — un rôle doté du droit **Agir pour un utilisateur**. Vide = désactivé. |
 
 :::info[Réinitialisation de mot de passe en self-service]
 Quand **Auth Mode = `internal`** (ou `both`), l'écran de connexion affiche un lien *Mot de passe oublié ?*. L'utilisateur saisit son identifiant et son e-mail ; en cas de correspondance avec un compte actif, un lien à usage unique valable 60 minutes est envoyé à l'e-mail enregistré. Le lien ouvre une page dédiée pour choisir un nouveau mot de passe.

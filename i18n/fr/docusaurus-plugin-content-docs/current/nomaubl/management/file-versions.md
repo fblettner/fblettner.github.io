@@ -319,6 +319,14 @@ Des messages en ligne s'affichent en haut du panneau principal et disparaissent 
 
 ---
 
+## Accès
+
+La page s'accorde avec la page **Versions fichiers** des [rôles](../configuration/security/roles.md). Déposer une nouvelle version (depuis la barre d'outils ou par **Enregistrer** dans l'éditeur), restaurer une version, exporter ou importer un package demandent cette page ou la fonctionnalité *Accès aux paramètres* ; le serveur le contrôle (voir [Droits contrôlés par le serveur](../configuration/security/roles.md#server-checks)).
+
+Le dépôt, la restauration et l'import de package ne portent que sur les fichiers des dossiers `config`, `template`, `ubl` et `xslt` de l'environnement. Les fichiers cachés, comme la clé maître, ne sont jamais exportés ; à l'import, une entrée de package hors de ces dossiers, ou cachée, est ignorée.
+
+---
+
 ## Conseils & bonnes pratiques
 
 - **Utiliser l'éditeur pour les ajustements ponctuels**, le téléversement pour les remplacements en masse. L'éditeur enregistre une nouvelle version avec un commentaire `Edited in browser` clairement repérable dans l'historique.

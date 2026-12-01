@@ -30130,7 +30130,7 @@ Cette section déroule chaque étape, d'un serveur Linux vierge jusqu'à un envi
 | **Un répertoire d'*environnement*** | L'état par instance sur disque — `config/`, `input/`, `process/`, `ubl/`, `single/`, `template/`, `xslt/`, `.versions/`. Créé par `<script> install <targetDir>` (qui appelle `-install` sur le JAR). |
 | **Ressources partagées** | Un niveau au-dessus de l'environnement — `fonts/` (génération PDF) et `images/` (ressources projet). Créées à l'installation. |
 
-Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod`) côte à côte, chacun avec son propre port et son propre fichier PID.
+Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod`) côte à côte, chacun avec son propre port et son propre fichier PID — ou derrière une seule adresse avec le [hub](./hub.md), qui sert chaque environnement sous son propre chemin (`/prod/`, `/test/`) et les administre depuis un seul écran.
 
 ---
 
@@ -30148,6 +30148,7 @@ Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod
 | **3** | [Configurer](./configure.md) — démarrer le service, se connecter, configurer les connecteurs et les paramètres système depuis l'interface. |
 | **4** | [Service et systemd](./service-and-systemd.md) — cycle de vie du script, unité systemd optionnelle (Linux) / service Windows (Windows), reverse proxy nginx optionnel. |
 | **5** | [Mise à niveau](./upgrade.md) — quand une nouvelle version sort, déposer le nouveau JAR et lancer `<script> upgrade <env>`. |
+| *Facultatif* | [Hub](./hub.md) — plusieurs environnements derrière une seule adresse, administrés depuis un seul écran, sur un ou plusieurs serveurs. |
 
 ---
 
@@ -30607,6 +30608,8 @@ REM   [uat]   running  (PID 12346)
 REM   [prod]  running  (PID 12347)
 ```
 
+Sous Linux / macOS, le [hub](./hub.md) regroupe ces environnements derrière une seule adresse (`/demo/`, `/uat/`, `/prod/`) ; son écran d'administration les crée, les démarre, les met à jour et affiche leurs journaux.
+
 ---
 
 ## Relancer l'installation
@@ -31060,7 +31063,7 @@ server {
 |---|---|
 | **`client_max_body_size 64M`** | Les charges de factures UBL et les uploads de gros spools XML en ont besoin. La valeur par défaut de 1M est très en deçà. |
 | **`proxy_read_timeout 300s`** | Les opérations batch longues (gros `-fetch-all`, grosses transformations UBL) ont besoin d'un timeout de lecture étendu. |
-| **En-têtes `X-Forwarded-*`** | NomaUBL les lit pour la piste d'audit — il journalise l'IP cliente réelle au lieu de la loopback du proxy. |
+| **En-têtes `X-Forwarded-*`** | NomaUBL enregistre l'adresse de l'appelant, pas celle du proxy. Pour une requête venue de la machine ou d'un réseau privé (proxy local, hub), l'adresse est lue dans la première entrée de `X-Forwarded-For`, à défaut dans `X-Real-IP` ; pour une requête arrivée directement d'Internet, l'adresse de connexion est conservée et ces en-têtes sont ignorés, car un appelant pourrait les falsifier. |
 
 Obtenir le certificat depuis Let's Encrypt :
 
@@ -31095,6 +31098,21 @@ server {
 ```
 
 Pour TLS par environnement (chaque environnement sur son propre nom d'hôte), dupliquer le bloc `server {}` par environnement — ce pattern est plus propre.
+
+### Le hub derrière un proxy inverse \{#hub\}
+
+Avec le [hub](./hub.md), les chemins sont servis par le hub lui-même : le proxy transmet tout au port du hub, sans réécriture.
+
+```nginx
+    location / {
+        proxy_pass http://127.0.0.1:9000;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+```
+
+Le hub transmet l'adresse et le protocole à chaque environnement : les liens qu'un environnement envoie (réinitialisation de mot de passe, connexion depuis Claude) portent ainsi `https://` et le chemin de l'environnement. Le hub s'ajoute à la chaîne `X-Forwarded-For` au lieu de la remplacer : l'adresse du client transmise par le proxy extérieur est celle que chaque environnement enregistre, dans le [tableau de bord technique](../application/tech-dashboard.md) notamment.
 
 ### Traefik / Caddy / Apache
 
@@ -31133,6 +31151,204 @@ Pour tout le reste (multi-environnement, exposé en production), les deux couche
 - [Mise à niveau](./upgrade.md) — à la sortie d'une nouvelle version, déposer le nouveau JAR et lancer `<wrapper> upgrade <env>`.
 - [Supervision → Vue d'ensemble](../monitoring/overview.md) — quoi surveiller une fois en service.
 - [Gestion → Ligne de commande](../management/command-line.md) — chaque mode CLI en détail.
+
+---
+
+## NomaUBL — Hub — plusieurs environnements derrière une seule adresse
+Source: https://docs.nomana-it.fr/fr/nomaubl/installation/hub/
+
+Hub NomaUBL : nomaubl.sh hub présente un choix d'environnement et sert chaque environnement sous son propre chemin (/prod/, /test/), avec un écran d'administration pour créer, démarrer, arrêter, redémarrer et mettre à jour les environnements, régler leur démarrage, lire leur journal, administrer les hubs d'autres serveurs et recopier les paramètres d'un environnement principal sur le même environnement de chaque serveur.
+
+Le **hub** regroupe plusieurs environnements NomaUBL derrière une adresse unique. Démarré par `nomaubl.sh hub start`, il présente à sa racine un **choix d'environnement** et sert chaque environnement sous son propre chemin — `https://serveur/prod/`, `https://serveur/test/`. Chaque environnement reste un processus Java distinct, avec ses utilisateurs, sa licence, sa clé maîtresse et son journal, quel que soit le système source traité (JD Edwards, SAP, NetSuite ou un ERP spécifique).
+
+L'écran **Administration** du hub crée, démarre, arrête, redémarre et met à jour les environnements, règle leur démarrage et affiche leurs journaux. Quand NomaUBL est installé sur plusieurs serveurs, il administre aussi les hubs des autres serveurs et recopie les paramètres d'un environnement sur le même environnement de chacun d'eux.
+
+Le hub est facultatif : un environnement démarré par `nomaubl.sh start <env>` fonctionne toujours comme décrit dans [Supervision du service](./service-and-systemd.md). Le hub se pilote avec `nomaubl.sh` (`nomaubl.cmd` sous Windows, mêmes sous-commandes).
+
+---
+
+## Vue d'ensemble
+
+---
+
+## Fonctionnement \{#how-it-works\}
+
+| Sujet | Comportement |
+|---|---|
+| **Environnements** | Chaque dossier du dossier des environnements (`ENV_HOME` de [`nomaubl.conf`](../management/command-line.md#nomaubl-conf), par défaut le dossier du script) qui contient `config/config.json`. Un environnement installé par `nomaubl.sh install` apparaît au même titre qu'un environnement créé depuis l'administration ; il se démarre à la main tant que **Le démarrer avec le hub** n'est pas coché dans ses [réglages de démarrage](#start-settings). |
+| **Adresse** | Le hub écoute sur son propre port ; chaque environnement s'ouvre sous `/<environnement>/`. Une requête sur `/<environnement>` est redirigée vers `/<environnement>/`. |
+| **Port interne** | Sans [port propre](#start-settings), un environnement démarré par le hub reçoit à chaque démarrage un port libre, à partir de `18101`, accessible depuis le serveur seulement : on y accède par le hub. Ce port est noté dans son fichier PID `nomaubl-<environnement>.pid`. |
+| **Journal** | Chaque environnement écrit `nomaubl-<environnement>.log` dans le dossier des environnements, comme avec `nomaubl.sh start` ; le hub écrit `nomaubl-hub.log`. |
+| **Liens envoyés par un environnement** | Les liens de réinitialisation de mot de passe et la [connexion depuis Claude](../application/claude-mcp.md#connect) reprennent le chemin de l'environnement, sans aucun réglage. |
+| **Promotion** | Une [cible de promotion](../management/promotion.md#targets) servie par un hub se désigne par l'adresse de l'environnement : `https://serveur/<environnement>`. |
+| **Noms** | Lettres minuscules, chiffres, `-` et `_`, 40 caractères au plus, en commençant par une lettre ou un chiffre ; `hub`, `api`, `static` et `assets` sont réservés. |
+
+Le hub répond en HTTP simple. Pour le HTTPS, un proxy inverse se place devant le port du hub, comme pour un environnement seul — voir [Supervision du service → Reverse proxy](./service-and-systemd.md#hub).
+
+---
+
+## Commandes \{#commands\}
+
+| Commande | Effet |
+|---|---|
+| `nomaubl.sh hub start [port]` | Démarre le hub en arrière-plan. Port : celui indiqué, sinon celui du dernier démarrage, sinon `DEFAULT_PORT` (`8090`). Les environnements réglés pour démarrer avec le hub démarrent avec lui. |
+| `nomaubl.sh hub stop` | Arrête le hub et les environnements qu'il a démarrés. |
+| `nomaubl.sh hub restart [port]` | Arrête puis redémarre — après l'installation d'une nouvelle version. |
+| `nomaubl.sh hub status` | Démarré ou non, PID et port. |
+| `nomaubl.sh hub token` | Affiche un nouveau jeton d'administration pour l'écran Administration. |
+| `nomaubl.sh hub log` | Suit le journal du hub (`tail -f nomaubl-hub.log`). |
+
+```bash title="Linux / macOS"
+./nomaubl.sh hub start 9000
+./nomaubl.sh hub token        # affiche nmh_… — à conserver, il n'est affiché qu'une fois
+./nomaubl.sh hub status
+```
+
+Le hub ne reprend jamais la main sur un environnement démarré par `nomaubl.sh start` : l'administration l'affiche **Hors du hub** tant qu'il n'est pas arrêté par `nomaubl.sh stop <env>`.
+
+---
+
+## Choix d'environnement \{#picker\}
+
+L'adresse du hub ouvre **Choisissez un environnement** : une carte par environnement, avec son nom d'affichage et sa couleur (champs **Environment** et **Theme colour** de [Paramètres › Global](../configuration/system/global.md)) et son chemin. Un environnement arrêté apparaît grisé, avec la mention **Arrêté**. Un clic ouvre la page de connexion de l'environnement.
+
+Dans un environnement servi par le hub, **Changer d'environnement** ramène au choix d'environnement : icône en grille de la barre supérieure, et lien sous le formulaire de connexion.
+
+Les connexions et les préférences sont conservées **par environnement** dans le navigateur : se connecter à `prod` ne connecte pas à `test`, et les deux restent ouverts côte à côte dans deux onglets, chacun avec sa session, l'historique de l'assistant et ses préférences.
+
+---
+
+## Administration \{#administration\}
+
+Le lien **Administration** sous le choix d'environnement demande un **Jeton d'administration**, produit par `nomaubl.sh hub token`. Le serveur ne conserve que l'empreinte d'un jeton ; chaque appel de la commande ajoute un nouveau jeton. Tant qu'aucun jeton n'existe, l'administration refuse tout appel. Le jeton est conservé pour l'onglet du navigateur ; **Se déconnecter** l'efface.
+
+La page présente à gauche les environnements, regroupés par serveur, et à droite le journal de celui qui est sélectionné. La barre supérieure propose **Serveurs**, **Nouvel environnement**, **Retour aux environnements** et **Se déconnecter**.
+
+Chaque carte d'environnement affiche :
+
+| Élément | Contenu |
+|---|---|
+| **Nom et chemin** | Nom d'affichage, `/<environnement>/`, puis son adresse propre s'il a un port propre (lien cliquable tant qu'il est démarré) ou son port interne, puis sa mémoire et *démarré à la main* s'il ne démarre pas avec le hub. |
+| **État** | **Démarré**, **Arrêté**, ou **Hors du hub** pour un environnement démarré par `nomaubl.sh start` (*Démarré par nomaubl.sh start : arrêtez-le ainsi pour le gérer ici.*). |
+| **Traitements** | Avec les [traitements sur un seul serveur](#one-server) : **Exécute les traitements**, ou *Traitements sur …* suivi du serveur qui les exécute, avec **Exécuter les traitements ici**. |
+| **Principal** | **Principal** et **Synchroniser** sur l'[environnement principal](#sync) ; sur les autres, la mention *Paramètres reçus de …*, avec le serveur principal et la date. |
+| **Boutons** | **Ouvrir** (démarré), **Redémarrer** et **Arrêter** (démarré) ou **Démarrer** (arrêté), **Mettre à jour**, **Réglages**. |
+
+Un clic ailleurs sur la carte sélectionne l'environnement et affiche son journal. **Ouvrir** ouvre l'environnement démarré dans un nouvel onglet, par ce hub ou par le hub de son serveur.
+
+### Créer un environnement \{#create\}
+
+**Nouvel environnement** ouvre la fenêtre de création :
+
+| Champ | Description |
+|---|---|
+| **Serveur** | Présent quand d'[autres serveurs](#servers) sont administrés : serveur sur lequel l'environnement est créé. |
+| **Nom (son chemin : /nom/)** | Nom de l'environnement et de son dossier, par exemple `prod`. |
+| **Base de données** | PostgreSQL ou Oracle. |
+| **Adresse JDBC** | Adresse de la base NomaUBL. Vide : à renseigner plus tard dans [Paramètres › Base NomaUBL](../configuration/database-connectors/nomaubl.md). |
+| **Utilisateur**, **Mot de passe**, **Schéma** | Compte et schéma de la base (`public` par défaut pour PostgreSQL). |
+| **Clé de licence (facultative)** | Licence de l'environnement. |
+| **Mémoire** | Mémoire Java, par exemple `2g`, `512m` ; vide : valeur par défaut de la JVM. |
+| **Son propre port** | Vide : accès par le hub seulement. Voir [Réglages de démarrage](#start-settings). |
+| **Le démarrer une fois créé** / **Le démarrer avec le hub** | Cochées par défaut. |
+
+**Créer** installe l'environnement (comme `nomaubl.sh install`), écrit sa connexion à la base et sa licence — le mot de passe chiffré avec la clé maîtresse propre à l'environnement —, prépare sa base (tables, rôles par défaut, premier compte `admin`) puis le démarre. Les étapes s'affichent dans la fenêtre ; la préparation peut prendre quelques minutes. La première connexion se fait avec `admin` / `admin`, et un nouveau mot de passe est alors demandé. Sans adresse JDBC, la base n'est pas préparée : renseigner la connexion dans les Paramètres, puis lancer [Initialize](../configuration/database-connectors/nomaubl.md#initialize).
+
+### Démarrer, arrêter, redémarrer, mettre à jour \{#upgrade\}
+
+**Démarrer**, **Arrêter** et **Redémarrer** agissent immédiatement ; une ligne au-dessus de la liste donne le résultat.
+
+**Mettre à jour** demande une confirmation : *l'environnement est arrêté, mis à jour vers la version installée sur son serveur (sauvegarde, base, paramètres, fichiers), puis redémarré s'il était démarré ; ses utilisateurs sont déconnectés pendant ce temps.* La mise à jour est celle de [`nomaubl.sh upgrade <env>`](./upgrade.md) ; son rapport remplace le journal à droite (**Voir le journal** y revient). Un échec est signalé avec le dossier de sauvegarde, `<environnement>/backup/`. Un environnement démarré par `nomaubl.sh start` se met à jour par `nomaubl.sh upgrade`.
+
+### Réglages de démarrage \{#start-settings\}
+
+**Réglages** ouvre la fenêtre **Démarrage de** l'environnement ; les valeurs s'appliquent à son prochain démarrage ou redémarrage :
+
+| Champ | Description |
+|---|---|
+| **Le démarrer avec le hub** | Démarré par `nomaubl.sh hub start` ; sinon, il se démarre à la main depuis l'administration (*démarré à la main* sur sa carte). |
+| **Principal de son cluster** | Ses paramètres sont copiés vers l'environnement du même nom sur les autres serveurs — voir [Mêmes paramètres sur chaque serveur](#sync). |
+| **Mémoire** | Mémoire Java, par exemple `2g`, `512m` ; vide : valeur par défaut de la JVM. |
+| **Son propre port** | Vide : accès par le hub seulement. Avec un port, l'environnement écoute aussi sur ce port, ouvert au réseau comme avec `nomaubl.sh start` : une adresse utilisée avant le hub reste valable, et l'environnement reste joignable et administrable par le hub. Entre `1024` et `65535`, ni le port du hub ni celui d'un autre environnement ; un port occupé par un autre programme fait échouer le démarrage. Les deux adresses figurent sur sa carte. |
+| **Options Java supplémentaires** | Ajoutées après le `JAVA_OPTS` de `nomaubl.conf`, par exemple `-Duser.timezone=Europe/Paris`. |
+
+### Lecture du journal \{#log\}
+
+Le volet de droite affiche la fin du journal de l'environnement sélectionné, avec le chemin et la taille du fichier :
+
+| Commande | Effet |
+|---|---|
+| **Tout** / **Avertissements et erreurs** / **Erreurs** | Filtre par niveau. Les lignes sans niveau qui signalent un échec comptent comme des erreurs. |
+| **Rechercher…** | Ne garde que les lignes contenant le texte saisi. |
+| **200 / 500 / 2 000 / 10 000 lignes** | Nombre de lignes lues depuis la fin du fichier (500 par défaut). |
+| **Actualisation auto**, **Actualiser** | Recharge les lignes ; l'affichage reste en bas du journal à l'arrivée de nouvelles lignes. |
+| **Télécharger** | Enregistre les lignes chargées dans `<environnement>.log`. |
+
+Le niveau d'une ligne s'affiche sous forme de badge, suivi de son module ; les titres d'un rapport de mise à jour s'affichent comme des sections. Le compteur indique les lignes affichées sur les lignes chargées.
+
+---
+
+## Plusieurs serveurs \{#servers\}
+
+Quand NomaUBL est installé sur plusieurs serveurs, chacun avec son hub, un hub peut administrer les autres. **Serveurs** ouvre :
+
+| Section | Contenu |
+|---|---|
+| **Ce serveur** | Nom affiché aux autres serveurs (vide : nom d'hôte). |
+| **Autres serveurs** | Chaque serveur ajouté, avec son adresse, sa version, *certificat non vérifié* le cas échéant, et son état : **Connecté**, **Jeton refusé**, **Injoignable** (avec le motif). **Modifier** change ses réglages ; **Retirer** met fin à son administration — rien ne change sur ce serveur. |
+| **Ajouter un serveur** | **Nom**, **Adresse de son hub** (par exemple `https://srv-b:9000`), **Son jeton d'administration** — produit par `nomaubl.sh hub token` sur ce serveur —, **Vérifier son certificat** (à décocher pour un certificat auto-signé ou interne). En modification, un jeton laissé vide conserve celui enregistré. |
+
+Pour être ajouté, le serveur doit répondre comme un hub qui accepte ce jeton ; le jeton est conservé chiffré. Dans l'administration, les environnements apparaissent alors sous le nom de chaque serveur, avec sa version — *autre version* quand elle diffère de celle de ce serveur — et se démarrent, s'arrêtent, se mettent à jour, s'ouvrent et se consultent par le hub de leur serveur ; **Nouvel environnement** propose le choix du serveur. Un serveur qui ne répond pas est affiché avec le motif. Chaque serveur reste administrable depuis son propre hub, et les serveurs d'un serveur s'administrent depuis ce serveur.
+
+---
+
+## Mêmes paramètres sur chaque serveur \{#sync\}
+
+Un même environnement — même nom, même base — peut s'exécuter sur plusieurs serveurs. L'un d'eux est coché **Principal de son cluster** dans ses [réglages de démarrage](#start-settings) : sa carte affiche **Principal** et, tant qu'il est démarré, **Synchroniser**.
+
+**Synchroniser** demande à chaque autre serveur ce que recevrait l'environnement du même nom, puis présente un aperçu serveur par serveur :
+
+| Élément | Contenu |
+|---|---|
+| **Résumé** | Éléments modifiés, nouveaux, identiques et présents là-bas seulement, fichiers modifiés et nouveaux. |
+| **Liste des éléments** | Type, élément, état — **modifié**, **nouveau**, **identique**, **en plus** (présent sur ce serveur seulement), **ignoré** —, nombre de modifications. |
+| **Différences** | Un clic sur un élément le compare champ par champ : clé, changement, valeur sur ce serveur, valeur du principal. |
+| **Appliquer sur n serveur(s)** | Après confirmation, les paramètres du principal remplacent ceux des autres serveurs ; une version de chaque fichier est conservée au préalable, et les traitements de ces serveurs relisent aussitôt leurs paramètres. |
+
+Une synchronisation reprend les documents et leurs fichiers, les connecteurs, les modèles de réglages — Global et authentification unique compris —, les modèles PDF, les formulaires de saisie, les listes, les rapports quotidiens, les reprises automatiques, les contrôles du cycle de vie, les règles de notification, les valeurs UBL par défaut ainsi que les analyses et tableaux de bord de l'Explorateur.
+
+Chaque serveur **conserve** :
+
+- ses mots de passe, jetons et clés, sa clé de licence, son nom d'environnement et ses couleurs ;
+- ses chemins (répertoires de Global, Ghostscript, XDO, logo), son adresse publique et l'adresse de retour de l'authentification unique ;
+- les points d'avancement de ses traitements ;
+- le choix des traitements qu'il exécute et leur fréquence — sauf quand [les traitements s'exécutent sur un seul serveur](#one-server) : ces réglages sont alors recopiés eux aussi.
+
+Un élément nouveau pour un serveur y arrive **désactivé** ; **rien n'est supprimé** — un élément présent sur un seul serveur y reste. Un serveur dont l'environnement de ce nom utilise **une autre base** refuse la synchronisation : ce n'est pas le même environnement, et rien ne change. Un serveur sans environnement de ce nom est signalé comme tel. Un cluster n'a qu'un principal : un environnement coché principal sur le serveur destinataire refuse lui aussi la synchronisation. La synchronisation fonctionne entre environnements démarrés par leur hub ; la carte de chaque environnement destinataire affiche ensuite *Paramètres reçus de …*, avec le serveur principal et la date.
+
+---
+
+## Traitements planifiés sur un seul serveur \{#one-server\}
+
+Quand plusieurs serveurs partagent la même base, **Paramètres › Global › Job defaults › Several servers › Run the jobs on one server only** réserve les traitements planifiés et les lignes de commande de relève à un seul serveur ; si ce serveur s'arrête, un autre prend le relais en moins de deux minutes, à partir du point atteint — voir [Global → Several servers](../configuration/system/global.md#several-servers).
+
+Dans l'administration, les environnements démarrés affichent **Exécute les traitements**, ou *Traitements sur …* suivi du serveur qui les détient, avec **Exécuter les traitements ici** : après confirmation, les traitements passent sur le serveur de cet environnement, l'autre cesse de les exécuter à sa prochaine vérification, et un traitement en cours sur ce serveur se termine. La page [Tâches planifiées](../sync/scheduled-jobs/overview.md#several-servers) de l'environnement indique le serveur qui les exécute.
+
+---
+
+## Accès
+
+L'administration n'accepte que le jeton d'administration du hub ; aucun compte NomaUBL n'intervient. Dans chaque environnement, les utilisateurs et les [rôles](../configuration/security/roles.md) sont ceux de cet environnement.
+
+---
+
+## Conseils & bonnes pratiques
+
+- **Conserver le jeton d'administration dans le coffre-fort de mots de passe de l'équipe.** Il n'est affiché qu'une fois ; `nomaubl.sh hub token` en produit un nouveau à tout moment.
+- **Donner un port propre à un environnement déjà en service** au moment de le placer derrière le hub : les favoris et les liens vers son ancienne adresse restent valables.
+- **Mettre à jour dans l'ordre.** Installer le nouveau JAR et `nomaubl.sh` à côté du hub, lancer `nomaubl.sh hub restart`, puis **Mettre à jour** `test` avant `prod`, en lisant chaque rapport.
+- **Consulter l'aperçu avant d'appliquer une synchronisation**, serveur par serveur, en ouvrant les éléments modifiés pour vérifier leurs champs.
+- **Synchroniser l'horloge des serveurs** (NTP) quand les traitements s'exécutent sur un seul serveur : les serveurs comparent leurs heures pour savoir lequel exécute les traitements.
 
 ---
 
@@ -31269,6 +31485,24 @@ nomaubl.cmd upgrade prod
 ```
 
 La promotion suit l'ordre dicté par le processus de livraison (typiquement demo → uat → prod). Chaque exécution utilise le **même JAR** — le JAR est partagé entre les environnements de l'hôte.
+
+### Environnements derrière le hub \{#hub\}
+
+Un environnement démarré par le [hub](./hub.md) se met à jour depuis l'écran d'administration : **Mettre à jour** l'arrête, exécute la même mise à niveau, le redémarre s'il était démarré et affiche le rapport sur la page. Installer le nouveau JAR et `nomaubl.sh`, lancer `nomaubl.sh hub restart`, puis mettre à jour chaque environnement tour à tour — voir [Hub → Démarrer, arrêter, redémarrer, mettre à jour](./hub.md#upgrade).
+
+---
+
+## Contrôle de la base \{#database-check\}
+
+Avant l'étape de schéma, l'installation et la mise à niveau comparent le **Database Type** de [Paramètres › Base NomaUBL](../configuration/database-connectors/nomaubl.md) avec la base effectivement atteinte. En cas d'écart — une base PostgreSQL restée sur le type Oracle, par exemple —, aucune instruction n'est passée sur la base et le rapport indique le réglage à corriger :
+
+```text
+db-nomaubl.dbType gives Oracle but the database is PostgreSQL: set dbType to the database's type, then run the upgrade again (nothing was run on the database)
+```
+
+Le reste de la mise à niveau est appliqué et le résultat indique *OK with warnings*. Corriger le type, puis relancer la mise à niveau.
+
+Chaque rapport compare aussi la base aux tables de la version et recense, à raison d'une ligne *Schema check* chacune, les **tables manquantes**, les **colonnes manquantes** de chaque table et les **colonnes d'un autre type** que celui attendu. Une colonne du bon type mais d'une autre taille n'est pas signalée : une colonne élargie volontairement reste en l'état. Ces lignes figurent dans la section *Database schema not fully upgraded* du rapport.
 
 ---
 
@@ -32562,7 +32796,7 @@ Une étape sans facture sur la période est grisée. Un clic depuis un tableau d
 Un panneau **Filtres avancés** pliable se trouve sous la rangée des statuts. Il propose une ligne par colonne filtrable de la spec [Vues de liste](../configuration/list-views.md) active — par défaut *DOC*, *DCT*, *Société*, *Code Tiers*, *Tiers*, *Type doc.*, *Suivi*, *Statut*, *Type facture*, *Code activité*, *Code motif* — avec un sélecteur d'opérateur par colonne (`contains`, `equals`, `≠`, `<`, `≤`, `>`, `≥`, `between`, `empty`, `not empty`). Les modifications restent en brouillon tant que **Exécuter** ne les valide pas : la saisie dans le panneau ne sollicite pas le serveur.
 
 :::info[Comment les filtres texte trouvent les lignes]
-Un filtre texte correspond depuis le **début** de la valeur et utilise l'index de la colonne : la liste reste rapide sur une grande table. Pour chercher un texte n'importe où dans la valeur, l'encadrer de signes pourcent — `%acme%` trouve *acme* où qu'il apparaisse, au prix d'un parcours complet. Le filtre **DOC** prend un raccourci : une valeur entièrement numérique recherche directement le numéro de document. Les filtres sur les colonnes adossées à une liste de référence (statut, routage…) acceptent **plusieurs valeurs à la fois** et un opérateur — inclure, exclure, vide, non vide — décrit [plus bas](#list-filters).
+Un filtre texte correspond depuis le **début** de la valeur et utilise l'index de la colonne : la liste reste rapide sur une grande table. Pour chercher un texte n'importe où dans la valeur, l'encadrer de signes pourcent — `%acme%` trouve *acme* où qu'il apparaisse, au prix d'un parcours complet. Le filtre **DOC** part sur `=` et suit son opérateur : avec `=`, une valeur entièrement numérique recherche directement le numéro de document ; `≠` écarte ce numéro ; `~` (contient) cherche les chiffres n'importe où dans le numéro, au prix d'un parcours complet. Les filtres sur les colonnes adossées à une liste de référence (statut, routage…) acceptent **plusieurs valeurs à la fois** et un opérateur — inclure, exclure, vide, non vide — décrit [plus bas](#list-filters).
 :::
 
 L'ensemble des colonnes filtrables est défini par la liste blanche `filter: true` de la spec — chacun choisit les colonnes qu'il interroge réellement et retire les autres du panneau sans les perdre dans la grille. Voir [Vues de liste](../configuration/list-views.md) pour l'éditeur.
@@ -32703,6 +32937,7 @@ Le serveur applique ces règles à chaque renvoi et à chaque retraitement, quel
 | **Type de document** | Refusé quand l'indicateur d'envoi du [type de document](../configuration/system/document-types.md) est *Ne pas envoyer* (`FEEV10` = `2`). |
 | **UBL enregistré** | Refusé quand l'en-tête de la facture ne contient aucun UBL. |
 | **Utilisateur** | Action *Renvoyer à la PA* (`invoice.resend`) sur la page [Rôles](../configuration/security/roles.md), et facture visible par l'utilisateur. |
+| **Endpoint** | L'endpoint d'envoi du connecteur — pour une autofacture, son endpoint `import-selfbilled` quand il est défini, comme lors du premier envoi (fenêtre de la facture comme renvoi groupé). |
 
 La fenêtre facture masque **Renvoyer à la PA** dans tous les cas que le serveur refuserait : utilisateur sans la permission, type de document *Ne pas envoyer*, `9905`, statut déjà traité par la plateforme. Un appel passé malgré tout (API, écran antérieur) se termine par *Validation failed (status 9905) — correct the invoice before resending* ou *Already processed by the PA (status …) — resend refused*.
 
@@ -32726,6 +32961,23 @@ L'indicateur d'envoi du type de document n'entre pas en compte : un retraitement
 
 :::info[Tout autre statut]
 Une facture hors de ces règles — une `9904` pour une réimpression, un statut standard de la plateforme pour un renvoi — ne peut évoluer que par **Définir statut**. Une `9905` se corrige, puis se valide de nouveau à l'enregistrement ou au retraitement complet.
+:::
+
+### Nouvelle exécution de la source \{#source-rerun\}
+
+Une source livre souvent la même facture une seconde fois : un job JD Edwards relancé, un fichier déposé deux fois dans un dossier surveillé, une récupération qui reprend le même document. Avant de la traiter, le serveur consulte la facture déjà enregistrée sous les mêmes clés (DOC, DCT, société) :
+
+| Facture déjà enregistrée | Effet de la nouvelle exécution |
+|---|---|
+| Traitée par la plateforme — tout statut standard de la plateforme, `9911`, `9913` | Ignorée. **Remplacement** = *Y – Remplacer l'existant* est refusé aussi : rien n'écrase une facture que la plateforme a traitée. |
+| Envoyée, en attente de la plateforme — `9903` *Envoi à la PA*, `9906` *En attente de traitement par la PA* | Ignorée, sans nouvel envoi : la plateforme la recevrait deux fois. |
+| Jamais parvenue à la plateforme — tout autre statut interne `99xx` : créée ou validée (`9900`–`9902`), `9904` *Échec d'envoi à la PA*, `9905` *Échec de validation*, `9907` *Échec d'import par la PA*… | Traitée de nouveau et envoyée selon les paramètres, quelle que soit la valeur de **Remplacement**. |
+| Type de document réglé sur *Ne pas envoyer* | **Remplacement** décide : *N – Ignorer les doublons* la laisse en l'état, *Y – Remplacer l'existant* la remplace. |
+
+Une facture ignorée est signalée à deux endroits : dans le journal de l'exécution (`document already sent, awaiting the platform — skipped, not sent again`, avec les clés) et par un avertissement sur la facture (*Document déjà envoyé, en attente de la plateforme — ignoré (renvoi : Renvoyer à la PA)*). Un vrai renvoi reste possible depuis la fenêtre de la facture (**Renvoyer à la PA**), dans le respect des [règles de renvoi](#resend-reprocess-rules) ci-dessus.
+
+:::info[Plateformes qui reçoivent une facture en deux appels]
+Certaines plateformes reçoivent une facture en deux appels : le fichier est d'abord déposé, puis soumis (un endpoint enchaîné par **Then endpoint**, voir [Chaînage d'endpoints](../configuration/api-connectors.md#endpoint-chaining)). Si le second appel échoue, ou si la première réponse ne contient pas l'identifiant à transmettre, l'envoi échoue : la facture passe en `9904` *Échec d'envoi à la PA* avec la cause, et peut être renvoyée.
 :::
 
 ## Détail et actions
@@ -32810,7 +33062,7 @@ Le reste de l'onglet Résumé se présente sous forme de groupes dépliables :
 - **Dates et devise** — date d'émission, date d'échéance, devise, période de début / fin.
 - **Montants** — total HT, total TTC, montant à payer.
 - **Paiement** — code de moyen de paiement, IBAN, nom du compte, BIC, identifiant de paiement, conditions de paiement.
-- **Remises / charges au niveau document** — remises ou charges au niveau du document avec type, motif, montant, catégorie de TVA.
+- **Remises / charges au niveau document** — remises ou charges au niveau du document avec type, motif, montant, montant de base et pourcentage quand la facture les donne, catégorie de TVA.
 
 ## Onglet Parties
 
@@ -32891,7 +33143,8 @@ Des sous-lignes apparaissent sous chaque ligne principale pour :
 
 - Description de l'article
 - Période (début → fin)
-- Identifiants article acheteur / standard / classification
+- Identifiants article acheteur et standard
+- Classifications de l'article (`BT-158`) — chaque code de la ligne sur sa propre ligne, avec l'identifiant de liste et la version entre crochets
 - Note de ligne (`BT-127`)
 - Remise / charge au niveau prix (`BT-147`)
 - Remises / charges au niveau ligne (`BG-27` / `BG-28`)
@@ -32949,7 +33202,7 @@ Trois sections dans cet onglet :
 |---|---|
 | **Valider l'UBL** | Relance la validation XSD + Schematron sur le document UBL stocké en base. Le résultat (valide / avertissement / erreur) s'affiche en ligne, avec le détail si nécessaire. |
 | **Modifier le statut** | Ouvre la *modale de modification de statut* — voir plus bas. |
-| **Renvoyer** | Redépose le document UBL sur la Plateforme Agréée. Une confirmation est demandée avant exécution. |
+| **Renvoyer** | Redépose le document UBL sur la Plateforme Agréée — une autofacture par l'import d'autofacturation du connecteur quand il est défini, comme lors de son premier envoi. Une confirmation est demandée avant exécution. |
 | **Télécharger UBL** | Enregistre l'UBL archivé de la facture. |
 | **Télécharger CII** | Affiché quand le document a une [post-transformation](../ubl-tools/post-transform.md) : l'UBL archivé converti à la demande, au nom de la post-transformation (*Télécharger fichier converti* quand elle n'a pas de nom). |
 
@@ -33153,7 +33406,9 @@ Ouverte depuis **+ Nouvelle facture** dans la barre d'outils, ou depuis les bout
 
 Les sections et champs affichés dépendent du rôle de l'utilisateur : un rôle qui dispose de [formulaires de saisie](../configuration/entry-forms.md) ouvre l'éditeur sur son formulaire par défaut — certains champs en lecture seule ou masqués, valeurs par défaut renseignées, champs obligatoires contrôlés à l'enregistrement — et un sélecteur dans l'en-tête passe d'un formulaire à l'autre. Sans formulaire, le rôle garde l'éditeur complet. Sur une ligne, **+ Prix** ouvre le détail du prix (PU brut, remise, PU net) et **+ Delivery** le bloc de livraison de la ligne ; la corbeille les referme.
 
-Modifier une facture existante ne réinitialise plus son `cbc:CustomizationID` au défaut EN16931. Le formulaire porte maintenant la valeur `customizationId` du UBL source et l'écrit verbatim — les nouvelles factures restent par défaut à `urn:cen.eu:en16931:2017`.
+La modification d'une facture existante conserve son `cbc:CustomizationID` : le formulaire reprend la valeur de l'UBL source et la réécrit telle quelle. Une nouvelle facture prend `urn:cen.eu:en16931:2017`.
+
+**Copier** ouvre l'éditeur rempli avec la facture copiée — vendeur, client, lignes et notes — et un numéro de facture vide : l'enregistrement crée une nouvelle facture. Une nouvelle facture (**+ Nouvelle facture**) part de la première société de [*UBL Defaults → Suppliers / Companies*](../ubl-tools/ubl-defaults/suppliers-companies.md) et des notes par défaut.
 
   
     📝 Nouvelle facture
@@ -33238,9 +33493,12 @@ La modale est divisée en sections verticales :
 - **Client** — renseigné de bout en bout depuis la recherche d'entreprise : les résultats affichent le badge, le nom et l'identifiant sur une ligne, l'adresse en dessous ; une recherche par SIREN ou SIRET seul liste tous les établissements (même seconde interrogation INSEE que l'[E-Directory](./edirectory.md)), et un champ SIRET facultatif complète le SIREN. L'adresse électronique n'est **pas déduite** du SIREN/SIRET — une liste d'adresses électroniques du PPF (ouverte automatiquement après le choix d'une entreprise, ou à tout moment via le bouton à côté du champ identifiant) présente les adresses enregistrées pour le SIREN avec leur état actif/désactivé ; en choisir une renseigne l'identifiant et son schéma, puis la liste se referme. Un bloc **Autres id. (BT-46)** ajoute autant d'identifiants acheteur supplémentaires que voulu, chacun avec son schéma de la liste EAS — un code de routage ou un second SIRET porté par le document devient visible, modifiable et supprimable au lieu de voyager de façon invisible.
 - **Livraison** — groupe livraison facultatif au niveau du document (BG-13). Seule la livraison saisie au niveau document y apparaît ; les livraisons portées par les lignes restent sur les lignes et ne remontent jamais dans l'en-tête.
 - **Paiement** — code de moyen de paiement, IBAN, BIC, mandat, conditions.
-- **Remises / charges** — remises / charges au niveau document.
+- **Remises / Majorations** — remises et majorations au niveau du document, une ligne pour chacune : **Type** (remise ou majoration), **Code** motif, **Motif**, **Montant**, **Base** et **%** (BT-93 / BT-94 pour une remise, BT-100 / BT-101 pour une majoration), catégorie de **TVA** et **Taux %**. La base et le pourcentage sont écrits dans l'UBL et conservés d'une modification à l'autre. Seul le montant entre dans les totaux : il n'est pas calculé à partir d'eux, et doit donc rester égal à base × pourcentage.
 - **Notes** — notes libres par préfixe `BT-22`.
-- **Lignes** — lignes de facture avec article, quantité, unité, prix, remises, propriétés. Le champ Prix unitaire accepte une précision fine (jusqu'à 6 décimales), pour les prix qui en portent plus de 2 à la source. Un bloc **Prix (BG-29)** par ligne fixe le prix unitaire brut (**BT-148**) et la remise sur prix (**BT-147**) ; le prix net en est déduit et pilote le montant de ligne, lequel divise par la **quantité de base** (BT-149) — un prix pour 100 ou 1 000 unités est ainsi calculé correctement. Le bloc *Références* de la ligne porte aussi des références de **facture antérieure** par ligne (EXT-FR-FE-136) — numéro, date facultative et un **DocumentStatusCode** choisi parmi `INFORMATION` / `DETAIL` / `GROUP`. Trois boutons rapides du même bloc renseignent les **références de commande** de la ligne, toutes portées par `cac:OrderLineReference` : **Référence Cde Client** (numéro de commande de l'acheteur, EXT-FR-FE-135 — la clé de regroupement des lignes sur le PDF), **Numéro de commande** (numéro de commande du vendeur, EXT-FR-FE-144) et **N° ligne client** (numéro de la ligne dans la commande de l'acheteur, BT-132). Un quatrième bouton, **Avis d'expédition**, ajoute la référence et la date de l'avis d'expédition de la ligne (EXT-FR-FE-BG-07).
+
+#### Lignes et totaux
+
+- **Lignes** — lignes de facture avec article, quantité, unité, prix, remises, propriétés. Chaque classification d'article de la ligne (BT-158) occupe sa propre ligne — identifiant de liste, version et code — modifiable ou supprimable séparément ; **+ Classification** en ajoute une autre, même si la ligne en porte déjà une, et l'enregistrement les écrit toutes. Le champ Prix unitaire accepte une précision fine (jusqu'à 6 décimales), pour les prix qui en portent plus de 2 à la source. Un bloc **Prix (BG-29)** par ligne fixe le prix unitaire brut (**BT-148**) et la remise sur prix (**BT-147**) ; le prix net en est déduit et pilote le montant de ligne, lequel divise par la **quantité de base** (BT-149) — un prix pour 100 ou 1 000 unités est ainsi calculé correctement. Le bloc *Références* de la ligne porte aussi des références de **facture antérieure** par ligne (EXT-FR-FE-136) — numéro, date facultative et un **DocumentStatusCode** choisi parmi `INFORMATION` / `DETAIL` / `GROUP`. Trois boutons rapides du même bloc renseignent les **références de commande** de la ligne, toutes portées par `cac:OrderLineReference` : **Référence Cde Client** (numéro de commande de l'acheteur, EXT-FR-FE-135 — la clé de regroupement des lignes sur le PDF), **Numéro de commande** (numéro de commande du vendeur, EXT-FR-FE-144) et **N° ligne client** (numéro de la ligne dans la commande de l'acheteur, BT-132). Un quatrième bouton, **Avis d'expédition**, ajoute la référence et la date de l'avis d'expédition de la ligne (EXT-FR-FE-BG-07).
 - **Récapitulatif TVA** — calculé automatiquement depuis les lignes (lecture seule — les modifications de ligne s'y reflètent).
 - **Totaux** — calculés automatiquement (lecture seule).
 
@@ -33252,7 +33510,7 @@ Un **bouton plein écran** dans l'en-tête bascule entre fenêtré et plein écr
 
 ## Confirmation de redépôt
 
-Le bouton **Renvoyer** (dans l'onglet Historique, ou via le bandeau Actions vendeur sur les statuts `9904` / `9907`) ouvre une confirmation avant de redéposer le document UBL sur la Plateforme Agréée, dans le respect des [règles de renvoi](./invoices.md#resend-reprocess-rules) — le document part immédiatement et son statut passe à *En attente* (`9906`). Après confirmation, la facture est redéposée. Un bandeau en ligne affiche le succès ou l'erreur renvoyée par la PA. Le cycle de vie est mis à jour pour refléter le nouveau dépôt.
+Le bouton **Renvoyer** (dans l'onglet Historique, ou via le bandeau Actions vendeur sur les statuts `9904` / `9907`) ouvre une confirmation avant de redéposer le document UBL sur la Plateforme Agréée, dans le respect des [règles de renvoi](./invoices.md#resend-reprocess-rules) — le document part immédiatement et son statut passe à *En attente* (`9906`). Une autofacture (types 261, 389, 471, 473, 500, 501, 502) est renvoyée par l'endpoint `import-selfbilled` du connecteur quand il est défini, comme lors du premier envoi — voir [E-Invoicing](../configuration/system/einvoicing.md). Après confirmation, la facture est redéposée. Un bandeau en ligne affiche le succès ou l'erreur renvoyée par la PA. Le cycle de vie est mis à jour pour refléter le nouveau dépôt.
 
 ---
 
@@ -33273,7 +33531,7 @@ Chaque ligne est un document tel qu'il a été reçu ; l'ouvrir montre le **spoo
 
 ## Ce que montre chaque ligne
 
-Les colonnes par défaut sont les champs de l'archive : **numéro de document**, **type**, **société**, **activité**, **sous-type**, un indicateur **envoi PA**, **client**, **montant**, **date du document**, **date d'archivage**, **fichier source** et l'**UUID PA**. Les filtres portent sur l'**activité**, le **client**, le **fichier source** et la **période** habituelle.
+Les colonnes par défaut sont les champs de l'archive : **numéro de document**, **type**, **société**, **activité**, **sous-type**, un indicateur **envoi PA**, **client**, **montant**, **date du document**, **date d'archivage**, **fichier source** et l'**UUID PA**. Les filtres portent sur l'**activité**, le **client**, le **fichier source** et la **période** habituelle. Chaque filtre prend un opérateur, comme sur [E-Invoicing](./invoices.md#advanced-filters) : le numéro de document (**DOC**) est trouvé directement avec `=`, écarté avec `≠`, et `~` cherche les chiffres n'importe où dans le numéro ; une date accepte `=`, `≠`, `<`, `≤`, `>`, `≥` ou une plage `↔`.
 
 Les colonnes et filtres se règlent depuis *Paramètres → Vues de liste → E-Documents* — le même mécanisme de vue de liste qu'ailleurs : épinglez les colonnes que votre équipe consulte et masquez le reste. Le catalogue porte aussi les champs de refus — **motif de rejet**, **action attendue** et **note de statut** — pour qu'une vue d'archive affiche en colonne pourquoi un document a été refusé, sans avoir à l'ouvrir un par un.
 
@@ -34533,6 +34791,10 @@ Un lien *Voir toutes* en bas du menu ouvre `/notifications` pour la boîte compl
 
 La cloche reste visible quel que soit l'état d'authentification. Quand `global.authEnabled != "Y"`, la boîte affiche les notifications de diffusion écrites avec la sentinelle `NTUSER='*'`, et la cloche les compte.
 
+### Notifications adressées à tous \{#everyone\}
+
+Une règle dont la cible portail est **Tout le monde** écrit une seule ligne partagée sous la sentinelle `*`, présente dans toutes les boîtes, que la connexion soit activée ou non. Connexion activée, lire ou supprimer une telle notification (la ligne, l'aperçu de la cloche, *Tout marquer comme lu*) ne vaut que pour l'utilisateur qui le fait : les autres la voient toujours non lue dans leur propre boîte. Ces marques par utilisateur sont enregistrées dans `notification-states.json`, dans le dossier de l'environnement, et non dans `F564253`. Sans connexion, la boîte est unique et partagée : c'est la ligne elle-même qui change.
+
 ---
 
 ## Stockage et rétention
@@ -34542,8 +34804,8 @@ Chaque notification envoyée correspond à une ligne dans **`F564253`** (Oracle 
 | Colonne | Type | Rôle |
 |---|---|---|
 | `NTUKID` | numérique | Clé primaire. Unique sur l'ensemble de la table — la clé de ligne n'inclut plus le triplet `(doc, dct, kco)`. |
-| `NTUSER` | chaîne | Nom d'utilisateur résolu, ou `*` quand l'authentification est désactivée (diffusion). |
-| `NTEV01` | chaîne | `0` pour non lue, `1` pour lue. La pastille de la cloche compte les lignes où `NTEV01 = 0`. |
+| `NTUSER` | chaîne | Nom d'utilisateur résolu, ou `*` pour une notification adressée à tous (toujours le cas quand l'authentification est désactivée). |
+| `NTEV01` | chaîne | `N` pour non lue, `Y` pour lue. La pastille de la cloche compte les lignes où `NTEV01 = 'N'`. Sur une ligne partagée `*` avec connexion activée, l'état de lecture est conservé par utilisateur (voir [plus haut](#everyone)). |
 | `NTSUBJ` / `NTMSGE` | chaîne | Sujet et corps. |
 | `NTK74MSG2` | chaîne | Pied d'audit des actions écrit par le dispatcher (`OK / FAIL / STOP / SKIP` par appel) — alimente les pastilles. |
 | `NTDOC / NTDCT / NTKCO` | mixte | Triplet de la facture ; nullable pour les alertes système qui ne ciblent pas une facture précise. |
@@ -35387,6 +35649,7 @@ Quand la source est BIP et que le traitement réussit, l'appel **Apply post-gene
 - **Garder `Last Job Number` comme repère.** La valeur par défaut correspond au dernier numéro de job traité avec succès — la laisser inchangée est la méthode standard pour la récupération incrémentale. Abaisser la valeur manuellement permet de relancer le traitement de jobs antérieurs.
 - **Balayer d'abord, traiter ensuite.** L'enchaînement en deux étapes existe à dessein : une liste de candidats périmée, un mauvais choix de template ou une source erronée se manifeste dès la liste de candidats — avant tout effet de bord.
 - **`Select All` et `Deselect All` sont des raccourcis en tête de liste.** Quand la liste comporte des centaines de lignes, basculer en masse puis affiner est plus rapide qu'un cochage individuel.
+- **Une reprise n'envoie rien deux fois.** Abaisser le dernier numéro de job ou cocher un document déjà traité reste sans risque : une facture déjà envoyée et en attente de la plateforme (`9903`, `9906`), ou déjà traitée par elle, est ignorée et son journal en donne la raison. Voir [Nouvelle exécution de la source](../application/invoices.md#source-rerun).
 - **Décocher plutôt que supprimer.** Retirer le fichier sous-jacent ou le job BIP pour l'exclure est destructif ; un décochage sur cette page est réversible — la ligne réapparaît au prochain Scan si la source la conserve.
 - **Pour BIP, `Apply post-generation` met à jour le repère.** Un job traité avec succès met automatiquement à jour `global.lastBipJobNumber` — aucune intervention manuelle n'est nécessaire.
 
@@ -35652,7 +35915,19 @@ La barre d'outils filtre par **type**, rafraîchit le tableau (**Actualiser**, *
 
 - **Lancer maintenant** — exécute la tâche immédiatement, hors calendrier, après confirmation. La suspension et la fenêtre silencieuse sont ignorées pour cette exécution ; une tâche déjà en cours n'est pas relancée. L'exécution est enregistrée comme une exécution planifiée.
 - **Suspendre / Reprendre** — disponible sur toutes les tâches. Une tâche suspendue garde son calendrier mais ses déclenchements sont ignorés jusqu'à la reprise ou au redémarrage du serveur : une suspension ne peut donc pas être oubliée indéfiniment. *Lancer maintenant* ne tient pas compte de la suspension.
-- **Historique des exécutions** — ouvre les dernières exécutions de la tâche : quand, événement (début, fin, erreur), durée, résultat et identifiant d'exécution. Chaque exécution d'une tâche planifiée — déclenchée par le calendrier, par *Lancer maintenant* ou par la commande correspondante en ligne de commande — écrit une ligne de début et une ligne de fin ou d'erreur dans le journal des traitements. L'identifiant d'exécution figure aussi dans les lignes du journal serveur de cette exécution, ce qui permet de rapprocher les deux dans le [Journal serveur](../../application/diagnostics/server-log.md). Les exécutions en échec apparaissent dans [Diagnostic → Anomalies](../../application/diagnostics/failures.md).
+- **Historique des exécutions** — ouvre les dernières exécutions de la tâche : quand, événement (début, fin, erreur), durée, résultat et identifiant d'exécution. Chaque exécution d'une tâche planifiée — déclenchée par le calendrier, par *Lancer maintenant* ou par la commande correspondante en ligne de commande — écrit une ligne de début et une ligne de fin ou d'erreur dans le journal des traitements. L'identifiant d'exécution figure aussi dans les lignes du journal serveur de cette exécution, ce qui permet de rapprocher les deux dans le [Journal serveur](../../application/diagnostics/server-log.md). Un clic sur une ligne ouvre les lignes de cette exécution — *Exécution N de …*, avec son état (en cours, réussie, en échec) et toutes les lignes qu'elle a écrites, documents d'un lot compris, conservées aussi longtemps que les exécutions de tâches. Les exécutions en échec apparaissent dans [Diagnostic → Anomalies](../../application/diagnostics/failures.md).
+
+---
+
+## Plusieurs serveurs \{#several-servers\}
+
+Quand plusieurs serveurs partagent la base de l'environnement et que **Run the jobs on one server only** est activé ([Global → Several servers](../../configuration/system/global.md#several-servers)), une ligne sous la barre d'outils indique le serveur qui exécute les traitements :
+
+- *Plusieurs serveurs : ce serveur (srv-a) exécute les traitements planifiés.*
+- *Plusieurs serveurs : les traitements planifiés s'exécutent sur srv-b. Ici, ils attendent, sauf les lots réglés pour s'exécuter sur chaque serveur.*
+- *Plusieurs serveurs : impossible de savoir quel serveur exécute les traitements (…) ; rien ne s'exécute ici tant que ce n'est pas lisible.*
+
+Si le serveur qui exécute les traitements s'arrête, un autre prend le relais en moins de deux minutes. Avec le [hub](../../installation/hub.md#one-server), **Exécuter les traitements ici** les déplace vers le serveur choisi.
 
 ---
 
@@ -35678,6 +35953,7 @@ La **fenêtre silencieuse** est une plage horaire quotidienne pendant laquelle l
 | **Label** | Nom affiché dans la liste (par ex. `BIP invoices`). |
 | **Interval (min)** | Minutes entre deux exécutions. `0` = désactivé, sauf si une heure quotidienne est renseignée. |
 | **Daily at (HH:mm)** | Déclenche une fois par jour à cette heure locale au lieu de l'intervalle. Vide = l'intervalle s'applique. |
+| **Exécuter sur chaque serveur** | Case cochée : avec [plusieurs serveurs sur une même base](#several-servers), ce lot s'exécute sur chacun d'eux (dossiers propres à chaque serveur), et pas seulement sur celui qui exécute les traitements. |
 
 | Champ | Valeurs | Description |
 |---|---|---|
@@ -36221,6 +36497,7 @@ Remplace les anciens drapeaux `-xml` et `-ubl`. Le CLI lit la propriété `sourc
 - **Utiliser *Validate only* avant l'enregistrement.** À l'import de fichiers UBL provenant d'un nouveau système amont, lancer d'abord *Validate only* pour faire remonter les échecs XSD / Schematron sans polluer la base.
 - **`AUTO` en production, explicite pour le débogage.** Les modèles de production utilisent en général `AUTO` pour que la table des types de document pilote l'aiguillage par ligne. Lors du débogage d'un modèle isolé, repasser au mode `UBL` explicite rend la trace sans ambiguïté.
 - **`Replace = Overwrite` purge cinq tables.** En-tête (`F564231`), lignes (`F564233`), TVA (`F564234`), cycle de vie (`F564235`) et erreurs de validation (`F564236`) — l'historique et les erreurs de l'exécution précédente n'interfèrent pas avec la nouvelle exécution.
+- **Une nouvelle exécution n'envoie jamais une facture deux fois.** Une facture traitée par la plateforme, ou envoyée et encore en attente de sa réponse (`9903`, `9906`), est ignorée quelle que soit la valeur de **Replace** ; une facture jamais parvenue à la plateforme est traitée de nouveau. Voir [Nouvelle exécution de la source](../application/invoices.md#source-rerun).
 - **Pour les exécutions par lots automatisées, préférer [Synchronisation → Fetch Input](../sync/fetch-input.md).** Cette page convient aux exécutions ad hoc d'un seul document ou spool. *Fetch Input* enchaîne le même pipeline sur plusieurs fichiers d'un coup, avec la configuration par modèle déjà appliquée.
 
 ---
@@ -36363,6 +36640,7 @@ Si l'extraction échoue, l'étape de traitement est sautée — l'enchaînement 
 - **Pour un workflow piloté par BIP, choisir un document de source XML.** Ce choix déclenche `Apply post-generation` en cas de succès, qui met à jour le statut du job JDE — sans cela, le même job sera ré-extrait au tour suivant.
 - **Le résultat d'extraction garde la sortie brute de l'API.** Quand une erreur survient côté extraction (job manquant, fichier introuvable, identifiants SFTP), le message renvoyé par l'API d'extraction reste le diagnostic de référence — à lire avant toute relance.
 - **Skip sending pendant la mise au point d'un template.** Les deux pipelines proposent l'option (`No send` / `Skip sending`) — l'utiliser pendant le développement d'un template évite de produire des doublons de soumission PA entre les itérations.
+- **Extraire de nouveau le même job reste sans risque.** Une facture déjà envoyée et en attente de la plateforme (`9903`, `9906`), ou déjà traitée par elle, est ignorée par le traitement, sans nouvel envoi — le résultat et la facture en donnent la raison. Voir [Nouvelle exécution de la source](../application/invoices.md#source-rerun).
 
 ---
 
@@ -36515,7 +36793,7 @@ Un PDF JD Edwards se traite aussi directement depuis [Traitement de document](./
 
 | Commande | Description |
 |---|---|
-| **Clé de facture** | Pour un état qui ne suit pas la présentation standard de la facture : la `section:champ` qui porte le numéro de facture, affichée avec le nombre de valeurs distinctes. Donne un `<Invoice>` par valeur (clé de découpage `Invoice`). *Aucune (sections standard)* garde la présentation standard. |
+| **Clé de facture** | Pour un état qui ne suit pas la présentation standard de la facture : la `section:champ` qui porte le numéro de facture, affichée avec le nombre de valeurs distinctes. Donne un `<Invoice>` par valeur (clé de découpage `Invoice`). *Aucune (sections standard)* garde la présentation standard ; un état qui imprime des totaux ou des lignes avant son premier en-tête se convertit aussi, ces blocs restant à la racine du XML. |
 | **Clé de découpage**, **N° de document**, **Type de document** | Choisis parmi les éléments du XML. Le compteur affiche *N facture(s)*. |
 
 ---
@@ -36783,7 +37061,7 @@ Le formulaire de mapping — l'alternative visuelle à la rédaction XSLT manuel
 | **Load XML Source** | Charge un échantillon XML (côté navigateur) et en extrait tous les chemins d'éléments. Les chemins alimentent les sélecteurs en regard de chaque champ — les valeurs se renseignent par clic plutôt que par saisie. |
 | **Charger un échantillon connecteur** | Quand le document actif est en `source = Connecteur`, ce bouton appelle une fois la requête SQL ou l'endpoint REST configuré, puis injecte la réponse dans le même sélecteur de chemins. Les listes déroulantes XPath autocomplètent alors sur des données réelles — même expérience qu'avec un vrai spool XML, sans aucun fichier. Le bouton est masqué pour les modèles `XML` et `UBL`. |
 | **AI Auto-Map** ✦ | Ouvre la modale *AI Auto-Map*. À partir d'un échantillon XML (et d'un PDF optionnel), l'IA renvoie un mapping JSON des variables `TAG_*` vers les chemins XML, correctement scopés. Voir [AI Auto-Map](#ai-auto-map) ci-dessous. |
-| **Save Mappings** | Réécrit dans le fichier XSLT les valeurs courantes de toutes les variables `TAG_*`. Le point indicateur (`●`) apparaît quand le mapping a changé sans avoir été enregistré. |
+| **Save Mappings** | Réécrit dans le fichier XSLT les valeurs courantes de toutes les variables `TAG_*`. Seules les valeurs changent : une feuille de style alignée à la main garde sa mise en forme, et un enregistrement sans modification laisse le fichier tel quel. Le point indicateur (`●`) apparaît quand le mapping a changé sans avoir été enregistré. |
 | **Vérifier le mapping** | Liste les champs obligatoires du jeu de règles sans source ni valeur par défaut, puis transforme l'échantillon chargé avec le mapping en cours et le valide — voir [Jeux de règles](#rule-sets) ci-dessous. |
 
 #### Jeux de règles \{#rule-sets\}
@@ -36821,7 +37099,7 @@ Le formulaire est organisé par zone du document UBL. Chaque section n'apparaît
 | **Invoice Lines** | BT-126 à BT-161 | Lignes de facture, avec le pays d'origine (BT-159), le code de classification (BT-158, groupe répétable jusqu'à quatre codes), la version de schéma (BT-158-2), l'**identifiant article normalisé** (BT-157, `cac:Item/cac:StandardItemIdentification/cbc:ID`) — un code enregistré comme un GTIN, sa valeur depuis un champ source et son schéma choisi dans la liste ISO 6523 (par ex. `0160` pour un GTIN), et le **prix brut** (`TAG_LINE_GROSS_PRICE` → BT-148) avec la **quantité de base** (`TAG_LINE_PRICE_BASE_QTY` → BT-149). Un spool portant brut + remise mappe les deux et le prix net est déduit (brut − remise) ; un spool portant net + remise émet son brut égal à net + remise ; un spool portant net + brut sans montant de remise — le cas courant d'un spool JDE — reçoit une remise sur prix (BT-147) déduite comme brut − net, le brut servant de base (aucune remise quand le brut n'excède pas le net). Les champs de ligne sont regroupés par thème (identification, quantités, prix, TVA, références, classification) — voir [scoping](#scoping) ci-dessous. Les numéros de ligne (BT-126) se suivent d'un groupe de livraison à l'autre et restent donc uniques dans la facture. L'**avis d'expédition** de la ligne (EXT-FR-FE-BG-07, `cac:DespatchLineReference`) se mappe avec `TAG_LINE_DESPATCH_REF` (EXT-FR-FE-140), `TAG_LINE_DESPATCH_DATE` (EXT-FR-FE-201) et `TAG_LINE_DESPATCH_LINE_ID` — le numéro de ligne de l'avis, à défaut le numéro de ligne de la facture. |
 | **Item Properties** *(BG-32)* | BG-32 | Attributs produit attachés à une ligne. |
 | **Document Allowances/Charges** *(BG-20 / BG-21)* | BT-92 à BT-98, BT-99 à BT-105 | Remises et frais au niveau du document. *Repeating AC element within invoice* désigne l'élément source répété (vide ou `.` : une seule remise ou un seul frais lu sur la facture elle-même) ; viennent ensuite l'*indicateur de frais* (`true` / `1` / `Y` = frais, non mappé = remise), le *code motif* et le *motif*, le *montant* (valeur absolue), le *montant de base*, le *pourcentage*, le *taux de TVA* et la *catégorie de TVA* (vides : ceux du document). Avec un pourcentage compris entre 0 et 100, un montant absent est calculé à partir de la base, ou une base absente à partir du montant ; un montant nul n'écrit rien. Codes et motifs suivent les valeurs par défaut [Remises / charges](./ubl-defaults/allowances-charges.md). Les totaux suivent : total des remises (BT-107), total des frais (BT-108) et somme des lignes (BT-106 = BT-109 + remises − frais). |
-| **Line Allowances/Charges** *(BG-27 / BG-28)* | BG-27 / BG-28 | Remise ou charge par ligne. Pointer le TAG *Item AC* sur `.` (ou le laisser vide) quand les champs de remise se trouvent directement sur la ligne, sans élément parent — le moteur itère alors la ligne elle-même. Quand la source ne porte que le pourcentage, le montant et la base sont déduits du net de la ligne ; pourcentage + base déduit le montant, pourcentage + montant déduit la base. |
+| **Line Allowances/Charges** *(BG-27 / BG-28)* | BG-27 / BG-28 | Remise ou charge par ligne. Pointer le TAG *Item AC* sur `.` (ou le laisser vide) quand les champs de remise se trouvent directement sur la ligne, sans élément parent — le moteur itère alors la ligne elle-même. Quand la source ne porte que le pourcentage, le montant et la base sont déduits du net de la ligne ; pourcentage + base déduit le montant, pourcentage + montant déduit la base. Chaque champ n'apparaît que si la feuille de style déclare sa variable : une feuille de style ancienne peut donc en afficher moins. |
 | **Line Document References** *(BT-128, BT-132)* | BT-128, BT-132, EXT-FR-FE-135, EXT-FR-FE-144 | Références de document par ligne — pièces justificatives (BT-128, schéma UNTDID 1153) et trois références de commande dans le même groupe `cac:OrderLineReference` (EXT-FR-FE-BG-09, placé entre InvoicePeriod et DocumentReference selon la séquence UBL 2.1) : `TAG_LINE_ORDER_REF` → *Customer Order Reference*, numéro de commande de l'acheteur (EXT-FR-FE-135, `cac:OrderReference/cbc:ID`), qui sert au regroupement des lignes sur le PDF ; `TAG_LINE_SALES_ORDER_REF` → *Sales order*, numéro de commande du vendeur (EXT-FR-FE-144, `cbc:SalesOrderID`) ; `TAG_LINE_ORDER_LINE_REF` → *Order line reference*, numéro de la ligne dans la commande de l'acheteur (BT-132, `cbc:LineID`). Si seul le numéro de commande du vendeur est mappé, l'identifiant de commande obligatoire reprend la commande d'achat de l'en-tête (BT-13). |
 | **Line Preceding Invoice** *(EXT-FR-FE-136)* | `cac:BillingReference` par ligne | Référence à une facture antérieure au niveau ligne — utile pour un avoir en ligne. Écrit `cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID` (avec une date d'émission facultative) à l'intérieur de la ligne, à la bonne position dans le schéma. |
 | **Line Delivery** *(EXT-FR-FE-BG-10)* | Extension française | Groupe livraison par ligne. |
@@ -36991,6 +37269,12 @@ La modale *New Transform* copie `ubl-template.xsl` sous un nouveau nom dans le m
 | **File name (without .xsl)** | Nom de base de la nouvelle transformation. L'extension `.xsl` est ajoutée automatiquement. |
 
 Après création, le nouveau fichier devient le fichier sélectionné et est chargé dans l'éditeur — prêt pour le mapping.
+
+---
+
+## Accès
+
+La page s'accorde avec la page **Éditeur XSL** des [rôles](../configuration/security/roles.md). Enregistrer une feuille de style ou en créer une avec *New Transform* demande cette page ou la fonctionnalité *Accès aux paramètres* ; le serveur le contrôle (voir [Droits contrôlés par le serveur](../configuration/security/roles.md#server-checks)). L'éditeur n'accède qu'aux dossiers de l'environnement et à ceux que ses paramètres désignent, et n'écrit que des feuilles de style et des fichiers de données (`xsl`, `xslt`, `xml`, `sch`, `json`, `txt`, `csv`).
 
 ---
 
@@ -37300,10 +37584,12 @@ Les sections sont listées à gauche sous forme de cartes, chacune avec son icô
 
 ## Comportement de l'enregistrement
 
-Un unique bouton **Save** dans l'en-tête de page écrit dans le fichier correspondant au mode courant :
+Un unique bouton **Enregistrer** dans l'en-tête de page écrit dans le fichier correspondant au mode courant :
 
 - **Mode defaults** — écrit `ubl-defaults.xsl`.
 - **Mode document** — écrit le `.xsl` du template sélectionné (seule la couche de surcharge est réécrite ; le reste du fichier est laissé intact).
+
+Après l'enregistrement, la confirmation énumère sous *À revoir :* les lignes que l'enregistrement a écartées et les sociétés qu'il ne peut pas écrire correctement : règle dont une condition n'a pas de champ ou sans résultat, ligne de correspondance sans cible, motif de remise ou de frais sans code source, adresse électronique de l'acheteur sans type de transaction ou sans aucune valeur, société sans code ou sans nom, ou dont le code est déjà pris par une autre société. Chacune est désignée par sa liste et son numéro de ligne (par exemple *Moyens de paiement — ligne 3 : pas de cible — non enregistrée*) ; il suffit de la corriger et d'enregistrer de nouveau. Une valeur accepte tous les caractères — `&`, `<`, guillemets, apostrophes — et se relit telle qu'elle a été saisie.
 
 Aucune sauvegarde automatique : les modifications non enregistrées sont perdues au rechargement de la page ou au changement de fichier.
 
@@ -37353,6 +37639,7 @@ Une sous-section **Date Input Format** distincte est placée sous les champs d'e
 | Format | Exemple | Remarques |
 |---|---|---|
 | `dd/MM/yyyy` | `31/12/2024` | Format français / européen courant. |
+| `dd/MM/yy` | `31/12/24` | Année sur deux chiffres. |
 | `MM/dd/yyyy` | `12/31/2024` | Format états-unien. |
 | `dd-MM-yyyy` | `31-12-2024` | Format européen à tirets. |
 | `yyyy-MM-dd` | `2024-12-31` | ISO 8601 — **pas de conversion**, la valeur source est transmise telle quelle. |
@@ -37469,7 +37756,7 @@ Sous la valeur par défaut, un éditeur de règles permet de faire varier le cod
 
 Chaque **règle** comporte :
 
-- Un **combinateur logique** — `AND` (toutes les conditions doivent être satisfaites) ou `OR` (au moins une).
+- Un **combinateur logique** — `ET` (toutes les conditions doivent être satisfaites) ou `OU` (au moins une).
 - Un **résultat** — le code de type à émettre quand la règle se déclenche (choisi dans la même liste *invoice-types*).
 - Une ou plusieurs **conditions**, chacune composée de :
   - Un **champ** — un nom de variable `TAG_*` (par ex. `TAG_TOTAL_HT`).
@@ -37477,6 +37764,8 @@ Chaque **règle** comporte :
   - Une **valeur** — requise pour `eq` / `ne` / `contains` / `not-contains` ; ignorée sinon.
 
 ### Opérateurs
+
+Les opérateurs et la logique s'affichent dans la langue de l'interface ; les codes entre parenthèses sont ceux qu'enregistre la feuille de style.
 
 | Opérateur | Signification | Valeur requise |
 |---|---|---|
@@ -37563,7 +37852,7 @@ La liste complète est gérée dans la liste de référence *profile-ids* (*Conf
 
 ## Sélection par règles
 
-L'éditeur de règles est identique à celui de l'onglet [Type de facture](./invoice-type.md) — combinateur `AND` / `OR`, mêmes dix opérateurs (`gt0`, `lt0`, `ge0`, `le0`, `eq`, `ne`, `not-empty`, `empty`, `contains`, `not-contains`), évaluation de haut en bas avec la première règle satisfaite qui l'emporte, et des poignées pour réordonner la liste et placer les cas les plus spécifiques en premier. Le sélecteur de résultat reprend les valeurs *profile-ids*.
+L'éditeur de règles est identique à celui de l'onglet [Type de facture](./invoice-type.md) — combinateur `ET` / `OU`, mêmes dix opérateurs (`gt0`, `lt0`, `ge0`, `le0`, `eq`, `ne`, `not-empty`, `empty`, `contains`, `not-contains`), évaluation de haut en bas avec la première règle satisfaite qui l'emporte, et des poignées pour réordonner la liste et placer les cas les plus spécifiques en premier. Le sélecteur de résultat reprend les valeurs *profile-ids*.
 
 Les règles combinent typiquement la classification produit / ligne de la source avec des indicateurs de cycle de vie pour déterminer le bon code Cadre.
 
@@ -38079,7 +38368,7 @@ Certaines lignes de la source ne sont pas des lignes de facture au sens de la no
 
 ### Règles
 
-Chaque règle comporte une **Logique** (AND / OR entre ses conditions), ses conditions et un **Résultat** :
+Chaque règle comporte une **Logique** (ET / OU entre ses conditions), ses conditions et un **Résultat** :
 
 | Partie | Description |
 |---|---|
@@ -38096,6 +38385,7 @@ Les règles se lisent de haut en bas et la première qui correspond s'applique :
 - Un code lu dans un champ passe par la **Correspondance des codes source** de son bloc, comme tout code source ; le motif suit les règles de [Choix du code et du motif](#how-the-code-and-the-text-are-chosen).
 - Les totaux suivent : somme des lignes (BT-106), des remises (BT-107), des frais (BT-108) et les totaux qui en découlent.
 - Le fichier source et le PDF lisible ne changent pas.
+- Quand toutes les lignes d'une facture correspondent — une facture composée uniquement de port, par exemple —, ses lignes restent des lignes de facture et aucun frais ni aucune remise de document n'est créé : une facture UBL doit compter au moins une ligne. Une facture qui comporte aussi d'autres lignes est traitée comme ci-dessus.
 
 Les règles définies dans les valeurs partagées s'appliquent à tous les documents ; un document peut les surcharger avec le reste de l'onglet.
 
@@ -39049,6 +39339,7 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
 - Barre latérale → **Gestion → Modèles PDF**.
 - La page liste toutes les mises en page du catalogue. Les entrées **`built-in`** et **`built-in-modern`** sont les deux mises en page livrées — les mêmes sections dessinées dans le [style classique et le style moderne](#style), en lecture seule et toujours présentes ; `built-in` sert de valeur de repli.
 - La mise en page par défaut courante — c'est-à-dire celle utilisée par tout document sans `pdfTemplate` explicite — est marquée d'une étoile jaune ★ dans la liste.
+- La page et son éditeur visuel suivent la langue de l'interface (palette, inspecteur, panneau des libellés, aperçu). Les noms des sections et de leurs options aussi.
 
 ---
 
@@ -39557,7 +39848,7 @@ Le modèle de destinataire comporte deux parties indépendantes : une **cible po
 
 | Champ | Description |
 |---|---|
-| **Cible portail** | Choisit la cible portail — `Utilisateur (par identifiant)`, `Rôle`, ou **Tout le monde** (vide). *Tout le monde* écrit une seule ligne `F564253` sous la sentinelle `*`, visible dans toutes les boîtes de réception, que l'authentification soit activée ou non. |
+| **Cible portail** | Choisit la cible portail — `Utilisateur (par identifiant)`, `Rôle`, ou **Tout le monde** (vide). *Tout le monde* écrit une seule ligne `F564253` sous la sentinelle `*`, visible dans toutes les boîtes de réception, que l'authentification soit activée ou non. Authentification activée, chaque utilisateur la lit ou la supprime pour lui seul (voir [Notifications adressées à tous](../application/notifications.md#everyone)). |
 | **Identifiant / Nom de rôle** | Identifiant ou nom de rôle sélectionné par *Cible portail*. Texte libre — l'auto-complétion vient de la base connectée quand elle est disponible. |
 | **Liste d'e-mails** | Liste indépendante d'adresses e-mail, séparées par `,` ou `;`. Chaque adresse reçoit son propre e-mail (pas d'en-tête `To:` partagé). Indépendante de la cible portail ci-dessus. |
 
@@ -39623,7 +39914,7 @@ Les appels d'action sont exécutés **avant** le canal e-mail : un `transport.cl
 
 Un runner *Test* synchrone. Il accepte un triplet `(doc, dct, kco)`, optionnellement un code statut et un message personnalisé, puis **exécute réellement la règle** sur tous les canaux activés — l'écriture portail arrive dans la boîte, la chaîne d'actions s'exécute, l'e-mail part par SMTP. La bannière de résultat indique les compteurs d'envoi (`✓ Émis · 1 portail · 2 e-mails · 3 action(s) exécutée(s)`) ou la première erreur.
 
-Le panneau de test n'enregistre pas la règle — il exécute uniquement ce qui figure actuellement dans le formulaire. Utile pour valider les modifications avant un clic sur *Enregistrer*.
+Le panneau de test n'enregistre pas la règle — il exécute uniquement ce qui figure actuellement dans le formulaire. Utile pour valider les modifications avant un clic sur *Enregistrer*. Comme il envoie réellement, le serveur ne l'exécute que pour un utilisateur qui a accès à la page Règles de notification ou aux Paramètres.
 
 ---
 
@@ -39987,6 +40278,14 @@ Des messages en ligne s'affichent en haut du panneau principal et disparaissent 
 
 ---
 
+## Accès
+
+La page s'accorde avec la page **Versions fichiers** des [rôles](../configuration/security/roles.md). Déposer une nouvelle version (depuis la barre d'outils ou par **Enregistrer** dans l'éditeur), restaurer une version, exporter ou importer un package demandent cette page ou la fonctionnalité *Accès aux paramètres* ; le serveur le contrôle (voir [Droits contrôlés par le serveur](../configuration/security/roles.md#server-checks)).
+
+Le dépôt, la restauration et l'import de package ne portent que sur les fichiers des dossiers `config`, `template`, `ubl` et `xslt` de l'environnement. Les fichiers cachés, comme la clé maître, ne sont jamais exportés ; à l'import, une entrée de package hors de ces dossiers, ou cachée, est ignorée.
+
+---
+
 ## Conseils & bonnes pratiques
 
 - **Utiliser l'éditeur pour les ajustements ponctuels**, le téléversement pour les remplacements en masse. L'éditeur enregistre une nouvelle version avec un commentaire `Edited in browser` clairement repérable dans l'historique.
@@ -40206,8 +40505,11 @@ Disposer le JAR et un environnement par instance de service, puis piloter chaque
 | **`restart <env> [port]`** | Raccourci : `stop` puis `start`. |
 | **`status [env]`** | Avec un nom d'environnement, indique `running` (avec PID) ou `not running`. Sans argument, parcourt tous les `nomaubl-*.pid` et affiche l'état de chaque instance — et purge les PID obsolètes correspondant à des processus disparus. |
 | **`log <env>`** | Suivi en continu du fichier journal (`tail -f nomaubl-<env>.log`). |
+| **`hub …`** | Plusieurs environnements derrière une seule adresse — voir [`hub`](#hub). |
 | **`upgrade <env>`** | Mise à jour de bout en bout d'un environnement existant vers le JAR en place. Voir [`upgrade`](#upgrade) plus bas. |
 | **`backfill-vat <env> <dateDebut> <dateFin>`** | Reconstruit la table des détails TVA (`F564234`) pour chaque facture émise entre `dateDebut` et `dateFin` à partir du document UBL déjà conservé sur chaque en-tête. Voir [`backfill-vat`](#backfill-vat) plus bas. |
+
+### Formes courtes des modes du JAR \{#short-forms\}
 
 Au-delà du contrôle de service, le wrapper propose des **formes courtes** des modes de traitement et de synchronisation du JAR :
 
@@ -40294,6 +40596,34 @@ Autres cas courants :
 | `-Djava.io.tmpdir=/var/tmp/nomaubl` | Déplacer le répertoire temporaire hors de `/tmp` en cas de pression mémoire. |
 
 `JAVA_OPTS` n'apparaît pas dans la bannière `--help` — c'est un réglage exploitation, pas une option de ligne de commande.
+
+---
+
+## `hub` — plusieurs environnements derrière une seule adresse \{#hub\}
+
+`nomaubl.sh hub` présente un choix d'environnement et sert chaque environnement sous son propre chemin (`/<environnement>/`), avec un écran d'administration. Description complète : [Hub](../installation/hub.md).
+
+| Sous-commande | Effet |
+|---|---|
+| **`hub start [port]`** | Démarre le hub en arrière-plan — port indiqué, sinon celui du dernier démarrage, sinon `DEFAULT_PORT`. Les environnements réglés pour démarrer avec le hub démarrent avec lui. |
+| **`hub stop`** | Arrête le hub et les environnements qu'il a démarrés. |
+| **`hub restart [port]`** | Arrête puis redémarre — après l'installation d'une nouvelle version. |
+| **`hub status`** | Démarré ou non, PID et port. |
+| **`hub token`** | Affiche un nouveau jeton d'administration ; le serveur n'en garde que l'empreinte. |
+| **`hub log`** | Suit `nomaubl-hub.log`. |
+
+Le hub lit le même `nomaubl.conf` que les autres commandes : `ENV_HOME` désigne le dossier de ses environnements, et `JAVA_OPTS` — `%ENV%` et `%ENV_HOME%` remplacés pour chaque environnement — est transmis à chaque environnement qu'il démarre. Un environnement démarré par le hub apparaît démarré dans `nomaubl.sh status`, et `nomaubl.sh start` refuse d'en lancer une seconde copie : le démarrer, l'arrêter et le mettre à jour depuis l'administration du hub.
+
+### Plusieurs serveurs — `--every-server` \{#every-server\}
+
+Quand **Run the jobs on one server only** est activé ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting` et `-fetch-all` ne s'exécutent que sur le serveur qui exécute les traitements ; ailleurs, ils indiquent ce serveur et s'arrêtent sans rien faire. La même ligne cron peut donc figurer sur chaque serveur. `--every-server` force l'exécution, pour des dossiers propres à chaque serveur :
+
+```bash
+./nomaubl.sh watch-folders prod --every-server
+./nomaubl.sh fetch-import prod --every-server
+```
+
+`-process` n'est jamais retenu.
 
 ---
 
@@ -40963,7 +41293,7 @@ Un éditeur à section unique — une entrée globale, qui n'ouvre que son ongle
 
 ## Recherche
 
-Le champ placé au-dessus de la navigation — *Search a setting, a field, a template…* — porte sur les libellés et descriptions des entrées, les noms de modèles et **les libellés, aides et clés de tous les champs** des éditeurs. Les domaines concernés se déplient, et une ligne sous chaque entrée indique les champs trouvés, avec leur groupe (trois au plus) :
+Le champ placé au-dessus de la navigation — *Search a setting, a field, a template…* — porte sur les libellés et descriptions des entrées, les noms de modèles et, pour **chaque champ** des éditeurs, son libellé, sa clé et le texte d'aide affiché sous lui. Les domaines concernés se déplient, et une ligne sous chaque entrée indique les champs trouvés, avec leur groupe (trois au plus) :
 
 > ↳ Processing log (days) (Retention) · Step timings (days) (Retention) · Job runs (days) (Retention)
 
@@ -40986,9 +41316,41 @@ Les réglages rarement modifiés sont repliés sous une ligne **Advanced**, ferm
 | **Copy** | Duplique le modèle sélectionné sous un nouveau nom. Indisponible sur les modèles système. |
 | **Remove** | Supprime le modèle sélectionné. Indisponible sur les modèles système. |
 | **Description (optional)** | Description libre du modèle, affichée sous son entrée. |
-| **Save** | Enregistre le modèle en cours de modification. La barre d'état en bas de l'éditeur indique le résultat. |
+| **Save** | Enregistre le modèle en cours de modification. La barre d'état en bas de l'éditeur indique le résultat, y compris le motif d'un [enregistrement refusé](#save-checks). |
 
 Chaque enregistrement est conservé dans les [versions de fichiers](../management/file-versions.md), et les connecteurs, listes et modèles de réglages — hors paramètres globaux et authentification unique — se transportent vers un autre environnement par la [promotion](../management/promotion.md).
+
+---
+
+## Mots de passe et clés \{#secrets\}
+
+Les mots de passe, jetons, clés d'API, secrets client et la clé de licence ne quittent jamais le serveur : partout où les paramètres sont lus, page Paramètres comprise, une valeur enregistrée s'affiche sous la forme `********`.
+
+- **Pour la modifier**, saisir la nouvelle valeur à la place du masque, puis enregistrer.
+- **Pour la conserver**, laisser le champ tel quel : un enregistrement qui renvoie le masque garde la valeur stockée.
+- **Copy**, tout comme une surcharge par société créée à partir des paramètres par défaut (e-invoicing, e-reporting), reprend les identifiants du modèle d'origine.
+
+---
+
+## Contrôles à l'enregistrement \{#save-checks\}
+
+Le serveur contrôle chaque enregistrement, quel que soit l'écran d'où il provient.
+
+**Qui peut enregistrer.** Modifier des paramètres demande la fonctionnalité *Accès aux paramètres*, ou la page qui modifie ce type de paramètres : les documents depuis *Documents* ou *Traiter Document*, les modèles PDF depuis *Modèles PDF*, etc. (liste complète dans [Rôles](./security/roles.md#server-checks)). Sans l'un ni l'autre, l'enregistrement est refusé : *Your role cannot change '…' (Settings access needed).*
+
+**Ce qui est refusé.** Une valeur modifiée par l'enregistrement est refusée, avec son motif, quand elle ferait échouer un traitement ou serait ignorée sans avertissement par la suite :
+
+| Contrôle | Paramètres concernés |
+|---|---|
+| Expression régulière invalide | Les règles de lecture PDF d'un document (correspondance de page, clé de facture, début / fin / lignes ignorées d'un tableau, tableau de TVA, champs d'extraction de la forme `Nom\|expression`) et le modèle de numéro de facture. |
+| JSON illisible | Règles de traitement et de valeur d'un document, modèles PDF, formulaires de saisie, vues de liste, paramètres d'un lot. |
+| Heure hors format `HH:mm`, nombre non numérique | Heure quotidienne d'un lot et *Quiet window* des interrogations ; intervalle d'un lot (minutes) ; chevauchement d'un dossier surveillé (heures). |
+| Motif de fichier invalide | Le motif de fichiers d'un dossier surveillé. |
+| Nom absent ou en double | Un point d'accès d'un connecteur API, une liaison d'action, une action personnalisée. |
+| Modèle inconnu | Un modèle PDF par défaut qui n'existe pas. |
+| Nom invalide | Le nom d'un nouveau modèle : lettres, chiffres, point, tiret et tiret bas, 80 caractères au plus, en commençant par une lettre ou un chiffre. |
+
+Quand plusieurs problèmes se présentent, la barre d'état les liste ensemble. Seules les valeurs modifiées par l'enregistrement sont contrôlées : une valeur enregistrée auparavant ne bloque jamais l'enregistrement d'un autre paramètre. Les modèles système ne peuvent pas être supprimés.
 
 ---
 
@@ -41847,6 +42209,14 @@ Lignes de base conservées par table par la tâche quotidienne **Purge de réten
 
 Avant de saisir une valeur, le bouton **Compter seulement** de la tâche Purge de rétention (ou `java -jar nomaubl.jar -purge <configFile> --dry-run`) indique ce que chaque table perdrait avec les valeurs enregistrées.
 
+### Several servers \{#several-servers\}
+
+| Champ | Description |
+|---|---|
+| **Run the jobs on one server only** | `N` *(défaut)* / `Y`. Pour des serveurs qui partagent cette base : les traitements planifiés et les lignes de commande de relève (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting`, `-fetch-all`) s'exécutent sur un seul d'entre eux ; les autres attendent, et l'un d'eux prend le relais en moins de deux minutes si ce serveur s'arrête, à partir du point atteint — les points d'avancement ne reculent jamais. La même ligne cron peut donc figurer sur chaque serveur. Avant de repasser à `N`, désactiver les traitements sur les autres serveurs. |
+
+Avec `Y`, la page [Tâches planifiées](../../sync/scheduled-jobs/overview.md#several-servers) indique le serveur qui exécute les traitements, un lot peut toujours s'exécuter sur chaque serveur, et une ligne de commande accepte `--every-server` pour s'exécuter malgré tout — voir [Ligne de commande](../../management/command-line.md#every-server). L'administration du hub déplace les traitements vers un autre serveur, et sa synchronisation recopie alors le choix des traitements exécutés et leur fréquence — voir [Hub](../../installation/hub.md#one-server).
+
 ### BIP print queue
 
 | Champ | Description |
@@ -41884,8 +42254,9 @@ Sous le champ, une ligne indique ce que donne la clé **enregistrée** — *Save
 |---|---|
 | **Enable Authentication** | `Y` / `N` — active la connexion utilisateur par mot de passe. À `N`, NomaUBL s'exécute sans contrôle d'authentification préalable (typiquement en environnement de développement ou en installation interne derrière un VPN d'entreprise). |
 | **Auth Mode** | `internal` / `oidc` / `both` — pilote l'écran de connexion. `internal` *(défaut)* conserve le formulaire local nom d'utilisateur + mot de passe. `oidc` bascule sur un bouton de connexion unique (SSO). `both` affiche le bouton SSO au-dessus du formulaire local, ce qui laisse une porte de secours pour un administrateur disposant d'un compte en base si le fournisseur d'identité est indisponible. À coupler avec le [template OIDC](./oidc.md) pour configurer le SSO côté NomaUBL. |
-| **Public address** | Adresse à laquelle les utilisateurs joignent cette instance (`https://nomaubl.example.com`) : les liens de réinitialisation de mot de passe et la [connexion depuis Claude](../../application/claude-mcp.md#connect) s'appuient dessus. Vide = l'adresse de la requête. À renseigner derrière un proxy inverse. |
+| **Public address** | Adresse à laquelle les utilisateurs joignent cette instance (`https://nomaubl.example.com`) : les liens de réinitialisation de mot de passe et la [connexion depuis Claude](../../application/claude-mcp.md#connect) s'appuient dessus. Vide = l'adresse de la requête. À renseigner derrière un proxy inverse. Derrière le [hub](../../installation/hub.md), le laisser vide suffit : les liens reprennent le chemin de l'environnement ; une adresse saisie doit l'inclure (`https://serveur/prod`). |
 | **Session Timeout (minutes)** | Durée de validité d'une session utilisateur authentifiée, exprimée en minutes. Valeur par défaut `480` (8 heures). |
+| **Acting user secret** | Secret partagé avec une autre application autorisée à agir pour un utilisateur — un rôle doté du droit **Agir pour un utilisateur**. Vide = désactivé. |
 
 :::info[Réinitialisation de mot de passe en self-service]
 Quand **Auth Mode = `internal`** (ou `both`), l'écran de connexion affiche un lien *Mot de passe oublié ?*. L'utilisateur saisit son identifiant et son e-mail ; en cas de correspondance avec un compte actif, un lien à usage unique valable 60 minutes est envoyé à l'e-mail enregistré. Le lien ouvre une page dédiée pour choisir un nouveau mot de passe.
@@ -42456,7 +42827,7 @@ Source: https://docs.nomana-it.fr/fr/nomaubl/configuration/list-views/
 
 Modifier la spécification de colonnes par vue (libellés, format, alignement, largeur, liste blanche de filtres) pour chaque page de liste NomaUBL — Factures, Erreurs d'intégration, Journal des traitements, E-Reporting — et ajouter de nouvelles colonnes depuis le catalogue de la vue sans écrire de code.
 
-L'éditeur **Vues de liste** est la page de configuration des grilles construites sur la table de données partagée — factures, e-documents, e-reporting, les quatre vues du [Diagnostic](../application/diagnostics/overview.md), les tâches planifiées et leurs exécutions, les vues de la [référence développeur](../references/developer.md) et l'aperçu d'import de la [promotion](../management/promotion.md) ; la liste complète figure sous [Vues](#view-selector). Une spec JSON par vue pilote la forme des colonnes sur chaque grille — libellés, type, format, alignement, largeur, tri par défaut et la liste blanche des filtres — modifiable ici sans toucher au code.
+L'éditeur **Vues de liste** est la page de configuration des grilles construites sur la table de données partagée — factures, e-documents, e-reporting, les vues du [Diagnostic](../application/diagnostics/overview.md), les tâches planifiées et leurs exécutions, les vues de la [référence développeur](../references/developer.md) et l'aperçu d'import de la [promotion](../management/promotion.md) ; la liste complète figure sous [Vues](#view-selector). Une spec JSON par vue pilote la forme des colonnes sur chaque grille — libellés, type, format, alignement, largeur, tri par défaut et la liste blanche des filtres — modifiable ici sans toucher au code.
 
 Un second concept vit à côté de la spec : le **catalogue de colonnes**. Chaque vue livre un catalogue de toutes les colonnes que les tables sous-jacentes peuvent produire — le catalogue est la source de vérité de ce qui est adressable, la spec en sélectionne un sous-ensemble et le présente. Le picker `+ Ajouter une colonne` est juste une vue filtrée du catalogue.
 
@@ -43121,12 +43492,12 @@ Esker prend la facture en deux appels, câblés comme un connecteur API `pa-defa
 
 | Étape | Endpoint | Ce qu'il fait |
 |---|---|---|
-| **Envoi** | `POST /api/v1/fileContent` | Un corps JSON porte l'UBL en base64 (`{{content}}`) ; la directive `decode=b64` placée dans ce corps indique à *Esker* que le contenu est en base64, donc aucun fichier temporaire n'est nécessaire. La réponse renvoie un id de fichier, mappé sur `uuid` dans *Response Mappings*. |
-| **Import status** | `POST /api/v1/process/{{processName}}` | Mappé sur le slot **import-status** — fetch-import l'appelle au prochain cycle. Il déclenche le traitement effectif en utilisant l'id de fichier de l'envoi. |
+| **import** | `POST /api/v1/fileContent` | Dépose le fichier : un corps JSON porte l'UBL en base64 (`{{content}}`) ; la directive `decode=b64` placée dans ce corps indique à *Esker* que le contenu est en base64, donc aucun fichier temporaire n'est nécessaire. **Then endpoint** = `import-submit`, **Id field** = `id` : l'id de fichier de la réponse est transmis au second appel. |
+| **import-submit** | `POST /api/v1/process/<nom du process>` | Soumet le fichier déposé, dans le même envoi : corps `{"document":{"id":"{{prevId}}"}}` (voir [Chaînage d'endpoints](#endpoint-chaining)). |
+
+Les deux appels forment un seul envoi : si le second échoue, la facture passe en erreur d'envoi (`9904`) avec sa cause : elle n'est pas comptée comme envoyée.
 
 L'authentification est `OAUTH2` avec un **Body Content-Type** form-urlencoded ; laisser le **Body template** vide laisse NomaUBL émettre seul `grant_type=client_credentials&client_id={{username}}&client_secret={{password}}`.
-
-Le slot import-status est repointé vers le second endpoint depuis le champ **Import status** dans [E-Invoicing → Actions](./system/einvoicing.md) — le nom du slot remplace l'endpoint par défaut du connecteur, de sorte que le même connecteur sert l'envoi et l'interrogation du statut.
 
 :::tip
 Les PA qui ne renvoient pas le vocabulaire standard `success/pending/failed` (Esker, IOPOLE, …) sont lues correctement par import-status : un vrai échec HTTP compte en erreur, tandis qu'un `2xx` sans champ `status` suit la branche optimiste (succès). Activer **Debug** à l'étape Connection pendant le câblage des deux endpoints pour suivre les traces.
@@ -43497,7 +43868,7 @@ L'éditeur présente ses **quatre sections sous forme de cartes d'étape**, alig
 | Champ | Description |
 |---|---|
 | **DB User** | Compte de base disposant des droits nécessaires pour lire et écrire dans toutes les tables NomaUBL (et les créer à l'initialisation). |
-| **DB Password** | Mot de passe du compte. Stocké encodé en Base64 dans le fichier de configuration. |
+| **DB Password** | Mot de passe du compte. Une fois enregistré, il s'affiche sous la forme `********` : saisir une nouvelle valeur à sa place pour le changer, ne pas y toucher pour le conserver. |
 
 ---
 
@@ -43593,16 +43964,16 @@ La vue **Tables** de la page [Développeur](../../references/developer.md) (*Doc
 
 ---
 
-## Carte 4 — Initialize
+## Carte 4 — Initialize \{#initialize\}
 
 Initialisation en un clic d'une base NomaUBL vierge.
 
 | Élément | Description |
 |---|---|
-| Bouton **Initialiser la base** | Crée toutes les tables NomaUBL absentes et provisionne l'utilisateur `admin` par défaut ainsi que les rôles `admin` et `viewer`. |
-| **Zone de log** | Affiche la sortie de l'exécution ligne à ligne, avec une couleur par préfixe : `OK:` vert pour les instructions exécutées, `EXISTS:` atténué pour les objets déjà présents, `FAIL:` / `ERROR:` rouge pour les échecs réels. La zone de log occupe désormais l'espace disponible (plus de plafond fixe à 200 px). |
+| Bouton **Initialiser la base** | Crée toutes les tables NomaUBL absentes et provisionne l'utilisateur `admin` par défaut ainsi que les rôles `admin` et `viewer`. Quand la connexion est activée, l'opération demande la fonctionnalité *Accès aux paramètres*. |
+| **Zone de log** | Affiche la sortie de l'exécution ligne à ligne, avec une couleur par préfixe : `OK:` vert pour les instructions exécutées, `EXISTS:` atténué pour les objets déjà présents, `FAIL:` / `ERROR:` rouge pour les échecs réels. La zone de log occupe toute la hauteur disponible. |
 
-L'opération **peut être relancée sans risque** — les tables et utilisateurs déjà présents ne sont pas modifiés ; chaque exécution post-montée de version se contente de créer les nouvelles tables et de recréer les autorisations par défaut manquantes. Cycle de vie typique :
+L'opération **peut être relancée sans risque** — les tables et utilisateurs déjà présents ne sont pas modifiés ; après une montée de version, chaque exécution se contente de créer les nouvelles tables et de recréer les autorisations par défaut manquantes : le rôle `admin` retrouve toutes les pages qui lui manquent, y compris celles qu'apporte une nouvelle version (par exemple la vue Utilisation de l'IA du Diagnostic). Cycle de vie typique :
 
 1. Nouveau déploiement → exécuter *Initialiser la base* une fois. Toutes les tables sont créées, l'utilisateur `admin` par défaut est provisionné.
 2. Montée de version qui ajoute des tables → relancer *Initialiser la base*. Seules les tables manquantes sont créées.
@@ -43751,6 +44122,8 @@ Gérer les comptes utilisateurs NomaUBL : création, modification, désactivatio
 Cet écran gère les comptes utilisateurs NomaUBL : création de nouveaux utilisateurs, affectation d'un **rôle** (défini dans *Configuration → Security → Roles*), édition du profil, désactivation des comptes et réinitialisation des mots de passe.
 
 Les comptes utilisateurs sont applicatifs et indépendants de la source — ils s'appliquent indifféremment quand NomaUBL est connecté à JD Edwards, SAP, NetSuite ou un ERP personnalisé. Le compte `admin` par défaut (avec les rôles initiaux) est provisionné par l'action **Initialize Database** de *Database Connectors → NomaUBL*.
+
+Créer, modifier et supprimer des comptes demande la fonctionnalité *Accès aux paramètres*, contrôlée par le serveur (voir [Droits contrôlés par le serveur](./roles.md#server-checks)). Sans elle, un utilisateur peut tout de même enregistrer son propre nom complet et son e-mail depuis sa fenêtre de profil, mais pas son rôle ni son statut.
 
 ---
 
@@ -43901,10 +44274,11 @@ Quelques drapeaux binaires. Chaque ligne combine une case à cocher et un libell
 | **Accès aux paramètres** | *Peut ouvrir la page Paramètres (modèles, connecteurs)* | Ouvre l'intégralité du menu Configuration. Le rôle reçoit alors la pastille `Admin` dans la liste. |
 | **Lecture seule** | *Aucune modification, suppression ni renvoi, même sur les pages autorisées* | L'utilisateur peut consulter l'application, mais toutes les actions d'écriture sont désactivées — surcharge entièrement l'onglet *Actions*. |
 | **Accès MCP** | *Peut connecter Claude (Desktop, Code) à cette instance sous son compte* | Affiche l'onglet **Claude (MCP)** dans la fenêtre de profil et autorise le client Claude de l'utilisateur à appeler l'instance — voir [Claude (MCP)](../../application/claude-mcp.md). Aucun rôle ne l'a par défaut. |
+| **Agir pour un utilisateur** | *Une application connectée avec ce rôle peut ouvrir la boîte de notifications d'un utilisateur nommé, avec un jeton signé* | Pour une application qui appelle l'API de NomaUBL sous son propre compte : ce droit lui permet de lire les notifications d'un utilisateur donné, au moyen d'un jeton de courte durée signé avec le secret partagé avec NomaUBL (*Acting user secret*, [paramètres globaux](../system/global.md) › *Authentication*). Aucun rôle ne l'a par défaut. |
 
 ### Pages autorisées
 
-Les pages se présentent en **une carte par groupe du menu latéral** — mêmes groupes, même ordre, mêmes noms : *Navigation*, *Synchronisation*, *Traitement*, *UBL*, *Extraction*, *Gestion*, *Documentation*. Chaque page est une **pastille** portant son libellé de menu ; une pastille cochée affiche une coche, et son survol indique l'identifiant de la page. L'en-tête de la carte donne le nombre de pages accordées (`3/10`) et un lien **tout** / **aucun** qui bascule le groupe entier.
+Les pages se présentent en **une carte par groupe du menu latéral** — mêmes groupes, même ordre, mêmes noms : *Navigation*, *Synchronisation*, *Traitement*, *UBL*, *Extraction*, *Gestion*, *Documentation*. Chaque page est une **pastille** portant son libellé de menu ; une pastille cochée affiche une coche, et son survol indique l'identifiant de la page suivi d'une ligne qui décrit ce qu'elle donne (*La liste des factures : détail, cycle de vie, PDF et UBL, et les actions sur une facture.*). L'en-tête de la carte donne le nombre de pages accordées (`3/10`) et un lien **tout** / **aucun** qui bascule le groupe entier.
 
   
     Allowed Pages(empty = all pages allowed)
@@ -43968,7 +44342,7 @@ Règles :
 
 - **Toutes** / **Aucune**, au-dessus des cartes, accordent ou retirent toutes les pages d'un coup ; le lien **tout** / **aucun** d'une carte fait de même pour son groupe.
 - **Liste vide = toutes les pages autorisées.** Même convention que les autres listes : un rôle sans filtre voit tout.
-- Le rôle `admin` créé à l'initialisation reçoit tous les identifiants de page ci-dessus, y compris Déclaration de TVA, Rapports et Historique des mises à jour.
+- Le rôle `admin` créé à l'initialisation reçoit tous les identifiants de page ci-dessus, y compris Déclaration de TVA, Rapports, Historique des mises à jour et la vue Utilisation de l'IA. Sur une installation existante, **Initialiser la base** ([base NomaUBL](../database-connectors/nomaubl.md#initialize)) ajoute au rôle `admin` les pages qui lui manquent ; une page peut aussi être cochée à la main.
 
 ---
 
@@ -44093,6 +44467,43 @@ Liste les utilisateurs actuellement rattachés au rôle :
 | **Statut** | `Actif` (vert) ou `Inactif` (rouge). |
 
 Cette vue est **en lecture seule** — pour ajouter ou retirer un utilisateur d'un rôle, passer par l'éditeur *Configuration → Security → Utilisateurs*.
+
+---
+
+## Droits contrôlés par le serveur \{#server-checks\}
+
+Les droits ne se limitent pas à ce qu'affichent les écrans : le serveur les contrôle à chaque modification, quel que soit le client qui l'envoie. Quand la connexion est désactivée, aucun contrôle n'a lieu.
+
+### Comptes, rôles et base
+
+Créer, modifier ou supprimer un [compte utilisateur](./users.md) ou un rôle, et lancer **Initialiser la base**, demandent la fonctionnalité *Accès aux paramètres*. Chaque utilisateur peut toujours enregistrer son propre nom complet et son e-mail depuis sa fenêtre de profil.
+
+### Paramètres
+
+Modifier des paramètres demande la fonctionnalité *Accès aux paramètres*, ou la page qui modifie ce type de paramètres :
+
+| Paramètres | Page qui autorise aussi la modification |
+|---|---|
+| Paramétrage des documents | *Documents* ou *Traiter Document* |
+| Modèles PDF, et modèle PDF par défaut | *Modèles PDF* |
+| Règles de notification | *Règles de notification* |
+| Rapports quotidiens, reprises automatiques, contrôles du cycle de vie, lots | *Tâches planifiées* |
+| Dossiers surveillés | *Dossiers surveillés* |
+| Liaisons d'actions et actions personnalisées | *Actions* |
+| Tout le reste | — (*Accès aux paramètres* uniquement) |
+
+L'essai d'une règle de notification ou d'un rapport quotidien procède à un envoi réel : il demande *Règles de notification* (pour une règle) ou *Tâches planifiées* (pour un rapport), ou bien *Accès aux paramètres*. Le contenu admis à l'enregistrement est décrit dans [Contrôles à l'enregistrement](../settings-overview.md#save-checks).
+
+### Fichiers du serveur
+
+Les écrans n'accèdent qu'aux dossiers propres à l'environnement et à ceux que ses paramètres désignent ; un fichier caché (nom commençant par un point, comme la clé maître) et tout chemin contenant `..` sont refusés. La lecture reste ouverte à tout utilisateur connecté dans ces dossiers ; avec *Accès aux paramètres*, il reste possible de parcourir n'importe quel dossier du serveur pour en choisir un dans un éditeur de paramètres. L'écriture n'accepte que des feuilles de style et des fichiers de données — `xml`, `xsl`, `xslt`, `sch`, `json`, `txt`, `csv` — et demande *Accès aux paramètres* ou la page concernée :
+
+| Opération | Page qui l'autorise |
+|---|---|
+| Enregistrer une feuille de style ou un fichier XML | *Éditeur XSL*, *Visionneuse XML* ou *Défauts UBL* |
+| Copier un fichier (*New Transform*) | *Éditeur XSL* |
+| Déposer un fichier à traiter | *Traiter Document* ou *Validation UBL* |
+| Déposer ou restaurer une version, exporter ou importer un paquet | *Versions fichiers* |
 
 ---
 
@@ -44797,17 +45208,19 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
 
   
     Versions
+    2026.12.01.1 · 2026-12-01
+    2026.11.30.1 · 2026-11-30
     2026.11.27.1 · 2026-11-27
     2026.11.26.1 · 2026-11-26
     2026.11.25.1 · 2026-11-25
     2026.11.23.1 · 2026-11-23
-    2026.11.21.1 · 2026-11-21
-    2026.11.20.1 · 2026-11-20
   
   
-    Toutes les versions (139)
+    Toutes les versions (141)
     
       2026-11
+      2026.11.21.1 · 2026-11-21
+      2026.11.20.1 · 2026-11-20
       2026.11.19.1 · 2026-11-19
       2026.11.18.1 · 2026-11-18
       2026.11.16.1 · 2026-11-16
@@ -44966,6 +45379,82 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
   
 
 {/* versions:end */}
+
+---
+
+## 2026.12.01.1 — 2026-12-01 \{#v2026-12-01-1\}
+
+### Sécurité
+
+- **Un secret enregistré ne peut plus être lu par un enregistrement de paramètres.** L'option qui fait suivre un secret à son entrée quand une liste est renumérotée (`move`) pouvait viser une clé ordinaire, où le secret apparaissait alors en clair. Elle ne s'applique plus qu'entre deux clés secrètes, qui restent masquées.
+
+### Corrections
+
+- **Le filtre sur le numéro de document repasse par l'index.** Depuis la version précédente, un numéro saisi dans les listes des factures, des documents ou des erreurs d'intégration parcourait toute la table ; il part désormais sur « égal » et est trouvé par l'index. « Contient » reste dans le menu des opérateurs.
+- **Langue de l'interface.** Les refus d'accès, les sections et options du concepteur PDF ainsi que les messages de document en double et d'erreur de traitement suivent la langue de l'interface ; libellés corrigés (compteurs du hub, vues du diagnostic, montant de base).
+- **La création d'environnement** ne propose plus SQL Server, que les tables de NomaUBL ne prennent pas en charge (toujours disponible pour les connecteurs SQL).
+- **Valeurs par défaut UBL : caractères spéciaux enregistrés correctement.** Un nom de société, une rue, une note ou une valeur de règle contenant `&`, `<`, un guillemet ou une apostrophe pouvait rendre la feuille de style incompilable ; ces valeurs sont désormais écrites et relues correctement. Deux notes du même type reçoivent des noms distincts au lieu de casser la feuille de style, et une ligne incomplète (règle sans champ, correspondance sans cible, société sans code…) est signalée après l'enregistrement au lieu d'être ignorée sans avertissement.
+- **PDF JD Edwards sans clé de facture.** Un état qui imprime des totaux ou des lignes avant son premier en-tête (par exemple R5803B505A) donne désormais un XML bien formé ; son traitement échouait jusqu'ici.
+- **Les valeurs de mapping assemblées par ` + ` sont lues partie par partie.** Une valeur commençant par `//` ou `sum(`, ou commençant et finissant par le même guillemet (`` `Ref-` + DocNumber + ` EUR` ``), était lue d'un seul bloc et donnait un résultat faux ou vide. Les valeurs qui fonctionnaient ne changent pas. Effectif après la mise à jour de l'environnement.
+- **Les spools UBL ne laissent plus un dossier de travail par fichier.** Avec la facture lisible (ou une pièce jointe générée) sur un document de source UBL, chaque fichier traité laissait sous le répertoire de traitement un dossier contenant son PDF. Le PDF et son dossier sont désormais supprimés une fois intégrés. Les dossiers laissés par les traitements précédents peuvent être supprimés.
+- **Fenêtre de la facture, classifications d'article.** Toutes les classifications d'une ligne sont affichées, modifiables et supprimables, et « + Classification » en ajoute une même quand la ligne en a déjà. L'enregistrement d'une facture modifiée ne conservait que la première classification de chaque ligne ; toutes sont désormais conservées.
+- **Une facture d'autofacturation est renvoyée par l'import dédié.** Quand le connecteur de la plateforme prévoit un import propre à l'autofacturation, le renvoi (fenêtre de la facture et renvoi en masse) l'utilise désormais, comme le premier envoi ; il passait jusqu'ici par l'import ordinaire.
+- **Une facture composée uniquement de frais de port garde ses lignes.** Avec une règle reprenant des lignes en frais ou remise de document (Valeurs par défaut UBL › Remises / frais, par exemple frais de port → frais FC), une facture dont toutes les lignes répondent à la règle n'avait plus aucune ligne et était refusée par le schéma UBL. Ses lignes restent désormais des lignes de facture, sans frais de document ; une facture qui a aussi d'autres lignes ne change pas. Effectif après la mise à jour de l'environnement.
+- **La copie d'une facture conserve son vendeur et ses notes.** Selon l'ordre de chargement, la copie reprenait parfois le premier vendeur de l'installation et les notes par défaut au lieu de ceux de la facture copiée.
+- **Éditeur XSL, nouvelle transformation.** La feuille de style créée est sélectionnée aussitôt ; le sélecteur restait vide tant que la page n'était pas rouverte.
+- **Éditeur XSL, remises de ligne.** Les champs de remise / majoration de ligne ne s'affichent que si la feuille de style les déclare ; sur une feuille plus ancienne, une valeur pouvait y être saisie et annoncée enregistrée alors que rien n'était écrit.
+
+### Améliorations
+
+- **Modèles PDF : textes avec valeurs.** Le texte d'un bloc peut contenir `{BT-xx}` ou un chemin, imprimé avec les formats de date et de nombre du modèle (« Livré le \{BT-72\} »). De nouvelles routes donnent les champs qu'un bloc peut afficher selon son contexte, la facture d'exemple de l'aperçu et quatre blocs prêts à l'emploi (coordonnées bancaires, conditions de paiement, livraison, attributs d'article).
+- **Fenêtre de la facture, onglet Synthèse.** Les remises et frais de document affichent leur base et leur pourcentage quand la facture les donne.
+- **Tâches planifiées : le journal de chaque exécution.** L'historique affiche le numéro de chaque exécution ; un clic sur une ligne ouvre ce qu'elle a écrit.
+- **Plusieurs serveurs et proxys.** `nomaubl.sh fetch-import` et `fetch-status` acceptent `--every-server` ; derrière un proxy ou le hub, le tableau de bord IT affiche l'adresse de l'appelant, et non celle du proxy.
+- **Rôles : chaque page dit ce qu'elle donne.** La liste des pages de l'éditeur de rôles affiche une description d'une ligne pour chaque page, en français et en anglais, également servie aux autres clients.
+- **Valeurs par défaut UBL : les opérateurs de règle et les formats de date suivent la langue de l'interface** (ils n'existaient qu'en français).
+- **Éditeurs servis aux autres clients.** Le module des valeurs par défaut UBL fournit les listes de la page, les valeurs de départ et les contrôles avant enregistrement ; le module de l'éditeur de documents fournit les règles de valeur et de traitement d'un document.
+- **La vérification d'un mapping par l'API renvoie l'UBL.** `POST /api/xsl/check` avec `"returnUbl": true` renvoie aussi l'UBL obtenu sur l'exemple. Le module de l'éditeur XSL servi aux autres clients lit en outre une valeur de mapping comme la feuille de style (ses parties, son résultat sur un exemple, le chemin que désigne un clic).
+- **Suivre une exécution de tâche, avec son journal.** Lancer une tâche renvoie désormais le numéro de l'exécution, et chaque exécution conserve les lignes qu'elle a écrites (celles du journal serveur pour cette exécution, documents d'un lot compris), lisibles pendant qu'elle tourne puis après, aussi longtemps que les exécutions sont conservées. Par l'API : `POST /api/scheduler/run` → `runId`, `GET /api/scheduler/runs/{runId}`.
+- **Filtres de la liste des documents par l'API.** Le numéro de document accepte tous les opérateurs (égal, différent, inférieur / supérieur, contient, commence par, finit par), toute colonne de la liste peut être filtrée (le nom du client par exemple), et une date accepte une période ou une comparaison. Le numéro de document de la liste des factures accepte les mêmes opérateurs.
+- **Éditeurs pour une application construite sur NomaUBL (Liberty), vérifiés écran contre API.** Chaque éditeur a été comparé, cas par cas, à ce qu'une application obtient par l'API ; les règles que seuls les écrans connaissaient sont maintenant servies avec le reste : éditeur de modèles PDF et de blocs, paramètres des traitements par lot, règles d'enrichissement, emplacements de mappage et chemins d'un exemple, nouvelles notes et sociétés des valeurs par défaut UBL, clé de facture JD Edwards d'un document PDF. Le catalogue des rôles indique comment une restriction d'actions est enregistrée, et la description publiée des paramètres a reçu les conditions et les champs qui lui manquaient.
+
+---
+
+## 2026.11.30.1 — 2026-11-30 \{#v2026-11-30-1\}
+
+### Sécurité
+
+- **Les secrets ne sortent plus du serveur.** Mots de passe, jetons, clés d'API, secrets clients et clé de licence s'affichent `********` partout où les paramètres sont lus, Paramètres compris : pour en changer un, saisissez la nouvelle valeur par-dessus ; enregistrer sans y toucher conserve la valeur en place. Une surcharge par société créée à partir des paramètres par défaut reprend toujours leurs identifiants.
+- **Les modifications de paramètres sont contrôlées par le serveur.** Modifier des paramètres demande désormais l'accès aux Paramètres, ou la page qui gère ce type de paramètres : Documents ou Traiter Document (documents), Modèles PDF (modèles PDF et modèle PDF par défaut), Règles de notification, Tâches planifiées (synthèses, relances, contrôles et lots), Dossiers surveillés, Actions (liaisons d'actions). Jusqu'ici, seuls les écrans l'imposaient.
+- **Comptes, rôles et tests contrôlés par le serveur.** Créer, modifier ou supprimer un compte ou un rôle, et initialiser la base, demandent désormais l'accès aux Paramètres (chacun enregistre toujours son nom et son e-mail depuis son profil) ; tester une règle de notification ou une synthèse, qui envoie réellement, demande sa page ou l'accès aux Paramètres. L'initialisation de la base ne répond plus sans connexion quand la connexion est activée.
+- **Fichiers du serveur limités aux dossiers de l'environnement.** Lire, télécharger, écrire et copier des fichiers depuis les écrans ne donne plus accès qu'aux dossiers de l'environnement et à ceux que ses paramètres désignent ; les fichiers cachés (clé maître, secret du hub) et tout chemin contenant `..` sont refusés partout. L'écriture n'accepte que les feuilles de style et fichiers de données (xml, xsl, xslt, sch, json, txt, csv), jamais un script ni un réglage du lanceur. Écrire, copier, installer le socle XSL, déposer un fichier à traiter, ainsi que le dépôt, la restauration, l'export et l'import de la page Versions des fichiers demandent désormais l'accès aux Paramètres ou la page concernée (éditeur XSL, visionneuse XML, valeurs par défaut UBL, Traiter Document, Validation UBL, Versions des fichiers) ; jusqu'ici, tout utilisateur connecté le pouvait. Avec l'accès aux Paramètres, on parcourt toujours n'importe quel dossier pour en choisir un. Le téléchargement SFTP et le contrôle du mapping restent eux aussi dans les dossiers de l'environnement.
+
+### Corrections
+
+- **Vue Utilisation de l'IA pour le rôle administrateur.** Le rôle admin intégré comprend désormais la vue Utilisation de l'IA du Diagnostic sur les nouvelles installations ; sur une installation existante, cochez-la dans le rôle, ou lancez Initialize dans Paramètres › base NomaUBL, qui complète le rôle admin.
+- **Supprimer une cible de promotion conserve les mots de passe des autres.** Les cibles suivant celle supprimée ne gardaient leur mot de passe que s'il était saisi de nouveau ; sinon, la suivante recevait celui de la cible supprimée. Un enregistrement par l'API peut indiquer où un secret enregistré a été déplacé (`move`), pour une application qui renumérote elle aussi une liste.
+- **Plus de second envoi d'une facture déjà envoyée.** Un nouveau passage d'une source (job JD Edwards relancé, fichier déposé deux fois, récupération qui reprend le même document) ignore une facture envoyée et encore en attente de la plateforme (Envoi à la PA, En attente) au lieu de l'envoyer de nouveau : la plateforme l'aurait reçue deux fois. Le journal de traitement et la facture en donnent la raison. Un vrai renvoi reste possible depuis la fenêtre de la facture (Renvoyer à la PA) ; les factures dont l'envoi a échoué sont retraitées comme avant.
+- **Envois en deux temps (Esker).** Quand la plateforme reçoit une facture en deux appels (dépôt du fichier, puis soumission), un échec du second appel laisse désormais la facture en échec d'envoi avec la cause, au lieu de la compter comme envoyée avec l'identifiant du fichier déposé.
+- **Essai d'une règle de notification par l'API.** Le numéro de facture est lu qu'il soit envoyé comme nombre ou comme texte ; envoyé comme nombre, il était ignoré et l'essai se faisait sans la facture.
+
+### Améliorations
+
+- **Documentation de référence par l'API.** Statuts, codes motifs, matrice des champs UBL et règles métier sont servis par `/api/reference/…`, pour une application construite sur l'API de NomaUBL.
+- **Les enregistrements de paramètres refusent les valeurs qui échoueraient plus tard.** Un enregistrement est refusé, avec la raison, quand une valeur qu'il modifie bloquerait le traitement ou serait ignorée sans le dire : expression régulière invalide (règles de lecture PDF, motif du numéro de facture), JSON illisible (règles de traitement et d'activité, modèles PDF, formulaires de saisie, vues de liste), heure de lot qui n'est pas au format HH:mm ou intervalle qui n'est pas un nombre, motif de dossier surveillé invalide, point d'accès, action ou action personnalisée sans nom ou portant le nom d'une autre, modèle PDF par défaut inexistant. Les valeurs déjà enregistrées ne sont pas revérifiées. Chaque écran affiche désormais un enregistrement refusé au lieu de l'annoncer comme réussi.
+- **Plusieurs environnements derrière une seule adresse (hub).** `nomaubl.sh hub start [port]` présente le choix de l'environnement ; chacun garde son propre processus, ses utilisateurs, sa licence et son journal, et s'ouvre sous son propre chemin (`/<environnement>/`). Les environnements se créent, démarrent, s'arrêtent, redémarrent et se mettent à jour vers la version installée sur le serveur (rapport affiché) depuis l'écran d'administration ou son API, qui règle aussi le démarrage de chacun (avec le hub ou à la main, mémoire, options Java, son propre port pour garder l'adresse utilisée avant le hub) et affiche son journal (jeton donné par `nomaubl.sh hub token` ; aussi `hub stop`, `hub restart`, `hub status`, `hub log`) : la création installe l'environnement, écrit sa connexion à la base et sa licence, prépare sa base (tables, premier compte admin, à changer à la première connexion) et le démarre. Connexions et préférences restent séparées par environnement dans le navigateur. Les installations démarrées par `nomaubl.sh start` ne changent pas. Les liens envoyés par un environnement (réinitialisation du mot de passe, connexion de Claude) portent son chemin sans réglage ; la promotion entre environnements utilise l'adresse de l'environnement (`https://serveur/<environnement>`).
+- **Plusieurs serveurs depuis un seul hub.** Dans Administration › Serveurs, un hub ajoute les hubs des autres serveurs du client (adresse et jeton d'administration de ce serveur, obtenu par `nomaubl.sh hub token` sur place) : leurs environnements s'affichent sous le nom de chaque serveur avec sa version, et se créent, démarrent, s'arrêtent, se mettent à jour et se consultent depuis la même page. Un serveur qui ne répond pas est signalé avec la raison ; chaque serveur reste administrable seul.
+- **Mêmes paramètres sur tous les serveurs.** Un environnement déclaré principal dans ses réglages du hub dispose d'un bouton Synchroniser : il montre, serveur par serveur, ce que recevrait l'environnement du même nom (modifié, nouveau, présent là-bas seulement, champ par champ), puis l'applique. Chaque serveur garde ses mots de passe et clés, ses chemins, son nom et sa licence, ses points de reprise et le choix des traitements qu'il exécute ; un élément nouveau y arrive désactivé ; rien n'est supprimé. Un serveur dont l'environnement du même nom utilise une autre base refuse la synchronisation (ce n'est pas le même environnement). L'environnement doit avoir été démarré par le hub.
+- **Traitements planifiés sur un seul serveur.** Avec plusieurs serveurs sur la même base, Paramètres › Global › Job defaults › Several servers fait exécuter les traitements planifiés et les lignes de commande de relève (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting`, `-fetch-all`) par un seul serveur : les autres attendent, et l'un d'eux prend le relais en moins de deux minutes s'il s'arrête, en repartant du point atteint. La même ligne cron peut donc être posée sur chaque serveur ; `--every-server` l'exécute malgré tout, et un lot peut être réglé pour s'exécuter sur chaque serveur (dossiers propres à chacun). La page Tâches planifiées indique quel serveur les exécute, et l'administration du hub les fait passer sur un autre serveur (Exécuter les traitements ici). Une fois activée, la synchronisation transmet aussi quels traitements s'exécutent et à quelle fréquence. Désactivé par défaut : rien ne change tant que ce n'est pas réglé.
+- **Notifications pour une application construite sur NomaUBL (Liberty).** La boîte de réception se filtre (statut, règle, facture, société, depuis une date) et se lit page par page ; chaque notification liste ses actions avec leur résultat ; une règle peut être essayée sur une facture sans rien envoyer (destinataires, objet et message, chaque action avec ses paramètres), une synthèse quotidienne aussi ; les règles indiquent leur dernier déclenchement, leur nombre de déclenchements et leur dernière erreur, et les noms utilisables dans un objet ou un message sont fournis sous forme de liste. Une application connectée avec un rôle autorisé à agir pour un utilisateur peut ouvrir la boîte de cet utilisateur avec un jeton de courte durée signé avec un secret partagé avec NomaUBL (Paramètres › Global, Authentication : Acting user secret ; droit de rôle Agir pour un utilisateur).
+- **Une notification adressée à tous, lue ou supprimée pour soi seulement.** Avec la connexion activée, lire ou supprimer une notification adressée à tout le monde ne le fait plus pour les autres utilisateurs.
+- **Pourcentage sur une remise ou une majoration de pied de document.** La section Remises / Majorations de l'éditeur de facture accepte une base et un pourcentage à côté du montant, comme pour la remise d'une ligne ; ils sont écrits dans l'UBL et conservés lors d'une modification. Le montant reste ce qui compte dans les totaux.
+- **La recherche des paramètres trouve un réglage par son texte d'aide.** La recherche de la page Paramètres porte aussi sur l'explication affichée sous chaque champ ; la description des champs publiée pour les applications construites sur NomaUBL reprend désormais tout ce qu'affiche l'écran (aide, exemple de saisie, valeur par défaut, choix possibles, conditions d'affichage), listes d'éléments comprises (contrôles d'intégrité, points d'accès et requêtes des connecteurs, règles d'enrichissement, lots, dossiers surveillés, états BIP), et les modèles de départ d'un contrôle d'intégrité leur sont servis, de même que ce que proposent l'éditeur de rôles et l'éditeur de formulaires de saisie (pages, actions, filtres de lignes ; sections et champs d'un formulaire), ainsi que la logique de l'éditeur de facture et de la page PDF vers XML sous forme de modules qu'une telle application charge.
+- **Paramètres par type et enregistrement partiel par l'API.** La liste des paramètres se filtre par type, et un enregistrement peut ne modifier que les clés qu'il cite (`PATCH`), le reste restant tel quel.
+- **Installation et mise à jour vérifient la base.** L'étape du schéma ne s'exécute pas quand le type de base indiqué dans la connexion diffère de la base atteinte (une base PostgreSQL restée sur le type Oracle par défaut aurait reçu le script Oracle) ; le rapport indique quoi régler. Chaque rapport liste aussi les tables et colonnes absentes de la base et les colonnes d'un autre type que prévu.
+- **Échec de connexion expliqué dans le journal.** Quand une connexion est acceptée mais que sa session est inutilisable, le journal en donne la raison (session introuvable, ou relue comme déjà expirée parce que la colonne ne garde que la date).
+- **Éditeur de modèles PDF en français.** La page Modèles PDF et son éditeur visuel suivent désormais la langue de l'interface (palette des sections, inspecteur, libellés, aperçu) ; ils n'existaient qu'en anglais.
+- **Enregistrer un mappage respecte la mise en forme de la feuille de style.** Dans l'éditeur XSL, l'enregistrement des mappages ne modifie plus que les valeurs : une feuille alignée à la main garde ses espacements, et un enregistrement sans modification laisse le fichier intact.
+- **Éditeurs centraux pour une application construite sur NomaUBL (Liberty).** La logique de lecture et d'écriture de l'éditeur de documents, de l'éditeur XSL, des valeurs par défaut UBL et de l'éditeur de modèles PDF est servie par l'API (`/api/ui/…`) : une application qui dessine ses propres écrans enregistre exactement ce qu'enregistre NomaUBL. La description publiée des paramètres d'un document suit les sept étapes de l'éditeur, avec les conditions d'affichage de chaque champ, les listes de règles et la source connecteur.
 
 ---
 

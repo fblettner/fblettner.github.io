@@ -184,6 +184,24 @@ nomaubl.cmd upgrade prod
 
 La promotion suit l'ordre dicté par le processus de livraison (typiquement demo → uat → prod). Chaque exécution utilise le **même JAR** — le JAR est partagé entre les environnements de l'hôte.
 
+### Environnements derrière le hub \{#hub\}
+
+Un environnement démarré par le [hub](./hub.md) se met à jour depuis l'écran d'administration : **Mettre à jour** l'arrête, exécute la même mise à niveau, le redémarre s'il était démarré et affiche le rapport sur la page. Installer le nouveau JAR et `nomaubl.sh`, lancer `nomaubl.sh hub restart`, puis mettre à jour chaque environnement tour à tour — voir [Hub → Démarrer, arrêter, redémarrer, mettre à jour](./hub.md#upgrade).
+
+---
+
+## Contrôle de la base \{#database-check\}
+
+Avant l'étape de schéma, l'installation et la mise à niveau comparent le **Database Type** de [Paramètres › Base NomaUBL](../configuration/database-connectors/nomaubl.md) avec la base effectivement atteinte. En cas d'écart — une base PostgreSQL restée sur le type Oracle, par exemple —, aucune instruction n'est passée sur la base et le rapport indique le réglage à corriger :
+
+```text
+db-nomaubl.dbType gives Oracle but the database is PostgreSQL: set dbType to the database's type, then run the upgrade again (nothing was run on the database)
+```
+
+Le reste de la mise à niveau est appliqué et le résultat indique *OK with warnings*. Corriger le type, puis relancer la mise à niveau.
+
+Chaque rapport compare aussi la base aux tables de la version et recense, à raison d'une ligne *Schema check* chacune, les **tables manquantes**, les **colonnes manquantes** de chaque table et les **colonnes d'un autre type** que celui attendu. Une colonne du bon type mais d'une autre taille n'est pas signalée : une colonne élargie volontairement reste en l'état. Ces lignes figurent dans la section *Database schema not fully upgraded* du rapport.
+
 ---
 
 ## Instructions refusées par la base \{#schema-pending\}

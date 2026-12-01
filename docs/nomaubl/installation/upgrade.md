@@ -184,6 +184,24 @@ nomaubl.cmd upgrade prod
 
 Promote in the order your release process dictates (typically demo → uat → prod). Each run uses the **same JAR** — the JAR is shared across environments on the host.
 
+### Environments behind the hub \{#hub\}
+
+An environment started by the [hub](./hub.md) is upgraded from its Administration screen: **Upgrade** stops it, runs the same upgrade, starts it again if it was running and shows the report on the page. Install the new JAR and `nomaubl.sh`, run `nomaubl.sh hub restart`, then upgrade each environment in turn — see [Hub → Start, stop, restart, upgrade](./hub.md#upgrade).
+
+---
+
+## The database is checked \{#database-check\}
+
+Before the schema step, the install and the upgrade compare the **Database Type** of [Settings › NomaUBL database](../configuration/database-connectors/nomaubl.md) with the database actually reached. When they differ — a PostgreSQL database left on the Oracle type, for instance — nothing is run on the database and the report says what to set:
+
+```text
+db-nomaubl.dbType gives Oracle but the database is PostgreSQL: set dbType to the database's type, then run the upgrade again (nothing was run on the database)
+```
+
+The rest of the upgrade is applied and the result reads *OK with warnings*. Set the type, then run the upgrade again.
+
+Each report also compares the database with the tables of the release and lists, one *Schema check* line each, the **missing tables**, the **missing columns** of each table and the **columns of another type** than expected. A column of the right type but of another size is not reported — a column widened on purpose stays as it is. These lines show in the *Database schema not fully upgraded* section of the report.
+
 ---
 
 ## Database statements the upgrade could not run \{#schema-pending\}

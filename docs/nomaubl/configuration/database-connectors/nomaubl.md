@@ -174,7 +174,7 @@ The editor shows its **four sections as step cards** across the top. Each card g
 | Field | Description |
 |---|---|
 | **DB User** | Database account name with the privileges required to read/write all NomaUBL tables (and create them when initializing). |
-| **DB Password** | Password for the DB account. Stored Base64-encoded in the config file. |
+| **DB Password** | Password for the DB account. Once saved, it is shown as `********`: type a new value over it to change it, leave it untouched to keep it. |
 
 ---
 
@@ -270,16 +270,16 @@ The **Tables** view of the [Developer](../../references/developer.md) page (*Doc
 
 ---
 
-## Card 4 — Initialize
+## Card 4 — Initialize \{#initialize\}
 
 One-click bootstrap of a fresh NomaUBL database.
 
 | Element | Description |
 |---|---|
-| **Initialize Database** button | Creates every NomaUBL table that does not yet exist and bootstraps the default `admin` user along with the `admin` and `viewer` roles. |
-| **Log area** | Streams the output of the run line by line, with per-prefix colours: `OK:` green for executed statements, `EXISTS:` muted for already-present objects, `FAIL:` / `ERROR:` red for genuine failures. The log area now flexes to fill the available height (no more fixed 200 px cap). |
+| **Initialize Database** button | Creates every NomaUBL table that does not yet exist and bootstraps the default `admin` user along with the `admin` and `viewer` roles. With sign-in on, it needs the *Settings access* feature. |
+| **Log area** | Streams the output of the run line by line, with per-prefix colours: `OK:` green for executed statements, `EXISTS:` muted for already-present objects, `FAIL:` / `ERROR:` red for genuine failures. The log area fills the available height. |
 
-The operation is **safe to re-run** — existing tables and users are not modified, so each post-upgrade run only creates the new tables and re-seeds missing default grants. Typical lifecycle:
+The operation is **safe to re-run** — existing tables and users are not modified, so each post-upgrade run only creates the new tables and re-seeds missing default grants — the `admin` role gets back every page it lacks, a page added by a new release included (for example the AI usage view of Diagnostics). Typical lifecycle:
 
 1. Fresh deployment → run *Initialize Database* once. Every table is created, the default `admin` user is seeded.
 2. Upgrade to a new NomaUBL version that adds tables → run *Initialize Database* again. Only the missing tables are created.

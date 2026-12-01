@@ -186,7 +186,19 @@ The toolbar filters by **kind**, refreshes the table (**Refresh**, **Auto-refres
 
 - **Run now** — runs the job at once, outside its schedule, after a confirmation. The pause switch and the quiet window are ignored for this run; a job already running is not started twice. The run is recorded like a scheduled one.
 - **Pause / Resume** — available on every job. A paused job keeps its schedule but its fires are skipped until it is resumed or the server restarts — a pause can therefore never be forgotten for good. *Run now* ignores the pause.
-- **Run history** — opens the last runs of the job: when, event (start, end, error), duration, result and run id. Every run of a scheduled job — fired by the schedule, by *Run now* or by the matching command-line switch — writes a start row and an end or error row in the runtime processing log. The run id also appears in the server log lines of that run, so the two can be joined in the [Server log](../../application/diagnostics/server-log.md). Failed runs show in [Diagnostics → Failures](../../application/diagnostics/failures.md).
+- **Run history** — opens the last runs of the job: when, event (start, end, error), duration, result and run id. Every run of a scheduled job — fired by the schedule, by *Run now* or by the matching command-line switch — writes a start row and an end or error row in the runtime processing log. The run id also appears in the server log lines of that run, so the two can be joined in the [Server log](../../application/diagnostics/server-log.md). A click on a row opens the run's own lines — *Run N of …*, with its state (running, succeeded, failed) and every line that run wrote, a batch's documents included, kept as long as the job runs are kept. Failed runs show in [Diagnostics → Failures](../../application/diagnostics/failures.md).
+
+---
+
+## Several servers \{#several-servers\}
+
+When several servers share the environment's database and **Run the jobs on one server only** is set ([Global → Several servers](../../configuration/system/global.md#several-servers)), a line under the toolbar says which server runs the jobs:
+
+- *Several servers: this server (srv-a) runs the scheduled jobs.*
+- *Several servers: the scheduled jobs run on srv-b. Here they wait, except the batches set to run on every server.*
+- *Several servers: who runs the jobs cannot be read (…); nothing runs here until it can.*
+
+Another server takes over within two minutes when the one running the jobs stops. With the [hub](../../installation/hub.md#one-server), **Run the jobs here** moves them to a chosen server.
 
 ---
 
@@ -212,6 +224,7 @@ The **quiet window** is a daily time range during which the import poll and the 
 | **Label** | Name shown in the list (e.g. `BIP invoices`). |
 | **Interval (min)** | Minutes between runs. `0` = disabled, unless a daily time is set. |
 | **Daily at (HH:mm)** | Fires once a day at this local time instead of the interval. Empty = use the interval. |
+| **Run on every server** | Ticked: with [several servers on one database](#several-servers), this batch runs on each of them (folders local to each server) instead of only on the server running the jobs. |
 
 | Field | Values | Description |
 |---|---|---|

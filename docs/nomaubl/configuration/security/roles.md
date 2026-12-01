@@ -201,10 +201,11 @@ A short list of binary feature flags. Each row carries a checkbox plus a one-lin
 | **Settings access** | *Can open the Settings page (template / connector editing).* | Opens the entire Configuration menu. The role is then displayed with the `Admin` badge in the list. |
 | **Read-only mode** | *No edit / delete / resend actions, even on permitted pages.* | Members can browse the application but every write action is disabled — overrides the *Actions* tab entirely. |
 | **MCP access** | *Can connect Claude (Desktop, Code) to this instance under their account* | Shows the **Claude (MCP)** tab in the profile window and lets the user's Claude client call the instance — see [Claude (MCP)](../../application/claude-mcp.md). No role has it by default. |
+| **Act for a user** | *An application signed in with this role may open a named user's notification inbox with a signed token* | For an application that calls NomaUBL's API under its own account: with this right, it may read a given user's notifications, through a short-lived token signed with the secret shared with NomaUBL (*Acting user secret*, [Global settings](../system/global.md) › *Authentication*). No role has it by default. |
 
 ### Allowed Pages
 
-The pages are laid out as **one card per group of the side menu** — same groups, same order, same names: *Navigation*, *Sync*, *Processing*, *UBL*, *Extract*, *Management*, *Documentation*. Each page is a **chip** carrying its menu label; a ticked chip shows a check mark, and hovering it shows the page id. The card header gives the number of pages granted (`3/10`) and an **all** / **none** link that flips the whole group.
+The pages are laid out as **one card per group of the side menu** — same groups, same order, same names: *Navigation*, *Sync*, *Processing*, *UBL*, *Extract*, *Management*, *Documentation*. Each page is a **chip** carrying its menu label; a ticked chip shows a check mark, and hovering it shows the page id followed by a one-line description of what the page gives (*The invoice list: detail, lifecycle, PDF and UBL, and the actions on an invoice.*). The card header gives the number of pages granted (`3/10`) and an **all** / **none** link that flips the whole group.
 
 <div style={{border: '1px solid rgba(148,163,184,0.25)', borderRadius: '12px', padding: '16px', margin: '24px 0', fontFamily: 'system-ui, sans-serif', fontSize: '12.5px'}}>
   <div style={{display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '10px'}}>
@@ -270,7 +271,7 @@ Rules:
 
 - **All** / **None** above the cards grant or revoke every page at once.
 - **Empty list = all pages allowed.** Same convention as the other lists: an unfiltered role sees everything.
-- The `admin` role created at initialisation receives every page id listed above, including VAT declaration, Reports and Upgrade History.
+- The `admin` role created at initialisation receives every page id listed above, including VAT declaration, Reports, Upgrade History and the AI usage view. On an existing installation, **Initialize Database** ([NomaUBL database](../database-connectors/nomaubl.md#initialize)) adds the pages the `admin` role lacks; a page can also be ticked by hand.
 
 ---
 
@@ -395,6 +396,43 @@ Lists every user currently bound to the role:
 | **Status** | `Active` (green) or `Inactive` (red). |
 
 This view is **read-only** — to add or remove a user from a role, edit the user from *Configuration → Security → Users*.
+
+---
+
+## Rights checked by the server \{#server-checks\}
+
+The grants are not only a matter of what the screens show: the server checks them on every change, whatever the client that sends it. With sign-in off, nothing is checked.
+
+### Accounts, roles and database
+
+Creating, changing or deleting a [user account](./users.md) or a role, and running **Initialize Database**, need the *Settings access* feature. Each user still saves their own full name and email from their profile window.
+
+### Settings
+
+Changing settings needs the *Settings access* feature, or the page that edits that kind of settings:
+
+| Settings | Page that also allows the change |
+|---|---|
+| Document settings | *Documents* or *Process Document* |
+| PDF templates, and the default PDF template | *PDF Templates* |
+| Notification rules | *Notification Rules* |
+| Daily digests, auto-retries, lifecycle checks, batch jobs | *Scheduled Jobs* |
+| Watched folders | *Watched Folders* |
+| Action bindings and custom actions | *Actions* |
+| Everything else | — (*Settings access* only) |
+
+Trying a notification rule or a digest really sends it: it needs *Notification Rules* (a rule) or *Scheduled Jobs* (a digest), or the *Settings access*. What a save may contain is described in [Checks on save](../settings-overview.md#save-checks).
+
+### Server files
+
+The screens reach only the environment's own folders and the folders its settings name; a hidden file (a name starting with a dot, such as the master key) and any path containing `..` are refused. Reading stays open to every signed-in user within those folders; with *Settings access*, any folder of the server can still be browsed to pick one in a settings editor. Writing takes only stylesheets and data files — `xml`, `xsl`, `xslt`, `sch`, `json`, `txt`, `csv` — and needs the *Settings access* or the page that does it:
+
+| Operation | Page that allows it |
+|---|---|
+| Save a stylesheet or an XML file | *XSL Editor*, *XML Viewer* or *UBL Defaults* |
+| Copy a file (*New Transform*) | *XSL Editor* |
+| Upload a file to process | *Process Document* or *UBL Validation* |
+| Upload or restore a version, export or import a package | *File Versions* |
 
 ---
 

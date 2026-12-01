@@ -206,7 +206,7 @@ A stage with no invoice on the period is greyed out. A dashboard click (a queue,
 A collapsible **Advanced Filters** panel sits below the status row. It offers one row per filterable column of the active [List Views](../configuration/list-views.md) spec — by default *DOC*, *DCT*, *Company*, *Party Number*, *Party Name*, *Bar code*, *Review*, *Status*, *Invoice type*, *Activity code*, *Reason code* — with a per-column operator picker (`contains`, `equals`, `≠`, `<`, `≤`, `>`, `≥`, `between`, `empty`, `not empty`). Edits stay as a draft until **Run** commits them, so typing in the panel does not spam the back-end.
 
 :::info[How the text filters match]
-A text filter matches from the **start** of the value and uses the column's index, so the list stays fast on a large table. To search for text anywhere in the value, wrap it in percent signs — `%acme%` matches *acme* wherever it appears, at the cost of a full scan. The **DOC** filter takes a shortcut: an all-digits value seeks the document number directly rather than scanning. Filters on columns backed by a reference list (status, routing…) accept **several values at once** and an operator — include, exclude, empty, not empty — described [below](#list-filters).
+A text filter matches from the **start** of the value and uses the column's index, so the list stays fast on a large table. To search for text anywhere in the value, wrap it in percent signs — `%acme%` matches *acme* wherever it appears, at the cost of a full scan. The **DOC** filter starts on `=` and follows its operator: with `=` an all-digits value seeks the document number directly rather than scanning, `≠` leaves that number out, and `~` (contains) looks for the digits anywhere in the number — a full scan. Filters on columns backed by a reference list (status, routing…) accept **several values at once** and an operator — include, exclude, empty, not empty — described [below](#list-filters).
 :::
 
 The set of columns that can be filtered is defined in the spec's `filter: true` allow-list — operators decide which columns they actually query and trim the rest from the panel without losing them from the grid. See [List Views](../configuration/list-views.md) for the editor.
@@ -349,6 +349,7 @@ The server checks these rules on every resend and every reprocess, whatever star
 | **Document type** | Refused when the send flag of the [document type](../configuration/system/document-types.md) is *Do not send* (`FEEV10` = `2`). |
 | **Stored UBL** | Refused when the invoice has no UBL stored in its header. |
 | **User** | The *Resend to PA* action (`invoice.resend`) on the [Roles](../configuration/security/roles.md) page, and the invoice must be visible to the user. |
+| **Endpoint** | The connector's send endpoint — for a self-billed invoice, its `import-selfbilled` endpoint when the connector defines one, as on the first send (invoice window and bulk resend alike). |
 
 The invoice window hides **Resend to PA** whenever the server would refuse it: user without the permission, *Do not send* document type, `9905`, status already processed by the platform. A call made anyway (API, older screen) ends with *Validation failed (status 9905) — correct the invoice before resending* or *Already processed by the PA (status …) — resend refused*.
 
@@ -372,6 +373,23 @@ The send flag of the document type plays no part in the eligibility: a reprocess
 
 :::info[Any other status]
 An invoice outside these rules — a `9904` for a reprint, a standard platform status for a resend — can only be moved on with **Set Status**. A `9905` is corrected, then validated again by the save or the full reprocess.
+:::
+
+### A new run of the source \{#source-rerun\}
+
+A source often delivers the same invoice again: a JD Edwards job run a second time, a file dropped twice in a watched folder, a fetch that picks up the same document. Before processing it, the server looks at the invoice already recorded under the same keys (DOC, DCT, company):
+
+| Invoice already recorded | What the new run does |
+|---|---|
+| Processed by the platform — any standard platform status, `9911`, `9913` | Skipped. **Replace** = *Y – Replace existing* is refused too: nothing overwrites an invoice the platform has processed. |
+| Sent and awaiting the platform — `9903` *Sent to PA*, `9906` *Pending PA processing* | Skipped, not sent again: the platform would receive it twice. |
+| Never reached the platform — any other internal `99xx` status: created or validated (`9900`–`9902`), `9904` *Send failed*, `9905` *Validation failed*, `9907` *PA import failed*… | Processed again and sent according to the settings, whatever **Replace** says. |
+| Document type set to *Do not send* | **Replace** decides: *N – Skip duplicates* leaves it, *Y – Replace existing* replaces it. |
+
+A skipped invoice is reported in two places: the run log (`document already sent, awaiting the platform — skipped, not sent again`, with the keys) and a warning on the invoice itself (*Document already sent, awaiting the platform — skipped (to send it again: Resend to the PA)*, shown in the interface language). A real resend stays available from the invoice window (**Resend to PA**), within the [resend rules](#resend-reprocess-rules) above.
+
+:::info[Platforms that take an invoice in two calls]
+Some platforms take an invoice in two calls — the file is uploaded, then submitted (an endpoint chained with **Then endpoint**, see [Endpoint chaining](../configuration/api-connectors.md#endpoint-chaining)). When the second call fails, or the first answer lacks the id to chain on, the send fails: the invoice goes to `9904` *Send failed* with the cause, and can be resent.
 :::
 
 ## Detail and actions
