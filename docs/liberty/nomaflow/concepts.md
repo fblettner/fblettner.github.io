@@ -94,7 +94,7 @@ One execution of a job, with an id, its trigger, its start and end, the rows aff
 
 ## Retry policy \{#retry\}
 
-`attempts` (tries in all, 1 = no retry), `backoff` (`fixed` or `exponential`), `base_seconds`. Applies to each step.
+`attempts` (tries in all, 1 = no retry), `backoff` (`fixed` or `exponential`), `base_seconds`. Applies to each step. Left out, they are 1, `fixed` and 60 seconds.
 
 ## Log level \{#log-level\}
 

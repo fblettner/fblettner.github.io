@@ -94,7 +94,7 @@ Un passage d'une tâche, avec un identifiant, son déclencheur, son début et sa
 
 ## Politique de réessai \{#retry\}
 
-`attempts` (tentatives au total, 1 = aucune nouvelle tentative), `backoff` (`fixed` ou `exponential`), `base_seconds`. S'applique à chaque étape.
+`attempts` (tentatives au total, 1 = aucune nouvelle tentative), `backoff` (`fixed` ou `exponential`), `base_seconds`. S'applique à chaque étape. Non renseignés, ils valent 1, `fixed` et 60 secondes.
 
 ## Niveau de journal \{#log-level\}
 

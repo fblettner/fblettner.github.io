@@ -224,7 +224,7 @@ L'**Environnement** d'une tâche est le pool sur lequel travaillent ses étapes 
 
 ### Politique de réessai
 
-**Réessayer les étapes en échec**, puis **Tentatives** (au total), **Délai** (`fixed` ou `exponential`) et **Secondes de base** entre deux tentatives. La politique s'applique à chaque étape.
+**Réessayer les étapes en échec**, puis **Tentatives** (au total), **Délai** (`fixed` ou `exponential`) et **Secondes de base** entre deux tentatives. La politique s'applique à chaque étape. Un champ que la tâche laisse vide affiche la valeur appliquée par le serveur — 1 tentative, `fixed`, 60 secondes — et n'est écrit dans la tâche qu'une fois modifié.
 
 ### Alertes \{#alerts\}
 
@@ -369,7 +369,7 @@ Les paramètres que la page de la tâche demande quand un utilisateur la lance [
 | **Nom** | L'argument qui reçoit la valeur (`company`, `apps_id`). |
 | **Libellé**, puis **Dans les autres langues** | Le libellé affiché par la page, puis ce même libellé dans chaque langue — laissé vide, c'est le libellé du dessus qui s'affiche. Par défaut : le nom. |
 | **Destinataire** | L'étape qui reçoit la valeur ; **Toutes les étapes** par défaut. |
-| **Choix** | *Une valeur saisie librement* ; *Une liste fixe* (**Valeurs**, une par ligne : la page refuse toute autre valeur) ; *Les lignes d'une requête* (**Connecteur**, **Requête**, **Colonne de la valeur**, **Colonne du libellé**) ; *Les modèles Explorer d'une application* (**Application**) ; *Les suites de tests* (**Du connecteur**, ou **Toutes les suites**) ; *Les bases de données* (**Celles du connecteur** — sa base principale d'abord —, ou **Toutes les bases** de l'installation) ; *Les connecteurs* (**Du type** *Bases de données (SQL)* ou *Services web (API)*, ou **Tous les connecteurs**). |
+| **Choix** | *Une valeur saisie librement* ; *Une liste fixe* (**Valeurs**, une par ligne : la page refuse toute autre valeur) ; *Les lignes d'une requête* (**Connecteur**, **Requête** — une requête de lecture, ou un point d'accès d'un connecteur API qui renvoie des lignes —, **Colonne de la valeur**, **Colonne du libellé**) ; *Les modèles Explorer d'une application* (**Application**) ; *Les suites de tests* (**Du connecteur**, ou **Toutes les suites**) ; *Les bases de données* (**Celles du connecteur** — sa base principale d'abord —, ou **Toutes les bases** de l'installation) ; *Les connecteurs* (**Du type** *Bases de données (SQL)* ou *Services web (API)*, ou **Tous les connecteurs**). |
 | **Valeur par défaut** | La valeur proposée d'emblée. |
 | **Obligatoire** | La tâche ne démarre pas sans valeur. Une planification active doit lui en donner une — elle-même, par son préréglage ou par la valeur de la tâche —, sinon elle est refusée : voir [Planifications](./schedules.md#required). |
 | **Plusieurs valeurs** | Présentées en cases à cocher, avec **Tout**. |

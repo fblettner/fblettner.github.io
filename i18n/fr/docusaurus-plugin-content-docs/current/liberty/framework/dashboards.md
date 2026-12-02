@@ -1,12 +1,12 @@
 ---
 title: Tableaux de bord
-description: "Les tableaux de bord de Liberty Next : indicateurs, chiffres, listes de décisions, barres de proportion, graphiques et tableaux sur des requêtes de connecteurs, dans une grille de 12 colonnes, export Excel et PDF, une période avec préréglages et comparaison avec la période précédente, des filtres du dictionnaire, un cache avec Actualiser — construits dans Liberty Next → Analyse → Tableaux de bord et ouverts depuis le menu."
-keywords: [Liberty Next, tableau de bord, KPI, indicateur, synthèse, liste, barres, export, Excel, PDF, graphique, table, widget, période, période précédente, compare_previous, PERIOD_FROM, filtres, dashboards.toml, cache]
+description: "Les tableaux de bord de Liberty Next : indicateurs, cartes chiffrées, listes de décisions, barres de proportion, graphiques, tableaux et tableaux croisés sur des requêtes de connecteurs ou des points d'accès API, dans une grille de 12 colonnes ; des cartes qui ouvrent les lignes concernées et agissent sur elles, des tableaux de bord en direct, l'export Excel et PDF, une période avec préréglages et comparaison avec la période précédente, des filtres du dictionnaire et des choix fixes, un cache avec Actualiser — construits dans Liberty Next → Analyse → Tableaux de bord et ouverts depuis le menu."
+keywords: [Liberty Next, tableau de bord, KPI, indicateur, synthèse, liste, barres, tableau croisé, export, Excel, PDF, graphique, table, widget, période, période précédente, compare_previous, PERIOD_FROM, filtres, choix fixes, en direct, refresh_seconds, actions, row_actions, follow, intégrité, dashboards.toml, cache]
 ---
 
 # Tableaux de bord
 
-Un tableau de bord place côte à côte plusieurs **widgets** — chiffres clés, listes de décisions, barres de proportion, graphiques, tableaux — alimentés chacun par une requête d'un connecteur. Il s'ouvre depuis le menu comme un écran, et se construit dans **Liberty Next → Analyse → Tableaux de bord**.
+Un tableau de bord place côte à côte plusieurs **widgets** — chiffres clés, listes de décisions, barres de proportion, graphiques, tableaux, tableaux croisés — alimentés chacun par une requête d'un connecteur ou par un point d'accès d'un connecteur API. Une carte peut ouvrir les lignes qui composent son chiffre et porter les boutons qui agissent sur elles. Il s'ouvre depuis le menu comme un écran, et se construit dans **Liberty Next → Analyse → Tableaux de bord**.
 
 ---
 
@@ -122,17 +122,24 @@ Les widgets se placent sur une grille de 12 colonnes, dans leur ordre de déclar
 
 | Widget | Affiche | Réglages |
 |---|---|---|
-| **KPI** | Un chiffre calculé sur toutes les lignes d'une requête. | Connecteur, requête, colonne, agrégation (`count`, `sum`, `avg`, `min`, `max`, ou `none` pour la valeur de la première ligne), format, et **comparaison avec la période précédente**. |
-| **Chiffre** | Une carte chiffrée lue sur la **première ligne** de la requête, avec une ligne de détail en dessous. | **Colonne de valeur**, **Format**, **Unité**, **Ligne secondaire**. |
-| **Liste** | Une liste de décisions ou un classement : une ligne par enregistrement, avec une pastille de couleur, un titre, un sous-titre, un chiffre et une étiquette. | **Colonne de titre** (obligatoire), **Colonne de sous-titre**, **Colonne de valeur**, format, unité, **Colonne de compte** et **Libellé du compte**, **Colonne de tonalité**, **Colonne d'étiquette**, **Lignes affichées**. |
-| **Barres** | Un classement avec une barre de proportion sous chaque ligne. | **Colonne de libellé** et **Colonne de valeur** (obligatoires), **Colonne de sous-libellé**, format, unité, **Barre en part de**, **Note sous les barres**, **Lignes affichées**. |
-| **Graphique** | Un graphique en barres, courbes, aires ou secteurs. | Un graphique enregistré dans **Liberty Next → Analyse → Graphiques**, ou un connecteur, une requête et une définition de graphique écrits dans le widget — voir [Graphiques](./charts.md). |
+| **KPI** | Un chiffre calculé sur toutes les lignes d'une requête. | Connecteur, requête, colonne, agrégation (`count`, `sum`, `avg`, `min`, `max`, ou `none` pour la valeur de la première ligne), format, **comparaison avec la période précédente**, **Couleur** et **Un clic ouvre**. |
+| **Chiffre** | Une carte chiffrée lue sur la **première ligne** de la requête, avec une ligne de détail en dessous. | **Colonne de valeur**, **Format**, **Unité**, **Ligne secondaire**, **Couleur** ou **Couleur lue dans une colonne**, **Un clic ouvre**, **Petite carte (une bande de cartes)**, **Comparer avec la période précédente** avec **Une hausse est mauvaise** et **Évolution en points (un taux)**. |
+| **Liste** | Une liste de décisions ou un classement : une ligne par enregistrement, avec une pastille de couleur, un titre, un sous-titre, un chiffre et une étiquette. | **Colonne de titre** (obligatoire), **Colonne de sous-titre**, **Colonne de valeur**, format, unité, **Colonne de compte** et **Libellé du compte**, **Colonne de tonalité**, **Colonne d'étiquette**, **Lignes affichées**, **Montrer le total dans le titre (une file)** et sa couleur, **Un clic ouvre** ou **Ou chaque ligne ouvre la route de la colonne**. |
+| **Barres** | Un classement avec une barre de proportion sous chaque ligne. | **Colonne de libellé** et **Colonne de valeur** (obligatoires), **Colonne de sous-libellé**, format, unité, **Barre en part de**, **Note sous les barres**, **Lignes affichées**, **Colonne de tonalité** (la couleur de chaque barre), **Un clic ouvre**. |
+| **Graphique** | Un graphique en barres, courbes, aires ou secteurs. | Un graphique enregistré dans **Liberty Next → Analyse → Graphiques**, ou un connecteur, une requête et une définition de graphique écrits dans le widget — voir [Graphiques](./charts.md) ; **Un clic ouvre**. |
+| **Tableau croisé** | Les lignes présentées comme le tableau croisé de l'Explorateur de données : une hiérarchie repliable avec sous-totaux, une dimension répartie en colonnes, la part de chaque valeur, une ligne de total et l'export Excel. | **Regroupé par (dans l'ordre)**, **Réparti en colonnes**, **Chiffres**, **Part de chaque valeur** — voir [Tableau croisé](#pivot). |
 | **Table** | Les lignes d'une requête. | Connecteur, requête, colonnes à afficher (toutes si vide), nombre maximal de lignes. |
 | **Texte** | Un bloc de Markdown : à quoi sert la page, comment la lire. Titres, listes et liens sont acceptés. | **Texte (Markdown)**. |
 | **Tâches** | Les tâches Nomaflow avec leur prochaine exécution, leur planification en clair et leur dernier état, et **Exécuter** / **Mettre en pause** / **Reprendre**. Réservé aux superutilisateurs. | **Tâches (ids, dans l'ordre)** — vide = toutes les tâches planifiées —, **Seulement ces étiquettes**, **Lignes maximum** (12 si vide). |
 | **Liens** | Une carte de points d'entrée : des éléments du menu de l'application du tableau de bord, ou des adresses web. | **Liens par ligne** (1 à 4) ; pour chaque lien, un **Élément de menu** ou une **URL**, une **Icône**, un **Libellé** (vide : celui de l'élément de menu) et une **Description**. |
 
 Un widget dont l'utilisateur ne peut pas lancer la requête est masqué ; le reste du tableau de bord s'affiche. Chaque carte porte son titre et son sous-titre à l'intérieur, et la page s'agrandit avec ses widgets : elle défile jusqu'au dernier.
+
+Tous les widgets, sauf Texte et Liens, acceptent aussi **Relire toutes les (secondes)** : leur propre rythme sur un [tableau de bord en direct](#live).
+
+### Un widget sur un point d'accès API \{#api-endpoint\}
+
+Un widget lit une requête d'un connecteur SQL ou un point d'accès d'un connecteur API qui renvoie des lignes — son réglage **Lignes** indique où se trouve la liste dans la réponse, comme pour un écran. Les colonnes du point d'accès que le [dictionnaire](./dictionary.md) du connecteur connaît en reprennent l'entrée : le libellé dans la langue du lecteur, le format, la liste de valeurs. La légende d'un graphique et les colonnes d'une liste se lisent alors comme sur un écran. Un filtre du tableau de bord alimente le paramètre du point d'accès qui porte le nom de son élément du dictionnaire — voir [Filtres](#filters).
 
 <svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -244,9 +251,172 @@ Ces trois widgets font d'un tableau de bord une **page de synthèse** : les chif
 - **Ligne secondaire** (chiffre) : une phrase dont les marqueurs sont remplis à partir de la première ligne, `{COLONNE}` ou `{COLONNE:format}` — `{ENABLED:integer} actifs · {DISABLED:integer} désactivés` donne *380 actifs · 32 désactivés*. Un marqueur qui nomme une colonne inconnue reste tel quel.
 - **Colonne de tonalité** (liste) : une colonne valant `ok`, `warn`, `error` ou `info` colore la pastille en vert, orange, rouge ou bleu ; toute autre valeur donne une pastille grise. La requête décide du ton — une période clôturée, un montant au-delà d'un seuil.
 - **Libellé du compte** (liste) : le texte autour de la colonne de compte, `{n} lignes de conflit`. La **Colonne d'étiquette** affiche sa valeur sous forme d'étiquette à côté du titre, dans le ton de la ligne.
-- **Barre en part de** (barres) : **Le total des lignes** — les barres totalisent 100 % — ou **La plus grande ligne**, qui occupe la barre entière.
+- **Barre en part de** (barres) : **Le total des lignes** — les barres totalisent 100 % — ou **La plus grande ligne**, qui occupe la barre entière. La **Colonne de tonalité** des barres donne à chacune sa couleur, un nom de couleur du thème (`blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted`).
+- **Montrer le total dans le titre (une file)** (liste) : la somme des chiffres affichés — des comptes en l'absence de colonne de valeur, sinon le nombre de lignes — en grands caractères à droite du titre de la carte : la taille d'une file de travail. La liste placée à côté choisit la couleur du total quand il n'est pas nul (rouge pour des erreurs à corriger).
 
 L'éditeur affiche un aperçu du widget dès que le connecteur, la requête et les colonnes obligatoires sont choisis.
+
+### La carte chiffrée \{#figure-card\}
+
+Un KPI et un Chiffre se dessinent sous la forme d'une même carte, celle que dessinent aussi les pages propres d'une application : un bord gauche coloré, un petit libellé en capitales, le chiffre, son évolution, puis la ligne secondaire (ou le sous-titre en son absence).
+
+<svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="dlv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="dlv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="dlv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="dlv-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="18" width="760" height="440" rx="14" fill="url(#dlv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Vue informatique</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Santé, files à traiter, traitements en cours</text>
+  <rect x="240" y="76" width="720" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="92" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SENS</text>
+  <rect x="252" y="96" width="147" height="18" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="273.5" y="108.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Tous</text>
+  <rect x="296" y="97" width="50" height="16" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="321.0" y="108.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Ventes</text>
+  <line x1="347" y1="101" x2="347" y2="109" stroke="#334155" strokeWidth="1"/>
+  <text x="373.0" y="108.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Achats</text>
+  <text x="948" y="109" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">Mis à jour à 14:05</text>
+  <rect x="833.36" y="96" width="24" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="845.36" y="108.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <rect x="672.28" y="100" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M674.78,105.5 L677.0799999999999,107.8 L681.0799999999999,103" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="689.28" y="109" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">En direct (toutes les 30 s)</text>
+  <rect x="240" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="127" width="3" height="56" rx="1.5" fill="#4ade80"/>
+  <text x="252" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">BASE</text>
+  <text x="252" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">10 ms</text>
+  <text x="252" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">PostgreSQL</text>
+  <rect x="415" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="415" y="127" width="3" height="56" rx="1.5" fill="#4ade80"/>
+  <text x="427" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">DISQUE</text>
+  <text x="427" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">79 % libre</text>
+  <text x="427" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">728 GB</text>
+  <rect x="590" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="590" y="127" width="3" height="56" rx="1.5" fill="#4ade80"/>
+  <text x="602" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">ORDONNANCEUR</text>
+  <text x="602" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Actif</text>
+  <text x="602" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">4 tâches</text>
+  <rect x="765" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="765" y="127" width="3" height="56" rx="1.5" fill="#f87171"/>
+  <text x="777" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">CONFIGURATION</text>
+  <text x="777" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">3 anomalies</text>
+  <text x="777" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">3 erreurs</text>
+  <rect x="240" y="196" width="250" height="160" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="197" width="3" height="158" rx="1.5" fill="#f87171"/>
+  <text x="252" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">ENVOI EN ÉCHEC</text>
+  <text x="252" y="238" fill="#e2e8f0" fontSize="19" fontWeight="700" fontFamily="system-ui, sans-serif">12</text>
+  <text x="252" y="254" fill="#f87171" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">▲ 50 %</text>
+  <text x="288.56" y="254" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">précédent : 8</text>
+  <text x="252" y="267" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Factures en attente de renvoi</text>
+  <rect x="252" y="288" width="112" height="22" rx="5" fill="url(#dlv-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="308.0" y="302.5" fill="#e2e8f0" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tout renvoyer (12)</text>
+  <rect x="252" y="320" width="150" height="20" rx="10" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <circle cx="263" cy="330" r="3.5" fill="#4a9eff"/>
+  <text x="272" y="333.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">Renvoi · 40 %</text>
+  <rect x="500" y="196" width="460" height="160" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="218" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">À corriger et renvoyer</text>
+  <text x="514" y="232" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">À traiter par l'informatique</text>
+  <text x="946" y="230" fill="#f87171" fontSize="22" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">3</text>
+  <line x1="514" y1="242" x2="946" y2="242" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="260" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Rejetées</text>
+  <text x="946" y="260" fill="#cbd5e1" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
+  <line x1="514" y1="274" x2="946" y2="274" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="292" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">Validation en échec</text>
+  <text x="946" y="292" fill="#cbd5e1" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <line x1="514" y1="306" x2="946" y2="306" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="324" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Traitement en cours</text>
+  <rect x="864" y="312" width="56" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="892.0" y="325.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Arrêter</text>
+  <text x="946" y="324" fill="#cbd5e1" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="240" y="372" width="720" height="72" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="392" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Factures par statut</text>
+  <text x="254" y="408" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">Regrouper par</text>
+  <rect x="320.24" y="398" width="49" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="344.74" y="408.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Société</text>
+  <rect x="377.6" y="398" width="44" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="399.6" y="408.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Statut</text>
+  <text x="254" y="430" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">▾ 00001   ·   Déposée 412 (78 %)   ·   Refusée 31 (6 %)   ·   Total 528</text>
+  <rect x="20" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Choix fixes</text>
+  <text x="30" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">quatre au plus, en segments</text>
+  <line x1="200" y1="107.0" x2="270" y2="115" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Petites cartes</text>
+  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une bande ; couleur lue en colonne</text>
+  <line x1="200" y1="177.0" x2="242" y2="160" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Comparée, hausse mauvaise</text>
+  <text x="30" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">évolution et valeur précédente</text>
+  <line x1="200" y1="253.0" x2="246" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Boutons de la carte</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sur la ligne de la carte ; tâche suivie</text>
+  <line x1="200" y1="317.0" x2="252" y2="300" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="396" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="411" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tableau croisé</text>
+  <text x="30" y="424" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">regroupement et mesure au choix</text>
+  <line x1="200" y1="413.0" x2="242" y2="408" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="60" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">En direct</text>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">relu toutes les N secondes</text>
+  <line x1="1000" y1="77.0" x2="669.28" y2="104" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="196" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Total dans le titre</text>
+  <text x="1010" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">taille de la file, en couleur</text>
+  <line x1="1000" y1="213.0" x2="940" y2="222" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="262" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="277" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Chaque ligne s'ouvre</text>
+  <text x="1010" y="290" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sur les lignes concernées</text>
+  <line x1="1000" y1="279.0" x2="630" y2="284" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="322" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="337" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Boutons de ligne</text>
+  <text x="1010" y="350" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">seulement si visible_when est vrai</text>
+  <line x1="1000" y1="339.0" x2="920" y2="324" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+</svg>
+
+- **Couleur** : la couleur du bord — Bleu, Vert, Rouge, Orange, Violet, Jaune ou Gris —, qui situe le chiffre d'un coup d'œil.
+- **Couleur lue dans une colonne (green, orange, red…)** (chiffre) : une colonne de la ligne qui contient l'un de ces noms de couleur, de `blue` à `muted`, et prime sur **Couleur**. La requête colore ainsi la carte selon ce qu'elle constate : rouge quand des anomalies sont trouvées, vert quand toutes les exécutions ont réussi.
+- **Petite carte (une bande de cartes)** (chiffre) : une carte plus compacte, au chiffre plus petit. Des petites cartes qui se suivent forment une bande à part, chacune à sa hauteur naturelle — une rangée d'indicateurs de santé au-dessus du reste de la page.
+- **Comparer avec la période précédente** (chiffre) : avec une période sur le tableau de bord, la requête s'exécute aussi sur la [période précédente](#period) ; la carte affiche l'évolution — ▲ ou ▼ et un pourcentage — et la valeur précédente. Une hausse s'affiche en vert, une baisse en rouge ; **Une hausse est mauvaise** inverse les couleurs (une file à corriger, des rejets) ; **Évolution en points (un taux)** exprime l'évolution d'un pourcentage en points (80 % → 90 % donne *▲ 10 pts*). Rien n'est comparé sur *Toutes les dates*.
+
+### Un clic ouvre les lignes concernées \{#open\}
+
+**Un clic ouvre** fait d'une carte KPI ou Chiffre, des lignes d'une Liste, d'une ligne de Barres et des barres, points et secteurs d'un Graphique des liens : le champ reçoit une route de l'application — un écran (`/screen/<app>/<écran>?STATUS={STATUS}`) ou l'une de ses pages. Chaque `{COLONNE}` est remplie à partir de la ligne qui se trouve derrière l'élément cliqué : la première ligne de la requête pour une carte, la ligne elle-même pour une liste ou des barres, la première ligne de la valeur X cliquée pour un graphique — la barre d'une semaine peut ainsi transmettre son premier et son dernier jour. Les filtres du tableau de bord qui portent une valeur s'ajoutent à la route comme filtres de l'écran, sauf si elle les nomme déjà : un clic suffit pour passer d'un chiffre aux lignes qui le composent.
+
+Les lignes d'une Liste peuvent mener chacune à un endroit différent : **Ou chaque ligne ouvre la route de la colonne** désigne une colonne de la ligne qui contient sa propre route — une erreur qui nomme sa facture ouvre cette facture, une autre sa liste. Une ligne dont la colonne est vide n'ouvre rien.
+
+Une route peut transmettre un mois entier à la colonne de date d'un écran : `?DOC_DATE_month=2026-04` ouvre l'écran sur avril 2026 — la route d'un graphique qui trace une barre par mois.
+
+### Boutons d'une carte \{#card-actions\}
+
+Une carte Chiffre et les lignes d'une Liste peuvent porter des boutons qui agissent sur ce qu'elles comptent : les mêmes [actions](./build/screens/actions-and-lifecycle.md) que celles d'un écran — une confirmation, une requête, une fonction de l'application, une notification —, exécutées avec la ligne de la carte comme contexte.
+
+- Sur un **Chiffre**, les boutons se placent sous le chiffre, le premier mis en avant. Leur libellé peut citer une colonne de la ligne — *Tout renvoyer (\{COUNT\})* devient *Tout renvoyer (12)* —, et leurs paramètres lisent les colonnes de la ligne (`source = "COUNT"`).
+- Sur une **Liste**, chaque ligne porte ses propres boutons à côté de son chiffre (*Arrêter* sur un traitement en cours), exécutés avec la ligne concernée ; ils n'ouvrent jamais la ligne.
+- Les conditions **visible_when** d'une action sont évaluées sur la ligne : le bouton n'apparaît que là où elles sont vérifiées (*Renvoyer* seulement s'il y a quelque chose à renvoyer).
+- Une carte ne propose que les boutons que son lecteur a le droit d'exécuter, chacun dans la langue du lecteur ; les autres ne sont pas dessinés.
+- Le message de l'action s'affiche sous les boutons, et la carte est relue une fois l'action terminée.
+
+Une tâche longue lancée par un bouton se suit avec une étape **`follow`** placée après celle qui la démarre. L'étape interroge toutes les quelques secondes (1,5 s par défaut) une fonction de l'application qui renvoie l'état de la tâche, et l'affiche dans une fenêtre : une barre de progression, le nombre d'éléments traités, réussis et en échec, et la ligne fournie par la fonction. **Annuler**, proposé quand l'étape désigne une fonction d'arrêt, demande confirmation puis laisse la tâche terminer l'élément en cours. **Continuer en arrière-plan** ferme la fenêtre : la tâche se poursuit, la carte l'affiche sous forme de pastille avec sa progression — un clic rouvre la fenêtre —, un message signale sa fin et la carte est relue. L'étape fonctionne aussi depuis la barre d'outils ou le menu de ligne d'un écran.
+
+Les boutons d'une carte s'écrivent dans le fichier du tableau de bord — voir [En TOML](#toml).
+
+### Tableau croisé \{#pivot\}
+
+Un widget **Tableau croisé** présente les lignes de sa requête comme le [tableau croisé de l'Explorateur de données](./explorer/analysis.md#views). La requête renvoie une ligne par combinaison des dimensions, avec ses chiffres.
+
+| Champ | Effet |
+|---|---|
+| **Regroupé par (dans l'ordre)** | Les colonnes qui peuvent regrouper les lignes, sous forme de hiérarchie repliable avec sous-totaux. Toutes regroupent les lignes à l'ouverture. |
+| **Réparti en colonnes** | Une colonne dont les valeurs deviennent les colonnes du tableau, une par valeur. Vide : aucune. |
+| **Chiffres** | Les chiffres additionnés ; le premier est affiché à l'ouverture. |
+| **Part de chaque valeur** | À côté de chaque valeur, sa part **du niveau au-dessus** (par défaut), **du total**, ou aucune. |
+
+Au-dessus du tableau, le lecteur choisit les dimensions qui regroupent les lignes (**Regrouper par**) et le chiffre affiché (**Mesure**). Une valeur vide arrête la ligne à son parent : un statut sans motif reste sur une seule ligne. Le tableau comporte une ligne de total et son propre export Excel. Les colonnes portent leur libellé dans la langue du lecteur.
 
 ### Tâches \{#jobs\}
 
@@ -306,11 +476,25 @@ Dans l'éditeur, chaque filtre indique les widgets qu'il atteint — *Atteint : 
 
 Avec **Tous**, rien n'est filtré : une requête qui renvoie d'abord une ligne de total, puis une ligne par valeur, affiche les totaux dans ses widgets chiffre et liste.
 
+### Choix fixes \{#fixed-choices\}
+
+Un filtre tire ses choix d'une requête, ou de quelques **choix fixes** saisis dans l'éditeur : ventes ou achats, avec ou sans les erreurs revues. Jusqu'à quatre choix fixes s'affichent en segments dans la barre — *Tous · Ventes · Achats*, un clic chacun —, au-delà en liste déroulante. Avec **Proposer « Tous »** décoché, un choix est toujours sélectionné : donner alors au filtre une valeur à l'ouverture.
+
+### Un filtre sur un point d'accès API
+
+Un widget qui lit un point d'accès reçoit la valeur du filtre dans le paramètre du point d'accès qui porte le nom de l'élément du dictionnaire du filtre, s'il en possède un : le serveur filtre lui-même ses lignes. Une valeur que le widget transmet nommément à ce paramètre l'emporte sur celle du filtre.
+
 ---
 
 ## Actualisation et cache \{#cache\}
 
 Quand un tableau de bord est rouvert, chaque widget réutilise son dernier résultat pendant **Liberty Next → Administrer → App → Cache des tableaux de bord (secondes, 0 = aucun)** — 60 secondes par défaut. Le bouton **↻** de la barre recharge tout, et *Mis à jour à 14:05* indique l'heure des données. Le cache est tenu par le navigateur, par utilisateur, jusqu'au rechargement de la page.
+
+### Tableaux de bord en direct \{#live\}
+
+Un tableau de bord doté de **Relire toutes les (secondes)** — de 5 à 3 600, réglé dans l'éditeur à côté de son titre — relit tous ses widgets à ce rythme tant qu'il est à l'écran : une file de travail, un ordonnanceur, une supervision. La barre affiche alors une case **En direct (toutes les 30 s)**, cochée : la décocher suspend les relectures jusqu'à ce qu'elle soit cochée de nouveau. Un onglet du navigateur masqué ne relit rien.
+
+Un widget peut avoir son propre rythme en plus de celui du tableau de bord — **Relire toutes les (secondes)** dans sa fenêtre, de 2 à 3 600 : un flux relu toutes les 5 secondes sur un tableau de bord relu toutes les 30. Vide, le widget suit le tableau de bord.
 
 ---
 
@@ -366,27 +550,32 @@ Un widget dont la requête échoue devient une section d'erreur ; le reste de l'
   <rect x="240" y="86" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="100.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Vue des ventes</text>
   <text x="482" y="80" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
-  <rect x="482" y="86" width="478" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="492" y="100.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Chiffre d'affaires et commandes par société, sur la période</text>
+  <rect x="482" y="86" width="318" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="492" y="100.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Chiffre d'affaires et commandes par société</text>
+  <text x="812" y="80" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RELIRE TOUTES LES (S)</text>
+  <rect x="812" y="86" width="148" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="822" y="100.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif">Vide : à la demande</text>
   <text x="240" y="134" fill="#94a3b8" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Ajouter un widget :</text>
-  <rect x="363.08000000000004" y="120" width="67" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="396.58000000000004" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Graphique</text>
-  <rect x="436.08000000000004" y="120" width="37" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="454.58000000000004" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">KPI</text>
-  <rect x="479.08000000000004" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="502.58000000000004" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Table</text>
-  <rect x="532.08" y="120" width="57" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="560.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Chiffre</text>
-  <rect x="595.08" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="618.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Liste</text>
-  <rect x="648.08" y="120" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="674.08" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Barres</text>
-  <rect x="706.08" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="729.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Texte</text>
-  <rect x="759.08" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="782.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Liens</text>
-  <rect x="812.08" y="120" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="838.08" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Tâches</text>
+  <rect x="363.08" y="120" width="67" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="396.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Graphique</text>
+  <rect x="432.08" y="120" width="37" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="450.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">KPI</text>
+  <rect x="471.08" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="494.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Table</text>
+  <rect x="520.08" y="120" width="57" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="548.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Chiffre</text>
+  <rect x="579.08" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="602.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Liste</text>
+  <rect x="628.08" y="120" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="654.08" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Barres</text>
+  <rect x="682.08" y="120" width="88" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="726.08" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Tableau croisé</text>
+  <rect x="772.08" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="795.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Texte</text>
+  <rect x="821.08" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="844.58" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Liens</text>
+  <rect x="870.08" y="120" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="896.08" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Tâches</text>
   <text x="244.0" y="165" fill="#64748b" fontSize="8" fontWeight="700" fontFamily="system-ui, sans-serif">Chiffre d'affaires</text>
   <rect x="240.0" y="170" width="233.33333333333334" height="78" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="252.0" y="188" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Chiffre d'affaires</text>
@@ -494,7 +683,7 @@ Un widget dont la requête échoue devient une section d'erreur ; le reste de l'
   <line x1="200" y1="93.0" x2="240" y2="92" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbe-arrow)"/>
   <rect x="20" y="136" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="151" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ajouter un widget</text>
-  <text x="30" y="164" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">neuf types ; ouvre sa fenêtre</text>
+  <text x="30" y="164" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dix types ; ouvre sa fenêtre</text>
   <line x1="200" y1="153.0" x2="363.08000000000004" y2="131" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbe-arrow)"/>
   <rect x="1000" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Poignée : glisser pour déplacer</text>
@@ -529,17 +718,18 @@ Un widget dont la requête échoue devient une section d'erreur ; le reste de l'
 | Partie | Contenu |
 |---|---|
 | **Titre**, **Description** | Affichés en tête du tableau de bord ; le bloc *Dans les autres langues* placé dessous les donne dans les autres langues — voir [Textes dans les autres langues](#languages). |
+| **Relire toutes les (secondes)** | À côté d'eux : met le tableau de bord [en direct](#live), de 5 à 3 600 secondes. Vide : à la demande. |
 | **Garder tel quel à la mise à jour (une mise à jour de l'application le laisse alors tel qu'enregistré ici)** | Cochée, cette case protège le tableau de bord : une mise à jour de l'application qui le livre le laisse tel qu'enregistré ici. |
-| **Ajouter un widget** | Graphique, KPI, Table, **Chiffre**, **Liste**, **Barres**, **Texte**, **Liens** ou **Tâches** : la fenêtre du widget s'ouvre sur ce type, et **Annuler** ne laisse rien derrière soi. |
+| **Ajouter un widget** | Graphique, KPI, Table, **Chiffre**, **Liste**, **Barres**, **Tableau croisé**, **Texte**, **Liens** ou **Tâches** : la fenêtre du widget s'ouvre sur ce type, et **Annuler** ne laisse rien derrière soi. |
 | La grille | Les vrais widgets, dessinés avec leurs données comme sur le tableau de bord, chacun sous son libellé. Au survol, une carte affiche ses outils : la **poignée**, sa taille (`4 × 1`, colonnes × lignes), **✎** pour la modifier et la corbeille pour la retirer. Une carte se déplace par **glisser-déposer** — sa poignée glissée sur une autre carte, une barre indiquant le côté où elle sera déposée — et se dimensionne par son **coin inférieur droit**, en colonnes (1 à 12) et en lignes (1 à 8) entières. La poignée répond aussi au clavier : les flèches déplacent la carte, Maj + flèches la dimensionnent. |
 | **Période** | **Ajouter une période** / **Retirer la période** : **S'ouvre sur** (un préréglage, ou *Valeur de l'application (Liberty Next → Administrer → App)*), **Colonne de date** ou **ou élément du dictionnaire**, et des **Bases de date** facultatives (clé, libellé, colonne de date ou élément du dictionnaire). |
-| **Filtres** | **Ajouter un filtre** : **Id**, **Libellé**, **Clé du dictionnaire**, puis le **Connecteur**, la **Requête**, la **Colonne valeur** et la **Colonne libellé** qui remplissent la liste déroulante, et **Valeur à l'ouverture** — celle sur laquelle le tableau de bord s'ouvre (vide : *aucune : toutes les valeurs*). Sous chaque filtre, *Atteint : …* nomme les widgets qu'il filtre — voir [Filtres](#filters) —, et un bloc *Dans les autres langues* donne son libellé dans les autres langues. Un filtre sans identifiant ou sans libellé bloque l'enregistrement : *Un filtre n'a pas encore d'identifiant ou de libellé : complétez-le ou retirez-le.* |
+| **Filtres** | **Ajouter un filtre** : **Id**, **Libellé**, **Clé du dictionnaire**, **Choix depuis** — **Une requête** (le **Connecteur**, la **Requête**, la **Colonne valeur** et la **Colonne libellé** qui remplissent la liste déroulante) ou **Des choix fixes** (**Choix**, un par ligne, `valeur = libellé`, et **Proposer « Tous »**) —, et **Valeur à l'ouverture** — celle sur laquelle le tableau de bord s'ouvre (vide : *aucune : toutes les valeurs*). Sous chaque filtre, *Atteint : …* nomme les widgets qu'il filtre — voir [Filtres](#filters) —, et un bloc *Dans les autres langues* donne son libellé dans les autres langues. Un filtre sans identifiant ou sans libellé bloque l'enregistrement : *Un filtre n'a pas encore d'identifiant ou de libellé : complétez-le ou retirez-le.* |
 
 Le pied de l'éditeur compte les widgets et porte **Annuler** et **Enregistrer**. Fermer l'éditeur avec des modifications non enregistrées propose de les enregistrer, de les abandonner ou de continuer à modifier.
 
 ### La fenêtre du widget \{#widget-dialog\}
 
-Le **✎** d'une carte ouvre la fenêtre **Widget** : les neuf types en onglets en haut — un widget peut changer de type —, puis **Libellé**, **Largeur (1–12)**, **Hauteur (lignes)**, **Sous-titre**, le connecteur et la requête, et les champs propres au type (voir [Widgets](#widgets)). Sous les champs, un aperçu dessine le widget avec ses données dès que les champs requis sont renseignés. Le pied de la fenêtre affiche le type du widget (`stat`, `list`…) à gauche, **Annuler** et **Enregistrer** à droite.
+Le **✎** d'une carte ouvre la fenêtre **Widget** : les dix types en onglets en haut — un widget peut changer de type —, puis **Libellé**, **Largeur (1–12)**, **Hauteur (lignes)**, **Relire toutes les (secondes)** (sauf pour Texte et Liens), **Sous-titre**, le connecteur et la requête, et les champs propres au type (voir [Widgets](#widgets)). Sous les champs, un aperçu dessine le widget avec ses données dès que les champs requis sont renseignés. Le pied de la fenêtre affiche le type du widget (`stat`, `list`…) à gauche, **Annuler** et **Enregistrer** à droite.
 
 ### Textes dans les autres langues \{#languages\}
 
@@ -588,12 +778,14 @@ Un tableau de bord s'affiche dans la langue de l'utilisateur. Chaque texte qu'il
   <text x="588.004" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Liste</text>
   <rect x="616.504" y="222" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="641.504" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Barres</text>
-  <rect x="672.504" y="222" width="45" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="695.004" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Texte</text>
-  <rect x="723.504" y="222" width="45" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="746.004" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Liens</text>
-  <rect x="774.504" y="222" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="799.504" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Tâches</text>
+  <rect x="672.504" y="222" width="84" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="714.504" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Tableau croisé</text>
+  <rect x="762.504" y="222" width="45" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="785.004" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Texte</text>
+  <rect x="813.504" y="222" width="45" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="836.004" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Liens</text>
+  <rect x="864.504" y="222" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="889.504" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Tâches</text>
   <line x1="220" y1="252" x2="980" y2="252" stroke="#1f2937" strokeWidth="1"/>
   <text x="240" y="266" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Widget — Chiffre</text>
   <text x="240" y="284" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LIBELLÉ</text>
@@ -658,7 +850,7 @@ Une colonne saisie dans une autre langue désigne la colonne à lire pour les ut
 
 Pour rendre le tableau de bord accessible, ajouter une entrée **dashboard** à un menu ([Menus](./build/menus/item-types.md)) ; sa permission est `dashboard:<application>.<id>`.
 
-### En TOML
+### En TOML \{#toml\}
 
 ```toml title="dashboards.toml"
 [dashboards.sales.overview]
@@ -682,6 +874,52 @@ period = { column = "DOC_DATE", default = "thisMonth" }
   row_span = 2
 ```
 
+Les boutons d'une carte ne s'écrivent que dans le fichier, sous le widget : `actions` pour un Chiffre, `row_actions` pour une Liste — les actions d'un écran, avec leurs étapes. L'éditeur les conserve quand la carte est modifiée.
+
+```toml title="dashboards.toml — une carte chiffrée qui renvoie ce qu'elle compte"
+[[dashboards.billing.it.widgets]]
+type = "stat"
+label = "Send failed"
+l = { fr = { label = "Envoi en échec" } }
+connector = "billing"
+query = "send_failed_count_get"      # une ligne : COUNT, ANY = 'Y' si COUNT > 0
+value_column = "COUNT"
+tone = "red"
+open = "/screen/billing/invoices?STATUS=9904"
+
+  [[dashboards.billing.it.widgets.actions]]
+  id = "resend_all"
+  type = "chain"
+  label = "Resend all {COUNT}"
+  l = { fr = "Tout renvoyer ({COUNT})" }
+  visible_when = [{ field = "ANY", value = "Y" }]
+
+    [[dashboards.billing.it.widgets.actions.steps]]
+    id = "start"
+    type = "call_plugin"
+    callable = "billing.bulk:resend_all"     # lance la tâche, renvoie son identifiant
+    bind_result = true
+
+    [[dashboards.billing.it.widgets.actions.steps]]
+    id = "watch"
+    type = "follow"
+    title = "Resend in progress"
+    title_l = { fr = "Renvoi en cours" }
+    callable = "billing.bulk:job_state"      # state, total, processed, succeeded, failed, summary
+    cancel_callable = "billing.bulk:job_cancel"
+    cancel_message = "Stop this resend? What is sent stays sent."
+    cancel_message_l = { fr = "Arrêter ce renvoi ? Ce qui est envoyé le reste." }
+    param_binds = [{ param = "id", source = "start.first_row.job_id" }]
+```
+
+La fonction désignée par une étape `follow` renvoie l'état de la tâche : `state` (`queued`, `running`, `succeeded`, `failed` ou `cancelled`) et, dans la mesure où elle les connaît, `total`, `processed`, `succeeded`, `failed`, une ligne `summary` et une `error`. Sa dernière réponse est conservée sous l'identifiant de l'étape pour les étapes suivantes.
+
+---
+
+## Intégrité \{#integrity\}
+
+**Déployer → Intégrité** contrôle chaque widget et chaque graphique enregistré : sa source doit être une requête de son connecteur SQL, ou un point d'accès de son connecteur API qui renvoie des lignes (dont le réglage **Lignes** indique où se trouve la liste). Un point d'accès qui ne renvoie pas de lignes, ou une requête ou un point d'accès inexistant, est signalé comme erreur (*Missing query*), avec un lien vers le tableau de bord ou le graphique.
+
 ---
 
 ## Conseils \{#tips\}
@@ -690,3 +928,6 @@ period = { column = "DOC_DATE", default = "thisMonth" }
 - Pour une page de synthèse, écrire une petite requête par chiffre ou par liste, et laisser la requête calculer le ton : le tableau de bord se contente de l'afficher.
 - Un KPI avec `none` affiche la valeur de la première ligne : laisser la requête calculer le chiffre quand l'agrégation est complexe.
 - Garder le cache pour les tableaux de bord souvent ouverts ; **↻** donne toujours des chiffres frais.
+- Donner à chaque carte chiffrée la route des lignes qu'elle compte (**Un clic ouvre**) : le lecteur passe du chiffre à la liste en un clic, avec les filtres du tableau de bord appliqués.
+- Pour une file de travail, faire renvoyer une colonne `TONE` par la requête et utiliser **Couleur lue dans une colonne** : la carte ne passe au rouge que s'il y a quelque chose à traiter.
+- Réserver **Relire toutes les** aux tableaux de bord affichés en permanence (une file, une supervision) ; un rythme de 30 à 60 secondes suffit, et un widget qui doit bouger plus vite reçoit le sien.

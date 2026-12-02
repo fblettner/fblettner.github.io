@@ -190,6 +190,7 @@ Cliquer sur **＋ Ajouter un utilisateur**. La fenêtre **Ajouter un utilisateur
 | **Rôles** | non | Sélecteur de pastilles — taper ou choisir dans la liste. La liste contient chaque rôle configuré sous l'onglet Rôles. Les droits de plusieurs rôles s'additionnent — voir [Rôles prédéfinis](./roles-and-permissions.md#predefined). |
 | **Actif** | oui (activé par défaut) | Désactivé, l'utilisateur ne peut pas se connecter ; les sessions existantes s'arrêtent au prochain rafraîchissement de jeton. |
 | **Superutilisateur** | non | Activé, passe outre chaque vérification de permission et chaque périmètre de données. À utiliser avec parcimonie. |
+| **Comptes sur les applications** | non | Présent quand le connecteur d'une application nomme ses utilisateurs à son serveur : le nom de l'utilisateur sur ce serveur — voir [plus bas](#accounts). |
 | **Attributs de périmètre de données** | non | Paires clé / valeur lues par le périmètre de données des rôles — voir [plus bas](#attributes). |
 
 Cliquer sur **Enregistrer** — l'utilisateur est créé et la fenêtre se ferme. Le nouvel utilisateur apparaît en tête de liste.
@@ -236,13 +237,21 @@ Un compte créé — ou réinitialisé par un administrateur — avec **Demander
 
 Quand le SMTP est configuré (*Liberty Next → Administrer → App*, notifications), la page de connexion affiche **Mot de passe oublié ?**. L'utilisateur indique **son identifiant et l'e-mail du compte** ; quand les deux correspondent à un compte local actif, un lien est envoyé à cette adresse. Le lien sert **une seule fois et pendant une heure** — il est lié au mot de passe pour lequel il a été émis : tout changement de mot de passe, la réinitialisation comprise, l'annule. La page répond la même chose que les deux correspondent ou non : elle ne révèle jamais qui a un compte ; les demandes sont limitées par adresse. Le lien pointe vers **Adresse publique** (*App*, `[app] public_url`) — à renseigner quand les utilisateurs passent par un proxy inverse ou un autre nom ; vide, l'adresse du navigateur est utilisée.
 
+## Comptes sur les applications \{#accounts\}
+
+Une application peut appeler un serveur qui travaille pour chaque utilisateur Liberty sous son propre nom — c'est ainsi que NomaUBL, par l'[en-tête d'utilisateur représenté](../../connectors.md#api-acting-user) de son connecteur, lit la boîte de réception et les droits de chacun. Quand un utilisateur porte un autre nom sur ce serveur, **Comptes sur les applications**, dans la fiche de l'utilisateur, le reçoit : un champ par application dont le connecteur nomme ses utilisateurs (*Le nom de l’utilisateur sur le serveur qu’appelle chaque application, quand il diffère de son nom ici (le serveur doit le connaître). Vide : son nom d’utilisateur ici.*). Vide, le champ affiche le nom d'utilisateur envoyé ; pour un connecteur qui signe un jeton par utilisateur et n'a pas ce repli, *aucun : cette application ne peut pas le nommer*.
+
+La valeur est conservée parmi les attributs de l'utilisateur, sous le nom que lit le connecteur.
+
+---
+
 ## Attributs de périmètre de données \{#attributes\}
 
 Le [périmètre de données](./roles-and-permissions.md#data-scope) d'un rôle peut prendre ses valeurs chez l'utilisateur au lieu de les lister : une règle *Company (CO) = user.company* permet à un seul rôle de servir toutes les filiales, chaque utilisateur voyant ses propres sociétés.
 
 Dans la fiche de l'utilisateur, **Attributs de périmètre de données** contient une ligne par attribut : une clé (`company`) et une valeur (`00001, 00050` — une virgule forme une liste). **Ajouter un attribut…** propose les clés déjà utilisées par les rôles. Un utilisateur qui n'a pas l'attribut qu'une règle demande ne voit aucune ligne au travers de cette règle.
  En ligne de commande : `liberty-admin set-attributes alice company=00001,00050`.
-La liste des utilisateurs affiche les attributs sur chaque carte (`company=00001,00050`), et l'utilisateur les retrouve, avec son périmètre de données en clair, dans sa fenêtre **Profil**. Un utilisateur qui détient `mcp:use` y trouve aussi un onglet **Jetons d'accès** — voir [Connecter Claude (MCP)](../../mcp.md#token).
+La liste des utilisateurs affiche les attributs sur chaque carte (`company=00001,00050`), et l'utilisateur les retrouve, avec son périmètre de données en clair, dans sa fenêtre **Profil**. Un utilisateur qui détient `mcp:use` ou `token:api` y trouve aussi un onglet **Jetons d'accès** — voir [Connecter Claude (MCP)](../../mcp.md#token) et [Un jeton pour un autre système](./sign-in.md#api-token).
 
 ---
 

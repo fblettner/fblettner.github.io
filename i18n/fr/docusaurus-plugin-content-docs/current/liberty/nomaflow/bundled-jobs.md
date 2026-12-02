@@ -194,10 +194,11 @@ Les tâches telles que la page des Tâches les présente, par catégorie. Une pl
 
 Les noms sont livrés en anglais et en français ; la page des Tâches les affiche dans la langue du lecteur. Les entrées de menu qui lancent une tâche portent le nom de cette tâche.
 
-Deux tâches appartiennent au framework et non au `jobs.toml` des applications : le framework les ajoute lui-même, sous **Framework**.
+Quatre tâches appartiennent au framework et non au `jobs.toml` des applications : le framework les ajoute lui-même, sous **Framework**.
 
 - *Instantané des bases de données* (`liberty-databases-snapshot`, catégorie *Supervision*, chaque nuit à 02:40, **active**), sur toutes les installations : une fois par jour, elle conserve la taille, les tables, les lignes, les lignes mortes et les connexions de chaque base PostgreSQL des pools — la croissance affichée sur [Bases de données](../monitoring/databases.md). Lecture seule ; 400 jours conservés.
 - *Rapport d'utilisation de la licence* (`liberty-usage-report`, chaque nuit à 04:17, **active**), sur une installation sous licence — voir [Rapport d'usage](../framework/build/secure/license-key.md#usage-report).
+- *Ajouter une application* (`liberty-app-add`) et *Retirer une application* (`liberty-app-remove`), catégorie *Installation et maintenance*, sans planification : une application de la dernière livraison ajoutée à l'installation, avec l'exécution de ses tâches d'installation ; une application sortie de la configuration, ses données conservées. Réservées aux superutilisateurs — aucun rôle ne les donne —, lancées depuis **Liberty Next → Vue d'ensemble** — voir [Ajouter ou retirer une application](../installation/deploy-prebuilt-apps.md#add-remove).
 
 ### Tâches retirées \{#withdrawn\}
 
@@ -712,7 +713,7 @@ Les deux demandent la source JD Edwards (`apps_id`, une liste des applications d
 
 ### Les tâches de la démo des ventes \{#nomademo\}
 
-Les tâches `nomademo-*` (création des tables, chargement des fichiers d'articles, de sociétés et de ventes, rafraîchissement des périodes, chargement des fichiers d'exemple, création des comptes de démonstration, rapport mensuel) servent l'application de démonstration — voir [La démo des ventes](../framework/demo-app.md#loads).
+Les tâches `nomademo-*` (création des tables, chargement des fichiers d'articles, de sociétés et de ventes, rafraîchissement des périodes, chargement des fichiers d'exemple, création des comptes de démonstration, rapport mensuel) servent l'application de démonstration — voir [La démo des ventes](../framework/demo-app.md#loads). La démo est facultative : une nouvelle installation ne la reçoit pas, et ses tâches arrivent avec elle une fois ajoutée depuis **Liberty Next → Vue d'ensemble** — voir [Ajouter ou retirer une application](../installation/deploy-prebuilt-apps.md#add-remove).
 
 ---
 

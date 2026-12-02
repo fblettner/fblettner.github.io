@@ -192,6 +192,10 @@ Le bouton **Graphique** d'un écran remplace la grille par un graphique des lign
 
 Le widget **Graphique** d'un tableau de bord affiche un graphique enregistré par son identifiant, ou porte sa propre définition de graphique. Une modification du graphique enregistré se répercute sur tous les tableaux de bord qui l'utilisent. Voir [Tableaux de bord](./dashboards.md).
 
+- **Un clic ouvre**, sur le widget, fait de chaque barre, point ou secteur un lien vers les lignes concernées : une route de l'application dont les marqueurs `{COLONNE}` sont remplis à partir de la première ligne de la valeur X cliquée, les filtres du tableau de bord ajoutés — voir [Un clic ouvre les lignes concernées](./dashboards.md#open).
+- Un graphique peut lire un point d'accès d'un connecteur API qui renvoie des lignes ; les colonnes que le dictionnaire du connecteur connaît prennent leur libellé dans la langue du lecteur, et la légende se lit comme sur un écran — voir [Un widget sur un point d'accès API](./dashboards.md#api-endpoint). **Déployer → Intégrité** accepte un tel graphique, et signale celui dont la requête ou le point d'accès n'existe pas ou ne renvoie pas de lignes.
+- Dans la définition du graphique enregistrée dans le fichier, la couleur d'une série peut être un nom de couleur du thème — `blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted` — aussi bien qu'une couleur CSS : le graphique prend alors la nuance du thème, comme les cartes chiffrées.
+
 ---
 
 ## Mises à jour \{#override\}

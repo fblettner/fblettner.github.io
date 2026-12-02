@@ -8,7 +8,7 @@ keywords: [Liberty Next, démo, démo des ventes, nomademo, application d'exempl
 
 **Sales demo** est une petite application livrée avec Liberty Next pour montrer, sur un sujet cohérent, ce que le framework fait sans code : des lignes de facture mensuelles chargées depuis Excel, des périodes validées puis clôturées, un tableau de bord d'accueil, l'analyse libre dans l'explorateur de données, l'assistant IA, une synthèse envoyée chaque mois par e-mail, et des utilisateurs limités à leur propre société. Tout y est configuration — connecteur, dictionnaire, écrans, menus, tableaux de bord, modèle, tâches — consultable et modifiable dans les pages Liberty Next — le [Studio](./studio.md) la présente sous forme de carte.
 
-C'est une vitrine, pas un produit : l'ouvrir pour voir une fonction en action, et reprendre ce qui convient dans sa propre application.
+C'est une vitrine, pas un produit : l'ouvrir pour voir une fonction en action, et reprendre ce qui convient dans sa propre application. Elle est facultative : une nouvelle installation ne la reçoit qu'une fois ajoutée depuis **Liberty Next → Vue d'ensemble** — voir [Ajouter ou retirer une application](./studio.md#add-remove).
 
 ---
 

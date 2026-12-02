@@ -304,7 +304,7 @@ The designer **reads like the screen**: six stages drawn as a flow — **What it
 |---|---|---|---|
 | **What it is** | General | The screen's label, *read only*. | Identity (label and description, each in the other languages too), connector override, audit table, row cap, key columns, behaviour flags (auto-load, editable, uploadable), grouping, treeview, default chart, row-click behaviour. |
 | **Data** | Queries | The read query and the number of save queries — in **orange** when no read query is set, or when an editable screen has nothing to save through. | The read (required), update, insert and delete — queries of the connector, or [API endpoints](./api-screens.md); **Saves through** for a screen read by SQL and saved by an API. |
-| **Grid** | Columns · Views · Summary | The number of columns, filters and views, *a summary*. | The columns; the shared [views](../../saved-views.md) of the grid; the grouping columns of the [Summary view](../../saved-views.md#summary). |
+| **Grid** | Columns · Views · Summary | The number of columns, filters and views, *a summary*. | The columns; the shared [views](../../saved-views.md) of the grid, the period and the choices at the top, the counted groups, and the [reader, editor and rows views](./views.md) or *One record*; the grouping columns of the [Summary view](../../saved-views.md#summary). |
 | **Record form** | Dialog | The number of tabs and fields, or *no record form*. | The visual builder — **Add a field** / **Dialog** / **Inspector** — where fields are added to tabs. Optional: a screen without a record form still works as a read-only or grid-edit table. |
 | **Actions** | Actions · Row menu | The toolbar actions, those of the row menu, those on save and load. | *Dialog hooks* (on_load / on_save / on_cancel), *Toolbar* buttons, *Row hooks* (on_insert / on_update / on_delete / on_duplicate), and the row's context menu. |
 | **Output** | Export | *export: N sheet(s)*, or *the grid's own export*. | The multi-sheet xlsx export — optional. |
@@ -327,12 +327,12 @@ The settings of a screen, grouped by purpose, by the labels of the designer:
 | **Reading** | **Read** (required), **Load on opening**, **Rows read at most**, **Rows per page** (blank = the installation's setting), **Key columns** |
 | **Saving** | **Save a change**, **Add**, **Delete**, **Save through** |
 | **Editing & display** | **Columns**, **Related tables**, **Edit in the grid**, **Editable only when**, **Read only** (a click on a row opens the dialog view only — no save, no record lock —, its detail tabs loading from the row), **No new record**, **Import from a file**, **Grouped by**, **Tree view**, **Chart** |
-| **Views & summary** | **Saved layouts** (shared views), **Summary view**, **Before / after view** |
+| **Views & summary** | **Saved layouts** (shared views), **Reader view**, **Editor view**, **Rows view**, **One record** — see [Screen views](./views.md) —, **Summary view**, **Before / after view** |
 | **Change packages** | **Track changes**, **Tracked as**, **Steps after a transfer** — see [Change packages](../../../nomaflow/change-packages.md) |
 | **Audit** | **History table** (e.g. `AUD_USERS` — mirrors writes with AUD_ACTION / AUD_USER / AUD_DATE) |
 | **Form** | **Record form** *(optional — the form on top of the table)* |
 | **Actions** | **Buttons** (toolbar), **Row menu** (right-click), **After adding** / **After a change** / **After deleting** / **After duplicating** |
-| **Row click** | **A click opens the form of** + **In the application** + **Values handed over** *(open a sibling screen as a dialog)* OR **A click opens the page** *(open a page of the application)* |
+| **Row click** | **A click opens the form of** + **In the application** + **Values handed over** *(open a sibling screen as a dialog)* OR **A click opens the page** + **The page only when** *(open a page of the application, in place — see [A page opened from a row](./views.md#row-page))* |
 | **Export** | **Export to workbooks** *(one Excel file per group, one sheet per sub-group)* |
 
 ---
@@ -407,14 +407,16 @@ There's no `kind` discriminator; you get different screen shapes by which fields
 | `read_query` + `editable = true` | Inline grid editing — [Bulk edit](../../bulk-edit.md): cells edited in place, rows added, cloned, pasted or deleted, the grid's *Save* writing everything. Requires `update_query` or `insert_query`. |
 | `read_query` + `dialog` | Grid + dialog. The user adds/edits rows through the form. Requires the matching `insert_query` / `update_query`. |
 | `read_query` + `row_click_screen` | Master/detail. Clicking a row opens a sibling screen's dialog narrowed to that row. |
-| `read_query` + `row_click_route` | Master/page. Clicking a row navigates to a SPA route — escape hatch for hand-written React pages (live-streamed logs, multi-source merges). |
+| `read_query` + `row_click_route` | Master/page. Clicking a row opens a page — a page of an application or another screen opens in place over the grid, with **Back** and previous / next through the rows; `row_click_route_when` keeps it for some rows. See [A page opened from a row](./views.md#row-page). |
+| `read_query` + `reader` / `editor` / `rows` | The screen opens on its [reader, editor or rows view](./views.md); the Table view stays one click away. |
+| `read_query` + `single_record` | The screen opens on its one record's form, saved in place — [A screen that holds one record](./views.md#single-record). |
 | Any of the above + `treeview` | Tree view toggle in addition to the default Table / Chart toggles. Parent/child columns build a recursive node tree. |
 
-The same screen can layer several: a screen with `dialog` AND `row_click_route` opens the route on click (route wins), and the dialog is reached only via the toolbar's *＋ Add* button.
+The same screen can layer several: a screen with `dialog` AND `row_click_route` opens the route on click for the rows `row_click_route_when` allows (every row when it is empty), the dialog for the others and through the toolbar's *＋ Add* button.
 
 ---
 
-## Permissions — gated by the read query
+## Permissions — gated by the read query \{#permissions\}
 
 The screen itself **does not** have its own permission string. A user can see a screen when they have the permission to run its **read query**:
 
@@ -446,10 +448,12 @@ The hot reload means **no process restart** — a new screen is callable immedia
 | Make fields appear / be required / be locked under specific conditions. | [Conditional fields](./conditional-fields.md). |
 | Add toolbar buttons, row menus and lifecycle hooks. | [Actions and lifecycle](./actions-and-lifecycle.md). |
 | Embed a child-record form or a related-rows grid in a tab. | [Nested tabs](./nested-tabs.md). |
+| Open the screen on a reader, editor or rows view; one record; several screens as tabs; a page opened from a row. | [Screen views](./views.md). |
 
 ---
 
 ## What's next
 
 - [Create a screen from a query](./create-from-query.md) — start with a `_get`, see the grid.
+- [Screen views](./views.md) — the reader, editor and rows views, a page opened from a row, a live screen.
 - [Concepts → Screens](./overview.md) — the deep reference behind this page.

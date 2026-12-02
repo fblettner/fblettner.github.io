@@ -164,7 +164,7 @@ Set up the menu first; flip `show_in_switcher` on second. Miss the second step a
 
 ## Step 1 — On the connector
 
-Open **Liberty Next → Data → Connectors** and pick the connector in the list — connectors with a menu are under **Apps**, the others under **Data sources**. Its **Settings** stage opens first. The fields relevant to "this is an app" (labelled **Show in the application list**, **Home page** and **Home page per role** in the form):
+Open **Liberty Next → Data → Connectors** and pick the connector in the list — connectors with a menu are under **Apps**, the others under **Data sources**. Its **Settings** stage opens first. The fields relevant to "this is an app" (labelled **Show in the application list**, **Home page** and **Home page per role** in the form of a SQL connector; **Show in switcher**, **Home** and **Home per role** in the editor of an API connector):
 
 | Field | Notes |
 |---|---|

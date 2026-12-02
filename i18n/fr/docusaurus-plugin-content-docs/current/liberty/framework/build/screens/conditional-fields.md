@@ -221,6 +221,16 @@ Dès que le statut passe à `CANCELLED`, le plafond prend la valeur `0` et se ve
 
 Une ligne d'une période clôturée s'ouvre en consultation, et le serveur en refuse toute modification.
 
+### Réserver un bouton d'onglet à certains enregistrements
+
+À l'étape **Fiche**, un bouton *Renvoyer* de l'onglet *Envoi* (**Actions de l'onglet**) :
+
+| Bouton | **Offered when** |
+|---|---|
+| *Renvoyer* | `STATUS` = `REJECTED`, `ERROR` |
+
+Le bouton n'apparaît que sur une facture rejetée ou en erreur ; il lit l'enregistrement entier, la colonne décisive n'a donc pas besoin de figurer dans la fiche. Voir [Conditions de formulaire → Boutons d'un onglet de la fiche](../../form-conditions.md#tab-buttons).
+
 ---
 
 ## Points d'attention

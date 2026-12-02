@@ -343,7 +343,9 @@ The [AI assistant](./ai-assistant.md) knows the cross reference, the upgrade and
 
 ## The JD Edwards environment picked \{#environment\}
 
-One Nomajde can serve several JD Edwards — production and test, two installations — when the JD Edwards connector runs on several databases (see [A connector on several databases](../framework/connectors.md#multi-pool)). A **Pool** list then shows in the sidebar, under the application list: the main database under its own name, then the others. Nothing shows with one JD Edwards, and nothing changes.
+One Nomajde can serve several JD Edwards — production and test, two installations. Each JD Edwards environment — its database, its AIS server and its Server Manager — is set up from one form in [NomaHub → JD Edwards](../nomahub/application-environments.md#jdedwards), which binds them to the JD Edwards connectors (see [A connector on several databases](../framework/connectors.md#multi-pool)). A **Pool** list then shows in the sidebar, under the application list: the main database under its own name, then the others. Nothing shows with one JD Edwards, and nothing changes.
+
+Nomajde sits under **JD Edwards** in the application switcher, as **NomaJDE**. Its own database — cross reference, upgrade plans, snapshots — is set in [NomaHub → NomaJDE](../nomahub/application-environments.md#own-database).
 
 ### What follows the environment picked \{#environment-pages\}
 

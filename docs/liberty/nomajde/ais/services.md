@@ -166,6 +166,8 @@ The `ais_connection` connector holds no address and no account: it names the **`
 
 At installation the pool can be filled from the server's environment instead: `JDE_AIS_URL` (the address with its account) and `JDE_AIS_VERIFY_SSL` (`true` by default). See [Pools](../../framework/connectors.md#pools).
 
+The AIS server of each JD Edwards environment can also be set together with its database and its Server Manager, in one form: [NomaHub → JD Edwards](../../nomahub/application-environments.md#jdedwards).
+
 ---
 
 ## What JD Edwards sees \{#account\}

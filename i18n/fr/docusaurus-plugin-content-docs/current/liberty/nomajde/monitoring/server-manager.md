@@ -302,6 +302,8 @@ Les écrans utilisent le connecteur `jde_server_manager`, déjà employé par le
 
 À l'installation, le pool peut aussi être alimenté par l'environnement du serveur : `JDE_SM_URL` (l'adresse avec son compte) et `JDE_SM_VERIFY_SSL` (`true` par défaut). Voir [Pools](../../framework/connectors.md#pools).
 
+Le Server Manager de chaque environnement JD Edwards peut aussi se régler avec sa base et son serveur AIS, dans un seul formulaire : [NomaHub → JD Edwards](../../nomahub/application-environments.md#jdedwards).
+
 ---
 
 ## Le catalogue des services Server Manager \{#catalogue\}

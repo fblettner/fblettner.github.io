@@ -192,6 +192,10 @@ The **Chart** button of a screen switches the grid to a chart of the rows on dis
 
 A dashboard's **Chart** widget shows a saved chart by its id, or holds its own chart definition. A change to the saved chart shows on every dashboard that uses it. See [Dashboards](./dashboards.md).
 
+- **A click opens** on the widget makes each bar, point or slice a link to the rows behind it: a route of the application whose `{COLUMN}` placeholders are filled from the first row of the clicked X value, the dashboard's filters added — see [A click opens the rows behind](./dashboards.md#open).
+- A chart may read an endpoint of an API connector that answers rows; the columns that the connector's dictionary names take their label in the reader's language, so the legend reads as on a screen — see [A widget on an API endpoint](./dashboards.md#api-endpoint). **Deploy → Integrity** accepts such a chart, and reports one whose query or endpoint does not exist or answers no rows.
+- In the chart's definition saved in the file, a series colour may be a theme colour by name — `blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted` — as well as a CSS colour: the chart then takes the theme's shade, as the figure cards do.
+
 ---
 
 ## Upgrades \{#override\}

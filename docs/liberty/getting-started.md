@@ -12,6 +12,7 @@ Two paid applications ship on Liberty Next:
 
 - **[Nomasx-1](/liberty/nomasx1/overview)** — enterprise security and compliance. Centralised view of users and roles, Oracle and JD Edwards licence compliance, automated Segregation of Duties analysis. For auditors, security officers and licence managers.
 - **[Nomajde](/liberty/nomajde/overview)** — JD Edwards companion. Live screens on the JDE data: master data, security maintenance workbench, transactions, scheduled BIP reporting, live monitoring. For JDE operators, security administrators and ops engineers.
+- **[Files](/liberty/nomafile/overview)** — the server's folders for the people who use them; **[NomaHub](/liberty/nomahub/overview)** — NomaUBL's hubs, the applications' environments and the licence keys, run from Liberty.
 
 The framework itself (without the licensed connectors) is free.
 
@@ -77,7 +78,7 @@ Liberty Next is under active development — new capabilities ship regularly, an
   <rect x="40" y="320" width="920" height="100" rx="10" fill="rgba(74,158,255,0.06)" stroke="rgba(74,158,255,0.30)" strokeWidth="1.2"/>
   <text x="60" y="346" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif" letterSpacing="0.05em">DICTIONARY · SCREENS · DASHBOARDS · MENUS</text>
   <text x="60" y="368" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Dictionary entries pin labels and BOOLEAN / ENUM / LOOKUP rules to a query column. Screens turn a row click into a typed modal form (tabs · per-field conditions · audit). Dashboards lay out charts and KPIs over named queries. Menus define what the operator sees in the sidebar, pruned to their permissions.</text>
-  <text x="60" y="392" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Every config file is hot-reloadable. `POST /admin/reload` rebuilds the registry; in-flight requests keep the version they started with.</text>
+  <text x="60" y="392" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Every config file is hot-reloadable. POST /admin/reload rebuilds the registry; in-flight requests keep the version they started with.</text>
   <text x="60" y="412" fill="#64748b" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">License key (RS256-signed JWT) unlocks the bundled vendor products — that is what gates Nomasx-1, Nomajde and NomaUBL.</text>
 </svg>
 
@@ -105,7 +106,7 @@ python3.12 -m venv .venv
 
 ./start.sh init-config    # copy config/*.toml.example → real (uncommitted) files
 ./start.sh init-db        # FIRST RUN: create the auth store + an `admin` user
-./start.sh                # build frontend if stale, then run FastAPI on :8000
+./start.sh                # build frontend if stale, then run FastAPI on the host / port of Administer → App (HOST / PORT override them)
 ./start.sh dev            # same, with auto-reload
 ./start.sh frontend       # Vite dev server on :5173 (HMR) — pair with `./start.sh api dev`
 ./start.sh help           # all commands

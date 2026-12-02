@@ -12,7 +12,8 @@ Toute grille de données — la table d'un écran ou une Table View ad hoc — p
 - le **tri** ;
 - les **filtres** par colonne ;
 - le **regroupement** ;
-- la **taille de page**.
+- la **taille de page** ;
+- sur un écran, les choix faits au-dessus de la liste : la [période en haut](build/screens/columns.md#period-at-the-top) et la date sur laquelle elle porte, les [choix en haut](build/screens/columns.md#choices-at-the-top) et les [groupes comptés](build/screens/columns.md#counted-groups) cochés.
 
 ---
 
@@ -150,14 +151,18 @@ Un utilisateur lit les vues partagées et gère les siennes ; publier une vue po
 
 | Action | Ce qu'elle fait |
 |---|---|
-| **Enregistrer sous…** | Nomme les colonnes, le tri, les filtres et le regroupement actuels comme une nouvelle vue personnelle. Réutiliser un nom écrase cette vue. |
+| **Enregistrer sous…** | Nomme les colonnes, le tri, les filtres et le regroupement actuels — ainsi que les choix de l'écran au-dessus de la liste — comme une nouvelle vue personnelle. Réutiliser un nom écrase cette vue. |
 | **Enregistrer** | Écrase sur place la vue personnelle active (visible seulement quand la vue active est l'une des vôtres). |
-| Sélectionner une vue | Applique une vue partagée ou personnelle. |
+| Sélectionner une vue | Applique une vue partagée ou personnelle : sa mise en page et ses choix, puis relit la liste. |
 | **Supprimer la vue** | Retire l'une de ses vues (l'icône corbeille). |
 | **Rétablir la version livrée** | Dans le menu des vues : revient à la mise en page livrée avec l'écran — sa vue partagée par défaut, sinon sa mise en page de base. |
 | **Réinit.** | Revient à la vue partagée par défaut de l'écran, ou à sa disposition de colonnes de base s'il n'y en a pas. Pratique quand un état enregistré plus ancien entre en conflit avec une colonne désormais masquée sous condition. *Réinit.* se trouve dans le menu Colonnes. |
 
 La grille mémorise aussi, **par appareil**, la dernière vue ouverte sur chaque table — l'utilisateur retrouve donc la grille dans l'état où il l'avait laissée — tandis que les vues elles-mêmes restent sur le serveur.
+
+### Ce qu'un écran retient \{#screen-choices\}
+
+Même sans vue enregistrée, un écran retient les derniers choix de son lecteur au-dessus de la liste — la période en haut, la date sur laquelle elle porte, les choix à côté —, pour chaque utilisateur et chaque écran, sur le serveur : ces choix suivent l'utilisateur sur un autre navigateur, et l'écran s'ouvre dessus la fois suivante. Une période choisie comme *30 derniers jours* reste les 30 derniers jours, quel que soit le jour. Un écran ouvert depuis un lien affiche plutôt ce que dit le lien.
 
 ---
 

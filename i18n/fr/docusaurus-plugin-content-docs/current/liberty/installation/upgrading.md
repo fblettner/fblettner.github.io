@@ -85,7 +85,7 @@ L'interruption de service dure le temps de redémarrer le conteneur, en généra
 ./liberty upgrade --apps ./liberty_apps-7.0.58-py3-none-any.whl
 ```
 
-Framework et applications sont mis à jour en une seule exécution. Pour actualiser seulement les applications, sans nouvelle image du framework : `./liberty apps <wheel>`.
+Framework et applications sont mis à jour en une seule exécution. Pour actualiser seulement les applications, sans nouvelle image du framework : `./liberty apps <wheel>`. Une application retirée de l'installation, ou une application facultative jamais ajoutée, est laissée de côté — voir [Ajouter ou retirer une application](./deploy-prebuilt-apps.md#add-remove).
 
 Un wheel qui demande une version de Liberty Next plus récente que celle sur laquelle il est installé est refusé avant toute écriture. Avec `./liberty upgrade --apps`, le wheel est installé après la nouvelle image du framework, et c'est cette image qui sert de comparaison — voir [La version de Liberty Next requise](./deploy-prebuilt-apps.md#framework-version). `--any-framework` (`./liberty upgrade --apps <wheel> --any-framework`, `liberty-ops upgrade --apps <wheel> --any-framework`) force l'installation du wheel.
 

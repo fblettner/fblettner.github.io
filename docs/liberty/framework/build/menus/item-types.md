@@ -260,6 +260,8 @@ Like a link to the model, it shows to whoever may use the model (`explorer:<app>
 
 `/app/<app>/<page>` opens a page an application ships with its plugins — a structure to browse, a guided flow, anything that is neither a grid nor a form. The entry needs the permission `page:<app>:<page>`. See [Plugins → Pages an application ships](../../apps/plugins.md#pages).
 
+Its **Fixed values** (`params`) become the values of the page's link (`/app/<app>/<page>?view=jobs`): several entries may open one page, each on one of its parts, each tab named by its entry — see [Plugins → A page opened on something](../../apps/plugins.md#page-params).
+
 A page may read and save through a screen's own queries — a record form opened from the page, the screens' import. The entry then lists those screens in **Screens the page works through** (tab *Advanced*):
 
 - whoever is given the entry is given what the screens need: their read, and their change when the entry is given in **Read and change**;
@@ -268,6 +270,8 @@ A page may read and save through a screen's own queries — a record form opened
 - the integrity check reports a screen named there that does not exist.
 
 Leave it empty for a page that works through its own functions only.
+
+A `page` entry whose target is `/screens/<app>/<entry>` opens the screens it names as the tabs of one page — see [Several screens as the tabs of one page](../screens/views.md#screen-tabs).
 
 ### When to use
 

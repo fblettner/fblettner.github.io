@@ -166,6 +166,8 @@ Le connecteur `ais_connection` ne porte ni adresse ni compte : il désigne le **
 
 À l'installation, le pool peut aussi être alimenté par l'environnement du serveur : `JDE_AIS_URL` (l'adresse avec son compte) et `JDE_AIS_VERIFY_SSL` (`true` par défaut). Voir [Pools](../../framework/connectors.md#pools).
 
+Le serveur AIS de chaque environnement JD Edwards peut aussi se régler avec sa base et son Server Manager, dans un seul formulaire : [NomaHub → JD Edwards](../../nomahub/application-environments.md#jdedwards).
+
 ---
 
 ## Ce que voit JD Edwards \{#account\}

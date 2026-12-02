@@ -178,6 +178,29 @@ The two paths are complementary. The proactive timer covers the common case wher
 
 ---
 
+## A token for another system \{#api-token\}
+
+Another system — an interface, a script, a partner's server — may call Liberty's `/api` routes as a user, with a personal token instead of a sign-in.
+
+1. A role gives the permission: **Administer → Access**, a role, *Beyond the menus*, type **API endpoint**, first line — **Call the /api routes from another system — create an API token** (`token:api`).
+2. The user opens their profile — their name in the top bar —, tab **Access tokens**, **For another system (API)**: the page gives the **API address** and says how to send the token; **Valid for (days)** (90 by default), then **Create a token**. The token is shown once and not stored: copy it at once.
+3. The other system sends it with each call: `Authorization: Bearer <token>`. The routes are listed in **Liberty Next → Document → API reference** — see [REST API](../../../references/rest-api.md).
+
+```bash
+curl -H "Authorization: Bearer $LIBERTY_TOKEN" \
+     "https://liberty.example.com/api/sql/crm/customers_get?limit=50"
+```
+
+| Rule | Effect |
+|---|---|
+| Where it is taken | On the `/api/…` routes only — never the administration (`/admin`), `/auth` nor the assistant. |
+| As whom | The account as it is at each call: the permissions its roles give and its data scope — **never as a superuser**, even when the account is one. |
+| How long | **Valid for (days)**, capped by **Longest API token (days)** in **Liberty Next → Administer → App → Sign-in** (366 by default). |
+| When it ends | At its expiry, when the account is deactivated or loses `token:api`, and when its password changes — the way to end a token that leaked. |
+| Apart from Claude's | The token for Claude (MCP) and the token for another system are refused where the other goes. |
+
+---
+
 ## Too many failed sign-ins \{#throttle\}
 
 After 10 failed sign-ins for one username within 5 minutes, `/auth/login` answers *429 — Too many failed logins — try again in N s* until the window has passed. From one client address the limit is five times higher. A successful sign-in clears the count for that user.

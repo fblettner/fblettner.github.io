@@ -263,7 +263,7 @@ FROM   upgrade_review
 WHERE  environment = :LIBERTY_POOL
 ```
 
-Nothing has to bind it: no `param_binds` entry, no default.
+Nothing has to bind it: no `param_binds` entry, no default — and a screen on such a query does not offer it as an input.
 
 ---
 

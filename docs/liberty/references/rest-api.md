@@ -1,18 +1,18 @@
 ---
 title: REST API reference
 description: "A map of the Liberty Next REST API by domain — health, sign-in, connectors and data, screens, dashboards, menus, reports, notifications, saved views, Nomaflow jobs, change packages, access and configuration — with the access rule of each family. The exact request and response shapes are in the built-in OpenAPI pages."
-keywords: [Liberty Next, REST API, OpenAPI, endpoints, auth, sql, screens, dashboards, jobs, changesets, access, admin config, databases, interfaces, table structure, Socket.IO]
+keywords: [Liberty Next, REST API, OpenAPI, endpoints, auth, API token, token:api, sql, screens, dashboards, jobs, changesets, access, admin config, databases, interfaces, environments, applications, plugin files, table structure, Socket.IO]
 ---
 
 # REST API reference
 
-This page maps the endpoints by domain. The exact request and response shapes are in the server's own OpenAPI pages: **`/docs`** (Swagger UI), **`/redoc`** and **`/openapi.json`** — generate typed clients from the latter.
+This page maps the endpoints by domain. The exact request and response shapes are in the server's own OpenAPI pages: **`/docs`** (Swagger UI), **`/redoc`** and **`/openapi.json`** — generate typed clients from the latter. The first two open from the Liberty menu, in a new tab: **Liberty Next → Document → API reference (try it)** and **API reference (to read)**.
 
 ---
 
 ## Conventions \{#conventions\}
 
-- **Authentication** — `Authorization: Bearer <access token>` on every call, except `/health`, `/ready`, `/info`, `/api/theme`, `POST /auth/login`, `POST /auth/refresh` and the OIDC pair.
+- **Authentication** — `Authorization: Bearer <access token>` on every call, except `/health`, `/ready`, `/info`, `/api/theme`, `/api/locales`, `POST /auth/login`, `POST /auth/refresh` and the OIDC pair. Another system calling the `/api/…` routes sends a personal API token instead — see [A token for another system](../framework/build/secure/sign-in.md#api-token).
 - **Access rules** — data endpoints check the permission of what they run (`sql:<connector>:<query>`, `api:<connector>:<endpoint>`), and SQL reads and writes apply the caller's [data scope](../framework/build/secure/roles-and-permissions.md#data-scope). Everything under **`/admin/`** is reserved to superusers.
 - **Language** — `X-Liberty-Lang: fr` (else `Accept-Language`) chooses the language of labels in screens, dictionary and menus.
 - **Pool** — `X-Liberty-Pool: <pool>` names the environment of the call: a connector on several databases runs on that one when it is among its databases — its queries, the functions of `/api/plugins/run`, the Data Explorer, the reports — and an API connector with one server per environment calls that environment's server. Without the header, each connector reads its main database. See [A connector on several databases](../framework/connectors.md#multi-pool).
@@ -42,7 +42,7 @@ See [Health endpoints](../monitoring/health-endpoints.md).
 | `GET` | `/auth/me` | The token's identity: roles, permissions, attributes, data scope — and `implied`, what the role's menu grants give, so a button a page shows or hides agrees with the server. |
 | `GET` / `PATCH` | `/auth/profile` | The signed-in user's profile. |
 | `POST` | `/auth/change-password` | Change one's own password (local users). |
-| `POST` | `/auth/tokens` | Create a personal access token for the MCP endpoint (`{days}`, 90 by default) → `{token, expires_at, days}`. Requires `mcp:use`. |
+| `POST` | `/auth/tokens` | Create a personal access token (`{days, use}`, 90 days by default) → `{token, expires_at, days}`. `use = "mcp"` (default): for the MCP endpoint, requires `mcp:use`. `use = "api"`: for another system calling the `/api/…` routes as the account, never as a superuser — requires `token:api`, capped by **Longest API token (days)**. |
 | `GET` | `/auth/mcp/extension` | The Claude Desktop extension (a `.mcpb` file named after the instance) with the server's address filled in. Requires `mcp:use`. |
 | `GET` / `POST` | `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`, `/oauth/register`, `/oauth/token` | The sign-in of an MCP client: discovery, client registration, code exchange and renewal. The consent page is `/oauth/authorize`. |
 | `GET` | `/oauth/grants` | The clients the caller connected by sign-in: name, connection, last use, end of the access — never a token. `?everyone=1` for a superuser. |
@@ -64,6 +64,8 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `POST` | `/api/sql/{connector}/_import` | Import rows (the grid's Excel import). |
 | `POST` | `/api/http/{connector}/{endpoint}` | Call an API connector's endpoint. |
 | `GET` | `/api/actions`, `/api/actions/{action_id}` | Services (Logic → Services). |
+| `POST` | `/api/plugins/upload` | Hand files to an application's function (multipart: `callable`, `files`, `params`, `paths` for a folder dropped): each file written to a temporary folder first — at most **Largest file uploaded (MB)** each, App settings —, the function given `uploads` (name, path inside the folder sent, place on disk, size, type), the folder removed after the call. Same rule as `run`: `plugin:<function>`, the licence. |
+| `POST` | `/api/plugins/file` | The file a function names (`{callable, params, inline}`), sent to download or, with `inline`, to show — never run as a page of the site. |
 | `GET` / `POST` | `/api/plugins/callables`, `/api/plugins/run` | Plugin functions callable from screens. `kept: "use"` in the body of `run` returns the function's [kept answer](../framework/apps/plugins.md#page-kept) at once, `kept: "refresh"` computes it anew and keeps it — one answer per environment named by `X-Liberty-Pool`. A function of an application the licence does not cover is refused. |
 
 ---
@@ -78,6 +80,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `GET` | `/api/charts`, `/api/charts/{chart_id}` | Saved charts. |
 | `GET` | `/api/menus`, `/api/menus/{app}` | Menu trees, pruned to what the caller may open. |
 | `GET` | `/api/theme` | Branding and UI defaults (public). |
+| `GET` | `/api/locales` | The languages the installation holds and their texts — those it adds and the applications' (public). |
 | `GET` | `/api/pages`, `/api/pages/{app}/{page}` | The pages an application ships, and one page's module — each asks `page:<app>:<page>`. |
 | `GET` / `PUT` / `DELETE` | `/api/views/{kind}` | Saved grid views. |
 
@@ -114,7 +117,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 
 | Family | Paths | Description |
 |---|---|---|
-| Access | `/admin/access/users`, `/admin/access/users/{username}` (+ `/password`), `/admin/access/roles`, `/admin/access/roles/{name}`, `/admin/access/menu-rules`, `/admin/access/role-templates` | Users (create, update, attributes, password), roles (permissions, data scope), what each menu entry gives in read and in read and change, and the predefined roles the applications ship. |
+| Access | `/admin/access/users`, `/admin/access/users/{username}` (+ `/password`), `/admin/access/roles`, `/admin/access/roles/{name}`, `/admin/access/menu-rules`, `/admin/access/role-templates`, `/admin/access/user-accounts` | Users (create, update, attributes, password), roles (permissions, data scope), what each menu entry gives in read and in read and change, the predefined roles the applications ship, and the accounts a user may have on the servers the applications call — see [Users](../framework/build/secure/users.md#accounts). |
 | Configuration | `/admin/config/{section}/parsed` (`GET` / `PUT`) for `connectors`, `dictionary`, `menus`, `screens`, `charts`, `dashboards`, `actions`, `notifications`, `theme`, `jobs`, `app`, `reports`, `explorer`; `/admin/config/pools` | Read and save a configuration file as JSON; a save is validated, then applied. |
 | Configuration tools | `/admin/config/connectors/{connector}/test-sql`, `/admin/config/api/test`, `/admin/config/rename`, `/admin/config/move`, `/admin/config/clone-app`, `/admin/config/delete-app`, `/admin/config/integrity`, `/admin/config/schema` | Tests, cross-file renames and moves, integrity check, JSON schemas. |
 | Studio, services, tests | `/admin/studio/overview`, `/admin/studio/map`, `/admin/studio/services`, `/admin/studio/run` and `/admin/studio/expose` (`POST`) — the [Overview and the Studio](../framework/studio.md), [Services](../framework/build/services.md). `/admin/tests` (`GET`), `/admin/tests/{suite}` (`GET` / `PUT` / `DELETE`), `/admin/tests/{suite}/run` and `/admin/tests/try` (`POST`), `/admin/test-results` — the [tests](../framework/build/tests.md), open to the holders of `tests:view` / `tests:run` / `tests:edit`. `/admin/config/api/generate` (`POST`) — [Create from…](../framework/build/api-endpoints.md#create-from); `/admin/config/pools/test` (`POST`) — **Test connection** on a pool. |
@@ -130,10 +133,17 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 
 | Family | Paths | Description |
 |---|---|---|
-| Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`) | Create, on the PostgreSQL server of `admin_pool`, the owner account, the database and an optional read-only account → `{steps, pool}`: what was done, and the pool that reaches the new database (password encrypted), for the editor to add and save. Nothing is saved by this call. See [Connectors](../framework/connectors.md). |
+| Pools | `/admin/config/pools/create-database` (`POST` `{admin_pool, database, owner, password, readonly?, readonly_password?}`); `/admin/config/pools/{pool}/create-database` (`POST` `{admin_pool, readonly?, readonly_password?}`) | Create, on the PostgreSQL server of `admin_pool`, the owner account, the database and an optional read-only account → `{steps, pool}`: what was done, and the pool that reaches the new database (password encrypted), for the editor to add and save. Nothing is saved by this call. The second creates the database and the account a saved pool's URL names, with its password, on the same server → `{steps}`; what exists is kept and the pool is not changed. See [Connectors](../framework/connectors.md#pool-database). |
 | Tables | `/admin/config/tables/plan`, `/admin/config/tables/apply`, `/admin/config/tables/read`, `/admin/config/tables/load` (`POST`); `/admin/config/tables/owned?connector=` (`GET`) | A table's declared structure, on the connector's database named by `pool` (its main one by default): what applying it would do (`{statements, refused, kept}`, reads only), apply it in one transaction, read an existing table as a declaration, load an xlsx / csv file into it (multipart: `connector`, `table`, `schema`, `pool`, `replace`, `sheet`, `file`; all rows or none); the tables the application owning the connector's database declares in its models. See [A table's structure](../framework/table-structure.md). |
-| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`); `/admin/interfaces/preview`, `/admin/interfaces/source-columns`, `/admin/interfaces/run` (`POST` `{id}` or `{interface}`); `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=`, `/admin/interfaces/usages` (`GET`) | Read and save the interfaces — a save that removes an interface a job runs is refused with `409`, the jobs named, and *Drop and create anew* on a table Liberty or an application owns with `422`; preview the transformed rows without writing, list the source's columns, run a saved interface (`{read, written, mode, target, seconds}`, all rows or none); the pools, schemas, tables and columns the editor offers; the jobs that run each interface (`{usages: {interface: [{id, label}]}}`). See [Interfaces](../framework/interfaces.md). |
+| Interfaces | `/admin/config/interfaces/parsed` (`GET` / `PUT`); `/admin/interfaces/preview` (`POST` `{interface, id?}` — `id` for a saved one), `/admin/interfaces/source-columns` (`POST` `{interface}`), `/admin/interfaces/run` (`POST` `{id, full?}`); `/admin/interfaces/pools`, `/admin/interfaces/tables?pool=&schema=`, `/admin/interfaces/columns?pool=&table=&app=`, `/admin/interfaces/usages`, `/admin/interfaces/marks` (`GET`) | Read and save the interfaces — a save that removes an interface a job runs is refused with `409`, the jobs named, and *Drop and create anew* on a table Liberty or an application owns with `422`; preview the transformed rows without writing (a saved delta as its next run), list the source's columns, run a saved interface — `full` reads every row of a delta — (`{read, written, mode, target, seconds}`, with `load` and `since` for a delta, `deleted` / `flagged` for the rows no longer in the source, `calls` and `capped` for an API source; all rows or none); the pools (with their database links), schemas, tables and columns the editor offers, each column with its `label` from the dictionary (`app` = the interface's application); the jobs that run each interface (`{usages: {interface: [{id, label}]}}`); each delta interface's watermark (`{marks: {interface: {mark, load, read, written, at}}}`). See [Interfaces](../framework/interfaces.md). |
 | Databases | `/admin/databases?history_days=90` (`GET`), `/admin/databases/{pool}/backup` (`GET`), `/admin/databases/{pool}/drop` (`POST` `{confirm}`) | The analysis of the PostgreSQL databases the pools reach; a `pg_dump` of one (custom format; `503` where `pg_dump` is not installed beside the server); drop one, its name typed in `confirm` (`409` for Liberty's own databases). See [Databases](../monitoring/databases.md). |
+
+### Applications and environments \{#admin-apps\}
+
+| Family | Paths | Description |
+|---|---|---|
+| Applications | `/admin/applications` (`GET`), `/admin/applications/new` (`POST`) | The applications installed and those that can be added, each with what removing or adding it takes (`{installed, addable}`); create a new application's base — its pool, its SQL connector and its menu — then reload (`409` when the id is taken). |
+| Environments | `/admin/environments` (`GET`), `/admin/environments/{app}` (`GET` / `PUT`), `/admin/environments/{app}/{name}` (`DELETE`, `drop_pools`) | Per application that describes its environments: what one is made of and those set up; add or update one — its pools written and bound to the application's connectors, secrets encrypted, a password or key left blank kept —; unbind one (never the first), its pools removed when asked. |
 
 ---
 

@@ -10,6 +10,7 @@ const sidebars: SidebarsConfig = {
         'liberty/framework/overview',
         'liberty/framework/what-you-can-build',
         'liberty/framework/demo-app',
+        {type: 'link', label: 'NomaUBL in Liberty', href: '/nomaubl/liberty/overview'},
         'liberty/framework/getting-started/first-app',
         'liberty/framework/getting-started/project-layout',
       ],
@@ -49,8 +50,9 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Build',
-      link: {type: 'generated-index', slug: '/liberty/build', description: 'Liberty Next → Build: the Studio — the map of an application, edited in place —, the interfaces and the Screen Assistant.'},
+      link: {type: 'generated-index', slug: '/liberty/build', description: 'Liberty Next → Build: the Studio — the map of an application, edited in place —, a new application, the interfaces and the Screen Assistant.'},
       items: [
+        'liberty/framework/new-application',
         'liberty/framework/interfaces',
         'liberty/framework/build/screen-assistant',
       ],
@@ -94,6 +96,7 @@ const sidebars: SidebarsConfig = {
         'liberty/framework/form-conditions',
         'liberty/framework/build/screens/actions-and-lifecycle',
         'liberty/framework/build/screens/nested-tabs',
+        'liberty/framework/build/screens/views',
         'liberty/framework/saved-views',
         'liberty/framework/bulk-edit',
         'liberty/framework/mobile',
@@ -103,6 +106,7 @@ const sidebars: SidebarsConfig = {
           link: {type: 'generated-index', slug: '/liberty/framework/build/menus', description: 'Screens → Menus: what an app is, the menu tree, item types, permissions, translations and icons.'},
           items: [
             'liberty/framework/apps/overview',
+            'liberty/framework/environments',
             'liberty/framework/build/menus/overview',
             'liberty/framework/build/menus/make-connector-an-app',
             'liberty/framework/build/menus/build-the-tree',
@@ -131,6 +135,7 @@ const sidebars: SidebarsConfig = {
           items: [
             'liberty/framework/build/plugins/overview',
             'liberty/framework/apps/plugins',
+            'liberty/framework/apps/page-kit',
             'liberty/framework/build/plugins/write-a-callable',
             'liberty/framework/build/plugins/etl-primitives',
             'liberty/framework/build/plugins/deploy-and-debug',
@@ -490,6 +495,20 @@ const sidebars: SidebarsConfig = {
     },
   ],
 
+  nomahubSidebar: [
+    'liberty/nomahub/overview',
+    'liberty/nomahub/hubs',
+    'liberty/nomahub/nomaubl-environments',
+    'liberty/nomahub/application-environments',
+    'liberty/nomahub/licences',
+  ],
+
+  nomafileSidebar: [
+    'liberty/nomafile/overview',
+    'liberty/nomafile/files',
+    'liberty/nomafile/folders-and-access',
+  ],
+
   nomajdeSidebar: [
     'liberty/nomajde/overview',
     'liberty/nomajde/home',
@@ -808,6 +827,21 @@ const sidebars: SidebarsConfig = {
           label: 'API Reference',
           href: '/nomaubl/api-reference/',
         },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'NomaUBL in Liberty',
+      link: {type: 'doc', id: 'nomaubl/liberty/overview'},
+      items: [
+        'nomaubl/liberty/setup',
+        'nomaubl/liberty/dashboards',
+        'nomaubl/liberty/invoices',
+        'nomaubl/liberty/notifications',
+        'nomaubl/liberty/sync-and-jobs',
+        'nomaubl/liberty/diagnostics-and-reports',
+        'nomaubl/liberty/setup-editors',
+        'nomaubl/liberty/settings-and-security',
       ],
     },
     'nomaubl/release-notes',

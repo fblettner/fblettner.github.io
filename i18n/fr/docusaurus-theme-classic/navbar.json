@@ -34,5 +34,13 @@
   "item.label.Nomaflow": {
     "message": "Nomaflow",
     "description": "Navbar item with label Nomaflow"
+  },
+  "item.label.NomaHub": {
+    "message": "NomaHub",
+    "description": "Navbar item with label NomaHub"
+  },
+  "item.label.Files": {
+    "message": "Fichiers",
+    "description": "Navbar item with label Files"
   }
 }

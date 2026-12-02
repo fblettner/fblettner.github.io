@@ -62,6 +62,8 @@ The buttons of the toolbar switch the view without running the query again.
 
 **Measure** picks the measure of the pivot or the chart (the first one by default).
 
+The same pivot can sit on a dashboard, fed by a query written for it: the [Pivot widget](../dashboards.md#pivot).
+
 ---
 
 ## Drill and record \{#drill\}

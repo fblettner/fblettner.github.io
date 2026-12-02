@@ -1,20 +1,20 @@
 ---
 title: Actions et cycle de vie
-description: "L'onglet Actions — hooks de dialogue (on_load / on_save / on_cancel), boutons de barre d'outils, hooks de ligne (on_insert / on_update / on_delete / on_duplicate), menu de ligne, types d'actions et leurs param_binds, saisies préalables, chaînes, traductions et services."
-keywords: [Liberty Next, actions, on_load, on_save, on_cancel, on_insert, on_update, on_delete, on_duplicate, run_query, call_api, call_plugin, call_action, navigate, chain, param_binds, prompt_fields]
+description: "L'onglet Actions d'un écran Liberty Next — hooks de dialogue (on_load / on_save / on_cancel), boutons de barre d'outils, actions sur plusieurs lignes cochées, hooks de ligne (on_insert / on_update / on_delete / on_duplicate), menu de ligne et barre de la ligne survolée, types d'actions (téléchargement d'un fichier, ouverture d'une fiche, suivi d'une tâche longue…) et leurs param_binds, saisies préalables, chaînes, traductions, actions proposées à chaque utilisateur et services."
+keywords: [Liberty Next, actions, on_load, on_save, on_cancel, on_insert, on_update, on_delete, on_duplicate, selection_actions, visible_when, run_query, call_api, call_plugin, call_action, navigate, download, follow, notify, chain, param_binds, prompt_fields]
 ---
 
 # Actions et cycle de vie
 
 Un écran doté d'une grille et d'un dialogue couvre le circuit standard de lecture et d'écriture. Les **actions** et les **hooks** ajoutent tout le reste : exécuter une requête depuis un bouton, ouvrir une autre vue depuis une ligne, appeler une API ou un plugin après un enregistrement, rafraîchir la grille après une suppression.
 
-Ils se règlent à l'étape **Actions** du [Concepteur d'écran](./overview.md#designer), dans ses deux sections **Actions** et **Menu de ligne**, avec partout la même forme d'action. **Actions** présente les hooks et les boutons de barre d'outils en groupes repliés, chacun avec son nombre ; un groupe s'ouvre sur ses actions, une par ligne (identifiant, type, libellé, nombre d'étapes), avec **Ajouter une action** dessous. **Menu de ligne** liste de la même façon les entrées du menu contextuel de la ligne.
+Ils se règlent à l'étape **Actions** du [Concepteur d'écran](./overview.md#designer), dans ses deux sections **Actions** et **Menu de ligne**, avec partout la même forme d'action. **Actions** présente les hooks, les boutons de barre d'outils et les actions sur plusieurs lignes en groupes repliés, chacun avec son nombre ; un groupe s'ouvre sur ses actions, une par ligne (identifiant, type, libellé, nombre d'étapes), avec **Ajouter une action** dessous. **Menu de ligne** liste de la même façon les entrées du menu contextuel de la ligne.
 
 ---
 
 ## Moments de déclenchement \{#groups\}
 
-<svg viewBox="0 0 1320 632" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1320 663" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="acl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="acl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -22,7 +22,7 @@ Ils se règlent à l'étape **Actions** du [Concepteur d'écran](./overview.md#d
     <marker id="acl-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="880" height="596" rx="14" fill="url(#acl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="880" height="627" rx="14" fill="url(#acl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="238" y="46" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Concepteur d'écran ·</text>
   <text x="367.648" y="46" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">[screens.crm.customers]</text>
   <rect x="1011" y="32" width="69" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
@@ -97,25 +97,29 @@ Ils se règlent à l'étape **Actions** du [Concepteur d'écran](./overview.md#d
   <text x="238" y="432" fill="#64748b" fontSize="8.2" fontFamily="system-ui, sans-serif">Hooks de ligne — déclenchés après l'insertion / mise à jour / suppression d'une ligne</text>
   <rect x="238" y="440" width="844" height="26" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="456.3" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="264" y="456.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À l'insertion (hook de ligne)</text>
-  <text x="1070" y="456.3" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
+  <text x="264" y="456.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Sur plusieurs lignes (cochées)</text>
+  <text x="1070" y="456.3" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
   <rect x="238" y="471" width="844" height="26" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="487.3" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="264" y="487.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À la mise à jour (hook de ligne)</text>
+  <text x="264" y="487.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À l'insertion (hook de ligne)</text>
   <text x="1070" y="487.3" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
   <rect x="238" y="502" width="844" height="26" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="518.3" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="264" y="518.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À la suppression (hook de ligne)</text>
+  <text x="264" y="518.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À la mise à jour (hook de ligne)</text>
   <text x="1070" y="518.3" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
   <rect x="238" y="533" width="844" height="26" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="549.3" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
-  <text x="264" y="549.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À la duplication (hook de ligne)</text>
+  <text x="264" y="549.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À la suppression (hook de ligne)</text>
   <text x="1070" y="549.3" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
-  <line x1="220" y1="574" x2="1100" y2="574" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="990" y="584" width="92" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1036.0" y="598.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
-  <rect x="911" y="584" width="71" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="946.5" y="598.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✕ Annuler</text>
+  <rect x="238" y="564" width="844" height="26" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="580.3" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">›</text>
+  <text x="264" y="580.3" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">À la duplication (hook de ligne)</text>
+  <text x="1070" y="580.3" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
+  <line x1="220" y1="605" x2="1100" y2="605" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="990" y="615" width="92" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1036.0" y="629.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
+  <rect x="911" y="615" width="71" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="946.5" y="629.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✕ Annuler</text>
   <rect x="20" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Deux sections</text>
   <text x="30" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Actions · Menu de ligne</text>
@@ -128,10 +132,10 @@ Ils se règlent à l'étape **Actions** du [Concepteur d'écran](./overview.md#d
   <text x="30" y="328" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Boutons de la barre</text>
   <text x="30" y="341" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sans contexte de ligne</text>
   <line x1="200" y1="330.0" x2="238" y2="330" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acl-arrow)"/>
-  <rect x="20" y="467" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="482" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Hooks de ligne</text>
-  <text x="30" y="495" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">après une écriture, grille ou dialogue</text>
-  <line x1="200" y1="484.0" x2="238" y2="484" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acl-arrow)"/>
+  <rect x="20" y="498" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="513" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Hooks de ligne</text>
+  <text x="30" y="526" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">après une écriture, grille ou dialogue</text>
+  <line x1="200" y1="515" x2="238" y2="515" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acl-arrow)"/>
   <rect x="1120" y="227" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="242" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Nombre par liste</text>
   <text x="1130" y="255" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un clic ouvre la liste</text>
@@ -140,10 +144,14 @@ Ils se règlent à l'étape **Actions** du [Concepteur d'écran](./overview.md#d
   <text x="1130" y="361" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une action par ligne</text>
   <text x="1130" y="374" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">id · type · libellé ; › pour modifier</text>
   <line x1="1120" y1="363.0" x2="1064" y2="363" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acl-arrow)"/>
-  <rect x="1120" y="529" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="544" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">À la duplication</text>
-  <text x="1130" y="557" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à la place de l'insertion</text>
-  <line x1="1120" y1="546.0" x2="1074" y2="546" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acl-arrow)"/>
+  <rect x="1120" y="560" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="575" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">À la duplication</text>
+  <text x="1130" y="588" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à la place de l'insertion</text>
+  <line x1="1120" y1="577" x2="1074" y2="577" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acl-arrow)"/>
+  <rect x="1120" y="436" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="451" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lignes cochées</text>
+  <text x="1130" y="464" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un bouton par action</text>
+  <line x1="1120" y1="453" x2="1074" y2="453" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acl-arrow)"/>
 </svg>
 
 | Groupe | Listes | Déclenchement | `source` lit dans |
@@ -151,10 +159,11 @@ Ils se règlent à l'étape **Actions** du [Concepteur d'écran](./overview.md#d
 | **Hooks de dialogue** | `on_load` | Une fois la ligne chargée (modification) ou les valeurs par défaut posées (ajout) — et de nouveau quand **Dupliquer** fait de l'enregistrement un nouvel enregistrement. | Le formulaire ; sur un enregistrement existant, ses valeurs dès le départ. |
 | | `on_save` | Après le succès de l'insertion ou de la mise à jour principale du dialogue. | Le formulaire au moment de l'enregistrement. |
 | | `on_cancel` | À la fermeture du dialogue sans enregistrement, avant sa fermeture ; une erreur le maintient ouvert. | Le formulaire. |
-| **Barre d'outils** | `actions` | Chaque entrée est un bouton au-dessus de la grille. | Aucune ligne ; valeurs saisies dans `INPUT.<nom>`. |
+| **Barre d'outils** | `actions` | Chaque entrée est un bouton au-dessus de la grille. | Aucune ligne : les paramètres et les filtres de l'écran tels qu'à la dernière exécution (une liste choisie en haut, une société) ; valeurs saisies dans `INPUT.<nom>`. |
+| **Sur plusieurs lignes** | `selection_actions` | Chaque entrée est un bouton au-dessus de la grille dès que des lignes sont cochées ; elle s'exécute une fois pour les lignes cochées qui la concernent. | `SELECTION.keys`, `SELECTION.rows`, `SELECTION.count` — voir [Actions sur plusieurs lignes](#selection) ; les paramètres de l'écran, comme pour la barre d'outils. |
 | **Hooks de ligne** | `on_insert`, `on_update`, `on_delete` | Après le succès de l'écriture — depuis le dialogue ou la saisie en grille. | La ligne créée, ou la ligne supprimée. |
 | | `on_duplicate` | À l'enregistrement d'une ligne dupliquée par le bouton **Dupliquer** du dialogue, à la place de `on_insert`. | La nouvelle ligne, et la ligne d'origine sous `SOURCE_<colonne>`. |
-| **Menu de ligne** *(section dédiée)* | `row_menu` | Chaque entrée est un élément du menu d'une ligne : clic droit, ou poignée ⋯ en début de ligne. | La ligne cliquée. |
+| **Menu de ligne** *(section dédiée)* | `row_menu` | Chaque entrée est un élément du menu d'une ligne : clic droit, ou bouton **⋮** de la barre qui apparaît sur la ligne survolée ([La barre de la ligne](#drill)). | La ligne cliquée. |
 
 **`on_load` et Dupliquer.** *Dupliquer* transforme l'enregistrement en un nouvel enregistrement dans la même fiche : les actions d'ouverture s'exécutent de nouveau pour la copie, comme pour une fiche ouverte en ajout. Une valeur qu'elles obtiennent pour un nouvel enregistrement (un identifiant demandé à un autre système) est donc obtenue de nouveau pour la copie, au lieu de rester vide. Sur un enregistrement existant, les actions voient ses valeurs dès leur exécution : une action qui teste si un champ est vide répond *non* sur un enregistrement en modification et ne remplace pas sa clé.
 
@@ -164,9 +173,159 @@ Pour un clic simple sur une ligne, utiliser les réglages de **clic sur une lign
 
 ---
 
+## Actions sur plusieurs lignes \{#selection\}
+
+Certains traitements portent sur un lot : renvoyer les factures rejetées, clore plusieurs demandes, exporter une sélection. Dans la section Actions, la liste **Sur plusieurs lignes (cochées)** (la première sous les hooks de ligne, enregistrée sous `selection_actions`) regroupe ces actions, avec les mêmes formes que celles de la barre d'outils.
+
+Dès qu'une action y figure, la grille présente une case à cocher sur chaque ligne, et une case dans l'en-tête qui coche toutes les lignes laissées par la recherche et les filtres (sur toutes les pages). Une fois des lignes cochées, la barre d'outils en indique le nombre (**3 sélectionnée(s)**, **Effacer** pour tout décocher) et affiche un bouton par action, suivi du nombre de lignes cochées qu'elle concerne.
+
+<svg viewBox="0 0 1200 372" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="acls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="acls-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="acls-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="acls-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="326" rx="14" fill="url(#acls-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Factures</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Les factures envoyées à la plateforme, avec leur statut.</text>
+  <rect x="240" y="82" width="168" height="24" rx="6" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.35)" strokeWidth="1"/>
+  <text x="250" y="98" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">3 sélectionnée(s)</text>
+  <text x="398" y="98" fill="#4a9eff" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">Effacer</text>
+  <rect x="418" y="83" width="96" height="22" rx="5" fill="url(#acls-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="466.0" y="97.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⚡ Renvoyer (2)</text>
+  <rect x="522" y="83" width="123" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="583.5" y="97.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une ligne</text>
+  <rect x="780" y="83" width="180" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="790" y="97.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif">Rechercher…</text>
+  <rect x="240" y="120" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="137.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
+  <text x="284" y="137.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FACTURE</text>
+  <text x="414" y="137.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CLIENT</text>
+  <text x="574" y="137.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUT</text>
+  <text x="724" y="137.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MONTANT</text>
+  <text x="844" y="137.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DATE</text>
+  <rect x="240" y="152" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="168.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="284" y="168.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">INV-1042</text>
+  <text x="414" y="168.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="574" y="157.0" width="51" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="599.5" y="168.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Rejetée</text>
+  <text x="724" y="168.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1 250,00</text>
+  <text x="844" y="168.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">24/10/2026</text>
+  <rect x="240" y="182" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="198.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="284" y="198.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">INV-1043</text>
+  <text x="414" y="198.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <rect x="574" y="187.0" width="51" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="599.5" y="198.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Rejetée</text>
+  <text x="724" y="198.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">830,50</text>
+  <text x="844" y="198.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">24/10/2026</text>
+  <rect x="240" y="212" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="228.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="284" y="228.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">INV-1044</text>
+  <text x="414" y="228.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="574" y="217.0" width="51" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="599.5" y="228.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Envoyée</text>
+  <text x="724" y="228.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">2 410,00</text>
+  <text x="844" y="228.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">23/10/2026</text>
+  <rect x="240" y="242" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="258.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="284" y="258.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">INV-1045</text>
+  <text x="414" y="258.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <rect x="574" y="247.0" width="51" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="599.5" y="258.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Envoyée</text>
+  <text x="724" y="258.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">96,00</text>
+  <text x="844" y="258.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">23/10/2026</text>
+  <rect x="240" y="272" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="288.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="284" y="288.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">INV-1046</text>
+  <text x="414" y="288.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="574" y="277.0" width="41" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="594.5" y="288.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Payée</text>
+  <text x="724" y="288.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">4 020,00</text>
+  <text x="844" y="288.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">22/10/2026</text>
+  <rect x="250" y="127.5" width="13" height="13" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1.4"/>
+  <line x1="253.5" y1="134" x2="259.5" y2="134" stroke="#ffffff" strokeWidth="1.7"/>
+  <rect x="250" y="158.5" width="13" height="13" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1.4"/>
+  <path d="M253,165.3 L255.6,167.9 L260.2,162.3" fill="none" stroke="#ffffff" strokeWidth="1.7"/>
+  <rect x="250" y="188.5" width="13" height="13" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1.4"/>
+  <path d="M253,195.3 L255.6,197.9 L260.2,192.3" fill="none" stroke="#ffffff" strokeWidth="1.7"/>
+  <rect x="250" y="218.5" width="13" height="13" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1.4"/>
+  <path d="M253,225.3 L255.6,227.9 L260.2,222.3" fill="none" stroke="#ffffff" strokeWidth="1.7"/>
+  <rect x="250" y="248.5" width="13" height="13" rx="3" fill="none" stroke="#475569" strokeWidth="1.4"/>
+  <rect x="250" y="278.5" width="13" height="13" rx="3" fill="none" stroke="#475569" strokeWidth="1.4"/>
+  <rect x="240" y="242" width="720" height="26" rx="6" fill="none" stroke="#4a9eff" strokeOpacity="0.5" strokeWidth="1"/>
+  <rect x="244" y="244" width="104" height="22" rx="6" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <rect x="248" y="246" width="26" height="18" rx="4" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="261" y="259" fill="#cbd5e1" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⋮</text>
+  <rect x="280" y="246" width="26" height="18" rx="4" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="293" y="259" fill="#94a3b8" fontSize="10.5" textAnchor="middle" fontFamily="system-ui, sans-serif">↗</text>
+  <rect x="312" y="246" width="26" height="18" rx="4" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="325" y="259" fill="#94a3b8" fontSize="10.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✓</text>
+  <line x1="240" y1="308" x2="960" y2="308" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="326" fill="#64748b" fontSize="8.8" fontFamily="system-ui, sans-serif">Clic droit sur une ligne : le même menu · la case de l'en-tête coche toutes les lignes que laissent la recherche et les filtres</text>
+  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lignes cochées</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">combien · Effacer décoche</text>
+  <line x1="200" y1="101.0" x2="240" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acls-arrow)"/>
+  <rect x="20" y="168" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="183" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une case par ligne</text>
+  <text x="30" y="196" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les colonnes clés de l'écran</text>
+  <line x1="200" y1="185.0" x2="250" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acls-arrow)"/>
+  <rect x="20" y="238" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="253" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">La barre de la ligne survolée</text>
+  <text x="30" y="266" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">⋮ le menu, puis les icônes</text>
+  <line x1="200" y1="255.0" x2="246" y2="255" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acls-arrow)"/>
+  <rect x="1000" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un bouton par action</text>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">(2) = lignes concernées</text>
+  <line x1="1000" y1="77.0" x2="474" y2="83" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acls-arrow)"/>
+  <rect x="1000" y="180" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="195" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Offered when</text>
+  <text x="1010" y="208" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">STATUS = Rejetée : 2 sur 3</text>
+  <line x1="1000" y1="197.0" x2="600" y2="170" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acls-arrow)"/>
+  <rect x="1000" y="248" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="263" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Actions à icône</text>
+  <text x="1010" y="276" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">seules celles proposées ici</text>
+  <line x1="1000" y1="265.0" x2="348" y2="255" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#acls-arrow)"/>
+</svg>
+
+- **Les lignes concernées.** Une action dotée d'une règle **Offered when** ([voir plus bas](#offered)) ne compte que les lignes cochées qui la respectent : sur trois lignes cochées dont deux rejetées, le bouton *Renvoyer* affiche **Renvoyer (2)**. Une action qui ne concerne aucune des lignes cochées n'affiche pas de bouton.
+- **Une seule exécution pour le lot.** L'action s'exécute une fois, et non une fois par ligne. Ses étapes lisent les lignes cochées qui la concernent :
+
+  | Valeur | Contenu |
+  |---|---|
+  | `SELECTION.keys` | Les colonnes clés des lignes, en JSON (`[{"DOC": 1042, "DCT": "RI"}, …]`) — pour une fonction ou un point d'accès qui reçoit le lot en un seul appel. |
+  | `SELECTION.rows` | Les lignes elles-mêmes — la liste que parcourt une étape `loop`. |
+  | `SELECTION.count` | Le nombre de lignes — dans une confirmation : `Renvoyer {SELECTION.count} factures ?`. |
+
+- **Cases et relecture.** Une ligne est cochée par sa clé : un tri ou un filtre de la grille conserve donc les cases cochées. Après l'exécution, la liste est relue et les cases sont décochées.
+- **Colonnes clés requises.** Les cases demandent des colonnes clés sur l'écran (étape *Grille*, colonnes marquées comme clé) : un écran sans clé n'affiche aucune case.
+
+---
+
+## Actions proposées à un utilisateur \{#offered\}
+
+### Sur certaines lignes seulement
+
+Toute action accepte **Offered when** (enregistré sous `visible_when`) : des conditions sur la ligne, chacune une colonne égale à une valeur ou à l'une de plusieurs valeurs (`STATUS` = `Rejected`, ou `STATUS` parmi `9904`, `9907`). Une entrée du menu de ligne n'apparaît que sur les lignes qui respectent toutes les conditions — le menu d'une facture payée ne propose pas *Renvoyer* —, de même pour un bouton à icône de la [barre de la ligne](#drill), et une [action sur plusieurs lignes](#selection) ne compte que ces lignes. Sans condition, l'action est proposée sur toutes les lignes. Une règle que la source de données connaît mieux qu'une liste de valeurs gagne à être fournie par la source sous forme de colonne dédiée (`CAN_RESEND` = `Y`).
+
+### Aux seuls utilisateurs autorisés
+
+Un bouton de barre d'outils, une entrée du menu de ligne ou une action sur plusieurs lignes qui appelle une fonction d'une application (`call_plugin`, `follow`) ou un point d'accès d'API (`call_api`) n'est affiché qu'à un utilisateur qui détient la permission correspondante — `plugin:<fonction>`, `api:<connecteur>:<point d'accès>`. Pour une chaîne, une condition ou une boucle, la permission de chaque étape est requise. Un utilisateur qui ne l'a pas ne voit pas l'action, plutôt qu'un bouton qui ne lui répondrait que par un refus. Sur un rôle, l'entrée de menu de l'écran accordée en *lecture et modification* donne ce dont ses actions ont besoin — voir [Rôles et permissions](../secure/roles-and-permissions.md).
+
+### Dans la langue du lecteur
+
+Le libellé, la question d'une confirmation et son bouton de validation, un message, le titre d'une fenêtre de suivi et sa question d'arrêt prennent chacun un texte par langue (**Translations**), et l'utilisateur les lit dans sa langue — voir [Le libellé dans les autres langues](#translations).
+
+
+---
+
 ## Types d'actions \{#types\}
 
-Chaque action porte un **id** (unique dans sa liste, et clé dans le contexte d'une chaîne), un **label** (texte du bouton), son libellé dans les autres langues ([Translations](#translations)) et **stop_on_error**.
+Chaque action porte un **id** (unique dans sa liste, et clé dans le contexte d'une chaîne), un **label** (texte du bouton), son libellé dans les autres langues ([Translations](#translations)), **stop_on_error**, une **Icon** facultative (une action de ligne dotée d'une icône devient aussi un bouton de la [barre de la ligne](#drill)) et **Offered when** ([sur certaines lignes seulement](#offered)).
 
 | Type | Rôle | Champs principaux |
 |---|---|---|
@@ -174,13 +333,15 @@ Chaque action porte un **id** (unique dans sa liste, et clé dans le contexte d'
 | **`call_api`** | Appelle un endpoint d'un connecteur API. | `connector`, `endpoint`, `param_binds`, `bind_result` |
 | **`call_plugin`** | Appelle une fonction Python côté serveur (`module:fonction`), les mêmes points d'entrée que les étapes Nomaflow. | `callable`, `param_binds`, `bind_result` |
 | **`call_action`** | Exécute un [service](#shared) par son identifiant. | `ref`, `param_binds` |
-| **`navigate`** | Ouvre une autre vue : un écran (`screen`) ou une requête (`to`), les `param_binds` lui étant transmis comme paramètres. | `connector`, `screen` ou `to`, `param_binds` |
+| **`navigate`** | Ouvre une autre vue : un écran (`screen`) ou une requête (`to`), les `param_binds` lui étant transmis comme paramètres — ou, avec **Open its form**, la fiche de l'écran ([voir plus bas](#record)). | `connector`, `screen` ou `to`, `param_binds`, `inline`, `record` |
 | **`open_url`** | Ouvre une adresse externe — une autre application sur la fiche de la ligne. | `url`, `new_tab` |
 | **`set_field`** | Écrit une valeur dans un champ du formulaire. | `target`, `value` ou `source` |
-| **`confirm`** | Demande une confirmation ; **Annuler** arrête la chaîne. Le message se remplit comme un modèle `open_url` (`{COLONNE}`, `{INPUT.x}`, sources intégrées), sans encodage : `Reset the password of {INPUT.user} on #POOL#?`. | `message`, `confirm_label`, `cancel_label` |
-| **`notify`** | Affiche un message, rempli de la même façon. | `message`, `tone` (`info` / `ok` / `warn` / `error`) |
+| **`confirm`** | Demande une confirmation ; **Annuler** arrête la chaîne. Le message se remplit comme un modèle `open_url` (`{COLONNE}`, `{INPUT.x}`, sources intégrées), sans encodage : `Reset the password of {INPUT.user} on #POOL#?`. | `message`, `confirm_label`, `cancel_label`, `message_l`, `confirm_l` |
+| **`notify`** | Affiche un message, rempli de la même façon — en message passager dans sa tonalité, ou dans un panneau de lecture ([voir plus bas](#notify)). | `message`, `tone` (`info` / `ok` / `warn` / `error`), `panel`, `message_l` |
 | **`send_notification`** | Déclenche une règle de notification de type *action* (e-mail, cloche…). | `rule`, `param_binds` |
 | **`refresh`** | Recharge la grille. | — |
+| **`download`** | Remet un texte à l'utilisateur sous forme de fichier — le résultat d'une étape précédente ou une colonne de la ligne ([voir plus bas](#download)). | `source`, `filename`, `content_type` |
+| **`follow`** | Suit une tâche longue lancée par une étape précédente, dans une fenêtre de progression ([voir plus bas](#follow) ; sur une carte de tableau de bord : [Boutons d'une carte](../../dashboards.md#card-actions)). | `callable`, `param_binds`, `cancel_callable`, `cancel_message`, `title`, `every_ms` |
 
 `bind_result` conserve les lignes (ou la réponse) de l'étape dans le contexte de la chaîne : une étape suivante les lit avec `source = "<id>.first_row.<COLONNE>"`.
 
@@ -190,20 +351,59 @@ Une action **`open_url`** ouvre une autre application sur la fiche en cours — 
 
 - **`url`** est un modèle : `{COLONNE}` reprend la valeur d'une colonne de la ligne, d'un champ du formulaire, d'une valeur demandée ou d'une étape de la chaîne — `{step.first_row.X}` —, encodée pour une adresse ; `#LOGIN_USER#` et les autres variables intégrées sont remplies aussi. `https://helpdesk.example.com/tickets?customer={CUSTOMER_ID}`.
 - Une adresse qui change d'une installation à l'autre s'écrit `#URL.NOM#` en tête : `#URL.JDE_WEB#/ShortcutLauncher?OID=P01012_W01012A&…`. Chaque installation fixe l'adresse une fois, dans [App → Adresses externes](../settings-app.md#external-urls) ; sans elle, l'action n'ouvre rien.
-- **`new_tab`** : activé par défaut ; désactivé, l'adresse remplace la page.
+- **`new_tab`** : activé par défaut. Désactivé, une adresse de l'application — l'une de ses pages (`/app/<app>/<page>?…`) ou un écran (`/screen/<app>/<id>?…`) — s'ouvre sur place, par-dessus l'écran, comme une navigation dans l'onglet courant : la barre affichée au-dessus indique *Retour · l'écran › la page*, et **Retour** ramène à l'écran dans l'état où il a été laissé (ses lignes, l'enregistrement choisi, ses filtres). Toute autre adresse remplace la page.
 
 Seules les adresses `http://`, `https://` et les chemins de ce serveur s'ouvrent ; tout le reste est refusé au chargement de la configuration, puis contrôlé de nouveau sur l'adresse remplie. Un menu de ligne dont la seule action est un `open_url` la déclenche depuis la poignée de ligne.
 
-### La poignée de ligne et la navigation \{#drill\}
+### La barre de la ligne et la navigation \{#drill\}
 
-Un écran doté d'actions de menu de ligne affiche une petite poignée au début de chaque ligne, pour garder les actions à portée de main sur un tableau large :
+Sur un écran doté d'actions de menu de ligne, ces actions restent sous les yeux de l'utilisateur. Au survol d'une ligne, une petite barre apparaît sur le bord gauche visible de la grille, même quand une grille large est défilée horizontalement :
 
-- avec plusieurs actions, la poignée (**⋯**, *Actions de la ligne*) ouvre le même menu que le clic droit ;
-- avec une seule action `navigate`, la poignée (une flèche de retour) la déclenche aussitôt — son infobulle reprend le libellé de l'action.
+- **⋮** (*Actions de la ligne*) ouvre le menu complet de la ligne, sous le bouton et vers la droite ; avec une seule action `navigate` ou `open_url`, la barre affiche à la place une flèche de retour qui la déclenche aussitôt (son infobulle reprend le libellé de l'action) ;
+- viennent ensuite un bouton par action de ligne dotée d'une **Icon**, parmi celles proposées sur cette ligne — un seul clic pour monter ou descendre une ligne, ouvrir, renvoyer ; le menu les conserve toutes.
+
+Un clic droit n'importe où sur la ligne ouvre le même menu, maintenu dans la fenêtre (à gauche ou au-dessus quand il dépasserait un bord). Les entrées du menu affichent leur seul libellé ; une ligne sur laquelle aucune action n'est proposée affiche *Rien à faire sur cette ligne.* Sur un écran tactile, sans survol, seul le **⋮** est affiché, atténué.
 
 **Cellules en lien.** Le réglage **drill** d'une colonne (Liberty Next → Écrans → Écrans, étape *Grille*, colonne, onglet *Display*) désigne une action `navigate` du menu de ligne : la valeur s'affiche comme un lien qui la déclenche pour la ligne — le code client ouvre le client, sans menu à ouvrir. Un écran dont le menu de ligne ne compte qu'une action `navigate` le fait de lui-même sur sa première colonne clé. Un nom d'action inconnu est refusé au chargement de la configuration.
 
 **Où s'ouvre la cible.** Par défaut, une action `navigate` ouvre sa cible dans un nouvel onglet. Avec **Les navigations s'ouvrent dans l'onglet courant** dans [Liberty Next → Administrer → App](../settings-app.md#display), elle s'ouvre en panneau dans l'onglet courant, par-dessus la grille : un fil d'Ariane nomme chaque niveau, **Retour** revient au précédent, et la grille d'origine conserve ses lignes et ses filtres. Une navigation depuis le panneau s'imbrique de la même façon. Une action peut en décider elle-même avec `inline = true` (panneau) ou `inline = false` (nouvel onglet), dans `screens.toml`.
+
+### Ouvrir la fiche d'un autre écran \{#record\}
+
+Une action `navigate` avec **Open its form** (enregistré sous `record` ; un **screen** cible est requis) ouvre la fiche de cet écran par-dessus l'écran courant, au lieu de sa liste : les valeurs transmises retrouvent l'enregistrement — le client d'une commande, l'adresse d'un fournisseur — et la fiche s'ouvre dessus, prête à être modifiée ; si aucun enregistrement ne correspond, elle s'ouvre sur un nouvel enregistrement, avec les valeurs transmises déjà renseignées. Un enregistrement lié se modifie ainsi en une seule opération, et l'écran d'origine reste en l'état. Dans le concepteur d'action : *Open its form*.
+
+### Remettre un fichier à l'utilisateur \{#download\}
+
+Une étape **`download`** (*Télécharger un fichier*) remet un texte à l'utilisateur sous forme de fichier :
+
+| Champ | Rôle |
+|---|---|
+| **Text taken from** (`source`) | L'emplacement du texte : une colonne de la ligne, un champ du formulaire, ou le résultat d'une étape précédente (`convert.first_row.xml` — une fonction qui convertit un document, un point d'accès qui renvoie un export). |
+| **File name** (`filename`) | Un modèle, comme pour un message : `{DOC}_{DCT}.xml`, `{convert.first_row.name}`. |
+| **Kind of file** (`content_type`) | Le type de média : `application/xml`, `text/csv`… (`text/plain` par défaut). |
+
+Un texte vide arrête la chaîne sur une erreur, plutôt que de remettre un fichier vide qui passerait pour le vrai.
+
+### Messages : tonalité ou panneau de lecture \{#notify\}
+
+Une étape **`notify`** affiche son message dans sa tonalité (**Shown as** : information, succès, avertissement, erreur). Quand une chaîne produit plusieurs messages, ils sont affichés ensemble dans la tonalité la plus forte : une chaîne dont la dernière étape signale un avertissement se termine sur un avertissement, et non sur un succès. Une action qui ne fait qu'ouvrir une page ou un écran (`navigate`, `open_url`) n'affiche rien au retour de l'utilisateur.
+
+**Read in a panel** (`panel`) présente le texte dans une boîte de dialogue au lieu d'un message passager, mis en forme en Markdown (titres, listes, tableaux) et intitulé du libellé de l'action — pour une réponse longue : ce que ferait une simulation, le compte rendu d'un contrôle. La chaîne reprend à la fermeture du panneau.
+
+### Suivre une tâche longue \{#follow\}
+
+Une étape **`follow`** (*Suivre une tâche*) suit jusqu'à son terme une tâche lancée par une étape précédente — le renvoi de toutes les factures rejetées, une mise à niveau. Une fenêtre affiche sa progression : une barre, le nombre d'éléments traités, réussis et en échec, et la ligne qui indique où en est la tâche.
+
+| Champ | Rôle |
+|---|---|
+| **State function** (`callable`) | La fonction de l'application qui indique où en est la tâche — son état (`queued`, `running`, `succeeded`, `failed`, `cancelled`) et, si possible, `total`, `processed`, `succeeded`, `failed`, une ligne `summary`, une `error` ; relue jusqu'à la fin de la tâche. |
+| **Valeurs passées** | Ses arguments — l'identifiant de la tâche, issu de l'étape qui l'a lancée (`start.first_row.job_id`). |
+| **Stop function** (`cancel_callable`) | La fonction qui demande l'arrêt de la tâche ; sans elle, pas de bouton **Annuler**. |
+| **Question before stopping** | La question posée avant l'arrêt (*Arrêter cette tâche ?* par défaut). |
+| **Window title** | Le titre de la fenêtre ; vide, le libellé de l'action. |
+| **Read every (ms)** | La fréquence de relecture de l'état (1 500 par défaut). |
+
+**Continuer en arrière-plan** ferme la fenêtre : la tâche se poursuit, reste suivie, et un message signale sa fin ; sur un tableau de bord, la carte qui l'a lancée l'indique et rouvre la fenêtre ([Boutons d'une carte](../../dashboards.md#card-actions)). Le dernier état est conservé sous l'identifiant de l'étape (`<id>.first_row`) pour les étapes suivantes ; une tâche en échec est signalée comme une erreur.
 
 ### Types composites
 
@@ -234,11 +434,15 @@ Dans l'éditeur d'action, la liste s'intitule **Valeurs passées**. Chaque ligne
 | **prompt_title** (et ses traductions) | Le titre de la fenêtre ; à défaut, le libellé de l'action. |
 | **prompt_cols** | Le nombre de colonnes du formulaire (2 par défaut). |
 
+La **Default value** d'un champ peut désigner un jour relatif à la date du jour : `today`, `today-7`, `today+30` — le champ s'ouvre sur ce jour (le premier jour d'un contrôle, une semaine en arrière ; une échéance, un mois plus tard).
+
 Les valeurs saisies sont disponibles sous `INPUT.<nom>` pour l'action et pour toutes les étapes suivantes de la même chaîne. **Annuler** arrête la chaîne sans erreur.
 
 ### Le libellé dans les autres langues \{#translations\}
 
 L'éditeur d'une action présente trois onglets sous sa cible : **General** (identifiant, libellé, arrêt en cas d'erreur), **Translations** et **Prompt**. **Translations** donne le libellé dans chacune des autres langues : une langue choisie dans la liste (`fr Français`), puis son texte ; **+ ajouter** pour une autre langue. L'utilisateur lit le libellé dans sa langue partout où l'action apparaît : entrée du menu de ligne, bouton de barre d'outils ou d'onglet, étape d'une chaîne. Sans ligne pour une langue, le libellé tel qu'écrit est affiché.
+
+Les textes qu'affiche une étape se traduisent de la même façon : la question d'une confirmation (**Question translations**) et son bouton de validation (**Text for yes, translations**), un message (**Message translations**), le titre d'une fenêtre de suivi et sa question d'arrêt. L'utilisateur lit la confirmation, le message ou la fenêtre dans sa langue.
 
 <svg viewBox="0 0 1200 483" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -369,6 +573,26 @@ steps = [
 
 **Annuler** sur la confirmation arrête la chaîne : rien n'est supprimé.
 
+### Renvoyer les factures cochées
+
+```toml
+[[screens.billing.invoices.selection_actions]]
+type  = "chain"
+id    = "resend"
+label = "Renvoyer"
+visible_when = [{ field = "STATUS", value = "Rejected" }]
+steps = [
+  { type = "confirm", id = "ask", message = "Renvoyer {SELECTION.count} facture(s) ?", confirm_label = "Renvoyer" },
+  { type = "call_plugin", id = "send", callable = "billing.send:resend",
+    param_binds = [{ param = "keys", source = "SELECTION.keys" }], bind_result = true },
+  { type = "follow", id = "progress", callable = "billing.send:resend_state",
+    param_binds = [{ param = "job_id", source = "send.first_row.job_id" }] },
+  { type = "refresh", id = "reload" },
+]
+```
+
+Une fois des lignes cochées, le bouton affiche **Renvoyer (n)**, *n* ne comptant que les factures rejetées ; la fonction reçoit leurs clés en un seul appel, et la fenêtre suit le renvoi jusqu'à son terme.
+
 ### Ouvrir les affaires d'un client
 
 ```toml
@@ -400,7 +624,9 @@ Les sections Actions et Menu de ligne modifient les listes de l'écran ; **Enreg
 | Erreur | Conséquence | Correction |
 |---|---|---|
 | Deux entrées de barre d'outils censées s'enchaîner. | Ce sont deux boutons distincts. | Regrouper les étapes dans une seule `chain`. |
-| Une action de barre d'outils avec `source = "CUSTOMER_ID"`. | La barre d'outils n'a pas de ligne : la valeur est vide. | Déplacer l'action dans le menu de ligne, ou demander la valeur par une saisie préalable (`INPUT.CUSTOMER_ID`). |
+| Une action de barre d'outils qui lit une colonne de ligne (`source = "CUSTOMER_ID"`). | La barre d'outils n'a pas de ligne : la valeur est le paramètre ou le filtre de l'écran de ce nom, tel qu'à la dernière exécution, sinon vide. | Déplacer l'action dans le menu de ligne, en faire une [action sur plusieurs lignes](#selection), ou demander la valeur par une saisie préalable (`INPUT.CUSTOMER_ID`). |
+| Une action sur plusieurs lignes sur un écran sans colonne clé. | Aucune case à cocher, aucun bouton. | Marquer les colonnes clés à l'étape *Grille*. |
+| Un bouton `call_plugin` qu'un utilisateur ne voit pas. | Il n'a pas la permission de la fonction : l'action ne lui est pas proposée. | Accorder sur son rôle l'entrée de l'écran en lecture et modification, ou la permission `plugin:<fonction>`. |
 | `confirm` placé après la suppression. | La question arrive une fois la ligne supprimée. | `confirm` en premier dans la chaîne. |
 | Une étape lit `<id>.first_row.X` d'une étape sans `bind_result`. | La valeur est vide. | Activer `bind_result` sur l'étape qui produit les lignes. |
 | `value = "#LOGIN_USER#"`. | Le texte est écrit tel quel. | Passer par `source`. |

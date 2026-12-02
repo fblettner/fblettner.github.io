@@ -221,6 +221,16 @@ On the screen's **What it is** stage:
 
 A row of a closed period opens in view-only mode, and the server refuses changes to it.
 
+### Offer a tab button on some records only
+
+On the **Record form** stage, a *Resend* button of the *Sending* tab (**Tab actions**):
+
+| Button | **Offered when** |
+|---|---|
+| *Resend* | `STATUS` = `REJECTED`, `ERROR` |
+
+The button shows only on an invoice rejected or in error; it reads the whole record, so the deciding column need not be on the form. See [Form conditions → Buttons of a form tab](../../form-conditions.md#tab-buttons).
+
 ---
 
 ## Things to know

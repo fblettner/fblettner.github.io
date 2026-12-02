@@ -8,7 +8,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, cohérence de la sécurité, Security Wo
 
 **Revues → Cohérence de la sécurité** relit la sécurité de JD Edwards EnterpriseOne pour repérer ce qui ne colle pas. Une sécurité construite sur plusieurs années accumule des lignes que personne n'écrirait plus : lignes pour des utilisateurs partis, lignes qui répètent ce qu'une autre dit déjà, sécurité de ligne qui ne restreint rien. Douze contrôles lisent le Security Workbench (`F00950`), les profils (`F0092`), les rôles et leur séquence (`F00926`) et les affectations de rôles (`F95921`), puis présentent chaque ligne à revoir **avec ce qu'il faut faire**.
 
-Il n'y a rien à choisir : la page s'ouvre sur sa dernière lecture et indique quand elle a été faite ; **Relire** en refait une. Rien n'est modifié : les corrections se font dans le [Security Workbench](../security-maintenance/security-workbench.md), les écrans de Maintenance de la sécurité ou la [Gestion de la sécurité](../security-management/overview.md).
+Il n'y a rien à choisir : la page s'ouvre sur sa dernière lecture et indique, à côté de son titre, quand elle a été faite ; l'icône d'actualisation (**Actualiser**) en refait une. Rien n'est modifié : les corrections se font dans le [Security Workbench](../security-maintenance/security-workbench.md), les écrans de Maintenance de la sécurité ou la [Gestion de la sécurité](../security-management/overview.md).
 
 ---
 
@@ -25,9 +25,9 @@ Il n'y a rien à choisir : la page s'ouvre sur sa dernière lecture et indique q
   <rect x="220" y="20" width="760" height="322" rx="14" fill="url(#njcons-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Cohérence de la sécurité</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Les lignes de sécurité inutiles ou qui se contredisent.</text>
-  <text x="910" y="47.5" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Lu le 28 nov. à 06:10</text>
+  <text x="910" y="47.5" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Mis à jour à 06:10</text>
   <rect x="918" y="34" width="44" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="940.0" y="47.5" fill="#e2e8f0" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Relire</text>
+  <text x="940.0" y="47.5" fill="#e2e8f0" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
   <rect x="240.0" y="76" width="137.6" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
   <text x="250.0" y="100" fill="#fb923c" fontSize="15" fontWeight="700" fontFamily="system-ui, sans-serif">57</text>
   <text x="250.0" y="114" fill="#64748b" fontSize="7" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">À REVOIR</text>
@@ -121,7 +121,7 @@ Il n'y a rien à choisir : la page s'ouvre sur sa dernière lecture et indique q
   <text x="1010" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">pour chaque constat</text>
   <line x1="1000" y1="257.0" x2="840" y2="239" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
   <rect x="1000" y="24" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="39" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Relire</text>
+  <text x="1010" y="39" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Actualiser</text>
   <text x="1010" y="52" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une nouvelle lecture, pour tous</text>
   <line x1="1000" y1="41" x2="966" y2="44" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
 </svg>
@@ -130,7 +130,7 @@ Il n'y a rien à choisir : la page s'ouvre sur sa dernière lecture et indique q
 
 ## Lire la page \{#read\}
 
-La lecture est conservée, comme celle des pages de Monitoring : la page s'ouvre aussitôt sur la dernière, faite par le dernier **Relire** de quiconque, et la barre au-dessus des chiffres indique quand elle a été faite (*Lu à 06:10*, avec le jour quand elle date d'avant aujourd'hui). **Relire** exécute à nouveau les douze contrôles et remplace la lecture conservée pour tous ; *lecture…* s'affiche jusqu'à la fin, la lecture précédente restant affichée entre-temps. Sans lecture conservée, la première ouverture lit. Avec plusieurs JD Edwards, chaque [environnement](../overview.md#environment) conserve sa propre lecture.
+La lecture est conservée, comme celle des pages de Monitoring : la page s'ouvre aussitôt sur la dernière, faite par la dernière actualisation de quiconque, et l'en-tête de la page, à côté du titre, indique quand elle a été faite (*Mis à jour à 06:10*, avec le jour quand elle date d'avant aujourd'hui). L'icône d'actualisation (**Actualiser**), à côté de cette heure, exécute à nouveau les douze contrôles et remplace la lecture conservée pour tous ; *lecture…* s'affiche jusqu'à la fin, la lecture précédente restant affichée entre-temps. Sans lecture conservée, la première ouverture lit. Avec plusieurs JD Edwards, chaque [environnement](../overview.md#environment) conserve sa propre lecture.
 
 Les chiffres :
 
@@ -148,7 +148,7 @@ La liste compte une ligne par constat : **Constat**, **Gravité**, **Utilisateur
 
 Chaque lecture s'arrête au nombre de lignes que permet le connecteur JD Edwards : son **Rows read at most**, à défaut celui de son pool (voir [Réglages fins](../../framework/connectors.md#pool-tuning)), à défaut 1 000. Aucune autre limite ne s'applique : sur un gros système, ce réglage détermine si la page voit toute la sécurité.
 
-- Si la lecture des lignes du Security Workbench, des profils, des séquences de rôles ou des affectations de rôles atteint ce maximum, un bandeau le signale : *Une lecture s'est arrêtée à N lignes, le maximum que permet le pool JD Edwards … Augmentez-le pour tout lire.* Les constats sont alors incomplets ; il faut augmenter le **Rows read at most** du pool, puis cliquer sur **Relire**.
+- Si la lecture des lignes du Security Workbench, des profils, des séquences de rôles ou des affectations de rôles atteint ce maximum, un bandeau le signale : *Une lecture s'est arrêtée à N lignes, le maximum que permet le pool JD Edwards … Augmentez-le pour tout lire.* Les constats sont alors incomplets ; il faut augmenter le **Rows read at most** du pool, puis actualiser la page.
 - Si la liste des objets et des écrans (F9860 et F9865) atteint ce maximum, le contrôle *Une ligne sur un objet ou un écran qui n'existe pas* est écarté, avec le bandeau sur l'Object Librarian : sans cela, des objets présents mais non lus seraient signalés comme manquants.
 - Si la liste des rôles qui portent des lignes de filtrage des menus ou de sécurité des UDO atteint ce maximum, le contrôle *Un rôle sans ligne de sécurité* est écarté pour la même raison.
 

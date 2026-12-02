@@ -296,14 +296,14 @@ In the job editor, the **+** on a link of the flow offers the eleven types, said
 |---|---|---|
 | `name` | — | Shown in the run detail; unique within the job. |
 | `type` | — | One of the eleven types. |
-| **Runs by default** — `enabled` | `true` | Unticked, the step is skipped (recorded as *skipped: disabled*) unless the person who starts the job ticks it in the **Run with parameters** window. |
+| **Runs by default** — `enabled` | `true` | Unticked, the step is skipped — the run detail shows it as *Skipped* — unless the person who starts the job ticks it in the **Run with parameters** window. |
 | **Stopped after (seconds)** — `timeout_seconds` | `3600` | The step is cancelled after this time. Blank: one hour. |
 | **Environment** — `pool` | the connector's own | The environment (database or server) the step works on, when its connector runs on several — see [Multi-pool connectors](../framework/connectors.md#multi-pool). Left blank — on a *Run a function*, *Produce a report*, *Run a query* or *Copy a table* step: the environment of the run — the schedule's or the job's **Environment**, else the pool picked on the page the job was started from —, when the connector runs on it; otherwise the connector's main database — see [Create a job](./jobs/create.md#environment). |
 | `continue_on_failure` | `false` | `true`: when the step fails (after its retries), the next steps run anyway and the run ends failed, naming it — for a job chaining independent work. A checkbox in the step editor; for every step of a job, `[jobs.step_defaults]`. |
 
 **Runs by default**, **Stopped after (seconds)** and **Environment** are under **More settings** in the step's form, folded until one of them is set. **Environment** lists the environments of the step's connector, or every environment of the installation for a step that names no connector; *the connector's own* leaves it to the connector. A *Copy a table* step names an environment on each side instead (see [below](#sql-copy)); a *Read a directory* step has its directory pool.
 
-**Turn a step off for an install.** A step the install doesn't need — the LDAP collection without LDAP — is listed in the job's `disabled_steps = ["SECURITY_LDAP"]` (the step editor's *Turned off for this install* checkbox). It never runs, even when a run or a preset selects every step: the **Run with parameters** window shows it off and not selectable, the run records it as *skipped: turned off for this install*. Unlike `enabled` — the default a run may override — it is the operator's last word, and the licensed apps installer keeps it across upgrades.
+**Turn a step off for an install.** A step the install doesn't need — the LDAP collection without LDAP — is listed in the job's `disabled_steps = ["SECURITY_LDAP"]` (the step editor's *Turned off for this install* checkbox). It never runs, even when a run or a preset selects every step: the **Run with parameters** window shows it off and not selectable, the run detail shows it as *Skipped*. Unlike `enabled` — the default a run may override — it is the operator's last word, and the licensed apps installer keeps it across upgrades.
 
 When a step fails on a database error, the run detail shows the database's own sentence — *invalid input for query argument $1: 2025 (expected str, got int)* — and the statement goes to the server log.
 
@@ -819,8 +819,9 @@ Runs an **interface** made in **Liberty Next → Build → Interfaces**: a sourc
 | Field (editor) | Notes |
 |---|---|
 | **Interface** — `interface` | Required. The interface run, picked in a list that shows each one's name — in the reader's language when it has one —, its source database and its target table: *Customers to the warehouse — jde_prod → dwh.customers*. The list is offered to whoever edits jobs (`nomaflow:edit`); when the interfaces cannot be read, the reason shows under the field. |
+| **Read every row this time (full)** — `full` | Shown for an interface read in delta (and whenever the box is ticked). Ticked: this step reads every row instead of the rows changed, then the interface's watermark is set anew — a weekly full run beside the nightly delta, which also checks the rows no longer in the source. Unticked (default): the step reads the rows changed since the last successful run. See [Every row, or the rows changed](../framework/interfaces.md#load). |
 
-The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written. As long as a step runs it, the interface cannot be deleted from the Interfaces page, which names the jobs concerned.
+The interface is read at each run: one changed and saved on the Interfaces page is the one the next run uses. It names its own databases, so the step's **Environment** does not change them. All its rows are written, or none: the first value a rule cannot turn into its column's type fails the step, naming the source row and the column. The step records the number of rows written, and its log line says what was read — *(delta since …)* or *(full)* for a delta interface, the calls made for an API source, the rows removed when they are no longer in the source. As long as a step runs it, the interface cannot be deleted from the Interfaces page, which names the jobs concerned.
 
 ---
 

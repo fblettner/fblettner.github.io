@@ -116,6 +116,8 @@ icon = "shield"
 
 Sur le panneau de l'entrée choisie (**Liberty Next → Écrans → Menus**), l'onglet **Translations** liste une ligne par langue — une langue choisie dans la liste, puis le libellé, et une croix pour retirer la ligne ; **+ add** en ajoute une ; les langues proposées sont `en`, `fr`, `de`, `es`, `it`, `pt`, `nl`, `pl`, `ja`, `zh`, `ar`. Une ligne vide est supprimée à l'enregistrement.
 
+Le nom et le groupe de l'application, affichés dans le sélecteur d'applications, se traduisent dans le bloc **Dans les autres langues** du panneau de l'application (**Nom de l'application**, **Groupe**) : il propose les langues disponibles dans l'interface, hors la langue de la configuration, ainsi que celles déjà renseignées — voir [Internationalisation](../../apps/i18n.md#installed).
+
 ### Quelle langue \{#language\}
 
 Pour chaque requête, la langue est, dans l'ordre :
@@ -136,19 +138,24 @@ Traduire aussi les dossiers : leur libellé est ce que l'utilisateur voit en pre
 
 | Nom | Nom | Nom | Nom |
 |---|---|---|---|
-| `activity` | `filebarchart` | `mail` | `sparkles` |
-| `alert` | `filetext` | `network` | `table` |
-| `barchart` | `filter` | `package` | `tag` |
-| `bell` | `folder` | `palette` | `trendingup` |
-| `book` | `gitcompare` | `play` | `upload` |
-| `briefcase` | `globe` | `receipt` | `user` |
-| `building` | `grid` | `refreshcw` | `usercheck` |
-| `calendar` | `history` | `rocket` | `users` |
-| `clock` | `key` | `search` | `wand` |
-| `code` | `layers` | `settings` | `workflow` |
-| `compass` | `layoutdashboard` | `shield` | `wrench` |
-| `database` | `link` | `shieldalert` |  |
-| `file` | `lock` | `shieldcheck` |  |
+| `activity` | `externallink` | `link` | `shieldalert` |
+| `alert` | `eye` | `lock` | `shieldcheck` |
+| `arrowdown` | `file` | `mail` | `sparkles` |
+| `arrowup` | `filebarchart` | `mailopen` | `table` |
+| `barchart` | `filetext` | `messagesquare` | `tag` |
+| `bell` | `filter` | `network` | `trash` |
+| `belloff` | `filterx` | `package` | `trendingup` |
+| `bellring` | `folder` | `palette` | `upload` |
+| `book` | `folderplus` | `pause` | `user` |
+| `briefcase` | `folderup` | `play` | `usercheck` |
+| `building` | `gitcompare` | `plus` | `users` |
+| `calendar` | `globe` | `receipt` | `wand` |
+| `check` | `grid` | `refreshcw` | `workflow` |
+| `clock` | `harddrive` | `rocket` | `wrench` |
+| `code` | `history` | `search` | `zap` |
+| `compass` | `key` | `send` |  |
+| `database` | `layers` | `settings` |  |
+| `download` | `layoutdashboard` | `shield` |  |
 
 Tout autre nom n'affiche aucune icône, sans erreur. Le champ **Icon** de l'onglet **General** se saisit en texte (*Lucide icon name*) : y taper l'un de ces noms.
 

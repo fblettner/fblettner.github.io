@@ -99,15 +99,34 @@ Services have a single namespace. Nomaflow jobs are not tied to an app.
 The picker sits at the top of the sidebar:
 
 - it lists the apps whose menu the user can see, and appears only when there are at least two;
+- each app shows under its menu's name, in the reader's language, sorted by the menu's **Order** (lower first; blank: after them, by name) and gathered under its menu's **Group** heading — *JD Edwards*, *E-invoicing*, *Administration*… —, the groups in the order of their first app; for superusers, **Liberty Next** comes last, under *Administration*. Name, order and group are set on the app's menu — see [below](#order);
+- its list opens as tall as the window allows, so that every app is seen at once; a search box narrows it;
 - picking an app switches the sidebar menu and the workspace tabs to that app — it is a switch, not a filter;
 - the choice is remembered in the browser;
-- when the app's connector runs on several databases, a **Pool** list under it chooses the environment — its main database first, under its name. The screens, the application's pages, the Data Explorer and the reports follow it — see [A connector on several databases](../connectors.md#multi-pool).
+- when the app works on several environments — a connector on several databases, or an API connector with a server per environment —, a **Pool** list under it chooses the environment — its main database first, under its name. The screens, the dashboards, the application's pages, the Data Explorer and the reports follow it; picking another one reads the app's open tabs again, and asks first when one of them holds unsaved changes. See [A connector on several databases](../connectors.md#multi-pool) and [An application's environments](../environments.md).
+
+### Its name, its place and its heading \{#order\}
+
+In **Liberty Next → Screens → Menus**, the app picked with nothing selected in its tree shows the app's own settings:
+
+| Field | Description |
+|---|---|
+| **Application name** | The name shown for the app in the picker. Blank shows its id. |
+| **Order** | Where the app sits in the list: lower first; blank: after the others, by name. |
+| **Group** | The heading it sits under — *JD Edwards*, *E-invoicing*. The apps of one group are listed together. |
+| **In the other languages** | The name and the group in each other language. |
+
+The apps delivered by the vendor come with theirs: Nomasx-1 and Nomajde under *JD Edwards*, NomaUBL under *E-invoicing*, Files under *Files*, the sales demo under *Demo*, NomaHub and Nomaflow under *Administration*.
 
 A connector's **show_in_switcher** (on by default) and **home** settings decide whether it is offered in the picker and which menu item opens first. See [Make a connector an app](../build/menus/make-connector-an-app.md).
 
 ---
 
 ## Creating an app \{#create\}
+
+**Liberty Next → Build → [New application](../new-application.md)** makes a whole app in one page: its name, its database (created when needed), its tables — typed, from a spreadsheet or read from the database —, a screen per table and its menu.
+
+To build one piece by piece, or over a connector that exists:
 
 1. **Liberty Next → Data → Connectors** — create the SQL connector and its pool, then its queries (the CRUD wizard writes them from a table).
 2. **Liberty Next → Screens → Screens** — build the screens on these queries.
@@ -132,6 +151,10 @@ The [Screen Creation Assistant](../build/screen-assistant.md) chains steps 1 to 
 
 **Nomasx-1** and **Nomajde** are delivered as ready-made apps with their Nomaflow jobs. They are installed and upgraded as described in [Deploy the licensed apps](../../installation/deploy-prebuilt-apps.md). Their screens, menus and dictionary are visible and editable in Liberty Next like any app; an entry marked **override** keeps local changes through upgrades.
 
+An app of the delivery may be **optional** — the sales demo is: an installation gets it only when it asks for it. **Liberty Next → Overview** adds or removes an app of the delivery — see [Add or remove an application](../studio.md#add-remove). Removed, an app's configuration goes and its data stays; the next upgrades do not bring it back.
+
+An app that works on several environments — JD Edwards production and test, several NomaUBL servers — has them set up from one form: see [An application's environments](../environments.md).
+
 ---
 
 ## Who sees an app \{#access\}
@@ -142,6 +165,7 @@ An app appears for a user when it is shown in the switcher and its menu has item
 
 ## What's next
 
+- [New application](../new-application.md) — an app made from nothing, in one page.
 - [Make a connector an app](../build/menus/make-connector-an-app.md) — the two settings that put a connector in the picker.
 - [Plugins](./plugins.md) — Python functions called from jobs and screen actions.
 - [Translations](./i18n.md) — labels per language.

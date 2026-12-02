@@ -28,7 +28,7 @@ Une base de données (clients, produits, contrats, tickets…) et une équipe qu
 
 **À configurer** : le pool, les requêtes (l'assistant CRUD les écrit à partir d'une table), les écrans et le menu. L'essentiel du temps va au SQL.
 
-**Point de départ** : [Tutoriel — Construire un CRM](./tutorial-crm/01-setup.md), ou [CRUD sur une table existante](./cookbook/crud-existing-table.md) pour un seul écran.
+**Point de départ** : [Nouvelle application](./new-application.md) — la base, les tables (saisies, reprises d'un tableur ou lues dans la base), un écran par table et le menu, créés sur une seule page —, le [Tutoriel — Construire un CRM](./tutorial-crm/01-setup.md), ou [CRUD sur une table existante](./cookbook/crud-existing-table.md) pour un seul écran.
 
 ---
 
@@ -129,6 +129,7 @@ Liberty Next convient quand **la plupart des écrans listent et modifient les do
 |---|---|
 | Découvrir le framework sur un exemple complet | [Tutoriel — Construire un CRM](./tutorial-crm/01-setup.md) |
 | Voir chaque fonction à l'œuvre sur des données réalistes | [La démo des ventes](./demo-app.md) |
+| Créer une application complète sur une seule page, à partir d'une base ou d'un tableur | [Nouvelle application](./new-application.md) |
 | Construire rapidement un premier écran | [Première application pas à pas](./getting-started/first-app.md) |
 | Administrer JD Edwards | [Nomajde](../nomajde/overview.md) |
 | Installer le framework | [Installation — vue d'ensemble](../installation/overview.md) |

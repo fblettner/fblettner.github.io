@@ -62,6 +62,8 @@ Les boutons de la barre d'outils changent de vue sans relancer la requête.
 
 **Mesure** choisit la mesure du croisé ou du graphique (la première par défaut).
 
+Le même tableau croisé peut figurer sur un tableau de bord, alimenté par une requête écrite pour lui : le [widget Tableau croisé](../dashboards.md#pivot).
+
 ---
 
 ## Descente et enregistrement \{#drill\}

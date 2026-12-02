@@ -116,6 +116,8 @@ icon = "shield"
 
 On the picked entry's panel (**Liberty Next → Screens → Menus**), the **Translations** tab lists one row per language — a language picked from the list, then the label, and a cross to remove the row; **+ add** adds one; the languages offered are `en`, `fr`, `de`, `es`, `it`, `pt`, `nl`, `pl`, `ja`, `zh`, `ar`. An empty row is removed on save.
 
+The application's own name and group, shown in the application switcher, are translated with the **In the other languages** block of the application's panel (**Application name**, **Group**): it offers the languages the interface holds, besides the configuration's own language, and those already set — see [i18n](../../apps/i18n.md#installed).
+
 ### Which language \{#language\}
 
 For each request, the language is, in order:
@@ -136,19 +138,24 @@ Translate folders too: their label is what the user sees first. The screens' tit
 
 | Name | Name | Name | Name |
 |---|---|---|---|
-| `activity` | `filebarchart` | `mail` | `sparkles` |
-| `alert` | `filetext` | `network` | `table` |
-| `barchart` | `filter` | `package` | `tag` |
-| `bell` | `folder` | `palette` | `trendingup` |
-| `book` | `gitcompare` | `play` | `upload` |
-| `briefcase` | `globe` | `receipt` | `user` |
-| `building` | `grid` | `refreshcw` | `usercheck` |
-| `calendar` | `history` | `rocket` | `users` |
-| `clock` | `key` | `search` | `wand` |
-| `code` | `layers` | `settings` | `workflow` |
-| `compass` | `layoutdashboard` | `shield` | `wrench` |
-| `database` | `link` | `shieldalert` |  |
-| `file` | `lock` | `shieldcheck` |  |
+| `activity` | `externallink` | `link` | `shieldalert` |
+| `alert` | `eye` | `lock` | `shieldcheck` |
+| `arrowdown` | `file` | `mail` | `sparkles` |
+| `arrowup` | `filebarchart` | `mailopen` | `table` |
+| `barchart` | `filetext` | `messagesquare` | `tag` |
+| `bell` | `filter` | `network` | `trash` |
+| `belloff` | `filterx` | `package` | `trendingup` |
+| `bellring` | `folder` | `palette` | `upload` |
+| `book` | `folderplus` | `pause` | `user` |
+| `briefcase` | `folderup` | `play` | `usercheck` |
+| `building` | `gitcompare` | `plus` | `users` |
+| `calendar` | `globe` | `receipt` | `wand` |
+| `check` | `grid` | `refreshcw` | `workflow` |
+| `clock` | `harddrive` | `rocket` | `wrench` |
+| `code` | `history` | `search` | `zap` |
+| `compass` | `key` | `send` |  |
+| `database` | `layers` | `settings` |  |
+| `download` | `layoutdashboard` | `shield` |  |
 
 Any other name draws no icon, without error. The **Icon** field of the **General** tab is typed as text (*Lucide icon name*): type one of these names.
 

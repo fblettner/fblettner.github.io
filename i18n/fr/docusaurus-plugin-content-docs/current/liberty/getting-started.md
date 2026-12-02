@@ -12,6 +12,7 @@ Deux applications payantes s'appuient sur Liberty Next :
 
 - **[Nomasx-1](/liberty/nomasx1/overview)** — sécurité et conformité d'entreprise. Vue centralisée des utilisateurs et des rôles, conformité des licences Oracle et JD Edwards, analyse automatisée de la séparation des tâches. Pour les auditeurs, les responsables sécurité et les gestionnaires de licences.
 - **[Nomajde](/liberty/nomajde/overview)** — application compagnon JD Edwards. Écrans live sur les données JDE : données maîtres, atelier de maintenance sécurité, transactions, reporting BIP planifié, supervision live. Pour les opérateurs JDE, les administrateurs sécurité et les ingénieurs d'exploitation.
+- **[Fichiers](/liberty/nomafile/overview)** — les dossiers du serveur pour ceux qui s'en servent ; **[NomaHub](/liberty/nomahub/overview)** — les hubs NomaUBL, les environnements des applications et les clés de licence, pilotés depuis Liberty.
 
 Le framework seul (sans les connecteurs sous licence) est gratuit.
 
@@ -77,7 +78,7 @@ Liberty Next est en développement actif — de nouvelles fonctionnalités sorte
   <rect x="40" y="320" width="920" height="100" rx="10" fill="rgba(74,158,255,0.06)" stroke="rgba(74,158,255,0.30)" strokeWidth="1.2"/>
   <text x="60" y="346" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif" letterSpacing="0.05em">DICTIONNAIRE · ÉCRANS · TABLEAUX DE BORD · MENUS</text>
   <text x="60" y="368" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Le dictionnaire attache les libellés et les règles d'affichage (BOOLEAN / ENUM / LOOKUP) aux colonnes des requêtes. Les écrans transforment un clic sur une ligne en formulaire modal typé, avec onglets, conditions par champ et audit. Les tableaux de bord disposent les graphiques et les indicateurs au-dessus des mêmes requêtes nommées. Les menus définissent l'arborescence latérale, élaguée selon les droits de l'utilisateur connecté.</text>
-  <text x="60" y="392" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Chaque fichier de configuration est rechargeable à chaud. `POST /admin/reload` reconstruit le registre ; les requêtes en cours conservent la version qu'elles utilisent.</text>
+  <text x="60" y="392" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Chaque fichier de configuration est rechargeable à chaud. POST /admin/reload reconstruit le registre ; les requêtes en cours conservent la version qu'elles utilisent.</text>
   <text x="60" y="412" fill="#64748b" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">Une clé de licence (JWT signé RS256) déverrouille les produits éditeur packagés — c'est ainsi que Nomasx-1, Nomajde et NomaUBL sont activés.</text>
 </svg>
 
@@ -105,7 +106,7 @@ python3.12 -m venv .venv
 
 ./start.sh init-config    # copie config/*.toml.example → fichiers réels (non versionnés)
 ./start.sh init-db        # PREMIÈRE EXÉCUTION : crée le magasin d'auth et un utilisateur `admin`
-./start.sh                # rebuild le frontend si nécessaire puis lance FastAPI sur :8000
+./start.sh                # rebuild le frontend si nécessaire puis lance FastAPI sur l'hôte et le port d'Administrer → App (HOST / PORT prioritaires)
 ./start.sh dev            # idem, avec auto-reload
 ./start.sh frontend       # serveur Vite sur :5173 (HMR) — à associer à `./start.sh api dev`
 ./start.sh help           # liste toutes les commandes

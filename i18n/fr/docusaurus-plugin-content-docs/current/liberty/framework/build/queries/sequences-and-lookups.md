@@ -23,6 +23,10 @@ Les deux passent par l'**assistant de génération** : choix d'une table et de l
 
 La fenêtre s'ouvre, lit le pool et liste les schémas et les tables.
 
+:::note[Sur un point d'accès d'API]
+Un lookup ou une séquence peut aussi lire le point d'accès d'un connecteur API qui donne des lignes : dans **Liberty Next → Données → Dictionnaire**, la liste où se choisit sa requête propose ces points d'accès à côté des requêtes, et son bouton de modification ouvre le point d'accès dans la page Connecteurs. Voir [Dictionnaire](../../dictionary.md).
+:::
+
 :::note[Sans table]
 L'assistant part d'une table. Pour un lookup ou une séquence reposant sur une jointure ou sur un `SELECT` écrit à la main, créer l'élément dans **Liberty Next → Données → Dictionnaire** (onglet Lookups ou Séquences) et créer sa requête depuis cet élément — une requête vide, ou **Generate** à partir d'une table en associant ses colonnes aux champs de l'élément.
 :::

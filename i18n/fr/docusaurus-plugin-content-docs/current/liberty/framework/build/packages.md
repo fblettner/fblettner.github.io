@@ -194,9 +194,9 @@ Dès qu'un point de départ est coché — les boutons **Télécharger le ZIP (n
 
 | Type | Ce qui est rapatrié |
 |---|---|
-| **`screen`** | La requête principale de l'écran, toutes les sous-requêtes référencées (depuis les actions d'écran, les onglets imbriqués, les champs conditionnels), chaque entrée de dictionnaire qui adosse une colonne, chaque lookup utilisé par la boîte de dialogue, chaque séquence et énumération, le connecteur auquel chaque requête appartient (et son pool). |
+| **`screen`** | La requête principale de l'écran, toutes les sous-requêtes référencées (depuis les actions d'écran — y compris les actions sur plusieurs lignes —, les onglets imbriqués, les champs conditionnels), les requêtes des groupes comptés au-dessus de sa liste et de sa liste latérale, chaque entrée de dictionnaire qui adosse une colonne ou un choix affiché en haut, chaque lookup utilisé par la boîte de dialogue, chaque séquence et énumération, le connecteur auquel chaque requête appartient (et son pool). |
 | **`menu_item`** | L'écran, la requête, l'endpoint, le tableau de bord ou la tâche visé par l'entrée de menu, puis la clôture de *celui-ci*. |
-| **`dashboard`** | Chaque graphique du tableau de bord, chaque requête lue par chaque graphique, les connecteurs. Un tableau de bord nommé `<app>.<id>` est recherché dans cette application. |
+| **`dashboard`** | Chaque graphique enregistré du tableau de bord, chaque requête lue par un widget, la requête qui fournit les choix de chaque filtre, les connecteurs. Un tableau de bord nommé `<app>.<id>` est recherché dans cette application. |
 | **`notification_rule`** | L'écran ou les tâches cités par son déclencheur. |
 
 La clôture est **récursive mais bornée** (profondeur par défaut = 50). Les cycles sont détectés et court-circuités.

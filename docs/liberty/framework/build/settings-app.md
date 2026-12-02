@@ -169,6 +169,7 @@ Secret fields — the licence key, the Anthropic API key, the SMTP password, the
 | **Default period (dashboards)** | The preset a dashboard opens on when it names none — see [Dashboards](../dashboards.md#period). |
 | **Grid page size** | The grids' initial page size (10 to 10 000, default 50). A saved view's own size wins. |
 | **Dashboard cache (seconds, 0 = none)** | How long a reopened dashboard reuses its widgets' results (default 60). |
+| **Largest file uploaded (MB)** | The largest file a page may send to a function of its application (default 1024, 1 to 102 400) — see [Plugins → Files in and out of a function](../apps/plugins.md#files). |
 | **Several tabs at once (off: one page at a time)** | On by default. Off: opening a page replaces the current one — except a page that holds unsaved changes, which keeps its tab. |
 | **Close the tabs when switching application** | Off by default. On: picking another application in the switcher closes the tabs of the other applications; the tabs of the Liberty Next pages, of Monitoring and of the runs stay, and so does a tab that holds unsaved changes. |
 | **Tabs at most** | 5 by default (1 to 50). When the limit is reached, opening a page closes the oldest tab that holds no unsaved changes. |

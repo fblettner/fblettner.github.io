@@ -169,6 +169,7 @@ Les champs secrets — clé de licence, clé d'API Anthropic, mot de passe SMTP,
 | **Période par défaut (tableaux de bord)** | Le préréglage d'ouverture d'un tableau de bord qui n'en indique pas — voir [Tableaux de bord](../dashboards.md#period). |
 | **Taille de page des grilles** | La taille de page initiale des grilles (10 à 10 000, 50 par défaut). La taille propre d'une vue enregistrée l'emporte. |
 | **Cache des tableaux de bord (secondes, 0 = aucun)** | Durée de réutilisation des résultats des widgets à la réouverture d'un tableau de bord (60 par défaut). |
+| **Plus gros fichier envoyé (Mo)** | Taille maximale d'un fichier qu'une page peut envoyer à une fonction de son application (1024 par défaut, de 1 à 102 400) — voir [Plugins → Fichiers reçus et renvoyés par une fonction](../apps/plugins.md#files). |
 | **Plusieurs onglets à la fois (sinon : une page à la fois)** | Activé par défaut. Désactivé : ouvrir une page remplace la page courante — sauf une page qui contient des modifications non enregistrées, qui garde son onglet. |
 | **Fermer les onglets au changement d'application** | Désactivé par défaut. Activé : choisir une autre application dans le sélecteur ferme les onglets des autres applications ; les onglets des pages Liberty Next, de la Surveillance et des exécutions restent ouverts, de même qu'un onglet qui contient des modifications non enregistrées. |
 | **Onglets au maximum** | 5 par défaut (de 1 à 50). Une fois la limite atteinte, ouvrir une page ferme le plus ancien onglet sans modification en attente. |

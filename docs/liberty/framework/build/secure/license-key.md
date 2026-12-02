@@ -126,6 +126,8 @@ Liberty Next itself is published under the **Business Source License 1.1**: sour
 
 Sign in as a superuser, open **Liberty Next → Administer → App → License**, paste the key into **License key** and save. The key is encrypted with the install's master key, and the licensed applications load at once — no restart.
 
+An application may install the key from a page of its own — NomaHub's [Licences](../../../nomahub/licences.md) retrieves it from the licence portal when asked. It goes through the same path as the App page: the key verified offline first, encrypted, the configuration kept in its history, the server rebuilt at once; superusers only.
+
 Before pasting it, the key can be checked from the server: `liberty-license verify <key>` (on Docker: `docker exec -u liberty liberty-next liberty-license verify <key>`).
 
 ---

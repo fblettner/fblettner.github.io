@@ -339,7 +339,7 @@ Some rights are not tied to a menu entry. The **Beyond the menus** block adds th
 |---|---|
 | Connector (all queries) | Every query of a connector. |
 | Query | One query — for a screen reached from a button or a link rather than from the menu. |
-| API endpoint | One endpoint of an API connector. |
+| API endpoint | One endpoint of an API connector. First in its list, **Call the /api routes from another system — create an API token** (`token:api`): see [A token for another system](./sign-in.md#api-token). |
 | Dashboard | One dashboard. |
 | Data Explorer | One explorer model, or every model of an app — see [Data Explorer](../../explorer/overview.md#access). |
 | nomaflow | **Follow the jobs** (`nomaflow:view`) — the Jobs, Schedule and Job Runs pages, the runs and their logs; **Create and edit jobs** (`nomaflow:edit`) — create, change, pause and resume jobs; it runs SQL and Python without row scope. See [Nomaflow administration](../../../nomaflow/administration.md#permissions). |

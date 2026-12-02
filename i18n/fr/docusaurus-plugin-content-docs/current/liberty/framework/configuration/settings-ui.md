@@ -1,6 +1,6 @@
 ---
 title: L'espace Liberty Next
-description: "L'espace Liberty Next réservé aux superutilisateurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, interfaces, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement."
+description: "L'espace Liberty Next réservé aux superutilisateurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, nouvelle application, interfaces, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement."
 keywords: [Liberty Next, espace, paramètres, Construire, Administrer, Exploiter, Déployer, Documenter, éditeurs, connecteurs, écrans, paramètres de l'application, recharger la config, superutilisateur]
 ---
 
@@ -143,7 +143,7 @@ Les pages propres au framework — les éditeurs de la configuration, l'administ
 
 ## L'ouvrir \{#open\}
 
-- Dans le **sélecteur d'applications** du menu latéral, **Liberty Next** vient après les applications.
+- Dans le **sélecteur d'applications** du menu latéral, **Liberty Next** vient après les applications, sous le titre *Administration* quand les applications sont regroupées — voir [Le sélecteur d'application](../apps/overview.md#picker).
 - Le bouton à droite de la barre du haut — *Liberty Next — les pages du framework* — l'ouvre depuis n'importe quelle application ; dans l'espace, le même bouton devient *Retour à &lt;application&gt;* et ramène à la dernière application utilisée.
 
 Les utilisateurs qui ne sont pas superutilisateurs ne voient ni l'entrée ni le bouton.
@@ -158,6 +158,7 @@ Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une applic
 |---|---|---|---|
 | — | **Vue d'ensemble** | Les applications de l'installation et les huit étapes de construction d'une application. | [Vue d'ensemble et Studio](../studio.md#overview) |
 | **Construire** | **Studio** | La carte d'une application — menu, écrans, données, services —, modifiée sur place. | [Vue d'ensemble et Studio](../studio.md#studio) |
+| | **Nouvelle application** | Une application complète créée sur une seule page : sa base, ses tables, ses écrans, son menu. | [Nouvelle application](../new-application.md) |
 | | **Interfaces** | Une source lue dans une base, transformée, écrite dans une table d'une autre base. | [Interfaces](../interfaces.md) |
 | | **Assistant** | Ouvre l'Assistant de création d'écran. | [Assistant de création d'écran](../build/screen-assistant.md) |
 | **Données** | **Connecteurs** | Requêtes, tables, séquences et lookups des connecteurs SQL ; points d'accès des connecteurs API ; réglages des connecteurs. | [Connecteurs](../connectors.md), [Requêtes](../build/queries/overview.md), [Points d'accès d'API](../build/api-endpoints.md) |
@@ -183,6 +184,7 @@ Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une applic
 | | **Paquet**, **Modifications**, **Historique** | Les paquets, les paquets de modifications, l'historique de la configuration. | [Paquets](../build/packages.md), [Paquets de modifications](../../nomaflow/change-packages.md), [Historique de la configuration](./config-history.md) |
 | **Documenter** | **Référence développeur**, **Rapports de documentation** | La référence de chaque réglage ; les rapports générés. | [Référence développeur](./developer-reference.md), [Rapports de documentation](./documentation-reports.md) |
 | | **Notes de version** | Les notes de la version en service, une version à la fois, avec une recherche dans toutes les versions. | — |
+| | **Référence de l’API (à essayer)**, **Référence de l’API (à lire)** | La référence de l'API HTTP, ouverte dans un nouvel onglet : pour essayer chaque route, ou pour la lire. | [API REST](../../references/rest-api.md) |
 
 Chaque page a sa propre adresse — `/liberty/screens`, `/liberty/app`… —, ce qui permet de la mettre en favori ou de l'envoyer en lien.
 
@@ -193,6 +195,8 @@ Les éditeurs partagent le même cadre : à gauche, la liste, où chaque ligne d
 ### Ce que disent les formulaires \{#forms\}
 
 Les formulaires des éditeurs désignent chaque réglage en mots simples — *Dictionary item*, *Kind of field*, *History table*, *Read only when changing* — avec, sous le champ, une phrase d'aide courte ; **plus**, au bout de cette phrase, ouvre l'explication complète et ses exemples. Un choix se dit lui aussi en mots, accompagné de son code quand il en a un (*LOOKUP — A list read from a table*).
+
+Dans les formulaires disposés en grille de champs, une explication longue tient sur une ligne, coupée par des points de suspension : le texte complet s'affiche au survol, et un clic le déplie. Une liste déroulante dont le choix est long est coupée dans sa colonne au lieu de déborder sur le champ suivant.
 
 Un éditeur désigne ce qu'il modifie par son libellé, suivi — en plus petit — de son application et de son identifiant technique : *Concepteur d'écran · Orders* `demo · orders`. Un nouvel écran, tableau de bord ou service reçoit un nom (*Son nom :*) ; son identifiant technique en est tiré et s'affiche pendant la saisie — *Commandes clients* donne `commandes_clients`, suivi de `_2` si l'identifiant est déjà pris.
 

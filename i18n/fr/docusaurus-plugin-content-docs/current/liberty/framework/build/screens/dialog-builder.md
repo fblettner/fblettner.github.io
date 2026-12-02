@@ -243,7 +243,7 @@ Un champ de dialogue affiche une colonne de l'écran, et c'est la colonne qui po
 |---|---|
 | **Fil d'Ariane** | *Titre du dialogue › CHAMP* — un clic sur *Titre du dialogue* revient aux réglages du dialogue lui-même. |
 | **Champ** | Le nom du champ et, s'il y a plusieurs onglets de formulaire, l'**onglet** où il se trouve. |
-| **Configuration de la colonne** | L'éditeur complet de la colonne — le même que dans Grille → Colonnes : libellé, format, entrée du dictionnaire (`dd`), règle et liaisons du lookup, indicateurs obligatoire / lecture seule, conditions, valeurs par défaut, et largeur du champ sur la grille du dialogue (**Display ▸ Colspan**). Une modification vaut aussi pour la grille. |
+| **Configuration de la colonne** | L'éditeur complet de la colonne — le même que dans Grille → Colonnes : libellé, ligne d'aide, format, entrée du dictionnaire (`dd`), règle et liaisons du lookup, indicateurs obligatoire / lecture seule, conditions, valeurs par défaut, et largeur du champ sur la grille du dialogue (**Display ▸ Colspan**). Une modification vaut aussi pour la grille. |
 | **Événements** | Les hooks câblés sur l'écran, par événement, pour information — ils se modifient à l'étape **Actions**. |
 | **Supprimer le champ** | Retire le champ de l'onglet ; la colonne reste sur l'écran. |
 
@@ -388,6 +388,8 @@ Chaque onglet peut porter sa propre liste d'actions — des boutons affichés da
 | Un bouton *Tester le webhook* sur un onglet de notification. | N'a de sens que dans ce contexte. |
 | Un bouton *Rafraîchir depuis la source* sur un onglet de synchronisation. | Récupère à nouveau les données affichées par l'onglet. |
 
+Un bouton doté de **Offered when** n'apparaît que sur les enregistrements où ses conditions sont remplies, les valeurs saisies dans la fiche prenant le pas sur les valeurs enregistrées — un bouton *Renvoyer* sur une facture rejetée uniquement. Voir [Conditions de formulaire → Boutons d'un onglet de la fiche](../../form-conditions.md#tab-buttons).
+
 L'éditeur d'action s'ouvre dans l'**Inspecteur** quand on clique sur la ligne d'une action — l'Inspecteur ne montre qu'une chose à la fois (un champ OU une action). Sélectionner un champ efface la sélection d'action et inversement.
 
 Voir [Actions et cycle de vie](./actions-and-lifecycle.md) pour les types d'actions complets.
@@ -405,7 +407,7 @@ Le titre du dialogue figure en haut de la modale à son ouverture. Il se règle 
 | Erreur | Symptôme | Correction |
 |---|---|---|
 | Champ sur un onglet référençant une colonne absente de la requête de lecture. | Le dialogue affiche le champ mais la valeur est toujours vide, et l'enregistrement n'envoie aucune valeur pour lui. | Ajouter la colonne à la requête de lecture ou retirer le champ de l'onglet. |
-| `lookup_param_binds` référence un champ qui n'est pas sur le même onglet. | La liaison se résout à NULL à la soumission. | Déplacer le champ source sur le même onglet ou utiliser une liaison entre onglets (le moteur lit l'état global du formulaire, mais la liste déroulante Param de l'inspecteur ne liste que les champs visibles sur l'onglet courant). |
+| `lookup_param_binds` cite une colonne que la requête de lecture ne renvoie pas. | La liste est lue avec cette valeur vide. | Ajouter la colonne à la requête de lecture. Une liaison lit l'enregistrement entier — un champ d'un autre onglet, une colonne absente de la fiche comme une clé masquée —, les valeurs saisies dans la fiche prenant le pas sur les valeurs enregistrées. |
 | `colspan = 3` sur une grille à 2 colonnes. | Le champ déborde ; la mise en page casse. | Plafonner `colspan` à la valeur `cols` de l'onglet. |
 | Deux champs avec le même `name` sur le même onglet. | L'enregistrement envoie deux valeurs pour la même colonne ; la seconde gagne. | Le `name` de chaque champ doit être unique au sein du dialogue. |
 | `hide_on_add = true` ET `hide_on_edit = true`. | L'onglet n'apparaît jamais. | Désactiver l'un des deux ou supprimer l'onglet. |

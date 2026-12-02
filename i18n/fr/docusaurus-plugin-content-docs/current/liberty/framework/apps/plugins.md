@@ -1,7 +1,7 @@
 ---
 title: Plugins
-description: "Le code spécifique qu'une application apporte à Liberty Next — emplacement des packages de plugins, appel d'une fonction module:fonction par une étape Nomaflow python, l'action call_plugin d'un écran ou un point d'accès d'API, arguments injectés (connectors, ctx, settings, changesets), interrogation des connecteurs et valeur de retour ; et les pages livrées par une application."
-keywords: [Liberty Next, plugins, Python, callable, module:fonction, étape python, call_plugin, connectors, RunContext, StepResult, op_kwargs]
+description: "Le code spécifique qu'une application apporte à Liberty Next — emplacement des packages de plugins, appel d'une fonction module:fonction par une étape Nomaflow python, l'action call_plugin d'un écran ou un point d'accès d'API, arguments injectés (connectors, ctx, settings, changesets, uploads, instance), interrogation des connecteurs et valeur de retour, fichiers envoyés à une fonction et fichier qu'elle renvoie ; et les pages livrées par une application, le contrat qu'elles reçoivent et ses versions."
+keywords: [Liberty Next, plugins, Python, callable, module:fonction, étape python, call_plugin, connectors, RunContext, StepResult, op_kwargs, uploads, page d'application, contrat de page, sdk, useParams, useTexts]
 ---
 
 # Plugins
@@ -16,9 +16,9 @@ Une fonction de plugin se désigne par `"package.module:fonction"` depuis ces en
 | Une action d'écran **`call_plugin`** | `callable` et `param_binds` sur l'action — voir [Actions et cycle de vie](../build/screens/actions-and-lifecycle.md#types). |
 | Un **point d'accès d'API** | **Servi par une fonction** : la fonction répond à la place d'un appel HTTP — voir [Points d'accès d'API](../build/api-endpoints.md#function). |
 | Un **générateur** d'un connecteur API | **Créer à partir de…** dans la liste des points d'accès — voir [Points d'accès d'API](../build/api-endpoints.md#create-from). |
-| Une **page** livrée par une application | Son `call(…)` — voir [plus bas](#pages). |
+| Une **page** livrée par une application | Son `call(…)`, et `upload(…)` pour des fichiers — voir [plus bas](#pages). |
 
-Les listes des éditeurs proposent les fonctions de premier niveau de `plugins/` dont le nom commence par `j_`, avec la première ligne de leur docstring ; un point d'accès ne peut désigner qu'une telle fonction.
+Les listes des éditeurs proposent les fonctions de premier niveau de `plugins/` dont le nom commence par `j_`, avec la première ligne de leur docstring ; un point d'accès ne peut désigner qu'une telle fonction. Le serveur garde la liste de ces fonctions en mémoire et ne relit un fichier de plugin que s'il a changé : un appel répond dans le temps de son propre traitement, et une fonction ajoutée ou modifiée est proposée en moins de deux secondes, sans redémarrage.
 
 Les pages pratiques se trouvent sous [Logique → Plugins](../build/plugins/overview.md) : [Écrire un callable](../build/plugins/write-a-callable.md), [Primitives ETL](../build/plugins/etl-primitives.md), [Déployer et déboguer](../build/plugins/deploy-and-debug.md). Cette page en donne la synthèse.
 
@@ -63,11 +63,13 @@ async def reissue_drafts(*, connectors, ctx, period: str, dry_run: bool = False,
 
 | Argument | Origine |
 |---|---|
-| Ses propres paramètres (`period`, `dry_run`) | Les `op_kwargs` de l'étape, ou les `param_binds` de l'action. Les valeurs sont converties dans le type annoté (`int`, `bool`, dates…). |
+| Ses propres paramètres (`period`, `dry_run`) | Les `op_kwargs` de l'étape, les `param_binds` de l'action, ou ce qu'envoie une page. Les valeurs sont converties dans le type annoté (`int`, `bool`, dates…) ; un paramètre annoté `Any` reçoit la valeur telle quelle (une liste de lignes envoyée par une page). Une valeur transmise avec une autre casse atteint le paramètre quand aucun ne porte exactement ce nom : `WHICH` — l'éditeur d'actions écrit le nom d'une liaison en capitales — atteint `which`. |
 | **`connectors`** | Injecté : tous les connecteurs SQL et API. Un connecteur SQL sur plusieurs bases arrive placé sur l'environnement du moment — le pool choisi sur la page, ou celui de la tâche et de son étape ; un pool qui n'appartient pas au connecteur le laisse sur sa base principale. Voir [Un connecteur sur plusieurs bases](../connectors.md#pool-follows). |
 | **`ctx`** | Injecté pour une étape : le contexte de l'exécution — `run_id`, `job_id`, `trigger`, `prev_rows_affected`, `parent_chain`. |
 | **`settings`** | Injecté : la configuration en cours. |
 | **`changesets`** | Injecté pour une étape : le stockage des paquets de modifications. |
+| **`uploads`** | Injecté pour un appel qui envoie des fichiers : une entrée par fichier — voir [Fichiers reçus et renvoyés par une fonction](#files). |
+| **`instance`** | Injecté : l'installation elle-même. `await instance.notify(subject=…, recipients=[…], body=…, link=…, channels=["portal", "email"], attachments=[(name, bytes)])` prévient des personnes comme le fait une règle de notification — destinataires écrits `user:<nom>`, `role:<nom>` ou `email:<adresse>` — et renvoie qui a été atteint ; `await instance.people()` donne les utilisateurs actifs (nom, nom complet, rôles, présence d'une adresse e-mail) et les rôles, pour une liste de choix. Modifier par ce biais la clé de licence ou le secret d'un pool est réservé à un superutilisateur. |
 
 Un argument injecté n'est transmis que si la fonction le déclare nommément ou accepte `**kwargs` ; une valeur de même nom dans `op_kwargs` l'emporte.
 
@@ -95,6 +97,52 @@ Une fonction `async def` est attendue ; une fonction `def` ordinaire s'exécute 
 
 ---
 
+## Fichiers reçus et renvoyés par une fonction \{#files\}
+
+Une page remet des fichiers à une fonction de son application, et une fonction renvoie un fichier, par deux routes soumises au même contrôle que `POST /api/plugins/run` : la permission `plugin:<fonction>`, la licence, la liste des fonctions connues.
+
+### Fichiers envoyés à une fonction \{#files-in\}
+
+`POST /api/plugins/upload` reçoit un formulaire : `callable`, les fichiers (`files`), `params` (les autres arguments, en objet JSON) et `paths` (le chemin de chaque fichier dans le dossier déposé, dans l'ordre des fichiers). Chaque fichier est d'abord écrit dans un dossier temporaire — dans la limite de **Plus gros fichier envoyé (Mo)** par fichier, 1024 par défaut, dans [Liberty Next → Administrer → App → Affichage](../build/settings-app.md#display) —, puis la fonction s'exécute avec ses paramètres et `uploads`, une entrée par fichier :
+
+| Clé | Contenu |
+|---|---|
+| `name` | Le nom du fichier. |
+| `rel` | Son chemin dans le dossier envoyé (`invoices/2026/a.pdf`), à défaut son nom. Un chemin qui tente de sortir de son dossier (`..`, un lecteur, une racine) est ramené au seul nom. |
+| `path` | L'emplacement de sa copie temporaire sur le disque du serveur. |
+| `size` | Sa taille en octets. |
+| `content_type` | Le type indiqué par le navigateur. |
+
+Le dossier temporaire est supprimé après l'appel : la fonction déplace ou copie ce qu'elle conserve. Sa réponse est celle de `/run`.
+
+```python
+import shutil
+from pathlib import Path
+
+INBOUND = Path("/data/inbound")
+
+async def j_deposit(*, uploads=None, **_) -> dict:
+    for u in uploads or []:
+        dest = INBOUND / u["rel"]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(u["path"], dest)
+    return {"saved": len(uploads or [])}
+```
+
+Un autre système dépose un fichier de la même façon, avec un jeton d'API transmis en `Authorization: Bearer …` :
+
+```bash
+curl -H "Authorization: Bearer <jeton>" -F callable=billing.inbound:j_deposit -F files=@invoice.xml https://srv-a/api/plugins/upload
+```
+
+### Fichier renvoyé par une fonction \{#files-out\}
+
+`POST /api/plugins/file` avec `{ callable, params, inline }` exécute la fonction, qui renvoie le fichier à transmettre : `{ path, filename?, media_type?, delete_after? }` — un fichier sur le disque du serveur. Il part en téléchargement, ou avec `inline` pour être affiché dans la page ; son nom est `filename`, à défaut celui du fichier ; son type `media_type`, à défaut celui que donne son nom ; `delete_after` le supprime après envoi (une archive zip produite pour cette réponse). Il est transmis de façon que le navigateur ne l'exécute jamais comme une page du site. Une fonction qui ne désigne aucun fichier obtient une erreur 404, *no file to send*.
+
+Depuis une page : `sdk.upload`, `sdk.fetchFile` et `sdk.downloadFile`, avec la zone de dépôt et la visionneuse de fichiers — voir [Composants des pages → Fichiers](./page-kit.md#files).
+
+---
+
 ## Les pages d'une application \{#pages\}
 
 Un écran configuré, c'est une grille et une fiche. Ce qui n'est ni l'une ni l'autre — une structure à parcourir, un parcours guidé — une application le livre sous forme de **page** : un module JavaScript compilé par page, dans son dossier de plugins.
@@ -103,12 +151,15 @@ Un écran configuré, c'est une grille et une fiche. Ce qui n'est ni l'une ni l'
 plugins/
 └── crm/
     └── pages/
-        └── pipeline.js     ← s'ouvre sur /app/crm/pipeline
+        ├── pipeline.tsx    ← la source : TypeScript et JSX
+        └── pipeline.js     ← le module compilé, qui s'ouvre sur /app/crm/pipeline
 ```
+
+L'application compile chaque `<page>.tsx` en `<page>.js` (esbuild, le JSX transformé en appels à `h`, que la page prend dans le React du framework) : rien n'est importé à l'exécution.
 
 - Une entrée de menu de type `page` dont la cible est `/app/<app>/<page>` l'ouvre dans un onglet — voir [Types d'éléments](../build/menus/item-types.md#app-page).
 - La permission est `page:<app>:<page>`, demandée aussi à l'entrée de menu ; l'éditeur de rôles la connaît.
-- L'export par défaut du module est une fonction qui reçoit ce dont sont faites les pages du framework — React, les composants partagés, la grille partagée (recherche, filtres, tri, regroupement, colonnes, export, vues enregistrées), le client d'API, le thème, la langue de l'interface — et renvoie le composant à afficher. La page n'importe rien : elle a donc l'apparence du reste de l'application.
+- L'export par défaut du module est une fonction qui reçoit ce dont sont faites les pages du framework — React, les composants partagés, la grille partagée (recherche, filtres, tri, regroupement, colonnes, export, vues enregistrées), le client d'API, le thème, la langue de l'interface — et renvoie le composant à afficher. La page n'importe rien : elle a donc l'apparence du reste de l'application. Les composants sont décrits dans [Composants des pages](./page-kit.md).
 - La grille partagée (`Grid`) reçoit les colonnes et les lignes de la page. Avec une fonction `detail`, une ligne peut être dépliée : chaque ligne reçoit un chevron, et ce que renvoie la fonction s'affiche sous la ligne — les dépendances d'un objet, une liste imbriquée.
 - `call('module:j_fonction', { … })` exécute une fonction de l'application et renvoie sa réponse ; l'appelant doit détenir `plugin:<cette référence>`.
 - La page s'exécute dans la session de l'utilisateur : elle ne lit que ce que les permissions de celui-ci autorisent l'API à renvoyer.
@@ -134,6 +185,56 @@ L'objet que reçoit la page est un contrat : un champ s'y ajoute, il n'est jamai
 | `Import`, `workbook(name, sheets)` | La boîte d'import des écrans, ouverte depuis la page ; un fichier Excel de plusieurs feuilles remis à l'utilisateur — voir [plus bas](#page-import). | 9 |
 | `Grid` avec `toolbarEnd`, `noExport` | Des boutons en fin de barre d'outils de la grille, après *Exporter* ; pas d'export propre à la grille, quand la page fournit le sien. | 9 |
 | `pool()` | L'environnement choisi pour l'application — voir [plus bas](#page-pool). | 10 |
+
+#### Versions 11 à 20 \{#page-contract-recent\}
+
+| Champ | Fournit | Version |
+|---|---|---|
+| `useParams()` | Les valeurs du lien de la page, un onglet par jeu de valeurs — voir [plus bas](#page-params). | 11 |
+| `Chart`, `Kpi`, `Pivot`, `Markdown` | Un graphique, une carte chiffrée avec son évolution, le tableau croisé de l'Explorateur, un texte Markdown — voir [Composants des pages](./page-kit.md#views). | 12 |
+| `usePeriod(own?, basis?)`, `useTitle(title)`, `useDirtyGuard(dirty)`, `useBack()`, `useOpen` avec `{ inline }` | La période de la page conservée par utilisateur, le nom de son onglet, la protection des modifications non enregistrées, une page ouverte par-dessus une autre — voir [plus bas](#page-tab). | 12 |
+| `Grid` avec `selection` | Les lignes cochées par l'utilisateur : une case par ligne et une dans l'en-tête. | 12 |
+| `Screen` | Un écran du framework affiché dans la page — voir [Composants des pages](./page-kit.md#screen). | 13 |
+| `Screen` avec `light` | L'écran affiché de façon épurée : une ligne de barre d'outils, les outils de la grille derrière **⋯**. | 14 |
+| `CodeEditor` | L'éditeur de code de Liberty — voir [Composants des pages](./page-kit.md#codeeditor). | 15 |
+| `useTexts(section)` | Les textes de la page, tirés des fichiers de langue de son application — voir [plus bas](#page-texts). | 16 |
+| `CodeEditor` avec `caretRef` | Le curseur de l'éditeur, pour la liste d'insertion de noms. | 17 |
+| `CodeEditor` avec `original` | Deux textes comparés côte à côte. | 18 |
+| `PdfView`, `parseRegions` | Un PDF dessiné avec les zones tracées par un serveur ; avec `ui.DocDesigner` et `ui.BlockTree`, un concepteur de documents — voir [Composants des pages](./page-kit.md#designer). | 19 |
+| `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Des fichiers envoyés à une fonction et un fichier qu'elle renvoie ; avec `ui.DropZone`, `ui.pickFiles` et `ui.FileViewer` — voir [Fichiers reçus et renvoyés par une fonction](#files). | 20 |
+
+Les composants partagés de `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) s'ajoutent sans version propre : une page vérifie la présence d'un composant récent (`ui.TickCards`) avant de s'en servir.
+
+#### Une page ouverte sur un objet \{#page-params\}
+
+Les valeurs du lien d'une page lui parviennent : `/app/billing/invoice?doc=9012&kco=00001` donne `sdk.useParams()` → `{ doc: '9012', kco: '00001' }`. Chaque jeu de valeurs ouvre son propre onglet, intitulé d'après elles jusqu'à ce que la page le nomme (`useTitle`).
+
+- **Depuis la ligne d'un écran.** Un écran dont la **Route de page** (`row_click_route`) vaut `/app/billing/invoice?doc={DOC}&kco={KCO}` ouvre la page sur la ligne cliquée. Qui peut lire l'écran peut ouvrir cette page : la lecture de l'écran donne aussi la permission de la page. Ce que la page lit par ses fonctions reste soumis à leur propre droit (`plugin:<fonction>`).
+- **Depuis une entrée de menu.** Les **Fixed values** (`params`) d'une entrée de type page deviennent les valeurs de son lien (`/app/billing/operations?view=jobs`) : plusieurs entrées partagent une même page, chacune l'ouvrant sur l'une de ses parties, chaque onglet porte le libellé de son entrée, et seule l'entrée ouverte est mise en évidence dans le menu — voir [Types d'éléments](../build/menus/item-types.md#app-page).
+- **Comme accueil de l'application.** Une entrée de type page peut être la **Home page** de l'application (**Accueil** sur un connecteur API — dans les réglages du connecteur, voir [Faire d'un connecteur une application](../build/menus/make-connector-an-app.md)) : l'application s'ouvre sur cette page.
+
+#### Ses textes \{#page-texts\}
+
+`const t = sdk.useTexts('invoice')` remet à la page la section `[invoice]` des textes de son application — `plugins/<app>/locales/<code>.toml` — dans la langue choisie, chaque texte absent étant repris de l'anglais. La page est redessinée quand le lecteur change de langue. Le remplissage des variables comme `{n}` revient à la page.
+
+```toml
+# plugins/billing/locales/fr.toml
+[invoice]
+title = "Facture"
+resend = "Renvoyer {n} facture(s)"
+```
+
+Une installation peut reformuler ces textes, ou ajouter une langue, dans son propre dossier `locales` — voir [Internationalisation → Les textes d'une application](./i18n.md#applications). Une page ne s'ouvre qu'une fois les textes de l'installation lus (cinq secondes au plus) : elle ne s'affiche jamais d'abord sans eux.
+
+#### Son onglet \{#page-tab\}
+
+| Hook | Effet |
+|---|---|
+| `useTitle(title)` | Nomme l'onglet d'après ce que la page affiche (une facture par son numéro) plutôt que d'après son entrée de menu ou les valeurs de son lien ; une page ouverte par-dessus une autre se nomme dans le fil d'Ariane. |
+| `usePeriod(own?, basis?)` | La période de la page telle que l'utilisateur l'a laissée, conservée par utilisateur sur le serveur — elle le suit sur un autre navigateur. Sans choix de sa part : le réglage **S'ouvre sur** de l'entrée de menu de la page, à défaut la **Période par défaut (tableaux de bord)** de l'application, à défaut `own`. Renvoie `{ ready, preset, range, basis, set, setBasis }` : attendre `ready` avant de lire les chiffres. |
+| `useDirtyGuard(dirty)` | La page contient des modifications non enregistrées : fermer son onglet, changer de langue ou d'environnement, ou recharger le navigateur demande d'abord confirmation, et l'onglet est signalé. |
+| `useOpen()` avec `{ inline: true }` | Ouvre une page d'application **par-dessus** celle-ci, dans le même onglet, comme la navigation sur place d'un écran : la page d'origine reste telle qu'elle a été laissée, le fil d'Ariane permet d'y revenir. Sans `inline`, c'est le réglage **Les navigations s'ouvrent dans l'onglet courant** des [réglages de l'application](../build/settings-app.md#display) qui décide. |
+| `useBack()` | Ferme une page ouverte par-dessus une autre et réaffiche celle-ci (après une suppression) ; `null` sur la page propre de l'onglet. |
 
 #### L'assistant sur une page \{#page-assistant\}
 

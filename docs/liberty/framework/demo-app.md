@@ -8,7 +8,7 @@ keywords: [Liberty Next, demo, sales demo, nomademo, example application, dashbo
 
 **Sales demo** is a small application shipped with Liberty Next to show, on one coherent subject, what the framework does without code: monthly invoice lines loaded from Excel, periods validated then closed, a home dashboard, free analysis in the Data Explorer, the AI assistant, a digest e-mailed every month, and users who see only their own company. Everything in it is configuration — connector, dictionary, screens, menus, dashboards, model, jobs — readable and editable in the Liberty Next pages — the [Studio](./studio.md) shows it as a map.
 
-It is a showcase, not a product: open it to see a feature at work, copy what fits into an application of your own.
+It is a showcase, not a product: open it to see a feature at work, copy what fits into an application of your own. It is optional: a new installation gets it only once it is added from **Liberty Next → Overview** — see [Add or remove an application](./studio.md#add-remove).
 
 ---
 

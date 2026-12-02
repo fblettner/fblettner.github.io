@@ -1,7 +1,7 @@
 ---
 title: API endpoints
 description: "The endpoints of an API connector in Liberty Next: the editor drawn as four stages (what it is, inputs, the call, the answer), parameters that say what they expect, Create from… and Refresh from the server, endpoints that change data, error and warning fields, rows a screen can read, endpoints served by a function or by a service, groups, permissions and the safety of the values."
-keywords: [Liberty Next, API connector, endpoint, REST, parameters, Create from, generator, changes data, error fields, rows, served by a function, served by a service, permissions, api_run]
+keywords: [Liberty Next, API connector, endpoint, REST, parameters, Create from, generator, changes data, error fields, rows, served by a function, served by a service, permissions, api_run, paging, total, server sort, filter operator, message field, LIBERTY_LANG, acting user, file answer]
 ---
 
 # API endpoints
@@ -197,6 +197,8 @@ Each line starts with a pill — the HTTP method, **FN** for an endpoint [served
 | **Check N generated** | Shown when the connector holds generated endpoints: asks the server again for each of them and lists those that no longer match. |
 | **N generators** | Unfolds the generators the connector declares — an id, what it creates, the plugin function, a description — to edit them or **Add a generator**. |
 
+An endpoint's name is unique in its connector: two endpoints of one name are refused when the configuration loads, as two queries of one name are in a SQL connector.
+
 The **Test** stage card runs an endpoint against the connector as it is on the page, without saving: pick the **Endpoint**, fill its **Parameters** (the help and the example under each field), **Run**, read the **Result**. On a connector without endpoints yet, **Test connection** checks the address and the authentication.
 
 ---
@@ -227,9 +229,17 @@ Each **parameter** is a line — its name, its label, its default, *Required* �
 | **Required** | A call without it is refused before anything is sent. |
 | **List to pick in (a dictionary lookup)**, **Connector of the lookup**, **What narrows the list** | The parameter's value is picked in a lookup of the dictionary wherever the endpoint is filled — the call page an endpoint menu entry opens, a test step, a screen. Give the connector of the lookup: an API connector has no dictionary scope of its own. See [A parameter picked in a list](./queries/parameter-binding.md#param-lookup). |
 
+**The reader's language.** An endpoint that declares a parameter named `LIBERTY_LANG` receives `en` or `fr` — the language of the user reading it — when a screen or a lookup reads it. The server sets it, never the caller, as it sets `:LIBERTY_POOL` for a query, and a screen does not offer it as an input: a lookup on an endpoint whose labels come in two languages lists them in the reader's.
+
 ### The call \{#call\}
 
 **Method** and **URL path**, **Extra headers**, **Content-Type**, **Body** (with **Format JSON**) and **Query params**. **Leave out a query parameter whose value is blank** sends only the query parameters that have a value, for a server that reads an empty one as a filter on nothing.
+
+**Name the signed-in user to the server (the connector's acting-user header)** sends, with this endpoint's calls, the header that names the user signed in to Liberty — see [The signed-in user named to the server](../connectors.md#api-acting-user).
+
+A body that is one placeholder whose value is a file — the bytes an application's function hands over — is sent as it is, raw, for a server that takes the file itself as its body (`application/octet-stream`).
+
+An endpoint may wait longer than its connector: its own `timeout`, in seconds, replaces the connector's **Timeout (ms)** for its calls — for a server that answers only when its work is done, a processing run of several minutes. It is written in the connector's configuration, on the endpoint.
 
 Instead of an HTTP call, the endpoint can be **Served by a function** or **Served by a service** — see below.
 
@@ -242,12 +252,25 @@ Instead of an HTTP call, the endpoint can be **Served by a function** or **Serve
 | **Column titles** | Where the answer gives each key its title — the label of a column neither the screen nor the dictionary names. |
 | **Row limit parameter** | The parameter that carries the maximum number of rows: a screen fills it from its own *Max rows*. |
 | **"More rows" flag** | Where the server says there is more than it returned: the screen then says the result is truncated. |
+| **Total of the rows** | Where the server says how many rows it holds for the request: the screen then says *first 300 of 12,480* instead of only that the result is truncated. |
+| **Page parameter** | The parameter that carries the page asked for (`1` = the first): the screen's pager then asks the server for each page — *26–50 of 48,000* —, so every row can be reached, the row limit being the page's size. |
+| **Sort parameter** | The parameter that carries the column to sort on: the grid's sort is then done by the server, on everything it holds, not on the rows returned. Once it is set: **Sort direction parameter**, **Ascending / descending** (the server's words, `asc` / `desc` by default) and **Columns as the server sorts them** (only where the server's name for a column differs from the record's key). |
+| **Filter operator suffix** | For a server that takes a filter's operator beside its value: what is added to a parameter's name (`NAME__op`, a declared parameter). The operator picked on the screen — contains, equals, starts with, empty… — is then applied by the server. **Operators in the server's words**, where they differ: `contains`, `equals`, `notEquals`, `startsWith`, `endsWith`, `empty`, `notEmpty`. |
 | **Refusals that mean “no rows”** | For a server that refuses when there is nothing to list: part of its error text, or its HTTP status (`404`), separated by commas — `404, no active users`. A screen then shows an empty list instead of an error; any other refusal stays an error. |
 | **Error fields** | Where the server puts its errors when it answers 200 all the same: something there makes the call a failure, with that content as its error. |
+| **Message field** | Where the server says, in words, what it did: after a screen's save through this endpoint, the sentence is shown to the user with the warnings; above a screen's list, it is shown in a banner. |
 | **Warning fields** | Where the server puts its warnings: reported with the answer, the call stands. |
 | **Response field**, **Response mappings** | The part of the answer returned, and logical names mapped to paths of the answer. |
 
 A path may end with a filter on the items of a list — `result.errors[errorLevel=1]` — for a server that puts its errors and its warnings in the same list.
+
+#### What a screen fills in \{#screen-filled\}
+
+The parameters a screen fills by itself — the page, the sort, each filter's operator, the reader's language — are not shown among its inputs. An endpoint that sets none of the paging, sorting and filtering fields is read in one call, the sort and the search acting on the rows returned. See [A screen on an API endpoint](./screens/api-screens.md).
+
+#### A file as the answer \{#file-answer\}
+
+A server that answers a PDF, an image or an archive — anything but text, JSON or XML — gives its bytes and their type, untouched: an application's function receives them and hands the file to its page, to show or to download.
 
 ---
 
@@ -345,7 +368,7 @@ One HTTP call cannot do everything: changing a record a server only offers throu
 
 **Served by a service** names a [service](./services.md): its steps — queries, other endpoints, functions, conditions, loops — run on the server and answer as one endpoint. The endpoint's parameters are the service's inputs; what the service returns is the answer. It runs with the endpoint's permission: who may call the endpoint runs its steps. **Expose**, on the Services page, creates such an endpoint in one click.
 
-An API connector with an endpoint served by a function or a service is there to be called from outside — a client, the tests: **Deploy → Integrity** counts it as used even when nothing of the configuration names it. So does a connector a [test suite](./tests.md) calls.
+An API connector with an endpoint served by a function or a service is there to be called from outside — a client, the tests: **Deploy → Integrity** counts it as used even when nothing of the configuration names it. So does a connector a [test suite](./tests.md) calls. So does a connector whose **Serves the applications** ([What a key covers](./secure/license-key.md#connector-applications)) names an application that has a menu: that application reads it through its own functions — a page that reads a licence server, for example.
 
 ---
 

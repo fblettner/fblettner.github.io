@@ -194,10 +194,11 @@ The jobs as the Jobs page lists them, by category. A shipped schedule carries th
 
 The names are given in English and French; the Jobs page shows them in the reader's language. The menu entries that start a job carry the job's name.
 
-Two jobs are the framework's own, not part of the applications' `jobs.toml`: the framework adds them itself, under **Framework**.
+Four jobs are the framework's own, not part of the applications' `jobs.toml`: the framework adds them itself, under **Framework**.
 
 - *Databases snapshot* (`liberty-databases-snapshot`, category *Monitoring*, every night at 02:40, **on**), on every installation: once a day, it keeps the size, tables, rows, dead rows and connections of each PostgreSQL database of the pools — the growth shown on [Databases](../monitoring/databases.md). Reading only; 400 days kept.
 - *Licence usage report* (`liberty-usage-report`, every night at 04:17, **on**), on a licensed installation — see [Usage report](../framework/build/secure/license-key.md#usage-report).
+- *Add an application* (`liberty-app-add`) and *Remove an application* (`liberty-app-remove`), category *Installation and maintenance*, without a schedule: an application of the last delivery added to the installation, its install jobs run; an application taken out of the configuration, its data kept. A superuser's only — no role gives them —, started from **Liberty Next → Overview** — see [Add or remove an application](../installation/deploy-prebuilt-apps.md#add-remove).
 
 ### Withdrawn jobs \{#withdrawn\}
 
@@ -710,7 +711,7 @@ Both ask for the JD Edwards source (`apps_id`, a list of the Nomasx-1 applicatio
 
 ### The sales demo jobs \{#nomademo\}
 
-The `nomademo-*` jobs (create the tables, load the items, companies and sales files, refresh the periods, load the sample files, create the demo accounts, the monthly digest) serve the demo application — see [The sales demo](../framework/demo-app.md#loads).
+The `nomademo-*` jobs (create the tables, load the items, companies and sales files, refresh the periods, load the sample files, create the demo accounts, the monthly digest) serve the demo application — see [The sales demo](../framework/demo-app.md#loads). The demo is optional: a new installation does not get it, and its jobs come with it once it is added from **Liberty Next → Overview** — see [Add or remove an application](../installation/deploy-prebuilt-apps.md#add-remove).
 
 ---
 

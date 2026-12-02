@@ -91,6 +91,8 @@ const config: Config = {
         {type: 'docSidebar', sidebarId: 'nomaflowSidebar', position: 'left', label: 'Nomaflow'},
         {type: 'docSidebar', sidebarId: 'nomasx1Sidebar', position: 'left', label: 'Nomasx-1'},
         {type: 'docSidebar', sidebarId: 'nomajdeSidebar', position: 'left', label: 'Nomajde'},
+        {type: 'docSidebar', sidebarId: 'nomahubSidebar', position: 'left', label: 'NomaHub'},
+        {type: 'docSidebar', sidebarId: 'nomafileSidebar', position: 'left', label: 'Files'},
         {type: 'docSidebar', sidebarId: 'nomaublSidebar', position: 'left', label: 'NomaUBL'},
         {type: 'docSidebar', sidebarId: 'apiSidebar', position: 'left', label: 'API'},
         {href: 'https://nomana-it.fr/insights/', label: 'Blog', position: 'left'},

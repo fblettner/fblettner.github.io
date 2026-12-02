@@ -1,7 +1,7 @@
 ---
 title: Colonnes
-description: "Les colonnes d'un écran Liberty Next, dans le Concepteur d'écran (Grille → Colonnes) — définir une fois le libellé, le format, l'élément du dictionnaire, la nature du champ, la valeur par défaut et le filtrage de chaque colonne ; une liste lue dans une table créée d'un seul geste ; la grille et la fiche les utilisent toutes deux."
-keywords: [Liberty Framework, colonnes, élément du dictionnaire, nature du champ, format, lookup, liste depuis une table, filtre, masqué, clé, valeur par défaut]
+description: "Les colonnes d'un écran Liberty Next, dans le Concepteur d'écran (Grille → Colonnes) — définir une fois le libellé, le format, l'élément du dictionnaire, la nature du champ, la valeur par défaut et le filtrage de chaque colonne ; une liste lue dans une table créée d'un seul geste ; plusieurs codes, étiquettes et couleurs ; ce qui se place au-dessus de la liste — la période, les choix en haut, les groupes comptés, une liste à côté des lignes ; la grille et la fiche les utilisent toutes deux."
+keywords: [Liberty Framework, colonnes, élément du dictionnaire, nature du champ, format, lookup, liste depuis une table, filtre, opérateurs de filtre, période en haut, choix en haut, groupes comptés, plusieurs codes, aide, masqué, clé, valeur par défaut]
 ---
 
 # Colonnes
@@ -216,6 +216,11 @@ Le dictionnaire est le vocabulaire partagé de Liberty — une entrée définit 
 | **Alignment** | À gauche, à droite ou centré. Vide : selon le type de valeur (nombres à droite, texte à gauche). |
 | **Format** | La façon d'afficher la valeur — date, nombre, oui / non, devise… Remplace le format du dictionnaire. Vaut pour la cellule de grille comme pour le champ de la fiche. |
 | **Long Text**, **Name = value list** | Deux formats à connaître. *Long Text* se saisit dans une zone multiligne, dans la fiche comme dans le mode édition de la grille, et conserve ses retours à la ligne. *Name = value list* présente un texte de lignes `nom = valeur` sous forme de champs dans la fiche (ajout, retrait, **En texte** / **En champs**) ; avec **Parameters of the service in** — la colonne de l'écran qui désigne un point d'accès —, il devient le formulaire de ce point d'accès, un champ libellé par paramètre. |
+| **XML text**, **Code or log text** | Les formats `xml` et `code`, pour un texte long qui se lit comme du code — un document UBL, un journal. La fiche l'affiche dans l'éditeur de code, avec les numéros de ligne et, pour le XML, sa coloration ; en lecture seule, un XML est mis en forme à raison d'un élément par ligne. **Copier** et **Télécharger** se trouvent au-dessus — le fichier porte la clé de l'enregistrement et le nom de la colonne (`8001_RM_00001_ubl.xml`) ; c'est le texte stocké, et non sa mise en forme, qui est copié, téléchargé et enregistré. Le champ reste modifiable quand l'écran l'enregistre. |
+| **Help** | Une ligne courte affichée sous le champ dans la fiche : ce qu'il faut saisir, ce que la valeur change. Elle tient sur une ligne, tronquée : le texte entier apparaît au survol et se déplie d'un clic. Vide : l'aide de l'élément du dictionnaire. **Help translations** la donne dans les autres langues. |
+| **Said under it** | Une autre colonne de la ligne, affichée sous la valeur dans la grille, en plus petit et en gris — un libellé et son aide, un nom et son code. |
+| **Colour from** | Une colonne de la ligne qui donne sa couleur à la valeur (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) : la valeur s'affiche en étiquette de cette couleur — un état déjà évalué par la requête. Vide : texte simple, ou les couleurs de la liste de la colonne. |
+| **Several values as tags** | La valeur en contient plusieurs, séparées par des virgules (`global, crm`) : chacune s'affiche en étiquette. |
 | **On a phone** | La place de la colonne sur une carte, quand la grille devient une liste de cartes : `title` la met dans le titre de la carte, `show` lui donne toujours une ligne, `hide` ne l'affiche jamais. Vide : la grille décide. Voir [Téléphone et tablette](../../mobile.md#card-setting). |
 
 ### Nature du champ \{#kind\}
@@ -237,13 +242,16 @@ Le dictionnaire est le vocabulaire partagé de Liberty — une entrée définit 
 
 Seul le champ utile à la nature choisie s'affiche, sous le nom de ce qu'il représente pour elle. L'effet de chaque nature sur les écritures est décrit dans [Dictionnaire → Natures de champ](../../dictionary.md#rules).
 
-Une liste lue dans une table ajoute trois réglages :
+Une liste — fixe ou lue dans une table — ajoute ces réglages :
 
 | Champ | Notes |
 |---|---|
 | **Code only** | Affiche le code seul dans la grille, sans sa description. |
-| **Values given to the list** | Des valeurs de l'enregistrement qui restreignent la requête de la liste — par exemple l'application de la ligne, pour ne proposer que les rôles de cette application. Voir [Liaison des paramètres](../queries/parameter-binding.md). |
+| **Shown as** | La liste en **une seule** colonne de grille au lieu de deux (la colonne du code et celle du libellé), comme l'explorateur de données présente un champ codé : *both* — le code et son libellé ensemble (`RI · Facture`) —, *label* ou *code*. Vide : les deux colonnes. Le filtrage, le tri et l'export portent sur le texte affiché ; la saisie choisit toujours un code. |
+| **Values given to the list** | Des valeurs de l'enregistrement qui restreignent la requête de la liste — par exemple l'application de la ligne, pour ne proposer que les rôles de cette application. Une valeur peut venir d'une colonne absente de la fiche (la clé masquée de l'enregistrement) : elle est lue dans l'enregistrement, les valeurs saisies dans la fiche prenant le dessus. Voir [Liaison des paramètres](../queries/parameter-binding.md). |
 | **Fills other fields** | Au choix d'une ligne, recopie des colonnes de cette ligne dans d'autres champs de l'enregistrement. |
+
+Une valeur de la liste peut porter une couleur, définie dans le dictionnaire (**Colour** sur une valeur d'énumération, **Colour column** sur une liste lue dans une table) : la colonne de libellé de la grille et la fiche en lecture seule l'affichent alors en étiquette de couleur — voir [Dictionnaire → Énumérations](../../dictionary.md#enums).
 
 **Another kind when** donne au champ une autre nature — une autre liste, une autre énumération, une case oui / non — tant qu'une autre colonne a une valeur donnée. Voir [Conditions de formulaire](../../form-conditions.md).
 
@@ -261,6 +269,24 @@ Quand la liste n'existe pas encore, **Nouvelle liste depuis une table…**, sous
 | **SQL généré — modifiable** | La requête, telle qu'elle sera enregistrée. |
 
 **Enregistrer** ajoute la requête aux requêtes de liste de l'application et la liste à son dictionnaire — deux objets nouveaux, rien d'existant n'est modifié —, recharge la configuration et sélectionne la nouvelle liste dans la colonne.
+
+### Une colonne qui contient plusieurs codes \{#multiple\}
+
+Une colonne de liste peut contenir plusieurs codes dans une même valeur (`errorTech,terminal`) — les statuts visés par une règle, les pages ouvertes à un rôle. Réglages de l'onglet Rules :
+
+| Champ | Notes |
+|---|---|
+| **Several codes** | La grille affiche une étiquette par code, avec son libellé et sa couleur ; la fiche propose une liste où en cocher plusieurs. La valeur est réécrite avec les codes dans l'ordre où ils ont été cochés. |
+| **Separator** | Le séparateur des codes dans la valeur — une virgule par défaut. |
+| **As cards to tick** | Dans la fiche, les choix en cartes plutôt qu'en liste : une carte par choix avec sa case, « n sur m cochés » et **Tous** / **Aucun** par groupe — à la manière d'un éditeur d'accès qui attribue des pages. |
+| **Cards grouped by** | Une colonne des lignes de la liste dont les valeurs donnent le titre des groupes de cartes (le menu d'une page, la vue d'une action). |
+| **Card hint** | Une colonne des lignes de la liste affichée sous le libellé de chaque carte — ce qu'apporte le choix. |
+
+**Separator** et **As cards to tick** apparaissent une fois **Several codes** coché ; **Cards grouped by** et **Card hint** une fois **As cards to tick** coché.
+
+### Des noms à insérer dans un texte \{#insert-names\}
+
+**Names to insert** (onglet Rules) sert à un texte rédigé maintenant et complété plus tard — un message qui contient `{doc}` et `{status}`. Le réglage désigne une liste du dictionnaire : un sélecteur *Insérer un nom…* s'affiche sous le champ, et le nom choisi est inséré entre accolades à la position du curseur.
 
 ### Saisie
 
@@ -293,7 +319,7 @@ Une clé n'est pas verrouillée d'office à la modification : cocher **Read only
 
 | Champ | Notes |
 |---|---|
-| **Filter** | La colonne apparaît dans les filtres au-dessus de la grille. L'utilisateur choisit une valeur pour restreindre la grille ; sur une colonne à liste fixe de valeurs, plusieurs valeurs à la fois, et un code saisi hors de la liste est accepté. Une liste lue dans une table garde un choix unique. Une colonne de date (format `date`, `datetime`, `timestamp`, ou type date dans la base) se filtre par une [période](#period). |
+| **Filter** | Si le lecteur filtre sur cette colonne, et où — trois choix côte à côte : *No filter* ; *In the filters*, un champ du panneau **Filtres avancés**, ouvert à la demande ; *At the top*, sur la ligne au-dessus de la liste, toujours visible — pour les quelques choix que le lecteur fait en premier (voir [Les choix en haut](#choices-at-the-top)). Chaque champ a son [opérateur](#operators). Une colonne de date (format `date`, `datetime`, `timestamp`, ou type date dans la base) se filtre par une [période](#period) ; placée en haut, elle rejoint la [période en haut](#period-at-the-top) de l'écran. |
 | **Period shown at first** | Sur une colonne de date avec **Filter**, la période proposée à l'ouverture de l'écran : aujourd'hui, hier, 7 ou 30 derniers jours, ce mois-ci ou le mois dernier, ce trimestre, cette année ou l'année dernière, 12 derniers mois. Vide ou *all* : aucune période, toutes les lignes. Le premier chargement automatique de l'écran l'applique déjà. |
 | **Narrowed by** | Filtre en cascade — restreint les choix de cette colonne selon la valeur d'un autre filtre : **Filter** (l'autre filtre) et **Matched on** (la colonne de cette liste comparée à la valeur de ce filtre). |
 | **Shown only when** | Dans la grille, masque la colonne quand un filtre prend une valeur hors de la condition ; dans la fiche, n'affiche le champ que tant que les valeurs du formulaire remplissent la condition. |
@@ -313,7 +339,7 @@ Pour une colonne `STATUS` sur un écran clients, les réglages sont habituelleme
 | **List of values** | `STATUS_CODES` (une énumération du dictionnaire) |
 | **Default value** | `OPEN` |
 | **Required** | ✓ |
-| **Filter** | ✓ |
+| **Filter** | *In the filters* |
 
 La fiche présente alors une liste déroulante (alimentée par l'énumération `STATUS_CODES`), les nouveaux enregistrements partent de `OPEN`, une valeur est exigée et la grille gagne un filtre.
 
@@ -337,13 +363,28 @@ La liste des colonnes est donc majoritairement **vide** pour les installations b
 
 ## Filtrage et filtres en cascade
 
-Quand une colonne a **Filter** coché, une puce pour celle-ci apparaît dans le panneau de filtres de la grille. L'utilisateur choisit une valeur, la grille réexécute la requête de lecture avec cette valeur liée au paramètre `:placeholder` correspondant. La requête est responsable d'accepter la liaison.
+Une colonne dont le **Filter** vaut *In the filters* reçoit un champ dans le panneau **Filtres avancés** de la grille ; *At the top* la place sur la ligne au-dessus de la liste (voir [Au-dessus de la liste](#above-the-list)). L'utilisateur choisit une valeur et un opérateur, transmis ensemble à l'exécution : le serveur les applique aux lignes de la requête de lecture, qui n'a besoin d'aucun paramètre pour eux.
+
+### Opérateurs \{#operators\}
+
+Chaque champ de filtre commence par son opérateur — un petit bouton devant la valeur, qui ouvre la liste des opérateurs :
+
+| Le champ | Opérateurs |
+|---|---|
+| Un texte | *contient*, *égal à*, *différent de*, *commence par*, *finit par*, *est vide*, *n'est pas vide*. |
+| Une liste de valeurs (fixe ou lue dans une table) | *inclure*, *exclure*, *est vide*, *n'est pas vide*. |
+
+*Est vide* et *n'est pas vide* se passent de valeur : ils testent seulement la présence d'une valeur dans la colonne. Un texte fait d'espaces compte comme vide, une date JD Edwards à 0 aussi. *Différent de* et *exclure* conservent les lignes sans aucune valeur.
+
+Sur un écran qui lit un point d'accès, un *égal à* accepte plusieurs valeurs séparées par des virgules (`a,b`) : une ligne est retenue si elle porte l'une d'elles — c'est ce qu'envoie un [groupe compté](#counted-groups). Sur une colonne à plusieurs valeurs (**Several values as tags**, **Several codes**), chacune de ses valeurs est comparée.
 
 ### Une période sur une colonne de date \{#period\}
 
 Sur une colonne de date, le panneau de filtres présente une période et non une date unique : le même sélecteur que sur les tableaux de bord, avec ses préréglages (*Aujourd'hui*, *Hier*, *7 derniers jours*, *30 derniers jours*, *Ce mois-ci*, *Mois dernier*, *Ce trimestre*, *Cette année*, *Année dernière*, *12 derniers mois*, *Toutes les dates*) et un calendrier sur deux mois pour une période libre. L'exécution transmet les deux bornes sous la forme `<COL>_from` et `<COL>_to`, et le serveur borne lui-même la colonne : la requête de lecture n'a besoin d'aucun paramètre pour elles. Une période qui se termine sur un jour conserve toutes les lignes de ce jour, quelle que soit leur heure.
 
-Un lien ou une navigation qui transmet une date à une colonne de date ouvre l'écran sur ce seul jour.
+Un lien ou une navigation qui transmet une date à une colonne de date ouvre l'écran sur ce seul jour ; un lien peut aussi donner une période entière — voir [Liens qui ouvrent l'écran](#links).
+
+### Filtres en cascade
 
 Les **filtres en cascade** restreignent les options d'un filtre selon un autre. Le cas classique : une liste déroulante *Rôle* qui n'affiche que les rôles pour l'*Application* actuellement sélectionnée :
 
@@ -351,11 +392,209 @@ Les **filtres en cascade** restreignent les options d'un filtre selon un autre. 
 |---|---|
 | **Kind of field** | *A list read from a table* |
 | **List from a table** | `get_roles` |
-| **Filter** | ✓ |
+| **Filter** | *In the filters* |
 | **Narrowed by → Filter** | `APPS_ID` (le filtre parent) |
 | **Narrowed by → Matched on** | `APP_ID` (la colonne de la requête de la liste comparée à la valeur du filtre parent) |
 
 Quand l'utilisateur choisit une application, la recherche de rôles se réexécute avec l'identifiant d'application lié — l'utilisateur ne voit que les rôles de cette application.
+
+---
+
+## Au-dessus de la liste \{#above-the-list\}
+
+Un écran peut placer au-dessus de sa liste ce que le lecteur choisit en premier, à l'écart des **Filtres avancés** : une période, quelques choix, des pastilles qui comptent les lignes par groupe et une liste de valeurs à côté des lignes. Tout se règle dans l'onglet **Grille → Vues** du Concepteur d'écran, sauf le *At the top* propre à une colonne.
+
+<svg viewBox="0 0 1320 434" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="cabv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="cabv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="cabv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="cabv-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="880" height="394" rx="14" fill="url(#cabv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Factures</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Les factures de la société, émises et reçues, avec leur statut.</text>
+  <rect x="240" y="80" width="236" height="26" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="252" y="97" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="268" y="97" fill="#e2e8f0" fontSize="10" fontFamily="system-ui, sans-serif">3 nov. – 2 déc. 2026</text>
+  <text x="388" y="97" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Modifiée ▾</text>
+  <rect x="490" y="81" width="155" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="512.5" y="96.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Tous</text>
+  <rect x="536" y="82" width="53" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="562.5" y="96.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Émises</text>
+  <line x1="590" y1="86" x2="590" y2="100" stroke="#334155" strokeWidth="1"/>
+  <text x="617.5" y="96.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Reçues</text>
+  <rect x="657" y="82" width="130" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="667" y="96.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Société ▾</text>
+  <rect x="801" y="88" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M803.5,93.5 L805.8,95.8 L809.8,91" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="818" y="97" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Non soldées seulement</text>
+  <rect x="240" y="118" width="119" height="24" rx="6" fill="rgba(255,69,58,0.14)" stroke="#f87171" strokeWidth="1"/>
+  <circle cx="251" cy="130" r="3.5" fill="#f87171"/>
+  <text x="260" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">À corriger</text>
+  <text x="331" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">26</text>
+  <line x1="337" y1="122" x2="337" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M344.5,128 L348,132 L351.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <rect x="367" y="118" width="151" height="24" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
+  <circle cx="378" cy="130" r="3.5" fill="#fb923c"/>
+  <text x="387" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Décision attendue</text>
+  <text x="490" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">4</text>
+  <line x1="496" y1="122" x2="496" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M503.5,128 L507,132 L510.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <rect x="526" y="118" width="135" height="24" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
+  <circle cx="537" cy="130" r="3.5" fill="#4a9eff"/>
+  <text x="546" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">En traitement</text>
+  <text x="633" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">46</text>
+  <line x1="639" y1="122" x2="639" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M646.5,128 L650,132 L653.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <rect x="669" y="118" width="114" height="24" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
+  <circle cx="680" cy="130" r="3.5" fill="#4ade80"/>
+  <text x="689" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Terminées</text>
+  <text x="755" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">96</text>
+  <line x1="761" y1="122" x2="761" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M768.5,128 L772,132 L775.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <text x="797" y="133.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Tout afficher</text>
+  <rect x="240" y="152" width="840" height="26" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="169" fill="#cbd5e1" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">›  Filtres avancés (1)</text>
+  <rect x="240" y="192" width="190" height="204" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="248" y="200" width="174" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="258" y="215" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Tous</text>
+  <text x="414" y="215" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">168</text>
+  <text x="254" y="240" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VENTES</text>
+  <text x="254" y="258" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Magasins</text>
+  <text x="414" y="258" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">74 · 3 écarts</text>
+  <text x="254" y="280" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Centrale</text>
+  <text x="414" y="280" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">52</text>
+  <text x="254" y="302" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Export</text>
+  <text x="414" y="302" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">18</text>
+  <text x="254" y="330" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ACHATS</text>
+  <text x="254" y="348" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Fournisseurs</text>
+  <text x="414" y="348" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">20</text>
+  <text x="254" y="370" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Services</text>
+  <text x="414" y="370" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">4</text>
+  <rect x="442" y="192" width="638" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DOC</text>
+  <text x="522" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
+  <text x="652" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CLIENT</text>
+  <text x="822" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUT</text>
+  <text x="942" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MODIFIÉE</text>
+  <rect x="442" y="224" width="638" height="30" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8001</text>
+  <text x="522" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Facture</text>
+  <text x="652" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="822" y="231.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="242.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">À corriger</text>
+  <text x="942" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Aujourd'hui</text>
+  <rect x="442" y="258" width="638" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8002</text>
+  <text x="522" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RM · Avoir</text>
+  <text x="652" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <rect x="822" y="265.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="276.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">À corriger</text>
+  <text x="942" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Hier</text>
+  <rect x="442" y="292" width="638" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8005</text>
+  <text x="522" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Facture</text>
+  <text x="652" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="822" y="299.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="310.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">À corriger</text>
+  <text x="942" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">28/11/2026</text>
+  <rect x="442" y="326" width="638" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8011</text>
+  <text x="522" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Facture</text>
+  <text x="652" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <rect x="822" y="333.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="344.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">À corriger</text>
+  <text x="942" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">27/11/2026</text>
+  <text x="652" y="250" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="652" y="284" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="452" y="374" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">4 lignes · 38 ms</text>
+  <rect x="20" y="70" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="85" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Période en haut</text>
+  <text x="30" y="98" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un sélecteur, sa date au choix</text>
+  <line x1="200" y1="87.0" x2="240" y2="93" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="20" y="122" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="137" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Groupes comptés</text>
+  <text x="30" y="150" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un clic filtre, la flèche coche</text>
+  <line x1="200" y1="139.0" x2="240" y2="130" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="20" y="180" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="195" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Filtres avancés</text>
+  <text x="30" y="208" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les colonnes In the filters</text>
+  <line x1="200" y1="197.0" x2="240" y2="165" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="20" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Liste à côté des lignes</text>
+  <text x="30" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une valeur par ligne, son nombre</text>
+  <line x1="200" y1="297.0" x2="240" y2="300" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Liste fixe en haut</text>
+  <text x="1130" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sept valeurs au plus : segments</text>
+  <line x1="1120" y1="57.0" x2="600" y2="82" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Choix en haut</text>
+  <text x="1130" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une liste, une case oui / non</text>
+  <line x1="1120" y1="113.0" x2="870" y2="104" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="240" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Shown as : both</text>
+  <text x="1130" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le code et son libellé, une colonne</text>
+  <line x1="1120" y1="257.0" x2="562" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Said under it</text>
+  <text x="1130" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une autre colonne, en plus petit</text>
+  <line x1="1120" y1="317.0" x2="692" y2="258" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Couleur de la valeur</text>
+  <text x="1130" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">de la liste ou d'une colonne</text>
+  <line x1="1120" y1="377.0" x2="882" y2="276" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+</svg>
+
+### La période en haut \{#period-at-the-top\}
+
+**Period at the top** désigne les colonnes de date auxquelles s'applique la période de l'écran. Un seul sélecteur de période — préréglages et calendrier — s'affiche alors au-dessus des filtres, au lieu d'une période par colonne dans le panneau ; avec plusieurs colonnes, il propose aussi la date sur laquelle porte la période (la date du document, celle de la dernière modification…), la première colonne citée étant retenue par défaut. Chaque colonne citée doit être une colonne de date dotée d'un filtre ; elle quitte le panneau de filtres, et la période d'ouverture est son propre **Period shown at first**. Une colonne de date dont le **Filter** vaut *At the top* rejoint ce même sélecteur.
+
+Sur un écran qui se charge à l'ouverture (**Load on opening**), choisir une période ou la date sur laquelle elle porte relit aussitôt la liste, sans clic sur **Exécuter**.
+
+### Les choix en haut \{#choices-at-the-top\}
+
+**Choices at the top** désigne ce qui prend place sur la ligne de la période, dans cet ordre : des paramètres de la requête de lecture ou du point d'accès (un sens, un choix oui / non) et des colonnes de filtre. Les colonnes dont le **Filter** vaut *At the top* viennent ensuite.
+
+| Élément affiché | Présentation |
+|---|---|
+| Un paramètre qui porte le nom d'un élément du dictionnaire | Ce que dit l'élément, dans la langue du lecteur : son libellé, avec une case oui / non pour *A yes / no box*, une liste déroulante de ses valeurs pour *A fixed list of values*, une liste avec recherche de ses valeurs et de leurs libellés pour *A list read from a table*. |
+| Un autre paramètre | Son champ de saisie habituel. |
+| Une colonne de filtre à liste fixe de sept valeurs au plus | Une rangée de segments — *Tous*, puis chaque valeur par son libellé : un clic filtre sur elle. |
+| Toute autre colonne de filtre | Son champ de filtre, avec son opérateur. |
+
+Sur un écran qui se charge à l'ouverture, un choix fait à cet endroit relit aussitôt la liste.
+
+### Les groupes comptés \{#counted-groups\}
+
+**Counted groups** présente les valeurs d'une colonne de filtre réunies en quelques groupes, chacun sous forme de pastille avec son nombre — des statuts en *À corriger 26 · En traitement 46 · Terminées 96*. Un clic sur une pastille filtre la liste sur les valeurs du groupe ; sa flèche les déplie, chacune avec son nombre et une case à cocher, et **Tout afficher** annule le choix. Les valeurs cochées sont transmises ensemble à la colonne de filtre, séparées par des virgules.
+
+| Champ | Notes |
+|---|---|
+| **Column filtered** | La colonne de filtre qui reçoit les valeurs cochées. Elle quitte le panneau de filtres. |
+| **Groups and counts** | Une requête de lecture — ou un point d'accès qui renvoie des lignes — qui donne une ligne par valeur, dans l'ordre des pastilles : `GROUP` (l'identifiant du groupe), `GROUP_LABEL`, `TONE` (la couleur de la pastille : `neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`), `VALUE`, `LABEL`, `COUNT`. |
+| **Application of the query** | L'application qui porte cette requête ; vide pour celle de l'écran. |
+
+Les nombres sont lus avec la période, les choix et les filtres de l'écran, la colonne filtrée exceptée : chaque nombre indique combien de lignes une coche ferait apparaître. Sur un écran qui lit un point d'accès, une période que le point d'accès reçoit en paramètres est appliquée par son serveur.
+
+### Une liste à côté des lignes \{#side\}
+
+**List beside the rows** affiche, à gauche de la liste, les valeurs d'une colonne de filtre réparties en groupes, chaque valeur sur une ligne avec son libellé, son nombre et une courte note (*74 · 3 écarts*) : un clic affiche les lignes qui portent cette valeur, **Tous** les affiche toutes — pour consulter une référence par thème. Ses champs sont ceux des groupes comptés ; sa requête renvoie les mêmes colonnes, sans `TONE`, plus `NOTE`, affichée à côté du nombre. Sur une colonne à plusieurs valeurs (**Several values as tags**), une ligne est comptée sous chacune d'elles.
+
+### Liens qui ouvrent l'écran \{#links\}
+
+Un lien qui ouvre un écran (`/screen/<app>/<screen>?…`) peut lui transmettre des valeurs :
+
+| Dans le lien | Effet |
+|---|---|
+| Une colonne de filtre, `STATUS=ERROR` | Le filtre, positionné sur cette valeur. Une date sur une colonne de date ouvre ce seul jour. |
+| `<COLONNE>_from` / `<COLONNE>_to` | Une période sur cette colonne de date (une seule des deux bornes suffit). |
+| `<COLONNE>_month=2026-04` | Le mois entier — ce que transmet la barre d'un graphique par mois. |
+| Un paramètre de la lecture | Ce paramètre, renseigné. |
+
+Sur un écran doté d'une période en haut, la période du lien remplace celle du lecteur, et un lien sans période affiche toutes les dates. Un lien qui transmet des valeurs exécute l'écran aussitôt, même s'il attend d'ordinaire **Exécuter** (sans **Load on opening**) ; ouvert sans valeurs, un tel écran attend toujours.
 
 ---
 
@@ -379,7 +618,9 @@ Pour réorganiser :
 |---|---|---|
 | **Dictionary item** `USR_ID` sans entrée de dictionnaire `USR_ID`. | Le libellé et le format reprennent tels quels le nom de la colonne. | Ajouter l'entrée de dictionnaire, ou renseigner **Label** et **Format** sur la colonne. |
 | *A list read from a table* avec **List from a table** vide. | La liste déroulante est vide. | Choisir une liste, ou en créer une avec **Nouvelle liste depuis une table…**. |
-| **Narrowed by** renseigné sans **Filter** coché. | La cascade ne fait rien — le filtre source ne se déclenche jamais. | Cocher **Filter** ET renseigner **Narrowed by**. |
+| **Narrowed by** renseigné avec **Filter** à *No filter*. | La cascade ne fait rien — le filtre source ne se déclenche jamais. | Passer **Filter** à *In the filters* ou *At the top* ET renseigner **Narrowed by**. |
+| **Counted groups** ou **List beside the rows** sur une colonne dont le **Filter** vaut *No filter*. | Ni pastilles, ni liste à côté des lignes. | Donner un filtre à la colonne : les groupes transmettent leurs valeurs à une colonne de filtre. |
+| **Period at the top** cite une colonne qui n'est pas une colonne de date dotée d'un filtre. | Aucun sélecteur de période au-dessus de la liste. | Citer des colonnes de date dont le **Filter** est renseigné. |
 | **Required** sur une colonne que la requête de lecture ne retourne pas. | Le dialogue enregistre NULL ; si la base a une contrainte NOT NULL, l'écriture échoue. | Ajouter la colonne à la requête de lecture, ou décocher **Required**. |
 | **Key** sur une colonne non unique. | L'import Excel traite les valeurs en double comme des mises à jour de la même ligne. | Vérifier que les colonnes clés identifient véritablement une ligne de façon unique. |
 | **Format** *currency* alors que la valeur est en centimes (entier). | La grille affiche `1,234.00` pour `123456`. | Le format attend la valeur dans l'unité à afficher — diviser par 100 dans la requête, ou utiliser une étape Python avant l'affichage. |

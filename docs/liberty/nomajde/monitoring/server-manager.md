@@ -302,6 +302,8 @@ The screens use the `jde_server_manager` connector, the one the [health check](.
 
 At installation the pool can be filled from the server's environment instead: `JDE_SM_URL` (the address with its account) and `JDE_SM_VERIFY_SSL` (`true` by default). See [Pools](../../framework/connectors.md#pools).
 
+The Server Manager of each JD Edwards environment can also be set together with its database and its AIS server, in one form: [NomaHub → JD Edwards](../../nomahub/application-environments.md#jdedwards).
+
 ---
 
 ## The catalogue of Server Manager services \{#catalogue\}

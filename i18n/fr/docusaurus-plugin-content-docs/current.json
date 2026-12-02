@@ -608,7 +608,7 @@
     "description": "The label for category 'Build' in sidebar 'libertySidebar'"
   },
   "sidebar.libertySidebar.category.Build.link.generated-index.description": {
-    "message": "Liberty Next → Construire : le Studio — la carte d'une application, modifiée sur place —, les interfaces et l'Assistant de création d'écran.",
+    "message": "Liberty Next → Construire : le Studio — la carte d'une application, modifiée sur place —, une nouvelle application, les interfaces et l'Assistant de création d'écran.",
     "description": "The generated-index page description for category 'Build' in sidebar 'libertySidebar'"
   },
   "sidebar.libertySidebar.category.Administer": {
@@ -698,5 +698,13 @@
   "sidebar.libertySidebar.category.Cutover plans": {
     "message": "Plans de bascule",
     "description": "The label for category 'Cutover plans' in sidebar 'libertySidebar'"
+  },
+  "sidebar.nomaublSidebar.category.NomaUBL in Liberty": {
+    "message": "NomaUBL dans Liberty",
+    "description": "The label for category NomaUBL in Liberty in sidebar nomaublSidebar"
+  },
+  "sidebar.libertySidebar.link.NomaUBL in Liberty": {
+    "message": "NomaUBL dans Liberty",
+    "description": "The label for link NomaUBL in Liberty in sidebar libertySidebar, linking to /nomaubl/liberty/overview"
   }
 }

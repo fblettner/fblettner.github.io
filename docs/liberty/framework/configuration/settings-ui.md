@@ -1,6 +1,6 @@
 ---
 title: The Liberty Next workspace
-description: "The Liberty Next workspace for superusers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, interfaces, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied."
+description: "The Liberty Next workspace for superusers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, new application, interfaces, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied."
 keywords: [Liberty Next, workspace, settings, Build, Administer, Operate, Deploy, Document, editors, connectors, screens, app settings, reload config, superuser]
 ---
 
@@ -143,7 +143,7 @@ The framework's own pages — the editors of the configuration, the administrati
 
 ## Opening it \{#open\}
 
-- In the **application picker** of the sidebar, **Liberty Next** comes after the applications.
+- In the **application picker** of the sidebar, **Liberty Next** comes after the applications, under the *Administration* heading when the applications are grouped — see [The app picker](../apps/overview.md#picker).
 - The button at the right of the top bar — *Liberty Next — the framework's pages* — opens it from any application; inside the workspace, the same button reads *Back to &lt;app&gt;* and returns to the last application used.
 
 Users who are not superusers see neither the entry nor the button.
@@ -158,6 +158,7 @@ The menu opens on **Overview** and then follows the order an application is buil
 |---|---|---|---|
 | — | **Overview** | The applications of the installation and the eight steps that build one. | [Overview and Studio](../studio.md#overview) |
 | **Build** | **Studio** | The map of an application — menu, screens, data, services — edited in place. | [Overview and Studio](../studio.md#studio) |
+| | **New application** | A whole application made in one page: its database, its tables, its screens, its menu. | [New application](../new-application.md) |
 | | **Interfaces** | A source read from one database, transformed, written to a table of another. | [Interfaces](../interfaces.md) |
 | | **Assistant** | Opens the Screen Assistant. | [Screen Assistant](../build/screen-assistant.md) |
 | **Data** | **Connectors** | Queries, tables, sequences and lookups of SQL connectors; endpoints of API connectors; connector settings. | [Connectors](../connectors.md), [Queries](../build/queries/overview.md), [API endpoints](../build/api-endpoints.md) |
@@ -183,6 +184,7 @@ The menu opens on **Overview** and then follows the order an application is buil
 | | **Package**, **Changes**, **History** | Packages, change packages, configuration history. | [Packages](../build/packages.md), [Change packages](../../nomaflow/change-packages.md), [Configuration history](./config-history.md) |
 | **Document** | **Developer reference**, **Documentation reports** | The reference of every setting; the generated reports. | [Developer reference](./developer-reference.md), [Documentation reports](./documentation-reports.md) |
 | | **Release notes** | The notes of the running version, one version at a time, with a search across every version. | — |
+| | **API reference (try it)**, **API reference (to read)** | The reference of the HTTP API, opened in a new tab: to try each route, or to read it. | [REST API](../../references/rest-api.md) |
 
 Each page has its own address — `/liberty/screens`, `/liberty/app`… —, so a page can be bookmarked or sent as a link.
 
@@ -193,6 +195,8 @@ The editors share the same frame: the list on the left with a line that says wha
 ### What the forms say \{#forms\}
 
 The forms of the editors name each setting in plain words — *Dictionary item*, *Kind of field*, *History table*, *Read only when changing* — with one short sentence of help under the field; **more**, at the end of that sentence, opens the longer explanation and its examples. A choice is said in words too, with its code beside it when it has one (*LOOKUP — A list read from a table*).
+
+In the forms laid out as a grid of fields, a long explanation takes one line, cut with an ellipsis: the whole text shows on hover, and a click unfolds it. A dropdown whose choice is long is cut inside its column rather than drawn over the next field.
 
 An editor names what it edits by its label, followed — smaller — by its application and its technical id: *Screen Designer · Orders* `demo · orders`. A new screen, dashboard or service is given a name (*Its name:*); its technical id is made from that name and shown while it is typed — *Customer orders* gives `customer_orders`, followed by `_2` when the id is already taken.
 

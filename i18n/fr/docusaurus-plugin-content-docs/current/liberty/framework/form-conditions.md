@@ -1,6 +1,6 @@
 ---
 title: Conditions de formulaire
-description: "Tous les réglages conditionnels d'une colonne d'écran — afficher, rendre obligatoire, verrouiller, imposer une valeur, changer de règle ou ne pas écrire selon la valeur d'un autre champ — et la règle editable_when qui verrouille des lignes entières. Une seule forme de condition : un champ et une valeur, combinés par ET."
+description: "Tous les réglages conditionnels d'une colonne d'écran — afficher, rendre obligatoire, verrouiller, imposer une valeur, changer de règle ou ne pas écrire selon la valeur d'un autre champ — la règle editable_when qui verrouille des lignes entières et les boutons d'un onglet de la fiche réservés à certains enregistrements. Une seule forme de condition : un champ et une valeur, combinés par ET."
 keywords: [Liberty Next, conditions de formulaire, visible_when, required_when, disabled_when, default_when, rules_when, write_when, editable_when, disable_on_add, disable_on_edit, écrans, dialogue]
 ---
 
@@ -130,6 +130,12 @@ editable_when = [{ field = "PERIOD_STATUS", value = ["OPEN", "VALIDATED"] }]
 ```
 
 Une ligne qui ne remplit pas la condition passe en lecture seule : cellules non modifiables dans la grille, dialogue en consultation, intitulé **Consulter** (*Consulter · Périodes*) au lieu de **Modifier**, sans **Enregistrer** ni **Supprimer**. Le serveur refuse lui aussi toute modification de cette ligne. L'ajout de lignes n'est pas concerné.
+
+---
+
+## Boutons d'un onglet de la fiche \{#tab-buttons\}
+
+Un bouton placé sur un onglet de la fiche (**Actions de l'onglet**) peut porter **Offered when**, avec la même forme de condition : le bouton n'apparaît que tant que les conditions sont remplies sur l'enregistrement, les valeurs saisies dans la fiche prenant le pas sur les valeurs enregistrées. Un bouton *Renvoyer* peut ainsi n'apparaître que sur une facture rejetée. Voir [Constructeur de dialogue → Actions par onglet](./build/screens/dialog-builder.md#tab-actions).
 
 ---
 

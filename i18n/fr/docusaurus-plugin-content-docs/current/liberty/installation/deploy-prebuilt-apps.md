@@ -82,6 +82,7 @@ Un nouveau wheel apporte de nouveaux écrans, entrées de menu, éléments du di
 | Marquée `override = true` (switch *Override* de l'onglet General de l'entité) | Toujours conservée. |
 | Créée sur le serveur | Toujours conservée. |
 | Retirée par l'éditeur | Supprimée seulement si elle n'a jamais été modifiée. |
+| Une application retirée ici, ou une application facultative jamais ajoutée | Laissée de côté, configuration et tâches comprises — voir [plus bas](#add-remove). |
 | Pools et chaque secret `ENC:` | Toujours repris de la configuration en place. |
 | Une valeur fixée sur le serveur là où le wheel livre une variable (`${JDE_AIS_VERIFY_SSL:-true}`) | Toujours la vôtre — une vérification TLS désactivée le reste. |
 | Le **Serveur** que désigne un connecteur API | Toujours le vôtre, comme les pools. |
@@ -105,6 +106,26 @@ Les entrées d'un menu livré sont fusionnées une à une, et leur ordre aussi :
 Le rapport affiché en fin d'exécution nomme les menus dont les entrées ont pris l'ordre du wheel — `⇅ <menu>: its entries take the shipment's order`.
 
 Les applications se mettent à jour en même temps que le framework avec `./liberty upgrade --apps <wheel>` — voir [Mise à jour et retour arrière](./upgrading.md#apps).
+
+---
+
+## Ajouter ou retirer une application \{#add-remove\}
+
+Le wheel livre toutes les applications, mais une installation n'est pas tenue de les avoir toutes.
+
+- Une application que la livraison déclare **facultative** n'est pas installée sur une nouvelle installation. La démo des ventes (`nomademo`) en fait partie : une installation ne la reçoit que si elle est ajoutée.
+- Une application peut être **retirée** d'une installation : sa configuration disparaît, ses données restent.
+
+Les deux opérations se font depuis **Liberty Next → Vue d'ensemble**, par un superutilisateur : **…** sur une carte → **Retirer l'application…**, et **Ajouter** dans la section *Non installées ici*, chacune après une fenêtre qui annonce ce qui arrive ou ce qui part — voir [Ajouter ou retirer une application](../framework/studio.md#add-remove). Le travail est assuré par deux tâches du framework, listées sous **Framework** sur la page Tâches de Nomaflow et exécutables par un superutilisateur seulement (aucun rôle ne les donne) :
+
+| Tâche | Rôle |
+|---|---|
+| *Ajouter une application* (`liberty-app-add`) | Reprend l'application de la dernière livraison — sans wheel —, écrit ce qui manque à la configuration (menu, écrans, modèles, dictionnaire, connecteur et pool, rôles, tâches ; chaque fichier d'abord gardé dans l'historique de la configuration), recharge, vérifie que sa base répond, puis exécute ses tâches d'installation l'une après l'autre. La base elle-même doit exister. |
+| *Retirer une application* (`liberty-app-remove`) | Sort son menu, ses écrans, ses modèles, son dictionnaire, ses connecteurs, les pools que rien d'autre n'utilise, ses rôles et ses tâches (chaque fichier d'abord gardé dans son historique), puis recharge. Ses données restent : le journal de l'exécution indique où, et cite les rôles d'utilisateurs qui la nomment encore. Refusée pour une application dont une autre se sert (le journal la cite). |
+
+Le choix est enregistré dans le dossier de configuration de l'installation, dans un fichier que les mises à jour ne touchent jamais : les mises à jour suivantes tiennent à jour une application ajoutée et laissent de côté une application retirée ici — configuration et tâches comprises. Une installation qui avait déjà une application facultative la garde, à jour, jusqu'à son retrait.
+
+Une application que la clé de licence ne couvre pas n'est pas proposée à l'ajout : elle resterait cachée — voir [Ce que couvre une clé](../framework/build/secure/license-key.md#coverage).
 
 ---
 

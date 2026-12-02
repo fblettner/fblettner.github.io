@@ -1,7 +1,7 @@
 ---
 title: Connectors
 description: "A connector is how Liberty Next reaches a data source: a SQL connector holds the named queries of a database pool, an API connector the named endpoints of a web API, its server an HTTP server pool. Pools — databases, HTTP servers, LDAP directories — are set up in Liberty Next → Administer → Pools; connectors in Liberty Next → Data → Connectors."
-keywords: [Liberty Next, connector, SQL, API, pool, HTTP server, LDAP directory, Active Directory, named query, endpoint, tables, queries, sequences, lookups, permissions, multi-pool, environments, optional schema names, Oracle thick]
+keywords: [Liberty Next, connector, SQL, API, pool, HTTP server, LDAP directory, Active Directory, named query, endpoint, tables, queries, sequences, lookups, permissions, multi-pool, environments, acting user, X-Acting-User, signing key, create database, optional schema names, Oracle thick]
 ---
 
 # Connectors
@@ -302,7 +302,7 @@ The list says what each pool reaches — `postgresql · host:5432 / database`, `
 
 #### A pool, stage by stage \{#pool-stages\}
 
-The picked pool is drawn as stage cards, each saying what it holds: **Database**, **Account**, **Schemas**, **Database links**, **Tuning** for a database — **Database** and **Account** only for an HTTP server or a directory, which run no SQL. Its buttons are **Test connection**, **Find usages**, **Rename**, **Reload from disk** and **Delete**.
+The picked pool is drawn as stage cards, each saying what it holds: **Database**, **Account**, **Schemas**, **Database links**, **Tuning** for a database — two stages only for an HTTP server, **Server** and **Account**, and for a directory, **Database** and **Account**: they run no SQL. The **Account** card says *password set* or *no password*; for an HTTP server without a user — a server that takes a token — *token set* or *no token or password*. Its buttons are **Test connection**, **Find usages**, **Rename**, **Reload from disk** and **Delete** — and, on a saved PostgreSQL pool, **Create its database…** (see [A pool's own database](#pool-database)).
 
 | Stage | Fields |
 |---|---|
@@ -357,10 +357,10 @@ A pool whose URL starts with `http://` or `https://` is the server an API connec
 
 | Stage | Field | Effect |
 |---|---|---|
-| Database | **Host**, **Port**, **Base path** | The address the endpoints' paths are added to. The scheme (`https` or `http`) is the **Driver** under *Advanced*. |
+| Server | **Host**, **Port**, **Base path** | The address the endpoints' paths are added to. The scheme (`https` or `http`) is the **Driver** under *Advanced*. |
 | Account | **Account** | The account the connector signs in with. Blank when the server takes a token: the **Password** field then holds the token. |
 | Account | **Password** | The account's password — or the token. Encrypted when saved; `${VARIABLE}` accepted. |
-| Account | **Signing key** | For a connector that makes each call as the signed-in user: the private key that signs the tokens — the PEM text, or the path of a PEM file on the server; an `ENC:` value is accepted. Whoever holds it can act as any user of that server: protect it like the master key. |
+| Account | **Signing key** | For a connector that makes each call as the signed-in user, or that names him in an [acting-user header](#api-acting-user): the key that signs the tokens — the PEM text, the path of a PEM file on the server, or the secret shared with the server. Encrypted when saved, like the password. Whoever holds it can act as any user of that server: protect it like the master key. |
 | Account | **Certificate** | Optional: the certificate of the signing key (the PEM text, or the path of the `.cer` / `.pem` file given to the server); its fingerprint is then written in the token's header. |
 | Account | **Verify SSL** | Checks the server's TLS certificate. Turn it off only for a test server with a self-signed certificate. |
 
@@ -443,7 +443,7 @@ The directory client is an optional part of the server: when it is missing, the 
 | Field | Effect |
 |---|---|
 | **Created through the pool** | The saved PostgreSQL pool whose server receives the database — `default` when there is one. Its account must be allowed to create roles and databases (`CREATEROLE` and `CREATEDB`), as the `default` pool of an installation made by `liberty-admin init-db` is. Without any PostgreSQL pool, the dialog says to add the server first. |
-| **Database (and pool) name** | The new database, and the name of the pool added for it: lower-case letters, digits and `_`, starting with a letter, 63 characters at most. A name already taken by a pool is refused. |
+| **Database (and pool) name** | The new database, and the name of the pool added for it: lower-case letters, digits and `_`, starting with a letter, 63 characters at most. A name already taken by a pool is refused, with the way to its database: *pick it and use “Create its database…”*. |
 | **Account (empty: the database name)** | The account that owns the database. Its tables go in `public`, as the applications' do. |
 | **Password** | Filled with a 20-character password drawn by the browser; it can be replaced. |
 | **Also a read-only account (reads every table, those created later too)** | Adds a second account, **Read-only account** — `<database>_read` when left empty — with its own **Password**. It may connect to the database and read every table of `public`, including the tables created later by the owner: for a reporting tool, or a person who must not change anything. It must be another account than the owner. |
@@ -451,6 +451,17 @@ The directory client is an optional part of the server: when it is missing, the 
 **Create** says what was done, step by step — *account crm: created*, *database crm: created, owned by crm*, *account crm_read: reads every table of crm, those created later too* — and adds the pool `crm` to the list, the owner account in its **Account** stage and the password in its encrypted field. **Save**, then **Test connection**, as for any pool.
 
 Nothing is dropped: an account that exists already gets the password given, and a database that exists is kept as it is. The database is then ready for an application's install, for [a table declared in the configuration](./table-structure.md), or for a [backup](../monitoring/databases.md#backup) restored with `pg_restore`.
+
+#### A pool's own database \{#pool-database\}
+
+A pool may exist before its database: written by an application's install, or by hand with the address of a database still to create. **Create its database…**, among the buttons of a saved PostgreSQL pool, creates on the server the database and the account its URL names, with the password the pool holds — *The database crm and its account crm, as the pool names them, with its password — created on the server of an admin pool (the same server). What exists is kept.*
+
+| Field | Effect |
+|---|---|
+| **Created through the pool** | Another saved PostgreSQL pool on the same server, whose account may create roles and databases — `default` when there is one. |
+| **Also a read-only account (reads every table, those created later too)** | As for a new database: a **Read-only account** (`<database>_read` when left empty) with its own **Password**. |
+
+**Create** lists what was done — *Database crm: done.* — and leaves the pool as it is. While the pool holds unsaved changes the button stays inactive — *Save the pool first: its saved settings are used*.
 
 ### Tables and queries beside their list \{#list-beside\}
 
@@ -528,12 +539,14 @@ One SQL connector can run on **several databases** — one per environment: prod
 
 #### The environment picked under the application list \{#pool-picker\}
 
-When the screens of the current application use a connector on several databases, a **Pool** list appears in the sidebar, under the application list:
+When the screens of the current application use a connector on several databases — or an API connector with one server per environment (see [One server per environment](#api-environments)) —, a **Pool** list appears in the sidebar, under the application list:
 
 - its first choice is the **main database, under its name** (`jde_prod`), listed once; the other databases follow, by name;
 - when the application's connectors on several databases do not share the same main database, the first choice reads *Default*: each connector then reads its own main database;
 - the choice is kept per application in the browser; picking the main database is the same as picking nothing;
 - it applies only to the connectors that have that database — the application's other connectors keep their main database rather than fail.
+
+Picking another environment draws the application's open tabs again — its screens, its dashboards and its own pages —, so that each reads from the environment picked instead of keeping what it loaded from the previous one. When one of those tabs holds unsaved changes, the switch asks first, as the language switch does.
 
 #### What follows the environment picked \{#pool-follows\}
 
@@ -671,10 +684,12 @@ An API connector calls a web API. Its server — address, account, secrets, TLS 
   <line x1="1120" y1="317.0" x2="1054" y2="314" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cna-arrow)"/>
 </svg>
 
+### The stages of the connector \{#api-stages\}
+
 | Stage | Content |
 |---|---|
 | **Connection** | Section *App*: **Show in switcher**, **Home**, **Home per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases. Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
-| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. |
+| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in — see [The signed-in user named to the server](#api-acting-user). |
 | **Environments** | One server per environment, for a connector used with several JDE environments — see [One server per environment](#api-environments). |
 | **Endpoints** | The named endpoints — see [API endpoints](./build/api-endpoints.md). |
 | **Webhooks** | Not available yet: external systems cannot push events into Liberty Next. |
@@ -816,6 +831,24 @@ With the method **Each user as himself (a signed token)**, the connector no long
 
 A call with nobody to name — and the fallback left on *Refuse the call* — is not sent: it fails with a message that says why (nobody signed in, or the account has no such attribute) and asks to see an administrator. The choice is made per connector: a connector left on another method keeps its service account.
 
+### The signed-in user named to the server \{#api-acting-user\}
+
+Some servers take a service account and are told, call by call, for whom they work — NomaUBL reads its user from `X-Acting-User`: his inbox, his rights. The *Acting user* section of the **Authentication** card sets that: the connector keeps signing in with its own account and method, and adds a header holding a short-lived signed token that names the user signed in to Liberty.
+
+| Field | Default | Effect |
+|---|---|---|
+| **Header** | blank | The header the server reads the user from (NomaUBL: `X-Acting-User`). Blank: never sent, and the other fields are hidden. |
+| **Signing key** | — | The secret shared with the server (`HS…`) or a private key in PEM (`RS…`). Encrypted when saved. When the connector names a [server pool](#pool-http), it is the pool's **Signing key** and is not shown here. |
+| **Signature** | `HS256` | `HS256`, `HS384`, `HS512`, `RS256`, `RS384` or `RS512` — as the server checks it. |
+| **User attribute** | blank | The user attribute holding his name on the server. Blank: his Liberty user name. |
+| **Name sent** | *As written* | Or *In upper case (JD Edwards)*. |
+| **Field that carries the user** | `sub` | The claim of the token that holds the name. |
+| **Valid for (seconds)** | `300` | From 30 to 3600. |
+
+The header goes only with the endpoints marked for it: in an endpoint's **The call** stage, **Name the signed-in user to the server (the connector's acting-user header)** — see [API endpoints](./build/api-endpoints.md#call). With nobody signed in — a job, a schedule — or no signing key set up yet, no header is sent and the connector's own account acts.
+
+When a user's name on that server differs from his Liberty user name, an administrator sets it in **Administer → Access → Users**, in the user's **Accounts on the applications** — one field per application whose connector names a **User attribute**, which the field fills; empty, his Liberty user name is sent. See [Users](./build/secure/users.md#accounts).
+
 ### One server per environment \{#api-environments\}
 
 When the screens run on a [multi-pool connector](#multi-pool) — several JD Edwards environments — each environment usually has its own AIS server. The **Environments** card gives the API connector one server per environment; the endpoints stay defined once.
@@ -839,6 +872,8 @@ pool = "jdedwards"                          # the environment of that server
 [connectors.ais_connection.targets.jdedwards_dev]
 server = "jde_ais_dev"                      # the HTTP server pool of this environment
 ```
+
+An application that reads an API alone — no SQL connector — offers the same choice: the connector's environments are its own pool and the pools of its other environments, and the **Pool** list under the application list offers them as it offers a SQL connector's databases. The calls follow the pick, through the `X-Liberty-Pool` header.
 
 To name the environment before a sensitive call, use `#POOL#` in a `confirm` message: `Reset the password of {INPUT.user} on #POOL#?`. An upgrade of the licensed apps keeps an install's `server`, `pool` and `targets`.
 

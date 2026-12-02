@@ -85,7 +85,7 @@ Downtime is the time the container takes to restart, usually well under a minute
 ./liberty upgrade --apps ./liberty_apps-7.0.58-py3-none-any.whl
 ```
 
-Framework and apps are upgraded in one run. To refresh the apps alone, without a new framework image: `./liberty apps <wheel>`.
+Framework and apps are upgraded in one run. To refresh the apps alone, without a new framework image: `./liberty apps <wheel>`. An application removed from the installation, or an optional one never added, is left out — see [Add or remove an application](./deploy-prebuilt-apps.md#add-remove).
 
 A wheel that needs a more recent Liberty Next than the one it is installed on is refused before anything is written. In `./liberty upgrade --apps`, the wheel is installed after the new framework image, and that image is the one compared — see [The Liberty Next version the apps need](./deploy-prebuilt-apps.md#framework-version). `--any-framework` (`./liberty upgrade --apps <wheel> --any-framework`, `liberty-ops upgrade --apps <wheel> --any-framework`) installs the wheel anyway.
 

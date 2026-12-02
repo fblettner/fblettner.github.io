@@ -28,7 +28,7 @@ A database (customers, products, contracts, tickets…) and a team that must rea
 
 **To configure**: the pool, the queries (the CRUD wizard writes them from a table), the screens and the menu. Most of the time goes into the SQL.
 
-**Start with**: [Tutorial — Build a CRM](./tutorial-crm/01-setup.md), or [CRUD over an existing table](./cookbook/crud-existing-table.md) for a single screen.
+**Start with**: [New application](./new-application.md) — the database, the tables (typed, from a spreadsheet or read from the database), a screen per table and the menu, made in one page —, the [Tutorial — Build a CRM](./tutorial-crm/01-setup.md), or [CRUD over an existing table](./cookbook/crud-existing-table.md) for a single screen.
 
 ---
 
@@ -129,6 +129,7 @@ Liberty Next fits when **most screens list and edit data from a database**, with
 |---|---|
 | Learn the framework on a full example | [Tutorial — Build a CRM](./tutorial-crm/01-setup.md) |
 | See every feature working on real-looking data | [The sales demo](./demo-app.md) |
+| Make a whole application in one page, from a database or a spreadsheet | [New application](./new-application.md) |
 | Build a first screen quickly | [First app walkthrough](./getting-started/first-app.md) |
 | Administer JD Edwards | [Nomajde](../nomajde/overview.md) |
 | Install the framework | [Installation](../installation/overview.md) |

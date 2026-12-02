@@ -99,15 +99,34 @@ Les services ont un espace de noms unique. Les tâches Nomaflow ne sont rattach�
 Le sélecteur se trouve en haut du menu latéral :
 
 - il liste les applications dont l'utilisateur voit le menu, et n'apparaît qu'à partir de deux applications ;
+- chaque application y figure sous le nom de son menu, dans la langue du lecteur, triée selon l'**Ordre** du menu (le plus petit d'abord ; vide : après les autres, par nom) et rangée sous le titre de son **Groupe** — *JD Edwards*, *Facturation électronique*, *Administration*… —, les groupes dans l'ordre de leur première application ; pour les superutilisateurs, **Liberty Next** vient en dernier, sous *Administration*. Le nom, l'ordre et le groupe se règlent sur le menu de l'application — voir [plus bas](#order) ;
+- sa liste s'ouvre sur toute la hauteur disponible de la fenêtre, pour voir toutes les applications d'un coup d'œil ; une zone de recherche la filtre ;
 - choisir une application bascule le menu latéral et les onglets de travail sur cette application — c'est un changement d'application, pas un filtre ;
 - le choix est conservé dans le navigateur ;
-- quand le connecteur de l'application s'appuie sur plusieurs bases, une liste **Pool** placée dessous choisit l'environnement — la base principale en tête, sous son nom. Les écrans, les pages de l'application, le Data Explorer et les rapports le suivent — voir [Un connecteur sur plusieurs bases](../connectors.md#multi-pool).
+- quand l'application travaille sur plusieurs environnements — un connecteur sur plusieurs bases, ou un connecteur API avec un serveur par environnement —, une liste **Pool** placée dessous choisit l'environnement — la base principale en tête, sous son nom. Les écrans, les tableaux de bord, les pages de l'application, le Data Explorer et les rapports le suivent ; en choisir un autre recharge les onglets ouverts de l'application, avec une confirmation préalable quand l'un d'eux contient des modifications non enregistrées. Voir [Un connecteur sur plusieurs bases](../connectors.md#multi-pool) et [Les environnements d'une application](../environments.md).
+
+### Son nom, sa place et son titre \{#order\}
+
+Dans **Liberty Next → Écrans → Menus**, l'application choisie, sans élément sélectionné dans son arborescence, présente ses propres réglages :
+
+| Champ | Description |
+|---|---|
+| **Nom de l'application** | Le nom affiché pour l'application dans le sélecteur. Vide : son identifiant. |
+| **Ordre** | La place de l'application dans la liste : le plus petit d'abord ; vide : après les autres, par nom. |
+| **Groupe** | Le titre sous lequel elle se range — *JD Edwards*, *Facturation électronique*. Les applications d'un même groupe sont présentées ensemble. |
+| **Dans les autres langues** | Le nom et le groupe dans chacune des autres langues. |
+
+Les applications livrées par l'éditeur arrivent avec les leurs : Nomasx-1 et Nomajde sous *JD Edwards*, NomaUBL sous *Facturation électronique*, Fichiers sous *Fichiers*, la démo des ventes sous *Démo*, NomaHub et Nomaflow sous *Administration*.
 
 Les réglages **show_in_switcher** (activé par défaut) et **home** du connecteur déterminent s'il est proposé dans le sélecteur et quelle entrée de menu s'ouvre en premier. Voir [Transformer un connecteur en application](../build/menus/make-connector-an-app.md).
 
 ---
 
 ## Créer une application \{#create\}
+
+**Liberty Next → Construire → [Nouvelle application](../new-application.md)** crée une application complète sur une seule page : son nom, sa base (créée au besoin), ses tables — saisies, reprises d'un tableur ou lues dans la base —, un écran par table et son menu.
+
+Pour la construire pièce par pièce, ou sur un connecteur existant :
 
 1. **Liberty Next → Données → Connecteurs** — créer le connecteur SQL et son pool, puis ses requêtes (l'assistant CRUD les écrit à partir d'une table).
 2. **Liberty Next → Écrans → Écrans** — construire les écrans sur ces requêtes.
@@ -132,6 +151,10 @@ L'[Assistant de création d'écran](../build/screen-assistant.md) enchaîne les 
 
 **Nomasx-1** et **Nomajde** sont livrées comme applications prêtes à l'emploi, avec leurs tâches Nomaflow. Leur installation et leur mise à jour sont décrites dans [Applications sous licence](../../installation/deploy-prebuilt-apps.md). Leurs écrans, menus et dictionnaire sont visibles et modifiables dans Liberty Next comme ceux de toute application ; un élément marqué **override** conserve les modifications locales au fil des mises à jour.
 
+Une application de la livraison peut être **facultative** — c'est le cas de la démo des ventes : une installation ne la reçoit que si elle la demande. **Liberty Next → Vue d'ensemble** ajoute ou retire une application de la livraison — voir [Ajouter ou retirer une application](../studio.md#add-remove). Une application retirée perd sa configuration mais garde ses données ; les mises à jour suivantes ne la ramènent pas.
+
+Une application qui travaille sur plusieurs environnements — production et recette JD Edwards, plusieurs serveurs NomaUBL — les voit montés depuis un seul formulaire : voir [Les environnements d'une application](../environments.md).
+
 ---
 
 ## Qui voit une application \{#access\}
@@ -142,6 +165,7 @@ Une application apparaît pour un utilisateur quand elle est affichée dans le s
 
 ## Pour aller plus loin
 
+- [Nouvelle application](../new-application.md) — une application créée à partir de rien, sur une seule page.
 - [Transformer un connecteur en application](../build/menus/make-connector-an-app.md) — les deux réglages qui placent un connecteur dans le sélecteur.
 - [Plugins](./plugins.md) — les fonctions Python appelées depuis les tâches et les actions d'écran.
 - [Internationalisation](./i18n.md) — les libellés par langue.

@@ -1,6 +1,6 @@
 ---
 title: Form conditions
-description: "Every conditional setting of a screen column — show, require, lock, force a default, change the rule or skip the write depending on another field's value — and the screen's row-level editable_when rule. One condition shape: a field and a value, ANDed."
+description: "Every conditional setting of a screen column — show, require, lock, force a default, change the rule or skip the write depending on another field's value — and the screen's row-level editable_when rule, and the buttons of a form tab offered on some records only. One condition shape: a field and a value, ANDed."
 keywords: [Liberty Next, form conditions, visible_when, required_when, disabled_when, default_when, rules_when, write_when, editable_when, disable_on_add, disable_on_edit, screens, dialog]
 ---
 
@@ -130,6 +130,12 @@ editable_when = [{ field = "PERIOD_STATUS", value = ["OPEN", "VALIDATED"] }]
 ```
 
 A row that does not match is read-only: plain cells in the grid, a view-only dialog titled **View** (*View · Periods*) instead of **Edit**, without **Save** or **Delete**. The server refuses a change to such a row as well. Adding rows is not affected.
+
+---
+
+## Buttons of a form tab \{#tab-buttons\}
+
+A button set on a tab of the record form (its **Tab actions**) may carry **Offered when**, with the same condition shape: the button is shown only while the conditions hold on the record, the values typed in the form taken over the stored ones. A *Resend* button can thus appear on a rejected invoice only. See [Dialog builder → Per-tab actions](./build/screens/dialog-builder.md#tab-actions).
 
 ---
 

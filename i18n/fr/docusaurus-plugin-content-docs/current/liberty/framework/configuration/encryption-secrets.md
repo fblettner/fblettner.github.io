@@ -16,9 +16,10 @@ Chaque champ secret est chiffré à l'enregistrement depuis les pages Liberty Ne
 
 | Où | Champ |
 |---|---|
-| Liberty Next → Administrer → Pools | Le mot de passe du pool. |
+| Liberty Next → Administrer → Pools | Le mot de passe du pool, et la clé de signature d'un serveur HTTP. |
 | Liberty Next → Données → Connecteurs (connecteurs API) | Identifiants, jetons, secrets client. |
 | Liberty Next → Administrer → App | La clé de licence, la clé de l'IA, le secret client OpenID Connect, le mot de passe SMTP. |
+| La page propre à une application qui règle des environnements ou installe une licence (NomaHub) | Les mots de passe et clés de signature des pools, la clé de licence — écrits par le même code que les pages ci-dessus : réservé aux superutilisateurs, la configuration d'abord conservée dans son historique. |
 
 Le champ est une saisie masquée — le mot de passe d'un pool avec un œil pour en afficher le contenu. Une nouvelle valeur est toujours écrite chiffrée ; sans clé maître, l'enregistrement est refusé.
 

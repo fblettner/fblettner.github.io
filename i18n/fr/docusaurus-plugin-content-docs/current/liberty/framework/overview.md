@@ -83,7 +83,7 @@ Autour de ces cinq concepts, les couches de support : le [dictionnaire](./dictio
 
 Chaque page de concept de ce site s'ouvre par **ce que c'est, pourquoi il existe, quand on en crée un, comment il s'imbrique avec les autres**. Une fois ces cinq pages lues, la surface du framework est pour l'essentiel cartographiée.
 
-Dans l'application elle-même, **Liberty Next → Vue d'ensemble** liste les applications de l'installation et les huit étapes de construction d'une application, et le **Studio** présente une application sous forme de carte — son menu, ses écrans, les données qu'ils utilisent et les services qu'ils appellent — où chaque élément se modifie sur place. Voir [Vue d'ensemble et Studio](./studio.md).
+Dans l'application elle-même, **Liberty Next → Vue d'ensemble** liste les applications de l'installation et les huit étapes de construction d'une application, et le **Studio** présente une application sous forme de carte — son menu, ses écrans, les données qu'ils utilisent et les services qu'ils appellent — où chaque élément se modifie sur place. Voir [Vue d'ensemble et Studio](./studio.md). **Liberty Next → Construire → Nouvelle application** crée une application complète — sa base, ses tables, ses écrans, son menu — sur une seule page : voir [Nouvelle application](./new-application.md).
 
 ---
 

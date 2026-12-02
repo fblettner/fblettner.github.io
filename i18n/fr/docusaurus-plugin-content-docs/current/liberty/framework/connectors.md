@@ -1,7 +1,7 @@
 ---
 title: Connecteurs
 description: "Un connecteur est le moyen par lequel Liberty Next atteint une source de données : un connecteur SQL porte les requêtes nommées d'un pool de base de données, un connecteur API les points d'accès nommés d'une API web, son serveur étant un pool de type serveur HTTP. Les pools — bases de données, serveurs HTTP, annuaires LDAP — se règlent dans Liberty Next → Administrer → Pools, les connecteurs dans Liberty Next → Données → Connecteurs."
-keywords: [Liberty Next, connecteur, SQL, API, pool, serveur HTTP, annuaire LDAP, Active Directory, requête nommée, point d'accès, endpoint, tables, requêtes, séquences, lookups, permissions, multi-pools, environnements, noms de schéma facultatifs, Oracle thick]
+keywords: [Liberty Next, connecteur, SQL, API, pool, serveur HTTP, annuaire LDAP, Active Directory, requête nommée, point d'accès, endpoint, tables, requêtes, séquences, lookups, permissions, multi-pools, environnements, utilisateur représenté, X-Acting-User, clé de signature, création de base, noms de schéma facultatifs, Oracle thick]
 ---
 
 # Connecteurs
@@ -302,7 +302,7 @@ La liste indique la cible de chaque pool — `postgresql · hôte:5432 / base`, 
 
 #### Un pool, étape par étape \{#pool-stages\}
 
-Le pool choisi est dessiné en cartes d'étape, chacune résumant son contenu : **Base de données**, **Compte**, **Schémas**, **Liens de base**, **Réglages fins** pour une base — seulement **Base de données** et **Compte** pour un serveur HTTP ou un annuaire, qui n'exécutent pas de SQL. Ses boutons sont **Tester la connexion**, **Rechercher les usages**, **Renommer**, **Recharger depuis le disque** et **Supprimer**.
+Le pool choisi est dessiné en cartes d'étape, chacune résumant son contenu : **Base de données**, **Compte**, **Schémas**, **Liens de base**, **Réglages fins** pour une base — deux étapes seulement pour un serveur HTTP, **Serveur** et **Compte**, et pour un annuaire, **Base de données** et **Compte** : ils n'exécutent pas de SQL. La carte **Compte** indique *mot de passe renseigné* ou *pas de mot de passe* ; pour un serveur HTTP sans utilisateur — un serveur qui prend un jeton —, *jeton renseigné* ou *ni jeton ni mot de passe*. Ses boutons sont **Tester la connexion**, **Rechercher les usages**, **Renommer**, **Recharger depuis le disque** et **Supprimer** — et, sur un pool PostgreSQL enregistré, **Créer sa base…** (voir [La base d'un pool](#pool-database)).
 
 | Étape | Champs |
 |---|---|
@@ -357,10 +357,10 @@ Un pool dont l'URL commence par `http://` ou `https://` est le serveur qu'appell
 
 | Étape | Champ | Effet |
 |---|---|---|
-| Base de données | **Hôte**, **Port**, **Chemin de base** | L'adresse à laquelle s'ajoutent les chemins des points d'accès. Le schéma (`https` ou `http`) est le **Pilote**, sous *Avancé*. |
+| Serveur | **Hôte**, **Port**, **Chemin de base** | L'adresse à laquelle s'ajoutent les chemins des points d'accès. Le schéma (`https` ou `http`) est le **Pilote**, sous *Avancé*. |
 | Compte | **Compte** | Le compte avec lequel le connecteur s'authentifie. Vide quand le serveur prend un jeton : le champ **Password** porte alors le jeton. |
 | Compte | **Password** | Le mot de passe du compte — ou le jeton. Chiffré à l'enregistrement ; `${VARIABLE}` accepté. |
-| Compte | **Signing key** | Pour un connecteur qui fait chaque appel au nom de l'utilisateur connecté : la clé privée qui signe les jetons — le texte PEM, ou le chemin d'un fichier PEM sur le serveur ; une valeur `ENC:` est acceptée. Qui la détient peut agir au nom de n'importe quel utilisateur de ce serveur : elle se protège comme la clé maître. |
+| Compte | **Signing key** | Pour un connecteur qui fait chaque appel au nom de l'utilisateur connecté, ou qui le nomme dans un [en-tête d'utilisateur représenté](#api-acting-user) : la clé qui signe les jetons — le texte PEM, le chemin d'un fichier PEM sur le serveur, ou le secret partagé avec le serveur. Chiffrée à l'enregistrement, comme le mot de passe. Qui la détient peut agir au nom de n'importe quel utilisateur de ce serveur : elle se protège comme la clé maître. |
 | Compte | **Certificate** | Facultatif : le certificat de la clé de signature (le texte PEM, ou le chemin du fichier `.cer` / `.pem` remis au serveur) ; son empreinte est alors écrite dans l'en-tête du jeton. |
 | Compte | **Verify SSL** | Contrôle le certificat TLS du serveur. À désactiver seulement pour un serveur de test au certificat auto-signé. |
 
@@ -443,7 +443,7 @@ Le client d'annuaire est une partie facultative du serveur : s'il manque, le tes
 | Champ | Effet |
 |---|---|
 | **Créée par le pool** | Le pool PostgreSQL enregistré dont le serveur reçoit la base — `default` s'il existe. Son compte doit pouvoir créer des rôles et des bases (`CREATEROLE` et `CREATEDB`), comme celui du pool `default` d'une installation initialisée par `liberty-admin init-db`. Sans aucun pool PostgreSQL, la fenêtre invite à déclarer d'abord le serveur. |
-| **Nom de la base (et du pool)** | La nouvelle base, et le nom du pool ajouté pour elle : minuscules, chiffres et `_`, en commençant par une lettre, 63 caractères au plus. Un nom déjà porté par un pool est refusé. |
+| **Nom de la base (et du pool)** | La nouvelle base, et le nom du pool ajouté pour elle : minuscules, chiffres et `_`, en commençant par une lettre, 63 caractères au plus. Un nom déjà porté par un pool est refusé, avec le moyen d'obtenir sa base : *choisissez-le et utilisez « Créer sa base… »*. |
 | **Compte (vide : le nom de la base)** | Le compte propriétaire de la base. Ses tables sont créées dans `public`, comme celles des applications. |
 | **Mot de passe** | Prérempli avec un mot de passe de 20 caractères tiré au hasard par le navigateur ; il peut être remplacé. |
 | **Aussi un compte en lecture seule (lit toutes les tables, y compris celles créées ensuite)** | Ajoute un second compte, **Compte en lecture seule** — `<base>_read` s'il reste vide —, avec son propre **Mot de passe**. Ce compte peut se connecter à la base et lire toutes les tables de `public`, y compris celles que le propriétaire créera plus tard : pour un outil de reporting, ou une personne qui ne doit rien modifier. Il doit être distinct du propriétaire. |
@@ -451,6 +451,17 @@ Le client d'annuaire est une partie facultative du serveur : s'il manque, le tes
 **Créer** détaille ce qui a été fait, étape par étape — *account crm: created*, *database crm: created, owned by crm*, *account crm_read: reads every table of crm, those created later too* — et ajoute le pool `crm` à la liste, avec le compte propriétaire dans l'étape **Compte** et le mot de passe chiffré dans son champ. Il reste à **Enregistrer**, puis à **Tester la connexion**, comme pour tout pool.
 
 Rien n'est supprimé : un compte qui existe déjà reçoit le mot de passe saisi, et une base existante est conservée telle quelle. La base est ensuite prête pour l'installation d'une application, pour [une table déclarée dans la configuration](./table-structure.md), ou pour la restauration d'une [sauvegarde](../monitoring/databases.md#backup) avec `pg_restore`.
+
+#### La base d'un pool \{#pool-database\}
+
+Un pool peut exister avant sa base : écrit par l'installation d'une application, ou saisi à la main avec l'adresse d'une base encore à créer. **Créer sa base…**, parmi les boutons d'un pool PostgreSQL enregistré, crée sur le serveur la base et le compte que nomme son URL, avec le mot de passe que porte le pool — *La base crm et son compte crm, tels que le pool les nomme, avec son mot de passe — créés sur le serveur d'un pool d'administration (le même serveur). Ce qui existe est conservé.*
+
+| Champ | Effet |
+|---|---|
+| **Créée par le pool** | Un autre pool PostgreSQL enregistré sur le même serveur, dont le compte peut créer des rôles et des bases — `default` s'il existe. |
+| **Aussi un compte en lecture seule (lit toutes les tables, y compris celles créées ensuite)** | Comme pour une nouvelle base : un **Compte en lecture seule** (`<base>_read` s'il reste vide) avec son propre **Mot de passe**. |
+
+**Créer** détaille ce qui a été fait — *Base crm : fait.* — et laisse le pool tel quel. Tant que le pool porte des modifications non enregistrées, le bouton reste inactif — *Enregistrez le pool d'abord : ses réglages enregistrés sont utilisés*.
 
 ### Tables et requêtes à côté de leur liste \{#list-beside\}
 
@@ -528,12 +539,14 @@ Un même connecteur SQL peut s'appuyer sur **plusieurs bases** — une par envir
 
 #### L'environnement choisi sous la liste des applications \{#pool-picker\}
 
-Quand les écrans de l'application courante utilisent un connecteur sur plusieurs bases, une liste **Pool** apparaît dans le menu latéral, sous la liste des applications :
+Quand les écrans de l'application courante utilisent un connecteur sur plusieurs bases — ou un connecteur API doté d'un serveur par environnement (voir [Un serveur par environnement](#api-environments)) —, une liste **Pool** apparaît dans le menu latéral, sous la liste des applications :
 
 - le premier choix est la **base principale, sous son nom** (`jde_prod`), présente une seule fois ; les autres bases suivent, par nom ;
 - quand les connecteurs multi-bases de l'application n'ont pas la même base principale, le premier choix s'intitule *Défaut* : chaque connecteur lit alors sa propre base principale ;
 - le choix est conservé par application dans le navigateur ; choisir la base principale revient à ne rien choisir ;
 - il ne s'applique qu'aux connecteurs qui possèdent cette base — les autres connecteurs de l'application restent sur leur base principale au lieu d'échouer.
+
+Choisir un autre environnement redessine les onglets ouverts de l'application — ses écrans, ses tableaux de bord et ses propres pages —, pour que chacun lise dans l'environnement choisi au lieu de garder ce qu'il avait chargé du précédent. Quand l'un de ces onglets porte des modifications non enregistrées, le changement demande d'abord confirmation, comme le changement de langue.
 
 #### Ce qui suit l'environnement choisi \{#pool-follows\}
 
@@ -671,10 +684,12 @@ Un connecteur API appelle une API web. Son serveur — adresse, compte, secrets,
   <line x1="1120" y1="317.0" x2="1054" y2="314" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cna-arrow)"/>
 </svg>
 
+### Les étapes du connecteur \{#api-stages\}
+
 | Étape | Contenu |
 |---|---|
 | **Connexion** | Section *Application* : **Afficher dans le sélecteur**, **Accueil**, **Accueil par rôle** — une page d'accueil différente pour les utilisateurs d'un rôle : le rôle et l'entrée de menu se choisissent tous deux, une ligne par rôle —, et **Sert les applications** — les applications sous licence dont le connecteur fait partie, choisies parmi les autres connecteurs : il est chargé si la licence couvre l'une d'elles (voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications)). Section *Connexion* : **Serveur** — un pool de type serveur HTTP, ou *Réglé sur ce connecteur* ; avec un pool, l'adresse, le compte, le mot de passe ou le jeton et le contrôle TLS sont lus dans ce pool. Sans pool, **URL de base** (`https://api.example.com`, `${VARIABLE}` accepté) et **Vérification SSL** (*true*, *false*, ou une variable comme `${API_VERIFY_SSL:-true}`, conservée telle quelle) se règlent ici. **Délai (ms)** dans les deux cas. Section *En-têtes par défaut* : **En-têtes**, des paires `Clé:Valeur` séparées par des points-virgules, envoyées avec chaque requête. |
-| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. |
+| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). |
 | **Environnements** | Un serveur par environnement, pour un connecteur utilisé avec plusieurs environnements JDE — voir [Un serveur par environnement](#api-environments). |
 | **Points d'accès** | Les points d'accès nommés — voir [Points d'accès d'API](./build/api-endpoints.md). |
 | **Webhooks** | Pas encore disponible : un système externe ne peut pas pousser d'événements vers Liberty Next. |
@@ -818,6 +833,24 @@ Avec la méthode **Chaque utilisateur sous son nom (jeton signé)**, le connecte
 
 Un appel sans personne à nommer — avec le repli laissé sur *Refuser l'appel* — n'est pas envoyé : il échoue avec un message qui en donne la raison (personne n'est connecté, ou le compte n'a pas cet attribut) et renvoie vers un administrateur. Le choix se fait connecteur par connecteur : un connecteur resté sur une autre méthode garde son compte de service.
 
+### L'utilisateur connecté nommé au serveur \{#api-acting-user\}
+
+Certains serveurs acceptent un compte de service et apprennent, appel par appel, pour qui ils travaillent — NomaUBL lit son utilisateur dans `X-Acting-User` : sa boîte de réception, ses droits. La section *Utilisateur représenté* de la carte **Authentification** règle ce fonctionnement : le connecteur continue de s'authentifier avec son propre compte et sa méthode, et ajoute un en-tête portant un jeton signé de courte durée qui nomme l'utilisateur connecté à Liberty.
+
+| Champ | Défaut | Effet |
+|---|---|---|
+| **En-tête** | vide | L'en-tête où le serveur lit l'utilisateur (NomaUBL : `X-Acting-User`). Vide : jamais envoyé, et les autres champs sont masqués. |
+| **Clé de signature** | — | Le secret partagé avec le serveur (`HS…`) ou une clé privée PEM (`RS…`). Chiffrée à l'enregistrement. Quand le connecteur désigne un [pool serveur](#pool-http), c'est la **Signing key** du pool, et le champ n'apparaît pas ici. |
+| **Signature** | `HS256` | `HS256`, `HS384`, `HS512`, `RS256`, `RS384` ou `RS512` — selon ce que vérifie le serveur. |
+| **Attribut de l'utilisateur** | vide | L'attribut de l'utilisateur qui porte son nom sur le serveur. Vide : son nom d'utilisateur Liberty. |
+| **Nom envoyé** | *Tel qu'écrit* | Ou *En majuscules (JD Edwards)*. |
+| **Champ qui porte l'utilisateur** | `sub` | La revendication du jeton qui contient le nom. |
+| **Valide pendant (secondes)** | `300` | De 30 à 3600. |
+
+L'en-tête n'accompagne que les points d'accès marqués pour cela : dans l'étape **L'appel** d'un point d'accès, **Nommer l'utilisateur connecté au serveur (l'en-tête utilisateur représenté du connecteur)** — voir [Points d'accès d'API](./build/api-endpoints.md#call). Sans utilisateur connecté — une tâche, une planification — ou sans clé de signature encore renseignée, aucun en-tête n'est envoyé et c'est le compte du connecteur qui agit.
+
+Quand le nom d'un utilisateur sur ce serveur diffère de son nom d'utilisateur Liberty, un administrateur le renseigne dans **Administrer → Accès → Utilisateurs**, dans les **Comptes sur les applications** de l'utilisateur — un champ par application dont le connecteur désigne un **Attribut de l'utilisateur**, que le champ remplit ; vide, c'est son nom d'utilisateur Liberty qui est envoyé. Voir [Utilisateurs](./build/secure/users.md#accounts).
+
 ### Un serveur par environnement \{#api-environments\}
 
 Quand les écrans s'appuient sur un [connecteur multi-pools](#multi-pool) — plusieurs environnements JD Edwards — chaque environnement a en général son propre serveur AIS. La carte **Environnements** donne au connecteur API un serveur par environnement ; les points d'accès restent définis une seule fois.
@@ -841,6 +874,8 @@ pool = "jdedwards"                          # l'environnement de ce serveur
 [connectors.ais_connection.targets.jdedwards_dev]
 server = "jde_ais_dev"                      # le pool de serveur HTTP de cet environnement
 ```
+
+Une application qui ne lit qu'une API — sans connecteur SQL — offre le même choix : les environnements du connecteur sont son propre pool et les pools de ses autres environnements, et la liste **Pool** placée sous la liste des applications les propose comme les bases d'un connecteur SQL. Les appels suivent ce choix, par l'en-tête `X-Liberty-Pool`.
 
 Pour nommer l'environnement avant un appel sensible, utilisez `#POOL#` dans le message d'un `confirm` : `Reset the password of {INPUT.user} on #POOL#?`. Une mise à jour des applications sous licence conserve le `server`, le `pool` et les `targets` d'une installation.
 

@@ -73,7 +73,7 @@ Pour modifier les champs de facturation, il suffit de modifier l'écran `billing
 
 ---
 
-## nested_table — une grille de lignes liées
+## nested_table — une grille de lignes liées \{#nested-table\}
 
 Un onglet `nested_table` intègre la TableView d'un autre écran en ligne. Pas de nouveaux champs — la grille complète + le dialogue de l'écran cible s'affichent à l'intérieur de l'onglet, restreints à la clé du parent.
 
@@ -228,6 +228,12 @@ L'onglet affiche l'écran cible — sa grille, ses filtres, son dialogue d'ajout
 - Faire un clic droit pour le menu contextuel ligne de l'écran cible.
 - Cliquer sur le bouton d'édition en ligne pour ouvrir le dialogue de l'écran cible et modifier une ligne liée.
 
+Les liaisons lisent **l'enregistrement complet**, complété par les valeurs du formulaire : une colonne du parent que le formulaire n'affiche pas — une clé masquée — restreint quand même la liste. Tant qu'une valeur liée manque (un parent en cours d'ajout, pas encore enregistré), l'onglet indique *Enregistrez la ligne d’abord pour charger les données liées.*
+
+Quand l'écran cible lit un point d'accès d'API qui renvoie une phrase avec ses lignes (son *Message field*), cette phrase s'affiche dans un bandeau au-dessus des lignes — *aucune ligne retenue pour cette exécution* —, comme sur l'écran lui-même.
+
+Dans la [vue Lecture](./views.md#light-lists) d'un écran, les listes liées s'affichent sous l'enregistrement choisi, en version allégée quand elles comptent au plus 15 lignes.
+
 ### Cas d'usage — client + affaires
 
 Un dialogue *Client* avec un onglet *Affaires* affichant chaque affaire pour ce client :
@@ -297,7 +303,7 @@ Cela permet de construire des dialogues qui révèlent progressivement les donn�
 | Erreur | Symptôme | Correction |
 |---|---|---|
 | La lecture de l'écran réutilisé renvoie plus d'une ligne. | Le formulaire n'affiche que la première. | Resserrer les liaisons pour que la lecture renvoie 0 ou 1 ligne ; utiliser `nested_table` pour une relation un-vers-plusieurs. |
-| `nested_table` sans `param_binds`. | La grille intégrée affiche **toutes** les lignes de la cible — y compris les lignes non liées. | Toujours lier au moins les colonnes clé étrangère du parent. |
+| `nested_table` sans `param_binds`. | L'onglet affiche *Enregistrez la ligne d’abord pour charger les données liées.* et aucune ligne. | Lier au moins les colonnes de clé étrangère du parent. |
 | L'écran réutilisé n'a pas de requête d'insertion et aucune ligne n'existe. | Rien n'est créé à l'enregistrement. | Renseigner la requête d'insertion de l'écran réutilisé. |
 | `nested_table` pointant sur un écran d'un autre connecteur + surcharge `connector` manquante. | Le runtime tente de résoudre l'écran cible sur le connecteur du parent et échoue. | Renseigner `connector` explicitement sur le connecteur de l'écran cible. |
 | Deux onglets imbriqués avec le même id. | La validation à l'enregistrement échoue (« identifiant d'onglet de dialogue en double »). | Choisir des identifiants uniques par dialogue. |

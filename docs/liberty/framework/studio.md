@@ -1,6 +1,6 @@
 ---
 title: Overview and Studio
-description: "The two pages Liberty Next opens on for whoever builds: Overview — the applications of the installation with their figures and the eight steps an application is built in — and the Studio, the map of one application (menu, screens, data, services) where a selection lights what it is linked to, what nothing uses is shown, and every editor opens in place."
+description: "The two pages Liberty Next opens on for whoever builds: Overview — the applications of the installation with their figures, an application of the delivery added or removed, and the eight steps an application is built in — and the Studio, the map of one application (menu, screens, data, services) where a selection lights what it is linked to, what nothing uses is shown, and every editor opens in place."
 keywords: [Liberty Next, Studio, Overview, application map, low-code, screens, queries, endpoints, services, dependencies, unused, integrity, edit in place]
 ---
 
@@ -298,8 +298,10 @@ The page has a header and two sections.
   <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Liberty Next builds applications from configuration: no table of metadata, no code to deploy for a screen.</text>
   <rect x="240" y="80" width="112" height="24" rx="5" fill="url(#ovw-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="296.0" y="95.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⇄ Open the Studio</text>
-  <rect x="360" y="80" width="202" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="461.0" y="95.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✦ A new screen, with the assistant</text>
+  <rect x="360" y="80" width="120" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="420.0" y="95.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ A new application</text>
+  <rect x="488" y="80" width="202" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="589.0" y="95.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✦ A new screen, with the assistant</text>
   <text x="1160" y="96" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="ui-monospace, monospace">v7.0.x</text>
   <rect x="901" y="81" width="213" height="22" rx="11" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.45)" strokeWidth="1"/>
   <text x="1007.5" y="95.5" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Tests: 4 passed · 0 failed · 0 changed</text>
@@ -457,9 +459,11 @@ The page has a header and two sections.
   <line x1="1200" y1="347.0" x2="1160" y2="312" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ovw-arrow)"/>
 </svg>
 
-**Header** — **Open the Studio**, **A new screen, with the assistant** (the [Screen Assistant](./build/screen-assistant.md)), the version of the installation at the far right, and two status pills: the integrity of the configuration — *Nothing broken*, or the number of errors and warnings, which opens **Deploy → Integrity** — and, once test cases exist, the totals of the [tests](./build/tests.md), which opens **Operate → Test results**.
+**Header** — **Open the Studio**, **A new application** (the [New application](./new-application.md) page, in six stages), **A new screen, with the assistant** (the [Screen Assistant](./build/screen-assistant.md)), the version of the installation at the far right, and two status pills: the integrity of the configuration — *Nothing broken*, or the number of errors and warnings, which opens **Deploy → Integrity** — and, once test cases exist, the totals of the [tests](./build/tests.md), which opens **Operate → Test results**.
 
-**The applications** — one card per application: its number of **screens**, **menu entries**, **data** (queries and endpoints) and **services**, and one line on its state: *Every screen is reachable*, or how many screens nothing opens and how many references are broken. A card — its **Studio →** link — opens the application in the Studio.
+**The applications** — one card per application: its number of **screens**, **menu entries**, **data** (queries and endpoints) and **services**, and one line on its state: *Every screen is reachable*, or how many screens nothing opens and how many references are broken. A card — its **Studio →** link — opens the application in the Studio. Its **…** button offers **Open in the Studio** and **Remove the application…** — see [Add or remove an application](#add-remove).
+
+**Not installed here** — shown when the installation's delivery holds applications it does not have: the optional ones, and those removed here, each with **Add** — see [below](#add-remove).
 
 **How an application is built** — eight steps, in order; each says in one sentence what it is for, shows what the installation already holds, and opens the page where it is done.
 
@@ -473,6 +477,23 @@ The page has a header and two sections.
 | 6 | **Show the figures** — dashboards and charts for what is watched every day; the Data Explorer for what is asked freely. | Insight → Dashboards |
 | 7 | **Give access** — roles say who sees which menu, runs which query, and which rows are theirs. | Administer → Access |
 | 8 | **Check and deliver** — the integrity check finds what is broken; a package carries the configuration to another environment. | Deploy → Package |
+
+### Add or remove an application \{#add-remove\}
+
+The applications of the vendor's delivery are added to an installation, or removed from it, from this page. Both are the work of two framework jobs, started from here and followed in a window; only a superuser runs them.
+
+**Remove the application…**, in a card's **…** menu, first says what goes and what stays:
+
+- what its configuration holds, part by part — screens, menu entries, dashboards, charts, Explorer models, connectors and pools, dictionary entries, interfaces, predefined roles, assistant, notification rules, shared actions, jobs —, each file kept in the configuration history first;
+- *Its data stays*: the database of its pools and its tables are not touched;
+- *The next upgrades will not bring it back*;
+- the parts it shares with another application, which stay.
+
+An application that another one uses cannot be removed: the window names the applications that use it. **Remove** then starts the job *Remove an application* (`liberty-app-remove`): it takes the application's menu, screens, models, dictionary, connectors, the pools nothing else uses, its roles and its jobs out of the configuration, reloads it, says in its log where the data is, and lists the users' roles that still name the application.
+
+**Not installed here** lists the applications delivered but absent — *optional* (the sales demo, for instance) or *removed here* —, each with its main parts counted. **Add** says what comes and that its database must exist and answer (its pools), then starts the job *Add an application* (`liberty-app-add`): the application is taken from the last delivery, what the configuration lacks is written, the configuration is reloaded, its database is checked, then its install jobs run one after the other — its tables, its first data. An application the licence key does not cover is marked *not covered by the licence* and is not offered: added, it would stay hidden. Without a delivery on record — a development checkout —, the section says that nothing can be added from the page.
+
+The choice is recorded for the installation: the next upgrades keep an added application up to date, and never bring back one removed here — see [Licensed apps](../installation/deploy-prebuilt-apps.md#add-remove). When the job ends, the overview and the menus are read again.
 
 ---
 

@@ -82,6 +82,7 @@ A new wheel brings new screens, menu items, dictionary entries, queries and dash
 | Marked `override = true` (the *Override* switch of the entity's General tab) | Always kept. |
 | Created on the server | Always kept. |
 | Withdrawn by the vendor | Removed only if it was never changed. |
+| An application removed here, or an optional one never added | Left out, configuration and jobs alike — see [below](#add-remove). |
 | Pools and every `ENC:` secret | Always taken from your configuration. |
 | A value set on the server where the wheel ships a variable (`${JDE_AIS_VERIFY_SSL:-true}`) | Always yours — a TLS check switched off stays off. |
 | The **Server** an API connector names | Always yours, like the pools. |
@@ -105,6 +106,26 @@ The entries of a delivered menu are merged one by one, and so is their order:
 The report printed at the end names the menus whose entries took the wheel's order — `⇅ <menu>: its entries take the shipment's order`.
 
 The apps upgrade together with the framework with `./liberty upgrade --apps <wheel>` — see [Upgrade and rollback](./upgrading.md#apps).
+
+---
+
+## Add or remove an application \{#add-remove\}
+
+The wheel delivers every application, but an installation does not have to hold them all.
+
+- An application the delivery declares **optional** is left out of a new installation. The sales demo (`nomademo`) is one: an installation gets it only when it is added.
+- An application can be **removed** from an installation: its configuration goes, its data stays.
+
+Both are done from **Liberty Next → Overview**, by a superuser: a card's **…** → **Remove the application…**, and **Add** in the *Not installed here* section, each after a window that says what comes or goes — see [Add or remove an application](../framework/studio.md#add-remove). The work is done by two framework jobs, listed under **Framework** on the Nomaflow Jobs page and run only by a superuser (no role gives them):
+
+| Job | What it does |
+|---|---|
+| *Add an application* (`liberty-app-add`) | Takes the application from the last delivery — no wheel needed —, writes what the configuration lacks (menu, screens, models, dictionary, connector and pool, roles, jobs; each file kept in the configuration history first), reloads, checks that its database answers, then runs its install jobs one after the other. The database itself must exist. |
+| *Remove an application* (`liberty-app-remove`) | Takes out its menu, screens, models, dictionary, connectors, the pools nothing else uses, roles and jobs (each file kept in its history first), then reloads. Its data stays: the run's log says where, and lists the users' roles that still name it. Refused for an application another one uses (the log says which). |
+
+The choice is recorded in the installation's configuration folder, in a file the upgrades never touch: the next upgrades keep an added application up to date, and leave out one removed here — configuration and jobs alike. An installation that already had an optional application keeps it, up to date, until it is removed.
+
+An application the licence key does not cover is not offered for adding: it would stay hidden — see [What a key covers](../framework/build/secure/license-key.md#coverage).
 
 ---
 

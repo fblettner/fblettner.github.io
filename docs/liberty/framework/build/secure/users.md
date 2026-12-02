@@ -190,6 +190,7 @@ Click **＋ Add user**. The **Add user** dialog opens with every field empty: Us
 | **Roles** | no | Chip picker — type or pick from the dropdown. The dropdown lists every role configured under the Roles tab. Several roles add up — see [Predefined roles](./roles-and-permissions.md#predefined). |
 | **Active** | yes (default on) | When off, the user can't sign in; existing sessions die on next token refresh. |
 | **Superuser** | no | When on, bypasses every permission check and every data scope. Use sparingly. |
+| **Accounts on the applications** | no | Shown when an application's connector names its users to its server: the user's name there — see [below](#accounts). |
 | **Data-scope attributes** | no | Key / value pairs read by the roles' data scope — see [below](#attributes). |
 
 Click **Save** — the user is created and the modal closes. The new user appears at the top of the list.
@@ -236,13 +237,21 @@ An account created — or reset by an administrator — with **Ask for a new pas
 
 When SMTP is configured (*Liberty Next → Administer → App*, notifications), the sign-in page shows **Forgot password?**. The user gives their **username and the account's e-mail**; when both match an active local account, a link is mailed to that address. The link works **once and for an hour** — it is bound to the password it was issued for, so any password change, the reset included, ends it. The page answers the same whether or not the two match, so it never tells who has an account; requests are limited per address. The link points at **Public address** (*App*, `[app] public_url`) — set it when users reach the server through a reverse proxy or another name; blank, the browser's address is used.
 
+## Accounts on the applications \{#accounts\}
+
+An application may call a server that works for each Liberty user under his own name — NomaUBL, through its connector's [acting-user header](../../connectors.md#api-acting-user), reads each user's inbox and rights that way. When a user is known there under another name, **Accounts on the applications**, in the user form, holds it: one field per application whose connector names its users (*The user’s name on the server each application calls, when it differs from his name here (the server must know it). Empty: his user name here.*). Left empty, the field shows the user name that is sent; for a connector that signs a token per user and has no such fallback, *none: this application cannot name him*.
+
+The value is kept as one of the user's attributes, under the name the connector reads.
+
+---
+
 ## Data-scope attributes \{#attributes\}
 
 A role's [data scope](./roles-and-permissions.md#data-scope) can take its values from the user instead of listing them: a rule *Company (CO) = user.company* lets one role serve every subsidiary, each user seeing their own companies.
 
 In the user form, **Data-scope attributes** holds one row per attribute: a key (`company`) and a value (`00001, 00050` — a comma makes a list). **Add an attribute…** suggests the keys the roles already use. A user who lacks the attribute a rule needs sees no row through that rule.
 
-The users list shows the attributes on each card (`company=00001,00050`), and the user sees them, with their data scope in words, in their **Profile** window. A user holding `mcp:use` also finds an **Access tokens** tab there — see [Connect Claude (MCP)](../../mcp.md#token). From the command line: `liberty-admin set-attributes alice company=00001,00050`.
+The users list shows the attributes on each card (`company=00001,00050`), and the user sees them, with their data scope in words, in their **Profile** window. A user holding `mcp:use` or `token:api` also finds an **Access tokens** tab there — see [Connect Claude (MCP)](../../mcp.md#token) and [A token for another system](./sign-in.md#api-token). From the command line: `liberty-admin set-attributes alice company=00001,00050`.
 
 ---
 

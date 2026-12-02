@@ -335,7 +335,7 @@ Its schedule is changed, paused or resumed like any other — see [Schedules](..
 
 - It runs no maintenance: no vacuum, no analyse, no setting changed, no session ended. What a finding calls for is done on the PostgreSQL server; PostgreSQL's autovacuum vacuums and analyses each table as it changes, and the page shows whether it keeps up.
 - It does not restore a backup: `pg_restore` does, on the PostgreSQL server.
-- It does not create a database: that is [New database…](../framework/connectors.md#new-database) in **Liberty Next → Administer → Pools**.
+- It does not create a database: that is [New database…](../framework/connectors.md#new-database) in **Liberty Next → Administer → Pools**, or [Create its database…](../framework/connectors.md#pool-database) on a pool that exists.
 - It does not read the JD Edwards database: that is [Database audit](../nomajde/monitoring/database-audit.md) in Nomajde.
 - It does not show the connection pools of the server process: that is the **Database pools** panel of [the Monitoring page](./dashboard.md#pools).
 

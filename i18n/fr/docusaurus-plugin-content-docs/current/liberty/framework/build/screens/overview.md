@@ -304,7 +304,7 @@ Le concepteur **se lit comme l'écran** : six étapes dessinées en flux — **C
 |---|---|---|---|
 | **Ce qu'il est** | Général | Le libellé de l'écran, *lecture seule*. | Identité (libellé et description, chacun aussi dans les autres langues), surcharge du connecteur, table d'audit, plafond de lignes, colonnes clés, indicateurs de comportement (chargement automatique, éditable, importable), regroupement, vue arborescente, graphique par défaut, comportement au clic sur une ligne. |
 | **Données** | Requêtes | La requête de lecture et le nombre de requêtes d'enregistrement — en **orange** si aucune requête de lecture n'est réglée, ou si un écran modifiable n'a rien pour enregistrer. | La lecture (obligatoire), la mise à jour, l'insertion et la suppression — des requêtes du connecteur, ou des [points d'accès d'API](./api-screens.md) ; **Enregistre par** pour un écran lu en SQL et enregistré par une API. |
-| **Grille** | Colonnes · Vues · Résumé | Le nombre de colonnes, de filtres et de vues, *une synthèse*. | Les colonnes ; les [vues](../../saved-views.md) partagées de la grille ; les colonnes de regroupement de la [vue Résumé](../../saved-views.md#summary). |
+| **Grille** | Colonnes · Vues · Résumé | Le nombre de colonnes, de filtres et de vues, *une synthèse*. | Les colonnes ; les [vues](../../saved-views.md) partagées de la grille, la période et les choix du haut, les groupes avec effectifs, et les [vues Lecture, Édition et Liste](./views.md) ou *One record* ; les colonnes de regroupement de la [vue Résumé](../../saved-views.md#summary). |
 | **Fiche** | Dialogue | Le nombre d'onglets et de champs, ou *pas de fiche*. | Le constructeur visuel — **Ajouter un champ** / **Dialogue** / **Inspecteur** — où les champs s'ajoutent aux onglets. Optionnel : un écran sans fiche fonctionne comme un tableau en lecture seule ou en édition de grille. |
 | **Actions** | Actions · Menu de ligne | Les actions de la barre d'outils, celles du menu de ligne, celles de l'enregistrement et du chargement. | *Hooks de dialogue* (on_load / on_save / on_cancel), boutons de la *Barre d'outils*, *Hooks de ligne* (on_insert / on_update / on_delete / on_duplicate), et le menu contextuel de la ligne. |
 | **Sortie** | Export | *export : N feuille(s)*, ou *l'export de la grille*. | L'export xlsx multi-feuilles — optionnel. |
@@ -327,12 +327,12 @@ Les réglages d'un écran, regroupés par finalité, sous les libellés du conce
 | **Lecture** | **Read** (obligatoire), **Load on opening**, **Rows read at most**, **Rows per page** (vide = le réglage de l'installation), **Key columns** |
 | **Enregistrement** | **Save a change**, **Add**, **Delete**, **Save through** |
 | **Édition et affichage** | **Columns**, **Related tables**, **Edit in the grid**, **Editable only when**, **Read only** (un clic sur une ligne ouvre le dialogue en consultation — ni enregistrement, ni verrou —, ses onglets de détail se chargeant à partir de la ligne), **No new record**, **Import from a file**, **Grouped by**, **Tree view**, **Chart** |
-| **Vues et résumé** | **Saved layouts** (vues partagées), **Summary view**, **Before / after view** |
+| **Vues et résumé** | **Saved layouts** (vues partagées), **Reader view**, **Editor view**, **Rows view**, **One record** — voir [Vues d'un écran](./views.md) —, **Summary view**, **Before / after view** |
 | **Paquets de modifications** | **Track changes**, **Tracked as**, **Steps after a transfer** — voir [Paquets de modifications](../../../nomaflow/change-packages.md) |
 | **Audit** | **History table** (ex. `AUD_USERS` — duplique les écritures avec AUD_ACTION / AUD_USER / AUD_DATE) |
 | **Formulaire** | **Record form** *(optionnel — le formulaire posé sur le tableau)* |
 | **Actions** | **Buttons** (barre d'outils), **Row menu** (clic droit), **After adding** / **After a change** / **After deleting** / **After duplicating** |
-| **Clic sur une ligne** | **A click opens the form of** + **In the application** + **Values handed over** *(ouvre un écran voisin comme dialogue)* OU **A click opens the page** *(ouvre une page de l'application)* |
+| **Clic sur une ligne** | **A click opens the form of** + **In the application** + **Values handed over** *(ouvre un écran voisin comme dialogue)* OU **A click opens the page** + **The page only when** *(ouvre une page de l'application, sur place — voir [Une page ouverte depuis une ligne](./views.md#row-page))* |
 | **Export** | **Export to workbooks** *(un fichier Excel par groupe, une feuille par sous-groupe)* |
 
 ---
@@ -407,14 +407,16 @@ Il n'y a pas de discriminant `kind` ; les différentes formes d'écran provienne
 | `read_query` + `editable = true` | Modification dans la grille — [Modifier en lot](../../bulk-edit.md) : cellules modifiées sur place, lignes ajoutées, clonées, collées ou supprimées, le bouton *Enregistrer* de la grille écrivant l'ensemble. Nécessite `update_query` ou `insert_query`. |
 | `read_query` + `dialog` | Grille + dialogue. L'utilisateur ajoute/modifie les lignes via le formulaire. Nécessite les `insert_query` / `update_query` correspondantes. |
 | `read_query` + `row_click_screen` | Maître/détail. Cliquer sur une ligne ouvre le dialogue d'un écran voisin restreint à cette ligne. |
-| `read_query` + `row_click_route` | Maître/page. Cliquer sur une ligne navigue vers une route SPA — échappatoire pour les pages React écrites à la main (logs diffusés en direct, fusions multi-sources). |
+| `read_query` + `row_click_route` | Maître/page. Un clic sur une ligne ouvre une page — une page d'application ou un autre écran s'ouvre sur place, par-dessus la grille, avec **Retour** et le passage à la ligne précédente / suivante ; `row_click_route_when` la réserve à certaines lignes. Voir [Une page ouverte depuis une ligne](./views.md#row-page). |
+| `read_query` + `reader` / `editor` / `rows` | L'écran s'ouvre sur sa [vue Lecture, Édition ou Liste](./views.md) ; la vue Tableau reste à un clic. |
+| `read_query` + `single_record` | L'écran s'ouvre sur le formulaire de son unique enregistrement, enregistré sur place — [Un écran à enregistrement unique](./views.md#single-record). |
 | Tout ce qui précède + `treeview` | Bascule en vue arborescente en complément des bascules Tableau / Graphique par défaut. Les colonnes parent/enfant construisent un arbre récursif. |
 
-Un même écran peut superposer plusieurs : un écran avec `dialog` ET `row_click_route` ouvre la route au clic (la route gagne), et le dialogue n'est accessible que via le bouton *＋ Ajouter* de la barre d'outils.
+Un même écran peut cumuler plusieurs réglages : un écran avec `dialog` ET `row_click_route` ouvre la route au clic sur les lignes admises par `row_click_route_when` (toutes quand il est vide), le dialogue sur les autres et par le bouton *＋ Ajouter* de la barre d'outils.
 
 ---
 
-## Permissions — pilotées par la requête de lecture
+## Permissions — pilotées par la requête de lecture \{#permissions\}
 
 L'écran lui-même **n'a pas** sa propre chaîne de permission. Un utilisateur peut voir un écran quand il a la permission d'exécuter sa **requête de lecture** :
 
@@ -446,10 +448,12 @@ Le rechargement à chaud signifie **aucun redémarrage de processus** — un nou
 | Faire apparaître / rendre obligatoires / verrouiller des champs sous conditions. | [Champs conditionnels](./conditional-fields.md). |
 | Ajouter des boutons de barre d'outils, des menus contextuels et des hooks de cycle de vie. | [Actions et cycle de vie](./actions-and-lifecycle.md). |
 | Intégrer un formulaire d'enregistrement enfant ou une grille de lignes liées dans un onglet. | [Onglets imbriqués](./nested-tabs.md). |
+| Ouvrir l'écran sur une vue Lecture, Édition ou Liste ; un enregistrement unique ; plusieurs écrans en onglets ; une page ouverte depuis une ligne. | [Vues d'un écran](./views.md). |
 
 ---
 
 ## Étapes suivantes
 
 - [Créer un écran à partir d'une requête](./create-from-query.md) — démarrer avec un `_get`, voir la grille.
+- [Vues d'un écran](./views.md) — les vues Lecture, Édition et Liste, la page ouverte depuis une ligne, l'écran en direct.
 - [Concepts → Écrans](./overview.md) — la référence approfondie derrière cette page.

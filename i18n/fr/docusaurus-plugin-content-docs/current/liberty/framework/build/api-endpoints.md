@@ -1,7 +1,7 @@
 ---
 title: Points d'accès d'API
 description: "Les points d'accès (endpoints) d'un connecteur d'API dans Liberty Next : l'éditeur dessiné en quatre étapes (ce qu'il est, entrées, l'appel, la réponse), des paramètres qui disent ce qu'ils attendent, Créer à partir de… et Actualiser depuis le serveur, les points d'accès qui modifient des données, les champs d'erreur et d'avertissement, les lignes lisibles par un écran, les points d'accès servis par une fonction ou par un service, les groupes, les permissions et la sûreté des valeurs."
-keywords: [Liberty Next, connecteur d'API, point d'accès, endpoint, REST, paramètres, Créer à partir de, générateur, modifie des données, champs d'erreur, lignes, servi par une fonction, servi par un service, permissions, api_run]
+keywords: [Liberty Next, connecteur d'API, point d'accès, endpoint, REST, paramètres, Créer à partir de, générateur, modifie des données, champs d'erreur, lignes, servi par une fonction, servi par un service, permissions, api_run, pagination, total, tri par le serveur, opérateur de filtre, champ du message, LIBERTY_LANG, utilisateur représenté, fichier en réponse]
 ---
 
 # Points d'accès d'API
@@ -197,6 +197,8 @@ Chaque ligne commence par une pastille — la méthode HTTP, **FN** pour un poin
 | **Vérifier N générés** | Affiché quand le connecteur contient des points d'accès générés : réinterroge le serveur pour chacun et liste ceux qui ne correspondent plus. |
 | **N générateurs** | Déplie les générateurs déclarés par le connecteur — un id, ce qu'il crée, la fonction du plugin, une description — pour les modifier ou **Ajouter un générateur**. |
 
+Le nom d'un point d'accès est unique dans son connecteur : deux points d'accès de même nom sont refusés au chargement de la configuration, comme deux requêtes de même nom dans un connecteur SQL.
+
 La carte d'étape **Test** exécute un point d'accès sur le connecteur tel qu'il est à l'écran, sans enregistrer : choisir le **Point d'accès**, renseigner ses **Paramètres** (l'aide et l'exemple sous chaque champ), **Exécuter**, lire le **Résultat**. Sur un connecteur encore sans point d'accès, **Tester la connexion** vérifie l'adresse et l'authentification.
 
 ---
@@ -227,9 +229,17 @@ Chaque **paramètre** est une ligne — son nom, son libellé, sa valeur par dé
 | **Obligatoire** | Un appel sans ce paramètre est refusé avant tout envoi. |
 | **Liste où choisir (un lookup du dictionnaire)**, **Connecteur du lookup**, **Ce qui restreint la liste** | La valeur du paramètre se choisit dans un lookup du dictionnaire partout où le point d'accès se renseigne — la page d'appel qu'ouvre une entrée de menu de type point d'accès, une étape de test, un écran. Indiquer le connecteur du lookup : un connecteur API n'a pas de périmètre de dictionnaire propre. Voir [Un paramètre choisi dans une liste](./queries/parameter-binding.md#param-lookup). |
 
+**La langue du lecteur.** Un point d'accès qui déclare un paramètre nommé `LIBERTY_LANG` reçoit `en` ou `fr` — la langue de l'utilisateur qui le lit — quand un écran ou un lookup le lit. C'est le serveur qui le renseigne, jamais l'appelant, comme `:LIBERTY_POOL` pour une requête, et un écran ne le propose pas en saisie : un lookup sur un point d'accès dont les libellés existent en deux langues les présente dans celle du lecteur.
+
 ### L'appel \{#call\}
 
 **Méthode** et **Chemin de l'URL**, **En-têtes supplémentaires**, **Content-Type**, **Corps** (avec **Formater le JSON**) et **Paramètres de requête**. **Ne pas envoyer un paramètre de requête dont la valeur est vide** n'envoie que les paramètres renseignés, pour un serveur qui lit un paramètre vide comme un filtre sur rien.
+
+**Nommer l'utilisateur connecté au serveur (l'en-tête utilisateur représenté du connecteur)** ajoute aux appels de ce point d'accès l'en-tête qui nomme l'utilisateur connecté à Liberty — voir [L'utilisateur connecté nommé au serveur](../connectors.md#api-acting-user).
+
+Un corps réduit à un seul paramètre dont la valeur est un fichier — les octets que transmet une fonction d'application — part tel quel, brut, vers un serveur qui prend le fichier lui-même comme corps (`application/octet-stream`).
+
+Un point d'accès peut attendre plus longtemps que son connecteur : son propre `timeout`, en secondes, remplace le **Délai (ms)** du connecteur pour ses appels — pour un serveur qui ne répond qu'une fois son travail terminé, un traitement de plusieurs minutes. Il s'écrit dans la configuration du connecteur, sur le point d'accès.
 
 À la place d'un appel HTTP, le point d'accès peut être **Servi par une fonction** ou **Servi par un service** — voir plus bas.
 
@@ -242,12 +252,25 @@ Chaque **paramètre** est une ligne — son nom, son libellé, sa valeur par dé
 | **Titres des colonnes** | L'endroit où la réponse donne son titre à chaque clé — le libellé d'une colonne que ni l'écran ni le dictionnaire ne nomment. |
 | **Paramètre du nombre de lignes** | Le paramètre qui porte le nombre maximal de lignes : un écran le renseigne avec son propre *Max lignes*. |
 | **Indicateur « autres lignes »** | L'endroit où le serveur signale qu'il y a plus que ce qu'il a retourné : l'écran indique alors un résultat tronqué. |
+| **Total des lignes** | L'endroit où le serveur indique combien de lignes il détient pour la demande : l'écran affiche alors *300 premières sur 12 480* au lieu de signaler seulement un résultat tronqué. |
+| **Paramètre de page** | Le paramètre qui porte la page demandée (`1` = la première) : le pagineur de l'écran demande alors chaque page au serveur — *26–50 sur 48 000* —, si bien que toutes les lignes restent accessibles, la limite de lignes servant de taille de page. |
+| **Paramètre de tri** | Le paramètre qui porte la colonne de tri : le tri de la grille est alors fait par le serveur, sur tout ce qu'il détient, et non sur les seules lignes reçues. Une fois renseigné : **Paramètre du sens de tri**, **Croissant / décroissant** (les termes du serveur, `asc` / `desc` par défaut) et **Colonnes telles que le serveur les trie** (seulement là où le nom d'une colonne pour le serveur diffère de la clé de l'enregistrement). |
+| **Suffixe de l'opérateur de filtre** | Pour un serveur qui accepte l'opérateur d'un filtre à côté de sa valeur : ce qui s'ajoute au nom d'un paramètre (`NOM__op`, un paramètre déclaré). L'opérateur choisi à l'écran — contient, égal, commence par, vide… — est alors appliqué par le serveur. **Opérateurs dans les mots du serveur**, là où ils diffèrent : `contains`, `equals`, `notEquals`, `startsWith`, `endsWith`, `empty`, `notEmpty`. |
 | **Refus qui signifient « aucune ligne »** | Pour un serveur qui refuse quand il n'y a rien à lister : une partie de son message d'erreur, ou son statut HTTP (`404`), séparés par des virgules — `404, no active users`. Un écran affiche alors une liste vide au lieu d'une erreur ; tout autre refus reste une erreur. |
 | **Champs d'erreur** | L'endroit où le serveur place ses erreurs quand il répond 200 malgré tout : un contenu à cet endroit fait de l'appel un échec, avec ce contenu comme erreur. |
+| **Champ du message** | L'endroit où le serveur dit, en toutes lettres, ce qu'il a fait : après l'enregistrement d'un écran par ce point d'accès, la phrase s'affiche pour l'utilisateur avec les avertissements ; au-dessus de la liste d'un écran, elle s'affiche dans un bandeau. |
 | **Champs d'avertissement** | L'endroit où le serveur place ses avertissements : signalés avec la réponse, l'appel reste valide. |
 | **Champ de réponse**, **Correspondances de réponse** | La partie de la réponse retournée, et des noms logiques associés à des chemins de la réponse. |
 
 Un chemin peut se terminer par un filtre sur les éléments d'une liste — `result.errors[errorLevel=1]` — pour un serveur qui range ses erreurs et ses avertissements dans la même liste.
+
+#### Ce que l'écran renseigne \{#screen-filled\}
+
+Les paramètres qu'un écran renseigne lui-même — la page, le tri, l'opérateur de chaque filtre, la langue du lecteur — ne figurent pas parmi ses saisies. Un point d'accès qui ne renseigne aucun des champs de pagination, de tri et de filtre se lit en un seul appel, le tri et la recherche portant sur les lignes reçues. Voir [Un écran sur un point d'accès d'API](./screens/api-screens.md).
+
+#### Un fichier en réponse \{#file-answer\}
+
+Un serveur qui répond un PDF, une image ou une archive — tout sauf du texte, du JSON ou du XML — en donne les octets et le type, intacts : une fonction d'application les reçoit et transmet le fichier à sa page, pour l'afficher ou le télécharger.
 
 ---
 
@@ -345,7 +368,7 @@ Un seul appel HTTP ne peut pas tout faire : modifier un enregistrement qu'un ser
 
 **Servi par un service** désigne un [service](./services.md) : ses étapes — requêtes, autres points d'accès, fonctions, conditions, boucles — s'exécutent sur le serveur et répondent comme un seul point d'accès. Les paramètres du point d'accès sont les entrées du service ; ce que le service retourne est la réponse. Il s'exécute avec la permission du point d'accès : qui peut appeler le point d'accès exécute ses étapes. **Exposer**, dans la page Services, crée un tel point d'accès en un clic.
 
-Un connecteur API dont un point d'accès est servi par une fonction ou un service est destiné à être appelé de l'extérieur — un client, les tests : **Déployer → Intégrité** le compte comme utilisé même si rien dans la configuration ne le désigne. Il en va de même d'un connecteur appelé par une [suite de tests](./tests.md).
+Un connecteur API dont un point d'accès est servi par une fonction ou un service est destiné à être appelé de l'extérieur — un client, les tests : **Déployer → Intégrité** le compte comme utilisé même si rien dans la configuration ne le désigne. Il en va de même d'un connecteur appelé par une [suite de tests](./tests.md), et d'un connecteur dont le réglage **Sert les applications** ([Ce que couvre une clé](./secure/license-key.md#connector-applications)) désigne une application dotée d'un menu : cette application le lit par ses propres fonctions — une page qui interroge un serveur de licences, par exemple.
 
 ---
 

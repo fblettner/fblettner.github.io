@@ -191,7 +191,7 @@ La page se rafraîchit toutes les deux secondes tant que l'exécution est en cou
 |---|---|
 | **Résumé** | Tâche, Déclencheur (`scheduled` ou `manual`, et qui ou quoi l'a lancée — `schedule:<nom>` pour l'une des planifications de la tâche, un nom d'utilisateur, ou `call_job:<tâche>@<exécution>` pour une tâche lancée par une autre), **Environnement** (le pool sur lequel l'exécution a travaillé, ou *la base principale*), Démarrée, Terminée, Lignes affectées. |
 | **Exécuter avec des paramètres** | Affiché quand l'exécution a été lancée avec des valeurs particulières : celles choisies pour cette exécution (paramètres partagés, arguments des étapes, étapes sautées, niveau de journal). |
-| **Étapes** | Une ligne par étape : n°, nom, Type, Tentative, État, Erreur. Une étape `file_load` affiche aussi *N read · N inserted · N rejected*, le fichier envoyé pour cette exécution — un clic le télécharge à nouveau — et, si besoin, **Rejected rows (csv)**. |
+| **Étapes** | Une ligne par étape : n°, nom, Type, Tentative, État, Erreur. Une étape écartée volontairement — non retenue dans **Exécuter avec des paramètres**, ou désactivée pour cette installation — porte une étiquette neutre *Ignorée*, sans erreur. Une étape `file_load` affiche aussi *N read · N inserted · N rejected*, le fichier envoyé pour cette exécution — un clic le télécharge à nouveau — et, si besoin, **Rejected rows (csv)**. |
 | **Journal** | Les lignes écrites pendant l'exécution, au niveau de journal de l'exécution. **Suivre** garde les dernières lignes visibles (**Pause** l'arrête) ; **Télécharger** enregistre le journal complet. |
 
 Le journal conserve les 5 000 dernières lignes d'une exécution.

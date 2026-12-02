@@ -126,6 +126,8 @@ Liberty Next est lui-même publié sous **Business Source License 1.1** : code s
 
 Se connecter avec un superutilisateur, ouvrir **Liberty Next → Administrer → App → Licence**, coller la clé dans **Clé de licence** et enregistrer. La clé est chiffrée avec la clé maître de l'installation, et les applications sous licence se chargent aussitôt — sans redémarrage.
 
+Une application peut installer la clé depuis une page qui lui est propre — les [Licences](../../../nomahub/licences.md) de NomaHub la récupèrent sur le portail des licences, à la demande. Elle suit alors le même chemin que la page App : clé vérifiée hors ligne d'abord, chiffrée, configuration conservée dans son historique, serveur reconstruit aussitôt ; réservé aux superutilisateurs.
+
 Avant de la coller, la clé peut être vérifiée sur le serveur : `liberty-license verify <clé>` (avec Docker : `docker exec -u liberty liberty-next liberty-license verify <clé>`).
 
 ---

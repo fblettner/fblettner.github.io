@@ -191,7 +191,7 @@ The page refreshes itself every two seconds while the run is in progress (*live*
 |---|---|
 | **Summary** | Job, Trigger (`scheduled` or `manual`, and who or what started it — `schedule:<name>` for one of the job's schedules, a user name, or `call_job:<job>@<run>` for a job called by another), **Environment** (the pool the run worked on, or *the main database*), Started, Finished, Rows affected. |
 | **Run with parameters** | Shown when the run was started with overrides: the values chosen for this run (shared parameters, step arguments, skipped steps, log level). |
-| **Steps** | One row per step: #, name, Type, Attempt, State, Error. A `file_load` step also shows *N read · N inserted · N rejected*, the file uploaded for this run — a click downloads it again — and, if needed, **Rejected rows (csv)**. |
+| **Steps** | One row per step: #, name, Type, Attempt, State, Error. A step left out on purpose — not picked in **Run with parameters**, or turned off for this installation — shows a neutral *Skipped* tag, with no error. A `file_load` step also shows *N read · N inserted · N rejected*, the file uploaded for this run — a click downloads it again — and, if needed, **Rejected rows (csv)**. |
 | **Log** | The lines written during the run, at the run's log level. **Follow** keeps the newest lines in view (**Pause** stops it); **Download** saves the whole log. |
 
 The log keeps the last 5,000 lines of a run.

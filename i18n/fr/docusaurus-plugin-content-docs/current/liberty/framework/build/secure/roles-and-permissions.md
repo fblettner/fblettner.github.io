@@ -339,7 +339,7 @@ Certains droits ne correspondent à aucune entrée de menu. Le bloc **Au-delà d
 |---|---|
 | Connecteur (toutes les requêtes) | Toutes les requêtes d'un connecteur. |
 | Requête | Une requête — pour un écran ouvert depuis un bouton ou un lien plutôt que depuis le menu. |
-| Point d'accès API | Un point d'accès d'un connecteur API. |
+| Point d'accès API | Un point d'accès d'un connecteur API. En tête de sa liste, **Appeler les routes /api depuis un autre système — créer un jeton d'API** (`token:api`) : voir [Un jeton pour un autre système](./sign-in.md#api-token). |
 | Tableau de bord | Un tableau de bord. |
 | Explorateur de données | Un modèle de l'explorateur, ou tous les modèles d'une application — voir [Explorateur de données](../../explorer/overview.md#access). |
 | nomaflow | **Suivre les tâches** (`nomaflow:view`) — les pages Tâches, Planning et Exécutions, les exécutions et leurs journaux ; **Créer et modifier les tâches** (`nomaflow:edit`) — créer, modifier, suspendre et reprendre des tâches ; exécute SQL et Python sans restriction de lignes. Voir [Administration de Nomaflow](../../../nomaflow/administration.md#permissions). |

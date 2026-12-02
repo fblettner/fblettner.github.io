@@ -1,6 +1,6 @@
 ---
 title: Dictionnaire
-description: "Le dictionnaire définit une seule fois chaque donnée — libellé, format, règle, valeur par défaut, traductions — et chaque colonne de requête qui y renvoie hérite de cette définition. Entrées, énumérations, lookups, séquences et listes du framework, partagés ou par connecteur, dans Liberty Next → Données → Dictionnaire."
+description: "Le dictionnaire définit une seule fois chaque donnée — libellé, format, règle, valeur par défaut, ligne d'aide, traductions — et chaque colonne de requête qui y renvoie hérite de cette définition. Entrées, énumérations, lookups, séquences et listes du framework, partagés ou par connecteur, dans Liberty Next → Données → Dictionnaire."
 keywords: [Liberty Next, dictionnaire, entrées, énumérations, lookups, séquences, libellés, formats, règles, BOOLEAN, ENUM, LOOKUP, SEQUENCE, LOGIN, SYSDATE, PASSWORD, POOL, traductions]
 ---
 
@@ -213,7 +213,9 @@ La liste de gauche affiche la clé de chaque entrée, son libellé en dessous, e
 | Advanced | **Align when saving** | Pour les colonnes caractères de longueur fixe : cadrage à droite, complété par des espaces ou par des zéros. Appliqué aux valeurs écrites et aux clés de la clause WHERE. Vide = cadrage à gauche. |
 | Advanced | **Stored width** | La longueur de stockage de la donnée, utilisée avec **Align when saving** quand la colonne physique est plus large. |
 | Advanced | **Keep on upgrade** | Marque l'entrée comme personnalisation locale : un package de mise à jour ne l'écrase pas. |
+| General | **Help** | Une ligne courte affichée sous le champ dans une fiche : ce qu'il faut saisir, ce que la valeur change. Elle tient sur une ligne, tronquée ; le texte entier apparaît au survol et se déplie d'un clic. L'aide propre à une colonne d'écran (**Help**) l'emporte sur celle de l'élément. |
 | Translations | une ligne par langue | Le libellé dans cette langue. |
+| Translations | **Help translations** | La ligne d'aide dans les autres langues. |
 
 La barre de l'élément propose **Find usages**, **Renommer**, **Cloner** et **Supprimer**. Renommer une entrée, un lookup ou une séquence met à jour ses références dans les autres fichiers de configuration (écrans, connecteurs, dictionnaire) puis recharge la configuration ; les modifications en attente doivent d'abord être enregistrées.
 
@@ -226,6 +228,7 @@ La barre de l'élément propose **Find usages**, **Renommer**, **Cloner** et **S
 | `date`, `datetime`, `timestamp` | Une date, avec ou sans l'heure. Le formulaire, la saisie en masse et les filtres proposent le sélecteur de date de l'application : un champ où la date reste saisissable (un jour impossible rétablit la valeur précédente) et un calendrier mensuel avec *Aujourd'hui* et *Effacer*, dont le titre ouvre le choix du mois et de l'année. Un champ `datetime` ou `timestamp` y ajoute un champ d'heure (`hh:mm` ou `hh:mm:ss`). Une valeur qui porte son fuseau horaire (un `timestamptz` PostgreSQL) s'affiche à l'heure locale du navigateur ; une valeur sans fuseau (`DATE` Oracle, dates JD Edwards) s'affiche telle qu'elle est stockée. |
 | `jdedate`, `jdetime` | Une date (CYYDDD) ou une heure (HHMMSS) JD Edwards, affichée comme une date ou une heure ordinaire. |
 | `jdenumber` | Un montant JD Edwards stocké sans sa virgule : avec **Decimals** à 2, la valeur stockée `12345` se lit et se saisit `123,45`, puis s'écrit de nouveau `12345`. Les filtres se saisissent en unités réelles ; les totaux et les lignes de détail de l'explorateur de données sont ramenés à la même échelle. L'[analyse](#scan-a-table) d'une table JD Edwards renseigne les décimales d'après le dictionnaire de données. |
+| `xml`, `code` | Un texte long qui se lit comme du code — un document XML, un journal, tout texte. La fiche l'affiche dans l'éditeur de code, avec les numéros de ligne et, pour le XML, sa coloration ; en lecture seule, un XML est mis en forme à raison d'un élément par ligne. **Copier** et **Télécharger** se trouvent au-dessus, le fichier portant la clé de l'enregistrement et le nom du champ ; c'est le texte stocké qui est copié, téléchargé et enregistré. L'éditeur est chargé au premier affichage d'un tel champ. |
 | `boolean` | Une coche ou une croix. |
 | `password` | Une valeur masquée. |
 | `url` | Un lien qui s'ouvre dans un nouvel onglet ; dans le formulaire, un bouton à côté du champ l'ouvre. Seules les adresses `http(s)` deviennent des liens (`www.…` reçoit `https://`). |
@@ -283,8 +286,10 @@ Une énumération est une liste fixe de codes, pour des valeurs connues à l'ava
 | Champ | Effet |
 |---|---|
 | **Label** | Le nom de la liste. |
-| **Values** | Une ligne par code : **Code** (le code stocké), **Label** (le texte affiché à sa place) et les **Translations** du libellé. |
+| **Values** | Une ligne par code : **Code** (le code stocké), **Label** (le texte affiché à sa place), **Colour** et les **Translations** du libellé. |
 | **Keep on upgrade** | Comme pour les entrées. |
+
+Une valeur dotée d'une **Colour** (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) s'affiche en étiquette de cette couleur dans la colonne de libellé de la grille et dans la fiche en lecture seule — un statut en vert une fois terminé, en rouge s'il est refusé. Vide : texte simple.
 
 Une entrée l'utilise avec **Kind of field** = *A fixed list of values* et **List of values** = l'énumération.
 
@@ -298,9 +303,10 @@ Un lookup est une requête dont les lignes remplacent un code par un libellé �
 |---|---|
 | **Description** | Ce que renvoie le lookup. |
 | **Application** | L'application dont la requête alimente la liste. Vide : celle de la colonne qui y renvoie. |
-| **Query** | La requête qui renvoie codes et libellés. Les boutons voisins modifient la requête, la clonent, en créent une ou la **génèrent** à partir d'une table. |
+| **Query** | La requête qui renvoie codes et libellés — sur un connecteur d'API, l'un de ses points d'accès qui renvoient des lignes (*Endpoints that answer rows*). Les boutons voisins modifient la requête, la clonent, en créent une ou la **génèrent** à partir d'une table. Pour un point d'accès, le bouton de modification ouvre son éditeur sur place ; les autres mènent à la page Connecteurs, où se créent les points d'accès — ouverte sur ce point d'accès pour un clonage, sur le connecteur d'API pour en ajouter ou en générer un. |
 | **Code column** | La colonne de résultat qui porte le code. |
 | **Label column** | La colonne de résultat affichée à la place du code. |
+| **Colour column** | La colonne de résultat qui donne la couleur de chaque valeur (`green`, `red`…) — une liste de statuts dont la requête indique lesquels sont en erreur. La valeur s'affiche alors en étiquette de couleur dans la grille et la fiche. Vide : texte simple. |
 | **More sources** | D'autres requêtes, éventuellement sur d'autres connecteurs ou d'autres bases, dont les lignes s'ajoutent à la liste. Chacune doit renvoyer les mêmes colonnes que la requête principale. |
 | **Key columns** | Les colonnes qui rendent le code unique quand un même code porte des libellés différents (un code par société, par exemple) : la grille les rapproche des colonnes de même nom de la ligne. |
 | **Columns handed back** | Les colonnes qu'une colonne d'écran peut recopier dans d'autres champs du formulaire au choix d'une ligne. |

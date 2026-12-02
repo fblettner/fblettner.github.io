@@ -336,10 +336,14 @@ Elle travaille sur l'**Environnement** de la planification, sinon sur celui de l
 | Partie | Contenu |
 |---|---|
 | Compteurs | Les exécutions prévues dans les 24 h, les planifications actives, les planifications désactivées, les tâches lancées à la main uniquement. |
+| Avertissement | *Le planificateur ne tourne pas sur ce serveur : les planifications actives n'ont pas de prochaine exécution ici.* — affiché quand des planifications actives existent sans qu'aucune ait de prochaine exécution. |
 | **Planifier une tâche** | Ouvre [Planifier une tâche](#schedule-a-job), la tâche à choisir d'abord. |
 | **À venir** | Chaque planification active à sa prochaine exécution, groupées par jour : *Aujourd'hui*, *Demain*, puis la date. Chaque ligne présente l'heure, le nom de la tâche avec celui de la planification à côté, l'horaire en clair (*chaque jour à 03:00*, *chaque lundi à 07:00*) avec le cron en dessous, l'échéance et l'état de la dernière exécution. |
-| **Planifiées mais désactivées** | Les planifications qui ne sont pas actives. |
-| **Lancées à la main uniquement** | Les tâches sans aucune planification, repliées, sous leur nom. |
+| **Actives, sans prochaine exécution** | Les planifications actives qui n'ont pas de prochaine exécution — le planificateur n'est pas lancé sur ce serveur. Elles restent actives et reprennent dès que le planificateur s'exécute. |
+| **Planifiées mais désactivées** | Les planifications qui ne sont pas actives, marquées *désactivée*. |
+| **Lancées à la main uniquement** | Les tâches sans aucune planification, repliées. |
+
+Les listes autres qu'*À venir* sont triées par nom de tâche, puis par nom de planification.
 
 Un clic sur une ligne ouvre cette planification dans [Planifier une tâche](#schedule-a-job) ; un clic sur une tâche de *Lancées à la main uniquement* ouvre la fenêtre sur une nouvelle planification de cette tâche. Le crayon à côté du nom de la planification ouvre l'éditeur de la tâche (*Ouvrir la tâche*).
 

@@ -179,6 +179,29 @@ Les deux mécanismes se complètent. Le minuteur proactif couvre le cas courant 
 
 ---
 
+## Un jeton pour un autre système \{#api-token\}
+
+Un autre système — une interface, un script, le serveur d'un partenaire — peut appeler les routes `/api` de Liberty au nom d'un utilisateur, avec un jeton personnel au lieu d'une connexion.
+
+1. Un rôle donne la permission : **Administrer → Accès**, un rôle, *Au-delà des menus*, type **Point d'accès API**, première ligne — **Appeler les routes /api depuis un autre système — créer un jeton d'API** (`token:api`).
+2. L'utilisateur ouvre son profil — son nom dans la barre du haut —, onglet **Jetons d'accès**, **Pour un autre système (API)** : la page donne l'**Adresse de l'API** et la façon d'envoyer le jeton ; **Valable (jours)** (90 par défaut), puis **Créer un jeton**. Le jeton n'est affiché qu'une fois et n'est pas conservé : il se copie aussitôt.
+3. L'autre système l'envoie à chaque appel : `Authorization: Bearer <jeton>`. Les routes sont décrites dans **Liberty Next → Documenter → Référence de l'API** — voir [Référence de l'API REST](../../../references/rest-api.md).
+
+```bash
+curl -H "Authorization: Bearer $LIBERTY_TOKEN" \
+     "https://liberty.example.com/api/sql/crm/customers_get?limit=50"
+```
+
+| Règle | Effet |
+|---|---|
+| Où il est accepté | Sur les routes `/api/…` seulement — jamais l'administration (`/admin`), `/auth` ni l'assistant. |
+| Au nom de qui | Le compte tel qu'il est à chaque appel : les permissions de ses rôles et son périmètre de données — **jamais en superutilisateur**, même quand le compte en est un. |
+| Durée | **Valable (jours)**, plafonnée par **Jeton d'API le plus long (jours)** dans **Liberty Next → Administrer → App → Connexion** (366 par défaut). |
+| Fin | À son expiration, quand le compte est désactivé ou perd `token:api`, et quand son mot de passe change — le moyen de mettre fin à un jeton qui a fuité. |
+| Distinct de celui de Claude | Le jeton pour Claude (MCP) et le jeton pour un autre système sont refusés là où va l'autre. |
+
+---
+
 ## Trop d'échecs de connexion \{#throttle\}
 
 Après 10 échecs de connexion pour un même nom d'utilisateur en 5 minutes, `/auth/login` répond *429 — Too many failed logins — try again in N s* jusqu'à la fin de la fenêtre. Depuis une même adresse cliente, la limite est cinq fois plus haute. Une connexion réussie remet le compteur de cet utilisateur à zéro.

@@ -230,7 +230,9 @@ L'[assistant IA](./ai-assistant.md) connaît les références croisées, la mont
 
 ## L'environnement JD Edwards choisi \{#environment\}
 
-Un même Nomajde peut servir plusieurs JD Edwards — production et test, deux installations — quand le connecteur JD Edwards s'appuie sur plusieurs bases (voir [Un connecteur sur plusieurs bases](../framework/connectors.md#multi-pool)). Une liste **Pool** apparaît alors dans la barre latérale, sous la liste des applications : la base principale sous son propre nom, puis les autres. Avec un seul JD Edwards, la liste n'apparaît pas et rien ne change.
+Un même Nomajde peut servir plusieurs JD Edwards — production et test, deux installations. Chaque environnement JD Edwards — sa base, son serveur AIS et son Server Manager — se règle dans un seul formulaire, sous [NomaHub → JD Edwards](../nomahub/application-environments.md#jdedwards), qui les lie aux connecteurs JD Edwards (voir [Un connecteur sur plusieurs bases](../framework/connectors.md#multi-pool)). Une liste **Pool** apparaît alors dans la barre latérale, sous la liste des applications : la base principale sous son propre nom, puis les autres. Avec un seul JD Edwards, la liste n'apparaît pas et rien ne change.
+
+Nomajde se trouve sous **JD Edwards** dans le sélecteur d'applications, sous le nom **NomaJDE**. Sa base propre — références croisées, plans de mise à jour, instantanés — se règle dans [NomaHub → NomaJDE](../nomahub/application-environments.md#own-database).
 
 ### Ce qui suit l'environnement choisi \{#environment-pages\}
 

@@ -263,6 +263,8 @@ Comme un lien vers le modèle, elle s'affiche pour qui peut utiliser le modèle 
 
 `/app/<app>/<page>` ouvre une page qu'une application livre avec ses plugins — une structure à parcourir, un parcours guidé, tout ce qui n'est ni une grille ni une fiche. L'entrée demande la permission `page:<app>:<page>`. Voir [Plugins → Les pages d'une application](../../apps/plugins.md#pages).
 
+Ses **Fixed values** (`params`) deviennent les valeurs du lien de la page (`/app/<app>/<page>?view=jobs`) : plusieurs entrées peuvent ouvrir une même page, chacune sur l'une de ses parties, chaque onglet portant le libellé de son entrée — voir [Plugins → Une page ouverte sur un objet](../../apps/plugins.md#page-params).
+
 Une page peut lire et enregistrer par les requêtes d'un écran — une fiche ouverte depuis la page, l'import des écrans. L'entrée indique alors ces écrans dans **Screens the page works through** (onglet *Advanced*) :
 
 - qui reçoit l'entrée reçoit ce dont les écrans ont besoin : leur lecture, et leur modification si l'entrée est accordée en **Lecture et modification** ;
@@ -271,6 +273,8 @@ Une page peut lire et enregistrer par les requêtes d'un écran — une fiche ou
 - le contrôle d'intégrité signale un écran indiqué ici qui n'existe pas.
 
 Laisser le champ vide pour une page qui ne passe que par ses propres fonctions.
+
+Une entrée `page` dont la cible est `/screens/<app>/<entry>` ouvre les écrans qu'elle nomme comme les onglets d'une même page — voir [Plusieurs écrans en onglets d'une même page](../screens/views.md#screen-tabs).
 
 ### Quand l'utiliser
 

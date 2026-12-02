@@ -1,7 +1,7 @@
 ---
 title: Columns
-description: "The columns of a Liberty Next screen, in the Screen Designer (Grid → Columns) — set each column's label, format, dictionary item, kind of field, default and filtering once; a list read from a table made in one step; both the grid and the dialog use them."
-keywords: [Liberty Framework, columns, dictionary item, kind of field, format, lookup, list from a table, filter, hidden, key, default]
+description: "The columns of a Liberty Next screen, in the Screen Designer (Grid → Columns) — set each column's label, format, dictionary item, kind of field, default and filtering once; a list read from a table made in one step; several codes, tags and colours; what sits above the list — the period, choices at the top, counted groups, a list beside the rows; both the grid and the dialog use them."
+keywords: [Liberty Framework, columns, dictionary item, kind of field, format, lookup, list from a table, filter, filter operators, period at the top, choices at the top, counted groups, several codes, help, hidden, key, default]
 ---
 
 # Columns
@@ -216,6 +216,11 @@ The dictionary is Liberty's shared vocabulary — one entry defines a field's la
 | **Alignment** | Left, right or centred. Blank follows the kind of value (numbers right, text left). |
 | **Format** | How to render the value — date, number, yes / no, currency… Overrides the dictionary format. Drives both the grid cell and the form field. |
 | **Long Text**, **Name = value list** | Two formats worth knowing. *Long Text* is typed in a multi-line box, in the record form and in the grid's edit mode, and keeps its line breaks. *Name = value list* shows a text of `name = value` lines as rows of fields in the record form (add, remove, **As text** / **As fields**); with **Parameters of the service in** — the column of the screen that names an endpoint — it becomes that endpoint's own form, one labelled field per parameter. |
+| **XML text**, **Code or log text** | The formats `xml` and `code`, for a long text read as code — a UBL document, a log. The record form shows it in the code editor, with line numbers and, for XML, its colours; read only, an XML is laid out one element per line. **Copy** and **Download** sit above it — the file is named after the record's key and the column (`8001_RM_00001_ubl.xml`); what is copied, downloaded and saved is the stored text, not the laid-out one. The field stays editable when the screen saves it. |
+| **Help** | A short line said under the field in the record form — what to type, what it changes. It takes one line, cut short: the whole text shows on hover and unfolds on a click. Blank uses the dictionary item's help; **Help translations** gives the line in the other languages. |
+| **Said under it** | Another column of the row, said under the value in the grid in smaller, muted text — a label with its help under it, a name with its code. |
+| **Colour from** | A column of the row that gives the value its colour (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`): the value is shown as a tag of that colour — a state the query has already judged. Blank: plain text, or the colours of the column's list. |
+| **Several values as tags** | The value holds several, separated by commas (`global, crm`): each is shown as a tag. |
 | **On a phone** | Where the column goes on a card, when the grid is a list of cards: `title` puts it in the card's heading, `show` always gives it a line, `hide` never shows it. Blank: the grid decides. See [Phone and tablet](../../mobile.md#card-setting). |
 
 ### Kind of field \{#kind\}
@@ -237,13 +242,16 @@ The dictionary is Liberty's shared vocabulary — one entry defines a field's la
 
 Only the field the chosen kind needs is shown, under the name of what it is for that kind. The effect of each kind on writes is described in [Dictionary → Kinds of field](../../dictionary.md#rules).
 
-A list read from a table adds three settings:
+A list — fixed or read from a table — adds these settings:
 
 | Field | Notes |
 |---|---|
 | **Code only** | Shows the code alone in the grid, without its description. |
-| **Values given to the list** | Values of the record that narrow the list's query — for instance the application of the row, to offer only that application's roles. See [Parameter binding](../queries/parameter-binding.md). |
+| **Shown as** | The list as **one** grid column instead of two (the code column and the label column), as the Data Explorer shows a coded field: *both* — the code and its label together (`RI · Invoice`) —, *label* or *code*. Blank keeps the two columns. Filtering, sorting and the export use the text shown; editing still picks a code. |
+| **Values given to the list** | Values of the record that narrow the list's query — for instance the application of the row, to offer only that application's roles. A value may come from a column the form does not show (the record's hidden key): it is read from the record, the form's values over it. See [Parameter binding](../queries/parameter-binding.md). |
 | **Fills other fields** | When a line is picked, copies columns of that line into other fields of the record. |
+
+A value of the list may carry a colour, set in the dictionary (**Colour** on an enum's value, **Colour column** on a list read from a table): the grid's label column and the read-only form then show it as a coloured tag — see [Dictionary → Enums](../../dictionary.md#enums).
 
 **Another kind when** gives the field another kind — another list, another enum, a yes / no box — while another column has a given value. See [Form conditions](../../form-conditions.md).
 
@@ -261,6 +269,24 @@ When the list does not exist yet, **New list from a table…**, under **List fro
 | **Generated SQL — editable** | The query, as it will be saved. |
 
 **Save** adds the query to the application's list queries and the list to its dictionary — two new objects, nothing existing is changed —, reloads the configuration and picks the new list in the column.
+
+### A column holding several codes \{#multiple\}
+
+A list column may hold several codes in one value (`errorTech,terminal`) — the statuses a rule applies to, the pages a role opens. Set on the Rules tab:
+
+| Field | Notes |
+|---|---|
+| **Several codes** | The grid shows one tag per code, with its label and colour; the record form offers a list to tick several. The value is written back with the codes in the order they were ticked. |
+| **Separator** | What separates the codes in the value — a comma by default. |
+| **As cards to tick** | In the record form, the choices as cards instead of a list: one card per choice, with its box, "n of m ticked" and **All** / **None** per group — the way an access editor grants pages. |
+| **Cards grouped by** | A column of the list's rows whose values head the groups of cards (a page's menu, an action's view). |
+| **Card hint** | A column of the list's rows shown under each card's label — what the choice gives. |
+
+**Separator** and **As cards to tick** are offered once **Several codes** is ticked; **Cards grouped by** and **Card hint** once **As cards to tick** is.
+
+### Names inserted in a text \{#insert-names\}
+
+**Names to insert** (Rules tab) suits a text written now and filled in later — a message with `{doc}` and `{status}` in it. It names a list of the dictionary: a chooser *Insert a name…* sits under the field, and the name picked is put in braces where the cursor is.
 
 ### Edit
 
@@ -293,7 +319,7 @@ A key is not locked automatically when a record is edited: tick **Read only when
 
 | Field | Notes |
 |---|---|
-| **Filter** | The column appears in the filters above the grid. The user picks a value to narrow the grid; on a column with a fixed list of values, several values at once, and a code typed beyond the list is accepted. A list read from a table keeps a single choice. A date column (`date`, `datetime`, `timestamp` format, or a date type in the database) filters by a [period](#period). |
+| **Filter** | Whether the reader filters on this column, and where — three choices side by side: *No filter*; *In the filters*, a field of the **Advanced filters** panel, opened on demand; *At the top*, on the line above the list where it is always in sight — for the few choices a reader makes first (see [Choices at the top](#choices-at-the-top)). Each field has its [operator](#operators). A date column (`date`, `datetime`, `timestamp` format, or a date type in the database) filters by a [period](#period); placed at the top, it joins the screen's [period at the top](#period-at-the-top). |
 | **Period shown at first** | On a date column with **Filter**, the period the screen opens on: today, yesterday, last 7 or 30 days, this or last month, this quarter, this or last year, last 12 months. Blank or *all*: no period, every row. The screen's first automatic run already applies it. |
 | **Narrowed by** | Cascading filter — narrows this column's choices with another filter's value: **Filter** (the other filter) and **Matched on** (the column of this list compared with that filter's value). |
 | **Shown only when** | In the grid, hides the column when a filter is set to a value outside the condition; in the form, shows the field only while the form's values match. |
@@ -313,7 +339,7 @@ For a `STATUS` column on a customers screen, the settings usually are:
 | **List of values** | `STATUS_CODES` (an enum of the dictionary) |
 | **Default value** | `OPEN` |
 | **Required** | ✓ |
-| **Filter** | ✓ |
+| **Filter** | *In the filters* |
 
 That renders a dropdown in the form (sourced from the `STATUS_CODES` enum), pre-fills new records with `OPEN`, requires a value, and adds a filter to the grid.
 
@@ -337,13 +363,28 @@ The column list is therefore mostly **empty** for well-dictionary'd installs —
 
 ## Filtering and cascading filters
 
-When a column has **Filter** ticked, a chip for it appears in the grid's filter panel. The user picks a value, the grid re-runs the read query with that value bound to the matching `:placeholder` param. The query is responsible for accepting the bind.
+A column whose **Filter** is *In the filters* gets a field in the grid's **Advanced filters** panel; *At the top* puts it on the line above the list (see [Above the list](#above-the-list)). The user picks a value and an operator, and the run sends both: the server applies them to the rows of the read query, which needs no placeholder for them.
+
+### Operators \{#operators\}
+
+Each filter field starts with its operator — a small button before the value, opening the list of operators:
+
+| The field | Operators |
+|---|---|
+| A text | *contains*, *equals*, *not equals*, *starts with*, *ends with*, *is empty*, *is not empty*. |
+| A list of values (fixed or read from a table) | *include*, *exclude*, *is empty*, *is not empty*. |
+
+*Is empty* and *is not empty* take no value: they ask whether the column holds one. A text of blanks counts as empty, and so does a JD Edwards date of 0. *Not equals* and *exclude* keep the rows that hold no value at all.
+
+On a screen that reads an endpoint, an *equals* may carry several values separated by commas (`a,b`): a row is kept when it holds one of them — what a [counted group](#counted-groups) sends. On a column holding several values (**Several values as tags**, **Several codes**), each of its values is compared.
 
 ### A period on a date column \{#period\}
 
 On a date column, the filter panel shows a period instead of a single date: the same picker as the dashboards, with its presets (*Today*, *Yesterday*, *Last 7 days*, *Last 30 days*, *This month*, *Last month*, *This quarter*, *This year*, *Last year*, *Last 12 months*, *All dates*) and a two-month calendar for a custom range. The run sends the two bounds as `<COL>_from` and `<COL>_to`, and the server bounds the column itself — the read query needs no placeholder for them. A period ending on a day keeps all of that day's rows, times included.
 
-A drill or a link that passes a date to a date column opens the screen on that one day.
+A drill or a link that passes a date to a date column opens the screen on that one day; a link may also give a whole period — see [Links that open the screen](#links).
+
+### Cascading filters
 
 **Cascading filters** narrow one filter's options based on another. The classic case: a *Role* dropdown that shows only roles for the currently-picked *Application*:
 
@@ -351,11 +392,209 @@ A drill or a link that passes a date to a date column opens the screen on that o
 |---|---|
 | **Kind of field** | *A list read from a table* |
 | **List from a table** | `get_roles` |
-| **Filter** | ✓ |
+| **Filter** | *In the filters* |
 | **Narrowed by → Filter** | `APPS_ID` (the parent filter) |
 | **Narrowed by → Matched on** | `APP_ID` (the column of the list's query that matches the parent filter's value) |
 
 When the user picks an application, the role lookup re-runs with the application id bound — the user only sees that application's roles.
+
+---
+
+## Above the list \{#above-the-list\}
+
+A screen can put above its list what a reader picks first, apart from the **Advanced filters**: one period, a few choices, chips that count the rows by group, and a list of values beside the rows. Everything here is set on the Screen Designer's **Grid → Views** tab, except a column's own *At the top*.
+
+<svg viewBox="0 0 1320 434" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="cabv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="cabv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="cabv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="cabv-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="880" height="394" rx="14" fill="url(#cabv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Invoices</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">The invoices of the company, issued and received, with their status.</text>
+  <rect x="240" y="80" width="236" height="26" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="252" y="97" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">▦</text>
+  <text x="268" y="97" fill="#e2e8f0" fontSize="10" fontFamily="system-ui, sans-serif">Nov 3 – Dec 2, 2026</text>
+  <text x="388" y="97" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Updated ▾</text>
+  <rect x="490" y="81" width="160" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="509.5" y="96.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">All</text>
+  <rect x="530" y="82" width="53" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="556.5" y="96.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Issued</text>
+  <line x1="584" y1="86" x2="584" y2="100" stroke="#334155" strokeWidth="1"/>
+  <text x="617.0" y="96.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Received</text>
+  <rect x="662" y="82" width="130" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="672" y="96.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Company ▾</text>
+  <rect x="806" y="88" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M808.5,93.5 L810.8,95.8 L814.8,91" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="823" y="97" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Open items only</text>
+  <rect x="240" y="118" width="119" height="24" rx="6" fill="rgba(255,69,58,0.14)" stroke="#f87171" strokeWidth="1"/>
+  <circle cx="251" cy="130" r="3.5" fill="#f87171"/>
+  <text x="260" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">To correct</text>
+  <text x="331" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">26</text>
+  <line x1="337" y1="122" x2="337" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M344.5,128 L348,132 L351.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <rect x="367" y="118" width="141" height="24" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
+  <circle cx="378" cy="130" r="3.5" fill="#fb923c"/>
+  <text x="387" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Decision needed</text>
+  <text x="480" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">4</text>
+  <line x1="486" y1="122" x2="486" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M493.5,128 L497,132 L500.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <rect x="516" y="118" width="119" height="24" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
+  <circle cx="527" cy="130" r="3.5" fill="#4a9eff"/>
+  <text x="536" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Processing</text>
+  <text x="607" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">46</text>
+  <line x1="613" y1="122" x2="613" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M620.5,128 L624,132 L627.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <rect x="643" y="118" width="114" height="24" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
+  <circle cx="654" cy="130" r="3.5" fill="#4ade80"/>
+  <text x="663" y="133.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Completed</text>
+  <text x="729" y="133.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">96</text>
+  <line x1="735" y1="122" x2="735" y2="138" stroke="#334155" strokeWidth="1"/>
+  <path d="M742.5,128 L746,132 L749.5,128" fill="none" stroke="#94a3b8" strokeWidth="1.3"/>
+  <text x="771" y="133.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Show all</text>
+  <rect x="240" y="152" width="840" height="26" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="169" fill="#cbd5e1" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">›  Advanced filters (1)</text>
+  <rect x="240" y="192" width="190" height="204" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="248" y="200" width="174" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="258" y="215" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">All</text>
+  <text x="414" y="215" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">168</text>
+  <text x="254" y="240" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SALES</text>
+  <text x="254" y="258" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Stores</text>
+  <text x="414" y="258" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">74 · 3 gaps</text>
+  <text x="254" y="280" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Central</text>
+  <text x="414" y="280" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">52</text>
+  <text x="254" y="302" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Export</text>
+  <text x="414" y="302" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">18</text>
+  <text x="254" y="330" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PURCHASES</text>
+  <text x="254" y="348" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Suppliers</text>
+  <text x="414" y="348" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">20</text>
+  <text x="254" y="370" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Services</text>
+  <text x="414" y="370" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">4</text>
+  <rect x="442" y="192" width="638" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DOC</text>
+  <text x="522" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
+  <text x="652" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CUSTOMER</text>
+  <text x="822" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUS</text>
+  <text x="942" y="209.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UPDATED</text>
+  <rect x="442" y="224" width="638" height="30" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8001</text>
+  <text x="522" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Invoice</text>
+  <text x="652" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="822" y="231.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="242.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">To correct</text>
+  <text x="942" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Today</text>
+  <rect x="442" y="258" width="638" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8002</text>
+  <text x="522" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RM · Credit note</text>
+  <text x="652" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <rect x="822" y="265.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="276.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">To correct</text>
+  <text x="942" y="276.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Yesterday</text>
+  <rect x="442" y="292" width="638" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8005</text>
+  <text x="522" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Invoice</text>
+  <text x="652" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="822" y="299.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="310.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">To correct</text>
+  <text x="942" y="310.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">28/11/2026</text>
+  <rect x="442" y="326" width="638" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">8011</text>
+  <text x="522" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Invoice</text>
+  <text x="652" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <rect x="822" y="333.0" width="65" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="854.5" y="344.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">To correct</text>
+  <text x="942" y="344.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">27/11/2026</text>
+  <text x="652" y="250" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="652" y="284" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="452" y="374" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">4 rows · 38 ms</text>
+  <rect x="20" y="70" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="85" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Period at the top</text>
+  <text x="30" y="98" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one picker, its date chosen</text>
+  <line x1="200" y1="87.0" x2="240" y2="93" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="20" y="122" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="137" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Counted groups</text>
+  <text x="30" y="150" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click filters, the arrow ticks</text>
+  <line x1="200" y1="139.0" x2="240" y2="130" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="20" y="180" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="195" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Advanced filters</text>
+  <text x="30" y="208" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the columns In the filters</text>
+  <line x1="200" y1="197.0" x2="240" y2="165" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="20" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">List beside the rows</text>
+  <text x="30" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a value per line, its count</text>
+  <line x1="200" y1="297.0" x2="240" y2="300" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Fixed list at the top</text>
+  <text x="1130" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">seven values or fewer: segments</text>
+  <line x1="1120" y1="57.0" x2="600" y2="82" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Choices at the top</text>
+  <text x="1130" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a list, a yes / no box</text>
+  <line x1="1120" y1="113.0" x2="870" y2="104" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="240" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Shown as: both</text>
+  <text x="1130" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the code and its label, one column</text>
+  <line x1="1120" y1="257.0" x2="562" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Said under it</text>
+  <text x="1130" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">another column, smaller</text>
+  <line x1="1120" y1="317.0" x2="692" y2="258" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+  <rect x="1120" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Colour of the value</text>
+  <text x="1130" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">from the list or a column</text>
+  <line x1="1120" y1="377.0" x2="882" y2="276" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
+</svg>
+
+### The period at the top \{#period-at-the-top\}
+
+**Period at the top** names the date columns the screen's period applies to. One period picker — presets and calendar — is then shown above the filters instead of one period per column in the panel; with several columns, the picker also offers the date the period is on (the document date, the date of the last change…), the first column named being the default. Each column named must be a date column with a filter; it leaves the filter panel, and the period the screen opens on is its own **Period shown at first**. A date column whose **Filter** is *At the top* joins the same picker.
+
+On a screen that loads by itself (**Load on opening**), picking a period or the date it is on reads the list again at once — no click on **Run**.
+
+### Choices at the top \{#choices-at-the-top\}
+
+**Choices at the top** names what sits on the period's line, in this order: parameters of the read query or endpoint (a direction, a yes / no choice) and filter columns. The filter columns whose **Filter** is *At the top* follow them.
+
+| What is shown | Drawn as |
+|---|---|
+| A parameter named like a dictionary item | What the item says, in the reader's language: its label, and a yes / no box for *A yes / no box*, a dropdown of its values for *A fixed list of values*, a searchable list of its values with their labels for *A list read from a table*. |
+| Another parameter | Its ordinary input field. |
+| A filter column whose list is fixed, with seven values or fewer | A row of segments — *All*, then each value by its label: one click filters on it. |
+| Any other filter column | Its filter field, with its operator. |
+
+On a screen that loads by itself, a choice made there reads the list again at once.
+
+### Counted groups \{#counted-groups\}
+
+**Counted groups** shows the values of one filter column gathered in a few groups, each a chip with its count — statuses as *To correct 26 · Processing 46 · Completed 96*. A click on a chip filters the list on the group's values; its arrow opens them, each with its count and a box to tick, and **Show all** clears the choice. The values ticked are sent together to the filter column, separated by commas.
+
+| Field | Notes |
+|---|---|
+| **Column filtered** | The filter column the ticked values go to. It leaves the filter panel. |
+| **Groups and counts** | A read query — or an endpoint that answers rows — giving one row per value, in the order of the chips: `GROUP` (the group's id), `GROUP_LABEL`, `TONE` (the chip's colour: `neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`), `VALUE`, `LABEL`, `COUNT`. |
+| **Application of the query** | The application holding that query; blank for the screen's own. |
+
+The counts are read with the screen's own period, choices and filters — except the column filtered — so a count says how many rows a tick would list. On a screen that reads an endpoint, a period the endpoint takes as parameters is left to its server.
+
+### A list beside the rows \{#side\}
+
+**List beside the rows** shows the values of one filter column in groups to the left of the list, each value a line with its label, its count and a short note (*74 · 3 gaps*): a click lists the rows holding that value, **All** lists them all — a reference read by subject. Its fields are those of the counted groups; its query answers the same columns, without `TONE`, plus `NOTE` said beside the count. On a column holding several values (**Several values as tags**), a row is counted under each of them.
+
+### Links that open the screen \{#links\}
+
+A link that opens a screen (`/screen/<app>/<screen>?…`) may give it values:
+
+| In the link | Effect |
+|---|---|
+| A filter column, `STATUS=ERROR` | The filter, set to that value. A date on a date column opens that one day. |
+| `<COLUMN>_from` / `<COLUMN>_to` | A period on that date column (either bound alone is a period too). |
+| `<COLUMN>_month=2026-04` | That whole month — what a chart's bar per month hands over. |
+| A parameter of the read | That parameter, filled. |
+
+On a screen with a period at the top, the link's period replaces the reader's own, and a link without a period shows every date. A link that gives values runs the screen at once, even when it waits for **Run** (no **Load on opening**); opened without values, such a screen still waits.
 
 ---
 
@@ -379,7 +618,9 @@ To reorder:
 |---|---|---|
 | **Dictionary item** `USR_ID` but no dictionary entry named `USR_ID`. | Label and format fall back to the column name verbatim. | Add the dictionary entry, or set **Label** and **Format** on the column. |
 | *A list read from a table* but **List from a table** blank. | The dropdown is empty. | Pick a list, or make one with **New list from a table…**. |
-| **Narrowed by** set but **Filter** not ticked. | The cascade does nothing — the source filter never fires. | Tick **Filter** AND set **Narrowed by**. |
+| **Narrowed by** set but **Filter** is *No filter*. | The cascade does nothing — the source filter never fires. | Set **Filter** to *In the filters* or *At the top* AND set **Narrowed by**. |
+| **Counted groups** or **List beside the rows** on a column whose **Filter** is *No filter*. | No chips, no list beside the rows. | Give the column a filter: the groups need a filter column to send their values to. |
+| **Period at the top** names a column that is not a date column with a filter. | No period picker above the list. | Name date columns whose **Filter** is set. |
 | **Required** on a column the read query doesn't return. | The dialog saves with NULL; if the DB has a NOT NULL constraint, the write fails. | Add the column to the read query, or untick **Required**. |
 | **Key** on a non-unique column. | Excel import treats duplicate values as updates of the same row. | Verify the key columns genuinely identify a row uniquely. |
 | **Format** *currency* but the value is in cents (integer). | The grid renders `1,234.00` for `123456`. | Format expects the value in the unit you want displayed — divide by 100 in the query, or use a Python step before display. |

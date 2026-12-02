@@ -164,7 +164,7 @@ Configurer le menu d'abord ; activer `show_in_switcher` ensuite. Manquer la seco
 
 ## Étape 1 — Sur le connecteur
 
-Ouvrir **Liberty Next → Données → Connecteurs** et choisir le connecteur dans la liste — les connecteurs qui ont un menu sont sous **Applications**, les autres sous **Sources de données**. Son étape **Réglages** s'ouvre en premier. Les champs pertinents pour « ceci est une application » (intitulés **Show In Switcher**, **Home** et **Home By Role** dans le formulaire) :
+Ouvrir **Liberty Next → Données → Connecteurs** et choisir le connecteur dans la liste — les connecteurs qui ont un menu sont sous **Applications**, les autres sous **Sources de données**. Son étape **Réglages** s'ouvre en premier. Les champs pertinents pour « ceci est une application » (intitulés **Show in the application list**, **Home page** et **Home page per role** dans le formulaire d'un connecteur SQL ; **Afficher dans le sélecteur**, **Accueil** et **Accueil par rôle** dans l'éditeur d'un connecteur API) :
 
 | Champ | Notes |
 |---|---|

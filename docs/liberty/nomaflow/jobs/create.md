@@ -224,7 +224,7 @@ A job's **Environment** is the pool its steps work on — the database of a conn
 
 ### Retry policy
 
-**Retry failed steps**, then **Attempts** (tries in all), **Backoff** (`fixed` or `exponential`) and **Base seconds** between tries. The policy applies to each step.
+**Retry failed steps**, then **Attempts** (tries in all), **Backoff** (`fixed` or `exponential`) and **Base seconds** between tries. The policy applies to each step. A field the job leaves blank shows the value the server applies — 1 attempt, `fixed`, 60 seconds — and is written into the job only when changed.
 
 ### Alerts \{#alerts\}
 
@@ -368,7 +368,7 @@ The parameters the job's page asks for when a user starts it [from an applicatio
 | **Name** | The argument the value is given to (`company`, `apps_id`). |
 | **Label**, then **In the other languages** | The label the page shows, then the same label per language — left blank, the label above is shown. Default: the name. |
 | **Goes to** | The step that receives the value; **Every step** by default. |
-| **Choices** | *A value typed freely*; *A fixed list* (**Values**, one per row: the page refuses any other value); *The rows of a query* (**Connector**, **Query**, **Value column**, **Label column**); *The Explorer models of an application* (**Application**); *The test suites* (**Of the connector**, or **Every suite**); *The databases* (**Those the connector runs on** — its main database first —, or **Every database** of the installation); *The connectors* (**Of the type** *Databases (SQL)* or *Web services (API)*, or **Every connector**). |
+| **Choices** | *A value typed freely*; *A fixed list* (**Values**, one per row: the page refuses any other value); *The rows of a query* (**Connector**, **Query** — a read query, or an API connector's endpoint that answers rows —, **Value column**, **Label column**); *The Explorer models of an application* (**Application**); *The test suites* (**Of the connector**, or **Every suite**); *The databases* (**Those the connector runs on** — its main database first —, or **Every database** of the installation); *The connectors* (**Of the type** *Databases (SQL)* or *Web services (API)*, or **Every connector**). |
 | **Default** | The pre-filled value. |
 | **Required** | The job does not start without a value. A switched-on schedule must give it one — itself, through its preset or from the job's value —, or it is refused: see [Schedules](./schedules.md#required). |
 | **Several values** | Shown as checkboxes, with **All**. |

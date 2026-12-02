@@ -242,7 +242,7 @@ A dialog field displays a screen column, and the column carries every behaviour.
 |---|---|
 | **Breadcrumb** | *Dialog title › FIELD* — a click on *Dialog title* goes back to the dialog's own settings. |
 | **Field** | The field's name and, with several form tabs, the **Tab** it sits on. |
-| **Column configuration** | The column's full editor — the same as in Grid → Columns: label, format, dictionary entry (`dd`), rule and lookup binds, required / read-only flags, conditions, defaults, and the field's span on the dialog grid (**Display ▸ Colspan**). A change applies to the grid as well. |
+| **Column configuration** | The column's full editor — the same as in Grid → Columns: label, help line, format, dictionary entry (`dd`), rule and lookup binds, required / read-only flags, conditions, defaults, and the field's span on the dialog grid (**Display ▸ Colspan**). A change applies to the grid as well. |
 | **Events** | The hooks wired on the screen, by event, for information — they are edited on the **Actions** stage. |
 | **Delete field** | Removes the field from the tab; the column stays on the screen. |
 
@@ -386,6 +386,8 @@ Each tab can carry its own action list — buttons shown inside the tab, set und
 | A *Test webhook* button on a notification tab. | Only meaningful in that context. |
 | A *Refresh from source* button on a sync tab. | Re-pulls data the tab displays. |
 
+A button with **Offered when** is shown only on the records where its conditions hold, the values typed in the form taken over the stored ones — a *Resend* button on a rejected invoice only. See [Form conditions → Buttons of a form tab](../../form-conditions.md#tab-buttons).
+
 The action editor opens in the **Inspector** when you click an action's row — the Inspector shows one thing at a time (a field OR an action). Selecting a field clears the action selection and vice versa.
 
 See [Actions and lifecycle](./actions-and-lifecycle.md) for the full action types.
@@ -403,7 +405,7 @@ The dialog's title sits at the top of the modal when it opens. Set it in the Ins
 | Mistake | Symptom | Fix |
 |---|---|---|
 | Field on a tab references a column that doesn't exist in the read query. | The dialog shows the field but the value is always blank, and saving sends no value for it. | Either add the column to the read query or remove the field from the tab. |
-| `lookup_param_binds` references a field that's not on the same tab. | The bind resolves to NULL at submit. | Either move the source field onto the same tab or use a cross-tab binding (the engine reads the whole form state, but the inspector's Param dropdown only lists fields visible on the current tab). |
+| `lookup_param_binds` names a column the read query does not return. | The list is read with that value empty. | Add the column to the read query. A bind reads the whole record — a field of another tab, a column the form does not show such as a hidden key —, the values typed in the form taken over the stored ones. |
 | `colspan = 3` on a 2-column grid. | The field overflows; layout breaks. | Cap `colspan` at the tab's `cols`. |
 | Two fields with the same `name` on the same tab. | The save sends two values for the same column; the second wins. | Each field's `name` must be unique within the dialog. |
 | `hide_on_add = true` AND `hide_on_edit = true`. | The tab never appears. | Either flip one off or drop the tab. |

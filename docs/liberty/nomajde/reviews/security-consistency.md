@@ -8,7 +8,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, security consistency, Security Workbench
 
 **Reviews → Security consistency** reads the JD Edwards EnterpriseOne security for what does not add up. A security that grew over years holds lines nobody would write again: lines for users who left, lines that repeat what another line says, row security that restricts nothing. Twelve checks read the Security Workbench (`F00950`), the profiles (`F0092`), the roles and their sequence (`F00926`) and the role assignments (`F95921`), and list each line to review **with what to do**.
 
-There is nothing to choose: the page opens on its last reading and says when it was made; **Read again** reads anew. Nothing is changed: the corrections are made in the [Security Workbench](../security-maintenance/security-workbench.md), the Security Maintenance screens or [Security Management](../security-management/overview.md).
+There is nothing to choose: the page opens on its last reading and says when it was made, beside its title; the refresh icon (**Refresh**) reads anew. Nothing is changed: the corrections are made in the [Security Workbench](../security-maintenance/security-workbench.md), the Security Maintenance screens or [Security Management](../security-management/overview.md).
 
 ---
 
@@ -25,9 +25,9 @@ There is nothing to choose: the page opens on its last reading and says when it 
   <rect x="220" y="20" width="760" height="322" rx="14" fill="url(#njcons-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Security consistency</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Security lines that serve nothing or contradict each other.</text>
-  <text x="894" y="47.5" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Read on 28 Nov at 06:10</text>
+  <text x="894" y="47.5" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Updated 06:10</text>
   <rect x="902" y="34" width="60" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="932.0" y="47.5" fill="#e2e8f0" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read again</text>
+  <text x="932.0" y="47.5" fill="#e2e8f0" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
   <rect x="240.0" y="76" width="137.6" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
   <text x="250.0" y="100" fill="#fb923c" fontSize="15" fontWeight="700" fontFamily="system-ui, sans-serif">57</text>
   <text x="250.0" y="114" fill="#64748b" fontSize="7" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TO REVIEW</text>
@@ -121,7 +121,7 @@ There is nothing to choose: the page opens on its last reading and says when it 
   <text x="1010" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">for each finding</text>
   <line x1="1000" y1="257.0" x2="840" y2="239" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
   <rect x="1000" y="24" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="39" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Read again</text>
+  <text x="1010" y="39" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Refresh</text>
   <text x="1010" y="52" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">reads anew, for everybody</text>
   <line x1="1000" y1="41" x2="966" y2="44" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#njcons-arrow)"/>
 </svg>
@@ -130,7 +130,7 @@ There is nothing to choose: the page opens on its last reading and says when it 
 
 ## Reading the page \{#read\}
 
-The reading is kept, as the Monitoring pages' are: the page opens at once on the last one, made by anyone's last **Read again**, and the bar above the figures says when it was made (*Read at 06:10*, with the day when it is older than today). **Read again** runs the twelve checks anew and replaces the kept reading for everybody; *reading…* shows until they are done, the previous reading staying on screen meanwhile. With no reading kept yet, the first opening reads. With several JD Edwards, each [environment](../overview.md#environment) keeps its own reading.
+The reading is kept, as the Monitoring pages' are: the page opens at once on the last one, made by anyone's last refresh, and the page header, beside the title, says when it was made (*Updated 06:10*, with the day when it is older than today). The refresh icon (**Refresh**), beside that time, runs the twelve checks anew and replaces the kept reading for everybody; *reading…* shows until they are done, the previous reading staying on screen meanwhile. With no reading kept yet, the first opening reads. With several JD Edwards, each [environment](../overview.md#environment) keeps its own reading.
 
 The figures:
 
@@ -148,7 +148,7 @@ The list gives one row per finding: **Finding**, **Severity**, **User / role**, 
 
 Every read stops at the rows the JD Edwards connector allows: its **Rows read at most**, else its pool's (see [Tuning](../../framework/connectors.md#pool-tuning)), else 1 000. Nothing else limits them, so on a large system this setting decides whether the page sees the whole security.
 
-- When the read of the Security Workbench lines, the profiles, the role sequences or the role assignments reaches it, a banner says so: *A reading stopped at N rows, the most the JD Edwards pool allows … Raise it to read everything.* What the page finds is then incomplete; raise the pool's **Rows read at most** and **Read again**.
+- When the read of the Security Workbench lines, the profiles, the role sequences or the role assignments reaches it, a banner says so: *A reading stopped at N rows, the most the JD Edwards pool allows … Raise it to read everything.* What the page finds is then incomplete; raise the pool's **Rows read at most**, then refresh the page.
 - When the list of the objects (F9860 and F9865) reaches it, the check *A line on an object or a form that does not exist* is left out, with the banner on the Object Librarian, rather than report as missing objects that exist but were not read.
 - When the list of the roles that hold menu filtering or UDO security lines reaches it, the check *A role with no security line* is left out for the same reason.
 

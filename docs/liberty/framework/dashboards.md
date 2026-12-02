@@ -1,12 +1,12 @@
 ---
 title: Dashboards
-description: "Liberty Next dashboards: KPIs, figures, decision lists, proportion bars, charts and tables over connector queries on a 12-column grid, Excel and PDF export, a period with presets and comparison with the previous period, dictionary filters, a cache with Refresh — built in Liberty Next → Insight → Dashboards and opened from the menu."
-keywords: [Liberty Next, dashboard, KPI, figure, list, bars, synthesis, export, Excel, PDF, chart, table, widget, period, previous period, compare_previous, PERIOD_FROM, filters, dashboards.toml, cache]
+description: "Liberty Next dashboards: KPIs, figure cards, decision lists, proportion bars, charts, tables and pivots over connector queries or API endpoints on a 12-column grid, cards that open the rows behind them and act on them, live dashboards, Excel and PDF export, a period with presets and comparison with the previous period, dictionary filters and fixed choices, a cache with Refresh — built in Liberty Next → Insight → Dashboards and opened from the menu."
+keywords: [Liberty Next, dashboard, KPI, figure, list, bars, pivot, synthesis, export, Excel, PDF, chart, table, widget, period, previous period, compare_previous, PERIOD_FROM, filters, choices, live, refresh_seconds, actions, row_actions, follow, integrity, dashboards.toml, cache]
 ---
 
 # Dashboards
 
-A dashboard puts several **widgets** — figures, decision lists, proportion bars, charts, tables — side by side, each fed by a query of a connector. It opens from the menu like a screen, and it is built in **Liberty Next → Insight → Dashboards**.
+A dashboard puts several **widgets** — figures, decision lists, proportion bars, charts, tables, pivots — side by side, each fed by a query of a connector or an endpoint of an API connector. A card can open the rows behind its figure and carry the buttons that act on them. It opens from the menu like a screen, and it is built in **Liberty Next → Insight → Dashboards**.
 
 ---
 
@@ -122,17 +122,24 @@ Widgets sit on a 12-column grid, in the order they are declared. Each one takes 
 
 | Widget | Shows | Settings |
 |---|---|---|
-| **KPI** | One figure computed over every row of a query. | Connector, query, column, aggregation (`count`, `sum`, `avg`, `min`, `max`, or `none` for the first row's value), format, and **compare with the previous period**. |
-| **Figure** | A figure card read from the query's **first row**, with a line of detail under it. | **Value column**, **Format**, **Unit**, **Sub line**. |
-| **List** | A decision or ranked list: one line per row, with a coloured dot, a title, a subtitle, a figure and a tag. | **Title column** (required), **Subtitle column**, **Value column**, format, unit, **Count column** and **Count wording**, **Tone column**, **Tag column**, **Rows shown**. |
-| **Bars** | A ranked list with a proportion bar under each row. | **Label column** and **Value column** (required), **Sub label column**, format, unit, **Bar as a share of**, **Note under the bars**, **Rows shown**. |
-| **Chart** | A bar, line, area or pie chart. | A chart saved in **Liberty Next → Insight → Charts**, or a connector, a query and a chart definition written in the widget — see [Charts](./charts.md). |
+| **KPI** | One figure computed over every row of a query. | Connector, query, column, aggregation (`count`, `sum`, `avg`, `min`, `max`, or `none` for the first row's value), format, **compare with the previous period**, **Colour** and **A click opens**. |
+| **Figure** | A figure card read from the query's **first row**, with a line of detail under it. | **Value column**, **Format**, **Unit**, **Sub line**, **Colour** or **Colour from a column**, **A click opens**, **Small card (a strip of them)**, **Compare with the previous period** with **A rise is bad** and **Change in points (a rate)**. |
+| **List** | A decision or ranked list: one line per row, with a coloured dot, a title, a subtitle, a figure and a tag. | **Title column** (required), **Subtitle column**, **Value column**, format, unit, **Count column** and **Count wording**, **Tone column**, **Tag column**, **Rows shown**, **Show the total in the heading (a queue)** and its colour, **A click opens** or **Or each line opens the route in column**. |
+| **Bars** | A ranked list with a proportion bar under each row. | **Label column** and **Value column** (required), **Sub label column**, format, unit, **Bar as a share of**, **Note under the bars**, **Rows shown**, **Tone column** (each bar's colour), **A click opens**. |
+| **Chart** | A bar, line, area or pie chart. | A chart saved in **Liberty Next → Insight → Charts**, or a connector, a query and a chart definition written in the widget — see [Charts](./charts.md); **A click opens**. |
+| **Pivot** | The rows as the Data Explorer's pivot: a foldable hierarchy with subtotals, one dimension spread as columns, each value's share, a total row and Excel. | **Grouped by (in order)**, **Spread across**, **Figures**, **Each value's share** — see [Pivot](#pivot). |
 | **Table** | The rows of a query. | Connector, query, the columns to show (all when empty), a row limit. |
 | **Text** | A block of Markdown: what the page is for, how to read it. Headings, lists and links are allowed. | **Text (Markdown)**. |
 | **Jobs** | The Nomaflow jobs with their next run, their schedule in words and their last state, and **Run now** / **Pause** / **Resume**. Superusers only. | **Jobs (ids, in order)** — empty = every scheduled job —, **Only these tags**, **Max rows** (12 when blank). |
 | **Links** | A card of entry points: menu items of the dashboard's application, or web addresses. | **Links per row** (1 to 4); per link a **Menu item** or a **URL**, an **Icon**, a **Label** (blank: the menu item's) and a **Description**. |
 
 A widget whose query the user may not run is hidden; the rest of the dashboard still shows. Every card carries its title and subtitle inside it, and the page grows with its widgets: it scrolls to the last one.
+
+Every widget but Text and Links also takes **Read again every (seconds)** — its own rhythm on a [live dashboard](#live).
+
+### A widget on an API endpoint \{#api-endpoint\}
+
+A widget reads a query of a SQL connector or an endpoint of an API connector that answers rows — its **Rows** setting says where the list is in the answer, as for a screen. The endpoint's columns that the connector's [dictionary](./dictionary.md) names take their entry: the label in the reader's language, the format, the list of values. A chart's legend and a list's columns then read as they do on a screen. A dashboard filter reaches an endpoint parameter that bears the name of its dictionary item — see [Filters](#filters).
 
 <svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -244,9 +251,172 @@ These three widgets turn a dashboard into a **synthesis page**: the figures that
 - **Sub line** (Figure): a sentence with placeholders filled from the first row, `{COLUMN}` or `{COLUMN:format}` — `{ENABLED:integer} enabled · {DISABLED:integer} disabled` gives *380 enabled · 32 disabled*. A placeholder naming an unknown column stays as written.
 - **Tone column** (List): a column holding `ok`, `warn`, `error` or `info` colours the dot green, orange, red or blue; any other value gives a grey dot. The query decides the tone — a period that is closed, an amount above a threshold.
 - **Count wording** (List): the text around the count column, `{n} conflict lines`. The **Tag column** shows its value as a pill next to the title, in the line's tone.
-- **Bar as a share of** (Bars): **The total of the rows** — the bars add up to 100 % — or **The largest row**, which gets the full bar.
+- **Bar as a share of** (Bars): **The total of the rows** — the bars add up to 100 % — or **The largest row**, which gets the full bar. The bars' **Tone column** gives each bar its colour, a theme colour by name (`blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted`).
+- **Show the total in the heading (a queue)** (List): the sum of the figures shown — of the counts when there is no value column, else the number of lines — in large type at the right of the card's heading: the size of a work queue. The list beside it gives the total's colour when it is not zero (red for errors to correct).
 
 The editor shows a live preview of the widget as soon as the connector, the query and the required columns are chosen.
+
+### The figure card \{#figure-card\}
+
+A KPI and a Figure are drawn as one card, the one an application's own pages draw too: a coloured left edge, a small uppercase label, the figure, its change, then the sub line (or the subtitle when there is none).
+
+<svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="dlv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="dlv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="dlv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="dlv-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="18" width="760" height="440" rx="14" fill="url(#dlv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">IT overview</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Health, the queues to handle, what runs now</text>
+  <rect x="240" y="76" width="720" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="92" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DIRECTION</text>
+  <rect x="252" y="96" width="151" height="18" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="271.0" y="108.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">All</text>
+  <rect x="291" y="97" width="45" height="16" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="313.5" y="108.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Sales</text>
+  <line x1="337" y1="101" x2="337" y2="109" stroke="#334155" strokeWidth="1"/>
+  <text x="370.0" y="108.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Purchases</text>
+  <text x="948" y="109" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">Updated at 14:05</text>
+  <rect x="842.3199999999999" y="96" width="24" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="854.3199999999999" y="108.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <rect x="731.6399999999999" y="100" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M734.1399999999999,105.5 L736.4399999999998,107.8 L740.4399999999998,103" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="748.6399999999999" y="109" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Live (every 30 s)</text>
+  <rect x="240" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="127" width="3" height="56" rx="1.5" fill="#4ade80"/>
+  <text x="252" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">DATABASE</text>
+  <text x="252" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">10 ms</text>
+  <text x="252" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">PostgreSQL</text>
+  <rect x="415" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="415" y="127" width="3" height="56" rx="1.5" fill="#4ade80"/>
+  <text x="427" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">DISK</text>
+  <text x="427" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">79 % free</text>
+  <text x="427" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">728 GB</text>
+  <rect x="590" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="590" y="127" width="3" height="56" rx="1.5" fill="#4ade80"/>
+  <text x="602" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">SCHEDULER</text>
+  <text x="602" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Running</text>
+  <text x="602" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">4 jobs</text>
+  <rect x="765" y="126" width="166" height="58" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="765" y="127" width="3" height="56" rx="1.5" fill="#f87171"/>
+  <text x="777" y="142" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">CONFIGURATION</text>
+  <text x="777" y="160" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">3 issues</text>
+  <text x="777" y="173" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">3 errors</text>
+  <rect x="240" y="196" width="250" height="160" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="197" width="3" height="158" rx="1.5" fill="#f87171"/>
+  <text x="252" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">SEND FAILED</text>
+  <text x="252" y="238" fill="#e2e8f0" fontSize="19" fontWeight="700" fontFamily="system-ui, sans-serif">12</text>
+  <text x="252" y="254" fill="#f87171" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">▲ 50 %</text>
+  <text x="288.56" y="254" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">previous: 8</text>
+  <text x="252" y="267" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Invoices waiting to be sent again</text>
+  <rect x="252" y="288" width="87" height="22" rx="5" fill="url(#dlv-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="295.5" y="302.5" fill="#e2e8f0" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Resend all 12</text>
+  <rect x="252" y="320" width="150" height="20" rx="10" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <circle cx="263" cy="330" r="3.5" fill="#4a9eff"/>
+  <text x="272" y="333.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">Resend · 40 %</text>
+  <rect x="500" y="196" width="460" height="160" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="218" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">To correct and send again</text>
+  <text x="514" y="232" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">To be handled by IT</text>
+  <text x="946" y="230" fill="#f87171" fontSize="22" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">3</text>
+  <line x1="514" y1="242" x2="946" y2="242" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="260" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Rejected</text>
+  <text x="946" y="260" fill="#cbd5e1" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
+  <line x1="514" y1="274" x2="946" y2="274" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="292" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">Validation failed</text>
+  <text x="946" y="292" fill="#cbd5e1" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <line x1="514" y1="306" x2="946" y2="306" stroke="#1f2937" strokeWidth="1"/>
+  <text x="514" y="324" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Process running</text>
+  <rect x="864" y="312" width="56" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="892.0" y="325.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Stop</text>
+  <text x="946" y="324" fill="#cbd5e1" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="240" y="372" width="720" height="72" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="392" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Invoices by status</text>
+  <text x="254" y="408" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">Group by</text>
+  <rect x="297.84000000000003" y="398" width="49" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="322.34000000000003" y="408.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Company</text>
+  <rect x="355.20000000000005" y="398" width="44" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="377.20000000000005" y="408.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Status</text>
+  <text x="254" y="430" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">▾ 00001   ·   Deposited 412 (78 %)   ·   Refused 31 (6 %)   ·   Total 528</text>
+  <rect x="20" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Fixed choices</text>
+  <text x="30" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">up to four as segments</text>
+  <line x1="200" y1="107.0" x2="270" y2="115" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Small cards</text>
+  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a strip; colour from a column</text>
+  <line x1="200" y1="177.0" x2="242" y2="160" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Compared, a rise is bad</text>
+  <text x="30" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">change and previous value</text>
+  <line x1="200" y1="253.0" x2="246" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Card buttons</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">run on the card's row; a job followed</text>
+  <line x1="200" y1="317.0" x2="252" y2="300" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="20" y="396" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="411" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pivot</text>
+  <text x="30" y="424" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">grouping and measure picked</text>
+  <line x1="200" y1="413.0" x2="242" y2="408" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="60" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Live</text>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">read again every N seconds</text>
+  <line x1="1000" y1="77.0" x2="728.6399999999999" y2="104" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="196" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Total in the heading</text>
+  <text x="1010" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the queue's size, coloured</text>
+  <line x1="1000" y1="213.0" x2="940" y2="222" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="262" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="277" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Each line opens</text>
+  <text x="1010" y="290" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the rows behind it</text>
+  <line x1="1000" y1="279.0" x2="630" y2="284" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+  <rect x="1000" y="322" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="337" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Line buttons</text>
+  <text x="1010" y="350" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">only where visible_when holds</text>
+  <line x1="1000" y1="339.0" x2="920" y2="324" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dlv-arrow)"/>
+</svg>
+
+- **Colour**: the edge's colour — Blue, Green, Red, Orange, Purple, Yellow or Grey —, what the figure is about at a glance.
+- **Colour from a column (green, orange, red…)** (Figure): a column of the row that holds one of these colour names, `blue` to `muted`, and wins over **Colour**. The query colours the card by what it says: red when issues are found, green when every run succeeded.
+- **Small card (a strip of them)** (Figure): a smaller card with a smaller figure. Consecutive small cards make a strip of their own, each at its natural height — a row of health tiles above the rest of the page.
+- **Compare with the previous period** (Figure): with a period on the dashboard, the query also runs on the [previous period](#period); the card shows the change — ▲ or ▼ and a percentage — and the previous value. A rise is green, a fall red; **A rise is bad** reverses them (a queue to correct, rejections); **Change in points (a rate)** says the change of a percentage in points (80 % → 90 % is *▲ 10 pts*). Nothing is compared on *All dates*.
+
+### A click opens the rows behind \{#open\}
+
+**A click opens** turns a KPI or a Figure card, a List's lines, a Bars row and a Chart's bars, points and slices into links: the field takes a route of the application — a screen (`/screen/<app>/<screen>?STATUS={STATUS}`) or one of its pages. Each `{COLUMN}` is filled from the row behind what was clicked: the query's first row for a card, the line or the bar's row for a list or bars, the first row of the clicked X value for a chart — so a week's bar can give its first and its last day. The dashboard's filters that hold a value are added to the route as the screen's own, unless it names them already: one click from a figure to the rows that make it.
+
+A List's lines may each lead to their own place: **Or each line opens the route in column** names a column of the row that holds the route of its line — an error naming its invoice opens that invoice, another its list. A line whose column is empty opens nothing.
+
+A route may give a whole month to a screen's date column: `?DOC_DATE_month=2026-04` opens the screen on April 2026 — the route of a chart that draws one bar per month.
+
+### Buttons on a card \{#card-actions\}
+
+A Figure card and a List's lines can carry buttons that act on what they count: the same [actions](./build/screens/actions-and-lifecycle.md) as a screen's — a confirmation, a query, a function of the application, a notification —, run with the card's row as their context.
+
+- On a **Figure**, the buttons sit under the figure, the first one highlighted. Their label may name a column of the row — *Resend all \{COUNT\}* reads *Resend all 12* —, and their parameters read the row's columns (`source = "COUNT"`).
+- On a **List**, each line has its own buttons beside its figure (*Stop* on a running process), run with that line's row; they never open the line.
+- An action's **visible_when** conditions are checked on the row: a button shows only where they hold (*Resend* only when there is something to resend).
+- A card offers only the buttons its reader may run, each in the reader's language; the others are not drawn.
+- What the action says appears under the buttons, and the card is read again once it has run.
+
+A long job started by a button is followed with a **`follow`** step after the step that starts it. It reads the job's state from a function of the application every few seconds (1.5 s by default) and shows it in a window: a bar, what is processed, succeeded and failed, and the line the function gives. **Cancel**, offered when the step names a function that stops the job, asks first, then lets the job finish what it is doing. **Run in background** closes the window: the job goes on, its card shows it as a chip with its progress — a click opens the window again —, a notice says when it ends and the card is read again. The step works from a screen's toolbar or row menu as well.
+
+The buttons of a card are written in the dashboard's file — see [In TOML](#toml).
+
+### Pivot \{#pivot\}
+
+A **Pivot** widget shows the rows of its query as the [Data Explorer's pivot](./explorer/analysis.md#views). The query returns one row per combination of the dimensions, with its figures.
+
+| Field | Effect |
+|---|---|
+| **Grouped by (in order)** | The columns that may group the rows, as a foldable hierarchy with subtotals. All of them group the rows at first. |
+| **Spread across** | A column whose values become the pivot's columns, one per value. Blank: none. |
+| **Figures** | The figures summed; the first one is shown at first. |
+| **Each value's share** | Beside each value, its share **of the level above** (the default), **of the total**, or none. |
+
+Above the pivot, the reader picks the dimensions that group the rows (**Group by**) and the figure shown (**Measure**). A blank value ends a line at its parent: a status without a reason stays one line. The pivot carries a total row and its own Excel export. The columns are named by their labels in the reader's language.
 
 ### Jobs \{#jobs\}
 
@@ -306,11 +476,25 @@ In the editor, each filter says which widgets it reaches — *Reaches: …*, wit
 
 With **All**, nothing is filtered: a query that returns one total row first, then one row per value, shows the totals in its Figure and List widgets.
 
+### Fixed choices \{#fixed-choices\}
+
+A filter takes its choices from a query, or from a few **fixed choices** written in the editor: sales or purchases, with or without the reviewed errors. Up to four fixed choices are drawn as segments in the bar — *All · Sales · Purchases*, one click each —, more as a dropdown. With **Offer "All"** unticked, a choice is always picked: give the filter a value at opening.
+
+### A filter on an API endpoint
+
+A widget that reads an endpoint receives the filter's value in the endpoint parameter that bears the name of the filter's dictionary item, when the endpoint has one: the server filters its own rows. A value the widget gives that parameter by name wins over the filter's.
+
 ---
 
 ## Refresh and cache \{#cache\}
 
 When a dashboard is opened again, each widget reuses its last result for **Liberty Next → Administer → App → Dashboard cache (seconds, 0 = none)** — 60 seconds by default. The **↻** button in the bar reloads everything, and *Updated at 14:05* says when the data was fetched. The cache is kept in the browser, per user, until the page is reloaded.
+
+### Live dashboards \{#live\}
+
+A dashboard with **Read again every (seconds)** — 5 to 3,600, set in the editor next to its title — reads every widget again at that rhythm while it is on screen: a queue, a scheduler, a monitor. The bar then shows a **Live (every 30 s)** box, ticked: unticking it stops the reading until it is ticked again. A browser tab that is hidden does not read.
+
+A widget may have a rhythm of its own on top of the dashboard's — **Read again every (seconds)** in its dialog, 2 to 3,600: a live feed read every 5 seconds on a dashboard read every 30. Blank, the widget follows the dashboard.
 
 ---
 
@@ -366,8 +550,11 @@ A widget whose query fails becomes an error section; the rest of the export stil
   <rect x="240" y="86" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="250" y="100.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Sales overview</text>
   <text x="482" y="80" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
-  <rect x="482" y="86" width="478" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="482" y="86" width="318" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="492" y="100.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Revenue and orders by company, over the period</text>
+  <text x="812" y="80" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">READ AGAIN EVERY (S)</text>
+  <rect x="812" y="86" width="148" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="822" y="100.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif">Blank: on demand</text>
   <text x="240" y="134" fill="#94a3b8" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Add widget:</text>
   <rect x="320.52" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="344.02" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Chart</text>
@@ -381,12 +568,14 @@ A widget whose query fails becomes an error section; the rest of the export stil
   <text x="548.52" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">List</text>
   <rect x="575.52" y="120" width="42" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="596.52" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Bars</text>
-  <rect x="623.52" y="120" width="42" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="644.52" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Text</text>
-  <rect x="671.52" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="695.02" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Links</text>
-  <rect x="724.52" y="120" width="42" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="745.52" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Jobs</text>
+  <rect x="623.520" y="120" width="43" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="645.020" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Pivot</text>
+  <rect x="672.520" y="120" width="42" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="693.520" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Text</text>
+  <rect x="720.520" y="120" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="744.020" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Links</text>
+  <rect x="773.520" y="120" width="42" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="794.520" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Jobs</text>
   <text x="244.0" y="165" fill="#64748b" fontSize="8" fontWeight="700" fontFamily="system-ui, sans-serif">Revenue</text>
   <rect x="240.0" y="170" width="233.33333333333334" height="78" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="252.0" y="188" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Revenue</text>
@@ -494,7 +683,7 @@ A widget whose query fails becomes an error section; the rest of the export stil
   <line x1="200" y1="93.0" x2="240" y2="92" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbe-arrow)"/>
   <rect x="20" y="136" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="151" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Add widget</text>
-  <text x="30" y="164" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nine kinds; opens its dialog</text>
+  <text x="30" y="164" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ten kinds; opens its dialog</text>
   <line x1="200" y1="153.0" x2="320.52" y2="131" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbe-arrow)"/>
   <rect x="1000" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Grip: drag to move</text>
@@ -529,17 +718,18 @@ A widget whose query fails becomes an error section; the rest of the export stil
 | Part | Content |
 |---|---|
 | **Title**, **Description** | Shown at the top of the dashboard; the *In the other languages* block under them gives both in the other languages — see [Texts in other languages](#languages). |
+| **Read again every (seconds)** | Beside them: makes the dashboard [live](#live), 5 to 3,600 seconds. Blank: on demand. |
 | **Keep this one as it is on upgrade (an upgrade of the application then leaves it as saved here)** | Ticked, an upgrade of the application that ships the dashboard leaves it as saved here. |
-| **Add widget** | Chart, KPI, Table, **Figure**, **List**, **Bars**, **Text**, **Links** or **Jobs**: the widget's dialog opens on that kind, and **Cancel** leaves nothing behind. |
+| **Add widget** | Chart, KPI, Table, **Figure**, **List**, **Bars**, **Pivot**, **Text**, **Links** or **Jobs**: the widget's dialog opens on that kind, and **Cancel** leaves nothing behind. |
 | The grid | The real widgets, drawn with live data as the dashboard shows them, each under its label. Hovering a card shows its tools: the **grip**, its size (`4 × 1`, columns × rows), **✎** to edit it and the bin to remove it. A card is moved by **drag and drop** — its grip dragged onto another card, a bar showing on which side it will land — and sized by its **bottom-right corner**, in whole columns (1 to 12) and rows (1 to 8). The grip takes the keyboard too: arrows move the card, Shift + arrows size it. |
 | **Period** | **Add a period** / **Remove the period**: **Opens on** (a preset, or *App default (Liberty Next → Administer → App)*), **Date column** or **or dictionary item**, and optional **Date bases** (key, label, date column or dictionary item). |
-| **Filters** | **Add filter**: **Id**, **Label**, **Dictionary key**, then the **Connector**, the **Query**, the **Value column** and the **Label column** that fill the dropdown, and **Value at opening** — the value the dashboard opens on (blank: *none: every value*). Under each filter, *Reaches: …* names the widgets it filters — see [Filters](#filters) —, and an *In the other languages* block gives its label in the other languages. A filter left without an id or a label stops the save: *A filter has no id or no label yet: complete it or remove it.* |
+| **Filters** | **Add filter**: **Id**, **Label**, **Dictionary key**, **Choices from** — **A query** (the **Connector**, the **Query**, the **Value column** and the **Label column** that fill the dropdown) or **Fixed choices** (**Choices**, one per line, `value = label`, and **Offer "All"**) —, and **Value at opening** — the value the dashboard opens on (blank: *none: every value*). Under each filter, *Reaches: …* names the widgets it filters — see [Filters](#filters) —, and an *In the other languages* block gives its label in the other languages. A filter left without an id or a label stops the save: *A filter has no id or no label yet: complete it or remove it.* |
 
 The footer counts the widgets and holds **Cancel** and **Save**. Closing the editor with unsaved changes asks whether to save them, discard them or keep editing.
 
 ### The widget dialog \{#widget-dialog\}
 
-The **✎** of a card opens the **Widget** dialog: the nine kinds as tabs at the top — a widget can change kind —, then **Label**, **Width (1–12)**, **Height (rows)**, **Subtitle**, the connector and the query, and the fields of the kind (see [Widgets](#widgets)). Below the fields, a preview draws the widget with live data as soon as the required fields are set. The footer shows the widget's kind (`stat`, `list`…) on the left, **Cancel** and **Save** on the right.
+The **✎** of a card opens the **Widget** dialog: the ten kinds as tabs at the top — a widget can change kind —, then **Label**, **Width (1–12)**, **Height (rows)**, **Read again every (seconds)** (not for Text and Links), **Subtitle**, the connector and the query, and the fields of the kind (see [Widgets](#widgets)). Below the fields, a preview draws the widget with live data as soon as the required fields are set. The footer shows the widget's kind (`stat`, `list`…) on the left, **Cancel** and **Save** on the right.
 
 ### Texts in other languages \{#languages\}
 
@@ -589,11 +779,13 @@ A dashboard reads in the user's language. Every text it shows is given in the ot
   <rect x="549.976" y="222" width="41" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="570.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Bars</text>
   <rect x="596.976" y="222" width="41" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="617.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Text</text>
-  <rect x="643.976" y="222" width="45" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="666.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Links</text>
-  <rect x="694.976" y="222" width="41" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="715.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Jobs</text>
+  <text x="617.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Pivot</text>
+  <rect x="643.976" y="222" width="41" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="664.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Text</text>
+  <rect x="690.976" y="222" width="45" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="713.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Links</text>
+  <rect x="741.976" y="222" width="41" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="762.476" y="236.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Jobs</text>
   <line x1="220" y1="252" x2="980" y2="252" stroke="#1f2937" strokeWidth="1"/>
   <text x="240" y="266" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Widget — Figure</text>
   <text x="240" y="284" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LABEL</text>
@@ -658,7 +850,7 @@ A column given in another language names the column to read for the users of tha
 
 To make the dashboard reachable, add a **dashboard** entry to a menu ([Menus](./build/menus/item-types.md)); its permission is `dashboard:<app>.<id>`.
 
-### In TOML
+### In TOML \{#toml\}
 
 ```toml title="dashboards.toml"
 [dashboards.sales.overview]
@@ -682,6 +874,49 @@ period = { column = "DOC_DATE", default = "thisMonth" }
   row_span = 2
 ```
 
+The buttons of a card are written in the file only, under the widget: `actions` for a Figure, `row_actions` for a List — the actions of a screen, with their steps. The editor keeps them when the card is edited.
+
+```toml title="dashboards.toml — a figure card that resends what it counts"
+[[dashboards.billing.it.widgets]]
+type = "stat"
+label = "Send failed"
+connector = "billing"
+query = "send_failed_count_get"      # one row: COUNT, ANY = 'Y' when COUNT > 0
+value_column = "COUNT"
+tone = "red"
+open = "/screen/billing/invoices?STATUS=9904"
+
+  [[dashboards.billing.it.widgets.actions]]
+  id = "resend_all"
+  type = "chain"
+  label = "Resend all {COUNT}"
+  l = { fr = "Tout renvoyer ({COUNT})" }
+  visible_when = [{ field = "ANY", value = "Y" }]
+
+    [[dashboards.billing.it.widgets.actions.steps]]
+    id = "start"
+    type = "call_plugin"
+    callable = "billing.bulk:resend_all"     # starts the job, answers its id
+    bind_result = true
+
+    [[dashboards.billing.it.widgets.actions.steps]]
+    id = "watch"
+    type = "follow"
+    title = "Resend in progress"
+    callable = "billing.bulk:job_state"      # state, total, processed, succeeded, failed, summary
+    cancel_callable = "billing.bulk:job_cancel"
+    cancel_message = "Stop this resend? What is sent stays sent."
+    param_binds = [{ param = "id", source = "start.first_row.job_id" }]
+```
+
+The function named by a `follow` step answers the job's state: `state` (`queued`, `running`, `succeeded`, `failed` or `cancelled`) and, as far as it knows them, `total`, `processed`, `succeeded`, `failed`, a `summary` line and an `error`. Its last answer is kept under the step's id for the steps after it.
+
+---
+
+## Integrity \{#integrity\}
+
+**Deploy → Integrity** checks every widget and every saved chart: its source must be a query of its SQL connector, or an endpoint of its API connector that answers rows (one whose **Rows** setting says where the list is). An endpoint that answers no rows, and a query or an endpoint that does not exist, are reported as errors (*Missing query*), with a link to the dashboard or the chart.
+
 ---
 
 ## Tips \{#tips\}
@@ -690,3 +925,6 @@ period = { column = "DOC_DATE", default = "thisMonth" }
 - For a synthesis page, write one small query per Figure or List and let the query compute the tone: the dashboard only shows it.
 - A KPI with `none` shows the first row's value: let the query compute the figure when the aggregation is complex.
 - Keep the cache on for dashboards opened often; **↻** always gives fresh figures.
+- Give each figure card the route of the rows it counts (**A click opens**): the reader goes from the figure to the list in one click, with the dashboard's filters applied.
+- For a work queue, let the query return a `TONE` column and use **Colour from a column**: the card turns red only when there is something to do.
+- Keep **Read again every** for dashboards watched on screen (a queue, a monitor); a long rhythm (30 to 60 seconds) is enough, and a widget that must move faster takes its own.

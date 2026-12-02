@@ -263,7 +263,7 @@ FROM   upgrade_review
 WHERE  environment = :LIBERTY_POOL
 ```
 
-Aucune liaison n'est à prévoir : ni entrée `param_binds`, ni valeur par défaut.
+Aucune liaison n'est à prévoir : ni entrée `param_binds`, ni valeur par défaut — et un écran sur une telle requête ne le propose pas en saisie.
 
 ---
 

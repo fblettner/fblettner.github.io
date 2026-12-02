@@ -1,7 +1,7 @@
 ---
 title: Plugins
-description: "Custom code an application brings to Liberty Next — where plugin packages live, how a Nomaflow python step, a screen's call_plugin action and an API endpoint call a module:function, what the framework injects (connectors, ctx, settings, changesets), how to query connectors and what to return; and the pages an application ships."
-keywords: [Liberty Next, plugins, custom Python, callable, module:function, python step, call_plugin, connectors, RunContext, StepResult, op_kwargs]
+description: "Custom code an application brings to Liberty Next — where plugin packages live, how a Nomaflow python step, a screen's call_plugin action and an API endpoint call a module:function, what the framework injects (connectors, ctx, settings, changesets, uploads, instance), how to query connectors and what to return, files sent to a function and a file it answers; and the pages an application ships, the contract they receive and its versions."
+keywords: [Liberty Next, plugins, custom Python, callable, module:function, python step, call_plugin, connectors, RunContext, StepResult, op_kwargs, uploads, application page, page contract, sdk, useParams, useTexts]
 ---
 
 # Plugins
@@ -16,9 +16,9 @@ A plugin function is referenced as `"package.module:function"` from these places
 | A screen action **`call_plugin`** | `callable` and `param_binds` on the action — see [Actions and lifecycle](../build/screens/actions-and-lifecycle.md#types). |
 | An **API endpoint** | **Served by a function**: the function answers instead of an HTTP call — see [API endpoints](../build/api-endpoints.md#function). |
 | A **generator** of an API connector | **Create from…** in the endpoint list — see [API endpoints](../build/api-endpoints.md#create-from). |
-| A **page** an application ships | Its `call(…)` — see [below](#pages). |
+| A **page** an application ships | Its `call(…)`, and `upload(…)` for files — see [below](#pages). |
 
-The lists of the editors offer the top-level functions of `plugins/` whose name starts with `j_`, with the first line of their docstring; an endpoint can only name such a function.
+The lists of the editors offer the top-level functions of `plugins/` whose name starts with `j_`, with the first line of their docstring; an endpoint can only name such a function. The server keeps the list of these functions and reads a plugin file again only when it changes: a call answers in the time its own work takes, and a function added or changed is offered within two seconds, without a restart.
 
 The task pages are under [Logic → Plugins](../build/plugins/overview.md): [Write a callable](../build/plugins/write-a-callable.md), [ETL primitives](../build/plugins/etl-primitives.md), [Deploy and debug](../build/plugins/deploy-and-debug.md). This page is the summary.
 
@@ -63,11 +63,13 @@ async def reissue_drafts(*, connectors, ctx, period: str, dry_run: bool = False,
 
 | Argument | Source |
 |---|---|
-| Its own parameters (`period`, `dry_run`) | The step's `op_kwargs`, or the action's `param_binds`. Values are converted to the annotated type (`int`, `bool`, dates…). |
+| Its own parameters (`period`, `dry_run`) | The step's `op_kwargs`, the action's `param_binds`, or what a page sends. Values are converted to the annotated type (`int`, `bool`, dates…); a parameter annotated `Any` receives the value as it is (a list of rows a page sends). A value given under another case reaches the parameter when no parameter bears that exact name: `WHICH` — the action editor writes a bind's name in capitals — reaches `which`. |
 | **`connectors`** | Injected: every SQL and API connector. A SQL connector on several databases comes bound to the environment of the moment — the pool picked on the page, or the one of the job and its step; a pool that is not one of the connector's leaves it on its main database. See [A connector on several databases](../connectors.md#pool-follows). |
 | **`ctx`** | Injected for a step: the run's context — `run_id`, `job_id`, `trigger`, `prev_rows_affected`, `parent_chain`. |
 | **`settings`** | Injected: the live configuration. |
 | **`changesets`** | Injected for a step: the change-package store. |
+| **`uploads`** | Injected for a call that sends files: one entry per file — see [Files in and out of a function](#files). |
+| **`instance`** | Injected: the installation. `await instance.notify(subject=…, recipients=[…], body=…, link=…, channels=["portal", "email"], attachments=[(name, bytes)])` tells people as a notification rule does — recipients written `user:<name>`, `role:<name>` or `email:<address>` — and answers who was reached; `await instance.people()` gives the active users (name, full name, roles, whether they have an e-mail) and the roles, for a picker. Changing the licence key or a pool's secret through it is for a superuser only. |
 
 An injected argument is passed only when the function declares it by name or accepts `**kwargs`; a value set in `op_kwargs` under the same name wins.
 
@@ -95,6 +97,52 @@ An `async def` function is awaited; a plain `def` runs in a worker thread. A thr
 
 ---
 
+## Files in and out of a function \{#files\}
+
+A page hands files to a function of its application, and a function hands a file back, through two routes behind the same gate as `POST /api/plugins/run`: the permission `plugin:<function>`, the licence, the list of known functions.
+
+### Files sent to a function \{#files-in\}
+
+`POST /api/plugins/upload` takes a form: `callable`, the `files`, `params` (the other arguments, as a JSON object) and `paths` (each file's path inside the folder dropped, in the files' order). Each file is written to a temporary folder first — at most **Largest file uploaded (MB)** each, 1024 by default, in [Liberty Next → Administer → App → Display](../build/settings-app.md#display) — then the function runs with its parameters and `uploads`, one entry per file:
+
+| Key | Holds |
+|---|---|
+| `name` | The file's name. |
+| `rel` | Its path inside the folder sent (`invoices/2026/a.pdf`), else its name. A path that tries to leave its folder (`..`, a drive, a root) is reduced to the name. |
+| `path` | Where its temporary copy is on the server's disk. |
+| `size` | Its size in bytes. |
+| `content_type` | The type the browser gave. |
+
+The temporary folder is removed after the call: the function moves or copies what it keeps. It answers as `/run` does.
+
+```python
+import shutil
+from pathlib import Path
+
+INBOUND = Path("/data/inbound")
+
+async def j_deposit(*, uploads=None, **_) -> dict:
+    for u in uploads or []:
+        dest = INBOUND / u["rel"]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(u["path"], dest)
+    return {"saved": len(uploads or [])}
+```
+
+Another system deposits a file the same way, with an API token sent as `Authorization: Bearer …`:
+
+```bash
+curl -H "Authorization: Bearer <token>" -F callable=billing.inbound:j_deposit -F files=@invoice.xml https://srv-a/api/plugins/upload
+```
+
+### A file a function answers \{#files-out\}
+
+`POST /api/plugins/file` with `{ callable, params, inline }` runs the function, which returns the file to send: `{ path, filename?, media_type?, delete_after? }` — a file on the server's disk. It goes as a download, or with `inline` to be shown in the page; its name is `filename`, else the file's; its type `media_type`, else the one its name gives; `delete_after` removes it once sent (a zip made for this answer). It is sent so that the browser never runs it as a page of the site. A function that names no file gets a 404, *no file to send*.
+
+From a page: `sdk.upload`, `sdk.fetchFile` and `sdk.downloadFile`, with the drop zone and the file viewer — see [Page kit → Files](./page-kit.md#files).
+
+---
+
 ## Pages an application ships \{#pages\}
 
 A configured screen is a grid and a form. What is neither — a structure to browse, a guided flow — an application ships as a **page**: one built JavaScript module per page, in its plugin folder.
@@ -103,12 +151,15 @@ A configured screen is a grid and a form. What is neither — a structure to bro
 plugins/
 └── crm/
     └── pages/
-        └── pipeline.js     ← opens at /app/crm/pipeline
+        ├── pipeline.tsx    ← the source: TypeScript and JSX
+        └── pipeline.js     ← the module built from it, opens at /app/crm/pipeline
 ```
+
+The application builds each `<page>.tsx` into its `<page>.js` (esbuild, JSX compiled to calls of `h`, which the page takes from the framework's React): nothing is imported at run time.
 
 - A menu entry of type `page` with the target `/app/<app>/<page>` opens it in a tab — see [Item types](../build/menus/item-types.md#app-page).
 - The permission is `page:<app>:<page>`, asked of the menu entry too; the role editor knows it.
-- The module's default export is a function that receives what the framework's own pages are made of — React, the shared components, the shared grid (search, filters, sort, grouping, columns, export, saved views), the API client, the theme, the interface language — and returns the component to draw. The page imports nothing, so it looks like the rest of the application.
+- The module's default export is a function that receives what the framework's own pages are made of — React, the shared components, the shared grid (search, filters, sort, grouping, columns, export, saved views), the API client, the theme, the interface language — and returns the component to draw. The page imports nothing, so it looks like the rest of the application. The components are described in the [Page kit](./page-kit.md).
 - The shared grid (`Grid`) takes the page's columns and rows. With a `detail` function, a row can be opened: every row gets a chevron, and what the function returns is drawn under the row — an object's dependencies, a nested list.
 - `call('module:j_function', { … })` runs a function of the application and returns its answer; the caller needs `plugin:<that reference>`.
 - The page runs in the user's session: it reads only what that user's permissions let the API answer.
@@ -134,6 +185,56 @@ The object the page receives is a contract: a field is added, never renamed or r
 | `Import`, `workbook(name, sheets)` | The screens' import dialog, opened from the page; an Excel file of several sheets for the user — see [below](#page-import). | 9 |
 | `Grid` with `toolbarEnd`, `noExport` | Buttons at the end of the grid's toolbar, after *Export*; no export of the grid's own, when the page gives its own. | 9 |
 | `pool()` | The environment picked for the application — see [below](#page-pool). | 10 |
+
+#### Versions 11 to 20 \{#page-contract-recent\}
+
+| Field | Gives | Version |
+|---|---|---|
+| `useParams()` | The values of the page's link, one tab per set of values — see [below](#page-params). | 11 |
+| `Chart`, `Kpi`, `Pivot`, `Markdown` | A chart, a figure card with its change, the Explorer's pivot, markdown text — see the [Page kit](./page-kit.md#views). | 12 |
+| `usePeriod(own?, basis?)`, `useTitle(title)`, `useDirtyGuard(dirty)`, `useBack()`, `useOpen` with `{ inline }` | The page's period kept per user, its tab's name, unsaved changes guarded, a page opened over another one — see [below](#page-tab). | 12 |
+| `Grid` with `selection` | Rows the user ticks: a box per row and one in the heading. | 12 |
+| `Screen` | A framework screen shown inside the page — see the [Page kit](./page-kit.md#screen). | 13 |
+| `Screen` with `light` | The screen drawn quietly: one toolbar line, the grid's tools behind **⋯**. | 14 |
+| `CodeEditor` | Liberty's code editor — see the [Page kit](./page-kit.md#codeeditor). | 15 |
+| `useTexts(section)` | The page's texts, from its application's `locales` — see [below](#page-texts). | 16 |
+| `CodeEditor` with `caretRef` | The editor's cursor, for the placeholder picker. | 17 |
+| `CodeEditor` with `original` | Two texts compared side by side. | 18 |
+| `PdfView`, `parseRegions` | A PDF drawn with the regions a server drew; with `ui.DocDesigner` and `ui.BlockTree`, a document designer — see the [Page kit](./page-kit.md#designer). | 19 |
+| `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Files sent to a function and a file it answers; with `ui.DropZone`, `ui.pickFiles` and `ui.FileViewer` — see [Files in and out of a function](#files). | 20 |
+
+The shared components of `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) are added without a version of their own: a page checks that a recent one is there (`ui.TickCards`) before relying on it.
+
+#### A page opened on something \{#page-params\}
+
+The values of a page's link reach it: `/app/billing/invoice?doc=9012&kco=00001` gives `sdk.useParams()` → `{ doc: '9012', kco: '00001' }`. Each set of values opens its own tab, titled by them until the page names it (`useTitle`).
+
+- **From a screen's row.** A screen whose **Page route** (`row_click_route`) is `/app/billing/invoice?doc={DOC}&kco={KCO}` opens the page on the row clicked. Whoever may read the screen may open that page: reading the screen gives the page's permission too. What the page reads through its functions stays their own grant (`plugin:<function>`).
+- **From a menu entry.** A page entry's **Fixed values** (`params`) become the values of its link (`/app/billing/operations?view=jobs`): several entries share one page, each opening it on one of its parts, each tab named by its entry's label, and only the open entry is marked in the sidebar — see [Item types](../build/menus/item-types.md#app-page).
+- **As the application's home.** A page entry may be the application's **Home page** (**Home** on an API connector — the connector's settings, see [Make a connector an app](../build/menus/make-connector-an-app.md)): the application opens on that page.
+
+#### Its texts \{#page-texts\}
+
+`const t = sdk.useTexts('invoice')` gives the page the section `[invoice]` of its application's texts — `plugins/<app>/locales/<code>.toml` — in the language picked, every text missing there taken from English. The page is drawn again when the reader changes language. Placeholders such as `{n}` are the page's to fill.
+
+```toml
+# plugins/billing/locales/fr.toml
+[invoice]
+title = "Facture"
+resend = "Renvoyer {n} facture(s)"
+```
+
+An installation may reword these texts, or add a language, in its own `locales` folder — see [i18n → An application's texts](./i18n.md#applications). A page is opened once the installation's texts are read (five seconds at most), so it never first draws without them.
+
+#### Its tab \{#page-tab\}
+
+| Hook | What it does |
+|---|---|
+| `useTitle(title)` | Names the tab by what the page shows (an invoice by its number) rather than by its menu entry or its link's values; a page opened over another names itself in the crumbs. |
+| `usePeriod(own?, basis?)` | The page's period as the user left it, kept per user on the server — it follows the user to another browser. Without a pick of their own: the page's menu entry's **Opens on**, else the application's **Default period (dashboards)**, else `own`. Gives `{ ready, preset, range, basis, set, setBasis }`: wait for `ready` before reading the figures. |
+| `useDirtyGuard(dirty)` | The page holds unsaved changes: closing its tab, switching the language or the environment, or reloading the browser asks first, and the tab is marked. |
+| `useOpen()` with `{ inline: true }` | Opens an application's page **over** this one in the same tab, as a screen's in-place drill: the opener stays as it was left, the crumbs above lead back. Without `inline`, **Drill-downs open inside the current tab** in [App settings](../build/settings-app.md#display) decides. |
+| `useBack()` | Closes a page opened over another one and shows that one again (after a delete); `null` on the tab's own page. |
 
 #### The assistant on a page \{#page-assistant\}
 

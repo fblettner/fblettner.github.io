@@ -12,7 +12,8 @@ Any data grid — a screen's table or an ad-hoc Table View — can remember how 
 - the **sort**;
 - the per-column **filters**;
 - the **grouping**;
-- the **page size**.
+- the **page size**;
+- on a screen, the choices made above the list: the [period at the top](build/screens/columns.md#period-at-the-top) and the date it is on, the [choices at the top](build/screens/columns.md#choices-at-the-top) and the [counted groups](build/screens/columns.md#counted-groups) ticked.
 
 ---
 
@@ -150,14 +151,18 @@ A regular user reads shared views and manages their own; publishing a view for e
 
 | Action | What it does |
 |---|---|
-| **Save as…** | Names the current columns, sort, filters and grouping as a new personal view. Reusing a name overwrites that view. |
+| **Save as…** | Names the current columns, sort, filters and grouping — and the screen's choices above the list — as a new personal view. Reusing a name overwrites that view. |
 | **Save** | Overwrites the active personal view in place (shown only when the active view is one of yours). |
-| Select a view | Applies a shared or personal view. |
+| Select a view | Applies a shared or personal view: its layout and its choices, then reads the list again. |
 | **Delete view** | Removes one of your own views (the trash icon). |
 | **Reset to shipped** | In the Views menu: back to the layout the screen ships with — its default shared view, else its base layout. |
 | **Reset** | Reverts to the screen's default shared view, or to its base column layout if there is none. Handy when an older saved state conflicts with a column that is now conditionally hidden. *Reset* lives in the Columns menu. |
 
 The grid also remembers, **per device**, the last view you opened on each table — so you land back where you left off — while the views themselves live on the server.
+
+### What a screen remembers \{#screen-choices\}
+
+Without any view saved, a screen keeps what its reader last chose above the list — the period at the top, the date it is on, the choices beside it — for each user and each screen, on the server: the choices follow the user to another browser, and the screen opens on them the next time. A period picked as *Last 30 days* stays the last 30 days, whatever the day. A screen opened from a link shows what the link says instead.
 
 ---
 

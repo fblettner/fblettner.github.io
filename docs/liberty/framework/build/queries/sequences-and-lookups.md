@@ -23,6 +23,10 @@ Both go through the **Scaffold** modal — tick a table, tick column(s), get a l
 
 The modal opens, introspects the pool, lists the schemas / tables.
 
+:::note[On an API endpoint]
+A lookup or a sequence may also read an API connector's endpoint that answers rows: in **Liberty Next → Data → Dictionary**, the list where its query is picked offers those endpoints beside the queries, and its edit button opens the endpoint in the Connectors page. See [Dictionary](../../dictionary.md).
+:::
+
 :::note[Without a table]
 The scaffold starts from a table. For a lookup or a sequence built on a join or any hand-written `SELECT`, create the record in **Liberty Next → Data → Dictionary** (Lookups or Sequences tab) and create its query from there — a blank query, or **Generate** from a table with the columns mapped to the record's fields.
 :::

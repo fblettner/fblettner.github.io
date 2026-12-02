@@ -337,7 +337,7 @@ Sa planification se modifie, se suspend ou se reprend comme toute autre — voir
 
 - Elle n'effectue aucune maintenance : ni vacuum, ni analyse, ni paramètre modifié, ni session interrompue. Ce qu'appelle un constat se fait sur le serveur PostgreSQL ; l'autovacuum de PostgreSQL traite chaque table au fil de ses modifications, et la page montre s'il suit.
 - Elle ne restaure pas une sauvegarde : c'est le rôle de `pg_restore`, sur le serveur PostgreSQL.
-- Elle ne crée pas de base : c'est le rôle de [Nouvelle base…](../framework/connectors.md#new-database) dans **Liberty Next → Administrer → Pools**.
+- Elle ne crée pas de base : c'est le rôle de [Nouvelle base…](../framework/connectors.md#new-database) dans **Liberty Next → Administrer → Pools**, ou de [Créer sa base…](../framework/connectors.md#pool-database) sur un pool existant.
 - Elle ne lit pas la base JD Edwards : c'est le rôle de l'[Audit de la base de données](../nomajde/monitoring/database-audit.md) de Nomajde.
 - Elle ne montre pas les pools de connexions du processus serveur : c'est le panneau **Pools de base de données** de [la page Surveillance](./dashboard.md#pools).
 

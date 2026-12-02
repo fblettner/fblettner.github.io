@@ -470,6 +470,10 @@ Le menu s'ouvre sur la vue d'ensemble et les **Revues** — ce qu'on lit pour ju
 | **Tâches** | [Collecter la sécurité et la SoD ou les licences, produire les deux rapports d'audit](./jobs.md), pour une ou plusieurs applications, avec un journal en direct. |
 | **Paramètres** | Définitions des sources (applications, schémas JDE, catalogues Oracle), mappage des départements LDAP, configuration SoD (processus, activités, risques, objets, matrice), catalogue de prix, sécurité et indicateurs AD. |
 
+### Ses environnements \{#environments\}
+
+Nomasx-1 se trouve sous **JD Edwards** dans le sélecteur d'applications, sous le nom **NomaSX1**. Les environnements JD Edwards qu'il lit — la base, le serveur AIS et le Server Manager de chacun — se règlent dans [NomaHub → JD Edwards](../nomahub/application-environments.md#jdedwards), et sa base propre, où il conserve licences, revues et résultats, dans [NomaHub → NomaSX1](../nomahub/application-environments.md#own-database). Les autres applications connectées gardent leur pool, réglé dans [Applications](./settings/global/applications.md).
+
 ### Une licence propre \{#licence\}
 
 Nomasx-1 fait l'objet d'une licence propre, avec ou sans Nomajde ; Nomaflow et le connecteur JD Edwards sont fournis avec lui. Avec Nomasx-1 seul, rien de Nomajde n'est proposé, et le [rapport d'audit des licences](./reports/audit-licences.md) est produit sans la lecture de la plateforme que Nomajde conserve pour sa page d'architecture. Voir [Clé de licence](../framework/build/secure/license-key.md).

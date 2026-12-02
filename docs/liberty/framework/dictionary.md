@@ -1,6 +1,6 @@
 ---
 title: Dictionary
-description: "The dictionary defines each data item once — label, format, rule, default, translations — and every query column that references it inherits that definition. Entries, enums, lookups, sequences and framework enums, shared or per connector, edited from Liberty Next → Data → Dictionary."
+description: "The dictionary defines each data item once — label, format, rule, default, help line, translations — and every query column that references it inherits that definition. Entries, enums, lookups, sequences and framework enums, shared or per connector, edited from Liberty Next → Data → Dictionary."
 keywords: [Liberty Next, dictionary, entries, enums, lookups, sequences, labels, formats, rules, BOOLEAN, ENUM, LOOKUP, SEQUENCE, LOGIN, SYSDATE, PASSWORD, POOL, translations, scan a table]
 ---
 
@@ -213,7 +213,9 @@ The left-hand list shows each entry's key with its label underneath, and a filte
 | Advanced | **Align when saving** | For fixed-width character columns: right-aligned and padded with spaces, or with zeros. Applied to the written values and to the keys of the WHERE clause. Blank = left-aligned. |
 | Advanced | **Stored width** | The stored width of the item, used with **Align when saving** when the physical column is wider. |
 | Advanced | **Keep on upgrade** | Marks the entry as a local customisation: an upgrade package does not overwrite it. |
+| General | **Help** | A short line said under the field in a record form — what to type, what it changes. It takes one line, cut short; the whole text shows on hover and unfolds on a click. A screen column's own **Help** wins over the item's. |
 | Translations | one line per language | The label in that language. |
+| Translations | **Help translations** | The help line in the other languages. |
 
 The record bar offers **Find usages**, **Rename**, **Clone** and **Delete**. Renaming an entry, a lookup or a sequence updates its references in the other configuration files (screens, connectors, dictionary) and reloads; it asks to save pending changes first.
 
@@ -226,6 +228,7 @@ The record bar offers **Find usages**, **Rename**, **Clone** and **Delete**. Ren
 | `date`, `datetime`, `timestamp` | A date, with or without time. The form, the bulk edit and the filters offer the application's date picker: a field where the date can be typed (an impossible day goes back to the previous value) and a month calendar with *Today* and *Clear*, whose title opens a month and year chooser. A `datetime` or `timestamp` field adds a time field (`hh:mm` or `hh:mm:ss`). A value carrying its time zone (a PostgreSQL `timestamptz`) shows in the browser's local time; a value without a zone (Oracle `DATE`, JD Edwards dates) shows as stored. |
 | `jdedate`, `jdetime` | A JD Edwards date (CYYDDD) or time (HHMMSS), shown as a regular date or time. |
 | `jdenumber` | A JD Edwards amount stored without its decimal point: with **Decimals** = 2, the stored `12345` reads and is entered as `123.45`, and is written back as `12345`. Filters are typed in real units; the Data Explorer totals and detail rows are scaled the same way. The [scan](#scan-a-table) of a JD Edwards table fills the decimals from the data dictionary. |
+| `xml`, `code` | A long text read as code — an XML document, a log, any text. The record form shows it in the code editor with line numbers and, for XML, its colours; read only, an XML is laid out one element per line. **Copy** and **Download** sit above it, the file named after the record's key and the field; what is copied, downloaded and saved is the stored text. The editor is loaded the first time such a field is shown. |
 | `boolean` | A tick or a cross. |
 | `password` | A masked value. |
 | `url` | A link opening in a new tab; the form's field gets a button that opens it. Only `http(s)` addresses become links (`www.…` gets `https://`). |
@@ -283,8 +286,10 @@ An enum is a fixed list of codes, for values known in advance (`L` / `M` / `H` f
 | Field | Effect |
 |---|---|
 | **Label** | The name of the list. |
-| **Values** | One line per code: **Code** (the stored code), **Label** (the text shown in its place), and **Translations** of the label. |
+| **Values** | One line per code: **Code** (the stored code), **Label** (the text shown in its place), **Colour** and **Translations** of the label. |
 | **Keep on upgrade** | As for entries. |
+
+A value with a **Colour** (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) is shown as a tag of that colour in the grid's label column and in the read-only form — a status green when done, red when refused. Blank: plain text.
 
 An entry uses it with **Kind of field** = *A fixed list of values* and **List of values** = the enum.
 
@@ -298,9 +303,10 @@ A lookup is a query whose rows turn a code into a label — for values held in a
 |---|---|
 | **Description** | What the lookup returns. |
 | **Application** | The application whose query feeds the list. Blank uses the one of the column that references it. |
-| **Query** | The query returning the codes and labels. Buttons next to it edit the query, clone it, create one, or **generate** it from a table. |
+| **Query** | The query returning the codes and labels — on an API connector, one of its endpoints that answer rows (*Endpoints that answer rows*). Buttons next to it edit the query, clone it, create one, or **generate** it from a table. For an endpoint, the edit button opens the endpoint's editor in place; the others lead to the Connectors page, where endpoints are made — open on that endpoint for a clone, on the API connector to add or generate one. |
 | **Code column** | The result column holding the code. |
 | **Label column** | The result column shown instead of the code. |
+| **Colour column** | The result column that says each value's colour (`green`, `red`…) — a status list whose query says which statuses are errors. The value is then shown as a coloured tag in the grid and the form. Blank: plain text. |
 | **More sources** | Further queries, possibly on other connectors or databases, whose rows are added to the list. Each must return the same columns as the main query. |
 | **Key columns** | Columns that make the code unique when the same code has different labels (a code per company, for instance): the grid matches them against the row's columns of the same name. |
 | **Columns handed back** | Columns that a screen column can copy into other fields of the form when a row is picked. |

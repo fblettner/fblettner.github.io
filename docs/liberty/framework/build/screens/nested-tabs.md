@@ -73,7 +73,7 @@ To change the billing fields, edit the `billing_address` screen: every dialog th
 
 ---
 
-## nested_table — a related-rows grid
+## nested_table — a related-rows grid \{#nested-table\}
 
 A `nested_table` tab embeds another screen's TableView inline. No new fields — the entire grid + dialog of the target screen renders inside the tab, scoped to the parent's key.
 
@@ -228,6 +228,12 @@ The tab renders the target screen — its grid, its filters, its add / edit dial
 - Right-click for the target screen's row menu.
 - Click the inline edit button to open the target screen's dialog and edit a related row.
 
+The bindings read the **whole record**, the form's values over it: a parent column the form does not show — a hidden key — still narrows the list. While a bound value is missing (a parent being added, not saved yet), the tab says *Save the row first to load the linked data.*
+
+When the target screen reads an API endpoint that answers a sentence with its rows (its *Message field*), the sentence is shown in a banner above the rows — *no line kept for this run* —, as on the screen itself.
+
+In a screen's [reader view](./views.md#light-lists), the record's related lists are drawn under the picked record, light when they hold at most 15 rows.
+
 ### Use case — customer + deals
 
 A *Customer* dialog with a *Deals* tab showing every deal for this customer:
@@ -297,7 +303,7 @@ This means you can build dialogs that progressively reveal data based on the use
 | Mistake | Symptom | Fix |
 |---|---|---|
 | The reused screen's read returns more than one row. | The form shows the first one only. | Tighten the binds so the read returns 0 or 1 row; use `nested_table` for a one-to-many relation. |
-| `nested_table` without `param_binds`. | The embedded grid shows **every** row of the target — including unrelated ones. | Always bind at least the parent's foreign-key columns. |
+| `nested_table` without `param_binds`. | The tab shows *Save the row first to load the linked data.* and no row. | Bind at least the parent's foreign-key columns. |
 | The reused screen has no insert query and no row exists yet. | Nothing is created on save. | Set the insert query on the reused screen. |
 | `nested_table` pointing at a screen on a different connector + missing `connector` override. | The runtime tries to resolve the target screen on the parent's connector and fails. | Set `connector` explicitly to the target screen's connector. |
 | Two nested tabs with the same id. | Save validation fails ("duplicate dialog tab id"). | Pick unique ids per dialog. |

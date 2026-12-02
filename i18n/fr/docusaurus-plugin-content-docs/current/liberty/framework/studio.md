@@ -1,6 +1,6 @@
 ---
 title: Vue d'ensemble et Studio
-description: "Les deux pages sur lesquelles Liberty Next accueille ceux qui construisent : Vue d'ensemble — les applications de l'installation avec leurs chiffres et les huit étapes de construction d'une application — et le Studio, la carte d'une application (menu, écrans, données, services) où une sélection met en évidence ce qui lui est lié, où ce que rien n'utilise est signalé et où chaque éditeur s'ouvre sur place."
+description: "Les deux pages sur lesquelles Liberty Next accueille ceux qui construisent : Vue d'ensemble — les applications de l'installation avec leurs chiffres, l'ajout ou le retrait d'une application de la livraison, et les huit étapes de construction d'une application — et le Studio, la carte d'une application (menu, écrans, données, services) où une sélection met en évidence ce qui lui est lié, où ce que rien n'utilise est signalé et où chaque éditeur s'ouvre sur place."
 keywords: [Liberty Next, Studio, Vue d'ensemble, carte d'application, low-code, écrans, requêtes, points d'accès, services, dépendances, inutilisé, intégrité, modification sur place]
 ---
 
@@ -298,8 +298,10 @@ La page comporte un en-tête et deux sections.
   <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Liberty Next construit des applications par configuration : aucune table de métadonnées, aucun code à déployer pour un écran.</text>
   <rect x="240" y="80" width="117" height="24" rx="5" fill="url(#ovw-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="298.5" y="95.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⇄ Ouvrir le Studio</text>
-  <rect x="365" y="80" width="208" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="469.0" y="95.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✦ Un nouvel écran, avec l'assistant</text>
+  <rect x="365" y="80" width="146" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="438.0" y="95.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Une nouvelle application</text>
+  <rect x="519" y="80" width="208" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="623.0" y="95.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✦ Un nouvel écran, avec l'assistant</text>
   <text x="1160" y="96" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="ui-monospace, monospace">v7.0.x</text>
   <rect x="856" y="81" width="258" height="22" rx="11" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.45)" strokeWidth="1"/>
   <text x="985.0" y="95.5" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Tests : 4 réussi(s) · 0 en échec · 0 modifié(s)</text>
@@ -459,9 +461,11 @@ La page comporte un en-tête et deux sections.
   <line x1="1200" y1="347.0" x2="1160" y2="312" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ovw-arrow)"/>
 </svg>
 
-**En-tête** — **Ouvrir le Studio**, **Un nouvel écran, avec l'assistant** (l'[Assistant de création d'écran](./build/screen-assistant.md)), la version de l'installation tout à droite, et deux pastilles d'état : l'intégrité de la configuration — *Rien de cassé*, ou le nombre d'erreurs et d'avertissements, qui ouvre **Déployer → Intégrité** — et, dès qu'il existe des cas de test, les totaux des [tests](./build/tests.md), qui ouvrent **Exploiter → Résultats des tests**.
+**En-tête** — **Ouvrir le Studio**, **Une nouvelle application** (la page [Nouvelle application](./new-application.md), en six étapes), **Un nouvel écran, avec l'assistant** (l'[Assistant de création d'écran](./build/screen-assistant.md)), la version de l'installation tout à droite, et deux pastilles d'état : l'intégrité de la configuration — *Rien de cassé*, ou le nombre d'erreurs et d'avertissements, qui ouvre **Déployer → Intégrité** — et, dès qu'il existe des cas de test, les totaux des [tests](./build/tests.md), qui ouvrent **Exploiter → Résultats des tests**.
 
-**Les applications** — une carte par application : son nombre d'**écrans**, d'**entrées de menu**, de **données** (requêtes et points d'accès) et de **services**, et une ligne d'état : *Tous les écrans sont accessibles*, ou le nombre d'écrans que rien n'ouvre et de références cassées. Une carte — son lien **Studio →** — ouvre l'application dans le Studio.
+**Les applications** — une carte par application : son nombre d'**écrans**, d'**entrées de menu**, de **données** (requêtes et points d'accès) et de **services**, et une ligne d'état : *Tous les écrans sont accessibles*, ou le nombre d'écrans que rien n'ouvre et de références cassées. Une carte — son lien **Studio →** — ouvre l'application dans le Studio. Son bouton **…** propose **Ouvrir dans le Studio** et **Retirer l'application…** — voir [Ajouter ou retirer une application](#add-remove).
+
+**Non installées ici** — présent quand la livraison de l'installation contient des applications qu'elle n'a pas : les facultatives, et celles retirées ici, chacune avec **Ajouter** — voir [plus bas](#add-remove).
 
 **Comment une application se construit** — huit étapes, dans l'ordre ; chacune dit en une phrase à quoi elle sert, montre ce que l'installation contient déjà et ouvre la page où elle se réalise.
 
@@ -475,6 +479,23 @@ La page comporte un en-tête et deux sections.
 | 6 | **Montrer les chiffres** — des tableaux de bord et des graphiques pour ce qui se suit chaque jour ; l'explorateur de données pour les questions libres. | Analyse → Tableaux de bord |
 | 7 | **Donner l'accès** — les rôles disent qui voit quel menu, exécute quelle requête, et quelles lignes lui reviennent. | Administrer → Accès |
 | 8 | **Vérifier et livrer** — le contrôle d'intégrité trouve ce qui est cassé ; un paquet porte la configuration vers un autre environnement. | Déployer → Paquet |
+
+### Ajouter ou retirer une application \{#add-remove\}
+
+Les applications de la livraison de l'éditeur s'ajoutent à une installation, ou s'en retirent, depuis cette page. Les deux opérations sont assurées par deux tâches du framework, lancées d'ici et suivies dans une fenêtre ; seul un superutilisateur peut les exécuter.
+
+**Retirer l'application…**, dans le menu **…** d'une carte, annonce d'abord ce qui part et ce qui reste :
+
+- le contenu de sa configuration, élément par élément — écrans, entrées de menu, tableaux de bord, graphiques, modèles de l'Explorateur, connecteurs et pools, entrées du dictionnaire, interfaces, rôles prédéfinis, assistant, règles de notification, actions partagées, tâches —, chaque fichier étant d'abord gardé dans l'historique de la configuration ;
+- *Ses données restent* : la base de ses pools et ses tables ne sont pas touchées ;
+- *Les prochaines mises à jour ne la ramèneront pas* ;
+- les éléments partagés avec une autre application, qui restent en place.
+
+Une application utilisée par une autre ne peut pas être retirée : la fenêtre cite les applications qui s'en servent. **Retirer** lance ensuite la tâche *Retirer une application* (`liberty-app-remove`) : elle sort de la configuration le menu, les écrans, les modèles, le dictionnaire, les connecteurs de l'application, les pools que rien d'autre n'utilise, ses rôles et ses tâches, recharge la configuration, indique dans son journal où se trouvent les données et cite les rôles d'utilisateurs qui nomment encore l'application.
+
+**Non installées ici** présente les applications livrées mais absentes — *facultative* (la démo des ventes, par exemple) ou *retirée ici* —, avec le décompte de leurs principaux éléments. **Ajouter** annonce ce qui arrive et rappelle que sa base doit exister et répondre (ses pools), puis lance la tâche *Ajouter une application* (`liberty-app-add`) : l'application est reprise de la dernière livraison, ce qui manque à la configuration est écrit, la configuration est rechargée, sa base est vérifiée, puis ses tâches d'installation s'exécutent l'une après l'autre — ses tables, ses premières données. Une application que la clé de licence ne couvre pas est signalée *non couverte par la licence* et n'est pas proposée : ajoutée, elle resterait cachée. Sans livraison enregistrée — une copie de développement —, la section indique que rien ne peut être ajouté depuis la page.
+
+Le choix est enregistré pour l'installation : les mises à jour suivantes tiennent à jour une application ajoutée et ne ramènent jamais une application retirée ici — voir [Applications sous licence](../installation/deploy-prebuilt-apps.md#add-remove). À la fin de la tâche, la vue d'ensemble et les menus sont relus.
 
 ---
 

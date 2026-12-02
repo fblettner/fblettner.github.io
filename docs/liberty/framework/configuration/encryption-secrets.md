@@ -16,9 +16,10 @@ Every secret field is encrypted when it is saved from the Liberty Next pages:
 
 | Where | Field |
 |---|---|
-| Liberty Next → Administer → Pools | The pool's password. |
+| Liberty Next → Administer → Pools | The pool's password, and the signing key of an HTTP server. |
 | Liberty Next → Data → Connectors (API connectors) | Credentials, tokens, client secrets. |
 | Liberty Next → Administer → App | The licence key, the AI key, the OpenID Connect client secret, the SMTP password. |
+| An application's own page that sets up environments or installs a licence (NomaHub) | The pools' passwords and signing keys, the licence key — written by the same code as the pages above: superusers only, the configuration kept in its history first. |
 
 The field is a masked input — the pool's password with an eye to show its content. Saving a new value always writes it encrypted; without a master key the save is refused.
 

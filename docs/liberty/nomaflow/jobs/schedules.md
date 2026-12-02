@@ -336,10 +336,14 @@ It works on the schedule's **Environment**, else the job's, else on each connect
 | Part | Content |
 |---|---|
 | Counters | The runs due in the next 24 hours, the active schedules, the schedules switched off, the jobs run by hand only. |
+| Notice | *The scheduler is not running on this server: the active schedules have no next run here.* — shown when active schedules exist and none has a next run. |
 | **Schedule a job** | Opens [Schedule a job](#schedule-a-job), the job to pick first. |
 | **Upcoming** | Each active schedule at its next run, grouped by day: *Today*, *Tomorrow*, then the date. Each line shows the time, the job's name with the schedule's name beside it, the schedule in words (*every day at 03:00*, *every Monday at 07:00*) with the cron under it, when it comes, and the state of the last run. |
-| **Scheduled but switched off** | The schedules that are not active. |
-| **Run by hand only** | The jobs without any schedule, folded, by their name. |
+| **Active, no next run** | The active schedules that have no next run — the scheduler is not running on this server. They stay active: they run again as soon as the scheduler does. |
+| **Scheduled but switched off** | The schedules that are not active, tagged *disabled*. |
+| **Run by hand only** | The jobs without any schedule, folded. |
+
+The lists other than *Upcoming* are ordered by the job's name, then the schedule's.
 
 A click on a line opens that schedule in [Schedule a job](#schedule-a-job); a click on a job of *Run by hand only* opens the dialog on a new schedule of that job. The pencil beside the schedule's name opens the job editor (*Open the job*).
 
