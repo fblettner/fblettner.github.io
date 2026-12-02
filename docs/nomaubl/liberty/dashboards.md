@@ -238,6 +238,8 @@ Delivered with the model: eight analyses — *Invoices this month*, *Invoices by
 
 The model is given to the reader, operator and administrator roles. Its database is set up once — see [The Data Explorer's database](./setup.md#explorer-database). When NomaUBL's database cannot reach JD Edwards', the nomaflow jobs **Copy JD Edwards' tables for the Explorer** and its *whole* variant copy JD Edwards' address book, receivables and payables beside NomaUBL's tables; their setup is described on the same page.
 
+The model is delivered for JD Edwards. With another source application (SAP, NetSuite, a custom ERP), its tables are added to the model through a connector, in Liberty's [model editor](../../liberty/framework/explorer/model.md), and joined to the invoices the same way.
+
 ---
 
 ## Tips & best practices

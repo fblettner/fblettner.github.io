@@ -238,6 +238,9 @@ Le modèle est livré avec huit analyses — *Invoices this month*, *Invoices by
 
 Le modèle est attribué aux rôles lecteur, opérateur et administrateur. Sa base se configure une fois — voir [La base de l'Explorateur de données](./setup.md#explorer-database). Quand la base de NomaUBL ne peut pas atteindre celle de JD Edwards, les tâches nomaflow **Copier les tables JD Edwards pour l'Explorateur** et sa variante *en entier* recopient le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards à côté des tables de NomaUBL ; leur mise en place est décrite sur la même page.
 
+
+Le modèle est livré pour JD Edwards. Avec une autre application source (SAP, NetSuite, un ERP spécifique), ses tables s'ajoutent au modèle par un connecteur, dans l'[éditeur de modèle](../../liberty/framework/explorer/model.md) de Liberty, et se relient aux factures de la même façon.
+
 ---
 
 ## Conseils & bonnes pratiques

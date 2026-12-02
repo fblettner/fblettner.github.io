@@ -46771,11 +46771,11 @@ Grant **Developer** in the Documentation group on the [Roles](../configuration/s
 ## NomaUBL in Liberty
 Source: https://docs.nomana-it.fr/nomaubl/liberty/overview/
 
-The NomaUBL application of Liberty: what it is, what Liberty adds to NomaUBL (dashboards, an invoice window, roles, per-user inbox, nomaflow jobs, Data Explorer beside JD Edwards), the NomaUBL release it needs, and the map from each Liberty menu entry to the NomaUBL page that documents the function.
+The NomaUBL application of Liberty: what it is, what Liberty adds to NomaUBL (setup editors rebuilt — Document editor, XSL editor, PDF to XML, PDF templates —, a Data Explorer crossing the invoices with the source application's data, standard for JD Edwards, dashboards, an invoice window, roles, per-user inbox, nomaflow jobs), the NomaUBL release it needs, and the map from each Liberty menu entry to the NomaUBL page that documents the function.
 
 **NomaUBL** also runs as an application of **Liberty**: the same e-invoicing, opened from the Liberty application switcher (group *E-invoicing*), next to the other applications of the installation. Liberty draws the screens; **NomaUBL keeps its API, its data, its settings and its processing logic**. Every invoice read, every resend, every setting saved goes through NomaUBL's own API, so what NomaUBL does — validation, platform exchanges, numbering, notifications — is exactly what it does on its own screens, whatever the source system (JD Edwards, SAP, NetSuite or a custom ERP).
 
-This section describes **only what Liberty adds or does differently**. For the functions themselves, each page links to the NomaUBL page that documents them.
+This section describes **only what Liberty adds or does differently**. For the functions themselves, each page links to the NomaUBL page that documents them. The two biggest gains — [setup editors rebuilt](#editors) and [the invoices crossed with the source application's data](#source-data) — open the list of [what Liberty brings](#what-liberty-brings).
 
 ---
 
@@ -46785,27 +46785,81 @@ This section describes **only what Liberty adds or does differently**. For the f
 
 ## What Liberty brings \{#what-liberty-brings\}
 
-### Performance
+Two gains stand out: **setup editors rebuilt** for the people who configure NomaUBL, and a **Data Explorer that crosses the invoices with the data of the source application**. The rest follows by what it serves: working on invoices, being told, running several NomaUBL, automating, adapting and controlling.
 
-- **Lists paged by NomaUBL.** *E-Invoicing* and *E-Documents* read 500 rows a page and ask NomaUBL for the next ones: every invoice can be reached, the total is said, the sort and the filters are applied by NomaUBL on everything it holds.
-- **Dashboards read NomaUBL's own figures**, already grouped on its side; the IT dashboard and the notification inbox read themselves again on their own (every 30 s and 60 s).
-- **The Data Explorer reads NomaUBL's tables in place**, read only, without going through the API — see [Dashboards and Data Explorer](./dashboards.md#data-explorer).
+### Setup editors rebuilt \{#editors\}
 
-### Design
+The editors write exactly what NomaUBL's own pages write — the same API, the same files —, but each one is redrawn around the task, with the sample, the PDF or the result in view while the setting is made.
 
-- **Dashboards drawn with Liberty's charts**: each figure compared with the previous period, each bar or line opening the invoices it counts.
-- **An invoice window** that steps through the rows of the list (previous / next, arrow keys), shows the PDF beside the invoice and groups the actions by purpose — see [Invoices and documents](./invoices.md).
-- **Statuses in colour on every screen**, from NomaUBL's own status groups.
-- **Reader views** for notifications, failures and references: a list grouped by day or by family, the picked item read beside it.
+| Editor | What changes in Liberty |
+|---|---|
+| **[Document editor](./setup-editors.md#document-editor)** | The documents as a list (what each reads, its direction, mapping, burst key and what it adds), then NomaUBL's seven steps as a strip, each saying what it holds. **Identification as one table** — one line per field, read from the document or fixed, the PDF rule that feeds it, a sample's elements picked with a click. **Rules as decision tables**, in the order NomaUBL tries them, dragged to reorder, **tried on a sample** that marks the rule that wins. A **Dry run** of the enrichment on a sample with the live connectors; **Suggest** / **Test** for the UBL ID pattern. |
+| **[XSL editor](./setup-editors.md#xsl-editor)** | Three stages — **Edit**, **Validate**, **Result**. Each field shows what its path reads on the sample; a click in the sample's tree writes the path. **ƒx** opens a value part by part; repeating values are edited as cards. The **rule set** says how many required fields are mapped and filters the missing ones. **Map with AI** proposes the paths from the sample. A sample from four sources — a file, NomaUBL's server, a PDF read with its document's rules, a connector's answer —, checked **invoice by invoice** with the document's pre-transform. **Result** shows the UBL as an invoice, its business terms beside it. |
+| **[PDF to XML](./setup-editors.md#pdf-to-xml)** | Set up in stages, one setting at a time: pick *Table header*, *End of the lines*, *Rows to ignore*… and click the rows on the PDF — no regular expression typed. Every row shows what the settings make of it, in colour, tried at once; **Result** checks each invoice's lines against its total. |
+| **[PDF templates](./setup-editors.md#pdf-templates)** | Liberty's document designer: **the real PDF in the middle** — the sample invoice, a real invoice or a UBL of one's own —, a section picked by a click on it, its options beside. Blocks edited as they print, in plain words or from NomaUBL's ready-made blocks, dragged into place; the **printed texts** in English and French in their own tab. |
+| **[UBL defaults](./setup-editors.md#ubl-defaults)** | The thirteen sections side by side, rules as a decision table, a document's override marked against the shared value — and, **before the save**, what NomaUBL would drop or refuse listed, the sections concerned in red. |
 
-### Extra features
+The views below show each editor as it looks in Liberty, with what it brings called out.
 
-- **Liberty's roles**: a reader, an operator, an administrator and a developer role, each giving its menu entries and actions — see [Connecting Liberty to NomaUBL](./setup.md#roles).
-- **One application, several environments**: each user picks the NomaUBL environment (production, test…) in the application picker — see [Environments](./setup.md#environments).
-- **Each user's own inbox**, NomaUBL's notifications read under his own NomaUBL account — see [Notifications](./notifications.md).
-- **nomaflow jobs** that run NomaUBL's platform import, status retrieval or any of its scheduled jobs on Liberty's schedules, with alerts — see [Sync and jobs](./sync-and-jobs.md#nomaflow-jobs).
-- **A Data Explorer beside JD Edwards**: NomaUBL's invoices analysed with JD Edwards' address book, receivables and payables.
-- **The assistant** of Liberty, which reads the invoice opened as context.
+#### The Document editor \{#view-document-editor\}
+
+*The Document editor on its Identification step — one line per field, read from the document, fixed or none, the PDF rule that feeds it, and a sample beside the table whose elements are picked with a click.*
+
+*The Document editor on its Rules step — two decision tables in the order NomaUBL tries them, the conditions as chips, and a sample tried that marks the rule that wins.*
+
+#### The XSL editor \{#view-xsl-editor\}
+
+*The XSL editor on its Edit stage — the mapping's groups, each field with what its path reads on the sample, the sample's tree to pick a path, the rule set counter, ƒx and Map with AI.*
+
+*The XSL editor on its Result stage — the UBL the sample gives, read as an invoice, with its business terms beside it; a term clicked is outlined on the sheet.*
+
+#### PDF to XML \{#view-pdf-to-xml\}
+
+*PDF to XML in Liberty: the table of lines set one setting at a time on the PDF's own rows, each row coloured by what the settings make of it, the lines checked against the invoice's total — no regular expression typed.*
+
+#### PDF templates \{#view-pdf-templates\}
+
+*PDF templates in Liberty: the page settings in one strip, the sections in print order, the real PDF in the middle with a section picked by a click and its options beside; a block built from ready-made parts dropped on “+ add here”, and the printed texts in English and French.*
+
+### The invoices crossed with the source data \{#source-data\}
+
+The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in place** and puts the **source application's own data** beside them, in one model to filter, group and chart without writing a query: the invoices deposited on the platform but still open in the receivables, the rejections by customer category, the days from issue to deposit, the VAT by rate and month.
+
+- **JD Edwards, as standard**: the model ships with the address book, the receivables and the payables of JD Edwards (F0101, F03B11, F0411) joined to NomaUBL's invoices, eight analyses and the *E-invoicing overview* dashboard. When NomaUBL's database cannot reach JD Edwards', a nomaflow job copies those tables beside NomaUBL's — see [The Data Explorer's database](./setup.md#explorer-database).
+- **Another source application** (SAP, NetSuite, a custom ERP): its tables are added to the model through a connector, in Liberty's [model editor](../../liberty/framework/explorer/model.md).
+- **Saved, shared, exported**: the analyses and the dashboard are saved and shared, with pivot tables, charts, and export to Excel and PDF.
+- **When the databases are apart**, nomaflow jobs copy JD Edwards' tables beside NomaUBL's every night — the receivables and payables in delta on their update date, the whole tables once a week —, so the Explorer works in both set-ups.
+- **Asked in plain language**: Liberty's [assistant](../../liberty/framework/ai-assistant.md) queries the model with the user's own rights; the same tools are offered over [MCP](../../liberty/framework/mcp.md) (Claude Desktop, claude.ai).
+
+### Work on invoices \{#work\}
+
+- **Actions on ticked invoices, followed in a window**: resend or reprocess a selection, with progress, counts, **Cancel** and **Run in background**; the run stays visible on its dashboard card — see [Invoices and documents](./invoices.md#selection-actions).
+- **Step through invoices from the list**: previous / next in the order of the list (*3 / 50*), with the arrow keys — see [Stepping](./invoices.md#stepping).
+- **A fuller invoice window**: JD Edwards document and type, the review mark, reason and action codes, profile, sales order, allowances and charges, line details, the PDF beside the invoice — see [The invoice window](./invoices.md#invoice).
+- **Liberty's grids**: lists paged by NomaUBL on everything it holds (500 rows a page, the total said), [saved views](../../liberty/framework/saved-views.md) personal or shared, grouping, filters, column chooser, Excel export; statuses in colour from NomaUBL's own groups; a reader view for notifications, failures and references.
+- **Dashboard cards that act**: a card runs its actions on what it counts — *Resend all*, *Reprocess all* on the IT dashboard — see [Recoveries](./dashboards.md#recoveries). Every figure is compared with the previous period, every bar or line opens the invoices it counts.
+
+### Be told \{#be-told\}
+
+- **One bell for everything**: NomaUBL's notices together with Liberty's, each opening its invoice; each user reads the inbox of the user's own NomaUBL account — see [Notifications](./notifications.md#inbox).
+- **Notification rules you can read and test**: each rule written as a sentence and edited one part at a time; a dry run says whether it would fire and why, to whom, and with which calls, before any real send — see [Notification rules](./notifications.md#rules).
+
+### Run several NomaUBL \{#several\}
+
+- **NomaHub**: every NomaUBL environment of a server on one page — create, start, stop, restart, upgrade them all, attach them to Liberty —, with what to look at — see [NomaHub](../../liberty/nomahub/overview.md).
+- **One Liberty for several NomaUBL environments**: the user picks the environment, and each screen and job follows it — see [Environments](./setup.md#environments).
+
+### Automate \{#automate\}
+
+- **Scheduling**: NomaUBL's jobs started from Liberty's scheduler, with retries, alerts on failure, missed-run detection, and a history with its logs and files — see [Sync and jobs](./sync-and-jobs.md#nomaflow-jobs).
+- **Interfaces**: JD Edwards' (or another system's) data copied into NomaUBL's database, in full or in delta, as a drawn flow — see [Interfaces](../../liberty/framework/interfaces.md).
+
+### Adapt and control \{#control\}
+
+- **Changed without code**: the [Studio](../../liberty/framework/studio.md) shows the whole application; a grid changed, a screen added on JD Edwards, a menu entry added — kept through upgrades.
+- **Rights and scope**: Liberty's roles with a data scope (a user sees one company's rows only — see [Row-level access](../../liberty/framework/cookbook/row-level-access.md)); predefined roles — reader, operator, administrator, developer — that add up ([Roles](./setup.md#roles)); single sign-on ([OIDC](../../liberty/framework/cookbook/oidc-sso.md)); NomaUBL called as the signed-in user, so its own rights still apply ([Acting user](./setup.md#acting-user)).
+- **Delivery and checks**: the [history](../../liberty/framework/configuration/config-history.md) of every configuration change; [packages](../../liberty/framework/build/packages.md) promoted from test to production; an integrity check that finds what is unreachable; [non-regression tests](../../liberty/framework/build/tests.md) on NomaUBL's API.
+- **Bilingual and responsive**: English and French throughout, usable on a tablet or a phone ([Mobile](../../liberty/framework/mobile.md)); Liberty's assistant reads the invoice opened as context.
 
 ---
 
@@ -47123,6 +47177,8 @@ Liberty's [Explorer](../../liberty/framework/explorer/overview.md) on NomaUBL's 
 Delivered with the model: eight analyses — *Invoices this month*, *Invoices by status and month*, *Deposited but unpaid*, *E-invoicing status and payment*, *Rejections by reason and customer category*, *VAT by rate and month*, *Days from issue to deposit*, *Findings by rule* — and the **E-invoicing overview** dashboard that gathers them.
 
 The model is given to the reader, operator and administrator roles. Its database is set up once — see [The Data Explorer's database](./setup.md#explorer-database). When NomaUBL's database cannot reach JD Edwards', the nomaflow jobs **Copy JD Edwards' tables for the Explorer** and its *whole* variant copy JD Edwards' address book, receivables and payables beside NomaUBL's tables; their setup is described on the same page.
+
+The model is delivered for JD Edwards. With another source application (SAP, NetSuite, a custom ERP), its tables are added to the model through a connector, in Liberty's [model editor](../../liberty/framework/explorer/model.md), and joined to the invoices the same way.
 
 ---
 
@@ -47607,7 +47663,7 @@ NomaUBL in Liberty — the Setup editors (Document editor with its Rules as deci
 
 The **Setup** folder of the NomaUBL application in Liberty holds the editors that decide how a document becomes an invoice — the Document editor, the XSL editor, the UBL defaults, PDF to XML, the PDF templates, the Actions —, the tools that move a configuration (File versions, Promotion) and the Security and Settings pages ([Settings and security](./settings-and-security.md)). The **Processing** folder runs a document through all that by hand.
 
-Each editor reads and writes through NomaUBL: what a setting means, how a stylesheet or a layout is written back, is NomaUBL's own code, so a document set up in Liberty holds exactly what NomaUBL's own page would write. NomaUBL's pages describe every field; this page describes what Liberty draws differently or adds.
+Each editor reads and writes through NomaUBL: what a setting means, how a stylesheet or a layout is written back, is NomaUBL's own code, so a document set up in Liberty holds exactly what NomaUBL's own page would write. NomaUBL's pages describe every field; this page describes what Liberty draws differently or adds — summed up, editor by editor, in [Setup editors rebuilt](./overview.md#editors).
 
 Every editor of this page shares the same conventions: **Discard** and **Save** in the page header, a field changed since the last save marked, its default said under it, and a question before another file is opened or the page is left with unsaved changes.
 
@@ -47658,13 +47714,13 @@ Each line shows its name, its conditions as chips and its result. Opened, it edi
 
 ## XSL editor \{#xsl-editor\}
 
-**Setup → XSL editor** — NomaUBL's [XSL Editor](../ubl-tools/xsl-editor.md) — edits a document's mapping. The bar holds **Mapping** (a stylesheet of NomaUBL's folder), **+ New transform** (a new mapping started from NomaUBL's template), **Sample** and, once a sample is loaded, **Processed as**. The editor works in three stages: **Edit**, **Validate**, **Result**.
+**Setup → XSL editor** — NomaUBL's [XSL Editor](../ubl-tools/xsl-editor.md) — edits a document's mapping. The bar holds **Mapping** (a stylesheet of NomaUBL's folder), **+ New transform** (a new mapping started from NomaUBL's template), **Sample** and, once a sample is loaded, a second row with **Processed as**, the **Rule set** and its *Required m / n mapped*, and **Map with AI**. The editor works in three stages: **Edit**, **Validate**, **Result**.
 
 ### Edit \{#xsl-edit\}
 
 - the mapping's **groups** on the left, each with how much of it is mapped;
 - the picked group's **fields** in the middle: what each holds, its business term (BT), its path, and what that path reads on the sample — the first of how many when it repeats;
-- the **sample's tree** on the right: a click writes its path into the field picked; outside the field's group the path goes up with `../`, an element repeated under it is taken with `//`;
+- the **sample's tree** on the right: a click writes its path into the field picked; outside the field's group the path goes up with `../`, an element repeated under it is taken with `//`; a path a field already uses is marked ✓;
 - **Fields** or **Stylesheet**: the whole stylesheet in the code editor, a value changed there saved as typed.
 
 **ƒx** beside a field opens its value **part by part**: an element, a fixed text, a sum of amounts, joined as NomaUBL joins them (two elements by a space, a text between them replacing it), each part saying what it reads, moved by dragging. A value NomaUBL would read as one piece is flagged, and written again as its parts by ƒx. Repeating values — identifiers with their scheme, attachments, item properties, classifications — are **structured values** edited as cards, with their conditions (*Only when*).
@@ -47689,9 +47745,9 @@ A sample holding **several invoices** is cut as a run cuts it — by the documen
 
 ## PDF to XML \{#pdf-to-xml\}
 
-**Setup → PDF to XML** — NomaUBL's [PDF to XML](../processing/pdf-to-xml.md) — sets up how a PDF becomes the XML its mapping reads, in stages: **Source** (the PDF, its kind — *Text PDF* or *JD Edwards PDF* —, the document whose settings apply), **Invoice and key**, **Identification**, **Lines**, **VAT summary** and **Result** (each invoice's lines checked against its total).
+**Setup → PDF to XML** — NomaUBL's [PDF to XML](../processing/pdf-to-xml.md) — sets up how a PDF becomes the XML its mapping reads. The bar above picks the PDF, its kind — *Text PDF* or *JD Edwards PDF* — and the document whose settings apply; the work follows in stages: **Invoice and key**, **Identification**, **Lines**, **VAT summary** and **Result** (each invoice's lines checked against its total). A JD Edwards PDF has no *Lines* nor *VAT summary* stage: the bar adds its **Manifest** and a **Starter manifest** button.
 
-The table of lines is set one setting at a time: a card is picked — **Table header**, **End of the lines**, **Rows to ignore**, the VAT summary's header, columns and rates — and the rows answer for it alone (a drag over the header's rows, a click on the row after the lines). Every row shows what the settings make of it, in its colour (*Header*, *Line*, *Ignored*, *End*…), and each pick is tried on the PDF at once. The PDF is read as **Rows**, **Elements**, **The PDF** or **XML**. **Save…** keeps the settings in an existing document or in a new one.
+The table of lines is set one setting at a time: a card is picked — **Table header**, **End of the lines**, **Rows to ignore**, the VAT summary's header, columns and rates — and the rows answer for it alone (a drag over the header's rows, a click on the row after the lines). Every row shows what the settings make of it, in its colour (*Header*, *Line*, *Ignored*, *End*…), and each pick is tried on the PDF at once. The settings written from the clicks stay readable and editable under *What the settings say*. A text PDF is read as **Rows**, **The PDF** or **XML**; a JD Edwards PDF as **Elements**, **The PDF** or **XML**. **Save…** keeps the settings in an existing document or in a new one.
 
 ---
 
@@ -47709,8 +47765,8 @@ Before the save, Liberty lists what NomaUBL would drop or refuse — a mapping o
 
 **Setup → PDF templates** — NomaUBL's [PDF templates](../management/pdf-templates.md) — edits the layouts of the readable PDF on Liberty's document designer, one template at a time, in two tabs:
 
-- **Layout**: the whole page's settings in a strip (**Style** classic or modern, **Accent**, **Logo**, **Dates**, **Decimals** of amounts, prices and quantities, trailing zeros); the sections in print order, each saying what it shows, dragged, added, removed; **the real PDF in the middle** — the *Sample invoice*, *An invoice* or *My UBL…*, in French or English —, a section picked by a click on it, its options beside. A block is edited as it prints, with the invoice's values: parts added in plain words (a label and a value, a text with values, a list, a legal mention, an image, a line, some space) or NomaUBL's ready-made blocks (bank details, payment terms, delivery, item attributes), dragged onto a *+ add here*; *Advanced* keeps the tree of parts and paths.
-- **Printed texts**: every text the PDF prints, by part, in English and French, the default shown, a change marked and reset, another template's texts copied.
+- **Layout**: the whole page's settings in a strip (**Style** classic or modern, **Accent**, **Logo**, **Dates**, **Decimals** of amounts, prices and quantities, trailing zeros); the sections in print order, each saying what it shows, dragged, added, removed; **the real PDF in the middle** — the *Sample invoice*, *An invoice* or *My UBL…*, in French or English —, a section picked by a click on it, its options beside. A block is edited as it prints, with the invoice's values: parts added in plain words (a label and a value, a text with values, a list, a legal mention, an image, a line, some space) or NomaUBL's ready-made blocks (bank details, payment terms, delivery, item attributes), dragged onto a *+ add here*; *Advanced* keeps the tree of parts and paths. The block editor opens from **Edit the block** on a custom block, or on a section's block option, and returns with **Apply to the template**. *Add a section* offers the section types the template does not use yet, and *+ Custom block*.
+- **Printed texts**: the PDF stays beside the texts; every text the PDF prints, by part, in English and French, the default shown, a change marked and reset, another template's texts copied.
 
 NomaUBL's own templates are read only: **Copy** them to change them. **Make it the default** and **Delete** act on the installation's own.
 

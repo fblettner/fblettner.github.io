@@ -46773,11 +46773,11 @@ Accorder **Développeur** dans le groupe Documentation de la page [Rôles](../co
 ## NomaUBL dans Liberty
 Source: https://docs.nomana-it.fr/fr/nomaubl/liberty/overview/
 
-L'application NomaUBL de Liberty : ce qu'elle est, ce que Liberty ajoute à NomaUBL (tableaux de bord, fenêtre de facture, rôles, boîte de notifications par utilisateur, tâches nomaflow, Explorateur de données à côté de JD Edwards), la version de NomaUBL requise et la correspondance entre chaque entrée du menu Liberty et la page NomaUBL qui documente la fonction.
+L'application NomaUBL de Liberty : ce qu'elle est, ce que Liberty ajoute à NomaUBL (éditeurs de paramétrage refondus — éditeur de documents, éditeur XSL, PDF vers XML, modèles PDF —, Explorateur de données croisant les factures avec les données de l'application source, en standard pour JD Edwards, tableaux de bord, fenêtre de facture, rôles, boîte de notifications par utilisateur, tâches nomaflow), la version de NomaUBL requise et la correspondance entre chaque entrée du menu Liberty et la page NomaUBL qui documente la fonction.
 
 **NomaUBL** existe aussi sous la forme d'une application **Liberty** : la même facturation électronique, ouverte depuis le sélecteur d'applications de Liberty (groupe *Facturation électronique*), à côté des autres applications de l'installation. Liberty dessine les écrans ; **NomaUBL conserve son API, ses données, son paramétrage et sa logique de traitement**. Chaque lecture de facture, chaque renvoi, chaque réglage enregistré passe par l'API de NomaUBL : validation, échanges avec la plateforme, numérotation et notifications se déroulent exactement comme sur ses propres écrans, quel que soit le système source (JD Edwards, SAP, NetSuite ou un ERP spécifique).
 
-Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Pour les fonctions elles-mêmes, chaque page renvoie à la page NomaUBL qui les documente.
+Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Pour les fonctions elles-mêmes, chaque page renvoie à la page NomaUBL qui les documente. Les deux apports majeurs — [des éditeurs de paramétrage refondus](#editors) et [les factures croisées avec les données de l'application source](#source-data) — ouvrent la liste de [ce qu'apporte Liberty](#what-liberty-brings).
 
 ---
 
@@ -46787,27 +46787,81 @@ Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Po
 
 ## Ce qu'apporte Liberty \{#what-liberty-brings\}
 
-### Performances
+Deux apports se détachent : des **éditeurs de paramétrage refondus** pour ceux qui configurent NomaUBL, et un **Explorateur de données qui croise les factures avec les données de l'application source**. Le reste est présenté par usage : travailler sur les factures, être prévenu, exploiter plusieurs NomaUBL, automatiser, adapter et contrôler.
 
-- **Des listes paginées par NomaUBL.** *E-Invoicing* et *E-Documents* lisent 500 lignes par page et demandent la suite à NomaUBL : toutes les factures restent accessibles, le total est affiché, le tri et les filtres sont appliqués par NomaUBL sur l'ensemble de ses données.
-- **Des tableaux de bord alimentés par les chiffres de NomaUBL**, déjà agrégés de son côté ; le tableau de bord IT et la boîte de notifications se relisent d'eux-mêmes (toutes les 30 s et 60 s).
-- **L'Explorateur de données lit les tables de NomaUBL sur place**, en lecture seule, sans passer par l'API — voir [Tableaux de bord et Explorateur de données](./dashboards.md#data-explorer).
+### Des éditeurs de paramétrage refondus \{#editors\}
 
-### Présentation
+Les éditeurs écrivent exactement ce qu'écrivent les pages de NomaUBL — même API, mêmes fichiers —, mais chacun est redessiné autour de la tâche, avec l'exemple, le PDF ou le résultat sous les yeux pendant le réglage.
 
-- **Des tableaux de bord dessinés avec les graphiques de Liberty** : chaque chiffre comparé à la période précédente, chaque barre ou ligne ouvrant les factures qu'elle compte.
-- **Une fenêtre de facture** qui parcourt les lignes de la liste (précédente / suivante, touches fléchées), affiche le PDF à côté de la facture et regroupe les actions par usage — voir [Factures et documents](./invoices.md).
-- **Les statuts en couleur sur tous les écrans**, d'après les groupes de statuts de NomaUBL.
-- **Des vues de lecture** pour les notifications, les échecs et les références : une liste regroupée par jour ou par famille, l'élément choisi lu à côté.
+| Éditeur | Ce qui change dans Liberty |
+|---|---|
+| **[Éditeur de documents](./setup-editors.md#document-editor)** | Les documents en liste (ce que chacun lit, son sens, son mapping, sa clé de découpage et ce qu'il ajoute), puis les sept étapes de NomaUBL en bandeau, chacune indiquant ce qu'elle contient. **L'identification en un seul tableau** — une ligne par champ, lu dans le document ou fixe, la règle PDF qui l'alimente, les éléments d'un exemple choisis d'un clic. **Les règles en tables de décision**, dans l'ordre où NomaUBL les essaie, réordonnées par glisser-déposer, **essayées sur un exemple** qui signale la règle retenue. Un **Essai à blanc** de l'enrichissement sur un exemple avec les connecteurs réels ; **Proposer** / **Tester** pour le modèle d'identifiant UBL. |
+| **[Éditeur XSL](./setup-editors.md#xsl-editor)** | Trois étapes — **Modifier**, **Valider**, **Résultat**. Chaque champ montre ce que son chemin lit dans l'exemple ; un clic dans l'arborescence de l'exemple écrit le chemin. **ƒx** décompose une valeur en parties ; les valeurs répétées se modifient sous forme de cartes. Le **jeu de règles** indique combien de champs obligatoires sont mappés et filtre ceux qui manquent. **Mapper avec l'IA** propose les chemins d'après l'exemple. Un exemple issu de quatre sources — un fichier, le serveur NomaUBL, un PDF lu avec les règles de son document, la réponse d'un connecteur —, contrôlé **facture par facture** avec la pré-transformation du document. **Résultat** présente l'UBL comme une facture, ses termes métier à côté. |
+| **[PDF vers XML](./setup-editors.md#pdf-to-xml)** | Un réglage par étapes, un paramètre à la fois : choisir *En-tête du tableau*, *Fin des lignes*, *Lignes à ignorer*… puis cliquer sur les lignes du PDF — sans saisir d'expression régulière. Chaque ligne affiche, en couleur, ce que les réglages en font, essayé immédiatement ; **Résultat** rapproche les lignes de chaque facture de son total. |
+| **[Modèles PDF](./setup-editors.md#pdf-templates)** | Le concepteur de documents de Liberty : **le vrai PDF au centre** — la facture d'exemple, une vraie facture ou un UBL fourni —, une section choisie d'un clic sur le PDF, ses options à côté. Des blocs modifiés tels qu'ils s'impriment, en langage courant ou à partir des blocs prêts à l'emploi de NomaUBL, glissés à leur place ; les **textes imprimés** en français et en anglais dans un onglet dédié. |
+| **[Valeurs UBL par défaut](./setup-editors.md#ubl-defaults)** | Les treize sections côte à côte, les règles en table de décision, la surcharge d'un document signalée face à la valeur commune — et, **avant l'enregistrement**, la liste de ce que NomaUBL ignorerait ou refuserait, les sections concernées en rouge. |
 
-### Fonctions supplémentaires
+Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty, avec ses apports signalés.
 
-- **Les rôles de Liberty** : lecteur, opérateur, administrateur et développeur, chacun donnant ses entrées de menu et ses actions — voir [Connecter Liberty à NomaUBL](./setup.md#roles).
-- **Une application, plusieurs environnements** : chaque utilisateur choisit l'environnement NomaUBL (production, test…) dans le sélecteur d'application — voir [Plusieurs environnements](./setup.md#environments).
-- **Une boîte de notifications propre à chaque utilisateur**, lue sous son propre compte NomaUBL — voir [Notifications](./notifications.md).
-- **Des tâches nomaflow** qui lancent l'import plateforme, la récupération des statuts ou n'importe quelle tâche planifiée de NomaUBL selon les planifications de Liberty, avec leurs alertes — voir [Synchronisation et tâches](./sync-and-jobs.md#nomaflow-jobs).
-- **Un Explorateur de données à côté de JD Edwards** : les factures de NomaUBL analysées avec le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards.
-- **L'assistant** de Liberty, qui prend la facture ouverte comme contexte.
+#### L'éditeur de documents \{#view-document-editor\}
+
+*L'Éditeur de documents sur l'étape Identification — une ligne par champ, lu dans le document, fixe ou aucun, la règle PDF qui l'alimente, et un échantillon à côté du tableau dont les éléments se choisissent d'un clic.*
+
+*L'Éditeur de documents sur l'étape Rules — deux tables de décision dans l'ordre où NomaUBL les essaie, les conditions en pastilles, et un exemple essayé qui signale la règle gagnante.*
+
+#### L'éditeur XSL \{#view-xsl-editor\}
+
+*L'Éditeur XSL à l'étape Modifier — les groupes du mapping, chaque champ avec ce que son chemin lit dans l'exemple, l'arbre de l'exemple pour choisir un chemin, le compteur du jeu de règles, ƒx et Mapper avec l'IA.*
+
+*L'Éditeur XSL à l'étape Résultat — l'UBL produit par l'exemple, présenté comme une facture, avec ses termes métier à côté ; un terme cliqué est encadré sur la facture.*
+
+#### PDF vers XML \{#view-pdf-to-xml\}
+
+*PDF vers XML dans Liberty : le tableau des lignes se configure un réglage à la fois, directement sur les lignes du PDF, chacune colorée selon ce qu’en font les réglages ; les lignes de chaque facture sont comparées à son total, sans saisir d’expression régulière.*
+
+#### Les modèles PDF \{#view-pdf-templates\}
+
+*Modèles PDF dans Liberty : les réglages de la page sur une bande, les sections dans l’ordre d’impression, le vrai PDF au centre où un clic choisit une section, ses options à côté ; un bloc composé d’éléments prêts à l’emploi déposés sur « + ajouter ici », et les textes imprimés en anglais et en français.*
+
+### Les factures croisées avec les données sources \{#source-data\}
+
+L'[Explorateur de données](./dashboards.md#data-explorer) lit les tables de NomaUBL **sur place** et place à côté les **données propres à l'application source**, dans un même modèle à filtrer, regrouper et représenter en graphique sans écrire de requête : les factures déposées sur la plateforme mais encore ouvertes en comptabilité clients, les rejets par catégorie de client, le délai entre émission et dépôt, la TVA par taux et par mois.
+
+- **JD Edwards, en standard** : le modèle est livré avec le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards (F0101, F03B11, F0411) reliés aux factures de NomaUBL, huit analyses et le tableau de bord *E-invoicing overview*. Quand la base de NomaUBL n'atteint pas celle de JD Edwards, une tâche nomaflow copie ces tables à côté de celles de NomaUBL — voir [La base de l'Explorateur de données](./setup.md#explorer-database).
+- **Une autre application source** (SAP, NetSuite, un ERP spécifique) : ses tables s'ajoutent au modèle par un connecteur, dans l'[éditeur de modèle](../../liberty/framework/explorer/model.md) de Liberty.
+- **Enregistré, partagé, exporté** : les analyses et le tableau de bord sont enregistrés et partagés, avec tableaux croisés, graphiques et export Excel et PDF.
+- **Quand les bases sont séparées**, des tâches nomaflow copient chaque nuit les tables de JD Edwards à côté de celles de NomaUBL — les comptes clients et fournisseurs en delta sur leur date de mise à jour, les tables complètes une fois par semaine —, ce qui rend l'Explorateur utilisable dans les deux configurations.
+- **Interrogé en langage courant** : l'[assistant](../../liberty/framework/ai-assistant.md) de Liberty interroge le modèle avec les droits de l'utilisateur ; les mêmes outils sont proposés par [MCP](../../liberty/framework/mcp.md) (Claude Desktop, claude.ai).
+
+### Travailler sur les factures \{#work\}
+
+- **Des actions sur les factures cochées, suivies dans une fenêtre** : renvoyer ou retraiter une sélection, avec la progression, les décomptes, **Annuler** et **Exécuter en arrière-plan** ; l'exécution reste visible sur sa carte de tableau de bord — voir [Factures et documents](./invoices.md#selection-actions).
+- **Parcourir les factures depuis la liste** : précédente / suivante dans l'ordre de la liste (*3 / 50*), aux touches fléchées — voir [Parcourir les factures](./invoices.md#stepping).
+- **Une fenêtre de facture plus complète** : document et type JD Edwards, marque de revue, codes motif et action, profil, commande client, remises et frais, détail des lignes, le PDF à côté de la facture — voir [La fenêtre de facture](./invoices.md#invoice).
+- **Les grilles de Liberty** : des listes paginées par NomaUBL sur l'ensemble de ses données (500 lignes par page, le total affiché), des [vues enregistrées](../../liberty/framework/saved-views.md) personnelles ou partagées, regroupement, filtres, choix des colonnes, export Excel ; les statuts en couleur d'après les groupes de NomaUBL ; une vue de lecture pour les notifications, les échecs et les références.
+- **Des cartes de tableau de bord qui agissent** : une carte lance ses actions sur ce qu'elle compte — *Tout renvoyer*, *Tout retraiter* sur le tableau de bord IT — voir [Reprises](./dashboards.md#recoveries). Chaque chiffre est comparé à la période précédente, chaque barre ou ligne ouvre les factures qu'elle compte.
+
+### Être prévenu \{#be-told\}
+
+- **Une seule cloche pour tout** : les avis de NomaUBL réunis avec ceux de Liberty, chacun ouvrant sa facture ; chaque utilisateur lit la boîte de son propre compte NomaUBL — voir [Notifications](./notifications.md#inbox).
+- **Des règles de notification lisibles et testables** : chaque règle écrite comme une phrase et modifiée une partie à la fois ; un essai à blanc indique si elle se déclencherait et pourquoi, pour qui et avec quels appels, avant tout envoi réel — voir [Règles de notification](./notifications.md#rules).
+
+### Exploiter plusieurs NomaUBL \{#several\}
+
+- **NomaHub** : tous les environnements NomaUBL d'un serveur sur une seule page — créer, démarrer, arrêter, redémarrer, tout mettre à jour, les rattacher à Liberty —, avec ce qui demande attention — voir [NomaHub](../../liberty/nomahub/overview.md).
+- **Un seul Liberty pour plusieurs environnements NomaUBL** : l'utilisateur choisit l'environnement, et chaque écran et chaque tâche le suivent — voir [Plusieurs environnements](./setup.md#environments).
+
+### Automatiser \{#automate\}
+
+- **Planification** : les tâches de NomaUBL lancées par le planificateur de Liberty, avec reprises, alertes en cas d'échec, détection des exécutions manquées, et un historique avec ses journaux et ses fichiers — voir [Synchronisation et tâches](./sync-and-jobs.md#nomaflow-jobs).
+- **Interfaces** : les données de JD Edwards (ou d'un autre système) copiées dans la base de NomaUBL, en complet ou en delta, sous forme de flux dessiné — voir [Interfaces](../../liberty/framework/interfaces.md).
+
+### Adapter et contrôler \{#control\}
+
+- **Modifié sans code** : le [Studio](../../liberty/framework/studio.md) présente l'application entière ; une grille modifiée, un écran ajouté sur JD Edwards, une entrée de menu ajoutée — conservés lors des mises à jour.
+- **Droits et périmètre** : les rôles de Liberty avec un périmètre de données (un utilisateur ne voit que les lignes d'une société — voir [Accès par ligne](../../liberty/framework/cookbook/row-level-access.md)) ; des rôles prédéfinis — lecteur, opérateur, administrateur, développeur — qui se cumulent ([Rôles](./setup.md#roles)) ; l'authentification unique ([OIDC](../../liberty/framework/cookbook/oidc-sso.md)) ; NomaUBL appelé au nom de l'utilisateur connecté, ses propres droits continuant de s'appliquer ([Utilisateur agissant](./setup.md#acting-user)).
+- **Livraison et contrôles** : l'[historique](../../liberty/framework/configuration/config-history.md) de chaque modification de configuration ; des [packages](../../liberty/framework/build/packages.md) promus du test à la production ; un contrôle d'intégrité qui repère ce qui n'est plus accessible ; des [tests de non-régression](../../liberty/framework/build/tests.md) sur l'API de NomaUBL.
+- **Bilingue et adaptatif** : anglais et français partout, utilisable sur tablette ou téléphone ([Mobile](../../liberty/framework/mobile.md)) ; l'assistant de Liberty prend la facture ouverte comme contexte.
 
 ---
 
@@ -47125,6 +47179,8 @@ L'[Explorateur](../../liberty/framework/explorer/overview.md) de Liberty sur les
 Le modèle est livré avec huit analyses — *Invoices this month*, *Invoices by status and month*, *Deposited but unpaid*, *E-invoicing status and payment*, *Rejections by reason and customer category*, *VAT by rate and month*, *Days from issue to deposit*, *Findings by rule* — et le tableau de bord **E-invoicing overview** qui les rassemble.
 
 Le modèle est attribué aux rôles lecteur, opérateur et administrateur. Sa base se configure une fois — voir [La base de l'Explorateur de données](./setup.md#explorer-database). Quand la base de NomaUBL ne peut pas atteindre celle de JD Edwards, les tâches nomaflow **Copier les tables JD Edwards pour l'Explorateur** et sa variante *en entier* recopient le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards à côté des tables de NomaUBL ; leur mise en place est décrite sur la même page.
+
+Le modèle est livré pour JD Edwards. Avec une autre application source (SAP, NetSuite, un ERP spécifique), ses tables s'ajoutent au modèle par un connecteur, dans l'[éditeur de modèle](../../liberty/framework/explorer/model.md) de Liberty, et se relient aux factures de la même façon.
 
 ---
 
@@ -47609,7 +47665,7 @@ NomaUBL dans Liberty — les éditeurs du dossier Paramétrage (éditeur de docu
 
 Le dossier **Paramétrage** de l'application NomaUBL dans Liberty regroupe les éditeurs qui décident comment un document devient une facture — éditeur de documents, éditeur XSL, valeurs UBL par défaut, PDF vers XML, modèles PDF, actions —, les outils qui transfèrent une configuration (versions des fichiers, promotion) et les pages Sécurité et Paramètres ([Paramètres et sécurité](./settings-and-security.md)). Le dossier **Traitement** fait passer un document par tout cela à la main.
 
-Chaque éditeur lit et écrit par l'intermédiaire de NomaUBL : le sens d'un paramètre, la façon d'écrire une feuille de style ou une mise en page sont déterminés par le code de NomaUBL. Un document paramétré dans Liberty contient donc exactement ce qu'écrirait la page de NomaUBL. Les pages de NomaUBL décrivent chaque champ ; cette page décrit ce que Liberty présente autrement ou ajoute.
+Chaque éditeur lit et écrit par l'intermédiaire de NomaUBL : le sens d'un paramètre, la façon d'écrire une feuille de style ou une mise en page sont déterminés par le code de NomaUBL. Un document paramétré dans Liberty contient donc exactement ce qu'écrirait la page de NomaUBL. Les pages de NomaUBL décrivent chaque champ ; cette page décrit ce que Liberty présente autrement ou ajoute — résumé éditeur par éditeur dans [Des éditeurs de paramétrage refondus](./overview.md#editors).
 
 Tous les éditeurs de cette page suivent les mêmes conventions : **Annuler** et **Enregistrer** dans l'en-tête de la page, un champ modifié depuis le dernier enregistrement signalé, sa valeur par défaut rappelée en dessous, et une confirmation avant d'ouvrir un autre fichier ou de quitter la page avec des modifications non enregistrées.
 
@@ -47660,13 +47716,13 @@ Chaque ligne affiche son nom, ses conditions sous forme de pastilles et son rés
 
 ## Éditeur XSL \{#xsl-editor\}
 
-**Paramétrage → Éditeur XSL** — l'[Éditeur XSL](../ubl-tools/xsl-editor.md) de NomaUBL — modifie le mapping d'un document. La barre propose **Mapping** (une feuille de style du dossier de NomaUBL), **+ Nouvelle transformation** (un mapping créé à partir du modèle de NomaUBL), **Exemple** et, une fois l'exemple chargé, **Traité comme**. L'éditeur fonctionne en trois étapes : **Modifier**, **Valider**, **Résultat**.
+**Paramétrage → Éditeur XSL** — l'[Éditeur XSL](../ubl-tools/xsl-editor.md) de NomaUBL — modifie le mapping d'un document. La barre propose **Mapping** (une feuille de style du dossier de NomaUBL), **+ Nouvelle transformation** (un mapping créé à partir du modèle de NomaUBL), **Exemple** et, une fois l'exemple chargé, une seconde ligne avec **Traité comme**, le **Jeu de règles** et son nombre de champs obligatoires mappés, et **Mapper avec l’IA**. L'éditeur fonctionne en trois étapes : **Modifier**, **Valider**, **Résultat**.
 
 ### Modifier \{#xsl-edit\}
 
 - les **groupes** du mapping à gauche, chacun avec sa part déjà renseignée ;
 - au centre, les **champs** du groupe choisi : ce que contient chacun, son terme métier (BT), son chemin et ce que ce chemin lit dans l'exemple — le premier de combien quand l'élément se répète ;
-- à droite, l'**arbre de l'exemple** : un clic écrit son chemin dans le champ choisi ; hors du groupe du champ, le chemin remonte avec `../`, un élément répété en dessous est pris avec `//` ;
+- à droite, l'**arbre de l'exemple** : un clic écrit son chemin dans le champ choisi ; hors du groupe du champ, le chemin remonte avec `../`, un élément répété en dessous est pris avec `//` ; un chemin déjà utilisé par un champ est marqué ✓ ;
 - **Champs** ou **Feuille de style** : la feuille de style entière dans l'éditeur de code, une valeur modifiée à cet endroit étant enregistrée telle quelle.
 
 **ƒx**, à côté d'un champ, ouvre sa valeur **partie par partie** : un élément, un texte fixe, une somme de montants, assemblés comme NomaUBL les assemble (deux éléments séparés par une espace, un texte placé entre eux la remplaçant), chaque partie indiquant ce qu'elle lit et se déplaçant par glisser-déposer. Une valeur que NomaUBL lirait d'un seul tenant est signalée, et ƒx la réécrit en parties. Les valeurs répétées — identifiants et leur schéma, pièces jointes, propriétés d'article, classifications — sont des **valeurs structurées** présentées en cartes, avec leurs conditions (*Seulement si*).
@@ -47691,9 +47747,9 @@ Un exemple qui contient **plusieurs factures** est découpé comme le ferait un 
 
 ## PDF vers XML \{#pdf-to-xml\}
 
-**Paramétrage → PDF vers XML** — la page [PDF vers XML](../processing/pdf-to-xml.md) de NomaUBL — règle la façon dont un PDF devient le XML lu par son mapping, en étapes : **Source** (le PDF, sa nature — *PDF texte* ou *PDF JD Edwards* —, le document dont les réglages s'appliquent), **Facture et clé**, **Identification**, **Lignes**, **Récap. TVA** et **Résultat** (les lignes de chaque facture rapprochées de son total).
+**Paramétrage → PDF vers XML** — la page [PDF vers XML](../processing/pdf-to-xml.md) de NomaUBL — règle la façon dont un PDF devient le XML lu par son mapping. La barre du haut choisit le PDF, sa nature — *PDF texte* ou *PDF JD Edwards* — et le document dont les réglages s'appliquent ; le travail se fait ensuite par étapes : **Facture et clé**, **Identification**, **Lignes**, **Récap. TVA** et **Résultat** (les lignes de chaque facture rapprochées de son total). Un PDF JD Edwards n'a pas d'étapes *Lignes* ni *Récap. TVA* : la barre ajoute son **Manifeste** et un bouton **Manifeste de départ**.
 
-Le tableau des lignes se règle un réglage à la fois : on choisit une carte — **En-tête du tableau**, **Fin des lignes**, **Lignes à ignorer**, l'en-tête, les colonnes et les taux du récapitulatif de TVA — et les lignes du PDF répondent pour elle seule (glisser sur les lignes d'en-tête, cliquer la ligne qui suit la dernière ligne de facture). Chaque ligne affiche, dans sa couleur, ce que les réglages en font (*En-tête*, *Ligne*, *Ignorée*, *Fin*…), et chaque choix est essayé aussitôt sur le PDF. Le PDF se consulte en **Lignes**, **Éléments**, **Le PDF** ou **XML**. **Enregistrer…** garde les réglages dans un document existant ou dans un nouveau document.
+Le tableau des lignes se règle un réglage à la fois : on choisit une carte — **En-tête du tableau**, **Fin des lignes**, **Lignes à ignorer**, l'en-tête, les colonnes et les taux du récapitulatif de TVA — et les lignes du PDF répondent pour elle seule (glisser sur les lignes d'en-tête, cliquer la ligne qui suit la dernière ligne de facture). Chaque ligne affiche, dans sa couleur, ce que les réglages en font (*En-tête*, *Ligne*, *Ignorée*, *Fin*…), et chaque choix est essayé aussitôt sur le PDF. Les réglages écrits à partir des clics restent lisibles et modifiables sous *Ce que disent les réglages*. Un PDF texte se consulte en **Lignes**, **Le PDF** ou **XML** ; un PDF JD Edwards en **Éléments**, **Le PDF** ou **XML**. **Enregistrer…** garde les réglages dans un document existant ou dans un nouveau document.
 
 ---
 
@@ -47711,8 +47767,8 @@ Avant l'enregistrement, Liberty liste ce que NomaUBL ignorerait ou refuserait �
 
 **Paramétrage → Modèles PDF** — les [modèles PDF](../management/pdf-templates.md) de NomaUBL — modifie les mises en page du PDF lisible dans le concepteur de documents de Liberty, un modèle à la fois, en deux onglets :
 
-- **Mise en page** : les réglages de toute la page dans un bandeau (**Style** classique ou moderne, **Couleur**, **Logo**, **Dates**, **Décimales** des montants, prix et quantités, suppression des zéros inutiles) ; les sections dans l'ordre d'impression, chacune indiquant ce qu'elle affiche, déplacées, ajoutées, retirées ; **le vrai PDF au centre** — la *Facture exemple*, *Une facture* ou *Mon UBL…*, en français ou en anglais —, une section choisie d'un clic dessus, ses options à côté. Un bloc se modifie tel qu'il s'imprime, avec les valeurs de la facture : des éléments ajoutés en langage courant (un libellé et une valeur, un texte avec des valeurs, une liste, une mention légale, une image, un trait, un espace) ou les blocs prêts à l'emploi de NomaUBL (coordonnées bancaires, conditions de paiement, livraison, attributs d'article), glissés sur un *+ ajouter ici* ; le mode avancé garde l'arbre des éléments et des chemins.
-- **Textes imprimés** : chaque texte imprimé par le PDF, par partie, en anglais et en français, le texte par défaut affiché, une modification signalée et réversible, les textes d'un autre modèle copiables.
+- **Mise en page** : les réglages de toute la page dans un bandeau (**Style** classique ou moderne, **Couleur**, **Logo**, **Dates**, **Décimales** des montants, prix et quantités, suppression des zéros inutiles) ; les sections dans l'ordre d'impression, chacune indiquant ce qu'elle affiche, déplacées, ajoutées, retirées ; **le vrai PDF au centre** — la *Facture exemple*, *Une facture* ou *Mon UBL…*, en français ou en anglais —, une section choisie d'un clic dessus, ses options à côté. Un bloc se modifie tel qu'il s'imprime, avec les valeurs de la facture : des éléments ajoutés en langage courant (un libellé et une valeur, un texte avec des valeurs, une liste, une mention légale, une image, un trait, un espace) ou les blocs prêts à l'emploi de NomaUBL (coordonnées bancaires, conditions de paiement, livraison, attributs d'article), glissés sur un *+ ajouter ici* ; le mode avancé garde l'arbre des éléments et des chemins. L'éditeur de bloc s'ouvre par **Modifier le bloc** sur un bloc libre, ou sur l'option de bloc d'une section, et se referme par **Appliquer au modèle**. *Ajouter une section* propose les types de section que le modèle n'utilise pas encore, et un bloc libre.
+- **Textes imprimés** : le PDF reste à côté des textes ; chaque texte imprimé par le PDF, par partie, en anglais et en français, le texte par défaut affiché, une modification signalée et réversible, les textes d'un autre modèle copiables.
 
 Les modèles propres à NomaUBL sont en lecture seule : les **Copier** pour les modifier. **En faire celui par défaut** et **Supprimer** s'appliquent aux modèles de l'installation.
 
