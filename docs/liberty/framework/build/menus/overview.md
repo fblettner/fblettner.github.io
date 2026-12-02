@@ -121,7 +121,6 @@ The menu is as wide as you make it: drag its right edge (from 180 to 460 pixels,
   <rect x="592" y="158" width="53" height="22" rx="5" fill="rgba(74,158,255,0.14)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
   <text x="618.5" y="172.3" fill="#4a9eff" fontSize="8.6" textAnchor="middle" fontFamily="system-ui, sans-serif">General</text>
   <text x="678.0" y="172.3" fill="#94a3b8" fontSize="8.6" textAnchor="middle" fontFamily="system-ui, sans-serif">Advanced</text>
-  <text x="749.5" y="172.3" fill="#94a3b8" fontSize="8.6" textAnchor="middle" fontFamily="system-ui, sans-serif">Translations</text>
   <line x1="592" y1="186" x2="1070" y2="186" stroke="#1f2937" strokeWidth="1"/>
   <text x="592" y="200" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ID ∗</text>
   <rect x="592" y="205" width="478" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
@@ -170,7 +169,7 @@ The menu is as wide as you make it: drag its right edge (from 180 to 460 pixels,
   <line x1="1120" y1="131.0" x2="1070" y2="132" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#mov-arrow)"/>
   <rect x="1120" y="174" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="189" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Three tabs</text>
-  <text x="1130" y="202" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">General · Advanced · Translations</text>
+  <text x="1130" y="202" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">General · Advanced</text>
   <line x1="1120" y1="191.0" x2="788" y2="170" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#mov-arrow)"/>
   <rect x="1120" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Type and target</text>
@@ -184,7 +183,7 @@ Three regions:
 |---|---|
 | **Header and connector bar** | **＋ Folder** and **＋ Item** add an entry at the top level; **Discard**, **Save** and **Reload config** act on the whole page. Below, one chip per app (a connector that has a menu): a click loads its tree. **+ Add scope** gives an existing connector a menu. |
 | **Tree (left)** | The app's name and its number of entries, a filter, then the tree. Each row shows a grip, the icon of what it opens (folder, screen, dashboard, job, query, endpoint, page), the label and the id. A click selects the row; on hover, the id gives way to *Move up / down*, *Indent / Outdent*, *Add child item*, *Delete*. Rows are dragged above, below or into a folder. |
-| **Picked entry (right)** | Its label, id and kind, with **Clone**, **Find usages** and **Find dependencies**; then the form of the entry in three tabs: **General** (id, label, icon, type, connector, target), **Advanced** (parent, params, roles, override) and **Translations**. With nothing picked, the panel reads *Pick an item in the tree.* |
+| **Picked entry (right)** | Its label, id and kind, with **Clone**, **Find usages** and **Find dependencies**; then the form of the entry in two tabs: **General** (id, label, icon, type, connector, target, and the label in the other languages in the **In the other languages** block) and **Advanced** (parent, params, roles, override). With nothing picked, the panel reads *Pick an item in the tree.* |
 
 ---
 

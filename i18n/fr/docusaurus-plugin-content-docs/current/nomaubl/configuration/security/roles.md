@@ -170,7 +170,7 @@ Le haut de la page affiche chaque rôle existant sous forme de carte.
 | **Description** | Texte libre lisible par un humain. |
 | **Compteur de membres** | Nombre d'utilisateurs actuellement affectés au rôle. |
 | **Pastille** | `Admin` quand le rôle a la fonctionnalité *Accès aux paramètres*, `User` sinon. Lecture rapide de la portée du rôle. |
-| **⎘ Dupliquer** | Duplique le rôle : pré-remplit le panneau d'édition avec tous les droits du rôle source ; le champ *Nom* reste vide pour que l'opérateur en choisisse un nouveau ; la description est suffixée par `(copy)`. |
+| **⎘ Dupliquer** | Duplique le rôle : pré-remplit le panneau d'édition avec tous les droits du rôle source, sauf les pages et actions que NomaUBL ne connaît plus ; le champ *Nom* reste vide pour que l'opérateur en choisisse un nouveau ; la description est suffixée par `(copy)`. |
 | **🗑 Supprimer** | Supprime le rôle après confirmation. Les utilisateurs rattachés perdent toutes leurs permissions tant qu'ils ne sont pas réaffectés. |
 
 Cliquer sur une carte ouvre le **panneau d'édition** sous la liste. Pour créer un rôle depuis zéro, utiliser **+ Nouveau rôle** en haut à droite.
@@ -192,7 +192,7 @@ Le **Nom** du rôle *(visible uniquement à la création)* et la **Description**
 
 Définit **ce que le rôle peut atteindre** : fonctionnalités et pages.
 
-### Fonctionnalités
+### Fonctionnalités \{#features\}
 
 Quelques drapeaux binaires. Chaque ligne combine une case à cocher et un libellé d'aide qui explique l'effet du drapeau.
 
@@ -201,7 +201,7 @@ Quelques drapeaux binaires. Chaque ligne combine une case à cocher et un libell
 | **Accès aux paramètres** | *Peut ouvrir la page Paramètres (modèles, connecteurs)* | Ouvre l'intégralité du menu Configuration. Le rôle reçoit alors la pastille `Admin` dans la liste. |
 | **Lecture seule** | *Aucune modification, suppression ni renvoi, même sur les pages autorisées* | L'utilisateur peut consulter l'application, mais toutes les actions d'écriture sont désactivées — surcharge entièrement l'onglet *Actions*. |
 | **Accès MCP** | *Peut connecter Claude (Desktop, Code) à cette instance sous son compte* | Affiche l'onglet **Claude (MCP)** dans la fenêtre de profil et autorise le client Claude de l'utilisateur à appeler l'instance — voir [Claude (MCP)](../../application/claude-mcp.md). Aucun rôle ne l'a par défaut. |
-| **Agir pour un utilisateur** | *Une application connectée avec ce rôle peut ouvrir la boîte de notifications d'un utilisateur nommé, avec un jeton signé* | Pour une application qui appelle l'API de NomaUBL sous son propre compte : ce droit lui permet de lire les notifications d'un utilisateur donné, au moyen d'un jeton de courte durée signé avec le secret partagé avec NomaUBL (*Acting user secret*, [paramètres globaux](../system/global.md) › *Authentication*). Aucun rôle ne l'a par défaut. |
+| **Agir pour un utilisateur** | *Une application connectée avec ce rôle peut ouvrir la boîte de notifications d'un utilisateur nommé, avec un jeton signé* | Pour une application qui appelle l'API de NomaUBL sous son propre compte, comme [Liberty](../../liberty/setup.md#acting-user) : ce droit lui permet de désigner, sur n'importe quel appel, l'utilisateur pour qui elle appelle, au moyen d'un jeton de courte durée signé avec le secret partagé avec NomaUBL (*Acting user secret*, [paramètres globaux](../system/global.md) › *Authentication*). L'appel s'exécute alors avec les droits de cet utilisateur — ses pages, sociétés, filtres de lignes et actions —, comme sa propre session, et lit sa propre boîte de notifications ; une modification faite ainsi est journalisée avec les deux noms. Un jeton refusé reçoit la réponse *forbidden* (HTTP 403). Aucun rôle ne l'a par défaut. |
 
 ### Pages autorisées
 
@@ -246,6 +246,8 @@ Les pages se présentent en **une carte par groupe du menu latéral** — mêmes
   </div>
 </div>
 
+#### Pages par groupe \{#allowed-pages-groups\}
+
 | Groupe | Pages (identifiant) |
 |---|---|
 | **Navigation** | Synthèse (`synthese`), Exploitation (`dashboard`), Statistiques (`statistics`), Tableau de bord IT (`techdashboard`), E-Invoicing (`invoices`), E-Documents (`edocuments`), E-Reporting (`ereporting`), E-Annuaire (`edirectory`), Déclaration de TVA (`vatdeclaration`), Rapports (`reports`), Explorateur (`explorer`), Notifications (`notifications`), puis **Diagnostic** et ses cinq vues : Erreurs d'intégration (`integrationerrors`), Journal des traitements (`processinglog`), Anomalies (`errors`), Journal serveur (`serverlog`), Utilisation de l'IA (`aiusage`). |
@@ -255,6 +257,8 @@ Les pages se présentent en **une carte par groupe du menu latéral** — mêmes
 | **Extraction** | Extraire depuis Archive (`extract`), Extraire FTP (`extractftp`), Extraire depuis BIP (`extractbip`, *propre à JD Edwards*). |
 | **Gestion** | Documents (`documents`), Modèles PDF (`pdftemplates`), Actions (`actions`), Règles de notification (`notificationrules`), Dossiers surveillés (`watchfolders`), Versions fichiers (`fileversions`), Promotion (`promotion`). |
 | **Documentation** | Notes de version (`releasenotes`), Historique des mises à jour (`upgradehistory`), Référentiel statuts (`statusreference`), Motifs (`reasoncodes`), Référence UBL (`ublreference`), Règles de gestion (`businessrules`, qui ouvre aussi les Schematrons), Développeur (`xref`), Référence API (`apireference`). |
+
+#### Précisions et règles \{#allowed-pages-rules\}
 
 Quelques pastilles portent une aide :
 
@@ -406,6 +410,20 @@ Les droits ne se limitent pas à ce qu'affichent les écrans : le serveur les co
 ### Comptes, rôles et base
 
 Créer, modifier ou supprimer un [compte utilisateur](./users.md) ou un rôle, et lancer **Initialiser la base**, demandent la fonctionnalité *Accès aux paramètres*. Chaque utilisateur peut toujours enregistrer son propre nom complet et son e-mail depuis sa fenêtre de profil.
+
+Un rôle créé avec une page ou une action que NomaUBL ne connaît pas est refusé (HTTP 400), la réponse citant les identifiants inconnus. Un rôle modifié plus tard garde les identifiants qu'il porte : un rôle ancien reste ainsi modifiable.
+
+### Factures et documents \{#invoice-checks\}
+
+Chaque action sur une facture ou un document contrôle sa clé du [catalogue des actions](#action-catalog) **avant** de rechercher la facture : un utilisateur sans le droit reçoit le même refus, que la facture existe ou non. Un refus porte le code `forbidden` et la clé du droit manquant.
+
+- **Enregistrer une facture** demande *Modifier* (`invoice.edit`) pour une facture existante, qui doit en plus être visible du rôle, et *Créer* (`invoice.create`) ou *Modifier* pour une nouvelle. Un compte en lecture seule ne peut pas enregistrer de facture.
+- **Télécharger le fichier converti** d'un document demande *Télécharger l'UBL* (`invoice.download`).
+- Un rôle sans liste d'actions (comme `admin`) peut tout faire ; un rôle limité à une liste doit comprendre les actions dont ses utilisateurs ont besoin.
+
+### Les droits effectifs d'un utilisateur \{#auth-me\}
+
+`GET /api/auth/me` renvoie l'utilisateur de la requête — avec son rôle, ses pages, ses sociétés et les actions qu'il peut réellement faire — et `via`, le compte d'application par lequel l'appel est passé quand une application agit pour lui (vide pour un appel direct). C'est ainsi qu'une application comme Liberty ne présente à chaque utilisateur que les actions que son rôle accorde. Voir la [référence de l'API](/nomaubl/api-reference/).
 
 ### Paramètres
 

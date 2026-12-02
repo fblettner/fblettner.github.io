@@ -217,7 +217,7 @@ Les deux règles se combinent en OU, et la version la plus récente de chaque fi
 
 ## Les notes de version, dans l'application
 
-La page **Liberty Next → Documenter → Notes de version** reprend le journal complet livré avec le build : les notes du framework et, quand Liberty Apps est installé, celles des applications — un sélecteur en haut choisit l'un ou l'autre, avec la version en service. Les versions forment un panneau à gauche, chacune avec sa date et son nombre d'entrées ; la version choisie présente chaque entrée sous forme de carte, titrée par la phrase qui l'ouvre. **Chercher dans toutes les versions…** retrouve une entrée par ses mots dans toutes les versions et indique la version concernée. Le texte est **bilingue** — les notes françaises quand l'interface est en français, anglaises sinon.
+La page **Liberty Next → Documenter → Notes de version** reprend le journal complet livré avec le build : les notes du framework et, quand Liberty Apps est installé, celles des applications — un sélecteur en haut choisit l'un ou l'autre, avec la version en service ; ouverte par **Notes de version** sur la page d'une application ([Vue d'ensemble](../studio.md#app-page)), elle présente d'abord les notes des applications. Les versions forment un panneau à gauche, chacune avec sa date et son nombre d'entrées ; la version choisie présente chaque entrée sous forme de carte, titrée par la phrase qui l'ouvre. **Chercher dans toutes les versions…** retrouve une entrée par ses mots dans toutes les versions et indique la version concernée. Le texte est **bilingue** — les notes françaises quand l'interface est en français, anglaises sinon.
 
 ---
 

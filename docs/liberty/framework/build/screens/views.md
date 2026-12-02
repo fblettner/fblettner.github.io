@@ -198,7 +198,7 @@ The reader view is for rows nobody scans in a grid but everybody reads: a status
 
 The screen opens with nothing picked: *Pick a record to read it.* A click on a card lays the record out on the right:
 
-- its title, its **tags**, and the **row actions** offered on it as buttons — with the action's icon when it has one, only those whose conditions hold on that row;
+- its title, its **tags**, and the **row actions** offered on it as buttons — with the action's icon when it has one (a button that [asks the assistant](./actions-and-lifecycle.md#ask-assistant) shows the assistant's mark ✦ when it names none), only those whose conditions hold on that row;
 - its **short values** as tiles;
 - each **text** under its heading, laid out as it is written: paragraphs kept, lines starting with `-` or `•` as a list, a column in the `pairs` format as a tag and its text on each line; a coded column says its label;
 - the **note**, last;
@@ -562,6 +562,10 @@ On the *What it is* stage, **When a row is clicked** → **Behavior** *Open a pa
 
 An action that opens an address of the application in the same tab (an *Open a link* step with **In a new tab** unticked) does the same — see [Actions and lifecycle](./actions-and-lifecycle.md).
 
+### Back to where it came from \{#back\}
+
+Any page reached from another one — from a dashboard card, a row, a link or a button, in a tab of its own — shows **Back** above its content: a click returns to the page it was opened from and closes the tab the page took. A page opened from the menu, from the tab strip or from an address typed in the browser has no **Back**: it was opened from nowhere.
+
 ### Stepping through the rows \{#step\}
 
 A page opened from a row **steps through the rows** of the grid. Beside the crumbs, the bar says where it stands — *3 / 50*, in the grid's order (its filters and sort, every page) — with **‹ previous** and **next ›**; the **←** and **→** keys step too, except while typing in a field. An invoice opened from the list goes to the next one without going back.
@@ -574,7 +578,7 @@ A page opened from a row **steps through the rows** of the grid. Beside the crum
 
 ## A screen that stays live \{#live\}
 
-A screen can read its list again on its own every so many seconds (`refresh_seconds`, from 5 to 3600) — for a scheduler, a queue, a monitor. Beside the row count, the box **Live (every 10 s)** is ticked; unticking it stops the reading until it is ticked again.
+A screen can read its list again on its own every so many seconds — **Read again every (seconds)** on the *What it is* stage (`refresh_seconds`, from 5 to 3600), blank to read it on demand — for a scheduler, a queue, a monitor. Beside the row count, the box **Live (every 10 s)** is ticked; unticking it stops the reading until it is ticked again.
 
 The list is not read again while a read is under way, while a window is open over the screen (a record being changed is never read again under its user), while the browser tab is hidden, or while another tab of the workspace is shown.
 
@@ -590,7 +594,7 @@ A screen opened from a link that says what to show (its filters, its period) ope
 
 ## The screen's header \{#header\}
 
-A screen is titled by its **label**, in the reader's language. Under it, its **Description** (*What it is* stage, with its translations) says what the screen is for, when it says more than the label; its tooltip gives the connector and the read query. The workspace tab names the screen and its application by the application's name.
+A screen is titled by its **label**, in the reader's language. Under it, its **Description** (*What it is* stage, in the other languages too) says what the screen is for, when it says more than the label; its tooltip gives the connector and the read query. The workspace tab names the screen and its application by the application's name.
 
 ---
 

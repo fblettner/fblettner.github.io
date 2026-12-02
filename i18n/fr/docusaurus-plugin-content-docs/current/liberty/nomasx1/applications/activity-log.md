@@ -163,6 +163,16 @@ Le journal s'appuie sur des triggers / un audit au niveau base sur les tables du
 
 ---
 
+## Menu contextuel
+
+Le bouton **···** en début de ligne, ou un clic droit sur la ligne, ouvre son menu.
+
+| Action | Effet |
+|---|---|
+| **Demander à l'assistant** | Ouvre l'assistant sur une nouvelle conversation et lui demande ce que l'utilisateur a fait par l'objet ce jour-là — le nombre d'enregistrements et la table — et si c'est un risque. Voir [Assistant IA](../ai-assistant.md#ask-row). |
+
+---
+
 ## Conseils & bonnes pratiques
 
 - **Filtrer sur un seul *Utilisateur ID*** + trier sur *Date transaction* décroissante — la chronologie d'activité de l'utilisateur. Moyen rapide de savoir si un compte aux droits sensibles est dormant ou actif.

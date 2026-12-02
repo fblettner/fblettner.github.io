@@ -1,6 +1,6 @@
 ---
 title: Paramètres et sécurité dans Liberty
-description: "NomaUBL dans Liberty — la page Paramètres (un accueil par domaine, chaque paramètre en formulaire selon les étapes de NomaUBL, listes d'entrées, vues de liste, listes de valeurs, catalogues de statuts, types de document, file d'impression, repères, dossiers surveillés, cibles de promotion, formulaires de saisie, licence, paramètres propres à une société) et Paramétrage → Sécurité avec ses comptes et ses rôles."
+description: "NomaUBL dans Liberty — la page Paramètres (un accueil par domaine, chaque paramètre en formulaire selon les étapes de NomaUBL, listes d'entrées, vues de liste, listes de valeurs, catalogues de statuts, types de document, file d'impression, repères, dossiers surveillés, cibles de promotion, formulaires de saisie, licence, paramètres propres à une société) et Paramétrage → Sécurité avec ses comptes (Pousser un utilisateur Liberty) et ses rôles (Copier, Créer les rôles standard)."
 keywords: [NomaUBL, Liberty, paramètres, paramètres NomaUBL, vues de liste, listes de valeurs, catalogue des statuts, types de document, file d'impression BI Publisher, repères, dossiers surveillés, cibles de promotion, formulaires de saisie, licence, utilisateurs, comptes, rôles, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
@@ -205,6 +205,8 @@ Chaque champ porte sa ligne d'aide. L'enregistrement passe par les contrôles de
 
 Les comptes de NomaUBL en grille : **Identifiant**, **Nom complet**, **E-mail**, **Rôle**, **Actif**. La ligne au-dessus de la grille compte les comptes actifs au regard de ce qu'autorise la licence (*n / m actifs (licence)*) et, avec la connexion unique, rappelle qu'un compte sans mot de passe se connecte par elle. Un compte se crée, se modifie ou se supprime dans sa fiche : **Mot de passe (vide le garde)** — jamais relu —, **Demander un nouveau mot de passe à la première connexion locale**.
 
+**Pousser un utilisateur Liberty** donne immédiatement à un utilisateur Liberty son compte NomaUBL, dans l'environnement choisi, comme le ferait la synchronisation des utilisateurs : choisir l'**Utilisateur Liberty**, cocher **Dire seulement ce qui serait fait** pour voir d'abord la réponse — voir [Pousser un utilisateur Liberty](./setup.md#push-user).
+
 ### Rôles \{#roles\}
 
 Un rôle s'ouvre à côté de la liste, en étapes qui résument chacune ce qu'il accorde :
@@ -217,13 +219,18 @@ Un rôle s'ouvre à côté de la liste, en étapes qui résument chacune ce qu'i
 | **Filtres de lignes** | Une liste propre : **Filtré sur** (une clé ou une colonne), **Valeurs (l'une suffit)** |
 | **Membres** | Les comptes qui ont ce rôle |
 
-Un enregistrement conserve les filtres de lignes. Un rôle se crée à partir de rien ou se supprime après confirmation. Ces rôles sont ceux de NomaUBL et s'appliquent à ses comptes ; ce qu'un utilisateur Liberty atteint dans l'application dépend des rôles de Liberty (voir [Mise en place](./setup.md)).
+Un enregistrement conserve les filtres de lignes. Un rôle se crée à partir de rien ou se supprime après confirmation.
+
+- **Copier**, dans le menu de la ligne d'un rôle (et par son icône), demande le **Nom du nouveau rôle** et, au besoin, **À quoi il sert (vide : celui du rôle, marqué copie)**, puis crée le rôle dans NomaUBL avec les mêmes droits — pages, fonctionnalités, actions, sociétés, filtres de lignes, formulaires de saisie. Les pages et actions que le catalogue de NomaUBL ne connaît plus sont laissées de côté, et la réponse les cite ; un rôle dont toutes les pages ont été retirées n'est pas copié, puisque sans page il les atteindrait toutes.
+- **Créer les rôles standard** crée les rôles `operator` et `developer` de NomaUBL quand l'environnement choisi ne les a pas, avec une simulation si besoin — voir [Les rôles standard](./setup.md#standard-roles).
+
+Ces rôles sont ceux de NomaUBL et s'appliquent à ses comptes. Un utilisateur Liberty atteint les entrées de menu que ses rôles Liberty ouvrent ; ce qu'il y voit et y fait dépend de son rôle NomaUBL — voir [Chaque appel au nom de l'utilisateur connecté](./setup.md#acting-user).
 
 ---
 
 ## Accès
 
-Paramètres et Sécurité sont réservés au rôle *Administrateur de la facturation électronique*. Chaque enregistrement est inscrit au journal de Liberty avec son auteur ; NomaUBL enregistre le compte de Liberty.
+Paramètres et Sécurité sont réservés au rôle *Administrateur de la facturation électronique*. Chaque enregistrement est inscrit au journal de Liberty avec son auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé. *Pousser un utilisateur Liberty* et *Créer les rôles standard* agissent toujours au nom du compte de Liberty.
 
 ---
 

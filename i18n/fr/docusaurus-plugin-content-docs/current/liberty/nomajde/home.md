@@ -22,7 +22,7 @@ keywords: [Nomajde, vue d'ensemble, accueil, points d'entrée, JD Edwards, JDE, 
 
   <rect x="220" y="20" width="760" height="478" rx="14" fill="url(#njh-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Vue d'ensemble</text>
-  <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Par où aller dans Nomajde : la plateforme, la montée de version, les données JD Edwards et leur sécurité — et ce qui tourne.</text>
+  <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Par où aller dans Nomajde : la plateforme, la montée de version, les données JD Edwards et leur sécurité — et ce qui s'exécute.</text>
   <line x1="232" y1="74" x2="968" y2="74" stroke="#1f2937" strokeWidth="1"/>
   <rect x="935" y="84" width="25" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="947.5" y="97.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>

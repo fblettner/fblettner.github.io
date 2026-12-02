@@ -47,19 +47,19 @@ Tous les éditeurs de cette page suivent les mêmes conventions : **Annuler** et
   <text x="352" y="134" fill="#c084fc" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
   <text x="352" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">10 sur 12 rense…</text>
   <rect x="448" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="456" y="134" fill="#4ade80" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
+  <text x="456" y="134" fill="#4ade80" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHISSEMENT</text>
   <text x="456" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">2 enrichment ru…</text>
   <rect x="552" y="118" width="98" height="42" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="560" y="134" fill="#fb923c" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="560" y="134" fill="#fb923c" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLES</text>
   <text x="560" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">3 règle(s) · 1 …</text>
   <rect x="656" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="664" y="134" fill="#4a9eff" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UBL</text>
   <text x="664" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">invoices.xsl</text>
   <rect x="760" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="768" y="134" fill="#c084fc" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="768" y="134" fill="#c084fc" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SORTIE</text>
   <text x="768" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">PDF lisible</text>
   <rect x="864" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="872" y="134" fill="#4ade80" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="872" y="134" fill="#4ade80" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AVANCÉ</text>
   <text x="872" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
   <text x="240" y="176" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ACTIVITÉ ET TYPE</text>
   <text x="240" y="190" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">fixés par la première règle qui s'applique ; sinon ce que lit l'Identification</text>
@@ -121,7 +121,7 @@ Tous les éditeurs de cette page suivent les mêmes conventions : **Annuler** et
 
 **Paramétrage → Éditeur de documents** — l'éditeur [Documents](../management/documents.md) de NomaUBL — s'ouvre sur **la liste des documents**, une ligne chacun : son nom et sa description, ce qu'il **Lit** (*Spool XML*, *PDF texte*, *UBL*, *Connecteur*), son **Sens** (*↑ Émis*, *↓ Reçu*), son **Mapping**, ce par quoi il est **Découpé** (la clé d'éclatement) et ce qu'il **Ajoute** (pré-transformation, mise en page RTF, PDF lisible, pièce jointe, modèle PDF, règles, traitement, enrichissement). Quelques lettres retrouvent un document, un mapping ou une clé d'éclatement ; des pastilles filtrent sur ce qu'il lit et sur son sens. **+ Nouveau document** et **Importer** se trouvent au-dessus de la liste.
 
-Un document s'ouvre avec une barre — **← Paramètres**, *Modèles de document › nom*, **Exporter**, **Copier**, **Retirer** —, sa **Description** (affichée sous son nom dans la liste, modifiable à tout moment) et **les étapes de NomaUBL** en bandeau : *Source*, *Identification*, *Enrichment*, *Rules*, *UBL*, *Output*, *Advanced*, chacune résumant son contenu (*10 sur 12 renseignés*, *3 règle(s) · 1 traitement*…). Chaque formulaire se lit de haut en bas, un champ par ligne : libellé, aide et clé à gauche, contrôle à droite. Seules les clés modifiées sont enregistrées.
+Un document s'ouvre avec une barre — **← Paramètres**, *Modèles de document › nom*, **Exporter**, **Copier**, **Retirer** —, sa **Description** (affichée sous son nom dans la liste, modifiable à tout moment) et **les étapes de NomaUBL** en bandeau : *Source*, *Identification*, *Enrichissement*, *Règles*, *UBL*, *Sortie*, *Avancé*, chacune résumant son contenu (*10 sur 12 renseignés*, *3 règle(s) · 1 traitement*…). Chaque formulaire se lit de haut en bas, un champ par ligne : libellé, aide et clé à gauche, contrôle à droite. Seules les clés modifiées sont enregistrées.
 
 ### Identification en un seul tableau \{#identification\}
 
@@ -155,7 +155,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="1049.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
   <rect x="240.0" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="249.0" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
-  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool → XSL → U…</text>
+  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Spool XML → XSL → U…</text>
   <text x="249.0" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">13 champs</text>
   <line x1="354.1428571428571" y1="137" x2="360.1428571428571" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="361.1428571428571" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(168,85,247,0.12)" stroke="#c084fc" strokeWidth="1.3"/>
@@ -163,11 +163,11 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="370.1428571428571" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">10 sur 12 renseignés</text>
   <line x1="475.2857142857142" y1="137" x2="481.2857142857142" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="482.2857142857143" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
-  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichment rule(s)</text>
+  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHISSEMENT</text>
+  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichissement</text>
   <line x1="596.4285714285714" y1="137" x2="602.4285714285714" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="603.4285714285714" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLES</text>
   <text x="612.4285714285714" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">3 règle(s) · 1 trai…</text>
   <line x1="717.5714285714286" y1="137" x2="723.5714285714286" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="724.5714285714286" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -176,12 +176,12 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="733.5714285714286" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">11 champs</text>
   <line x1="838.7142857142857" y1="137" x2="844.7142857142857" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="845.7142857142857" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SORTIE</text>
   <text x="854.7142857142857" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">PDF lisible</text>
   <text x="854.7142857142857" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">8 champs</text>
   <line x1="959.8571428571428" y1="137" x2="965.8571428571428" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="966.8571428571429" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AVANCÉ</text>
   <text x="975.8571428571429" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
   <text x="254" y="198" fill="#e2e8f0" fontSize="10.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
   <text x="370" y="198" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">choisissez un élément dans la liste d'un champ, ou cliquez la ligne du champ puis un élément de l'échantillon</text>
@@ -193,7 +193,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="712" y="235" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">RÈGLE QUI LE LIT</text>
   <text x="712" y="245" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">DANS LE PDF</text>
   <line x1="248" y1="252" x2="846" y2="252" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="271" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Activity</text>
+  <text x="254" y="271" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Activité</text>
   <text x="254" y="283" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">activite</text>
   <rect x="366" y="262" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="396.5" y="275.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Le document</text>
@@ -217,7 +217,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="562" y="315.5" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">FAC</text>
   <text x="554" y="332" fill="#4a9eff" fontSize="8" fontFamily="system-ui, sans-serif">3 règle(s) le décident ›</text>
   <line x1="248" y1="336" x2="846" y2="336" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="351" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Document ID</text>
+  <text x="254" y="351" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">ID du document</text>
   <text x="254" y="363" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">docID</text>
   <rect x="366" y="342" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="343" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -234,7 +234,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="630.0" y="388.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">+ une valeur s'il ne donne rien</text>
   <text x="712" y="355.5" fill="#94a3b8" fontSize="7.5" fontFamily="ui-monospace, monospace">règle: Facture N° (\d+)</text>
   <line x1="248" y1="396" x2="846" y2="396" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="411" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Document Type (JDE)</text>
+  <text x="254" y="411" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Type de document (JDE)</text>
   <text x="254" y="423" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">typeJDE</text>
   <rect x="366" y="402" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="403" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -249,7 +249,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="554" y="433" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= RI</text>
   <text x="712" y="415.5" fill="#94a3b8" fontSize="7.5" fontFamily="ui-monospace, monospace">règle: Type ([A-Z]+)</text>
   <line x1="248" y1="440" x2="846" y2="440" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="455" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Company (JDE)</text>
+  <text x="254" y="455" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Société (JDE)</text>
   <text x="254" y="467" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">societeJDE</text>
   <rect x="366" y="446" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="447" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -266,7 +266,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <line x1="248" y1="484" x2="846" y2="484" stroke="#1f2937" strokeWidth="1"/>
   <rect x="248" y="484" width="598" height="44" rx="4" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.35)" strokeWidth="1"/>
   <rect x="248" y="484" width="3" height="44" fill="#4a9eff"/>
-  <text x="254" y="499" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Customer Number</text>
+  <text x="254" y="499" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Numéro de client</text>
   <text x="254" y="511" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">numClient</text>
   <rect x="366" y="490" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="491" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -280,7 +280,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="690" y="503.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
   <text x="554" y="521" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= ACME</text>
   <line x1="248" y1="528" x2="846" y2="528" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="543" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Amount</text>
+  <text x="254" y="543" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Montant</text>
   <text x="254" y="555" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">montant</text>
   <rect x="366" y="534" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="535" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -294,7 +294,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="690" y="547.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
   <text x="554" y="565" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= 1 440,00</text>
   <line x1="248" y1="572" x2="846" y2="572" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="588" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Document Date · Due Date · Routing Code · Office · Processing Type…</text>
+  <text x="254" y="588" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Date du document · Date d'échéance · Code de routage · Établissement · Type de traitement…</text>
   <rect x="858" y="216" width="208" height="310" rx="8" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
   <text x="868" y="234" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">ÉCHANTILLON</text>
   <rect x="940" y="224" width="94" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
@@ -303,7 +303,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <text x="1047.0" y="236.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
   <text x="868" y="256" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">invoices_sample.xml</text>
   <rect x="866" y="264" width="192" height="22" rx="5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <text x="874" y="278.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">Un clic écrit dans Customer Number</text>
+  <text x="874" y="278.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">Un clic écrit dans Numéro de client</text>
   <rect x="866" y="292" width="192" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="876" y="305.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Chercher un élément…</text>
   <text x="870" y="330" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Document</text>
@@ -342,7 +342,7 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
   <line x1="206" y1="232.0" x2="368" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldif-arrow)"/>
   <rect x="16" y="267" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="26" y="282" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Les règles le décident</text>
-  <text x="26" y="295" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'étape Rules fixe la valeur ;</text>
+  <text x="26" y="295" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'étape Règles fixe la valeur ;</text>
   <text x="26" y="307" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un clic l'ouvre</text>
   <line x1="206" y1="289.0" x2="551" y2="289" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldif-arrow)"/>
   <rect x="16" y="348" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -369,11 +369,11 @@ L'étape *Identification* présente ce qui alimente F564230 pour chaque document
 | **Élément ou valeur** | L'élément lu — choisi parmi les règles du PDF et les éléments lus par les autres champs, ou saisi — ou la valeur fixe |
 | **Règle qui le lit dans le PDF** | La règle PDF qui produit l'élément |
 
-**+ une valeur s'il ne donne rien** ajoute la valeur retenue quand l'élément est vide, comme NomaUBL lit un champ. Toutes les valeurs fixes se modifient ici, y compris celles que l'éditeur de NomaUBL n'affiche pas. L'activité et le type indiquent combien de règles de l'étape *Rules* les fixent (*n règle(s) le décident ›*). Un exemple chargé à côté du tableau propose ses éléments : cliquer la ligne d'un champ, puis un élément. **Le régler depuis un PDF** ouvre [PDF vers XML](#pdf-to-xml) sur le document.
+**+ une valeur s'il ne donne rien** ajoute la valeur retenue quand l'élément est vide, comme NomaUBL lit un champ. Toutes les valeurs fixes se modifient ici, y compris celles que l'éditeur de NomaUBL n'affiche pas. L'activité et le type indiquent combien de règles de l'étape *Règles* les fixent (*n règle(s) le décident ›*). Un exemple chargé à côté du tableau propose ses éléments : cliquer la ligne d'un champ, puis un élément. **Le régler depuis un PDF** ouvre [PDF vers XML](#pdf-to-xml) sur le document.
 
 ### Règles en tables de décision \{#rules\}
 
-L'étape *Rules* présente les [règles](../management/documents.md#rules) de NomaUBL sous forme de deux **tables de décision**, une ligne par règle dans l'ordre où NomaUBL les essaie — la première qui s'applique l'emporte, une ligne se déplace par glisser-déposer :
+L'étape *Règles* présente les [règles](../management/documents.md#rules) de NomaUBL sous forme de deux **tables de décision**, une ligne par règle dans l'ordre où NomaUBL les essaie — la première qui s'applique l'emporte, une ligne se déplace par glisser-déposer :
 
 <svg viewBox="0 0 1320 686" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -402,7 +402,7 @@ L'étape *Rules* présente les [règles](../management/documents.md#rules) de No
   <text x="1049.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
   <rect x="240.0" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="249.0" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
-  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool → XSL → U…</text>
+  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Spool XML → XSL → U…</text>
   <text x="249.0" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">13 champs</text>
   <line x1="354.1428571428571" y1="137" x2="360.1428571428571" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="361.1428571428571" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -410,11 +410,11 @@ L'étape *Rules* présente les [règles](../management/documents.md#rules) de No
   <text x="370.1428571428571" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">10 sur 12 renseignés</text>
   <line x1="475.2857142857142" y1="137" x2="481.2857142857142" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="482.2857142857143" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
-  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichment rule(s)</text>
+  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHISSEMENT</text>
+  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichissement</text>
   <line x1="596.4285714285714" y1="137" x2="602.4285714285714" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="603.4285714285714" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,159,10,0.10)" stroke="#fb923c" strokeWidth="1.3"/>
-  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLES</text>
   <text x="612.4285714285714" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">3 règle(s) · 1 trai…</text>
   <line x1="717.5714285714286" y1="137" x2="723.5714285714286" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="724.5714285714286" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -423,12 +423,12 @@ L'étape *Rules* présente les [règles](../management/documents.md#rules) de No
   <text x="733.5714285714286" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">11 champs</text>
   <line x1="838.7142857142857" y1="137" x2="844.7142857142857" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="845.7142857142857" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SORTIE</text>
   <text x="854.7142857142857" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">PDF lisible</text>
   <text x="854.7142857142857" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">8 champs</text>
   <line x1="959.8571428571428" y1="137" x2="965.8571428571428" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="966.8571428571429" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AVANCÉ</text>
   <text x="975.8571428571429" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
   <text x="254" y="197" fill="#4a9eff" fontSize="10" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ACTIVITÉ ET TYPE</text>
   <text x="380.0" y="197" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">fixés par la première règle qui s'applique ; sinon ce que lit l'Identification</text>
@@ -1791,10 +1791,10 @@ Le dossier **Traitement** lance les traitements de NomaUBL à la main, chaque t�
 
 ## Accès
 
-- Le rôle *Développeur de la facturation électronique* donne les éditeurs de paramétrage qui font d'un document une facture — éditeur de documents, éditeur XSL, valeurs UBL par défaut, PDF vers XML, modèles PDF — et les pages de traitement, sans les paramètres de NomaUBL.
+- Le rôle *Développeur de la facturation électronique* donne les cinq éditeurs du Paramétrage qui font d'un document une facture — éditeur de documents, éditeur XSL, valeurs UBL par défaut, PDF vers XML, modèles PDF — et les pages de traitement ; ni Actions, ni Versions des fichiers, ni Promotion, ni Sécurité, ni Paramètres.
 - Le rôle *Administrateur de la facturation électronique* donne tout, y compris Actions, Versions des fichiers, Promotion, Sécurité et Paramètres.
 
-Chaque enregistrement et chaque exécution sont inscrits au journal de Liberty avec leur auteur ; NomaUBL enregistre le compte de Liberty.
+Chaque appel est fait au nom de l'utilisateur connecté : NomaUBL applique aussi ses propres droits. Chaque enregistrement et chaque exécution sont inscrits au journal de Liberty avec leur auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé.
 
 ---
 

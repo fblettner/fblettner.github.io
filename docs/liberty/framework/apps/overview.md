@@ -149,9 +149,9 @@ The [Screen Creation Assistant](../build/screen-assistant.md) chains steps 1 to 
 
 ## Ready-made apps \{#ready-made\}
 
-**Nomasx-1** and **Nomajde** are delivered as ready-made apps with their Nomaflow jobs. They are installed and upgraded as described in [Deploy the licensed apps](../../installation/deploy-prebuilt-apps.md). Their screens, menus and dictionary are visible and editable in Liberty Next like any app; an entry marked **override** keeps local changes through upgrades.
+**Nomasx-1**, **Nomajde**, **NomaUBL**, **NomaHub**, **Files** and the sales demo are delivered as ready-made apps with their Nomaflow jobs. They are installed and upgraded as described in [Deploy the licensed apps](../../installation/deploy-prebuilt-apps.md). Their screens, menus and dictionary are visible and editable in Liberty Next like any app; an entry marked **override** keeps local changes through upgrades.
 
-An app of the delivery may be **optional** — the sales demo is: an installation gets it only when it asks for it. **Liberty Next → Overview** adds or removes an app of the delivery — see [Add or remove an application](../studio.md#add-remove). Removed, an app's configuration goes and its data stays; the next upgrades do not bring it back.
+An app of the delivery may be **optional** — the sales demo is: an installation gets it only when it asks for it. **Liberty Next → Overview** shows each app of the delivery not installed here with its page — what it brings, what it needs, what it holds — and adds or removes an app of the delivery — see [An application's page](../studio.md#app-page) and [Add or remove an application](../studio.md#add-remove). Removed, an app's configuration goes and its data stays; the next upgrades do not bring it back.
 
 An app that works on several environments — JD Edwards production and test, several NomaUBL servers — has them set up from one form: see [An application's environments](../environments.md).
 

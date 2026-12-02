@@ -177,6 +177,8 @@ Every screen loads when opened and only reads; the row actions below are the onl
 
 Figures are numbers: they sort, total and export as such. **JDBj caches**, **Server processes** and **Business functions** hold many lines per server: they open **grouped by instance**, so that several web or enterprise servers read apart — **Group** in the toolbar ungroups them.
 
+On **Business functions**, a row's menu ends with **Ask the assistant**: the assistant opens on a new conversation and is asked what the function does, why it could have these application errors, system errors and timeouts over its calls on that enterprise server, and what to check. See [AI assistant](../ai-assistant.md#ask-row).
+
 ### Connected users \{#users\}
 
 The **Show** dropdown above the grid chooses between **Sessions** — the web and AIS sessions, the default — and **Sessions and server processes**, which adds the enterprise server processes each user is connected to. The grid is empty when nobody is signed in.

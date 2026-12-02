@@ -388,6 +388,8 @@ Each tab can carry its own action list — buttons shown inside the tab, set und
 
 A button with **Offered when** is shown only on the records where its conditions hold, the values typed in the form taken over the stored ones — a *Resend* button on a rejected invoice only. See [Form conditions → Buttons of a form tab](../../form-conditions.md#tab-buttons).
 
+A tab's buttons are offered as the toolbar's are: only those the user may run — the permissions of the functions and endpoints they call ([To who may run them](./actions-and-lifecycle.md#offered)), the **Right** the application grants ([By the rights the application grants](./actions-and-lifecycle.md#rights)) —, and a button that asks the assistant only to a user who may chat.
+
 The action editor opens in the **Inspector** when you click an action's row — the Inspector shows one thing at a time (a field OR an action). Selecting a field clears the action selection and vice versa.
 
 See [Actions and lifecycle](./actions-and-lifecycle.md) for the full action types.

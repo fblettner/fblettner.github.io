@@ -203,6 +203,14 @@ L'objet que reçoit la page est un contrat : un champ s'y ajoute, il n'est jamai
 | `PdfView`, `parseRegions` | Un PDF dessiné avec les zones tracées par un serveur ; avec `ui.DocDesigner` et `ui.BlockTree`, un concepteur de documents — voir [Composants des pages](./page-kit.md#designer). | 19 |
 | `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Des fichiers envoyés à une fonction et un fichier qu'elle renvoie ; avec `ui.DropZone`, `ui.pickFiles` et `ui.FileViewer` — voir [Fichiers reçus et renvoyés par une fonction](#files). | 20 |
 
+#### Versions 21 à 23 \{#page-contract-latest\}
+
+| Champ | Fournit | Version |
+|---|---|---|
+| `rights(screen)` | Les droits de l'utilisateur connecté dans l'application, tels qu'un de ses écrans les lit — voir [plus bas](#page-rights). | 21 |
+| `Kpi` avec `small` | Une carte chiffrée compacte, pour une rangée de cartes — voir les [Composants des pages](./page-kit.md#figures). | 22 |
+| `askAssistant(question, { send })` | Une question posée à l'assistant depuis la page — voir [plus bas](#page-assistant). | 23 |
+
 Les composants partagés de `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) s'ajoutent sans version propre : une page vérifie la présence d'un composant récent (`ui.TickCards`) avant de s'en servir.
 
 #### Une page ouverte sur un objet \{#page-params\}
@@ -210,8 +218,8 @@ Les composants partagés de `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`,
 Les valeurs du lien d'une page lui parviennent : `/app/billing/invoice?doc=9012&kco=00001` donne `sdk.useParams()` → `{ doc: '9012', kco: '00001' }`. Chaque jeu de valeurs ouvre son propre onglet, intitulé d'après elles jusqu'à ce que la page le nomme (`useTitle`).
 
 - **Depuis la ligne d'un écran.** Un écran dont la **Route de page** (`row_click_route`) vaut `/app/billing/invoice?doc={DOC}&kco={KCO}` ouvre la page sur la ligne cliquée. Qui peut lire l'écran peut ouvrir cette page : la lecture de l'écran donne aussi la permission de la page. Ce que la page lit par ses fonctions reste soumis à leur propre droit (`plugin:<fonction>`).
-- **Depuis une entrée de menu.** Les **Fixed values** (`params`) d'une entrée de type page deviennent les valeurs de son lien (`/app/billing/operations?view=jobs`) : plusieurs entrées partagent une même page, chacune l'ouvrant sur l'une de ses parties, chaque onglet porte le libellé de son entrée, et seule l'entrée ouverte est mise en évidence dans le menu — voir [Types d'éléments](../build/menus/item-types.md#app-page).
-- **Comme accueil de l'application.** Une entrée de type page peut être la **Home page** de l'application (**Accueil** sur un connecteur API — dans les réglages du connecteur, voir [Faire d'un connecteur une application](../build/menus/make-connector-an-app.md)) : l'application s'ouvre sur cette page.
+- **Depuis une entrée de menu.** Les **Valeurs fixes** (`params`) d'une entrée de type page deviennent les valeurs de son lien (`/app/billing/operations?view=jobs`) : plusieurs entrées partagent une même page, chacune l'ouvrant sur l'une de ses parties, chaque onglet porte le libellé de son entrée, et seule l'entrée ouverte est mise en évidence dans le menu — voir [Types d'éléments](../build/menus/item-types.md#app-page).
+- **Comme accueil de l'application.** Une entrée de type page peut être la **Page d'accueil** de l'application (**Page d'accueil** aussi sur un connecteur API — dans les réglages du connecteur, voir [Faire d'un connecteur une application](../build/menus/make-connector-an-app.md)) : l'application s'ouvre sur cette page.
 
 #### Ses textes \{#page-texts\}
 
@@ -240,6 +248,12 @@ Une installation peut reformuler ces textes, ou ajouter une langue, dans son pro
 
 `useAssistantContext('Cross Reference', { object: 'P4210', form: 'W4210A' })` transmet un titre et quelques faits en peu de mots — l'objet ouvert, l'onglet, un filtre, jamais de lignes. Les faits vides sont ignorés, les longs tronqués, 20 au plus. Le chat les affiche dans sa pastille habituelle, les joint à chaque question tant que cette page est à l'écran, et propose les questions de départ que l'application prévoit pour la page — déclarées comme celles d'un écran, sous le nom de la page (Liberty Next → Logique → IA, *Questions de départ par écran*, ou `[ai.<app>.screens.<page>]`).
 
+`askAssistant('Pourquoi la facture 9012 a-t-elle été refusée ?')` ouvre le chat et envoie la question dans une nouvelle conversation — celle en cours reste dans l'historique du chat —, avec ce que la page a transmis à l'assistant, comme pour toute question. Avec `{ send: false }`, la question est placée dans la zone de saisie du chat, à compléter par l'utilisateur. La fonction renvoie `false` pour une question vide. Le bouton n'est à montrer qu'à qui peut utiliser le chat — `useCan()('ai:chat')` — ; sur une installation dont l'assistant est désactivé, le chat l'indique. Un écran offre le même bouton sans code : l'action *Demander à l'assistant* (`ask_assistant`).
+
+#### Les droits de l'utilisateur dans l'application \{#page-rights\}
+
+Une application qui gère ses propres droits — les actions qu'un utilisateur peut mener sur son serveur — les communique à ses écrans par une fonction (`rights_from`) ; `await rights('invoices')` donne à la page la même réponse : les clés accordées à l'utilisateur connecté (`['invoice.create', 'invoice.resend']`), lues comme les lit cet écran et gardées une minute sur le serveur, ou `null` quand elles n'ont pas pu être lues — rien de ce qui demande un droit n'est alors à proposer. Le serveur reste juge au moment où l'action s'exécute.
+
 #### Un schéma \{#page-diagram\}
 
 Pour représenter une plateforme ou un système, la fonction de l'application construit le modèle — des **groupes** (un niveau, dessiné en colonne, ou un hôte, dessiné en cadre dans son niveau), des **nœuds** (une carte dans un groupe : un type, un libellé, une seconde ligne, un état `ok` / `warn` / `down` / `unknown`, déclaré ou non, quelques badges) et des **liens** (d'une carte ou d'un cadre vers un autre, avec un libellé et l'*indice* sur lequel chacun repose) — puis le renvoie mis en page par `liberty.diagram.lay_out`, côté serveur. La page le dessine avec `<Diagram layout={answer.diagram} picked={id} onPick={(node) => …} words={{ ok, warn, down, unknown, undeclared }} />`, dans un conteneur qui a une hauteur : les niveaux en colonnes, une carte par élément avec son état, un contour en pointillés pour ce qui n'est pas déclaré, les liens sur leurs tracés, une légende, le zoom. Les mêmes coordonnées donnent l'image d'un rapport PDF : `liberty.diagram.render_svg` la dessine en couleurs d'impression, l'état sous forme de repère et de mot, chaque texte tronqué à la place disponible. Dans le PDF, une image placée sur une page en paysage occupe seule cette page : le titre écrit juste au-dessus l'y accompagne avec son numéro — la table des matières renvoie bien à cette page —, et le chapitre suivant commence sur une nouvelle page en portrait.
@@ -265,15 +279,55 @@ Certaines pages lisent toute une plateforme, ou chaque utilisateur et chaque rè
 
 Quand l'application s'appuie sur plusieurs bases, la page lit celle choisie sous la liste des applications, comme les écrans : les fonctions qu'elle appelle reçoivent leurs connecteurs placés sur cette base, et une page ouverte redémarre quand une autre base est choisie — voir [Un connecteur sur plusieurs bases](../connectors.md#pool-follows). `pool()` renvoie le nom de l'environnement choisi, `''` quand aucun ne l'est (la base principale des connecteurs). Le serveur en tient compte de lui-même : la page n'en a besoin que pour séparer ce qu'elle garde dans le navigateur, une lecture par environnement.
 
+Une requête peut désigner un autre environnement que celui choisi : `api.get(path, { pool: 'jde_prod' })`, `api.post(path, body, { pool })` — `''` ou `null` pour la base principale des connecteurs. La cloche de Liberty lit ainsi les avis de chaque application, chacune dans l'environnement choisi pour elle.
+
 #### La fiche d'un écran \{#page-record\}
 
-`<Record app="crm" screen="customers" mode="add" values={{ COUNTRY: 'FR' }} onClose={…} onSaved={…} />` ajoute ou modifie un enregistrement par la fiche de l'écran — ses champs, ses règles par valeur, ses lookups, ses valeurs par défaut, son enregistrement et ses hooks — sans envoyer l'utilisateur sur l'écran. En `mode="add"`, la fiche s'ouvre sur `values` ; en `mode="edit"`, `values` porte les valeurs de clé de l'enregistrement : celui-ci est lu par l'écran puis ouvert (sans correspondance, la fiche s'ouvre sur `values`). Les valeurs se donnent par nom de colonne. L'entrée de menu de la page indique l'écran dans **Screens the page works through**, pour que ses utilisateurs reçoivent ce dont la fiche a besoin — voir [Une page livrée par une application](../build/menus/item-types.md#app-page).
+`<Record app="crm" screen="customers" mode="add" values={{ COUNTRY: 'FR' }} onClose={…} onSaved={…} />` ajoute ou modifie un enregistrement par la fiche de l'écran — ses champs, ses règles par valeur, ses lookups, ses valeurs par défaut, son enregistrement et ses hooks — sans envoyer l'utilisateur sur l'écran. En `mode="add"`, la fiche s'ouvre sur `values` ; en `mode="edit"`, `values` porte les valeurs de clé de l'enregistrement : celui-ci est lu par l'écran puis ouvert (sans correspondance, la fiche s'ouvre sur `values`). Les valeurs se donnent par nom de colonne. L'entrée de menu de la page indique l'écran dans **Écrans utilisés par la page**, pour que ses utilisateurs reçoivent ce dont la fiche a besoin — voir [Une page livrée par une application](../build/menus/item-types.md#app-page).
 
 #### L'import des écrans, un classeur \{#page-import\}
 
 `<Import screens={[{ app: 'crm', screen: 'customers' }]} onClose={…} onSaved={(n) => …} />` ouvre depuis la page la [boîte d'import](../cookbook/bulk-import.md) des écrans de données : mêmes modes, même contrôle par les règles puis par la base, chaque ligne enregistrée par son écran. Pour un écran, la première feuille du fichier est lue ; pour plusieurs, un classeur avec une feuille par écran, retrouvée par son nom `sheet` (à défaut, l'identifiant de l'écran). `onSaved` reçoit le nombre de lignes enregistrées.
 
 `workbook('customers-FR', [{ name: 'Customers', rows, columns }])` remet à l'utilisateur un fichier Excel de plusieurs feuilles ; `columns` donne les en-têtes dans l'ordre (par défaut, les clés des lignes). Une feuille qui porte le nom `sheet` d'un écran de `Import`, avec les noms de colonnes de l'écran en en-têtes, est exactement ce que cet import relit — un export à corriger puis à recharger.
+
+---
+
+## Sa carte et sa page dans la Vue d'ensemble \{#catalog\}
+
+Une application se présente dans **Liberty Next → Vue d'ensemble** — sa carte sous *Applications disponibles* et [sa page](../studio.md#app-page) — par un catalogue livré avec son code, si bien qu'une application non installée a elle aussi sa page : `plugins/<app>/catalog/catalog.toml`, ses images dans le même dossier.
+
+```toml
+# plugins/billing/catalog/catalog.toml
+pitch = "Invoices issued and followed, inside Liberty."
+description = "A paragraph: what it is for, who uses it."
+points = ["Invoices drafted, checked and sent", "Payments matched every night"]
+needs = ["Its own PostgreSQL database, created at install", "Optional: an SMTP server, to send invoices by e-mail"]
+liberty = "7.0.107"        # la plus ancienne version de Liberty Next sur laquelle elle fonctionne (facultatif)
+installing = ""            # ce que fait l'installation, quand elle fait plus que d'habitude (facultatif)
+
+[l.fr]
+pitch = "Des factures émises et suivies, dans Liberty."
+points = ["Factures préparées, contrôlées et envoyées", "Paiements rapprochés chaque nuit"]
+
+[[pictures]]
+file = "invoices.png"
+caption = "Invoices: the list and the invoice open"
+l = { fr = { caption = "Factures : la liste et la facture ouverte" } }
+```
+
+| Clé | Ce qu'affiche la page |
+|---|---|
+| `label` | Le nom de l'application, quand la livraison n'en donne pas. |
+| `pitch` | Une ligne sur son usage — sur sa carte et en tête de sa page. |
+| `description`, `points` | Un paragraphe, puis ce qu'elle apporte, en une courte liste. |
+| `needs` | Ce qu'il lui faut en dehors de Liberty — ses bases, ses serveurs, ce qui est facultatif. La licence et la version de Liberty sont vérifiées par la page elle-même. |
+| `liberty` | La plus ancienne version de Liberty Next sur laquelle elle fonctionne, comparée à celle en service. |
+| `installing` | Ce que fait l'installation, quand elle va au-delà de l'ajout de sa configuration et de l'exécution de ses tâches d'installation (fichiers d'exemple, données de référence). |
+| `pictures` | `file` (png, jpg ou webp, dans le dossier du catalogue) et `caption` ; la première sert de couverture à la carte. Seules les images listées sont servies. |
+| `l.<lang>` | Les textes dans une autre langue, comme dans les autres fichiers de l'application ; un texte omis reprend celui de la première langue. |
+
+Les chiffres — écrans, pages, entrées de menu, tableaux de bord, modèles de l'Explorateur, tâches, rôles prédéfinis, procédures de l'assistant, interfaces, connecteurs — ne se saisissent jamais : ils sont comptés dans la livraison. Une application sans catalogue a quand même sa carte et sa page, avec une couverture dessinée dans une couleur du thème.
 
 ---
 

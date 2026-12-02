@@ -102,18 +102,18 @@ Les réglages et leur comportement exact sont détaillés dans [Conditions de fo
   <text x="631.0" y="207.5" fill="#94a3b8" fontSize="8.2" textAnchor="middle" fontFamily="ui-monospace, monospace">← CANCELLATION_REASON</text>
   <text x="702.764" y="207" fill="#94a3b8" fontSize="8.2" fontFamily="ui-monospace, monospace">≋ CANCELLATION_REASON  ›</text>
   <text x="830.78" y="207" fill="#e2e8f0" fontSize="8.4" fontWeight="700" fontFamily="ui-monospace, monospace">Required When: (new)</text>
-  <text x="566" y="236" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">FIELD ∗</text>
+  <text x="566" y="236" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">CHAMP ∗</text>
   <rect x="566" y="241" width="504" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="575" y="255.3" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">STATUS</text>
   <text x="1058" y="255.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <text x="566" y="275" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The filter column whose value gates this column's visibility.</text>
-  <text x="566" y="296" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">VALUE ∗</text>
+  <text x="566" y="275" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">Le champ dont la valeur est testée.</text>
+  <text x="566" y="296" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">EST L’UNE DE ∗</text>
   <rect x="566" y="302" width="504" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="575" y="316.5" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">CANCELLED</text>
   <text x="1060" y="316.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="566" y="330" width="46" height="18" rx="4" fill="transparent" stroke="#475569" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="589" y="342.5" fill="#94a3b8" fontSize="8.2" textAnchor="middle" fontFamily="system-ui, sans-serif">+ add</text>
-  <text x="566" y="362" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The allowed value, or list of allowed values.</text>
+  <rect x="566" y="330" width="58" height="18" rx="4" fill="transparent" stroke="#475569" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="595" y="342.5" fill="#94a3b8" fontSize="8.2" textAnchor="middle" fontFamily="system-ui, sans-serif">+ ajouter</text>
+  <text x="566" y="362" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">La valeur, ou les valeurs, qui remplissent la condition.</text>
   <text x="566" y="380" fill="#94a3b8" fontSize="8" fontStyle="italic" fontFamily="system-ui, sans-serif">depuis l'onglet Edit de la colonne :</text>
   <text x="591.0" y="400.3" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">General</text>
   <text x="645.0" y="400.3" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">Display</text>
@@ -122,12 +122,12 @@ Les réglages et leur comportement exact sont détaillés dans [Conditions de fo
   <rect x="769" y="388" width="37" height="18" rx="5" fill="rgba(74,158,255,0.14)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
   <text x="787.5" y="400.3" fill="#4a9eff" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">Edit</text>
   <text x="837.0" y="400.3" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">Defaults</text>
-  <text x="566" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">REQUIRED</text>
-  <text x="619.4272" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">☐ disabled</text>
-  <text x="716" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">REQUIRED WHEN</text>
-  <text x="797.8192" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ add</text>
-  <text x="866" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DISABLED WHEN</text>
-  <text x="947.8192" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ add</text>
+  <text x="566" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">OBLIGATOIRE</text>
+  <text x="636" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">☐ désactivé</text>
+  <text x="712" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">OBLIGATOIRE SEULEMENT SI</text>
+  <text x="855" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ ajouter</text>
+  <text x="912" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LECTURE SEULE SI</text>
+  <text x="1012" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ ajouter</text>
   <line x1="220" y1="442" x2="1100" y2="442" stroke="#1f2937" strokeWidth="1"/>
   <rect x="990" y="452" width="92" height="22" rx="5" fill="url(#cnd-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="1036.0" y="466.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
@@ -138,8 +138,8 @@ Les réglages et leur comportement exact sont détaillés dans [Conditions de fo
   <text x="30" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le champ de la fiche</text>
   <line x1="200" y1="227.0" x2="238" y2="234" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
   <rect x="20" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Onglet Edit ▸ Required when</text>
-  <text x="30" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">+ add ouvre une condition</text>
+  <text x="30" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Onglet Edit</text>
+  <text x="30" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Obligatoire seulement si : + ajouter</text>
   <line x1="200" y1="337.0" x2="566" y2="419" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
   <rect x="1120" y="182" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="197" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Retour à la colonne</text>
@@ -167,7 +167,7 @@ Un champ de dialogue affiche une colonne de l'écran, et c'est la colonne qui po
 
 1. À l'étape **Fiche**, cliquer sur le champ dans le [Constructeur de dialogue](./dialog-builder.md) — ou, à l'étape **Grille**, choisir la colonne dans **Colonnes**.
 2. Les réglages de la colonne s'affichent, répartis en onglets (**Configuration de la colonne** dans l'Inspecteur) : les conditions se trouvent dans **Filter** (`visible_when`), **Edit** (`required_when`, `disabled_when`, `disable_on_add`, `disable_on_edit`), **Defaults** (`default_when`, `write_when`) et **Rules** (`rules_when`).
-3. Sous le réglage, **+ add** ouvre une nouvelle condition dans le même panneau — son fil d'Ariane indique par exemple *Required When: (new)* : choisir le **Field** parmi les colonnes de l'écran et saisir la **Value**, ou plusieurs valeurs (**+ add** sous Value). Le fil d'Ariane ramène à la colonne.
+3. Sous le réglage, **+ ajouter** ouvre une nouvelle condition dans le même panneau — son fil d'Ariane indique par exemple *Required When: (new)* : choisir le **Champ** parmi les colonnes de l'écran et saisir la ou les valeurs de **Est l’une de** (**+ ajouter** dessous pour en ajouter une). Le fil d'Ariane ramène à la colonne.
 
 Toutes les lignes d'un même réglage doivent être remplies ensemble (ET). Pour un OU sur un même champ, lister les valeurs dans une seule condition.
 
@@ -225,7 +225,7 @@ Une ligne d'une période clôturée s'ouvre en consultation, et le serveur en re
 
 À l'étape **Fiche**, un bouton *Renvoyer* de l'onglet *Envoi* (**Actions de l'onglet**) :
 
-| Bouton | **Offered when** |
+| Bouton | **Proposée si** |
 |---|---|
 | *Renvoyer* | `STATUS` = `REJECTED`, `ERROR` |
 

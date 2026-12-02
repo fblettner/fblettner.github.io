@@ -1,6 +1,6 @@
 ---
 title: Assistant IA
-description: "Ce que connaît l'assistant IA dans Nomasx-1 : deux outils en lecture seule qui comptent sur le serveur les conflits de séparation des tâches d'un utilisateur et la situation des licences de toute application connectée, trois procédures guidées, les questions de départ et les cinq écrans qui ont les leurs — toujours sous les permissions des écrans et le périmètre de données de l'utilisateur."
+description: "Ce que connaît l'assistant IA dans Nomasx-1 : deux outils en lecture seule qui comptent sur le serveur les conflits de séparation des tâches d'un utilisateur et la situation des licences de toute application connectée, trois procédures guidées, les questions de départ et les cinq écrans qui ont les leurs, et « Demander à l'assistant » en fin de menu des lignes de conflits et de transactions — toujours sous les permissions des écrans et le périmètre de données de l'utilisateur."
 keywords: [Nomasx-1, assistant IA, MCP, Claude Desktop, Claude Code, séparation des tâches, conflits SoD, situation des licences, conformité des licences, exposition, procédures, questions de départ, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
@@ -126,12 +126,29 @@ Cinq écrans ont leurs propres questions, qui remplacent celles de l'application
 | Écran | Questions |
 |---|---|
 | [Sécurité → Utilisateurs](./security/users.md) | *Quels utilisateurs de cette liste ne se sont pas connectés depuis 90 jours ?* · *Quels utilisateurs ici sont à privilèges, techniques ou génériques ?* · *Explique le statut et les dates de l'utilisateur que j'ai cliqué* |
-| [Conflits → Synthèse](./applications/conflicts/summary.md) | *Quel processus porte le plus de conflits ?* · *Quels risques sont les plus critiques dans ce résumé ?* · *Comment corriger un rôle auto-conflictuel ?* |
+| [Conflits → Résumé](./applications/conflicts/summary.md) | *Quel processus porte le plus de conflits ?* · *Quels risques sont les plus critiques dans ce résumé ?* · *Comment corriger un rôle auto-conflictuel ?* |
 | [Conflits → Détails](./applications/conflicts/details.md) | *Quelle paire de rôles explique le conflit que j'ai cliqué ?* · *Quels utilisateurs partagent les conflits de cette liste ?* |
 | [Revues → Licences](./licensing-review.md) | *Quels modules manquent de licences ?* · *Qui utilise un module qu'aucune ligne ne couvre ?* · *Comment un bundle est-il compté ?* |
 | **Dernière collecte** | *Quel module est le plus en retard ?* · *Comment rafraîchir les données de sécurité ?* |
 
 Chaque écran indique à l'assistant ce qui est affiché — l'écran, ses filtres, la ligne cliquée : *cet utilisateur* ou *le conflit que j'ai cliqué* n'ont pas besoin d'être expliqués. La ligne sous l'en-tête de l'assistant montre ce qui est transmis ; sa **×** l'interrompt tant que l'utilisateur reste sur la page.
+
+---
+
+## Interroger l'assistant sur une ligne \{#ask-row\}
+
+Quand une ligne mérite une explication, son menu se termine par **Demander à l'assistant**. L'assistant s'ouvre sur une nouvelle conversation — celle en cours reste dans l'historique — et reçoit une question remplie avec les valeurs de la ligne, dans la langue de l'utilisateur.
+
+| Écran | Ce que demande la question |
+|---|---|
+| [Conflits → Résumé](./applications/conflicts/summary.md) | Le risque et son processus, avec le nombre de conflits : ce qu'il signifie, les activités en conflit, que faire. Les quatre listes ouvertes depuis la ligne — utilisateurs, rôles, objets, détails — posent de la même façon la question de leur propre ligne. |
+| [Conflits → Détails](./applications/conflicts/details.md) | Le conflit de l'utilisateur — le risque et son processus, chaque activité avec l'objet et le rôle qui la donnent : pourquoi c'est un risque et que faire. |
+| [Conflits → Avérés](./applications/conflicts/proven.md) | Le conflit que l'utilisateur a exercé, avec sa preuve et la dernière utilisation de chaque activité : sa gravité et que faire. |
+| [Conflits → Utilisateurs](./applications/conflicts/users.md) | Tous les conflits de l'utilisateur : les risques, les rôles qui les créent, que faire. |
+| [Conflits → Rôles](./applications/conflicts/roles.md) | La paire de rôles : pourquoi leur cumul crée des conflits, quels utilisateurs ont les deux, comment y remédier. |
+| [Transactions](./applications/activity-log.md) | Ce que l'utilisateur a fait par l'objet ce jour-là, combien d'enregistrements dans quelle table, et si c'est un risque. |
+
+L'entrée est proposée à qui peut utiliser l'assistant.
 
 ---
 

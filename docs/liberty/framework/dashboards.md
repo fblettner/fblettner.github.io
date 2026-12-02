@@ -1,7 +1,7 @@
 ---
 title: Dashboards
-description: "Liberty Next dashboards: KPIs, figure cards, decision lists, proportion bars, charts, tables and pivots over connector queries or API endpoints on a 12-column grid, cards that open the rows behind them and act on them, live dashboards, Excel and PDF export, a period with presets and comparison with the previous period, dictionary filters and fixed choices, a cache with Refresh — built in Liberty Next → Insight → Dashboards and opened from the menu."
-keywords: [Liberty Next, dashboard, KPI, figure, list, bars, pivot, synthesis, export, Excel, PDF, chart, table, widget, period, previous period, compare_previous, PERIOD_FROM, filters, choices, live, refresh_seconds, actions, row_actions, follow, integrity, dashboards.toml, cache]
+description: "Liberty Next dashboards: KPIs, figure cards, decision lists, proportion bars, charts, tables and pivots over connector queries or API endpoints on a 12-column grid, cards that open the rows behind them and act on them, buttons of its own in its bar, live dashboards, Excel and PDF export, a period with presets and comparison with the previous period, dictionary filters and fixed choices, a cache with Refresh — built in Liberty Next → Insight → Dashboards and opened from the menu."
+keywords: [Liberty Next, dashboard, KPI, figure, list, bars, pivot, synthesis, export, Excel, PDF, chart, table, widget, period, previous period, compare_previous, PERIOD_FROM, filters, choices, live, refresh_seconds, actions, row_actions, bar buttons, Recompute, ask_assistant, follow, integrity, dashboards.toml, cache]
 ---
 
 # Dashboards
@@ -391,19 +391,89 @@ A List's lines may each lead to their own place: **Or each line opens the route 
 
 A route may give a whole month to a screen's date column: `?DOC_DATE_month=2026-04` opens the screen on April 2026 — the route of a chart that draws one bar per month.
 
+The page opened shows **Back** above its content: one click returns to the dashboard and closes the tab the page took — see [Back to where it came from](./build/screens/views.md#back).
+
 ### Buttons on a card \{#card-actions\}
 
-A Figure card and a List's lines can carry buttons that act on what they count: the same [actions](./build/screens/actions-and-lifecycle.md) as a screen's — a confirmation, a query, a function of the application, a notification —, run with the card's row as their context.
+A Figure card and a List's lines can carry buttons that act on what they count: the same [actions](./build/screens/actions-and-lifecycle.md) as a screen's — a confirmation, a query, a function of the application, a notification, a question to the [assistant](./build/screens/actions-and-lifecycle.md#ask-assistant) —, run with the card's row as their context.
 
-- On a **Figure**, the buttons sit under the figure, the first one highlighted. Their label may name a column of the row — *Resend all \{COUNT\}* reads *Resend all 12* —, and their parameters read the row's columns (`source = "COUNT"`).
+- On a **Figure**, the buttons sit under the figure, the first one highlighted. Their label may name a column of the row — *Resend all \{COUNT\}* reads *Resend all 12* —, and their parameters read the row's columns (`source = "COUNT"`). On a small card (**Small card (a strip of them)**), the buttons are small too: a strip of small cards keeps its height.
 - On a **List**, each line has its own buttons beside its figure (*Stop* on a running process), run with that line's row; they never open the line.
 - An action's **visible_when** conditions are checked on the row: a button shows only where they hold (*Resend* only when there is something to resend).
-- A card offers only the buttons its reader may run, each in the reader's language; the others are not drawn.
+- A card offers only the buttons its reader may run, each in the reader's language; the others are not drawn. A button that asks the assistant shows only to a user who may chat, while the assistant is on.
 - What the action says appears under the buttons, and the card is read again once it has run.
 
 A long job started by a button is followed with a **`follow`** step after the step that starts it. It reads the job's state from a function of the application every few seconds (1.5 s by default) and shows it in a window: a bar, what is processed, succeeded and failed, and the line the function gives. **Cancel**, offered when the step names a function that stops the job, asks first, then lets the job finish what it is doing. **Run in background** closes the window: the job goes on, its card shows it as a chip with its progress — a click opens the window again —, a notice says when it ends and the card is read again. The step works from a screen's toolbar or row menu as well.
 
-The buttons of a card are written in the dashboard's file — see [In TOML](#toml).
+The buttons of a card are set in the widget dialog: **Actions on what it counts** for a Figure (the buttons under the figure, run with the card's row), **Each line's actions** for a List (the menu of a line, run with that line). Each is the list of actions of the screen designer — **Add action**, a click on an action opens the same editor of one action —, with the card's connector as the actions' own and the columns of its query as what a step may bind. Without any: *No action.* They can also be written in the dashboard's file — see [In TOML](#toml).
+
+### Buttons in the dashboard's bar \{#bar-actions\}
+
+A dashboard may carry buttons of its own, in its bar before **Excel** and **PDF**: actions on the whole dashboard, such as a **Recompute** that has the source count its figures again. They are the screens' actions — a confirmation, a function of the application, a message, a job followed in its window — run with no row; once one has run, every card is read again.
+
+<svg viewBox="0 0 1200 266" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="dbb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="dbb-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="dbb-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="dbb-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="216" rx="14" fill="url(#dbb-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">IT dashboard</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Operational health, what IT has to do and what runs right now.</text>
+  <rect x="240" y="80" width="720" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="948" y="104" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Updated at 18:02</text>
+  <rect x="831.36" y="89" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="844.36" y="103.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <rect x="711.16" y="95" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M713.66,100.5 L715.9599999999999,102.8 L719.9599999999999,98" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="728.16" y="104" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Live (every 30 s)</text>
+  <rect x="661.16" y="89" width="38" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="680.16" y="103.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF</text>
+  <rect x="603.16" y="89" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="628.16" y="103.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Excel</text>
+  <rect x="523.16" y="89" width="72" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="559.16" y="103.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Recompute</text>
+  <rect x="240" y="134" width="232.0" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="134" width="3" height="86" rx="1.5" fill="#f87171"/>
+  <text x="254" y="152" fill="#64748b" fontSize="8.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEND FAILED (9904)</text>
+  <text x="254" y="176" fill="#e2e8f0" fontSize="16" fontWeight="700" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="254" y="188" width="79" height="18" rx="5" fill="url(#dbb-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="293.5" y="200.5" fill="#e2e8f0" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Resend all 1</text>
+  <rect x="339" y="188" width="102" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="390.0" y="200.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Open the invoices</text>
+  <rect x="484.0" y="134" width="232.0" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="484.0" y="134" width="3" height="86" rx="1.5" fill="#94a3b8"/>
+  <text x="498.0" y="152" fill="#64748b" fontSize="8.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WAITING FOR REVIEW</text>
+  <text x="498.0" y="176" fill="#e2e8f0" fontSize="16" fontWeight="700" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="728.0" y="134" width="232.0" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="728.0" y="134" width="3" height="86" rx="1.5" fill="#4ade80"/>
+  <text x="742.0" y="152" fill="#64748b" fontSize="8.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TO REPROCESS</text>
+  <text x="742.0" y="176" fill="#e2e8f0" fontSize="16" fontWeight="700" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="742.0" y="188" width="102" height="18" rx="5" fill="url(#dbb-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="793.0" y="200.5" fill="#e2e8f0" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Open the invoices</text>
+  <rect x="20" y="86" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="101" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Buttons in its bar</text>
+  <text x="30" y="114" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">run with no row</text>
+  <line x1="200" y1="103.0" x2="529.16" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+  <rect x="1000" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Every card read again</text>
+  <text x="1010" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">once the button has run</text>
+  <line x1="1000" y1="57.0" x2="920" y2="89" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+  <rect x="20" y="190" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="205" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Small cards</text>
+  <text x="30" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">small buttons, same height</text>
+  <line x1="200" y1="207.0" x2="254" y2="197" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+  <rect x="1000" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A card's own buttons</text>
+  <text x="1010" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">run with the card's row</text>
+  <line x1="1000" y1="177.0" x2="860" y2="197" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+</svg>
+
+- They are set in the editor, under the title: **Buttons in its bar** (*Act on the whole dashboard ("Recompute"): run with no row, then every card is read again.*), with the same list and editor of actions as a card's.
+- Only the buttons the reader may run are drawn, in his language.
+- A job a button starts and leaves in the background shows in the bar as a chip with its progress; a click opens its window again. What the last button said shows beside them.
 
 ### Pivot \{#pivot\}
 
@@ -720,6 +790,7 @@ A widget whose query fails becomes an error section; the rest of the export stil
 | **Title**, **Description** | Shown at the top of the dashboard; the *In the other languages* block under them gives both in the other languages — see [Texts in other languages](#languages). |
 | **Read again every (seconds)** | Beside them: makes the dashboard [live](#live), 5 to 3,600 seconds. Blank: on demand. |
 | **Keep this one as it is on upgrade (an upgrade of the application then leaves it as saved here)** | Ticked, an upgrade of the application that ships the dashboard leaves it as saved here. |
+| **Buttons in its bar** | The dashboard's own buttons, drawn in its bar — see [Buttons in the dashboard's bar](#bar-actions). |
 | **Add widget** | Chart, KPI, Table, **Figure**, **List**, **Bars**, **Pivot**, **Text**, **Links** or **Jobs**: the widget's dialog opens on that kind, and **Cancel** leaves nothing behind. |
 | The grid | The real widgets, drawn with live data as the dashboard shows them, each under its label. Hovering a card shows its tools: the **grip**, its size (`4 × 1`, columns × rows), **✎** to edit it and the bin to remove it. A card is moved by **drag and drop** — its grip dragged onto another card, a bar showing on which side it will land — and sized by its **bottom-right corner**, in whole columns (1 to 12) and rows (1 to 8). The grip takes the keyboard too: arrows move the card, Shift + arrows size it. |
 | **Period** | **Add a period** / **Remove the period**: **Opens on** (a preset, or *App default (Liberty Next → Administer → App)*), **Date column** or **or dictionary item**, and optional **Date bases** (key, label, date column or dictionary item). |
@@ -729,7 +800,7 @@ The footer counts the widgets and holds **Cancel** and **Save**. Closing the edi
 
 ### The widget dialog \{#widget-dialog\}
 
-The **✎** of a card opens the **Widget** dialog: the ten kinds as tabs at the top — a widget can change kind —, then **Label**, **Width (1–12)**, **Height (rows)**, **Read again every (seconds)** (not for Text and Links), **Subtitle**, the connector and the query, and the fields of the kind (see [Widgets](#widgets)). Below the fields, a preview draws the widget with live data as soon as the required fields are set. The footer shows the widget's kind (`stat`, `list`…) on the left, **Cancel** and **Save** on the right.
+The **✎** of a card opens the **Widget** dialog: the ten kinds as tabs at the top — a widget can change kind —, then **Label**, **Width (1–12)**, **Height (rows)**, **Read again every (seconds)** (not for Text and Links), **Subtitle**, the connector and the query, and the fields of the kind (see [Widgets](#widgets)). The connector list holds the SQL connectors and the API connectors, each tagged *SQL* or *API*: for an API connector, the list below offers its endpoints — see [A widget on an API endpoint](#api-endpoint). A Figure takes **Actions on what it counts** and a List **Each line's actions** — see [Buttons on a card](#card-actions). Below the fields, a preview draws the widget with live data as soon as the required fields are set. The footer shows the widget's kind (`stat`, `list`…) on the left, **Cancel** and **Save** on the right.
 
 ### Texts in other languages \{#languages\}
 
@@ -874,7 +945,7 @@ period = { column = "DOC_DATE", default = "thisMonth" }
   row_span = 2
 ```
 
-The buttons of a card are written in the file only, under the widget: `actions` for a Figure, `row_actions` for a List — the actions of a screen, with their steps. The editor keeps them when the card is edited.
+In the file, the buttons of a card sit under the widget — `actions` for a Figure, `row_actions` for a List — and the dashboard's own buttons under the dashboard (`[[dashboards.<app>.<id>.actions]]`): the actions of a screen, with their steps.
 
 ```toml title="dashboards.toml — a figure card that resends what it counts"
 [[dashboards.billing.it.widgets]]
@@ -907,6 +978,26 @@ open = "/screen/billing/invoices?STATUS=9904"
     cancel_callable = "billing.bulk:job_cancel"
     cancel_message = "Stop this resend? What is sent stays sent."
     param_binds = [{ param = "id", source = "start.first_row.job_id" }]
+```
+
+```toml title="dashboards.toml — a button in the dashboard's bar"
+[[dashboards.billing.it.actions]]
+id = "recompute"
+type = "chain"
+label = "Recompute"
+l = { fr = "Recalculer" }
+
+  [[dashboards.billing.it.actions.steps]]
+  id = "count"
+  type = "call_plugin"
+  callable = "billing.stats:recompute"     # has the source count its figures again
+  bind_result = true
+
+  [[dashboards.billing.it.actions.steps]]
+  id = "said"
+  type = "notify"
+  tone = "ok"
+  message = "Figures counted again at {count.first_row.at}."
 ```
 
 The function named by a `follow` step answers the job's state: `state` (`queued`, `running`, `succeeded`, `failed` or `cancelled`) and, as far as it knows them, `total`, `processed`, `succeeded`, `failed`, a `summary` line and an `error`. Its last answer is kept under the step's id for the steps after it.

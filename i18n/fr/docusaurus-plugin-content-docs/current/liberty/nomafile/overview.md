@@ -10,7 +10,7 @@ keywords: [Fichiers, nomafile, partage de fichiers, dossiers du serveur, glisser
 
 Les fichiers restent sur le disque tels quels : un programme qui lit le dossier — l'entrée de NomaUBL, une interface — voit ce que les utilisateurs et les autres systèmes y déposent, et jamais un fichier à moitié écrit.
 
-Fichiers est une application soumise à licence. Elle s'ouvre depuis le sélecteur d'applications, sous **Fichiers**.
+Fichiers est une application soumise à licence. Elle s'ouvre depuis le sélecteur d'applications, sous **Fichiers**. Un superutilisateur l'installe depuis **Liberty Next → Vue d'ensemble** : sa carte, sous *Applications disponibles*, ouvre sa page — ce qu'elle apporte, ce qu'il lui faut — et **Installer** l'ajoute, avec sa base (voir [La page d'une application](../framework/studio.md#app-page)).
 
 ---
 
@@ -88,7 +88,7 @@ Dans un dossier proposé, un rôle ou un utilisateur reçoit un niveau, à n'imp
 |---|---|
 | **Lecture** | Parcourir, ouvrir, télécharger, commenter, signaler, envoyer par e-mail ou vers une destination, *Me prévenir*. |
 | **Lecture et écriture** | En plus : déposer, créer un dossier, renommer, déplacer, supprimer, restaurer une version. |
-| **Gestion** | En plus : régler qui peut faire quoi dans ce dossier et qui est prévenu des nouveaux fichiers. |
+| **Gestion** | En plus : régler qui peut faire quoi dans ce dossier et qui est prévenu des nouveaux fichiers — depuis **Dossiers et accès**, avec le rôle **Fichiers — gestionnaire de dossier**. |
 | **Aucun accès** | Retire l'accès à cet endroit et en dessous. |
 
 Le réglage le plus proche au-dessus d'un endroit s'applique ; les droits s'additionnent entre les rôles d'un utilisateur. Un utilisateur qui n'a accès qu'à un sous-dossier traverse les dossiers supérieurs pour l'atteindre, sans en voir le contenu. Chaque droit est contrôlé côté serveur, et un chemin ne sort jamais de son dossier.
@@ -107,6 +107,7 @@ Ce que Fichiers enregistre — dossiers proposés, droits, index des versions, c
 |---|---|
 | **Fichiers — utilisateur** | La page **Fichiers** : les dossiers auxquels l'utilisateur a accès — les droits de chaque dossier décident de ce qu'il peut y faire —, et *Envoyer vers…* là où il peut appeler le point d'accès de la destination. |
 | **Fichiers — administrateur** | Les deux pages : tous les dossiers, la proposition des dossiers, les accès, les avis, toute l'activité. |
+| **Fichiers — gestionnaire de dossier** | Donné avec **Fichiers — utilisateur** aux personnes qu'un administrateur nomme gestionnaires d'un dossier, avec le niveau **Gestion** sur ce dossier : **Dossiers et accès** ne leur présente que ces dossiers, où elles règlent qui y a accès et qui est prévenu à l'arrivée d'un fichier. La proposition d'un dossier, ses réglages, l'activité et les paramètres restent réservés aux administrateurs. |
 | **Fichiers — dépôt par API** | Pour un autre système : un jeton d'API pour déposer des fichiers dans les dossiers où il a **Lecture et écriture**, et les lister. Voir [Dépôt par API](./folders-and-access.md#api). |
 
 L'onglet **Paramètres** de Dossiers et accès est réservé à un superutilisateur.

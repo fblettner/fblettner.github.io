@@ -292,6 +292,6 @@ For a full system re-merge — recovery after a security-table re-import, or a k
 - **Use *Import Security* to onboard a new user** by cloning a reference one — much faster than rebuilding the workbench by hand.
 - **The Sequence column matters** when a user holds several roles — JDE resolves the effective rights in sequence order, the highest sequence first: the first rule found for an object decides. Give the highest sequence to the role whose rules must prevail.
 - **Maintain users and roles in the same place.** JDE stores both in *F00926*; the screen surfaces both. Apply your own naming convention (e.g. `*_USER` for users, `*_ROLE` for roles) to keep them visually separate on the grid.
-- **Check *Nomasx-1 → Conflicts → Summary by User*** after onboarding a user, to confirm the attached roles do not create SoD conflicts.
+- **Check *Nomasx-1 → Applications → Conflicts → Users*** after onboarding a user, to confirm the attached roles do not create SoD conflicts.
 - **Simulate a role before giving it**: [Security simulation](../reviews/simulate-security.md) shows, with *Roles added*, what the user would gain, object by object — nothing is written.
 - **Roles held, copy and rebuild from one page**: [Security Management → a user or role](../security-management/user-or-role.md#roles) gives the roles a user or role holds and who holds it, and runs *Import Security* (*Copy its security to …*) and *Merge Roles* (*Rebuild its security from its roles*) from there.

@@ -17,17 +17,18 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
 <div style={{padding: '14px 18px', margin: '24px 0', borderRadius: '12px', border: '1px solid rgba(148,163,184,0.25)', background: 'rgba(148,163,184,0.04)'}}>
   <div style={{display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center'}}>
     <span style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 700, opacity: 0.65, marginRight: '6px'}}>Versions</span>
-    <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
+    <a href="#v2026-12-02-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.02.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-02</span></a>
+    <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
     <a href="#v2026-11-30-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.30.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-30</span></a>
     <a href="#v2026-11-27-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.27.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-27</span></a>
     <a href="#v2026-11-26-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.26.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-26</span></a>
     <a href="#v2026-11-25-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.25.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-25</span></a>
-    <a href="#v2026-11-23-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.23.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-23</span></a>
   </div>
   <details style={{marginTop: '12px'}}>
-    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>Toutes les versions (141)</summary>
+    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>Toutes les versions (142)</summary>
     <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '10px'}}>
       <span style={{fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, opacity: 0.55, minWidth: '64px'}}>2026-11</span>
+      <a href="#v2026-11-23-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.23.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-23</span></a>
       <a href="#v2026-11-21-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.21.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-21</span></a>
       <a href="#v2026-11-20-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.20.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-20</span></a>
       <a href="#v2026-11-19-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.19.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-19</span></a>
@@ -191,6 +192,20 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
 
 ---
 
+## 2026.12.02.1 — 2026-12-02 \{#v2026-12-02-1\}
+
+### Corrections
+
+- **Comptes utilisateurs par l'API.** La mise à jour d'un utilisateur conserve les champs que l'appel n'envoie pas (un rôle absent ne devient plus « viewer », un nom ou un e-mail absent n'est plus effacé), et `active: false` envoyé en booléen JSON désactive bien le compte. Un rôle créé avec des identifiants de page ou d'action inexistants est refusé avec la liste des identifiants inconnus. Aucun lien de réinitialisation de mot de passe n'est plus envoyé à un compte qui se connecte uniquement par authentification unique. Un utilisateur sans le droit est refusé avant la recherche de la facture : la réponse n'indique plus si la facture existe.
+- **« Tout envoyer » n'envoie que les factures en attente de revue.** Le bouton du tableau de bord IT renvoyait toutes les factures créées ou validées mais pas encore envoyées, et pas seulement celles en attente de revue ; il n'envoie plus que ces dernières. Un filtre de sélection illisible est refusé au lieu d'élargir la sélection.
+
+### Améliorations
+
+- **API : agir pour un utilisateur connecté, avec ses droits.** Un compte applicatif autorisé à agir pour les utilisateurs (Liberty) peut nommer l'utilisateur sur tout appel ; NomaUBL applique alors les sociétés, filtres et actions de cet utilisateur et journalise la modification avec les deux noms. `GET /api/auth/me` renvoie les droits effectifs d'un utilisateur ; une action refusée nomme le droit manquant. L'enregistrement d'une facture vérifie désormais le droit de modification (facture existante) ou de création (nouvelle facture), et le téléchargement du fichier converti le droit de téléchargement. Les comptes dont le rôle n'a pas de liste d'actions (admin) ne changent pas ; un rôle limité à une liste d'actions doit inclure celles qu'il utilise ; un compte en lecture seule ne peut plus enregistrer de facture.
+- **La vérification du mapping reproduit le traitement du document.** La vérification de l'éditeur XSL applique à l'exemple la feuille de pré-traitement du document avant le mapping, ainsi que ses propres règles de validation, comme un traitement ; quand une feuille sert plusieurs documents, un sélecteur à côté de « Vérifier le mapping » choisit lequel. Un exemple tiré directement d'un PDF ne signale plus d'erreurs que le traitement ne produit pas. Par l'API : `usePreTransformOf` sur `POST /api/xsl/check`.
+
+---
+
 ## 2026.12.01.1 — 2026-12-01 \{#v2026-12-01-1\}
 
 ### Sécurité
@@ -219,6 +234,7 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
 - **Fenêtre de la facture, onglet Synthèse.** Les remises et frais de document affichent leur base et leur pourcentage quand la facture les donne.
 - **Tâches planifiées : le journal de chaque exécution.** L'historique affiche le numéro de chaque exécution ; un clic sur une ligne ouvre ce qu'elle a écrit.
 - **Plusieurs serveurs et proxys.** `nomaubl.sh fetch-import` et `fetch-status` acceptent `--every-server` ; derrière un proxy ou le hub, le tableau de bord IT affiche l'adresse de l'appelant, et non celle du proxy.
+- **Script de lancement Windows (`nomaubl.cmd`), désormais livré.** Il propose les mêmes commandes que `nomaubl.sh` (hub, dossiers surveillés, factures reçues et en attente, rapports, purge…), lance le jar livré, lit ses réglages de site dans `nomaubl.conf.cmd` et transmet correctement les arguments aux commandes de traitement.
 - **Rôles : chaque page dit ce qu'elle donne.** La liste des pages de l'éditeur de rôles affiche une description d'une ligne pour chaque page, en français et en anglais, également servie aux autres clients.
 - **Valeurs par défaut UBL : les opérateurs de règle et les formats de date suivent la langue de l'interface** (ils n'existaient qu'en français).
 - **Éditeurs servis aux autres clients.** Le module des valeurs par défaut UBL fournit les listes de la page, les valeurs de départ et les contrôles avant enregistrement ; le module de l'éditeur de documents fournit les règles de valeur et de traitement d'un document.

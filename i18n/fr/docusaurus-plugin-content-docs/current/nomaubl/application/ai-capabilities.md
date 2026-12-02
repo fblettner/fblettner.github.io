@@ -152,6 +152,8 @@ L'assistant cite la page utilisée et en donne le lien. Il n'invente ni réglage
 
 ### Données de l'instance
 
+#### Factures et chiffres \{#instance-invoices\}
+
 | Outil | Pastille | Contenu renvoyé |
 |---|---|---|
 | **`invoice_dossier`** | 🧾 | Tout sur une facture en un appel : en-tête (statut, client, montants, dates, identifiant PA), lignes, ventilation de TVA, erreurs de validation et cycle de vie complet avec les motifs de la PA. |
@@ -162,6 +164,11 @@ L'assistant cite la page utilisée et en donne le lien. Il n'invente ni réglage
 | **`billing_overview`** | 💶 | Les chiffres de la [Synthèse](./billing-overview.md) sur une période, en ventes ou en achats : chiffre d'affaires HT avec factures et avoirs séparés, TVA, nombres, taux de transmission ou d'acceptation, comparés à la période précédente ; douze mois selon le devenir des factures ; ce qui demande une décision, toutes dates confondues, en montants ; la répartition par société et par type d'opération. Options : base de date (date document par défaut) et prise en compte des erreurs traitées. |
 | **`status_statistics`** | 📈 | Les données du tableau de bord [Statistiques](./statistics.md) sur une période, en ventes ou en achats : factures par étape, statut, code activité, motif et type d'opération (nombre et montant), la même chose pour la période précédente, l'évolution par jour et les factures ouvertes par temps d'attente. Mêmes options. |
 | **`dashboard_overview`** | 📊 | Les compteurs du tableau de bord [Exploitation](./dashboard.md) sur une plage de dates. |
+
+#### Exploitation et référentiels \{#instance-operations\}
+
+| Outil | Pastille | Contenu renvoyé |
+|---|---|---|
 | **`tech_dashboard`** | 🩺 | L'état de l'instance, comme sur le [tableau de bord IT](./tech-dashboard.md) : JVM, tâches planifiées et dernières exécutions, échecs d'envoi, factures en attente, anomalies de configuration, volumétrie des tables. |
 | **`server_log`** | 📜 | La fin du [journal serveur](./diagnostics/server-log.md), du plus récent au plus ancien, filtrée sur le niveau, le module et un texte. |
 | **`integrity_checks`** | 🔎 | Les [contrôles d'intégrité](../configuration/system/integrity-reports.md) configurés et, pour un contrôle, son résultat sur une plage de dates. |
@@ -170,6 +177,8 @@ L'assistant cite la page utilisée et en donne le lien. Il n'invente ni réglage
 | **`reason_codes`** | 📋 | Les motifs de rejet et actions attendues de la PA, avec leurs libellés. |
 | **`edirectory_lookup`** | 🏢 | Une entreprise de l'[annuaire](./edirectory.md), par SIREN, SIRET ou raison sociale : données légales et lignes d'adressage. |
 | **`template_settings`** | ⚙️ | Les réglages d'un modèle, secrets masqués. Demande la fonctionnalité *Accès aux paramètres*. |
+
+#### Pages, statuts et droits \{#instance-scope\}
 
 L'assistant connaît toutes les pages de l'application — parmi elles la [Synthèse](./billing-overview.md), les [Statistiques](./statistics.md), l'[Explorateur](./explorer.md) et les [étapes des factures](./invoices.md#status-by-stage) — et répond à une question sur le chiffre d'affaires, les avoirs, le taux de transmission ou les décisions avec `billing_overview`, à une question sur les étapes, les temps d'attente ou les motifs avec `status_statistics`. Par le rapport d'implémentation (`instance_docs`), il connaît aussi les périodes par défaut et les règles des tableaux de bord de l'instance. Les deux outils ne répondent que si le rôle de l'utilisateur accorde la page (Synthèse, Statistiques).
 

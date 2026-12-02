@@ -99,7 +99,7 @@ Une condition désigne un **champ** de la même ligne et la **valeur** attendue 
 
 Un réglage porte une liste de conditions : **toutes** doivent être remplies (ET). Les valeurs se comparent comme du texte, sans les espaces de début et de fin : un code complété par des espaces reste reconnu. Les noms de champs se comparent sans tenir compte de la casse.
 
-Dans le Concepteur d'écran, chaque réglage est une liste rattachée à la colonne : **+ add** ouvre une condition, dont le champ (**Field**) se choisit parmi les colonnes de l'écran et dont la valeur (**Value**) peut être multiple.
+Dans le Concepteur d'écran, chaque réglage est une liste rattachée à la colonne : **+ ajouter** ouvre une condition, dont le champ (**Champ**) se choisit parmi les colonnes de l'écran et dont la valeur (**Est l’une de**) peut être multiple.
 
 ---
 
@@ -135,7 +135,7 @@ Une ligne qui ne remplit pas la condition passe en lecture seule : cellules non 
 
 ## Boutons d'un onglet de la fiche \{#tab-buttons\}
 
-Un bouton placé sur un onglet de la fiche (**Actions de l'onglet**) peut porter **Offered when**, avec la même forme de condition : le bouton n'apparaît que tant que les conditions sont remplies sur l'enregistrement, les valeurs saisies dans la fiche prenant le pas sur les valeurs enregistrées. Un bouton *Renvoyer* peut ainsi n'apparaître que sur une facture rejetée. Voir [Constructeur de dialogue → Actions par onglet](./build/screens/dialog-builder.md#tab-actions).
+Un bouton placé sur un onglet de la fiche (**Actions de l'onglet**) peut porter **Proposée si**, avec la même forme de condition : le bouton n'apparaît que tant que les conditions sont remplies sur l'enregistrement, les valeurs saisies dans la fiche prenant le pas sur les valeurs enregistrées. Un bouton *Renvoyer* peut ainsi n'apparaître que sur une facture rejetée. Au-delà des conditions, l'onglet ne propose que les boutons que l'utilisateur peut exécuter, comme la barre d'outils — voir [Actions proposées à un utilisateur](./build/screens/actions-and-lifecycle.md#offered). Voir [Constructeur de dialogue → Actions par onglet](./build/screens/dialog-builder.md#tab-actions).
 
 ---
 

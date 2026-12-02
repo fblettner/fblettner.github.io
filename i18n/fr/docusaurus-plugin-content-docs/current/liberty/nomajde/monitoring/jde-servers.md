@@ -158,9 +158,11 @@ La grille, en consultation seule, liste toutes les vérifications conservées po
 
 Les colonnes **Hôte**, **Instance**, **Type de serveur** et **Santé** sont également filtrables. Avec une vérification toutes les cinq minutes, une instance ajoute 288 lignes par jour : pour suivre un seul serveur, filtrer sur son instance ou ouvrir son historique.
 
+Le menu d'une ligne — le bouton **···** en début de ligne, ou un clic droit — se termine par **Demander à l'assistant** : l'assistant s'ouvre sur une nouvelle conversation, avec une question : pourquoi l'instance est-elle dans cet état et cette santé, compte tenu de ses contrôles en échec et de son détail, et que vérifier ? Voir [Assistant IA](../ai-assistant.md#ask-row).
+
 ## L'historique d'une instance \{#history\}
 
-Un clic sur une ligne ouvre l'instance dans une fenêtre. L'onglet **Général** reprend les champs de la grille ; l'onglet **Historique** liste toutes les vérifications conservées pour cette instance, de la plus récente à la plus ancienne : heure, état, santé, contrôles en échec, serveur enterprise, action, détail.
+Un clic sur une ligne ouvre l'instance dans une fenêtre. L'onglet **Général** reprend les champs de la grille ; l'onglet **Historique** liste toutes les vérifications conservées pour cette instance, de la plus récente à la plus ancienne : heure, état, santé, contrôles en échec, serveur enterprise, action, détail. Chaque vérification de l'onglet propose aussi **Demander à l'assistant** dans son menu : pourquoi l'instance était dans cet état à ce moment-là, et que vérifier.
 
 ---
 

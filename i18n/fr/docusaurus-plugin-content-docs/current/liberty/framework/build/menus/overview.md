@@ -121,7 +121,6 @@ Le menu a la largeur qu'on lui donne : il s'élargit en faisant glisser son bord
   <rect x="592" y="158" width="53" height="22" rx="5" fill="rgba(74,158,255,0.14)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
   <text x="618.5" y="172.3" fill="#4a9eff" fontSize="8.6" textAnchor="middle" fontFamily="system-ui, sans-serif">General</text>
   <text x="678.0" y="172.3" fill="#94a3b8" fontSize="8.6" textAnchor="middle" fontFamily="system-ui, sans-serif">Advanced</text>
-  <text x="749.5" y="172.3" fill="#94a3b8" fontSize="8.6" textAnchor="middle" fontFamily="system-ui, sans-serif">Translations</text>
   <line x1="592" y1="186" x2="1070" y2="186" stroke="#1f2937" strokeWidth="1"/>
   <text x="592" y="200" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ID ∗</text>
   <rect x="592" y="205" width="478" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
@@ -129,7 +128,7 @@ Le menu a la largeur qu'on lui donne : il s'élargit en faisant glisser son bord
   <text x="592" y="240" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LABEL ∗</text>
   <rect x="592" y="245" width="478" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="601" y="259.3" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Clients</text>
-  <text x="592" y="280" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ICON</text>
+  <text x="592" y="280" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ICÔNE</text>
   <rect x="592" y="285" width="478" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="601" y="299.3" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">users</text>
   <text x="592" y="320" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TYPE</text>
@@ -170,7 +169,7 @@ Le menu a la largeur qu'on lui donne : il s'élargit en faisant glisser son bord
   <line x1="1120" y1="131.0" x2="1070" y2="132" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#mov-arrow)"/>
   <rect x="1120" y="174" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="189" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Trois onglets</text>
-  <text x="1130" y="202" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">General · Advanced · Translations</text>
+  <text x="1130" y="202" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">General · Advanced</text>
   <line x1="1120" y1="191.0" x2="788" y2="170" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#mov-arrow)"/>
   <rect x="1120" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Type et cible</text>
@@ -184,7 +183,7 @@ Trois zones :
 |---|---|
 | **En-tête et barre des connecteurs** | **＋ Dossier** et **＋ Élément** ajoutent une entrée au premier niveau ; **Abandonner**, **Enregistrer** et **Recharger la config** agissent sur toute la page. Dessous, une pastille par application (un connecteur qui a un menu) : un clic charge son arbre. **+ Ajouter une portée** donne un menu à un connecteur existant. |
 | **Arbre (à gauche)** | Le nom de l'application et son nombre d'entrées, un filtre, puis l'arbre. Chaque ligne affiche une poignée, l'icône de ce qu'elle ouvre (dossier, écran, tableau de bord, tâche, requête, point d'accès, page), le libellé et l'identifiant. Un clic sélectionne la ligne ; au survol, l'identifiant laisse la place à *Monter / Descendre*, *Indenter / Désindenter*, *Ajouter un enfant*, *Supprimer*. Les lignes se glissent au-dessus, au-dessous ou dans un dossier. |
-| **Entrée choisie (à droite)** | Son libellé, son identifiant et son type, avec **Cloner**, **Rechercher les usages** et **Rechercher les dépendances** ; puis le formulaire de l'entrée en trois onglets : **General** (id, libellé, icône, type, connecteur, cible), **Advanced** (parent, paramètres, rôles, surcharge) et **Translations**. Sans sélection, le panneau indique *Choisissez un élément dans l'arbre.* |
+| **Entrée choisie (à droite)** | Son libellé, son identifiant et son type, avec **Cloner**, **Rechercher les usages** et **Rechercher les dépendances** ; puis le formulaire de l'entrée en deux onglets : **General** (id, libellé, icône, type, connecteur, cible, et le libellé dans les autres langues, dans le bloc **Dans les autres langues**) et **Advanced** (parent, paramètres, rôles, surcharge). Sans sélection, le panneau indique *Choisissez un élément dans l'arbre.* |
 
 ---
 
@@ -268,7 +267,7 @@ Les doublons entre menus différents sont autorisés — `[menus.crm.security]` 
 **Un connecteur n'apparaît dans le sélecteur d'applications du menu latéral que quand les deux conditions sont réunies :**
 
 1. Un menu existe — `[menus.<connector>]` est configuré dans *Liberty Next → Écrans → Menus*.
-2. **Show in the application list** sur le connecteur — dans *Liberty Next → Données → Connecteurs → \<connecteur> → Réglages* (activé par défaut).
+2. **Afficher dans le sélecteur** sur le connecteur — dans *Liberty Next → Données → Connecteurs → \<connecteur> → Réglages* (activé par défaut).
 
 Si l'une des deux manque, le connecteur existe mais n'est pas listé. Le sélecteur lui-même n'apparaît que s'il y a plus d'une application. L'ordre habituel : configurer le menu d'abord, **puis** cocher `show_in_switcher`.
 

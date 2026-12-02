@@ -1,7 +1,7 @@
 ---
 title: Vues de grille enregistrées
-description: "Enregistrer les colonnes, le tri, les filtres et le regroupement d'une grille sous forme de vue nommée — les vues personnelles suivent l'utilisateur sur tous ses appareils, et un administrateur peut publier des vues partagées dont une par défaut. Couvre aussi la vue Résumé de l'écran — lignes parents comptées par la base, lignes de détail chargées à la demande — et le filtre à la journée sur les colonnes horodatées."
-keywords: [Liberty Framework, vues de grille, vues enregistrées, table view, vue Résumé, colonnes, filtres, tri, regroupement, vue par défaut, vues partagées, filtre à la journée, filtre horodatage, chargement paresseux]
+description: "Enregistrer les colonnes, le tri, les filtres et le regroupement d'une grille sous forme de vue nommée — les vues personnelles suivent l'utilisateur sur tous ses appareils, et un administrateur peut publier des vues partagées dont une par défaut, des vues qui changent la lecture de la liste (proposées en boutons au-dessus de la grille), et la vue par défaut qu'un écran reçoit de son application. Couvre aussi la vue Résumé de l'écran — lignes parents comptées par la base, lignes de détail chargées à la demande — et le filtre à la journée sur les colonnes horodatées."
+keywords: [Liberty Framework, vues de grille, vues enregistrées, vues en boutons, views_switch, paramètres d'une vue, view_from, vue de l'application, table view, vue Résumé, colonnes, filtres, tri, regroupement, vue par défaut, vues partagées, filtre à la journée, filtre horodatage, chargement paresseux]
 ---
 
 # Vues de grille enregistrées
@@ -140,7 +140,7 @@ Toute grille de données — la table d'un écran ou une Table View ad hoc — p
 
 Le menu **Vues** de la barre d'outils de la grille liste deux groupes :
 
-- **Partagées** — des vues publiées, en lecture seule, disponibles pour tous sur cet écran. Un administrateur les crée dans le [Concepteur d'écran](build/screens/overview.md) (étape *Grille*, section *Vues*), et peut en marquer une par **défaut** — la disposition avec laquelle la grille s'ouvre.
+- **Partagées** — des vues publiées, en lecture seule, disponibles pour tous sur cet écran, chacune nommée dans la langue du lecteur. Un administrateur les crée dans le [Concepteur d'écran](build/screens/overview.md) (étape *Grille*, section *Vues*), et peut en marquer une par **défaut** — la disposition avec laquelle la grille s'ouvre.
 - **Mes vues** — les vues enregistrées par l'utilisateur lui-même. Elles sont stockées par utilisateur sur le serveur : elles **le suivent sur tous ses appareils et toutes ses sessions**, sans limite de nombre par grille.
 
 Un utilisateur lit les vues partagées et gère les siennes ; publier une vue pour tous est une action d'administrateur dans le Concepteur. L'en-tête du menu porte **Enregistrer** (sur l'une de ses vues), **Enregistrer sous…** et **Rétablir la version livrée** ; la vue partagée par défaut s'affiche *Standard · défaut*, une coche signale la vue en cours et le bouton prend le nom de la vue active.
@@ -166,6 +166,130 @@ Même sans vue enregistrée, un écran retient les derniers choix de son lecteur
 
 ---
 
+## Des vues qui changent la lecture de la liste \{#views-params\}
+
+Une vue partagée peut faire plus que présenter les lignes autrement : elle peut fixer des **paramètres de lecture de l'écran** — **Paramètres qu’elle fixe**, dans le formulaire de la vue (*Grille → Vues*, une vue choisie dans **Vues enregistrées**). Une liste d'événements lue à raison d'une ligne par événement, ou bien tous les événements des factures trouvées, regroupés sous leur facture ; un journal de traitement lu par exécution, ou à plat, une ligne par événement.
+
+- Choisir la vue relit la liste avec ces valeurs — seulement si l'une d'elles change : la vue d'ouverture de la grille ne relit donc pas la liste deux fois.
+- Un paramètre fixé par une vue n'est pas proposé en saisie au-dessus de la liste : la vue le donne. Une valeur vide l'efface.
+- Une vue qui ne fixe aucun paramètre ne change que la présentation des lignes, comme avant.
+
+Une vue partagée se nomme par langue : le bloc **Dans les autres langues** de son formulaire donne son **Nom** dans chacune des autres langues, affiché dans le menu Vues et dans les boutons décrits ci-dessous. Le nom tel qu'écrit reste celui sous lequel la vue est connue (la dernière vue d'un utilisateur, la vue par défaut).
+
+### Les vues en boutons \{#views-switch\}
+
+Avec **Vues en boutons** coché (*Grille → Vues*), l'écran propose ses vues partagées sous forme de boutons à gauche de la barre d'outils de la grille, un clic chacune — *Événements / Par facture*, *Étapes / À plat* — pour un écran dont les vues sont des façons de lire la liste. Le menu **Vues** reste à côté des autres outils, avec les vues de l'utilisateur ; son bouton nomme la vue en cours.
+
+<svg viewBox="0 0 1320 392" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="svs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="svs-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="svs-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="svs-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="880" height="346" rx="14" fill="url(#svs-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Événements d’intégration</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Les constats de la période, les plus récents d’abord.</text>
+  <rect x="240" y="84" width="128" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="98.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">30 derniers jours ▾</text>
+  <rect x="378" y="83" width="171" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="379" y="84" width="44" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="401.0" y="98.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tous</text>
+  <line x1="424" y1="88" x2="424" y2="102" stroke="#334155" strokeWidth="1"/>
+  <text x="444.0" y="98.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL</text>
+  <line x1="464" y1="88" x2="464" y2="102" stroke="#334155" strokeWidth="1"/>
+  <text x="506.5" y="98.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Intégration</text>
+  <text x="240" y="128" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">10 lignes · 66 ms</text>
+  <rect x="930" y="114" width="128" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="931" y="115" width="57" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="959.5" y="128.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tableau</text>
+  <line x1="989" y1="119" x2="989" y2="131" stroke="#334155" strokeWidth="1"/>
+  <text x="1023.5" y="128.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Graphique</text>
+  <rect x="240" y="142" width="165" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="280.0" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Événements</text>
+  <rect x="321" y="143" width="83" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="362.5" y="157.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Par facture</text>
+  <rect x="415" y="143" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="425" y="157.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Rechercher…</text>
+  <rect x="595" y="143" width="78" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="634.0" y="157.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Exécuter</text>
+  <rect x="1002" y="143" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1041.0" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Exporter ▾</text>
+  <rect x="928" y="143" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="961.0" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Colonnes</text>
+  <rect x="859" y="143" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="889.5" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Filtres</text>
+  <rect x="757" y="143" width="94" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="804.0" y="157.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▦ Par facture</text>
+  <rect x="240" y="180" width="840" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NIVEAU</text>
+  <text x="360" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LE</text>
+  <text x="510" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLE</text>
+  <text x="680" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MESSAGE</text>
+  <rect x="240" y="212" width="840" height="24" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="227.5" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">▾ Facture 00001 · ACME (2)</text>
+  <text x="360" y="227.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="510" y="227.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="680" y="227.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <rect x="240" y="240" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="244.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="270.5" y="255.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="360" y="255.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">2026-11-24 08:07</text>
+  <text x="510" y="255.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">BR-FR-10_BT-30</text>
+  <text x="680" y="255.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Le SIREN du vendeur est absent.</text>
+  <rect x="240" y="268" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="272.0" width="79" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="289.5" y="283.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Avertissement</text>
+  <text x="360" y="283.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">2026-11-24 08:09</text>
+  <text x="510" y="283.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">DUPLICATE_DOC</text>
+  <text x="680" y="283.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Document déjà traité.</text>
+  <rect x="240" y="296" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="311.5" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">▾ Facture 00002 · Beta SARL (1)</text>
+  <text x="360" y="311.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="510" y="311.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="680" y="311.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <rect x="240" y="324" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="328.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="270.5" y="339.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="360" y="339.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">2026-11-30 09:20</text>
+  <text x="510" y="339.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">BR-FR-09_BT-29</text>
+  <text x="680" y="339.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Le SIRET doit compter 14 chiffres.</text>
+  <rect x="20" y="128" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="143" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Vues en boutons</text>
+  <text x="30" y="156" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un clic par vue partagée</text>
+  <line x1="200" y1="145.0" x2="240" y2="154" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+  <rect x="20" y="214" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="229" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Relue</text>
+  <text x="30" y="242" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">avec les paramètres de la vue</text>
+  <line x1="200" y1="231.0" x2="250" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+  <rect x="1120" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Menu Vues</text>
+  <text x="1130" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">avec les vues de l’utilisateur</text>
+  <line x1="1120" y1="127.0" x2="804.0" y2="143" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+  <rect x="1120" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Groupe par facture</text>
+  <text x="1130" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le regroupement de la vue</text>
+  <line x1="1120" y1="247.0" x2="1070" y2="222" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+</svg>
+
+Les boutons apparaissent dès que l'écran compte au moins deux vues partagées ; un écran affiché à l'intérieur d'un autre (un onglet de fiche) ne les présente pas.
+
+---
+
+## La vue de l'application \{#app-view\}
+
+Un écran peut recevoir sa vue par défaut de son application (**Vue par défaut depuis**, à l'étape *Ce qu'il est* — voir [Depuis l'application](build/screens/overview.md#from-the-application)). L'application indique quelles colonnes elle affiche et dans quel ordre, leurs titres dans la langue du lecteur, leurs largeurs, le retour à la ligne et l'alignement, le tri et un plafond de lignes — tels qu'un administrateur a paramétré la même liste dans l'application elle-même : une modification faite là-bas apparaît dans Liberty Next à la prochaine ouverture de l'écran.
+
+- Cette vue remplace la vue partagée par défaut de l'écran : dans le menu Vues, elle porte le nom de la vue par défaut (sinon *La vue de l'application*), et **Rétablir la version livrée** y ramène.
+- La vue propre d'un utilisateur l'emporte toujours.
+- Les colonnes qu'elle ne cite pas sont masquées, toujours proposées dans le choix des colonnes ; les règles du dictionnaire, les listes, les filtres et les clés restent ceux de l'écran.
+- Son plafond de lignes s'applique quand le lecteur n'en saisit aucun dans **Lignes max**.
+
+Elle est lue à l'ouverture de l'écran, au nom de l'utilisateur connecté et dans l'environnement choisi pour l'application. Si l'application ne répond pas, l'écran garde sa propre vue et le signale discrètement à côté du nombre de lignes — *la vue de l'application n'a pas pu être lue : celle de l'écran est affichée*, la raison au survol.
+
+---
+
 ## Vue Résumé \{#summary\}
 
 La vue **Résumé** se règle sur l'écran, pas dans les vues de l'utilisateur : dès que la section **Résumé** de l'étape *Grille* du Concepteur d'écran liste des colonnes de regroupement, la grille reçoit un bouton **Résumé** à côté de **Tableau** et **Graphique**.
@@ -186,4 +310,5 @@ Filtrer une colonne horodatée n'oblige pas à saisir une borne complète `YYYY-
 
 - **Enregistrer les dispositions réutilisées.** Une vue « fin de mois » avec les bonnes colonnes, le bon filtre et le bon tri est à un clic, à chaque fois.
 - **Publier le standard de l'équipe comme vue partagée par défaut.** La créer une fois dans le Concepteur (*Grille → Vues*) et la marquer par défaut, pour que tout le monde ouvre la grille sur la disposition convenue.
+- **Proposer en boutons les façons de lire la liste.** Deux ou trois vues partagées qui fixent des paramètres de lecture (*Événements / Par facture*) se prêtent à **Vues en boutons** : un clic, sans menu.
 - **Pensez à *Réinit.* quand une grille semble fausse après une mise à niveau.** Si une colonne est devenue masquée sous condition, un ancien état enregistré peut contrarier la nouvelle règle — *Réinit.* le ramène à la vue par défaut de l'écran.

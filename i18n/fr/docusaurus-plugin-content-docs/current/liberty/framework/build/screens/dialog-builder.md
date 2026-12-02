@@ -388,7 +388,9 @@ Chaque onglet peut porter sa propre liste d'actions — des boutons affichés da
 | Un bouton *Tester le webhook* sur un onglet de notification. | N'a de sens que dans ce contexte. |
 | Un bouton *Rafraîchir depuis la source* sur un onglet de synchronisation. | Récupère à nouveau les données affichées par l'onglet. |
 
-Un bouton doté de **Offered when** n'apparaît que sur les enregistrements où ses conditions sont remplies, les valeurs saisies dans la fiche prenant le pas sur les valeurs enregistrées — un bouton *Renvoyer* sur une facture rejetée uniquement. Voir [Conditions de formulaire → Boutons d'un onglet de la fiche](../../form-conditions.md#tab-buttons).
+Un bouton doté de **Proposée si** n'apparaît que sur les enregistrements où ses conditions sont remplies, les valeurs saisies dans la fiche prenant le pas sur les valeurs enregistrées — un bouton *Renvoyer* sur une facture rejetée uniquement. Voir [Conditions de formulaire → Boutons d'un onglet de la fiche](../../form-conditions.md#tab-buttons).
+
+Les boutons d'un onglet sont proposés comme ceux de la barre d'outils : seulement ceux que l'utilisateur peut exécuter — les permissions des fonctions et des points d'accès qu'ils appellent ([Aux seuls utilisateurs autorisés](./actions-and-lifecycle.md#offered)), le **Droit** accordé par l'application ([Selon les droits accordés par l'application](./actions-and-lifecycle.md#rights)) —, et un bouton qui interroge l'assistant seulement à un utilisateur autorisé à converser.
 
 L'éditeur d'action s'ouvre dans l'**Inspecteur** quand on clique sur la ligne d'une action — l'Inspecteur ne montre qu'une chose à la fois (un champ OU une action). Sélectionner un champ efface la sélection d'action et inversement.
 

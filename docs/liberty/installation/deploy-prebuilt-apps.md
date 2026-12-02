@@ -87,6 +87,7 @@ A new wheel brings new screens, menu items, dictionary entries, queries and dash
 | A value set on the server where the wheel ships a variable (`${JDE_AIS_VERIFY_SSL:-true}`) | Always yours — a TLS check switched off stays off. |
 | The **Server** an API connector names | Always yours, like the pools. |
 | `theme.toml` | Always yours. |
+| `notifications.toml` | Merged rule by rule and source by source, as the other entities; an application's notice source comes and goes with the application. |
 
 **The Nomaflow jobs** are merged job by job. The product's part of a delivered job — its steps, description, tags, the parameters it offers — is refreshed; what you set on it is kept: its schedules, timezone, presets, alerts, retry, log level, timeout and the values of its parameters. Your own jobs stay. A delivered job whose steps you changed is kept as it is and listed at the end; a job marked `override = true` in `jobs.toml` is always kept as saved.
 
@@ -116,7 +117,7 @@ The wheel delivers every application, but an installation does not have to hold 
 - An application the delivery declares **optional** is left out of a new installation. The sales demo (`nomademo`) is one: an installation gets it only when it is added.
 - An application can be **removed** from an installation: its configuration goes, its data stays.
 
-Both are done from **Liberty Next → Overview**, by a superuser: a card's **…** → **Remove the application…**, and **Add** in the *Not installed here* section, each after a window that says what comes or goes — see [Add or remove an application](../framework/studio.md#add-remove). The work is done by two framework jobs, listed under **Framework** on the Nomaflow Jobs page and run only by a superuser (no role gives them):
+Both are done from **Liberty Next → Overview**, by a superuser: a card's **…** → **Remove the application…** (or **Remove…** on the application's page), and **Install** on the page of an application listed under *Available applications* — that page also says what the application brings, what it needs and what it holds —, each after a window that says what comes or goes — see [An application's page](../framework/studio.md#app-page) and [Add or remove an application](../framework/studio.md#add-remove). The work is done by two framework jobs, listed under **Framework** on the Nomaflow Jobs page and run only by a superuser (no role gives them):
 
 | Job | What it does |
 |---|---|
@@ -125,7 +126,7 @@ Both are done from **Liberty Next → Overview**, by a superuser: a card's **…
 
 The choice is recorded in the installation's configuration folder, in a file the upgrades never touch: the next upgrades keep an added application up to date, and leave out one removed here — configuration and jobs alike. An installation that already had an optional application keeps it, up to date, until it is removed.
 
-An application the licence key does not cover is not offered for adding: it would stay hidden — see [What a key covers](../framework/build/secure/license-key.md#coverage).
+An application the licence key does not cover is listed *Not in your licence*, with **Ask Nomana** in place of **Install**: added, it would stay hidden — see [What a key covers](../framework/build/secure/license-key.md#coverage).
 
 ---
 

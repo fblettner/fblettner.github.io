@@ -209,6 +209,8 @@ Une application web installée à côté de JD Edwards qui lit ses données en d
 
 Le menu suit le travail, du point d'entrée aux tâches de maintenance.
 
+### Vue d'ensemble, revues et analyses \{#map-reviews\}
+
 | Section | Ce qu'elle couvre |
 |---|---|
 | **Vue d'ensemble** | [Le point d'entrée](./home.md) : un groupe de liens par besoin, et les tâches avec leur dernière exécution. |
@@ -216,9 +218,19 @@ Le menu suit le travail, du point d'entrée aux tâches de maintenance.
 | **Gestion de la sécurité** | [La sécurité d'un utilisateur, d'un rôle, d'un objet, d'une table, d'un menu ou d'un UDO sur une seule page](./security-management/overview.md), et [un module entier sécurisé pour un rôle](./security-management/secure-a-module.md). |
 | **Explorateur de données** | L'[analyse libre](./data-explorer.md) des données de sécurité, de développement et de montée de version, et de dix-huit modèles sur les modules JD Edwards. |
 | **Références croisées** | [Ce que contient un objet JD Edwards et où il est utilisé](./cross-reference.md) : applications, états, données, vues, tables, structures de données, fonctions métier, UDO. |
+
+### Données, sécurité et développement \{#map-maintenance\}
+
+| Section | Ce qu'elle couvre |
+|---|---|
 | **Données JD Edwards** | **Données de base** — [Types UDC](./master-data/udc-types.md) et [Codes UDC](./master-data/udc-codes.md), le [carnet d'adresses](./master-data/address-book.md) avec les clients et les fournisseurs, [Sociétés et comptes, Articles](./master-data/delivered-screens.md) — et [**Paramétrage**](./master-data/delivered-screens.md#setup) : conditions de paiement, devises et taux de change, zones de taxe, ICA, numéros suivants, règles d'activité des commandes, types de ligne, types de document, constantes de magasin / usine — et [**Serveurs et OCM**](./master-data/servers-and-ocm.md) : les serveurs et leurs détails, les sources de données, l'Object Configuration Manager. Des grilles en consultation, livrées prêtes à l'emploi. |
 | **Maintenance de la sécurité** | Gestion des utilisateurs, Préférences utilisateur, Gestion des rôles, Relations de rôles, Environnements, Security Workbench, Sécurité des UDO, [Bibliothèques UDO](./security-maintenance/udo-libraries.md), Filtrage des menus. Le catalogue de sécurité JD Edwards condensé en quelques écrans modifiables en grille. |
 | **Développement** | Object Librarian et Dictionnaire de données, en lecture ; [Menus](./development/menus.md) : les tâches des menus JD Edwards, leurs emplacements, le menu sous forme d'arbre ; les écrans de l'Object Management Workbench — [projets OMW, objets des projets, journal](./master-data/delivered-screens.md#omw). |
+
+### Supervision, tâches et services \{#map-operations\}
+
+| Section | Ce qu'elle couvre |
+|---|---|
 | **Supervision** | Dans l'ordre du menu : [Contrôle de santé JDE](./monitoring/jde-servers.md) : les vérifications des serveurs JD Edwards sur une période, et l'historique de chacun. [Server Manager](./monitoring/server-manager.md) : sept écrans lus en direct sur la console — instances (démarrées, arrêtées ou redémarrées depuis une ligne), utilisateurs connectés, serveurs d'entreprise, processus, fonctions métier, serveurs web et AIS, caches JDBj. [Architecture](./monitoring/architecture.md) : la plateforme dessinée d'après ce qui est trouvé. [Analyse de la plateforme](./monitoring/platform-analysis.md), [Performance](./monitoring/performance.md) et [Audit de la base de données](./monitoring/database-audit.md) : la plateforme lue en direct, sous forme d'analyses et de conseils. [Taille des serveurs](./monitoring/server-sizes.md) : la taille de chaque machine, telle qu'elle est renseignée. [Cible OCI](./monitoring/oci-target.md) : la plateforme proposée sur Oracle Cloud Infrastructure et son coût estimé. |
 | **Tâches** | [Refusionner la sécurité, rafraîchir le dictionnaire de données, vérifier les serveurs JDE](./jobs.md), conserver les chiffres de la plateforme, surveiller les instances, envoyer par e-mail la synthèse de la plateforme et le rapport hebdomadaire de montée de version, comparer un path code au standard — avec un journal en direct. |
 | **Tests** | [Tests de non-régression](./tests.md) joués par AIS : enregistrer une référence avant un changement, comparer après ; et les [cas de test de la sécurité](./security-maintenance/security-test-cases.md) : ce que chaque rôle peut faire, voir et modifier. |
@@ -278,6 +290,8 @@ Une page lit ce qui est conservé pour l'environnement choisi ; une tâche écri
 ## Licence \{#licence\}
 
 Nomajde et [Nomasx-1](../nomasx1/overview.md) font l'objet de licences distinctes : une licence couvre Nomajde, Nomasx-1, ou les deux. Avec Nomajde seul, tout Nomajde est disponible — [Références croisées](./cross-reference.md) et [Retour au standard](reviews/back-to-standard.md) compris —, et rien de Nomasx-1 n'apparaît : ni son menu, ni ses pages, ses tâches ou ses rôles. Nomaflow et le connecteur JD Edwards sont fournis avec l'un comme avec l'autre. L'installation et la vérification de la licence sont décrites dans [Clé de licence](../framework/build/secure/license-key.md).
+
+Un superutilisateur installe Nomajde depuis **Liberty Next → Vue d'ensemble** : sa carte, sous *Applications disponibles*, ouvre sa page — ce qu'elle apporte, ce qu'il lui faut, ses chiffres — et **Installer** l'ajoute. Quand la licence ne la couvre pas, la page propose **Demander à Nomana** à la place. Voir [La page d'une application](../framework/studio.md#app-page).
 
 ---
 

@@ -235,11 +235,14 @@ Chaque **paramètre** est une ligne — son nom, son libellé, sa valeur par dé
 
 **Méthode** et **Chemin de l'URL**, **En-têtes supplémentaires**, **Content-Type**, **Corps** (avec **Formater le JSON**) et **Paramètres de requête**. **Ne pas envoyer un paramètre de requête dont la valeur est vide** n'envoie que les paramètres renseignés, pour un serveur qui lit un paramètre vide comme un filtre sur rien.
 
-**Nommer l'utilisateur connecté au serveur (l'en-tête utilisateur représenté du connecteur)** ajoute aux appels de ce point d'accès l'en-tête qui nomme l'utilisateur connecté à Liberty — voir [L'utilisateur connecté nommé au serveur](../connectors.md#api-acting-user).
+**Nommer l'utilisateur connecté au serveur (l'en-tête utilisateur représenté du connecteur)** ajoute aux appels de ce point d'accès l'en-tête qui nomme l'utilisateur connecté à Liberty — voir [L'utilisateur connecté nommé au serveur](../connectors.md#api-acting-user). Quand le connecteur le nomme sur chaque appel, la case est cochée et se lit *(le connecteur le nomme sur chaque appel : décocher pour garder celui-ci au compte du connecteur)* : décochée, les appels de ce point d'accès restent au compte du connecteur.
 
 Un corps réduit à un seul paramètre dont la valeur est un fichier — les octets que transmet une fonction d'application — part tel quel, brut, vers un serveur qui prend le fichier lui-même comme corps (`application/octet-stream`).
 
-Un point d'accès peut attendre plus longtemps que son connecteur : son propre `timeout`, en secondes, remplace le **Délai (ms)** du connecteur pour ses appels — pour un serveur qui ne répond qu'une fois son travail terminé, un traitement de plusieurs minutes. Il s'écrit dans la configuration du connecteur, sur le point d'accès.
+| Champ | Défaut | Effet |
+|---|---|---|
+| **Délai (secondes)** | *celui du connecteur* | Le temps que l'appel de ce point d'accès peut prendre, à la place du **Délai (ms)** du connecteur — pour un serveur qui ne répond qu'une fois son travail terminé, un traitement de plusieurs minutes. |
+| **Réponse la plus grosse (Mo)** | *sans limite* | La plus grosse réponse que ce point d'accès accepte : au-delà, l'appel échoue en indiquant sa taille, et le contenu n'est pas conservé — pour une réponse transmise entière, comme un fichier qu'une page affiche dans la réponse. |
 
 À la place d'un appel HTTP, le point d'accès peut être **Servi par une fonction** ou **Servi par un service** — voir plus bas.
 

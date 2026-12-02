@@ -195,7 +195,7 @@ La revue des licences lit les applications JD Edwards EnterpriseOne : leurs util
 | **Application** | L'application JD Edwards à lire, choisie par son numéro et son nom — ou **Toutes les applications**, en fin de liste dès que deux applications au moins sont déclarées, pour les lire ensemble (voir [Toutes les applications](#all)). La page retient le dernier choix. |
 | **Obtenir le rapport (PDF)** | Produit la même lecture sous forme de document, dans la langue de la page — voir [Le rapport PDF](#report). |
 | **Calculé le …** | Moment du calcul de la position affichée. La page s'ouvre immédiatement sur la position conservée par le serveur — préparée par la collecte ou par le dernier **Relire** — et indique quand elle a été calculée : un chiffre ancien n'est jamais pris pour le chiffre du jour. |
-| **Relire** | Recalcule la position sur-le-champ, quelle que soit sa durée, et remplace pour tous celle qui était conservée — la carte *Exposition licences* de la [Synthèse d'audit](./audit-synthesis.md), l'*Exposition financière* du Data Explorer et l'écran *Licences - Rapport financier* la lisent aussi (voir [Une seule exposition partout](#exposure)). |
+| **Relire** | Recalcule la position sur-le-champ, quelle que soit sa durée, et remplace pour tous celle qui était conservée — la carte *Exposition licences* de la [Synthèse d'audit](./audit-synthesis.md), l'*Exposition financière* de l'explorateur de données et l'écran *Licences - Rapport financier* la lisent aussi (voir [Une seule exposition partout](#exposure)). |
 
 Sous l'avertissement, cinq chiffres :
 
@@ -333,7 +333,7 @@ La base retenue suit. Si Object Usage Tracking a des données pour toutes les ap
 
 ### Une lecture à part \{#all-kept\}
 
-Une lecture de toutes les applications **n'est enregistrée comme le chiffre d'aucune d'elles** : **Relire** renouvelle la page, pas les lignes conservées pour l'[exposition](#exposure) — la carte *Exposition licences*, le Data Explorer et l'écran *Licences - Rapport financier* restent par application. Le [rapport d'audit des licences](./reports/audit-licences.md) mensuel reste lui aussi par application.
+Une lecture de toutes les applications **n'est enregistrée comme le chiffre d'aucune d'elles** : **Relire** renouvelle la page, pas les lignes conservées pour l'[exposition](#exposure) — la carte *Exposition licences*, l'explorateur de données et l'écran *Licences - Rapport financier* restent par application. Le [rapport d'audit des licences](./reports/audit-licences.md) mensuel reste lui aussi par application.
 
 ---
 
@@ -756,12 +756,12 @@ Quand l'autre onglet estime quelque chose, un bandeau clôt celui-ci avec son mo
 | Où | Ce qui est affiché |
 |---|---|
 | La carte *Exposition licences* de la [Synthèse d'audit](./audit-synthesis.md#figures) | Le total, avec le nombre de lignes au-delà de la souscription et les utilisateurs en trop. La liste *Ce qui demande une décision* en tire aussi sa ligne sur les licences. |
-| *Financial exposure* dans le [Data Explorer](./data-explorer.md#licenses) | Une ligne par écart, avec sa nature, au prix catalogue avec trois ans de support ; les montants gardent leur signe (négatif = au-delà de la souscription). |
+| *Exposition financière* dans l'[explorateur de données](./data-explorer.md#licenses) | Une ligne par écart, avec sa nature, au prix catalogue avec trois ans de support ; les montants gardent leur signe (négatif = au-delà de la souscription). |
 | L'écran *Licences - Rapport financier* | Les mêmes lignes avec leur **Nature** — le code et son libellé : *Postes manquants sur un module souscrit*, *Module utilisé, non souscrit*, *Utilisateurs nommés au-delà du contrat*, *Ligne comptée autrement, au-delà de la souscription*, *Option de la base utilisée, non souscrite*, *Produit (Data Integrator, Analytics Server)* —, leur **Ligne**, les prix unitaires, les totaux et **Calculé le**. |
 
 Elles affichent le **dernier calcul** : tant que la collecte n'a pas été exécutée avec son étape `KEEP_LICENSING_REVIEW`, ou que la revue n'a pas été relue une fois, elles restent vides (voir [Les réponses conservées pour les revues](./jobs.md#kept)). Un **Relire** lancé par un utilisateur dont les rôles limitent les données à une partie de l'application ne renouvelle que sa propre page : les lignes conservées sont celles d'une lecture sans restriction. Une lecture de **Toutes les applications** n'est jamais conservée comme les lignes de l'une d'elles.
 
-Les vues qui recensent les utilisateurs par composant — *Users per component* dans le Data Explorer, *Par composant de licence* dans la Synthèse d'audit — comptent les utilisateurs avec des droits et les utilisateurs actifs sans les comparer à la souscription : cette comparaison revient à cette page, avec les bundles, les composants inclus et la métrique de chaque ligne.
+Les vues qui recensent les utilisateurs par composant — *Utilisateurs par composant* dans l'explorateur de données, *Par composant de licence* dans la Synthèse d'audit — comptent les utilisateurs avec des droits et les utilisateurs actifs sans les comparer à la souscription : cette comparaison revient à cette page, avec les bundles, les composants inclus et la métrique de chaque ligne.
 
 ---
 

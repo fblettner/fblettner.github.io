@@ -217,7 +217,7 @@ Each time the running application version changes, the framework records it unde
 
 ## Release notes, in-app
 
-The **Liberty Next → Document → Release notes** page is the full changelog bundled with the build: the framework's notes and, when Liberty Apps is installed, the apps' — a switcher at the top picks one, with the version running. The versions are a panel on the left, each with its date and its number of entries; the picked version shows each entry as a card titled by the sentence it opens on. **Search every version…** finds an entry by its words across all the versions and says which version it belongs to. The text is **bilingual** — the French notes when the UI is in French, English otherwise.
+The **Liberty Next → Document → Release notes** page is the full changelog bundled with the build: the framework's notes and, when Liberty Apps is installed, the apps' — a switcher at the top picks one, with the version running; opened by **Release notes** on an application's page ([Overview](../studio.md#app-page)), it shows the apps' notes first. The versions are a panel on the left, each with its date and its number of entries; the picked version shows each entry as a card titled by the sentence it opens on. **Search every version…** finds an entry by its words across all the versions and says which version it belongs to. The text is **bilingual** — the French notes when the UI is in French, English otherwise.
 
 ---
 

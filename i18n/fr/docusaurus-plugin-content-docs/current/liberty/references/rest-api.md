@@ -76,6 +76,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 |---|---|---|
 | `GET` | `/api/screens`, `/api/screens/{app}`, `/api/screens/{app}/{screen_id}` | Définitions des écrans, traduites. |
 | `POST` | `/api/screens/{app}/{screen_id}/export` | Export Excel de la vue courante de l'écran. |
+| `GET` | `/api/screens/{app}/{screen_id}/rights` | Les droits de l'appelant dans l'application de l'écran, tels que sa fonction les donne (`{granted: [clé, …]}`, `null` quand ils n'ont pas pu être lus) ; `404` pour un écran qui n'en désigne pas. |
 | `GET` | `/api/dashboards`, `/api/dashboards/{dashboard_id}` | Les tableaux de bord et leurs widgets. |
 | `GET` | `/api/charts`, `/api/charts/{chart_id}` | Les graphiques enregistrés. |
 | `GET` | `/api/menus`, `/api/menus/{app}` | Les arborescences de menus, réduites à ce que l'appelant peut ouvrir. |
@@ -94,6 +95,8 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 | `POST` | `/api/reports/{scope}/{report_id}/run` | Exécute un rapport (PDF ou Markdown). Le refus propre au rapport — aucune application choisie, une valeur qu'il ne peut pas utiliser — est renvoyé en `422`, avec sa phrase dans `detail`. |
 | `GET` | `/api/notifications` (`?unread=1`), `/api/notifications/unread_count` | Les notifications de l'appelant. |
 | `POST` | `/api/notifications/read` | Marque des notifications comme lues (`{ids}`, ou toutes). |
+| `GET` | `/api/notifications/sources`, `/api/notifications/sources/{app}?limit=&before=` | Les applications dont la cloche liste les propres notifications, selon ce que l'appelant peut lire ; les notifications d'une application, lues au nom de l'appelant dans l'environnement désigné par `X-Liberty-Pool` — voir [Notifications](../nomaflow/notifications.md#sources). |
+| `POST` | `/api/notifications/sources/{app}/read` (`{id}`), `/api/notifications/sources/{app}/read_all` | Marque comme lue une notification d'une application, ou toutes. |
 | `POST` | `/api/notify/fire` | Déclenche une règle de notification de type action (utilisé par l'action d'écran `send_notification`). |
 | `GET` | `/api/license` | Mode de licence, client, offre, applications couvertes, expiration — voir [Ce que couvre une clé](../framework/build/secure/license-key.md#coverage). |
 
@@ -119,7 +122,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 |---|---|---|
 | Accès | `/admin/access/users`, `/admin/access/users/{username}` (+ `/password`), `/admin/access/roles`, `/admin/access/roles/{name}`, `/admin/access/menu-rules`, `/admin/access/role-templates`, `/admin/access/user-accounts` | Utilisateurs (création, modification, attributs, mot de passe), rôles (permissions, périmètre de données), ce que donne chaque entrée de menu en lecture et en modification, les rôles prédéfinis livrés par les applications, et les comptes qu'un utilisateur peut avoir sur les serveurs qu'appellent les applications — voir [Utilisateurs](../framework/build/secure/users.md#accounts). |
 | Configuration | `/admin/config/{section}/parsed` (`GET` / `PUT`) pour `connectors`, `dictionary`, `menus`, `screens`, `charts`, `dashboards`, `actions`, `notifications`, `theme`, `jobs`, `app`, `reports`, `explorer` ; `/admin/config/pools` | Lire et enregistrer un fichier de configuration en JSON ; un enregistrement est validé, puis appliqué. |
-| Outils de configuration | `/admin/config/connectors/{connector}/test-sql`, `/admin/config/api/test`, `/admin/config/rename`, `/admin/config/move`, `/admin/config/clone-app`, `/admin/config/delete-app`, `/admin/config/integrity`, `/admin/config/schema` | Tests, renommages et déplacements entre fichiers, contrôle d'intégrité, schémas JSON. |
+| Outils de configuration | `/admin/config/connectors/{connector}/test-sql`, `/admin/config/api/test`, `/admin/config/rename`, `/admin/config/move`, `/admin/config/clone-app`, `/admin/config/delete-app`, `/admin/config/integrity`, `/admin/config/schema` | Tests, renommages et déplacements entre fichiers, contrôle d'intégrité, schémas JSON — leurs libellés et leurs aides dans la langue de la requête (`X-Liberty-Lang`). |
 | Studio, services, tests | `/admin/studio/overview`, `/admin/studio/map`, `/admin/studio/services`, `/admin/studio/run` et `/admin/studio/expose` (`POST`) — la [Vue d'ensemble et le Studio](../framework/studio.md), les [Services](../framework/build/services.md). `/admin/tests` (`GET`), `/admin/tests/{suite}` (`GET` / `PUT` / `DELETE`), `/admin/tests/{suite}/run` et `/admin/tests/try` (`POST`), `/admin/test-results` — les [tests](../framework/build/tests.md), ouverts aux détenteurs de `tests:view` / `tests:run` / `tests:edit`. `/admin/config/api/generate` (`POST`) — [Créer à partir de…](../framework/build/api-endpoints.md#create-from) ; `/admin/config/pools/test` (`POST`) — **Tester la connexion** d'un pool. |
 | Historique | `/admin/config/versions…`, `/admin/config/screen-versions…`, `/admin/upgrades`, `/admin/upgrades/{id}/report`, `/admin/release-notes` | Versions de configuration, historique et rapports de mise à jour, notes de version. |
 | Rechargement | `POST /admin/reload` | Relit tous les fichiers de configuration. |
@@ -142,7 +145,7 @@ Voir [Se connecter](../framework/build/secure/sign-in.md).
 
 | Famille | Chemins | Description |
 |---|---|---|
-| Applications | `/admin/applications` (`GET`), `/admin/applications/new` (`POST`) | Les applications installées et celles qui peuvent être ajoutées, chacune avec ce qu'implique son retrait ou son ajout (`{installed, addable}`) ; la création de la base d'une nouvelle application — son pool, son connecteur SQL et son menu — suivie d'un rechargement (`409` quand l'identifiant est pris). |
+| Applications | `/admin/applications` (`GET`), `/admin/applications/{app}/catalog` (`GET`), `/admin/applications/{app}/catalog/pictures/{file}` (`GET`), `/admin/applications/new` (`POST`) | Les applications installées et celles qui peuvent être ajoutées, chacune avec son état (`installed`, `ready`, `unlicensed`), ce que dit son catalogue sur sa carte, ses chiffres et ce qu'implique son retrait ou son ajout (`{installed, addable}`) ; la page d'une application, dans la langue de la requête — voir [La page d'une application](../framework/studio.md#app-page) ; une image listée par son catalogue (png, jpg, webp) ; la création de la base d'une nouvelle application — son pool, son connecteur SQL et son menu — suivie d'un rechargement (`409` quand l'identifiant est pris). |
 | Environnements | `/admin/environments` (`GET`), `/admin/environments/{app}` (`GET` / `PUT`), `/admin/environments/{app}/{name}` (`DELETE`, `drop_pools`) | Pour chaque application qui décrit ses environnements : ce qui compose un environnement et ceux déjà mis en place ; l'ajout ou la modification de l'un d'eux — ses pools écrits et liés aux connecteurs de l'application, secrets chiffrés, un mot de passe ou une clé laissés vides conservés — ; le détachement de l'un d'eux (jamais le premier), ses pools supprimés sur demande. |
 
 ---

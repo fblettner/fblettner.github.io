@@ -168,7 +168,7 @@ The tab loads a sample of the query's rows and draws the chart as it is set:
 |---|---|
 | **Chart** | The type: bar, line, area or pie. |
 | **X axis** | The column along the X axis — the slice labels on a pie. |
-| **Series** | One block per Y column: the column, a colour swatch, **L** / **R** to put the series on the left or the right Y axis, and **✕** to remove it. **+** adds a series. A pie uses the first series only. |
+| **Series** | One block per Y column: the column, its colour — **Theme colour**, a list of the theme's colours by name (*Blue*, *Green*, *Red*, *Orange*, *Purple*, *Yellow*, *Grey*) that follow the light / dark theme, *Palette* by default, *Custom* once the swatch beside it picks a fixed colour —, **L** / **R** to put the series on the left or the right Y axis, and **✕** to remove it. **+** adds a series. A pie uses the first series only. |
 | **Pivot by** | Optional, not on a pie. A column whose distinct values become the series: one series per value (a process, a status), each the aggregate of the first Y column. A query returning *refresh date · process · lines* gives one bar per refresh, stacked by process, without pivoting in SQL. |
 | **Options** | How the chart is drawn, each box showing what the chart does now: **Stacked** (bar and area only), **Legend**, **Grid lines** (not on a pie) and **Sort the X axis**. |
 | **Aggregate** | How rows sharing the same X value are combined: **Sum**, **Average**, **Count** (counts rows, ignores the Y value), **Min**, **Max**, or **None (per row)** to keep each row — for a time series whose X is already unique. |
@@ -194,7 +194,7 @@ A dashboard's **Chart** widget shows a saved chart by its id, or holds its own c
 
 - **A click opens** on the widget makes each bar, point or slice a link to the rows behind it: a route of the application whose `{COLUMN}` placeholders are filled from the first row of the clicked X value, the dashboard's filters added — see [A click opens the rows behind](./dashboards.md#open).
 - A chart may read an endpoint of an API connector that answers rows; the columns that the connector's dictionary names take their label in the reader's language, so the legend reads as on a screen — see [A widget on an API endpoint](./dashboards.md#api-endpoint). **Deploy → Integrity** accepts such a chart, and reports one whose query or endpoint does not exist or answers no rows.
-- In the chart's definition saved in the file, a series colour may be a theme colour by name — `blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted` — as well as a CSS colour: the chart then takes the theme's shade, as the figure cards do.
+- A series coloured by a theme colour (`blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted` in the file) takes the theme's shade, light or dark, as the figure cards do; a fixed colour stays the same in both themes.
 
 ---
 

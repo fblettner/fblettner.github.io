@@ -15,7 +15,7 @@ Le dossier **Tâches**, en bas du menu de Nomasx-1, permet à l'équipe conformi
 | Entrée | Rôle |
 |---|---|
 | **Collecter la sécurité et la SoD** | Collecte les utilisateurs, rôles, affectations, menus et droits effectifs, puis calcule les conflits de séparation des tâches d'après la [matrice](./settings/sod/matrix.md) — tout ce qui figure sous **Sécurité**, **Applications** et dans le tableau de bord [Séparation des tâches](./sod-dashboard.md). |
-| **Collecter les licences** | Collecte les salariés, les transactions des utilisateurs et l'Object Usage Tracking — la base de **Licences** et du modèle *Licence compliance* de l'[explorateur de données](./data-explorer.md). |
+| **Collecter les licences** | Collecte les salariés, les transactions des utilisateurs et l'Object Usage Tracking — la base de **Licences** et du modèle *Conformité des licences* de l'[explorateur de données](./data-explorer.md). |
 | **Collecter l'utilisation des objets (OUT)** | Collecte l'Object Usage Tracking seul — qui a lancé quelle application ou quel état, et quand —, puis purge ce qui est trop ancien. Assez rapide pour être lancée chaque jour, afin qu'aucune utilisation ne soit perdue entre deux collectes des licences. |
 | **Rapport d'audit des licences** | Produit l'[audit des licences](./reports/audit-licences.md) en PDF et l'envoie aux auditeurs. |
 | **Rapport sécurité et SoD** | Produit l'[évaluation Sécurité & SoD](./reports/security-sox.md) en PDF et l'envoie aux auditeurs. |
@@ -48,7 +48,7 @@ Les deux entrées se terminent par trois étapes qui préparent les pages longue
 |---|---|
 | `KEEP_SOD_REVIEW` | La [revue de la séparation des tâches](./sod-review.md). |
 | `KEEP_WHAT_TO_FIX` | [À corriger](./security-analysis.md). |
-| `KEEP_LICENSING_REVIEW` | La [revue des licences](./licensing-review.md), en anglais et en français — et avec elle l'exposition licences que lisent la [Synthèse d'audit](./audit-synthesis.md), le [Data Explorer](./data-explorer.md) et l'écran *Licences - Rapport financier*. |
+| `KEEP_LICENSING_REVIEW` | La [revue des licences](./licensing-review.md), en anglais et en français — et avec elle l'exposition licences que lisent la [Synthèse d'audit](./audit-synthesis.md), l'[explorateur de données](./data-explorer.md) et l'écran *Licences - Rapport financier*. |
 
 L'échec de l'une de ces trois étapes ne met jamais la collecte en échec : la page calcule alors sa réponse à l'ouverture, ou sur **Relire**.
 

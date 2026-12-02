@@ -199,7 +199,7 @@ This is the form-based mapping editor — the visual replacement for hand-writte
 | **Load connector sample** | When the active document has `source = Connector`, this button calls the configured SQL query or REST endpoint once and feeds the response into the same path picker. The XPath dropdowns then autocomplete against actual data — same UX as a real XML spool, no file needed. The button is hidden for `XML` and `UBL` templates. |
 | **AI Auto-Map** ✦ | Opens the *AI Auto-Map* modal. Provide a sample XML (and optionally a rendered PDF) — the AI returns a JSON mapping of `TAG_*` variables to XML paths, scoped correctly. See [AI Auto-Map](#ai-auto-map) below. |
 | **Save Mappings** | Writes the current values of all `TAG_*` variables back into the XSLT file. Only the values change: a stylesheet aligned by hand keeps its spacing, and a save with no change leaves the file as it was. The dot indicator (`●`) appears when mappings have changed but are not saved. |
-| **Check mapping** | Lists the required fields of the rule set with no source and no default, then transforms the loaded sample with the mapping as edited and validates it — see [Rule sets](#rule-sets) below. |
+| **Check mapping** | Lists the required fields of the rule set with no source and no default, then transforms the loaded sample with the mapping as edited and validates it, as a run of the document would — see [Rule sets](#rule-sets) below. |
 
 #### Rule sets \{#rule-sets\}
 
@@ -212,10 +212,15 @@ The top of the tab reads a [rule set](./rule-sets.md) — *EN 16931 basic*, *EN 
 | **Show tags outside the set** | Shows the tags the set does not know, hidden by default — the French extension tags appear only under the extended set. |
 | **Required mapped** | Per group, the required fields with a source, a constant or a UBL default. |
 | **Check mapping** | Missing required fields first, then the loaded sample transformed with the mapping as edited and validated with the packs of the set and the document's custom packs; findings grouped by field, tags concerned highlighted. Nothing is written to the database and nothing is sent. |
+| *A list of documents*, next to **Check mapping** | Shown when the stylesheet maps several documents: the document whose processing the check reproduces (its tooltip says so). Remembered in the browser for the file. |
+
+The check reproduces the document's own processing: when the document has a pre-processing stylesheet, it is applied to the sample first — the result says *Pre-transform applied first:* and names it —, then the mapping, then the document's own validation rules. A sample taken straight from a PDF therefore gives the findings a run would give, no more. Through the API: `usePreTransformOf` on `POST /api/xsl/check`.
 
 #### Sections
 
 The form is organised by UBL document area. Each section appears only when at least one of its `TAG_*` variables is present in the loaded XSLT — sections are not shown if the underlying template has no slot for them.
+
+##### Header and references \{#sections-header\}
 
 | Section | UBL area | Notable variables |
 |---|---|---|
@@ -226,6 +231,11 @@ The form is organised by UBL document area. Each section appears only when at le
 | **Preceding Invoices — repeating** *(BG-3, 0..n)* | BT-25, BT-26 | Iterates a repeating source group and emits one `cac:BillingReference` per prior invoice (each with an optional issue date), alongside the single BT-25/BT-26 reference already handled in *Billing References*. |
 | **Supporting Documents** *(BG-24 · BT-122 / BT-123 / BT-125)* | `cac:AdditionalDocumentReference` | Supporting-document references — a reference (BT-122) with an optional description (BT-123), and optionally an embedded file (BT-125) carried as base64 in the source spool. Up to four per invoice. See [Supporting documents](#supporting-documents) below. |
 | **Invoiced Object Identifiers** *(BT-18)* | `cac:AdditionalDocumentReference` *(DocumentTypeCode 130)* | Up to four identifiers of the object the invoice relates to (subscription, meter, asset…), each with a scheme from the *document-reference-codes* list. See [Invoiced object identifiers](#invoiced-object-identifiers) below. |
+
+##### Parties, delivery and payment \{#sections-parties\}
+
+| Section | UBL area | Notable variables |
+|---|---|---|
 | **Seller / Supplier** | BT-27 to BT-43 | Seller party identification, address, contact — plus, in the *Seller Identifiers* panel, up to four extra identifiers with a scheme (BT-29), each a source field + a code from the *Scheme IDs* list. The variable *Seller additional legal information (full text)* (`TAG_SUPPLIER_LEGAL_FORM`, BT-33) gives the document its own legal information, ahead of the company's text set in [Supplier Companies](./ubl-defaults/suppliers-companies.md#legal-information). |
 | **Buyer / Customer** | BT-44 to BT-58, BT-163 | Buyer party identification, address, contact — plus, in the *Buyer Identifiers* panel, up to four extra identifiers with a scheme (BT-46), each a source field + a code from the *Scheme IDs* list. |
 | **Buyer agent** *(EXT-FR-FE-BG-01)* | EXT-FR-FE-03 to EXT-FR-FE-25 | Party acting for the buyer: trading and legal name (an empty legal name takes the trading name), SIREN, VAT number, electronic address (scheme `0225` by default, as for the seller and buyer), role code, full address and contact; up to four more identifiers with their scheme in *Agent identifiers (0..n)*. The block is written as soon as a name, SIREN, VAT number, electronic address or identifier resolves. |
@@ -233,16 +243,33 @@ The form is organised by UBL document area. Each section appears only when at le
 | **Payment** | BT-20, BT-81 to BT-91 | Means, IBAN, BIC, mandate, terms. |
 | **Payer / Direct-debit mandate** *(EXT-FR-FE-BG-02)* | BT-89, BT-91 | SEPA direct-debit payer — the debtor party plus the mandate reference (BT-89) and debited account IBAN (BT-91). See [Payer / direct-debit mandate](#payer-mandate) below. |
 | **VAT** | BT-110, BT-116 to BT-121 | VAT breakdown rows — see [scoping](#scoping) below. |
+
+##### Invoice lines \{#sections-lines\}
+
+| Section | UBL area | Notable variables |
+|---|---|---|
 | **Invoice Lines** | BT-126 to BT-161 | Line item details, including the per-line country of origin (BT-159), commodity classification (BT-158, a repeatable group of up to four codes), classification scheme version (BT-158-2), the **standard item identifier** (BT-157, `cac:Item/cac:StandardItemIdentification/cbc:ID`) — a registered code such as a GTIN, its value from a source field and its scheme picked from the ISO 6523 list (e.g. `0160` for GTIN), and the **gross price** (`TAG_LINE_GROSS_PRICE` → BT-148) with the **price base quantity** (`TAG_LINE_PRICE_BASE_QTY` → BT-149). A spool carrying gross + discount maps both and the net price is derived as gross − discount; a spool carrying net + discount emits its gross as net + discount; a spool carrying net + gross but no discount amount — the usual JDE spool — gets the price discount (BT-147) derived as gross − net, with the gross as base (no discount when the gross is not above the net). Line fields are grouped by theme (identification, quantities, prices, VAT, references, classification) — see [scoping](#scoping) below. Line numbers (BT-126) run on continuously across delivery groups, so they stay unique within the invoice. The line's **despatch advice** (EXT-FR-FE-BG-07, `cac:DespatchLineReference`) takes `TAG_LINE_DESPATCH_REF` (EXT-FR-FE-140), `TAG_LINE_DESPATCH_DATE` (EXT-FR-FE-201) and `TAG_LINE_DESPATCH_LINE_ID` — the despatch line number, the invoice line number when empty. |
 | **Item Properties** *(BG-32)* | BG-32 | Repeating product attributes attached to a line. |
+
+##### Allowances and charges \{#sections-allowances-charges\}
+
+| Section | UBL area | Notable variables |
+|---|---|---|
 | **Document Allowances/Charges** *(BG-20 / BG-21)* | BT-92 to BT-98, BT-99 to BT-105 | Document-level discounts and charges. *Repeating AC element within invoice* gives the repeated source element (empty or `.`: one allowance or charge read from the invoice itself); then the *Charge indicator* (`true` / `1` / `Y` = charge, not mapped = allowance), *reason code* and *reason text*, *amount* (absolute value), *base amount*, *percentage*, *VAT rate* and *VAT category* (empty: those of the document). With a percentage between 0 and 100, a missing amount is derived from the base, or a missing base from the amount; a zero amount writes nothing. Codes and texts follow the [Allowances / Charges](./ubl-defaults/allowances-charges.md) defaults. The totals follow: allowance total (BT-107), charge total (BT-108) and sum of lines (BT-106 = BT-109 + allowances − charges). |
 | **Line Allowances/Charges** *(BG-27 / BG-28)* | BG-27 / BG-28 | Per-line discount or charge. Point the *Item AC* TAG at `.` (or leave it empty) when the allowance fields sit directly on the invoice line with no wrapper element — the framework then iterates the line itself. When the source carries only the percentage, the amount and base are derived from the line net amount; percentage + base derives the amount, percentage + amount derives the base. Each field appears only when the stylesheet declares its variable, so an older stylesheet may show fewer of them. |
+
+##### References and notes \{#sections-references-notes\}
+
+| Section | UBL area | Notable variables |
+|---|---|---|
 | **Line Document References** *(BT-128, BT-132)* | BT-128, BT-132, EXT-FR-FE-135, EXT-FR-FE-144 | Per-line document references — supporting documents (BT-128, UNTDID 1153 scheme) and three order references in the same `cac:OrderLineReference` group (EXT-FR-FE-BG-09, placed between InvoicePeriod and DocumentReference per the UBL 2.1 sequence): `TAG_LINE_ORDER_REF` → *Customer Order Reference*, the buyer's order number (EXT-FR-FE-135, `cac:OrderReference/cbc:ID`) that the PDF groups lines on; `TAG_LINE_SALES_ORDER_REF` → *Sales order*, the seller's order number (EXT-FR-FE-144, `cbc:SalesOrderID`); `TAG_LINE_ORDER_LINE_REF` → *Order line reference*, the line number inside the buyer's order (BT-132, `cbc:LineID`). When only the seller's order number is mapped, the mandatory order ID falls back to the header purchase order (BT-13). |
 | **Line Preceding Invoice** *(EXT-FR-FE-136)* | Line-level `cac:BillingReference` | Reference to a prior invoice at the line level — useful for line-level credits. Emits `cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID` (with an optional issue date) inside the line, at the correct schema position. |
 | **Line Delivery** *(EXT-FR-FE-BG-10)* | French extension | Per-line delivery group. |
 | **Line Notes** *(BT-127)* | BT-127 | Free-text notes attached to a line. |
 | **Invoice Notes** *(BT-22)* | BT-22 | Document-level free-text notes. |
 | **Loop Notes** | BT-22 | Repeating note groups at document level. |
+
+##### Field display and coverage \{#sections-field-display\}
 
 Each variable field shows the human-readable description of the BT, the BT code as a coloured badge, the current value (an XML path or expression), and a `↓` picker that opens the [XML Browser drawer](#xml-browser-drawer) on the right.
 

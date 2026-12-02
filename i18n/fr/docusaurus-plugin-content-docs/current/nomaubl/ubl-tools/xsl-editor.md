@@ -199,7 +199,7 @@ Le formulaire de mapping — l'alternative visuelle à la rédaction XSLT manuel
 | **Charger un échantillon connecteur** | Quand le document actif est en `source = Connecteur`, ce bouton appelle une fois la requête SQL ou l'endpoint REST configuré, puis injecte la réponse dans le même sélecteur de chemins. Les listes déroulantes XPath autocomplètent alors sur des données réelles — même expérience qu'avec un vrai spool XML, sans aucun fichier. Le bouton est masqué pour les modèles `XML` et `UBL`. |
 | **AI Auto-Map** ✦ | Ouvre la modale *AI Auto-Map*. À partir d'un échantillon XML (et d'un PDF optionnel), l'IA renvoie un mapping JSON des variables `TAG_*` vers les chemins XML, correctement scopés. Voir [AI Auto-Map](#ai-auto-map) ci-dessous. |
 | **Save Mappings** | Réécrit dans le fichier XSLT les valeurs courantes de toutes les variables `TAG_*`. Seules les valeurs changent : une feuille de style alignée à la main garde sa mise en forme, et un enregistrement sans modification laisse le fichier tel quel. Le point indicateur (`●`) apparaît quand le mapping a changé sans avoir été enregistré. |
-| **Vérifier le mapping** | Liste les champs obligatoires du jeu de règles sans source ni valeur par défaut, puis transforme l'échantillon chargé avec le mapping en cours et le valide — voir [Jeux de règles](#rule-sets) ci-dessous. |
+| **Vérifier le mapping** | Liste les champs obligatoires du jeu de règles sans source ni valeur par défaut, puis transforme l'échantillon chargé avec le mapping en cours et le valide, comme le ferait un traitement du document — voir [Jeux de règles](#rule-sets) ci-dessous. |
 
 #### Jeux de règles \{#rule-sets\}
 
@@ -212,10 +212,15 @@ Le haut de l'onglet s'appuie sur un [jeu de règles](./rule-sets.md) — *EN 169
 | **Afficher les balises hors du jeu** | Affiche les balises que le jeu ne connaît pas, masquées par défaut — les balises de l'extension française n'apparaissent que sous le jeu étendu. |
 | **Obligatoires renseignées** | Pour chaque groupe, les champs obligatoires dotés d'une source, d'une constante ou d'une valeur UBL par défaut. |
 | **Vérifier le mapping** | D'abord les champs obligatoires manquants, puis l'échantillon chargé transformé avec le mapping en cours et validé avec les contrôles du jeu et les contrôles spécifiques du document ; anomalies regroupées par champ, balises concernées mises en évidence. Rien n'est écrit en base et rien n'est envoyé. |
+| *Une liste de documents*, à côté de **Vérifier le mapping** | Affichée quand la feuille de style sert à plusieurs documents : le document dont la vérification reproduit le traitement (son infobulle le précise). Mémorisée dans le navigateur pour le fichier. |
+
+La vérification reproduit le traitement propre au document : quand il a une feuille de pré-traitement, elle s'applique d'abord à l'échantillon — le résultat l'indique par *Pré-traitement appliqué d'abord :* suivi de son nom —, puis le mapping, puis les règles de validation propres au document. Un échantillon tiré directement d'un PDF donne ainsi les mêmes anomalies qu'un traitement, sans plus. Par l'API : `usePreTransformOf` sur `POST /api/xsl/check`.
 
 #### Sections
 
 Le formulaire est organisé par zone du document UBL. Chaque section n'apparaît que si au moins une de ses variables `TAG_*` est présente dans le XSLT chargé — les sections absentes du template sous-jacent ne sont pas affichées.
+
+##### En-tête et références \{#sections-header\}
 
 | Section | Zone UBL | Variables principales |
 |---|---|---|
@@ -226,6 +231,11 @@ Le formulaire est organisé par zone du document UBL. Chaque section n'apparaît
 | **Preceding Invoices — répété** *(BG-3, 0..n)* | BT-25, BT-26 | Parcourt un groupe source répétitif et génère un `cac:BillingReference` par facture antérieure (avec une date d'émission facultative), en complément de la référence unique BT-25/BT-26 déjà gérée dans *Billing References*. |
 | **Supporting Documents** *(BG-24 · BT-122 / BT-123 / BT-125)* | `cac:AdditionalDocumentReference` | Références de documents justificatifs — une référence (BT-122) avec une description facultative (BT-123), et éventuellement un fichier intégré (BT-125) encodé en base64 dans le spool source. Jusqu'à quatre par facture. Voir [Documents justificatifs](#supporting-documents) plus bas. |
 | **Invoiced Object Identifiers** *(BT-18)* | `cac:AdditionalDocumentReference` *(DocumentTypeCode 130)* | Jusqu'à quatre identifiants de l'objet auquel se rapporte la facture (abonnement, compteur, actif…), chacun avec un schéma issu de la liste *document-reference-codes*. Voir [Identifiants d'objet facturé](#invoiced-object-identifiers) plus bas. |
+
+##### Parties, livraison et paiement \{#sections-parties\}
+
+| Section | Zone UBL | Variables principales |
+|---|---|---|
 | **Seller / Supplier** | BT-27 à BT-43 | Identification, adresse et contact du vendeur — plus, dans le panneau *Seller Identifiers*, jusqu'à quatre identifiants supplémentaires avec un schéma (BT-29), chacun un champ source + un code de la liste *Scheme IDs*. La variable *Seller additional legal information (full text)* (`TAG_SUPPLIER_LEGAL_FORM`, BT-33) donne au document ses propres mentions légales, prioritaires sur le texte de la société saisi dans [Sociétés fournisseur](./ubl-defaults/suppliers-companies.md#legal-information). |
 | **Buyer / Customer** | BT-44 à BT-58, BT-163 | Identification, adresse et contact de l'acheteur — plus, dans le panneau *Buyer Identifiers*, jusqu'à quatre identifiants supplémentaires avec un schéma (BT-46), chacun un champ source + un code de la liste *Scheme IDs*. |
 | **Buyer agent** *(EXT-FR-FE-BG-01)* | EXT-FR-FE-03 à EXT-FR-FE-25 | Tiers qui agit pour le compte de l'acheteur : nom commercial et raison sociale (une raison sociale vide reprend le nom commercial), SIREN, numéro de TVA, adresse électronique (schéma `0225` par défaut, comme pour le vendeur et l'acheteur), code de rôle, adresse complète et contact ; jusqu'à quatre identifiants supplémentaires avec leur schéma dans *Agent identifiers (0..n)*. Le bloc est écrit dès qu'un nom, un SIREN, un numéro de TVA, une adresse électronique ou un identifiant est renseigné. |
@@ -233,16 +243,33 @@ Le formulaire est organisé par zone du document UBL. Chaque section n'apparaît
 | **Payment** | BT-20, BT-81 à BT-91 | Moyen, IBAN, BIC, mandat, conditions. |
 | **Payer / Direct-debit mandate** *(EXT-FR-FE-BG-02)* | BT-89, BT-91 | Payeur en prélèvement SEPA — la partie débitrice, la référence de mandat (BT-89) et le compte débité (IBAN, BT-91). Voir [Payeur / mandat de prélèvement](#payer-mandate) ci-dessous. |
 | **VAT** | BT-110, BT-116 à BT-121 | Détail TVA — voir [scoping](#scoping) ci-dessous. |
+
+##### Lignes de facture \{#sections-lines\}
+
+| Section | Zone UBL | Variables principales |
+|---|---|---|
 | **Invoice Lines** | BT-126 à BT-161 | Lignes de facture, avec le pays d'origine (BT-159), le code de classification (BT-158, groupe répétable jusqu'à quatre codes), la version de schéma (BT-158-2), l'**identifiant article normalisé** (BT-157, `cac:Item/cac:StandardItemIdentification/cbc:ID`) — un code enregistré comme un GTIN, sa valeur depuis un champ source et son schéma choisi dans la liste ISO 6523 (par ex. `0160` pour un GTIN), et le **prix brut** (`TAG_LINE_GROSS_PRICE` → BT-148) avec la **quantité de base** (`TAG_LINE_PRICE_BASE_QTY` → BT-149). Un spool portant brut + remise mappe les deux et le prix net est déduit (brut − remise) ; un spool portant net + remise émet son brut égal à net + remise ; un spool portant net + brut sans montant de remise — le cas courant d'un spool JDE — reçoit une remise sur prix (BT-147) déduite comme brut − net, le brut servant de base (aucune remise quand le brut n'excède pas le net). Les champs de ligne sont regroupés par thème (identification, quantités, prix, TVA, références, classification) — voir [scoping](#scoping) ci-dessous. Les numéros de ligne (BT-126) se suivent d'un groupe de livraison à l'autre et restent donc uniques dans la facture. L'**avis d'expédition** de la ligne (EXT-FR-FE-BG-07, `cac:DespatchLineReference`) se mappe avec `TAG_LINE_DESPATCH_REF` (EXT-FR-FE-140), `TAG_LINE_DESPATCH_DATE` (EXT-FR-FE-201) et `TAG_LINE_DESPATCH_LINE_ID` — le numéro de ligne de l'avis, à défaut le numéro de ligne de la facture. |
 | **Item Properties** *(BG-32)* | BG-32 | Attributs produit attachés à une ligne. |
+
+##### Remises et frais \{#sections-allowances-charges\}
+
+| Section | Zone UBL | Variables principales |
+|---|---|---|
 | **Document Allowances/Charges** *(BG-20 / BG-21)* | BT-92 à BT-98, BT-99 à BT-105 | Remises et frais au niveau du document. *Repeating AC element within invoice* désigne l'élément source répété (vide ou `.` : une seule remise ou un seul frais lu sur la facture elle-même) ; viennent ensuite l'*indicateur de frais* (`true` / `1` / `Y` = frais, non mappé = remise), le *code motif* et le *motif*, le *montant* (valeur absolue), le *montant de base*, le *pourcentage*, le *taux de TVA* et la *catégorie de TVA* (vides : ceux du document). Avec un pourcentage compris entre 0 et 100, un montant absent est calculé à partir de la base, ou une base absente à partir du montant ; un montant nul n'écrit rien. Codes et motifs suivent les valeurs par défaut [Remises / charges](./ubl-defaults/allowances-charges.md). Les totaux suivent : total des remises (BT-107), total des frais (BT-108) et somme des lignes (BT-106 = BT-109 + remises − frais). |
 | **Line Allowances/Charges** *(BG-27 / BG-28)* | BG-27 / BG-28 | Remise ou charge par ligne. Pointer le TAG *Item AC* sur `.` (ou le laisser vide) quand les champs de remise se trouvent directement sur la ligne, sans élément parent — le moteur itère alors la ligne elle-même. Quand la source ne porte que le pourcentage, le montant et la base sont déduits du net de la ligne ; pourcentage + base déduit le montant, pourcentage + montant déduit la base. Chaque champ n'apparaît que si la feuille de style déclare sa variable : une feuille de style ancienne peut donc en afficher moins. |
+
+##### Références et notes \{#sections-references-notes\}
+
+| Section | Zone UBL | Variables principales |
+|---|---|---|
 | **Line Document References** *(BT-128, BT-132)* | BT-128, BT-132, EXT-FR-FE-135, EXT-FR-FE-144 | Références de document par ligne — pièces justificatives (BT-128, schéma UNTDID 1153) et trois références de commande dans le même groupe `cac:OrderLineReference` (EXT-FR-FE-BG-09, placé entre InvoicePeriod et DocumentReference selon la séquence UBL 2.1) : `TAG_LINE_ORDER_REF` → *Customer Order Reference*, numéro de commande de l'acheteur (EXT-FR-FE-135, `cac:OrderReference/cbc:ID`), qui sert au regroupement des lignes sur le PDF ; `TAG_LINE_SALES_ORDER_REF` → *Sales order*, numéro de commande du vendeur (EXT-FR-FE-144, `cbc:SalesOrderID`) ; `TAG_LINE_ORDER_LINE_REF` → *Order line reference*, numéro de la ligne dans la commande de l'acheteur (BT-132, `cbc:LineID`). Si seul le numéro de commande du vendeur est mappé, l'identifiant de commande obligatoire reprend la commande d'achat de l'en-tête (BT-13). |
 | **Line Preceding Invoice** *(EXT-FR-FE-136)* | `cac:BillingReference` par ligne | Référence à une facture antérieure au niveau ligne — utile pour un avoir en ligne. Écrit `cac:BillingReference / cac:InvoiceDocumentReference / cbc:ID` (avec une date d'émission facultative) à l'intérieur de la ligne, à la bonne position dans le schéma. |
 | **Line Delivery** *(EXT-FR-FE-BG-10)* | Extension française | Groupe livraison par ligne. |
 | **Line Notes** *(BT-127)* | BT-127 | Notes libres attachées à une ligne. |
 | **Invoice Notes** *(BT-22)* | BT-22 | Notes libres au niveau document. |
 | **Loop Notes** | BT-22 | Groupes de notes répétés au niveau document. |
+
+##### Affichage et couverture des champs \{#sections-field-display\}
 
 Chaque champ affiche le libellé du BT, son code BT en badge coloré, la valeur courante (chemin XML ou expression) et un sélecteur `↓` qui ouvre le [navigateur XML](#navigateur-xml) sur la droite.
 

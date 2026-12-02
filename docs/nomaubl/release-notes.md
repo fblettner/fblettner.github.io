@@ -17,17 +17,18 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
 <div style={{padding: '14px 18px', margin: '24px 0', borderRadius: '12px', border: '1px solid rgba(148,163,184,0.25)', background: 'rgba(148,163,184,0.04)'}}>
   <div style={{display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center'}}>
     <span style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 700, opacity: 0.65, marginRight: '6px'}}>Versions</span>
-    <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
+    <a href="#v2026-12-02-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.02.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-02</span></a>
+    <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
     <a href="#v2026-11-30-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.30.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-30</span></a>
     <a href="#v2026-11-27-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.27.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-27</span></a>
     <a href="#v2026-11-26-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.26.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-26</span></a>
     <a href="#v2026-11-25-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.25.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-25</span></a>
-    <a href="#v2026-11-23-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.23.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-23</span></a>
   </div>
   <details style={{marginTop: '12px'}}>
-    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>All versions (141)</summary>
+    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>All versions (142)</summary>
     <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '10px'}}>
       <span style={{fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, opacity: 0.55, minWidth: '64px'}}>2026-11</span>
+      <a href="#v2026-11-23-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.23.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-23</span></a>
       <a href="#v2026-11-21-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.21.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-21</span></a>
       <a href="#v2026-11-20-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.20.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-20</span></a>
       <a href="#v2026-11-19-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.19.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-19</span></a>
@@ -191,6 +192,20 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
 
 ---
 
+## 2026.12.02.1 — 2026-12-02 \{#v2026-12-02-1\}
+
+### Fixes
+
+- **User accounts through the API.** Updating a user keeps the fields the call does not send (a missing role no longer becomes viewer, a missing name or e-mail is no longer blanked), and `active: false` sent as a JSON boolean now disables the account. A role created with page or action identifiers that do not exist is refused with the list of unknown ones. No password-reset link is sent any more to an account that signs in through single sign-on only. A user without a right is refused before the invoice is looked up, so the answer no longer tells whether the invoice exists.
+- **"Send all waiting" sends only the invoices held for review.** The IT dashboard button resent every invoice created or validated but not yet sent, not only those held for review; it now sends only the held ones. A selection filter given in an unreadable form is refused instead of widening the selection.
+
+### Improvements
+
+- **API: acting for a signed-in user, with that user's rights.** An application account allowed to act for users (Liberty) can name the user on any call; NomaUBL then applies that user's companies, filters and actions, and logs the change with both names. `GET /api/auth/me` returns a user's effective rights; a refused action names the missing right. Saving an invoice now checks the edit right (an existing invoice) or the create right (a new one), and downloading the converted file the download right. Accounts whose role has no action list (admin) are unchanged; roles limited to a list of actions must include those they use; a read-only account can no longer save an invoice.
+- **Mapping check reproduces the document's processing.** The XSL editor's check applies the document's pre-processing stylesheet to the sample before the mapping, and its own validation rules, as a run does; when a stylesheet maps several documents, a selector next to "Check mapping" picks which one. A sample taken straight from a PDF no longer reports errors that processing never produces. Through the API: `usePreTransformOf` on `POST /api/xsl/check`.
+
+---
+
 ## 2026.12.01.1 — 2026-12-01 \{#v2026-12-01-1\}
 
 ### Security
@@ -219,6 +234,7 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
 - **Invoice window, summary tab.** Document allowances and charges show their base and percentage when the invoice gives them.
 - **Scheduled jobs: each run's log.** The run history shows each run's number; clicking a row opens the lines that run wrote.
 - **Several servers and proxies.** `nomaubl.sh fetch-import` and `fetch-status` accept `--every-server`; behind a proxy or the hub, the IT dashboard shows the caller's address instead of the proxy's.
+- **Windows launcher (`nomaubl.cmd`), now shipped.** Offers the same commands as `nomaubl.sh` (hub, watched folders, received and waiting invoices, reports, purge…), runs the shipped jar, reads its site settings from `nomaubl.conf.cmd` and passes arguments correctly to the processing commands.
 - **Roles: each page says what it gives.** The page list of the roles editor shows a one-line description of every page, in English and French, also served to other clients.
 - **UBL defaults: rule operators and date formats follow the interface language** (they were French only).
 - **Editors served to other clients.** The UBL defaults module now carries the page's lists, starting values and pre-save checks; the document editor module carries a document's value and processing rules.

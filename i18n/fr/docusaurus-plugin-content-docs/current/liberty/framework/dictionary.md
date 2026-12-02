@@ -113,9 +113,8 @@ Il se modifie dans **Liberty Next → Données → Dictionnaire**, qui regroupe 
   <rect x="577" y="222" width="45" height="24" rx="5" fill="rgba(74,158,255,0.15)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="599.5" y="238" fill="#4a9eff" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Rule</text>
   <text x="662.0" y="238" fill="#cbd5e1" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Advanced</text>
-  <text x="737.0" y="238" fill="#cbd5e1" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Translations</text>
   <line x1="512" y1="252" x2="1070" y2="252" stroke="#1f2937" strokeWidth="1"/>
-  <text x="512" y="270" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">KIND OF FIELD</text>
+  <text x="512" y="270" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE DE CHAMP</text>
   <rect x="512" y="276" width="558" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="521" y="290.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">LOOKUP</text>
   <text x="566" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">A list read from a table</text>
@@ -125,13 +124,13 @@ Il se modifie dans **Liberty Next → Données → Dictionnaire**, qui regroupe 
   <rect x="512" y="336" width="558" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="521" y="350.5" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">CUSTOMER_STATUSES</text>
   <text x="1056.0" y="350.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">⌄</text>
-  <text x="512" y="378" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DEFAULT VALUE</text>
+  <text x="512" y="378" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALEUR PAR DÉFAUT</text>
   <rect x="512" y="384" width="273" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="521" y="398.5" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">A</text>
-  <text x="797.0" y="378" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SENSITIVE DATA</text>
+  <text x="797.0" y="378" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DONNÉE SENSIBLE</text>
   <rect x="797" y="389" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
   <text x="814" y="398" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">désactivé</text>
-  <text x="512" y="436" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIST PARAMETERS</text>
+  <text x="512" y="436" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PARAMÈTRES DE LA LISTE</text>
   <rect x="512" y="442" width="558" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="521" y="456.5" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">TYPE = CUSTOMER</text>
   <rect x="20" y="66" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -163,7 +162,7 @@ Il se modifie dans **Liberty Next → Données → Dictionnaire**, qui regroupe 
   <text x="1130" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nature du champ, sa liste, défaut…</text>
   <line x1="1120" y1="267.0" x2="622" y2="234" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dic-arrow)"/>
   <rect x="1120" y="430" width="190" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="445" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">List parameters</text>
+  <text x="1130" y="445" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Paramètres de la liste</text>
   <text x="1130" y="458" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">valeurs des :params de la liste</text>
   <line x1="1120" y1="447.0" x2="1070" y2="453" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dic-arrow)"/>
 </svg>
@@ -201,21 +200,20 @@ La liste de gauche affiche la clé de chaque entrée, son libellé en dessous, e
 
 | Onglet | Champ | Effet |
 |---|---|---|
-| General | **Label** | Le libellé par défaut, utilisé quand aucune traduction ne correspond à la langue de l'utilisateur. |
+| General | **Libellé** | Le libellé par défaut, utilisé quand aucune traduction ne correspond à la langue de l'utilisateur. |
 | General | **Format** | La façon d'afficher et de saisir la valeur — voir [Formats](#formats). |
-| General | **Decimals** | Pour `jdenumber`, le nombre de décimales implicites de l'entier stocké ; pour les autres formats numériques, le nombre de décimales affichées (0 à 9). |
-| Rule | **Kind of field** | La nature du champ, dite en mots simples — voir [Natures de champ](#rules). |
+| General | **Décimales** | Pour `jdenumber`, le nombre de décimales implicites de l'entier stocké ; pour les autres formats numériques, le nombre de décimales affichées (0 à 9). |
+| Rule | **Type de champ** | La nature du champ, dite en mots simples — voir [Natures de champ](#rules). |
 | Rule | le champ propre à la nature | Présent seulement pour une nature qui en a besoin, sous le nom de ce qu'il représente pour elle : **Value that means yes**, **List of values**, **List from a table**, **Numbering rule**, **Only the databases of**. La liste proposée suit la nature choisie. |
-| Rule | **Value for no** | Pour *A yes / no box* uniquement : la valeur écrite quand la case est décochée. Vide, elle se déduit de la valeur qui signifie oui (`Y` → `N`, `1` → `0`, `true` → `false`) ; pour toute autre valeur, NULL est écrit. |
-| Rule | **Default value** | La valeur initiale d'une nouvelle ligne. |
-| Rule | **Sensitive data** | Signale une donnée sensible — voir [Données sensibles](#sensitive). |
-| Rule | **List parameters** | Pour *A list read from a table* uniquement : des valeurs fixes pour les `:params` de la requête de la liste (par exemple `TYPE = CUSTOMER`). Les clés proposées sont les paramètres déclarés par la liste. |
-| Advanced | **Align when saving** | Pour les colonnes caractères de longueur fixe : cadrage à droite, complété par des espaces ou par des zéros. Appliqué aux valeurs écrites et aux clés de la clause WHERE. Vide = cadrage à gauche. |
-| Advanced | **Stored width** | La longueur de stockage de la donnée, utilisée avec **Align when saving** quand la colonne physique est plus large. |
-| Advanced | **Keep on upgrade** | Marque l'entrée comme personnalisation locale : un package de mise à jour ne l'écrase pas. |
-| General | **Help** | Une ligne courte affichée sous le champ dans une fiche : ce qu'il faut saisir, ce que la valeur change. Elle tient sur une ligne, tronquée ; le texte entier apparaît au survol et se déplie d'un clic. L'aide propre à une colonne d'écran (**Help**) l'emporte sur celle de l'élément. |
-| Translations | une ligne par langue | Le libellé dans cette langue. |
-| Translations | **Help translations** | La ligne d'aide dans les autres langues. |
+| Rule | **Valeur pour non** | Pour *A yes / no box* uniquement : la valeur écrite quand la case est décochée. Vide, elle se déduit de la valeur qui signifie oui (`Y` → `N`, `1` → `0`, `true` → `false`) ; pour toute autre valeur, NULL est écrit. |
+| Rule | **Valeur par défaut** | La valeur initiale d'une nouvelle ligne. |
+| Rule | **Donnée sensible** | Signale une donnée sensible — voir [Données sensibles](#sensitive). |
+| Rule | **Paramètres de la liste** | Pour *A list read from a table* uniquement : des valeurs fixes pour les `:params` de la requête de la liste (par exemple `TYPE = CUSTOMER`). Les clés proposées sont les paramètres déclarés par la liste. |
+| Advanced | **Cadrer à l’enregistrement** | Pour les colonnes caractères de longueur fixe : cadrage à droite, complété par des espaces ou par des zéros. Appliqué aux valeurs écrites et aux clés de la clause WHERE. Vide = cadrage à gauche. |
+| Advanced | **Largeur stockée** | La longueur de stockage de la donnée, utilisée avec **Cadrer à l’enregistrement** quand la colonne physique est plus large. |
+| Advanced | **Conserver à la mise à niveau** | Marque l'entrée comme personnalisation locale : un package de mise à jour ne l'écrase pas. |
+| General | **Aide** | Une ligne courte affichée sous le champ dans une fiche : ce qu'il faut saisir, ce que la valeur change. Elle tient sur une ligne, tronquée ; le texte entier apparaît au survol et se déplie d'un clic. L'aide propre à une colonne d'écran (**Aide**) l'emporte sur celle de l'élément. |
+| General | **Dans les autres langues** | Sous les champs de l'onglet : une ligne par langue, une zone pour le **Libellé** et une pour l'**Aide** — le texte dans la langue de la configuration affiché en grisé dans une zone vide. Laissé vide, le libellé ou l'aide tel qu'écrit est affiché. Avec plusieurs autres langues, le bloc s'affiche replié et son titre indique combien de textes sont renseignés (*3 sur 8 renseignés*). |
 
 La barre de l'élément propose **Find usages**, **Renommer**, **Cloner** et **Supprimer**. Renommer une entrée, un lookup ou une séquence met à jour ses références dans les autres fichiers de configuration (écrans, connecteurs, dictionnaire) puis recharge la configuration ; les modifications en attente doivent d'abord être enregistrées.
 
@@ -227,7 +225,7 @@ La barre de l'élément propose **Find usages**, **Renommer**, **Cloner** et **S
 | `number`, `integer`, `decimal`, `currency` | Un nombre. |
 | `date`, `datetime`, `timestamp` | Une date, avec ou sans l'heure. Le formulaire, la saisie en masse et les filtres proposent le sélecteur de date de l'application : un champ où la date reste saisissable (un jour impossible rétablit la valeur précédente) et un calendrier mensuel avec *Aujourd'hui* et *Effacer*, dont le titre ouvre le choix du mois et de l'année. Un champ `datetime` ou `timestamp` y ajoute un champ d'heure (`hh:mm` ou `hh:mm:ss`). Une valeur qui porte son fuseau horaire (un `timestamptz` PostgreSQL) s'affiche à l'heure locale du navigateur ; une valeur sans fuseau (`DATE` Oracle, dates JD Edwards) s'affiche telle qu'elle est stockée. |
 | `jdedate`, `jdetime` | Une date (CYYDDD) ou une heure (HHMMSS) JD Edwards, affichée comme une date ou une heure ordinaire. |
-| `jdenumber` | Un montant JD Edwards stocké sans sa virgule : avec **Decimals** à 2, la valeur stockée `12345` se lit et se saisit `123,45`, puis s'écrit de nouveau `12345`. Les filtres se saisissent en unités réelles ; les totaux et les lignes de détail de l'explorateur de données sont ramenés à la même échelle. L'[analyse](#scan-a-table) d'une table JD Edwards renseigne les décimales d'après le dictionnaire de données. |
+| `jdenumber` | Un montant JD Edwards stocké sans sa virgule : avec **Décimales** à 2, la valeur stockée `12345` se lit et se saisit `123,45`, puis s'écrit de nouveau `12345`. Les filtres se saisissent en unités réelles ; les totaux et les lignes de détail de l'explorateur de données sont ramenés à la même échelle. L'[analyse](#scan-a-table) d'une table JD Edwards renseigne les décimales d'après le dictionnaire de données. |
 | `xml`, `code` | Un texte long qui se lit comme du code — un document XML, un journal, tout texte. La fiche l'affiche dans l'éditeur de code, avec les numéros de ligne et, pour le XML, sa coloration ; en lecture seule, un XML est mis en forme à raison d'un élément par ligne. **Copier** et **Télécharger** se trouvent au-dessus, le fichier portant la clé de l'enregistrement et le nom du champ ; c'est le texte stocké qui est copié, téléchargé et enregistré. L'éditeur est chargé au premier affichage d'un tel champ. |
 | `boolean` | Une coche ou une croix. |
 | `password` | Une valeur masquée. |
@@ -241,11 +239,11 @@ L'onglet **Framework** permet d'ajouter des valeurs à cette liste.
 
 ### Natures de champ \{#rules\}
 
-**Kind of field** propose un choix en mots simples ; le code reste affiché à côté. Sans nature choisie, le champ se saisit librement.
+**Type de champ** propose un choix en mots simples ; le code reste affiché à côté. Sans nature choisie, le champ se saisit librement.
 
 | Nature du champ | Code | Effet |
 |---|---|---|
-| *A yes / no box* | `BOOLEAN` | La valeur s'affiche par une coche ou une croix, et le formulaire présente une case à cocher. **Value that means yes** donne la valeur « vrai » (`Y`, `1`, `01`, `true`, `T`) ; **Value for no**, l'autre. |
+| *A yes / no box* | `BOOLEAN` | La valeur s'affiche par une coche ou une croix, et le formulaire présente une case à cocher. **Value that means yes** donne la valeur « vrai » (`Y`, `1`, `01`, `true`, `T`) ; **Valeur pour non**, l'autre. |
 | *A fixed list of values* | `ENUM` | Le code s'affiche avec son libellé tiré de l'énumération indiquée dans **List of values** ; le formulaire propose les valeurs de l'énumération. |
 | *A list read from a table* | `LOOKUP` | Le code s'affiche avec son libellé tiré du lookup indiqué dans **List from a table** ; le formulaire propose les lignes du lookup dans une liste avec recherche. Sur une colonne d'écran, **Nouvelle liste depuis une table…** crée le lookup d'un seul geste — voir [Colonnes](./build/screens/columns.md#list-from-table). |
 | *A number given automatically* | `SEQUENCE` | À l'insertion, le serveur renseigne la colonne avec le numéro suivant de la séquence indiquée dans **Numbering rule**, dans la même transaction. |
@@ -253,14 +251,14 @@ L'onglet **Framework** permet d'ajouter des valeurs à cette liste.
 | *Today's date* | `SYSDATE` | À l'insertion ou à la mise à jour, le serveur écrit la date et l'heure courantes (heure locale du serveur) si aucune valeur n'est envoyée. À l'ajout d'une ligne, le formulaire affiche la date du jour. |
 | *A password (hidden, stored encrypted)* | `PASSWORD` | À l'écriture, le serveur chiffre la valeur avec la clé maître (`ENC:…`) afin de pouvoir la déchiffrer à l'usage — pour les mots de passe de connexion stockés dans une table. Un mot de passe laissé vide en mise à jour conserve la valeur enregistrée. À associer au format `password` pour masquer le champ. |
 | *A database of this installation* | `POOL` | Le champ désigne un pool de l'installation : partout où une liste de valeurs est dessinée — grille, fiche, filtre —, il devient une liste déroulante des pools, si bien qu'un réglage qui nomme un pool se choisit au lieu de se saisir. **Only the databases of** vide propose tous les pools ; un connecteur SQL à cet endroit ne propose que les pools sur lesquels il peut s'exécuter — le sien d'abord, puis ses autres environnements. Voir [Pools](./connectors.md#pools). |
-| *Free text; left empty, it takes its default value* | `DEFAULT` | À l'insertion ou à la mise à jour, la valeur **Default value** est écrite quand la colonne arrive vide. |
+| *Free text; left empty, it takes its default value* | `DEFAULT` | À l'insertion ou à la mise à jour, la valeur **Valeur par défaut** est écrite quand la colonne arrive vide. |
 | *Free text, whatever the dictionary says* | `DISABLED` | Sur une colonne d'écran : annule, pour cet écran, la nature héritée de l'entrée (par exemple un écran d'import dont les lignes portent déjà leurs dates). |
 
 Les natures appliquées par le serveur (`SEQUENCE`, `LOGIN`, `SYSDATE`, `PASSWORD`, `DEFAULT`) valent pour toute écriture passant par la requête — formulaire, saisie dans la grille, API — et pas seulement pour le formulaire. Une requête d'écriture peut aussi horodater explicitement avec des jetons comme `{{LOGIN}}` ou `{{SYSDATE}}` — voir [Liaison des paramètres](./build/queries/parameter-binding.md).
 
 ### Données sensibles \{#sensitive\}
 
-**Sensitive data**, dans l'onglet *Rule* d'une entrée, indique que l'élément porte une donnée sensible — le nom d'une personne, une adresse e-mail, un identifiant bancaire. Quand l'installation masque les données sensibles à l'assistant IA, toutes les colonnes qui portent l'élément sont écartées de ce que l'assistant reçoit, dans le panneau comme en MCP. Les écrans ne changent pas. Une colonne d'écran a le même indicateur, pour une colonne sans élément. Voir [Données sensibles](./ai-data-sent.md#sensitive).
+**Donnée sensible**, dans l'onglet *Rule* d'une entrée, indique que l'élément porte une donnée sensible — le nom d'une personne, une adresse e-mail, un identifiant bancaire. Quand l'installation masque les données sensibles à l'assistant IA, toutes les colonnes qui portent l'élément sont écartées de ce que l'assistant reçoit, dans le panneau comme en MCP. Les écrans ne changent pas. Une colonne d'écran a le même indicateur, pour une colonne sans élément. Voir [Données sensibles](./ai-data-sent.md#sensitive).
 
 ### Colonnes d'audit \{#form-layer-defaults\}
 
@@ -285,13 +283,13 @@ Une énumération est une liste fixe de codes, pour des valeurs connues à l'ava
 
 | Champ | Effet |
 |---|---|
-| **Label** | Le nom de la liste. |
-| **Values** | Une ligne par code : **Code** (le code stocké), **Label** (le texte affiché à sa place), **Colour** et les **Translations** du libellé. |
-| **Keep on upgrade** | Comme pour les entrées. |
+| **Libellé** | Le nom de la liste. |
+| **Valeurs** | Une ligne par code : **Code** (le code stocké), **Libellé** (le texte affiché à sa place), **Couleur**, et le libellé dans les autres langues (le bloc **Dans les autres langues** placé dessous). |
+| **Conserver à la mise à niveau** | Comme pour les entrées. |
 
-Une valeur dotée d'une **Colour** (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) s'affiche en étiquette de cette couleur dans la colonne de libellé de la grille et dans la fiche en lecture seule — un statut en vert une fois terminé, en rouge s'il est refusé. Vide : texte simple.
+Une valeur dotée d'une **Couleur** (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) s'affiche en étiquette de cette couleur dans la colonne de libellé de la grille et dans la fiche en lecture seule — un statut en vert une fois terminé, en rouge s'il est refusé. Vide : texte simple.
 
-Une entrée l'utilise avec **Kind of field** = *A fixed list of values* et **List of values** = l'énumération.
+Une entrée l'utilise avec **Type de champ** = *A fixed list of values* et **List of values** = l'énumération.
 
 ---
 
@@ -303,19 +301,19 @@ Un lookup est une requête dont les lignes remplacent un code par un libellé �
 |---|---|
 | **Description** | Ce que renvoie le lookup. |
 | **Application** | L'application dont la requête alimente la liste. Vide : celle de la colonne qui y renvoie. |
-| **Query** | La requête qui renvoie codes et libellés — sur un connecteur d'API, l'un de ses points d'accès qui renvoient des lignes (*Endpoints that answer rows*). Les boutons voisins modifient la requête, la clonent, en créent une ou la **génèrent** à partir d'une table. Pour un point d'accès, le bouton de modification ouvre son éditeur sur place ; les autres mènent à la page Connecteurs, où se créent les points d'accès — ouverte sur ce point d'accès pour un clonage, sur le connecteur d'API pour en ajouter ou en générer un. |
-| **Code column** | La colonne de résultat qui porte le code. |
-| **Label column** | La colonne de résultat affichée à la place du code. |
-| **Colour column** | La colonne de résultat qui donne la couleur de chaque valeur (`green`, `red`…) — une liste de statuts dont la requête indique lesquels sont en erreur. La valeur s'affiche alors en étiquette de couleur dans la grille et la fiche. Vide : texte simple. |
-| **More sources** | D'autres requêtes, éventuellement sur d'autres connecteurs ou d'autres bases, dont les lignes s'ajoutent à la liste. Chacune doit renvoyer les mêmes colonnes que la requête principale. |
-| **Key columns** | Les colonnes qui rendent le code unique quand un même code porte des libellés différents (un code par société, par exemple) : la grille les rapproche des colonnes de même nom de la ligne. |
-| **Columns handed back** | Les colonnes qu'une colonne d'écran peut recopier dans d'autres champs du formulaire au choix d'une ligne. |
-| **Extra columns shown** | Des colonnes supplémentaires affichées à côté du code et du libellé, pour distinguer des lignes proches. |
-| **Columns to filter on** | Les colonnes supplémentaires qui reçoivent des pastilles de filtre en haut de la liste. |
-| **Hide the code** | Pour un code que personne ne lit — un identifiant généré, l'identifiant d'une tâche JD Edwards : la liste n'affiche que le libellé et les colonnes supplémentaires, triés sur le libellé, dans la fiche, les cellules de saisie de la grille et les filtres. La grille s'ouvre avec la colonne du code masquée ; elle reste dans le choix des colonnes et dans un export de toutes les colonnes. La valeur enregistrée reste le code. |
-| **Keep on upgrade** | Comme pour les entrées. |
+| **Requête** | La requête qui renvoie codes et libellés — sur un connecteur d'API, l'un de ses points d'accès qui renvoient des lignes (*Endpoints that answer rows*). Les boutons voisins modifient la requête, la clonent, en créent une ou la **génèrent** à partir d'une table. Pour un point d'accès, le bouton de modification ouvre son éditeur sur place ; les autres mènent à la page Connecteurs, où se créent les points d'accès — ouverte sur ce point d'accès pour un clonage, sur le connecteur d'API pour en ajouter ou en générer un. |
+| **Colonne du code** | La colonne de résultat qui porte le code. |
+| **Colonne du libellé** | La colonne de résultat affichée à la place du code. |
+| **Colonne de la couleur** | La colonne de résultat qui donne la couleur de chaque valeur (`green`, `red`…) — une liste de statuts dont la requête indique lesquels sont en erreur. La valeur s'affiche alors en étiquette de couleur dans la grille et la fiche. Vide : texte simple. |
+| **Autres sources** | D'autres requêtes, éventuellement sur d'autres connecteurs ou d'autres bases, dont les lignes s'ajoutent à la liste. Chacune doit renvoyer les mêmes colonnes que la requête principale. |
+| **Colonnes clés** | Les colonnes qui rendent le code unique quand un même code porte des libellés différents (un code par société, par exemple) : la grille les rapproche des colonnes de même nom de la ligne. |
+| **Colonnes renvoyées** | Les colonnes qu'une colonne d'écran peut recopier dans d'autres champs du formulaire au choix d'une ligne. |
+| **Colonnes affichées en plus** | Des colonnes supplémentaires affichées à côté du code et du libellé, pour distinguer des lignes proches. |
+| **Colonnes de filtre** | Les colonnes supplémentaires qui reçoivent des pastilles de filtre en haut de la liste. |
+| **Masquer le code** | Pour un code que personne ne lit — un identifiant généré, l'identifiant d'une tâche JD Edwards : la liste n'affiche que le libellé et les colonnes supplémentaires, triés sur le libellé, dans la fiche, les cellules de saisie de la grille et les filtres. La grille s'ouvre avec la colonne du code masquée ; elle reste dans le choix des colonnes et dans un export de toutes les colonnes. La valeur enregistrée reste le code. |
+| **Conserver à la mise à niveau** | Comme pour les entrées. |
 
-La requête du lookup déclare ses propres `:params` ; leurs valeurs viennent du champ **List parameters** de l'entrée, ou de la colonne d'écran. Les listes en cascade se construisent sur l'écran — voir [Séquences et lookups](./build/queries/sequences-and-lookups.md).
+La requête du lookup déclare ses propres `:params` ; leurs valeurs viennent du champ **Paramètres de la liste** de l'entrée, ou de la colonne d'écran. Les listes en cascade se construisent sur l'écran — voir [Séquences et lookups](./build/queries/sequences-and-lookups.md).
 
 ### Une longue liste, en tableau \{#open-as-table\}
 
@@ -324,7 +322,7 @@ Toute liste déroulante longue (40 lignes ou plus) ou dotée de colonnes supplé
 | Dans la boîte de dialogue | Effet |
 |---|---|
 | **Recherche** | Restreint les lignes sur n'importe quelle colonne. |
-| **Un filtre par colonne** | Sous chaque en-tête. Une colonne pour laquelle la liste propose des pastilles de filtre (**Columns to filter on**) reçoit une liste de ses valeurs. |
+| **Un filtre par colonne** | Sous chaque en-tête. Une colonne pour laquelle la liste propose des pastilles de filtre (**Colonnes de filtre**) reçoit une liste de ses valeurs. |
 | **Tri** | Un clic sur un en-tête. |
 | **Regroupement**, **colonnes affichées** | Comme dans toute grille de l'application. |
 | **Pagination** | Une longue liste se lit page par page. |
@@ -341,10 +339,10 @@ Une séquence est une requête qui renvoie le numéro suivant, typiquement `SELE
 |---|---|
 | **Description** | Ce que numérote la séquence. |
 | **Application** | L'application dont la requête donne le numéro. Vide : celle qui la déclenche. |
-| **Query** | La requête qui renvoie le numéro suivant. Ses `:params` prennent leurs valeurs dans la ligne en cours d'insertion. |
-| **Dictionary item** | Déclenche la séquence pour toute colonne qui porte cet élément, même sans la nature *A number given automatically*. Vide : seules les entrées qui y renvoient la déclenchent. |
-| **Parameters** | Les paramètres attendus par la requête — à titre d'information. |
-| **Keep on upgrade** | Comme pour les entrées. |
+| **Requête** | La requête qui renvoie le numéro suivant. Ses `:params` prennent leurs valeurs dans la ligne en cours d'insertion. |
+| **Élément du dictionnaire** | Déclenche la séquence pour toute colonne qui porte cet élément, même sans la nature *A number given automatically*. Vide : seules les entrées qui y renvoient la déclenchent. |
+| **Paramètres** | Les paramètres attendus par la requête — à titre d'information. |
+| **Conserver à la mise à niveau** | Comme pour les entrées. |
 
 La séquence ne se déclenche qu'à l'insertion, dans la transaction de l'insertion.
 

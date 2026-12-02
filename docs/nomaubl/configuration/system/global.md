@@ -338,7 +338,7 @@ Under the field, a line shows what the **saved** key gives — *Saved key: custo
 | **Acting user secret** | Secret shared with another application allowed to act for a user — a role with the **Act for a user** right. Blank = off. |
 
 :::info[Self-service password reset]
-With **Auth Mode = `internal`** (or `both`), the login screen exposes a *Forgot password?* link. The user is prompted for both username and email; if they match an active account, a one-shot link valid 60 minutes is sent to the email on file. The link lands on a dedicated page that lets the user choose a new password.
+With **Auth Mode = `internal`** (or `both`), the login screen exposes a *Forgot password?* link. The user is prompted for both username and email; if they match an active account that has a local password, a one-shot link valid 60 minutes is sent to the email on file. An account that signs in through single sign-on only gets no link, and the screen answers the same, so nothing tells which kind of account it is. The link lands on a dedicated page that lets the user choose a new password.
 
 Requires **SMTP** configured under *Tab 5 — Email*. Tokens are persisted in `F564255` (see [Database tables](../../references/database-tables.md#f564255--password-reset-tokens)) and expire after a single use.
 :::

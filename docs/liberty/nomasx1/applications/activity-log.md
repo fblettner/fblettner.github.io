@@ -163,6 +163,16 @@ The activity log is built from database-level triggers / auditing on the source-
 
 ---
 
+## Context menu
+
+Click the **···** button at the start of a row, or right-click the row, to open its menu.
+
+| Action | What it does |
+|---|---|
+| **Ask the assistant** | Opens the assistant on a new conversation and asks it what the user did through the object that day — the number of records and the table — and whether it is a risk. See [AI assistant](../ai-assistant.md#ask-row). |
+
+---
+
 ## Tips & best practices
 
 - **Filter on a single *User ID*** + sort by *Transaction date* descending — the latest activity narrative for that user. Quick way to know whether an account that holds risky rights is dormant or active.

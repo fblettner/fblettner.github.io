@@ -196,6 +196,8 @@ La page se rafraîchit toutes les deux secondes tant que l'exécution est en cou
 
 Le journal conserve les 5 000 dernières lignes d'une exécution.
 
+**Demander à l'assistant** — une exécution en échec propose **Demander à l'assistant** à côté de son état, et chaque étape en échec un petit bouton qui lui est propre (*Demander à l'assistant pourquoi cette étape a échoué*). Le chat s'ouvre sur la question — *Pourquoi l'étape load_sales (sql_query) de la tâche nightly-close a-t-elle échoué ?*, ou *Pourquoi la tâche nightly-close a-t-elle échoué ?* quand aucune étape n'a échoué —, avec l'exécution, son démarrage, sa tentative, son environnement et la ligne qui explique l'erreur (la dernière ligne d'une trace Python), dans la langue de l'utilisateur. Les boutons sont proposés à qui peut utiliser le chat de l'assistant (`ai:chat`).
+
 ---
 
 ## Durée de conservation \{#retention\}

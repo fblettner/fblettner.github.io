@@ -176,6 +176,16 @@ The conflicts are computed on the effective rights, which include the access pat
 
 ---
 
+## Context menu
+
+Click the **···** button at the start of a row, or right-click the row, to open its menu.
+
+| Action | What it does |
+|---|---|
+| **Ask the assistant** | Opens the assistant on a new conversation and asks it to explain the row's conflict — the user, the risk and its process, each activity with the object and the role that grant it: why it is a risk and what to do. See [AI assistant](../../ai-assistant.md#ask-row). |
+
+---
+
 ## Tips & best practices
 
 - **Group by *User ID*** when discussing remediation — the same user can appear on several rows. A single role removal often closes multiple conflicts at once.

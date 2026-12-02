@@ -154,6 +154,8 @@ Les utilisateurs qui ne sont pas superutilisateurs ne voient ni l'entrée ni le 
 
 Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une application se construit.
 
+### Construire l'application \{#menu-build\}
+
 | Groupe | Page | Édite | Voir |
 |---|---|---|---|
 | — | **Vue d'ensemble** | Les applications de l'installation et les huit étapes de construction d'une application. | [Vue d'ensemble et Studio](../studio.md#overview) |
@@ -169,6 +171,11 @@ Le menu s'ouvre sur **Vue d'ensemble**, puis suit l'ordre dans lequel une applic
 | | **Tests** | Les tests de non-régression des points d'accès d'API. | [Tests](../build/tests.md) |
 | | **Notifications** | Les règles de notification. | [Notifications](../../nomaflow/notifications.md) |
 | | **IA** | Ce que chaque application livre pour l'assistant IA : questions de départ et procédures. | [Assistant IA](../ai-assistant.md#settings-ai) |
+
+### Analyse, administration et livraison \{#menu-run\}
+
+| Groupe | Page | Édite | Voir |
+|---|---|---|---|
 | **Analyse** | **Tableaux de bord**, **Graphiques** | Les tableaux de bord et leurs cartes ; les graphiques enregistrés. | [Tableaux de bord](../dashboards.md), [Graphiques](../charts.md) |
 | | **Explorateur** | Les modèles de l'explorateur de données. | [Construire un modèle](../explorer/model.md) |
 | | **Modèles de rapport** | Les modèles de rapport écrits par les exploitants ; la charte PDF de l'installation se règle dans App. | [Modèles de rapport](../report-templates.md) |
@@ -194,7 +201,7 @@ Les éditeurs partagent le même cadre : à gauche, la liste, où chaque ligne d
 
 ### Ce que disent les formulaires \{#forms\}
 
-Les formulaires des éditeurs désignent chaque réglage en mots simples — *Dictionary item*, *Kind of field*, *History table*, *Read only when changing* — avec, sous le champ, une phrase d'aide courte ; **plus**, au bout de cette phrase, ouvre l'explication complète et ses exemples. Un choix se dit lui aussi en mots, accompagné de son code quand il en a un (*LOOKUP — A list read from a table*).
+Les formulaires des éditeurs suivent la langue de l'interface et désignent chaque réglage en mots simples — *Élément du dictionnaire*, *Type de champ*, *Table d'historique*, *Lecture seule à la modification* — avec, sous le champ, une phrase d'aide courte ; **plus**, au bout de cette phrase, ouvre l'explication complète et ses exemples. Un choix se dit lui aussi en mots, accompagné de son code quand il en a un (*LOOKUP — A list read from a table*).
 
 Dans les formulaires disposés en grille de champs, une explication longue tient sur une ligne, coupée par des points de suspension : le texte complet s'affiche au survol, et un clic le déplie. Une liste déroulante dont le choix est long est coupée dans sa colonne au lieu de déborder sur le champ suivant.
 
@@ -214,7 +221,7 @@ Les fichiers sont réécrits à partir du modèle enregistré : les commentaires
 
 ### Un enregistrement refusé \{#refused\}
 
-Un enregistrement refusé par le serveur n'écrit rien. L'éditeur affiche, au-dessus de ce qui est en cours de modification, une ligne par point à corriger : l'endroit, avec les mots des éditeurs — l'application, puis chaque objet par son libellé et le champ par son libellé de formulaire —, ce qui ne va pas, et **Ouvrir** pour aller à l'objet.
+Un enregistrement refusé par le serveur n'écrit rien. L'éditeur affiche, au-dessus de ce qui est en cours de modification, une ligne par point à corriger : l'endroit, avec les mots des éditeurs — l'application, puis chaque objet par son libellé et le champ par son libellé de formulaire, dans la langue de l'utilisateur —, ce qui ne va pas, et **Ouvrir** pour aller à l'objet.
 
 <svg viewBox="0 0 1200 326" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -241,11 +248,11 @@ Un enregistrement refusé par le serveur n'écrit rien. L'éditeur affiche, au-d
   <text x="691.5" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un écran</text>
   <rect x="240" y="106" width="720" height="78" rx="8" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
   <text x="254" y="126" fill="#f87171" fontSize="10" fontFamily="system-ui, sans-serif">Non enregistré — 2 points à corriger :</text>
-  <text x="254" y="148" fill="#fca5a5" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">demo › Screen "Orders" › Column "B" › Kind of field</text>
+  <text x="254" y="148" fill="#fca5a5" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">demo › Screen "Orders" › Column "B" › Type de champ</text>
   <text x="543.32" y="148" fill="#fca5a5" fontSize="9.5" fontFamily="system-ui, sans-serif">doit être un texte</text>
   <text x="653.08" y="148" fill="#f87171" fontSize="9" fontFamily="system-ui, sans-serif">Ouvrir</text>
   <line x1="653.08" y1="150" x2="683.32" y2="150" stroke="#f87171" strokeWidth="0.8"/>
-  <text x="254" y="168" fill="#fca5a5" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">demo › Screen "Orders" › Column "ABAN8" › Dictionary item</text>
+  <text x="254" y="168" fill="#fca5a5" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">demo › Screen "Orders" › Column "ABAN8" › Élément du dictionnaire</text>
   <text x="575.24" y="168" fill="#fca5a5" fontSize="9.5" fontFamily="system-ui, sans-serif">est obligatoire</text>
   <text x="669.04" y="168" fill="#f87171" fontSize="9" fontFamily="system-ui, sans-serif">Ouvrir</text>
   <line x1="669.04" y1="170" x2="699.28" y2="170" stroke="#f87171" strokeWidth="0.8"/>

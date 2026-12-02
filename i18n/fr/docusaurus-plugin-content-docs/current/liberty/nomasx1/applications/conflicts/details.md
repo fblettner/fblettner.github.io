@@ -6,7 +6,7 @@ keywords: [Nomasx-1, applications, conflits, séparation des tâches, SoD, déta
 
 # Conflits — Détails
 
-L'écran **Conflits — Détails** est la vue d'analyse fine derrière la *Synthèse*. Une ligne par triplet *(Utilisateur, Activité 1, Activité 2)* — c'est-à-dire chaque réalisation concrète d'un risque SoD sur un utilisateur. Chaque ligne porte l'utilisateur, les deux activités incompatibles, les objets sous-jacents et les deux rôles qui ont réuni les droits.
+L'écran **Conflits — Détails** est la vue d'analyse fine derrière le *Résumé*. Une ligne par triplet *(Utilisateur, Activité 1, Activité 2)* — c'est-à-dire chaque réalisation concrète d'un risque SoD sur un utilisateur. Chaque ligne porte l'utilisateur, les deux activités incompatibles, les objets sous-jacents et les deux rôles qui ont réuni les droits.
 
 C'est l'écran lu par les auditeurs quand ils veulent *voir le conflit, pas le compteur*.
 
@@ -176,9 +176,19 @@ Les conflits se calculent sur les droits effectifs, qui comprennent les chemins 
 
 ---
 
+## Menu contextuel
+
+Le bouton **···** en début de ligne, ou un clic droit sur la ligne, ouvre son menu.
+
+| Action | Effet |
+|---|---|
+| **Demander à l'assistant** | Ouvre l'assistant sur une nouvelle conversation et lui demande d'expliquer le conflit de la ligne — l'utilisateur, le risque et son processus, chaque activité avec l'objet et le rôle qui la donnent : pourquoi c'est un risque et que faire. Voir [Assistant IA](../../ai-assistant.md#ask-row). |
+
+---
+
 ## Conseils & bonnes pratiques
 
 - **Regrouper par *Utilisateur ID*** lors de la remédiation — le même utilisateur peut apparaître sur plusieurs lignes. Le retrait d'un seul rôle ferme souvent plusieurs conflits d'un coup.
-- **Filtrer par *Risque ID*** pour obtenir la liste complète des utilisateurs concernés par un risque — le détail par risque de la *Synthèse*.
+- **Filtrer par *Risque ID*** pour obtenir la liste complète des utilisateurs concernés par un risque — le détail par risque du *Résumé*.
 - **Comparer *Rôle 1* et *Rôle 2***. Quand deux rôles ressortent systématiquement comme cause d'un risque, le couple est un problème structurel — la revue SoD doit challenger le dessin des rôles avant les utilisateurs.
 - **Recouper avec *Avérés*** pour savoir lesquelles de ces lignes ont une activité réelle derrière elles (vs des conflits théoriques où l'utilisateur détient les droits sans les avoir exercés).

@@ -187,26 +187,26 @@ Marquer chaque compte pour que les vues en aval filtrent intelligemment :
   <text x="1075.0" y="113" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">⌄</text>
   <text x="235.0" y="138" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PRIVILÈGES (Y/N)</text>
   <rect x="235.0" y="147" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="252.0" y="156" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">désactivé</text>
+  <text x="252.0" y="156" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Non</text>
   <text x="667.0" y="138" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TECHNIQUE (Y/N)</text>
   <rect x="667.0" y="147" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="684.0" y="156" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">désactivé</text>
+  <text x="684.0" y="156" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Non</text>
   <text x="235.0" y="184" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GÉNÉRIQUE (Y/N)</text>
   <rect x="235.0" y="193" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="252.0" y="202" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">désactivé</text>
+  <text x="252.0" y="202" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Non</text>
   <text x="667.0" y="184" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GÉNÉRIQUE NOMBRE</text>
   <rect x="667.0" y="190" width="418.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="677.0" y="204.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
   <text x="235.0" y="230" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIÉ (Y/N)</text>
   <rect x="235.0" y="239" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
   <path d="M237.5,244.5 L239.8,246.8 L243.8,242" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="252.0" y="248" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">activé</text>
+  <text x="252.0" y="248" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Oui</text>
   <text x="667.0" y="230" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UTILISATEUR LIÉ</text>
   <rect x="667.0" y="236" width="418.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="677.0" y="250.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">JDOE</text>
   <text x="235.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RENOMMÉ (Y/N)</text>
   <rect x="235.0" y="285" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="252.0" y="294" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">désactivé</text>
+  <text x="252.0" y="294" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Non</text>
   <text x="667.0" y="276" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UTILISATEUR PRÉCÉDENT</text>
   <rect x="667.0" y="282" width="418.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="677.0" y="296.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>

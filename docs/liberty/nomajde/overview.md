@@ -322,6 +322,8 @@ The User Management grid, with the editable user record, the attached roles and 
 
 The menu follows the work, from the way in to the maintenance jobs.
 
+### Overview, reviews and analysis \{#map-reviews\}
+
 | Section | What it covers |
 |---|---|
 | **Overview** | [The way in](./home.md): one group of links per thing a person comes to do, and the jobs with their last run. |
@@ -329,9 +331,19 @@ The menu follows the work, from the way in to the maintenance jobs.
 | **Security Management** | [The security of a user, a role, an object, a table, a menu or a UDO on one page](./security-management/overview.md), and [a whole module secured for a role](./security-management/secure-a-module.md). |
 | **Data Explorer** | [Free analysis](./data-explorer.md) of the security, development and upgrade data, and of eighteen models on the JD Edwards modules. |
 | **Cross Reference** | [What is in a JD Edwards object and where it is used](./cross-reference.md): applications, reports, data items, views, tables, data structures, business functions, UDOs. |
+
+### Data, security and development \{#map-maintenance\}
+
+| Section | What it covers |
+|---|---|
 | **JD Edwards data** | **Master Data** — [UDC Types](./master-data/udc-types.md) and [UDC Code](./master-data/udc-codes.md), the [Address Book](./master-data/address-book.md) with customers and suppliers, [Companies and accounts, Items](./master-data/delivered-screens.md) — and [**Setup**](./master-data/delivered-screens.md#setup): payment terms, currencies and rates, tax areas, AAIs, next numbers, order activity rules, line types, document types, branch / plant constants — and [**Servers and OCM**](./master-data/servers-and-ocm.md): the servers and their details, the data sources, the Object Configuration Manager. Read-only grids, delivered ready to use. |
 | **Security Maintenance** | User Management, User Preferences, Role Management, Role Relationships, Environments, Security Workbench, UDO Security, [UDO libraries](./security-maintenance/udo-libraries.md), Menu Filtering. The JD Edwards security catalogue condensed into a few screens with grid editing. |
 | **Development** | Object Librarian and Data Dictionary, read-only; [Menus](./development/menus.md): the tasks of the JD Edwards menus, where each is used, the menu as a tree; the Object Management Workbench screens — [OMW projects, project objects, log](./master-data/delivered-screens.md#omw). |
+
+### Monitoring, jobs and services \{#map-operations\}
+
+| Section | What it covers |
+|---|---|
 | **Monitoring** | In the menu's order: [JDE Health Check](./monitoring/jde-servers.md): the health checks of the JD Edwards servers over a period, and the history of each one. [Server Manager](./monitoring/server-manager.md): seven screens read live from the console — instances (started, stopped or restarted from a row), connected users, enterprise servers, processes, business functions, web and AIS servers, JDBj caches. [Architecture](./monitoring/architecture.md): the platform drawn from what is found. [Platform analysis](./monitoring/platform-analysis.md), [Performance](./monitoring/performance.md) and [Database audit](./monitoring/database-audit.md): the platform read live as analyses and advice. [Server sizes](./monitoring/server-sizes.md): the size of each machine, as you state it. [OCI target](./monitoring/oci-target.md): the platform proposed on Oracle Cloud Infrastructure and its estimated cost. |
 | **Jobs** | [Re-merge the security, refresh the data dictionary, check the JDE servers](./jobs.md), keep the platform's figures, watch the instances, mail the platform synthesis and the weekly upgrade report, compare a path code with the standard — with a live log. |
 | **Tests** | [Non-regression tests](./tests.md) played through AIS: record a reference before a change, compare after it; and the [security test cases](./security-maintenance/security-test-cases.md): what each role may do, see and change. |
@@ -391,6 +403,8 @@ A page reads what was kept for the environment picked; a job writes under the en
 ## Licence \{#licence\}
 
 Nomajde and [Nomasx-1](../nomasx1/overview.md) are licensed separately: a licence covers Nomajde, Nomasx-1, or both. With Nomajde alone, the whole of Nomajde is offered — the [Cross Reference](./cross-reference.md) and [Back to standard](reviews/back-to-standard.md) included —, and nothing of Nomasx-1 shows: neither its menu, nor its pages, jobs or roles. Nomaflow and the JD Edwards connector come with either. Where the licence is installed and how to check it: see [Licence key](../framework/build/secure/license-key.md).
+
+A superuser installs Nomajde from **Liberty Next → Overview**: its card under *Available applications* opens its page — what it brings, what it needs, its figures — and **Install** adds it; when the licence does not cover it, the page offers **Ask Nomana** instead. See [An application's page](../framework/studio.md#app-page).
 
 ---
 

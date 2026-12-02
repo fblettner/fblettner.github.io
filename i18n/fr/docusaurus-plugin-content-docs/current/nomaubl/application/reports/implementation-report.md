@@ -161,11 +161,18 @@ Accès : **Rapports → Rapport d'implémentation**.
 
 ## Contenu du rapport
 
+### L'instance et son fonctionnement \{#contents-instance\}
+
 | Section | Contenu |
 |---|---|
 | **Contexte** | Environnement, version du produit et de la norme (XP Z12-014), date de génération, répertoire de l'application, type et schéma de base, sociétés, nombre de documents, auteur, et l'indication d'une éventuelle instance de démonstration. |
 | **Architecture** | Les flux activés sur l'instance et leur déclencheur : envoi à la PA, suivi des imports, récupération des statuts, factures reçues, e-reporting, contrôle d'annuaire, lots planifiés, dossiers surveillés, états de la file d'impression JDE, connecteurs par type, authentification. Un flux indiqué *inactif* est configuré sans déclencheur et reste lançable à la demande. Puis la chaîne de traitement : sources, transformation, validation, tables d'archive, sens. |
 | **Fonctionnement et règles de gestion** | Le guide fonctionnel : à quoi sert chaque page (dans l'ordre du menu — Synthèse, Exploitation, tableau de bord IT, Statistiques, … Explorateur, Schematrons), le cycle de vie d'une facture, la protection des factures déposées, les règles de modification, de correction de l'acheteur, de renvoi, de validation, de changement de statut et d'envoi par e-mail avec le droit requis pour chacune, les deux modes de retraitement, la récupération des statuts avec les contrôles d'intégrité et d'ordre, le marquage « vue » et les notifications, un aide-mémoire des statuts de plateforme (AFNOR XP Z12-014) et des étapes internes `99xx`, puis **Tableaux de bord, listes et exports** : ventes ou achats, période de comparaison, les cinq étapes, *Exclure les erreurs traitées*, *Hier*, exports avec libellés, vues de liste, et le tableau des [périodes par défaut](../../configuration/default-periods.md) de l'instance (toutes les vues et par vue, avec leur clé). |
+
+### Configuration, sécurité et annexes \{#contents-configuration\}
+
+| Section | Contenu |
+|---|---|
 | **Documents** | Un tableau de tous les documents (source, sens, type de traitement, modèle PDF), les variables de chemin avec leur valeur sur cette instance, puis une sous-section par document : dossiers, fichiers XSL et RTF, feuille UBL, options de retraitement, renvois vers sa pré-transformation et sa feuille UBL, champs d'indexation et autres réglages. Puis les modèles PDF : documents qui les utilisent, mise en page, logo, couleurs, sections et options. |
 | **Transformation UBL et règles** | Valeurs par défaut communes (devise, identifiant de spécification, schémas, valeurs par BT), sociétés émettrices, tables de correspondance et règles (type de transaction, catégorie de TVA, exonération, moyen de paiement, unité…), jeux de règles de validation avec leur version et leur nombre de règles, règles spécifiques, couverture par document, puis une sous-section par pré-transformation (renommages, règles personnalisées, suppressions) et par feuille UBL : profil, correspondances redéfinies et correspondance complète **champ source → BT → chemin UBL**. |
 | **Réglages de plateforme** | Réglages e-invoicing (par défaut et par société), e-reporting, annuaire, types de document avec leurs indicateurs d'envoi et de validation. |

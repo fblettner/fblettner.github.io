@@ -128,6 +128,16 @@ The conflicts are computed on the effective rights, which include the access pat
 
 ---
 
+## Context menu
+
+Click the **···** button at the start of a row, or right-click the row, to open its menu.
+
+| Action | What it does |
+|---|---|
+| **Ask the assistant** | Opens the assistant on a new conversation and asks it why the two roles together create conflicts, which users hold both, and how to fix it. See [AI assistant](../../ai-assistant.md#ask-row). |
+
+---
+
 ## Tips & best practices
 
 - **Compare each pair with *Roles matrix*** — if the same pair appears in a high-count combination, the conflict is broadly distributed and worth fixing structurally.

@@ -213,7 +213,7 @@ curl -X POST https://liberty.example.com/api/plugins/upload \
 
 ## Access \{#access\}
 
-The page is given by the **Files — administrator** role, which sees every folder and the whole activity. The **Settings** tab needs a superuser.
+The page is given by the **Files — administrator** role, which sees every folder and the whole activity. The **Files — folder manager** role, given with **Files — user**, opens it on the folders its holder has the **Manage** level on, and on those only: their access and who is told when a file arrives — not the folder's own settings, nor the **Activity** tab. The **Settings** tab needs a superuser.
 
 ---
 

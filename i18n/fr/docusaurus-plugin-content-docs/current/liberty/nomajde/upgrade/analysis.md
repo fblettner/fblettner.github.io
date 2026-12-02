@@ -678,7 +678,7 @@ Seul un objet ajouté par le client peut être une copie. La fenêtre de l'objet
 
 ## Synthèses \{#summaries\}
 
-Le modèle **Upgrade analysis** de l'[explorateur de données](../data-explorer.md) donne les totaux, avec quatre analyses enregistrées : *Retrofit by complexity and object type*, *Days of retrofit by complexity and object type*, *Days of retrofit by assignee and module*, *The customer's objects by kind*. La [vue d'ensemble](../home.md) de Nomajde y mène depuis son groupe *Préparer la montée de version*.
+Le modèle **Analyse de montée de version** de l'[explorateur de données](../data-explorer.md) donne les totaux, avec quatre analyses enregistrées : *Reprise par complexité et type d'objet*, *Jours de reprise par complexité et type d'objet*, *Jours de reprise par responsable et module*, *Les objets du client par nature*. La [vue d'ensemble](../home.md) de Nomajde y mène depuis son groupe *Préparer la montée de version*.
 
 ---
 

@@ -1788,10 +1788,10 @@ The **Processing** folder runs NomaUBL's processing by hand, each task drawn as 
 
 ## Access
 
-- The *E-invoicing developer* role gives the Setup editors that make a document an invoice — Document editor, XSL editor, UBL defaults, PDF to XML, PDF templates — and the Processing pages, without NomaUBL's settings.
+- The *E-invoicing developer* role gives the five Setup editors that make a document an invoice — Document editor, XSL editor, UBL defaults, PDF to XML, PDF templates — and the Processing pages; not Actions, File versions, Promotion, Security nor Settings.
 - The *E-invoicing administrator* role gives everything, Actions, File versions, Promotion, Security and Settings included.
 
-Every save and every run is written to Liberty's log with who made it; NomaUBL records Liberty's account.
+Each call is made as the signed-in user: NomaUBL applies his own rights too. Every save and every run is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through.
 
 ---
 

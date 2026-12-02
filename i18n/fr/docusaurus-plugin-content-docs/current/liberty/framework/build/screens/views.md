@@ -162,12 +162,12 @@ Au-dessus de la grille, sur la ligne du nombre de lignes, un sélecteur propose 
 
 | Bouton | Vue | Présent si |
 |---|---|---|
-| **Édition** | La vue Édition | L'écran a une *Editor view*. |
-| **Liste** | La vue Liste | L'écran a une *Rows view*. |
-| **Lecture** | La vue Lecture | L'écran a une *Reader view*. |
+| **Édition** | La vue Édition | L'écran a une *Vue Édition*. |
+| **Liste** | La vue Liste | L'écran a une *Vue Liste*. |
+| **Lecture** | La vue Lecture | L'écran a une *Vue Lecture*. |
 | **Tableau** | La grille | Toujours. |
 | **Graphique** | Le graphique | Toujours. |
-| **Arbre** | L'arbre | L'écran a une *Tree view*. |
+| **Arbre** | L'arbre | L'écran a une *Vue Arbre*. |
 | **Résumé** | Le résumé | L'écran a une [vue Résumé](../../saved-views.md#summary). |
 
 L'écran s'ouvre sur la première des vues Édition, Liste, Lecture et Résumé dont il dispose, sinon sur le Tableau. Les trois nouvelles vues sont dessinées **par la grille elle-même** : sa barre d'outils reste au-dessus et s'y applique — recherche, **Exécuter**, le nombre de lignes maximal, les boutons de l'écran, **Vues**, **Filtres**, **Grouper**, **Colonnes**, **Exporter** —, de même que [la période et les choix du haut](./columns.md) et les filtres. Chacune présente toutes les lignes lues, pas seulement la page affichée.
@@ -178,27 +178,27 @@ Dans le concepteur, une vue est conservée dès que son premier champ — le tit
 
 ## La vue Lecture \{#reader\}
 
-La vue Lecture convient aux lignes que personne ne parcourt dans une grille mais que tout le monde lit : un référentiel de statuts, un ensemble de règles de gestion, un catalogue. **Grille → Vues → Reader view** :
+La vue Lecture convient aux lignes que personne ne parcourt dans une grille mais que tout le monde lit : un référentiel de statuts, un ensemble de règles de gestion, un catalogue. **Grille → Vues → Vue Lecture** :
 
 | Champ | Rôle |
 |---|---|
-| **Card title** *(obligatoire)* | Ce que la carte affiche en premier : une colonne, ou un texte avec des colonnes entre accolades (`{CODE} · {NAME}`). C'est aussi le titre de l'enregistrement choisi. |
-| **Card second line** | Une colonne ou un texte avec des colonnes entre accolades, sous le titre. |
+| **Titre de la carte** *(obligatoire)* | Ce que la carte affiche en premier : une colonne, ou un texte avec des colonnes entre accolades (`{CODE} · {NAME}`). C'est aussi le titre de l'enregistrement choisi. |
+| **Deuxième ligne de la carte** | Une colonne ou un texte avec des colonnes entre accolades, sous le titre. |
 | **Badge** | Une colonne affichée en étiquette colorée sur chaque carte, dans la couleur que donne sa liste de valeurs. |
-| **Badge colour** | Une colonne des lignes qui donne la couleur du badge (blue, green, orange, red, purple, yellow, neutral) quand sa liste n'en donne pas. |
-| **Grouped under** | La colonne dont les valeurs servent d'en-têtes aux groupes de cartes, chacun avec son effectif. |
-| **Chips** | Les colonnes proposées en pastilles au-dessus de la liste, avec leurs effectifs : une pastille par valeur pour une colonne codée, une seule pour une colonne oui / non. **Tous** vient en premier. |
-| **Tags** | Les colonnes affichées en étiquettes à côté du titre de l'enregistrement choisi (une colonne oui / non seulement quand elle vaut oui). |
-| **Short values** | Les colonnes affichées en tuiles sous le titre — une version, une date, un nombre ; une valeur vide est omise. |
-| **Texts read** | Les colonnes lues sur l'enregistrement choisi, chacune sous son libellé, dans cet ordre ; une valeur vide est omise. |
+| **Couleur du badge** | Une colonne des lignes qui donne la couleur du badge (blue, green, orange, red, purple, yellow, neutral) quand sa liste n'en donne pas. |
+| **Groupé sous** | La colonne dont les valeurs servent d'en-têtes aux groupes de cartes, chacun avec son effectif. |
+| **Pastilles** | Les colonnes proposées en pastilles au-dessus de la liste, avec leurs effectifs : une pastille par valeur pour une colonne codée, une seule pour une colonne oui / non. **Tous** vient en premier. |
+| **Étiquettes** | Les colonnes affichées en étiquettes à côté du titre de l'enregistrement choisi (une colonne oui / non seulement quand elle vaut oui). |
+| **Valeurs courtes** | Les colonnes affichées en tuiles sous le titre — une version, une date, un nombre ; une valeur vide est omise. |
+| **Textes lus** | Les colonnes lues sur l'enregistrement choisi, chacune sous son libellé, dans cet ordre ; une valeur vide est omise. |
 | **Note** | Une colonne affichée en dernier, sous forme de note mise en évidence. |
-| **When a record is picked** | Une action du menu de ligne exécutée sans message au choix d'une carte — un message marqué comme lu dès son ouverture. |
+| **Au choix d’un enregistrement** | Une action du menu de ligne exécutée sans message au choix d'une carte — un message marqué comme lu dès son ouverture. |
 
 ### Ce que voit le lecteur \{#reader-page\}
 
 L'écran s'ouvre sans enregistrement choisi : *Choisissez un enregistrement pour le lire.* Un clic sur une carte présente l'enregistrement à droite :
 
-- son titre, ses **étiquettes**, et les **actions de ligne** proposées sur cet enregistrement sous forme de boutons — avec l'icône de l'action quand elle en a une, uniquement celles dont les conditions sont remplies ;
+- son titre, ses **étiquettes**, et les **actions de ligne** proposées sur cet enregistrement sous forme de boutons — avec l'icône de l'action quand elle en a une (un bouton qui [interroge l'assistant](./actions-and-lifecycle.md#ask-assistant) affiche la marque de l'assistant ✦ quand il n'en désigne aucune), uniquement celles dont les conditions sont remplies ;
 - ses **valeurs courtes** en tuiles ;
 - chaque **texte** sous son titre, mis en forme tel qu'il est écrit : paragraphes conservés, lignes commençant par `-` ou `•` en liste, colonne au format `pairs` en une étiquette suivie de son texte sur chaque ligne ; une colonne codée affiche son libellé ;
 - la **note**, en dernier ;
@@ -206,7 +206,7 @@ L'écran s'ouvre sans enregistrement choisi : *Choisissez un enregistrement pour
 
 Une pastille restreint les cartes aux lignes qui portent sa valeur ; **Tous** les affiche de nouveau.
 
-*When a record is picked* n'exécute son action que sur une ligne où elle est proposée (ses conditions sont remplies) et pour un lecteur autorisé à l'exécuter : une action interdite à l'utilisateur ne lui est pas proposée, donc pas exécutée.
+*Au choix d’un enregistrement* n'exécute son action que sur une ligne où elle est proposée (ses conditions sont remplies) et pour un lecteur autorisé à l'exécuter : une action interdite à l'utilisateur ne lui est pas proposée, donc pas exécutée.
 
 ### Listes allégées sous un enregistrement \{#light-lists\}
 
@@ -327,16 +327,16 @@ Sous l'enregistrement choisi, une liste liée d'**au plus 15 lignes** est dessin
   <line x1="1000" y1="367.0" x2="930" y2="397" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vwe-arrow)"/>
 </svg>
 
-La vue Édition permet de modifier les enregistrements **à côté de leur liste**, comme dans les éditeurs de Liberty. **Grille → Vues → Editor view** :
+La vue Édition permet de modifier les enregistrements **à côté de leur liste**, comme dans les éditeurs de Liberty. **Grille → Vues → Vue Édition** :
 
 | Champ | Rôle |
 |---|---|
-| **Card title** *(obligatoire)* | Ce que la carte affiche en premier : une colonne ou un texte avec des colonnes entre accolades. C'est aussi le titre du formulaire. |
-| **Card second line** | Une colonne ou un texte avec des colonnes entre accolades ; vide, aucune ligne. |
+| **Titre de la carte** *(obligatoire)* | Ce que la carte affiche en premier : une colonne ou un texte avec des colonnes entre accolades. C'est aussi le titre du formulaire. |
+| **Deuxième ligne de la carte** | Une colonne ou un texte avec des colonnes entre accolades ; vide, aucune ligne. |
 | **Badge** | Une colonne affichée en étiquette colorée sur chaque carte (un état). |
-| **Grouped under** | La colonne dont les valeurs servent d'en-têtes aux groupes de cartes. |
+| **Groupé sous** | La colonne dont les valeurs servent d'en-têtes aux groupes de cartes. |
 
-L'écran s'ouvre sans enregistrement choisi : *Choisissez un enregistrement, ou ajoutez-en un.* Un clic sur une carte affiche **la fiche de l'enregistrement à droite, sur place** — le même formulaire que le dialogue, avec **Enregistrer**, **Annuler**, **Supprimer** et **Dupliquer**. **Annuler** rétablit le formulaire tel qu'il a été lu ; un enregistrement relit la liste. **＋ Nouveau**, en tête de liste, ouvre un formulaire vide ; il n'est proposé que si l'écran autorise l'ajout (une requête d'insertion, ni *No new record* ni *Read only*).
+L'écran s'ouvre sans enregistrement choisi : *Choisissez un enregistrement, ou ajoutez-en un.* Un clic sur une carte affiche **la fiche de l'enregistrement à droite, sur place** — le même formulaire que le dialogue, avec **Enregistrer**, **Annuler**, **Supprimer** et **Dupliquer**. **Annuler** rétablit le formulaire tel qu'il a été lu ; un enregistrement relit la liste. **＋ Nouveau**, en tête de liste, ouvre un formulaire vide ; il n'est proposé que si l'écran autorise l'ajout (une requête d'insertion, ni *Pas de nouvel enregistrement* ni *Lecture seule*).
 
 Choisir une autre carte, ou **Nouveau**, alors que le formulaire contient des modifications non enregistrées demande d'abord confirmation (*Modifications non enregistrées*).
 
@@ -456,16 +456,16 @@ Les étapes s'affichent dans la vue Édition, dans le dialogue de la fiche et su
   <line x1="1000" y1="297.0" x2="950" y2="224" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vwl-arrow)"/>
 </svg>
 
-La vue Liste présente les lignes comme la page des tâches de Nomaflow — pour une liste que l'on surveille et sur laquelle on agit. **Grille → Vues → Rows view** :
+La vue Liste présente les lignes comme la page des tâches de Nomaflow — pour une liste que l'on surveille et sur laquelle on agit. **Grille → Vues → Vue Liste** :
 
 | Champ | Rôle |
 |---|---|
-| **Row title** *(obligatoire)* | Ce que la ligne affiche en premier : une colonne ou un texte avec des colonnes entre accolades. |
-| **Second line** | Une ligne sous le titre, en police à chasse fixe (un identifiant) : une colonne ou un texte avec des colonnes entre accolades. |
-| **Grouped under** | Une ou deux colonnes dont les valeurs servent d'en-têtes à des groupes repliables, chacun avec son effectif. |
-| **Columns shown** | Les colonnes affichées sur chaque ligne après le titre : une colonne codée en étiquette colorée (une colonne oui / non en étiquette quand elle vaut oui), un texte long coupé à une ligne. |
+| **Titre de la ligne** *(obligatoire)* | Ce que la ligne affiche en premier : une colonne ou un texte avec des colonnes entre accolades. |
+| **Deuxième ligne** | Une ligne sous le titre, en police à chasse fixe (un identifiant) : une colonne ou un texte avec des colonnes entre accolades. |
+| **Groupé sous** | Une ou deux colonnes dont les valeurs servent d'en-têtes à des groupes repliables, chacun avec son effectif. |
+| **Colonnes affichées** | Les colonnes affichées sur chaque ligne après le titre : une colonne codée en étiquette colorée (une colonne oui / non en étiquette quand elle vaut oui), un texte long coupé à une ligne. |
 
-Sur chaque ligne, les **actions de ligne dotées d'une icône** sont des boutons placés en bout de ligne — uniquement celles proposées sur cette ligne —, et **⋯** ouvre le menu de la ligne pour les autres. Un clic sur le titre ouvre l'enregistrement. L'icône d'une action se règle dans le concepteur d'actions (**Icon** : *A row action with an icon is a button on each row of the rows view*) — voir [Actions et cycle de vie](./actions-and-lifecycle.md).
+Sur chaque ligne, les **actions de ligne dotées d'une icône** sont des boutons placés en bout de ligne — uniquement celles proposées sur cette ligne —, et **⋯** ouvre le menu de la ligne pour les autres. Un clic sur le titre ouvre l'enregistrement. L'icône d'une action se règle dans le concepteur d'actions (**Icône** : *Une action de ligne avec une icône devient un bouton sur chaque ligne de la vue Liste.*) — voir [Actions et cycle de vie](./actions-and-lifecycle.md).
 
 ### Dates en toutes lettres \{#dates\}
 
@@ -475,7 +475,7 @@ Dans les vues Lecture et Liste, une date s'affiche comme on la lit : **Aujourd'h
 
 ## Un écran à enregistrement unique \{#single-record\}
 
-Un paramétrage — quelques valeurs qu'une application conserve une seule fois — n'a pas besoin d'une grille pour une seule ligne. Un écran dont la case **One record** est cochée (**Grille → Vues**, enregistrée sous `single_record`) s'ouvre directement sur **le formulaire** de cet enregistrement : ni barre d'exécution, ni liste, ni barre d'outils de grille ; le formulaire porte le titre de l'écran et s'enregistre sur place avec **Enregistrer** et **Annuler** en dessous. **Annuler** rétablit le formulaire tel qu'il a été lu ; après un enregistrement, l'enregistrement est relu.
+Un paramétrage — quelques valeurs qu'une application conserve une seule fois — n'a pas besoin d'une grille pour une seule ligne. Un écran dont la case **Un seul enregistrement** est cochée (**Grille → Vues**, enregistrée sous `single_record`) s'ouvre directement sur **le formulaire** de cet enregistrement : ni barre d'exécution, ni liste, ni barre d'outils de grille ; le formulaire porte le titre de l'écran et s'enregistre sur place avec **Enregistrer** et **Annuler** en dessous. **Annuler** rétablit le formulaire tel qu'il a été lu ; après un enregistrement, l'enregistrement est relu.
 
 Si la lecture ne renvoie aucune ligne, l'écran affiche sa grille comme n'importe quel autre.
 
@@ -487,9 +487,9 @@ Une entrée de menu peut ouvrir plusieurs écrans d'une même application comme 
 
 | Champ | Valeur |
 |---|---|
-| **What it opens** | *page* |
-| **Opens** | `/screens/<app>/<entry>` — `<entry>` est l'**Id** de cette entrée de menu |
-| **Screens the page works through** *(Advanced)* | Les écrans, dans l'ordre des onglets |
+| **Ce qu’elle ouvre** | *page* |
+| **Ouvre** | `/screens/<app>/<entry>` — `<entry>` est l'**Id** de cette entrée de menu |
+| **Écrans utilisés par la page** *(Advanced)* | Les écrans, dans l'ordre des onglets |
 
 La page reprend le libellé et l'icône de l'entrée comme titre ; un sélecteur placé au-dessus nomme chaque écran par son libellé. Chaque onglet présente son écran comme une page le fait — sa grille, ses vues, sa fiche, sans en-tête propre — et le conserve en l'état (lignes, filtres, formulaire en cours de saisie) quand un autre onglet est choisi.
 
@@ -560,7 +560,11 @@ Dans l'étape *Ce qu'il est*, **Au clic sur une ligne** → **Comportement** *Ou
 - **Retour** ramène à l'écran tel qu'il a été laissé — ses lignes, l'enregistrement choisi, ses filtres ;
 - toute autre adresse s'ouvre dans l'onglet du navigateur.
 
-Une action qui ouvre une adresse de l'application dans le même onglet (une étape *Ouvrir un lien* dont **In a new tab** est décochée) se comporte de la même façon — voir [Actions et cycle de vie](./actions-and-lifecycle.md).
+Une action qui ouvre une adresse de l'application dans le même onglet (une étape *Ouvrir un lien* dont **Dans un nouvel onglet** est décochée) se comporte de la même façon — voir [Actions et cycle de vie](./actions-and-lifecycle.md).
+
+### Revenir à la page d'origine \{#back\}
+
+Toute page atteinte depuis une autre — depuis une carte de tableau de bord, une ligne, un lien ou un bouton, dans un onglet à elle — affiche **Retour** au-dessus de son contenu : un clic ramène à la page d'où elle a été ouverte et ferme l'onglet qu'elle occupait. Une page ouverte depuis le menu, depuis la barre d'onglets ou par une adresse saisie dans le navigateur n'a pas de **Retour** : elle n'a pas de page d'origine.
 
 ### Parcourir les lignes \{#step\}
 
@@ -568,13 +572,13 @@ Une page ouverte depuis une ligne **parcourt les lignes** de la grille. À côt�
 
 ### La page pour certaines lignes seulement \{#route-when\}
 
-**The page only when** (sous la **Route de page**, enregistré sous `row_click_route_when`) donne les règles qu'une ligne doit remplir pour que la page s'ouvre — chacune un **Field** et les valeurs qu'il doit prendre (**Is one of**), toutes devant être remplies. Toute autre ligne ouvre **la fiche de l'écran**. Un événement qui désigne une facture ouvre la facture ; un événement qui n'en désigne aucune ouvre son détail. Le parcours ne passe que par les lignes concernées par la page.
+**La page seulement si** (sous la **Route de page**, enregistré sous `row_click_route_when`) donne les règles qu'une ligne doit remplir pour que la page s'ouvre — chacune un **Champ** et les valeurs qu'il doit prendre (**Est l’une de**), toutes devant être remplies. Toute autre ligne ouvre **la fiche de l'écran**. Un événement qui désigne une facture ouvre la facture ; un événement qui n'en désigne aucune ouvre son détail. Le parcours ne passe que par les lignes concernées par la page.
 
 ---
 
 ## Un écran en direct \{#live\}
 
-Un écran peut relire sa liste de lui-même toutes les N secondes (`refresh_seconds`, de 5 à 3600) — pour un ordonnanceur, une file d'attente, un écran de supervision. À côté du nombre de lignes, la case **En direct (toutes les 10 s)** est cochée ; la décocher suspend la relecture jusqu'à ce qu'elle soit cochée de nouveau.
+Un écran peut relire sa liste de lui-même toutes les N secondes — **Relire toutes les (secondes)** à l'étape *Ce qu'il est* (`refresh_seconds`, de 5 à 3600), vide pour une lecture à la demande — pour un ordonnanceur, une file d'attente, un écran de supervision. À côté du nombre de lignes, la case **En direct (toutes les 10 s)** est cochée ; la décocher suspend la relecture jusqu'à ce qu'elle soit cochée de nouveau.
 
 La liste n'est pas relue pendant une lecture en cours, quand une fenêtre est ouverte par-dessus l'écran (un enregistrement en cours de modification n'est jamais relu sous les yeux de l'utilisateur), quand l'onglet du navigateur est masqué ou quand un autre onglet de l'espace de travail est affiché.
 
@@ -590,7 +594,7 @@ Un écran ouvert depuis un lien qui précise ce qu'il faut afficher (filtres, p�
 
 ## L'en-tête de l'écran \{#header\}
 
-Un écran a pour titre son **libellé**, dans la langue du lecteur. En dessous, sa **Description** (étape *Ce qu'il est*, avec ses traductions) indique à quoi sert l'écran, quand elle apporte plus que le libellé ; son info-bulle donne le connecteur et la requête de lecture. L'onglet de l'espace de travail nomme l'écran et son application par le nom de l'application.
+Un écran a pour titre son **libellé**, dans la langue du lecteur. En dessous, sa **Description** (étape *Ce qu'il est*, aussi dans les autres langues) indique à quoi sert l'écran, quand elle apporte plus que le libellé ; son info-bulle donne le connecteur et la requête de lecture. L'onglet de l'espace de travail nomme l'écran et son application par le nom de l'application.
 
 ---
 
@@ -606,5 +610,5 @@ Les vues suivent les permissions de l'écran : un utilisateur autorisé à exéc
 - **Composer les titres de carte avec deux colonnes.** `{CODE} · {NAME}` se lit mieux qu'un code seul, et la recherche trouve les deux.
 - **Donner une icône aux actions de ligne** sur un écran en vue Liste : elles deviennent des boutons accessibles en un clic sur chaque ligne.
 - **Utiliser les étapes pour les enregistrements paramétrés pas à pas.** Une ligne d'étape comme `{TRIGGER_STATUS}` indique ce que contient l'onglet avant même de l'ouvrir.
-- **Restreindre une route de page avec *The page only when*** quand seules certaines lignes ont une page : les autres ouvrent toujours leur fiche.
+- **Restreindre une route de page avec *La page seulement si*** quand seules certaines lignes ont une page : les autres ouvrent toujours leur fiche.
 - **Garder les écrans en direct légers.** Un intervalle court relit la liste pour chaque utilisateur qui l'a ouverte ; 10 à 60 secondes conviennent à la plupart des écrans de supervision.

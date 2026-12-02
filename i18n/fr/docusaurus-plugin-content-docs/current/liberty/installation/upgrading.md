@@ -89,7 +89,7 @@ Framework et applications sont mis à jour en une seule exécution. Pour actuali
 
 Un wheel qui demande une version de Liberty Next plus récente que celle sur laquelle il est installé est refusé avant toute écriture. Avec `./liberty upgrade --apps`, le wheel est installé après la nouvelle image du framework, et c'est cette image qui sert de comparaison — voir [La version de Liberty Next requise](./deploy-prebuilt-apps.md#framework-version). `--any-framework` (`./liberty upgrade --apps <wheel> --any-framework`, `liberty-ops upgrade --apps <wheel> --any-framework`) force l'installation du wheel.
 
-Ce qui appartient à l'installation reste inchangé, `--force-config` compris : les pools, la **Database** et les **Other databases** d'un connecteur SQL (une par environnement), le serveur et les environnements d'un connecteur API. Voir [Applications sous licence](./deploy-prebuilt-apps.md).
+Ce qui appartient à l'installation reste inchangé, `--force-config` compris : les pools, la **Base de données** et les **Autres bases de données** d'un connecteur SQL (une par environnement), le serveur et les environnements d'un connecteur API. Voir [Applications sous licence](./deploy-prebuilt-apps.md).
 
 ---
 

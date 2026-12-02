@@ -340,7 +340,7 @@ Sous le champ, une ligne indique ce que donne la clé **enregistrée** — *Save
 | **Acting user secret** | Secret partagé avec une autre application autorisée à agir pour un utilisateur — un rôle doté du droit **Agir pour un utilisateur**. Vide = désactivé. |
 
 :::info[Réinitialisation de mot de passe en self-service]
-Quand **Auth Mode = `internal`** (ou `both`), l'écran de connexion affiche un lien *Mot de passe oublié ?*. L'utilisateur saisit son identifiant et son e-mail ; en cas de correspondance avec un compte actif, un lien à usage unique valable 60 minutes est envoyé à l'e-mail enregistré. Le lien ouvre une page dédiée pour choisir un nouveau mot de passe.
+Quand **Auth Mode = `internal`** (ou `both`), l'écran de connexion affiche un lien *Mot de passe oublié ?*. L'utilisateur saisit son identifiant et son e-mail ; en cas de correspondance avec un compte actif doté d'un mot de passe local, un lien à usage unique valable 60 minutes est envoyé à l'e-mail enregistré. Un compte qui se connecte seulement par la connexion unique ne reçoit aucun lien, et l'écran répond de la même façon : rien ne révèle le type du compte. Le lien ouvre une page dédiée pour choisir un nouveau mot de passe.
 
 Requiert un **SMTP** configuré dans *Onglet 5 — Email*. Les jetons sont enregistrés dans `F564255` (voir [Tables de base de données](../../references/database-tables.md#f564255--tokens-de-réinitialisation-de-mot-de-passe)) et sont invalidés dès qu'ils ont été utilisés.
 :::

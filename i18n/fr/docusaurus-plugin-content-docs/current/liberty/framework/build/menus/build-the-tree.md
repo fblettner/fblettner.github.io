@@ -207,22 +207,22 @@ La ligne au-dessus de l'arbre nomme l'application — son nom, sinon son identif
 
 ## Le formulaire de l'Inspecteur
 
-Cliquer une ligne → le panneau de droite charge le formulaire de l'entrée, en trois onglets — **General**, **Advanced** et **Translations**. Chaque champ porte une phrase d'aide courte, l'explication complète derrière **plus**. Les champs s'adaptent à ce que l'entrée ouvre :
+Cliquer une ligne → le panneau de droite charge le formulaire de l'entrée, en deux onglets — **General** et **Advanced**. Chaque champ porte une phrase d'aide courte, l'explication complète derrière **plus**. Les champs s'adaptent à ce que l'entrée ouvre :
 
 | Champ | Onglet | Notes |
 |---|---|---|
 | **Id** | General | Un nom court pour l'entrée, unique dans son application. Le renommer ici met à jour automatiquement le dossier de chaque enfant. Les références entre fichiers (par exemple la page d'accueil d'un autre connecteur qui pointe vers cette entrée) demandent une correction manuelle — passer d'abord par *Rechercher les usages*. |
-| **Label** | General | Le texte du menu latéral. |
-| **Icon** | General | L'une des [icônes du menu latéral](./translations-and-icons.md#icons). |
-| **What it opens** | General | *Screen (designed view)*, *Query (raw table view)*, *Endpoint (API call)*, *Dashboard (widget grid)*, *Page (frontend route)*, *Job (run it, follow its log)*, *Link (an address, opened in a new tab)* — voir [Types d'éléments](./item-types.md). Vide = dossier. Passer de feuille à dossier efface ce qu'elle ouvre et ses valeurs fixes. |
+| **Libellé** | General | Le texte du menu latéral. |
+| **Icône** | General | L'une des [icônes du menu latéral](./translations-and-icons.md#icons). |
+| **Ce qu’elle ouvre** | General | *Screen (designed view)*, *Query (raw table view)*, *Endpoint (API call)*, *Dashboard (widget grid)*, *Page (frontend route)*, *Job (run it, follow its log)*, *Link (an address, opened in a new tab)* — voir [Types d'éléments](./item-types.md). Vide = dossier. Passer de feuille à dossier efface ce qu'elle ouvre et ses valeurs fixes. |
 | **Application** | General | Pour une requête ou un point d'accès : l'application qui le porte. Vide = celle-ci. |
-| **Opens** | General | Choisi parmi les cibles valides pour ce que l'entrée ouvre et son application. |
-| **Folder** | Advanced | Le dossier où se range l'entrée, choisi parmi les dossiers ; vide pour le haut du menu. Les actions d'indentation et de désindentation de l'arbre le modifient aussi. |
-| **Fixed values** | Advanced | Des valeurs transmises à ce qui s'ouvre — un filtre déjà renseigné. Une ligne par valeur : son nom, choisi parmi les filtres de l'écran ouvert ou les paramètres de la requête ouverte (ou saisi), puis la valeur. Une ligne laissée sans nom n'est pas enregistrée. |
-| **Only for the roles** | Advanced | N'affiche l'entrée qu'à ces rôles. Voir [Permissions et rôles](./permissions-and-roles.md). |
-| **Screens the page works through** | Advanced | Pour une entrée qui ouvre une page livrée par une application : les écrans de l'application par lesquels la page lit et enregistre. Qui reçoit l'entrée reçoit aussi ce dont ces écrans ont besoin — voir [Une page livrée par une application](./item-types.md#app-page). |
-| **Keep on upgrade** | Advanced | Une mise à jour de l'application laisse cette entrée telle qu'enregistrée ici. |
-| **Translations** | Translations | Le libellé dans les autres langues. Voir [Traductions et icônes](./translations-and-icons.md). |
+| **Ouvre** | General | Choisi parmi les cibles valides pour ce que l'entrée ouvre et son application. |
+| **Dossier** | Advanced | Le dossier où se range l'entrée, choisi parmi les dossiers ; vide pour le haut du menu. Les actions d'indentation et de désindentation de l'arbre le modifient aussi. |
+| **Valeurs fixes** | Advanced | Des valeurs transmises à ce qui s'ouvre — un filtre déjà renseigné. Une ligne par valeur : son nom, choisi parmi les filtres de l'écran ouvert ou les paramètres de la requête ouverte (ou saisi), puis la valeur. Une ligne laissée sans nom n'est pas enregistrée. |
+| **Seulement pour les rôles** | Advanced | N'affiche l'entrée qu'à ces rôles. Voir [Permissions et rôles](./permissions-and-roles.md). |
+| **Écrans utilisés par la page** | Advanced | Pour une entrée qui ouvre une page livrée par une application : les écrans de l'application par lesquels la page lit et enregistre. Qui reçoit l'entrée reçoit aussi ce dont ces écrans ont besoin — voir [Une page livrée par une application](./item-types.md#app-page). |
+| **Conserver à la mise à niveau** | Advanced | Une mise à jour de l'application laisse cette entrée telle qu'enregistrée ici. |
+| **Dans les autres langues** | General | Sous les champs de l'onglet General : le libellé dans chacune des autres langues, une ligne par langue. Voir [Traductions et icônes](./translations-and-icons.md). |
 
 Les modifications s'appliquent **aussitôt en mémoire** — la ligne de l'arbre suit la saisie. C'est le bouton *Enregistrer* au niveau de la page qui écrit sur disque.
 
@@ -232,7 +232,7 @@ Les modifications s'appliquent **aussitôt en mémoire** — la ligne de l'arbre
 
 Renommer un **Id** est plus engageant que les autres champs parce que chaque référence doit être mise à jour :
 
-1. **Enfants** : le **Folder** des enfants est mis à jour automatiquement.
+1. **Enfants** : le **Dossier** des enfants est mis à jour automatiquement.
 2. **Entre fichiers** : le champ `home` d'un connecteur, ou un élément d'un autre menu qui référence celui-ci, n'est pas mis à jour. Utiliser **Rechercher les usages** (sur le panneau de l'entrée) avant de renommer pour voir chaque endroit qui référence l'élément.
 
 Pour un renommage lourd, le schéma sûr est **Rechercher les usages → Cloner → corriger les références → supprimer l'ancien** — le nouvel id peut prendre le relais pendant la mise à jour de chaque référence.
@@ -280,8 +280,8 @@ Le filtre est insensible à la casse et trouve la sous-chaîne n'importe où dan
 | Deux éléments de même identifiant dans le même menu. | **Enregistrer** signale *a le même identifiant qu'une autre entrée* et n'envoie rien. | Choisir un identifiant unique. |
 | Une entrée rangée sous un dossier qui n'existe pas. | **Enregistrer** signale *est sous un dossier qui n'existe pas*. | Choisir un dossier dans la liste déroulante — seuls les dossiers existants y figurent. |
 | Cycle de parent (A → B → A). | La validation à l'enregistrement échoue (« cycle de parent »). | L'indentation/désindentation de l'éditeur d'arbre ne crée jamais de cycle ; seules les éditions TOML directes le font. |
-| Une feuille qui n'ouvre rien. | **Enregistrer** signale *n'ouvre rien : choisissez ce qu'elle ouvre*. | Renseigner **Opens** dans l'Inspecteur. |
-| Dossier avec **Opens** renseigné. | La validation à l'enregistrement échoue (« un dossier ne peut pas porter de cible »). | Soit retirer la cible, soit définir un type non-dossier. |
+| Une feuille qui n'ouvre rien. | **Enregistrer** signale *n'ouvre rien : choisissez ce qu'elle ouvre*. | Renseigner **Ouvre** dans l'Inspecteur. |
+| Dossier avec **Ouvre** renseigné. | La validation à l'enregistrement échoue (« un dossier ne peut pas porter de cible »). | Soit retirer la cible, soit définir un type non-dossier. |
 | Feuille tableau de bord ou page avec une **Application**. | La validation à l'enregistrement échoue. | Ces deux types de feuille ne portent pas de connecteur ; laisser le champ vide. |
 | Renommer un élément sans vérifier *Rechercher les usages*. | Le `home` d'un autre connecteur ou la référence d'un autre menu casse silencieusement. | Toujours vérifier Rechercher les usages avant de renommer. |
 

@@ -1,7 +1,7 @@
 ---
 title: Dashboards and Data Explorer in Liberty
 description: "NomaUBL's dashboards in Liberty — Billing overview, Operations, Statistics and the IT dashboard with its recoveries — and the Data Explorer that analyses NomaUBL's invoices beside JD Edwards' address book, receivables and payables. What differs from NomaUBL's own pages."
-keywords: [NomaUBL, Liberty, dashboards, billing overview, operations, statistics, IT dashboard, recoveries, resend all, reprocess all, Data Explorer, JD Edwards, receivables, payables, SAP, NetSuite, custom ERP]
+keywords: [NomaUBL, Liberty, dashboards, billing overview, operations, statistics, IT dashboard, recoveries, scheduler, pause the pollers, recompute, error rate, retry rate, resend all, reprocess all, Data Explorer, JD Edwards, receivables, payables, SAP, NetSuite, custom ERP]
 ---
 
 # Dashboards and Data Explorer in Liberty
@@ -147,6 +147,7 @@ What each figure means is documented on the NomaUBL pages linked below; this pag
 - **Each figure is compared with the previous period** of the same length, its change in green or red as it is good or bad.
 - **Each figure, bar or line opens what it counts**: the [E-Invoicing](./invoices.md) list on the same period, direction and statuses — or the invoice itself when the line names one.
 - **Excel** and **PDF** export the dashboard as it is shown; **↻** reads it again, and the time of the reading is shown beside.
+- **The key figures are small cards**, in a strip at their natural height — those of the Billing overview, of Statistics and the IT dashboard's recovery cards.
 - **Each dashboard opens on its own period**: the current month for the *Billing overview*, the last 30 days for *Operations*, the current year for *Statistics*.
 - **Each dashboard reads the NomaUBL environment the user picked** — see [Several environments](./setup.md#environments).
 
@@ -198,9 +199,18 @@ NomaUBL's pivot becomes **Detail by activity, status and reason**, drawn with th
 
 Operational health, what IT has to do, processing and what runs now. Documented in NomaUBL: [IT dashboard](../application/tech-dashboard.md). It has no period and reads itself again every 30 seconds (*Live*); it is given to the administrator role.
 
+**Recompute**, in the dashboard's bar, has NomaUBL count again the figures it keeps a while — the documents processed per day —; a notice says when they were counted. The 30-second reading goes on as before.
+
 ### Health and activity
 
-*Application*, *Database*, *Disk*, *Memory*, *Scheduler* and *Configuration* each in a card, coloured by its state; then *Documents processed per day*, *Processing time per template*, *Scheduler*, *Active sessions*, *Retry rate*, *System*, *Configuration check*, *Folders* and *Database tables*.
+*Application*, *Database*, *Disk*, *Memory* and *Scheduler* each in a card, coloured by its state; *Memory* adds the garbage collector's figures (*GC: 62 runs, 0.3 s paused (5 ms avg)*). Then *Documents processed per day*, *Processing time per template*, *Processing in progress*, *Live processing events*, *Scheduler*, *Active sessions*, *Recent errors*, *System*, *Configuration check*, *Folders* and *Database tables*.
+
+| Card | In Liberty |
+|---|---|
+| **Scheduler** | How many of NomaUBL's jobs are active (*4 active of 6*: the import, the status retrieval, e-reporting and each batch), the quiet window (*(now)* while it lasts) and the next job with its time. **Pause the pollers** holds the platform import and the status retrieval — those switched on — until NomaUBL restarts, their settings unchanged; **Resume the pollers** lifts it; **Scheduled jobs** opens [the list](./sync-and-jobs.md#scheduled-jobs). |
+| **Error rate · 14 days** | Today's validation errors, coloured against the 13 days before, as NomaUBL does: red more than 20 % above their daily average, orange within 20 %, green more than 20 % below; under it, the total over 14 days and the daily average. |
+| **Retry rate · 14 days** | The retries (9904 / 9907) for the invoices sent, coloured with NomaUBL's thresholds: orange from 3 %, red from 10 %. |
+| **Configuration** | The errors and warnings of NomaUBL's configuration check. |
 
 - **Processing in progress** — each running process with a **Stop** button: confirmed first, the process and its own sub-processes are stopped; the invoices in progress stay in their state and the input files stay in place.
 - **Live processing events** — read every 5 seconds.
@@ -217,7 +227,9 @@ The four "to do" cards carry NomaUBL's bulk recoveries, each offered only when i
 | **To reprocess** | **Reprocess all (n)** | Regenerates the deposited invoices (200) not transmitted, on a template that allows it, from their archived source — without sending, the status kept. |
 | **To reprocess in full** | **Reprocess all (n)** | Reprocesses in full the invoices whose validation failed (9905): enrichment refreshed, UBL regenerated, validated and sent as the settings say. |
 
-Each button asks for a confirmation that states the count, then a window **follows NomaUBL's job**: processed, succeeded, failed, as it goes. **Cancel** stops a resend before its next invoice (the invoices already sent stay sent); **Run in background** closes the window while the job goes on, shown on its card, and the user is told when it ends.
+**Open the invoices**, on *Send failed*, *To reprocess* and *To reprocess in full*, opens the [E-Invoicing](./invoices.md) list on their status (9904, 200, 9905).
+
+Each recovery button asks for a confirmation that states the count, then a window **follows NomaUBL's job**: processed, succeeded, failed, as it goes. **Cancel** stops a resend before its next invoice (the invoices already sent stay sent); **Run in background** closes the window while the job goes on, shown on its card, and the user is told when it ends.
 
 ---
 

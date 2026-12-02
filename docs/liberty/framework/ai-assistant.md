@@ -1,7 +1,7 @@
 ---
 title: AI assistant
-description: "The Liberty Next AI assistant: the drawer opened from the Assistant button, the page context it receives, files attached to a question, saved conversations and notes, starter questions and follow-ups, the model picker, what it can do (read the connectors' queries, search the catalogue, describe the installation, follow playbooks, call the applications' tools, read the jobs and the server log, call API endpoints, propose configuration), how it is restricted (ai:chat, the permissions of each tool, allowed connectors, read-only queries, data scope), and its settings."
-keywords: [Liberty Next, AI assistant, Anthropic, Claude, ai:chat, page context, starter questions, playbooks, operations tools, model picker, tools, list_connectors, sql_query, search_catalog, screen_write, screen_write_many, screen_action, job_run, ai:write, sensitive data, api_call, scaffold, data scope, attach a file, conversations, notes, application tools, MCP]
+description: "The Liberty Next AI assistant: the drawer opened from the Assistant button, the page context it receives, questions asked from a row, a card or a failed job run, files attached to a question, saved conversations and notes, starter questions and follow-ups, the model picker, what it can do (read the connectors' queries, search the catalogue, describe the installation, follow playbooks, call the applications' tools, read the jobs and the server log, call API endpoints, propose configuration), how it is restricted (ai:chat, the permissions of each tool, allowed connectors, read-only queries, data scope), and its settings."
+keywords: [Liberty Next, AI assistant, Anthropic, Claude, ai:chat, page context, ask_assistant, Ask the assistant, failed run, starter questions, playbooks, operations tools, model picker, tools, list_connectors, sql_query, search_catalog, screen_write, screen_write_many, screen_action, job_run, ai:write, sensitive data, api_call, scaffold, data scope, attach a file, conversations, notes, application tools, MCP]
 ---
 
 # AI assistant
@@ -181,6 +181,20 @@ A line under the drawer's header shows what is sent — *Page: orders · filters
 
 ---
 
+## Asked from a row, a card or a failed run \{#asked\}
+
+The assistant can also be asked from where the question arises, without typing it:
+
+- **A screen's row menu, toolbar or form tab, a dashboard card** — an action *Ask the assistant* (`ask_assistant`) builds the question from the row: *Help me understand this error: rule BR-FR-10, message …, document 00001 RI*. It is set like any action of the screen — see [Ask the assistant about a row](./build/screens/actions-and-lifecycle.md#ask-assistant).
+- **A page an application ships** — the page hands its own question (`sdk.askAssistant`, see [Pages an application ships](./apps/plugins.md#pages)).
+- **A job run that failed** — on the run's page in Nomaflow, **Ask the assistant** beside its state, and a small ✦ button beside each failed step (*Ask the assistant why this step failed*). The question names the job, the step and its type, then the run's facts — its id, when it started, the attempt —, its environment, and the error's telling line (a Python error's last line, cut at 500 characters): *Why did step 2 (call_plugin) of job nightly-import fail? Run 1842, started 2026-12-02 02:00, attempt 1. Environment: jde_prod. Error: …*.
+
+The drawer opens on a **new conversation** — the one under way stays in the history — and the question is sent at once, with what the page tells it, as any question; an action may leave it in the input instead, for the user to complete. While an answer is still coming, nothing is interrupted: the question waits in the input.
+
+These entries are offered only to a user who holds `ai:chat`, and the screens' and cards' ones only while the assistant is on.
+
+---
+
 ## Starter questions \{#starters\}
 
 On an empty conversation, the drawer offers questions suited to where the user is: those of the current screen (or of the Data Explorer page, or of the page an application ships), else those of the application, else those set for everywhere — the most specific place that has questions wins. An application can group them under headings, shown as pills above the questions; after an answer, the follow-ups take their place. When an application ships its questions in several languages, the drawer shows them in the user's language.
@@ -194,6 +208,8 @@ Questions come from two sources:
 
 ## What it can do \{#tools\}
 
+### Read and find \{#tools-read\}
+
 | Tool | Does | Setting |
 |---|---|---|
 | `list_connectors` | Lists the connectors with the **read** queries and the endpoints the user may run (descriptions, no SQL, no credentials). On a large installation it answers with an overview, then narrows to one connector or to keywords. | **Connector tools** (on by default). |
@@ -204,13 +220,20 @@ Questions come from two sources:
 | `search_catalog` | Finds a screen, a menu entry, a dashboard, a Data Explorer model, a job or a playbook by keyword, without reading the whole configuration. | Always. |
 | Application tools | Functions an application ships for its own subject, named `<app>_<id>`. Read-only. See [Liberty Next → Logic → AI](#settings-ai). | **The applications' tools** (on by default). |
 | `remember_note` | Proposes a note for later conversations — see [Conversations and notes](#history). | Always. |
-| `screen_form`, `screen_write`, `screen_write_many`, `screen_action`, `job_form`, `job_run` | Read what a screen lets its user do, then add, change or delete a record — or up to 50 records on one card —, or run an action of the screen, through the screen's own queries and rules; read a job as its page shows it, then run it — see [Write through a screen](#write). | **Write tools** (off by default), with the `ai:write` permission. |
 | Playbooks | Lists the applications' procedures and loads the one that fits — see [Playbooks](#playbooks). | Always. |
+
+### Write, operations and external calls \{#tools-write\}
+
+| Tool | Does | Setting |
+|---|---|---|
+| `screen_form`, `screen_write`, `screen_write_many`, `screen_action`, `job_form`, `job_run` | Read what a screen lets its user do, then add, change or delete a record — or up to 50 records on one card —, or run an action of the screen, through the screen's own queries and rules; read a job as its page shows it, then run it — see [Write through a screen](#write). | **Write tools** (off by default), with the `ai:write` permission. |
 | `jobs_status`, `server_log`, `integrity_checks` | The Nomaflow jobs with their schedule, last run and next start, and one job's recent runs with the failing step; the recent server log lines, by level and text; the configuration cross-checks. | **Operations tools** (off by default); superusers only. |
 | `api_call` | Calls an endpoint of an API connector. | **API tool** (off by default — an endpoint may change data). |
 | `api_run` | Calls an endpoint marked **Changes data** — a report submitted, an orchestration run. `api_call` refuses such an endpoint. In the chat it proposes a card; nothing is sent until the user applies it. See [API endpoints](./build/api-endpoints.md#writable). | **API tool** and **Write tools**, for a user holding `ai:write` and the endpoint's permission; over MCP, **Allow changes over MCP** as well. |
 | Scaffold tools | Propose a query, a dictionary entry, a screen or a menu item; the user reviews the proposal and applies it. | **Scaffold tools** (off by default); superusers only. |
 | Web fetch | Reads pages of the allowed domains. | **Allowed domains** (none by default). |
+
+### Limits and safeguards \{#tools-limits\}
 
 The assistant only uses existing named queries: it does not write SQL against the database. Beyond **Rows per query, at most**, a result is marked as truncated and the assistant is told not to count or add up the rows it received: it narrows its filters, or computes the figure with the Data Explorer tools. A tool result above 60,000 characters is cut, and the assistant is asked to narrow its call. A question that uses all its tool rounds (**Max tool iterations**, 15 by default) ends on a closing answer: what was done, what was found, what is left — and the user can ask to continue.
 
@@ -233,13 +256,19 @@ With the **Write tools** on, the assistant can do what a user does in a screen o
 
 The record is read through the screen's read query, and the form's rules apply: a missing required column, a value outside its list, a column or a record the screen holds read-only are refused with the reason. The save then runs as from the form — dictionary rules, sequences, related tables, audit, data scope, change package, notification rules — and so do the screen's save hooks and the steps of its actions, each under its own permission. A value picked in a list fills its sibling columns, as in the form; a sibling the request gives is kept.
 
+### Locks and confirmation \{#write-confirm\}
+
 **Three locks, all needed:** the **Write tools** setting, the `ai:write` permission of the role, and the permission of each query, endpoint or plugin that runs, as in the screen — `job:<id>` for a job.
 
 **Who confirms.** In the drawer the tools only propose: the user gets a card — *Change sales/orders — … — STATUS: 'OPEN' → 'CLOSED'*, or the action with the screen's confirmation and what it runs — and nothing happens until **Apply**; **Skip** drops the step. Over [MCP](./mcp.md#changes), these tools exist only where **Allow changes over MCP** is on, and the client asks its user before calling one.
 
+### Several records and jobs \{#write-many-jobs\}
+
 **Several records.** Every record of the list is checked before the first is written: if the screen refuses one, nothing is written and the answer names each refused record with its reason. One **Apply** then writes them in order, each as `screen_write` writes one. Should a save still fail midway, it stops there: the records before it stay written, and the answer says how many. Beyond 50 records, the grid's Excel import is the way.
 
 **Jobs.** A run is queued and goes on in the background; the assistant follows it with `job_form`, and the user sees it in the Nomaflow [run history](../nomaflow/runs/history.md). A job that is already running is refused. A job that loads a file the user brings asks for it **on the card** — one picker per file step, with the kinds of file the job's upload takes: **Apply** sends the file through the job's own upload and runs the job with it. The file never goes through the model. From Claude Desktop, the file comes from the [extension's folder](./mcp.md#files).
+
+### Refusals and what is kept \{#write-refused\}
 
 | Refused | Reason given |
 |---|---|
@@ -383,7 +412,7 @@ A **playbook** is a step-by-step procedure an application ships for the assistan
 ## Who can use it, and on what \{#access\}
 
 - The user needs the `ai:chat` permission (a role's *AI assistant* rule, in **Beyond the menus**).
-- `ai:chat` opens the drawer; each tool then checks what the screens check, for the signed-in user:
+- `ai:chat` opens the drawer, and gives the *Ask the assistant* entries of the screens, the cards and the failed runs; each tool then checks what the screens check, for the signed-in user:
 
   | Tool | The user needs |
   |---|---|

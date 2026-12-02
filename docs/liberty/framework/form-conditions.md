@@ -99,7 +99,7 @@ A condition names a **field** of the same row and the **value** it must have —
 
 A setting holds a list of conditions: **all of them** must match (AND). Values are compared as text, without their leading and trailing spaces, so a code padded with spaces still matches. Field names are matched regardless of case.
 
-In the Screen Designer, each setting is a list in the column's settings: **+ add** opens a condition, with the **Field** picked from the screen's columns and one or several **Value** entries.
+In the Screen Designer, each setting is a list in the column's settings: **+ add** opens a condition, with the **Field** picked from the screen's columns and the values it **Is one of** — one or several.
 
 ---
 
@@ -135,7 +135,7 @@ A row that does not match is read-only: plain cells in the grid, a view-only dia
 
 ## Buttons of a form tab \{#tab-buttons\}
 
-A button set on a tab of the record form (its **Tab actions**) may carry **Offered when**, with the same condition shape: the button is shown only while the conditions hold on the record, the values typed in the form taken over the stored ones. A *Resend* button can thus appear on a rejected invoice only. See [Dialog builder → Per-tab actions](./build/screens/dialog-builder.md#tab-actions).
+A button set on a tab of the record form (its **Tab actions**) may carry **Offered when**, with the same condition shape: the button is shown only while the conditions hold on the record, the values typed in the form taken over the stored ones. A *Resend* button can thus appear on a rejected invoice only. Beyond the conditions, the tab offers only the buttons the user may run, as the toolbar does — see [Which actions a user is offered](./build/screens/actions-and-lifecycle.md#offered). See [Dialog builder → Per-tab actions](./build/screens/dialog-builder.md#tab-actions).
 
 ---
 

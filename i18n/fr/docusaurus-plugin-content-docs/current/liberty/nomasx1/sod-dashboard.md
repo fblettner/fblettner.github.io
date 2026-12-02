@@ -182,7 +182,7 @@ keywords: [Nomasx-1, séparation des tâches, SoD, tableau de bord, conflits, co
   <text x="254" y="633" fill="#94a3b8" fontSize="8.3" fontFamily="system-ui, sans-serif">Les écrans de conflits et le modèle SoD de l'Explorateur de données</text>
   <rect x="254" y="644" width="267" height="34" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
   <text x="266.0" y="661" fill="#4a9eff" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">→</text>
-  <text x="282.0" y="661" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Synthèse</text>
+  <text x="282.0" y="661" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Résumé</text>
   <text x="282.0" y="674" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Par processus et risque, par rafraîchissement</text>
   <text x="508.66666666666674" y="661" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">→</text>
   <rect x="527" y="644" width="267" height="34" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
@@ -278,7 +278,7 @@ Un conflit est **exercé** quand les données collectées montrent que l'utilisa
 | **Paires de rôles** | Les paires de rôles qui créent le plus de conflits, avec les utilisateurs concernés : en rouge un conflit à l'intérieur d'un seul rôle — corriger le rôle règle le cas de tous ses titulaires —, en orange deux rôles détenus ensemble. |
 | **Utilisateurs les plus en conflit** | Les utilisateurs porteurs du plus grand nombre de lignes de conflit, avec le nombre de processus ; les comptes à privilèges sont signalés. |
 | **Par processus** | Les utilisateurs en conflit par processus métier. |
-| **Analyser** | Les liens vers les écrans de conflits — Synthèse, Détails, Avérés, Utilisateurs, Rôles — et vers l'explorateur de données, où le modèle *Segregation of duties* permet d'aller plus loin. |
+| **Analyser** | Les liens vers les écrans de conflits — Résumé, Détails, Avérés, Utilisateurs, Rôles — et vers l'explorateur de données, où le modèle *Séparation des tâches* permet d'aller plus loin. |
 
 ---
 

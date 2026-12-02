@@ -196,23 +196,23 @@ Le champ **Application ID** au-dessus de la grille la restreint à une applicati
   <text x="461.0" y="342.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif"></text>
   <text x="667.0" y="322" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LECTURE LOB EN MODE THICK (O/N)</text>
   <rect x="667.0" y="331" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="684.0" y="340" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">désactivé</text>
+  <text x="684.0" y="340" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Non</text>
   <text x="235.0" y="368" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MENU STANDARD (Y/N)</text>
   <rect x="235.0" y="377" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
   <path d="M237.5,382.5 L239.8,384.8 L243.8,380" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="252.0" y="386" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">activé</text>
+  <text x="252.0" y="386" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Oui</text>
   <text x="451.0" y="368" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">E1 PAGES (Y/N)</text>
   <rect x="451.0" y="377" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
   <path d="M453.5,382.5 L455.8,384.8 L459.8,380" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="468.0" y="386" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">activé</text>
+  <text x="468.0" y="386" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Oui</text>
   <text x="667.0" y="368" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">E1 COMPOSITE (Y/N)</text>
   <rect x="667.0" y="377" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
   <path d="M669.5,382.5 L671.8,384.8 L675.8,380" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="684.0" y="386" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">activé</text>
+  <text x="684.0" y="386" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Oui</text>
   <text x="235.0" y="414" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PURGE OUT</text>
   <rect x="235.0" y="423" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
   <path d="M237.5,428.5 L239.8,430.8 L243.8,426" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="252.0" y="432" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">activé</text>
+  <text x="252.0" y="432" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Oui</text>
   <text x="451.0" y="414" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JOURS RETENTION OUT</text>
   <rect x="451.0" y="420" width="202.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="461.0" y="434.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">90</text>

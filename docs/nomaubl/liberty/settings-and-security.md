@@ -1,6 +1,6 @@
 ---
 title: Settings and security in Liberty
-description: "NomaUBL in Liberty — the Settings page (a home of areas, each setting as a form in NomaUBL's stages, lists of entries, list views, value lists, status catalogues, document types, print queue, watermarks, watched folders, promotion targets, entry forms, licence, company settings) and Setup → Security with its Accounts and Roles."
+description: "NomaUBL in Liberty — the Settings page (a home of areas, each setting as a form in NomaUBL's stages, lists of entries, list views, value lists, status catalogues, document types, print queue, watermarks, watched folders, promotion targets, entry forms, licence, company settings) and Setup → Security with its Accounts (Push a Liberty user) and Roles (Copy, Create the standard roles)."
 keywords: [NomaUBL, Liberty, settings, NomaUBL settings, list views, value lists, status catalogue, document types, BI Publisher print queue, watermarks, watched folders, promotion targets, entry forms, licence, users, accounts, roles, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
@@ -205,6 +205,8 @@ Each field carries its help line. The save goes through NomaUBL's own checks (a 
 
 NomaUBL's accounts in a grid: **User name**, **Full name**, **E-mail**, **Role**, **Enabled**. The line above the grid counts the enabled accounts against what the licence allows (*n / m enabled (licence)*) and, with single sign-on, recalls that an account without a password signs in through it. An account is created, changed or deleted through its form: **Password (blank keeps it)** — never read back —, **Ask for a new password at the first local sign-in**.
 
+**Push a Liberty user** gives a Liberty user his NomaUBL account at once, in the environment picked, as the users sync would: pick the **Liberty user**, tick **Only say what it would do** to see the answer first — see [Push a Liberty user](./setup.md#push-user).
+
 ### Roles \{#roles\}
 
 A role opens beside the list in stages, each saying what it grants:
@@ -217,13 +219,18 @@ A role opens beside the list in stages, each saying what it grants:
 | **Row filters** | A list of its own: **Filtered on** (a key or a column), **Values (any of them passes)** |
 | **Members** | The accounts holding the role |
 
-A save keeps the row filters. A role is created from nothing or deleted after a confirmation. These roles are NomaUBL's and apply to NomaUBL's accounts; what a Liberty user reaches in the application is decided by Liberty's roles (see [Setup](./setup.md)).
+A save keeps the row filters. A role is created from nothing or deleted after a confirmation.
+
+- **Copy**, in a role's row menu (and its row icon), asks **The new role's name** and, if wanted, **What it is for (blank: the role's own, marked a copy)**, then creates the role in NomaUBL with the same grants — pages, features, actions, companies, row filters, entry forms. Pages and actions NomaUBL's catalogue no longer knows are left out, and the answer names them; a role whose pages have all been retired is not copied, since without a page it would reach them all.
+- **Create the standard roles** creates NomaUBL's `operator` and `developer` roles where the environment picked lacks them, with a dry run if wanted — see [The standard roles](./setup.md#standard-roles).
+
+These roles are NomaUBL's and apply to NomaUBL's accounts. A Liberty user reaches the menu entries his Liberty roles open; what he sees and does inside them is what his NomaUBL role gives — see [Every call as the signed-in user](./setup.md#acting-user).
 
 ---
 
 ## Access
 
-Settings and Security belong to the *E-invoicing administrator* role. Every save is written to Liberty's log with who made it; NomaUBL records Liberty's account.
+Settings and Security belong to the *E-invoicing administrator* role. Every save is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through. *Push a Liberty user* and *Create the standard roles* always act as Liberty's account.
 
 ---
 

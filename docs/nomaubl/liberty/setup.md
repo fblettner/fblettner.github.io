@@ -1,12 +1,12 @@
 ---
 title: Connecting Liberty to NomaUBL
-description: "Set up the NomaUBL application of Liberty: the server pool and the NomaUBL account Liberty signs in with, each user's own inbox (acting user), several NomaUBL environments attached from NomaHub, the read-only database pool of the Data Explorer, and the four predefined roles."
-keywords: [NomaUBL, Liberty, setup, server pool, connector, acting user, X-Acting-User, Acting user secret, environments, NomaHub, Data Explorer, nomaubl_db, roles, JD Edwards, SAP, NetSuite, custom ERP]
+description: "Set up the NomaUBL application of Liberty: the server pool and the NomaUBL account Liberty signs in with, every call made as the signed-in user (acting user) with his NomaUBL rights, the job that gives Liberty's users their NomaUBL accounts and the standard roles, several NomaUBL environments attached from NomaHub, the read-only database pool of the Data Explorer, and the four predefined roles."
+keywords: [NomaUBL, Liberty, setup, server pool, connector, acting user, X-Acting-User, Acting user secret, users sync, role map, push a Liberty user, standard roles, environments, NomaHub, Data Explorer, nomaubl_db, roles, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Connecting Liberty to NomaUBL
 
-Liberty calls NomaUBL through its HTTP API, with an account of its own. This page is for the administrator who sets the link up: where NomaUBL's address and Liberty's account go, how each user reads his own notifications, how several NomaUBL environments are offered, how the Data Explorer reaches NomaUBL's tables, and which roles to give.
+Liberty calls NomaUBL through its HTTP API, with an account of its own, and makes each call as the signed-in user. This page is for the administrator who sets the link up: where NomaUBL's address and Liberty's account go, how each call carries the user's rights, how Liberty's users get their NomaUBL accounts, how several NomaUBL environments are offered, how the Data Explorer reaches NomaUBL's tables, and which roles to give.
 
 The connector **nomaubl** is delivered set up: what an installation fills in is the **pool** that names each NomaUBL server, and the account Liberty uses in it.
 
@@ -67,7 +67,7 @@ The connector **nomaubl** is delivered set up: what an installation fills in is 
   <text x="887.5" y="224.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Acting user secret</text>
   <rect x="815" y="258" width="145" height="60" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
   <text x="887.5" y="285.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Its role</text>
-  <text x="887.5" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">actions + Act for a user</text>
+  <text x="887.5" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">admin + Act for a user</text>
   <line x1="400" y1="130" x2="423" y2="130" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nls-flow)"/>
   <line x1="595" y1="160" x2="618" y2="160" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nls-flow)"/>
   <line x1="790" y1="130" x2="813" y2="130" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nls-flow)"/>
@@ -78,7 +78,7 @@ The connector **nomaubl** is delivered set up: what an installation fills in is 
   <text x="240" y="380" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Same secret on both sides: the pool's signing key = NomaUBL's Acting user secret.</text>
   <rect x="20" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">His NomaUBL account</text>
-  <text x="30" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">blank: his Liberty name</text>
+  <text x="30" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">given by the users sync</text>
   <line x1="200" y1="113.0" x2="240" y2="120" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nls-arrow)"/>
   <rect x="20" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Each user picks</text>
@@ -94,11 +94,11 @@ The connector **nomaubl** is delivered set up: what an installation fills in is 
   <line x1="1000" y1="51.0" x2="740" y2="90" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nls-arrow)"/>
   <rect x="1000" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Shared secret</text>
-  <text x="1010" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each user his own inbox</text>
+  <text x="1010" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">every call as the user</text>
   <line x1="1000" y1="213.0" x2="962" y2="212" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nls-arrow)"/>
   <rect x="1000" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">NomaUBL's role</text>
-  <text x="1010" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">what Liberty may do</text>
+  <text x="1010" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Liberty's account</text>
+  <text x="1010" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">acts for each user</text>
   <line x1="1000" y1="307.0" x2="962" y2="288" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nls-arrow)"/>
 </svg>
 
@@ -113,32 +113,92 @@ Each NomaUBL environment is a pool of type **HTTP server (an API)**, under **Lib
 | **URL** | NomaUBL's address. Behind NomaUBL's [hub](../installation/hub.md), the environment's address: `https://srv-a/<environment>/`. |
 | **Account** | The NomaUBL account Liberty signs in with — a local NomaUBL user created for Liberty. |
 | **Password** | That account's password. It is encrypted when saved. |
-| **Signing key** | The secret shared with NomaUBL so that each user reads his own inbox — see [Each user's own inbox](#acting-user). |
-| **Verify SSL** | On, unless NomaUBL's certificate cannot be checked from the Liberty server. |
+| **Signing key** | The secret shared with NomaUBL so that each call is made as the signed-in user — see [Every call as the signed-in user](#acting-user). |
+| **Check the server's certificate** | On, unless NomaUBL's certificate cannot be checked from the Liberty server. |
 
 The connector signs in on NomaUBL's login route (*OAuth2 / JWT*, endpoint path `/api/auth/login`), keeps the session for seven hours and signs in again when NomaUBL refuses it — nothing to set there. Its settings are under **Liberty Next → Data → Connectors → nomaubl** — see [The server of an API connector](../../liberty/framework/connectors.md#api-server).
 
 ### The role of Liberty's account in NomaUBL \{#nomaubl-role\}
 
-NomaUBL checks what Liberty's account may do. Give that account, in NomaUBL's [Roles](../configuration/security/roles.md), a role that grants what the application offers: reading the invoices, and the invoice actions — resend, edit, review, status, e-mail, validate, delete, delete a lifecycle event. An action the role does not grant is refused by NomaUBL, and the refusal is shown in Liberty as NomaUBL words it.
+Liberty's account signs in, then names the user each call is made for: NomaUBL applies that user's rights, not the account's. The account itself does three things, and its role in NomaUBL's [Roles](../configuration/security/roles.md) must allow them:
 
-What NomaUBL lists — invoices, companies — is what this account may see in NomaUBL. Liberty then decides, user by user, which menu entries and actions are offered (see [Roles](#roles)).
+- **Act for a user** — the feature that lets it name the signed-in user;
+- **Settings access** — the [users sync](#users-sync) creates NomaUBL's accounts and roles through it;
+- **every action** (no list of actions) — a scheduled job acts as Liberty's account: the platform import, the status retrieval, NomaUBL's own jobs.
+
+A copy of NomaUBL's `admin` role with *Act for a user* ticked does all three.
 
 :::info[Who did it]
-NomaUBL records every action under Liberty's account. Where an action carries a text — a status reason, a note — Liberty adds the name of the Liberty user who did it: `[JSMITH via Liberty]`.
+A call made for a user is that user's in NomaUBL: his role decides it, and NomaUBL's log names both him and Liberty's account he came through. Where an action carries a text — a status reason, a note — Liberty also adds the name of the Liberty user who did it: `[JSMITH via Liberty]`.
 :::
 
 ---
 
-## Each user's own inbox \{#acting-user\}
+## Every call as the signed-in user \{#acting-user\}
 
-NomaUBL keeps one notification inbox per NomaUBL user. To let each Liberty user read **his own** inbox, Liberty names the signed-in user to NomaUBL on the notification routes, in a short-lived token signed with a secret both sides share. Three settings:
+Liberty names the signed-in user to NomaUBL **on every call**, in a short-lived token signed with a secret both sides share. NomaUBL then works as that user: his companies, his row filters, his pages and his actions apply, and he reads his own notification inbox. Three settings:
 
-1. **In NomaUBL** — *Settings › Global › Authentication*: **Acting user secret** (see [Global](../configuration/system/global.md)); and on the role of Liberty's account, the right **Act for a user** (see [Roles](../configuration/security/roles.md)).
+1. **In NomaUBL** — *Settings › Global › Authentication*: **Acting user secret** (see [Global](../configuration/system/global.md)); and on the role of Liberty's account, the right **Act for a user** (see [above](#nomaubl-role)).
 2. **In Liberty, on the pool** — the same secret in **Signing key**. The connector's *Acting user* section already names NomaUBL's header, `X-Acting-User`.
 3. **For each user** — under **Liberty Next → Administer → Access → Users**, *Accounts on the applications*: his NomaUBL user name, when it differs from his Liberty name (blank: his Liberty user name). See [Users](../../liberty/framework/build/secure/users.md).
 
-Without the secret, every Liberty user reads the inbox of Liberty's own account. A nomaflow job names nobody: it works as Liberty's account.
+Each Liberty user then needs an **enabled account in NomaUBL**, or NomaUBL refuses his calls: the job [Liberty users to NomaUBL](#users-sync) gives one to every user who has the application.
+
+- A job started by hand acts as the user who started it; a scheduled run acts as Liberty's account. The users sync and the demo corpus always act as Liberty's account.
+- Without the secret, every call is made as Liberty's account, and every user reads that account's inbox.
+
+### Actions follow the user's NomaUBL role \{#nomaubl-rights\}
+
+Liberty asks NomaUBL, as the user, which actions his NomaUBL role grants — NomaUBL's action keys, such as `invoice.create`, `invoice.resend`, `invoice.review`, `invoice.edit-ubl`, `ereporting.generate`, `ereporting.resend`, `integration.run` — and keeps the answer a minute. On the **E-Invoicing**, **E-Documents** (and a document's UBL), **E-reporting** and **Scheduled jobs** screens and in the invoice window, an action is offered only when both allow it: the user's Liberty role, and his NomaUBL role through the action's key. *New invoice* appears only with `invoice.create`.
+
+A read-only NomaUBL role grants no action; a NomaUBL without sign-in grants them all. When NomaUBL cannot answer, these actions are hidden. The keys and what each allows: [Action catalog](../configuration/security/roles.md#action-catalog).
+
+---
+
+## NomaUBL accounts for Liberty's users \{#users-sync\}
+
+The job **Liberty users to NomaUBL** keeps NomaUBL's accounts in step with Liberty's users. **Setup → Liberty users to NomaUBL** opens its page — *Run*, its schedule, its last runs —; its schedule *Every night* (01:30) is off as delivered. It is given to the *E-invoicing administrator* role.
+
+| What | How the job handles it |
+|---|---|
+| **Who** | Every active Liberty user holding a role that gives NomaUBL: one of the application's [predefined roles](#roles), or any role that opens an entry of its menu. |
+| **Account name** | His NomaUBL name under *Accounts on the applications*, else his Liberty user name — the name each call is made under. |
+| **NomaUBL role** | The one the role map gives for his Liberty roles; with several, the highest. A role the environment lacks is created first ([standard roles](#standard-roles)); failing that, the user is skipped and the run log says so. |
+| **Password** | None: the user comes through Liberty. |
+| **Superuser** | A Liberty superuser gets an account too, with at least the role `superuser_role` names — `admin` as delivered: he sees all of NomaUBL in Liberty. |
+| **Leavers** | An account the job created whose user no longer has NomaUBL — disabled, removed, role taken away — is disabled, never deleted. |
+| **Other accounts** | An account the job did not create — NomaUBL's own admin, an API account, Liberty's account — is never touched. |
+
+Nothing is set user by user: what a user sees in NomaUBL — companies, pages, actions — is what his NomaUBL role gives. The run log lists, environment by environment, the accounts created, updated, disabled and skipped.
+
+**Run** asks for **One Liberty user only (blank: every user)**, **Environments (blank: the main one only)** and **Dry run: only say what it would do** — a dry run changes nothing and says what a run would do.
+
+### The role map \{#role-map\}
+
+The role map and its rules are parameters of the job, changed in **Nomaflow → Jobs → Liberty users to NomaUBL** (*Shared params* — see [Create a job](../../liberty/nomaflow/jobs/create.md#sections)):
+
+| Parameter | As delivered | What it says |
+|---|---|---|
+| `role_map` | `nomaubl_viewer = viewer, nomaubl_operator = operator, nomaubl_developer = developer, nomaubl_admin = admin` | Each Liberty role and the NomaUBL role it gives: reader → `viewer`, operator → `operator`, developer → `developer`, administrator → `admin`. |
+| `role_order` | `viewer, operator, developer, admin` | From the lowest to the highest: the highest of a user's roles wins. |
+| `default_role` | `viewer` | The NomaUBL role of a Liberty role that opens the menu without being in the map. |
+| `superuser_role` | `admin` | The least a Liberty superuser gets. Blank: only what his roles give. |
+| `create_roles` | `yes` | Creates the standard roles an environment lacks; `no` never creates any. |
+
+### Push a Liberty user \{#push-user\}
+
+To give one user his account at once, **Setup → Security → Accounts** has **Push a Liberty user**: pick the **Liberty user** and, if needed, tick **Only say what it would do**. His NomaUBL account is created or brought in line in the environment picked, by the job's rules and role map; a user whose roles give no NomaUBL is refused, and the answer says why in the user's language. Reserved to the *E-invoicing administrator* role.
+
+### The standard roles \{#standard-roles\}
+
+NomaUBL ships two roles, `admin` and `viewer`. The role map also names `operator` and `developer`: where an environment lacks them, the sync creates them before their users, from their definitions — the job parameters `define_role_operator` and `define_role_developer`, changed in the same place (a `define_role_<name>` defines a role of your own). The run log and a dry run say so. A role that exists is never changed, `admin` and `viewer` included.
+
+| NomaUBL role | Mirrors | Gives |
+|---|---|---|
+| `operator` | *E-invoicing operator* | The dashboards, the invoices, the e-documents, e-reporting, the VAT declaration, the e-directory, the notifications, the audit report, the diagnostics and the e-invoicing documentation; every invoice action but deleting an invoice, deleting a lifecycle event and editing the raw UBL. No settings. |
+| `developer` | *E-invoicing developer* | The documents, the XSL editor, the UBL defaults, the PDF templates, processing and extraction, the e-documents, the diagnostics and the documentation. No invoice action, no settings. |
+
+Both cover every company. **Setup → Security → Roles** offers **Create the standard roles**: the missing ones are created in the environment picked, with a dry run if wanted — reserved to the *E-invoicing administrator* role.
 
 ---
 
@@ -149,6 +209,8 @@ One application serves every NomaUBL environment of the installation — product
 The simplest way is **NomaHub**: on **NomaHub → NomaUBL**, an environment of the hub is attached with **Attach to NomaUBL** (Liberty's account in it, its password, its acting user secret) — the pool is written and bound to the connector. See [NomaUBL environments](../../liberty/nomahub/nomaubl-environments.md) and [Each application's environments](../../liberty/nomahub/application-environments.md).
 
 Without NomaHub, the same is done by hand: a pool per environment under *Pools*, then each pool added on the connector's *Environments* tab — see [One server per environment](../../liberty/framework/connectors.md#api-environments).
+
+The users sync works on the main environment unless others are picked when it runs: give each new environment its accounts with a run that names it.
 
 ---
 
@@ -176,20 +238,21 @@ Run the job once, then switch on its *Every night* schedule (02:00, off as deliv
 
 Four predefined roles come with the application. Add them under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../../liberty/framework/build/secure/roles-and-permissions.md#predefined)), then give them to the users.
 
-| Role | What it gives |
-|---|---|
-| **E-invoicing reader** | The overviews, the invoices and the documents, an invoice whole, the e-directory, the Data Explorer, the release notes and the e-invoicing references. Changes nothing; not the IT dashboard. |
-| **E-invoicing operator** | What the reader reads, and the actions on an invoice or a selection: resend, reprocess, review, status, fix the buyer, e-mail, NomaUBL's actions. |
-| **E-invoicing administrator** | Everything the application offers on NomaUBL: the IT dashboard and its recoveries, the jobs, the setup editors, the settings, deleting an invoice. |
-| **E-invoicing developer** | How documents become invoices: the document templates, their XSL mappings, the processing tools to try them, the diagnostics. Not NomaUBL's settings. |
+| Role | What it gives | NomaUBL role (role map) |
+|---|---|---|
+| **E-invoicing reader** | The overviews, the invoices and the documents, an invoice whole, the e-directory, the Data Explorer, the notifications (read and marked read, in the bell too), the release notes and the e-invoicing references. Changes nothing; not the IT dashboard. | `viewer` |
+| **E-invoicing operator** | What the reader reads, and the actions on an invoice or a selection: resend, reprocess, review, status, fix the buyer, e-mail, NomaUBL's actions. | `operator` |
+| **E-invoicing administrator** | Everything the application offers on NomaUBL: the IT dashboard and its recoveries, the jobs, the setup editors, the settings, the security and the users sync, deleting an invoice. | `admin` |
+| **E-invoicing developer** | How documents become invoices: the five editors of *Setup* that do it — Document editor, XSL editor, UBL defaults, PDF to XML, PDF templates —, the *Processing* pages to try them, the e-documents, the diagnostics and the documentation. Not *Actions*, *File versions*, *Promotion*, *Security* nor *Settings*. | `developer` |
 
-Each action is offered only to the users whose role allows it, and NomaUBL checks it again with the [role of Liberty's account](#nomaubl-role).
+A user sees a menu entry when his Liberty role opens it; an action is offered when his NomaUBL role grants it too — see [Actions follow the user's NomaUBL role](#nomaubl-rights). The [users sync](#users-sync) gives each user the NomaUBL role that matches his Liberty roles.
 
 ---
 
 ## Tips & best practices
 
-- **One NomaUBL account for Liberty per environment**, used by nothing else: its history then reads as "done through Liberty", and its password can be changed without disturbing anyone.
-- **Set the acting user up from the start.** Users then see their own notifications, and a broadcast read or dismissed is so for them alone.
+- **One NomaUBL account for Liberty per environment**, used by nothing else: its password can be changed without disturbing anyone, and NomaUBL's log shows what came through Liberty.
+- **Set the acting user up from the start, then run the users sync.** A dry run first says which accounts would be created and with which role; switch the nightly schedule on once it reads right.
+- **Keep the role map close to the predefined roles.** A user's NomaUBL role then follows the Liberty role given to him, and the actions offered match the menu he sees.
 - **Attach environments from NomaHub** rather than by hand: the pool, its secret and the connector stay consistent.
 - **Keep the Data Explorer's account read only.** Only the copy of JD Edwards' tables needs more, and only on its own schema.

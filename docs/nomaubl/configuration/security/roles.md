@@ -170,7 +170,7 @@ The top of the page lists every existing role as a card.
 | **Description** | Free-text human-readable summary. |
 | **Member count** | Number of users currently assigned to the role. |
 | **Badge** | `Admin` when the role has the *Settings access* feature, `User` otherwise. Quick read of the role's reach. |
-| **⎘ Copy** | Duplicates the role: pre-fills the edit panel with all grants of the source role; the *Name* field is empty for the operator to choose a new one; the description gets `(copy)` appended. |
+| **⎘ Copy** | Duplicates the role: pre-fills the edit panel with all grants of the source role, except the pages and actions NomaUBL no longer knows; the *Name* field is empty for the operator to choose a new one; the description gets `(copy)` appended. |
 | **🗑 Delete** | Removes the role after confirmation. Users assigned to it lose every permission until reassigned. |
 
 Click any card to open the **Edit panel** below the list. Use **+ New Role** at the top right to create a role from scratch.
@@ -192,7 +192,7 @@ The role's **Name** *(visible only when creating)* and **Description** sit above
 
 Defines **what the role can reach**: features and pages.
 
-### Features
+### Features \{#features\}
 
 A short list of binary feature flags. Each row carries a checkbox plus a one-line helper that explains what the flag does.
 
@@ -201,7 +201,7 @@ A short list of binary feature flags. Each row carries a checkbox plus a one-lin
 | **Settings access** | *Can open the Settings page (template / connector editing).* | Opens the entire Configuration menu. The role is then displayed with the `Admin` badge in the list. |
 | **Read-only mode** | *No edit / delete / resend actions, even on permitted pages.* | Members can browse the application but every write action is disabled — overrides the *Actions* tab entirely. |
 | **MCP access** | *Can connect Claude (Desktop, Code) to this instance under their account* | Shows the **Claude (MCP)** tab in the profile window and lets the user's Claude client call the instance — see [Claude (MCP)](../../application/claude-mcp.md). No role has it by default. |
-| **Act for a user** | *An application signed in with this role may open a named user's notification inbox with a signed token* | For an application that calls NomaUBL's API under its own account: with this right, it may read a given user's notifications, through a short-lived token signed with the secret shared with NomaUBL (*Acting user secret*, [Global settings](../system/global.md) › *Authentication*). No role has it by default. |
+| **Act for a user** | *An application signed in with this role may open a named user's notification inbox with a signed token* | For an application that calls NomaUBL's API under its own account, such as [Liberty](../../liberty/setup.md#acting-user): with this right, it may name on any call the user it calls for, through a short-lived token signed with the secret shared with NomaUBL (*Acting user secret*, [Global settings](../system/global.md) › *Authentication*). The call then runs with that user's rights — his pages, companies, row filters and actions —, as his own session would, and reads his own notification inbox; a change made this way is logged with both names. A refused token is answered *forbidden* (HTTP 403). No role has it by default. |
 
 ### Allowed Pages
 
@@ -246,6 +246,8 @@ The pages are laid out as **one card per group of the side menu** — same group
   </div>
 </div>
 
+#### Pages by group \{#allowed-pages-groups\}
+
 | Group | Pages (id) |
 |---|---|
 | **Navigation** | Billing overview (`synthese`), Operations (`dashboard`), Statistics (`statistics`), IT dashboard (`techdashboard`), E-Invoicing (`invoices`), E-Documents (`edocuments`), E-Reporting (`ereporting`), E-Directory (`edirectory`), VAT declaration (`vatdeclaration`), Reports (`reports`), Explorer (`explorer`), Notifications (`notifications`), then **Diagnostics** and its five views: Integration errors (`integrationerrors`), Processing log (`processinglog`), Failures (`errors`), Server log (`serverlog`), AI usage (`aiusage`). |
@@ -255,6 +257,8 @@ The pages are laid out as **one card per group of the side menu** — same group
 | **Extract** | Extract from Archive (`extract`), Extract FTP (`extractftp`), Extract from BIP (`extractbip`, *JD Edwards-specific*). |
 | **Management** | Documents (`documents`), PDF Templates (`pdftemplates`), Actions (`actions`), Notification Rules (`notificationrules`), Watched Folders (`watchfolders`), File Versions (`fileversions`), Promotion (`promotion`). |
 | **Documentation** | Release Notes (`releasenotes`), Upgrade History (`upgradehistory`), Status Reference (`statusreference`), Reason Codes (`reasoncodes`), UBL Reference (`ublreference`), Business Rules (`businessrules`, which also opens Schematrons), Developer (`xref`), API Reference (`apireference`). |
+
+#### Hints and rules \{#allowed-pages-rules\}
 
 A few chips carry a hint:
 
@@ -406,6 +410,20 @@ The grants are not only a matter of what the screens show: the server checks the
 ### Accounts, roles and database
 
 Creating, changing or deleting a [user account](./users.md) or a role, and running **Initialize Database**, need the *Settings access* feature. Each user still saves their own full name and email from their profile window.
+
+A role created with a page or an action NomaUBL does not know is refused (HTTP 400), the unknown ids named in the answer. A role changed later keeps any id it holds, so an older role stays editable.
+
+### Invoices and documents \{#invoice-checks\}
+
+Each action on an invoice or a document checks its key from the [action catalog](#action-catalog) **before** the invoice is looked up: a user without the right gets the same refusal whether the invoice exists or not. A refusal carries the code `forbidden` and the key of the missing right.
+
+- **Saving an invoice** needs *Edit* (`invoice.edit`) for an existing invoice, which must also be visible to the role, and *Create* (`invoice.create`) or *Edit* for a new one. A read-only account cannot save an invoice.
+- **Downloading the converted file** of a document needs *Download UBL* (`invoice.download`).
+- A role without a list of actions (such as `admin`) may do every action; a role restricted to a list must include the actions its users need.
+
+### A user's effective rights \{#auth-me\}
+
+`GET /api/auth/me` answers the user of the request — with his role, pages, companies and the actions he may really do — and `via`, the application account the call came through when an application acts for him (blank for a direct call). It is how an application such as Liberty shows each user only the actions his role grants. See the [API reference](/nomaubl/api-reference/).
 
 ### Settings
 

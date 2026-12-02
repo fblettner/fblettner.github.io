@@ -1,12 +1,12 @@
 ---
 title: Notifications in Liberty
-description: "NomaUBL's notifications in Liberty: each user's own inbox read as a mailbox (grouped by day, marked read when opened, what the rule's actions did), and the Notification rules page — a rule read as one sentence, edited in four stages, tried on a real invoice without sending anything."
-keywords: [NomaUBL, Liberty, notifications, inbox, notification rules, acting user, portal, e-mail, connector calls, try a rule, JD Edwards, SAP, NetSuite, custom ERP]
+description: "NomaUBL's notifications in Liberty: in Liberty's bell beside Liberty's own, and each user's own inbox read as a mailbox (grouped by day, marked read when opened, what the rule's actions did, up to 2 000), and the Notification rules page — a rule read as one sentence, edited in four stages, tried on a real invoice without sending anything."
+keywords: [NomaUBL, Liberty, notifications, bell, inbox, notification rules, acting user, portal, e-mail, connector calls, try a rule, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Notifications in Liberty
 
-NomaUBL's notification rules tell people when an invoice reaches a status — in the portal's inbox, by e-mail — and can call a connector. In Liberty, **Daily → Notifications** is each user's inbox, and **IT → Notification rules** is where the rules are written and tried.
+NomaUBL's notification rules tell people when an invoice reaches a status — in the portal's inbox, by e-mail — and can call a connector. In Liberty, NomaUBL's notices come in **Liberty's bell**, **Daily → Notifications** is each user's inbox, and **IT → Notification rules** is where the rules are written and tried.
 
 What a rule does and which names a message may use is documented in NomaUBL: [Notifications](../application/notifications.md) and [Notification Rules](../management/notification-rules.md). This page says what differs in Liberty.
 
@@ -122,9 +122,15 @@ What a rule does and which names a message may use is documented in NomaUBL: [No
 
 Opening a notification **marks it read**. Its menu offers **Mark read**, **Open the invoice** (when it names one) and **Dismiss** — deleted in NomaUBL, after a confirmation. **Mark all read** marks the whole inbox.
 
+The list reads up to **2 000** notifications — the screen's row limit, or the grid's *Max rows* —, taken from NomaUBL 500 at a time; when NomaUBL holds older ones, the screen says the list is cut.
+
 ### Whose inbox \{#whose-inbox\}
 
-NomaUBL keeps one inbox per NomaUBL user. When the [acting user](./setup.md#acting-user) is set up, each Liberty user reads **his own** inbox and the notifications sent to everyone; a notification for everyone that he reads or dismisses is so for him alone. Without it, every user reads the inbox of Liberty's own account, and *Dismiss* deletes the notification for everyone.
+NomaUBL keeps one inbox per NomaUBL user. When the [acting user](./setup.md#acting-user) is set up, each Liberty user reads **his own** inbox and the notifications sent to everyone; a notification for everyone that he reads or dismisses is so for him alone. A user NomaUBL has no account for has no inbox: the screen says so — the [users sync](./setup.md#users-sync) gives him one. Without the acting user, every user reads the inbox of Liberty's own account, and *Dismiss* deletes the notification for everyone.
+
+### In Liberty's bell \{#bell\}
+
+Liberty's bell lists NomaUBL's notifications **beside Liberty's own**, the newest first, each tagged *NomaUBL*: its subject, the first line of its message, the invoice (`doc · dct · kco`) and what the rule's actions did — *1 of 2 actions failed* in red. A click marks it read in NomaUBL and opens the invoice's tab; **Mark all read** marks NomaUBL's too; the footer leads to the *Notifications* screen. Each user reads his own NomaUBL inbox, in the environment picked for NomaUBL. How an application's notices join the bell: [Notifications](../../liberty/nomaflow/notifications.md).
 
 ---
 
@@ -155,7 +161,7 @@ Beside the rule, **Try** plays the **saved** rule on a real invoice — *nothing
 
 ## Access
 
-The inbox is given to the reader, operator and administrator roles. The *Notification rules* page belongs to the administrator role — see [Roles](./setup.md#roles).
+The inbox and NomaUBL's notices in the bell — read and marked read — are given to the reader, operator and administrator roles. The *Notification rules* page belongs to the administrator role — see [Roles](./setup.md#roles).
 
 ---
 

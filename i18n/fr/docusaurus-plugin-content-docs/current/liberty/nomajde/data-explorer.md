@@ -1,6 +1,6 @@
 ---
 title: Explorateur de données
-description: "L'analyse libre des données de sécurité, de développement et de montée de version de JD Edwards EnterpriseOne dans l'explorateur de données de Nomajde : les modèles Sécurité, Développement et Upgrade analysis, leurs analyses et leur tableau de bord livrés, les modèles fournis par les préréglages JDE, et les libellés du dictionnaire de données."
+description: "L'analyse libre des données de sécurité, de développement et de montée de version de JD Edwards EnterpriseOne dans l'explorateur de données de Nomajde : les modèles Sécurité, Développement et Analyse de montée de version, leurs analyses et leur tableau de bord livrés, les modèles fournis par les préréglages JDE, et les libellés du dictionnaire de données."
 keywords: [Nomajde, explorateur de données, JD Edwards, JDE, sécurité, utilisateurs, rôles, enregistrements de sécurité, sécurité UDO, environnements, Object Librarian, préréglages, dictionnaire de données]
 ---
 
@@ -8,7 +8,7 @@ keywords: [Nomajde, explorateur de données, JD Edwards, JDE, sécurité, utilis
 
 **Explorateur de données**, juste sous **Vue d'ensemble** dans le menu de Nomajde, ouvre l'explorateur sur les données de JD Edwards EnterpriseOne : lignes, mesures, filtres et période choisis dans une liste de champs, présentés en tableau, en croisé, en graphique ou en KPI, puis enregistrés, partagés, réunis en tableau de bord et exportés. Les chiffres sont lus en direct dans JD Edwards, avec les droits de l'utilisateur.
 
-Le fonctionnement de l'explorateur est décrit dans la [documentation de Liberty Next](../framework/explorer/analysis.md). Cette page présente ce que livre Nomajde.
+Le fonctionnement de l'explorateur est décrit dans la [documentation de Liberty Next](../framework/explorer/analysis.md). Cette page présente ce que livre Nomajde. Chaque modèle, ses entités, ses analyses et ses tableaux de bord livrés portent leur nom dans la langue de l'utilisateur.
 
 ---
 
@@ -16,9 +16,9 @@ Le fonctionnement de l'explorateur est décrit dans la [documentation de Liberty
 
 Les utilisateurs (F0092) avec leur nom du carnet d'adresses, leurs relations de rôles (F95921) et leurs rôles (F00926), leurs enregistrements de sécurité (F00950) et leur sécurité UDO (F00950W), leurs environnements (F0093).
 
-**Analyses** : *Users*, *Users by type*, *Users by language*, *Users with the most roles*, *Users per role*, *Security records by type*, *Secured objects per user or role*, *Environments per user*.
+**Analyses** : *Utilisateurs*, *Utilisateurs par type*, *Utilisateurs par langue*, *Utilisateurs ayant le plus de rôles*, *Utilisateurs par rôle*, *Enregistrements de sécurité par type*, *Objets sécurisés par utilisateur ou rôle*, *Environnements par utilisateur*.
 
-**Tableau de bord** *Security overview* : les utilisateurs par type, les rôles qui comptent le plus de membres, les utilisateurs qui cumulent le plus de rôles, les enregistrements de sécurité par type.
+**Tableau de bord** *Vue d'ensemble de la sécurité* : les utilisateurs par type, les rôles qui comptent le plus de membres, les utilisateurs qui cumulent le plus de rôles, les enregistrements de sécurité par type.
 
 ---
 
@@ -26,15 +26,15 @@ Les utilisateurs (F0092) avec leur nom du carnet d'adresses, leurs relations de 
 
 L'Object Librarian (F9860) : les objets par type et par code produit.
 
-**Analyses** : *Objects by type*, *Objects by product code*.
+**Analyses** : *Objets par type*, *Objets par code produit*.
 
 ---
 
 ## Analyse de montée de version \{#upgrade\}
 
-Le modèle **Upgrade analysis** porte les objets de l'[analyse de montée de version](./upgrade/analysis.md) : nature, reprise, complexité, jours, module, personne affectée, statut, utilisation.
+Le modèle **Analyse de montée de version** porte les objets de l'[analyse de montée de version](./upgrade/analysis.md) : nature, reprise, complexité, jours, module, personne affectée, statut, utilisation.
 
-**Analyses** : *Retrofit by complexity and object type*, *Days of retrofit by complexity and object type*, *Days of retrofit by assignee and module*, *The customer's objects by kind*.
+**Analyses** : *Reprise par complexité et type d'objet*, *Jours de reprise par complexité et type d'objet*, *Jours de reprise par responsable et module*, *Les objets du client par nature*.
 
 ---
 
@@ -44,16 +44,16 @@ Nomajde livre aussi **dix-huit modèles sur les modules JD Edwards** — ceux de
 
 | Domaine | Modèles |
 |---|---|
-| Carnet d'adresses | Address Book — fiche complète (fiche principale, contacts, client, fournisseur). |
-| Comptabilité générale | Account Ledger (F0911), Account Balances (F0902). |
-| Comptabilité fournisseurs | A/P Ledger (F0411), Payments (F0413). |
-| Comptabilité clients | Customer Ledger (F03B11), Receipts (F03B13). |
-| Stocks | Item (F4101). |
-| Ventes | Sales Order (F4201), Sales History (F42019 + F42119). |
-| Achats | Purchase Order (F4311, une ligne par ligne de commande), Receipts (F43121, une ligne par réception ou rapprochement), Receipt Routing (F43092, une ligne par étape de cheminement : quai, contrôle, transfert, stock). |
-| Production | Work Order (F4801), Production Cost (F3102). |
-| Données techniques | Bill of Material (F3002), Routing (F3003). |
-| Calcul des coûts | Item Cost Components (F30026). |
+| Carnet d'adresses | Carnet d'adresses — fiche complète (fiche principale, contacts, client, fournisseur). |
+| Comptabilité générale | Grand livre (F0911), Soldes des comptes (F0902). |
+| Comptabilité fournisseurs | Grand livre fournisseurs (F0411), Paiements (F0413). |
+| Comptabilité clients | Grand livre clients (F03B11), Encaissements (F03B13). |
+| Stocks | Article (F4101). |
+| Ventes | Commande client (F4201), Historique des ventes (F42019 + F42119). |
+| Achats | Commande d'achat (F4311, une ligne par ligne de commande), Réceptions (F43121, une ligne par réception ou rapprochement), Cheminement des réceptions (F43092, une ligne par étape de cheminement : quai, contrôle, transfert, stock). |
+| Production | Ordre de fabrication (F4801), Coût de production (F3102). |
+| Données techniques | Nomenclature (F3002), Gamme (F3003). |
+| Calcul des coûts | Composants du coût d'article (F30026). |
 
 Ils figurent dans le sélecteur de modèle avec les autres, regroupés par domaine (*JDE · Accounts Payable*, *JDE · Sales*…) ; l'en-tête de la page indique *fourni par le préréglage « … »*. Ce sont des modèles à part entière : dans le concepteur de l'explorateur (**Liberty Next → Analyse → Explorateur**), un superutilisateur en ouvre un et le modifie comme un modèle créé à la main — ses entités sur les vraies colonnes des tables, sa table pivot, ses relations. Leurs champs portent d'emblée les libellés du dictionnaire de données JD Edwards (en anglais, la langue de ce dictionnaire).
 
@@ -75,4 +75,4 @@ Sur la page de l'explorateur, l'assistant propose de créer ce que l'utilisateur
 
 ## Qui voit quoi \{#access\}
 
-Un modèle est proposé aux titulaires d'un rôle qui l'accorde (**Data Explorer** dans les règles *Au-delà des menus* du rôle). Le périmètre de données des rôles de l'utilisateur s'applique à chaque analyse.
+Un modèle est proposé aux titulaires d'un rôle qui l'accorde (**Explorateur de données** dans les règles *Au-delà des menus* du rôle). Le périmètre de données des rôles de l'utilisateur s'applique à chaque analyse.

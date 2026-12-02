@@ -107,7 +107,7 @@ Là où *Conflits — Utilisateurs* pilote la remédiation à court terme (révo
 Pour chaque application connectée :
 
 - **Repérer les rôles structurellement incompatibles.** Une paire qui figure ici signifie que *tout* utilisateur portant les deux rôles sera en conflit. Resserrer le dessin une seule fois ferme le problème pour tous les détenteurs actuels et futurs.
-- **Prioriser le redesign.** Les paires qui produisent de nombreuses lignes *Détails* sont les corrections à plus fort impact. Les classer à partir des compteurs de la *Synthèse* ou des *Détails*.
+- **Prioriser le redesign.** Les paires qui produisent de nombreuses lignes *Détails* sont les corrections à plus fort impact. Les classer à partir des compteurs du *Résumé* ou des *Détails*.
 - **Planifier la communication.** La paire de rôles est l'unité d'échange avec l'administrateur sécurité et les propriétaires de rôles — bien plus actionnable qu'un débat utilisateur par utilisateur.
 
 La requête se contente d'extraire les tuples `(CFD_APPS_ID, CFD_ROLE1_ID, CFD_ROLE2_ID)` distincts depuis `SOD_CONFLICT_DETAILS`, triés par *Rôle 1*.
@@ -125,6 +125,16 @@ Les conflits se calculent sur les droits effectifs, qui comprennent les chemins 
 | **Application ID** | `CFD_APPS_ID` — identifiant de l'application. | Application connectée. |
 | **Rôle 1** | `CFD_ROLE1_ID` — rôle accordant l'Activité 1. Liste déroulante vers le catalogue des rôles. | Première moitié de la paire incompatible. |
 | **Rôle 2** | `CFD_ROLE2_ID` — rôle accordant l'Activité 2. Liste déroulante vers le catalogue des rôles. | Seconde moitié de la paire incompatible. |
+
+---
+
+## Menu contextuel
+
+Le bouton **···** en début de ligne, ou un clic droit sur la ligne, ouvre son menu.
+
+| Action | Effet |
+|---|---|
+| **Demander à l'assistant** | Ouvre l'assistant sur une nouvelle conversation et lui demande pourquoi les deux rôles ensemble créent des conflits, quels utilisateurs ont les deux, et comment y remédier. Voir [Assistant IA](../../ai-assistant.md#ask-row). |
 
 ---
 

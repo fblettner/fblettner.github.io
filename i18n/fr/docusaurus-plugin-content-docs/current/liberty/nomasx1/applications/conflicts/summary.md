@@ -1,12 +1,12 @@
 ---
-title: Conflits — Synthèse
+title: Conflits — Résumé
 description: "Vue de synthèse des conflits de séparation des tâches — nombre d'utilisateurs en conflit, ventilé par processus métier et par risque."
 keywords: [Nomasx-1, applications, conflits, séparation des tâches, SoD, synthèse, risque]
 ---
 
-# Conflits — Synthèse
+# Conflits — Résumé
 
-L'écran **Conflits — Synthèse** est la *vue de tête* des conflits de séparation des tâches sur une application connectée. Une ligne par triplet `(Application, Processus, Risque)`. Chaque ligne porte le nombre d'utilisateurs qui détiennent la combinaison de rôles incompatibles définie par la matrice SoD.
+L'écran **Conflits — Résumé** est la *vue de tête* des conflits de séparation des tâches sur une application connectée. Une ligne par triplet `(Application, Processus, Risque)`. Chaque ligne porte le nombre d'utilisateurs qui détiennent la combinaison de rôles incompatibles définie par la matrice SoD.
 
 C'est l'écran ouvert au début d'une revue trimestrielle et celui que l'on capture pour le comité de pilotage.
 
@@ -25,7 +25,7 @@ C'est l'écran ouvert au début d'une revue trimestrielle et celui que l'on capt
   <rect x="215" y="20" width="890" height="362" rx="14" fill="url(#cfs-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <rect x="233" y="38" width="18" height="18" rx="4" fill="none" stroke="#4a9eff" strokeWidth="1.4"/>
   <line x1="233" y1="44" x2="251" y2="44" stroke="#4a9eff" strokeWidth="1"/><line x1="239" y1="44" x2="239" y2="56" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="261" y="52" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">SoD - Synthèse</text>
+  <text x="261" y="52" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">SoD - Résumé</text>
   <line x1="215" y1="70" x2="1105" y2="70" stroke="#1f2937" strokeWidth="1"/>
   <rect x="233" y="84" width="854" height="24" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="245" y="100" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">›  ⏷  Filtres avancés</text>
@@ -124,16 +124,19 @@ C'est l'écran ouvert au début d'une revue trimestrielle et celui que l'on capt
   <text x="317" y="361.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">50  ⌄</text>
   <text x="375" y="361" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Affichage 1–36 sur 36</text>
   <text x="1087" y="361" fill="#94a3b8" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">«  ‹  1 2 … 3  ›  »</text>
-  <rect x="256" y="225.0" width="169" height="98" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <rect x="260" y="231.0" width="161" height="20" rx="4" fill="rgba(74,158,255,0.10)"/>
+  <rect x="256" y="225.0" width="189" height="124" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <rect x="260" y="231.0" width="181" height="20" rx="4" fill="rgba(74,158,255,0.10)"/>
   <text x="268" y="245.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Afficher les utilisateurs</text>
-  <text x="415" y="245.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="245.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
   <text x="268" y="267.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Afficher les rôles</text>
-  <text x="415" y="267.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="267.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
   <text x="268" y="289.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Afficher les objets</text>
-  <text x="415" y="289.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="289.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
   <text x="268" y="311.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Afficher les détails</text>
-  <text x="415" y="311.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="311.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <line x1="262" y1="321.0" x2="439" y2="321.0" stroke="#334155" strokeWidth="1"/>
+  <text x="268" y="337.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Demander à l'assistant</text>
+  <text x="435" y="337.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">assistant</text>
   <rect x="215.0" y="398" width="290.0" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="225.0" y="413" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Processus</text>
   <text x="225.0" y="426" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">de Paramètres → SoD</text>
@@ -156,8 +159,12 @@ C'est l'écran ouvert au début d'une revue trimestrielle et celui que l'on capt
   <line x1="197" y1="323.0" x2="276" y2="323.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfs-arrow)"/>
   <rect x="1119" y="151" width="191" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1129" y="166" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exporter</text>
-  <text x="1129" y="179" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la synthèse vers Excel</text>
+  <text x="1129" y="179" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le résumé vers Excel</text>
   <line x1="1119" y1="168.0" x2="1042.5" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfs-arrow)"/>
+  <rect x="12" y="356.0" width="185" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="22" y="371.0" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Demander à l'assistant</text>
+  <text x="22" y="384.0" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la ligne expliquée, nouvelle conversation</text>
+  <line x1="197" y1="373.0" x2="266" y2="341.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfs-arrow)"/>
 </svg>
 
 ---
@@ -200,6 +207,9 @@ Le bouton **···** en début de ligne, ou un clic droit sur la ligne, ouvre so
 | **Afficher les rôles** | Paires de rôles incompatibles pour l'application, le processus et le risque de la ligne. |
 | **Afficher les objets** | Objets source qui supportent le conflit, pour la même ligne. |
 | **Afficher les détails** | Jeu *Conflits → Détails* filtré sur l'application, le processus et le risque de la ligne. |
+| **Demander à l'assistant** | Ouvre l'assistant sur une nouvelle conversation et lui demande d'expliquer le risque et le processus de la ligne, avec son nombre de conflits : ce qu'il signifie, les activités en conflit, que faire. Voir [Assistant IA](../../ai-assistant.md#ask-row). |
+
+Les quatre listes ouvertes depuis ce menu — utilisateurs, rôles, objets, détails — se terminent elles aussi par **Demander à l'assistant** : pourquoi cet utilisateur est en conflit sur le risque, pourquoi ces deux rôles le créent, pourquoi ces deux programmes sont en conflit, ou la ligne de conflit elle-même.
 
 ---
 

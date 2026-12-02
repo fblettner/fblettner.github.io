@@ -109,7 +109,7 @@ The table at the bottom of the page lists every user account. When the licence s
 |---|---|
 | **Username** | Login identifier of the account. |
 | **Full Name** | Display name shown in the UI. |
-| **Email** | Account email — used for notifications and password-reset workflows. |
+| **Email** | Account email — used for notifications and password-reset workflows. An account without a local password (single sign-on only) is never sent a reset link. |
 | **Role** | Role currently assigned to the user (one of the entries from *Configuration → Security → Roles*). |
 | **Active** | `Yes` (green) when the account can log in; `No` (red) when it is disabled but kept for traceability. |
 | **Actions** | **✏️** opens the edit form for the user; **🗑** deletes the user after a browser confirmation prompt. |
@@ -162,6 +162,18 @@ Inline feedback appears below the table:
 
 - `User created` / `User updated` / `User deleted` on success.
 - The original error message from the API on failure (e.g. duplicate username, missing field).
+
+---
+
+## Through the API \{#api\}
+
+The same accounts are managed through NomaUBL's API (`/api/auth/users`, see the [API reference](/nomaubl/api-reference/)):
+
+- **An update changes only the fields it is sent.** A role, a full name or an e-mail left out keeps its stored value.
+- **`active` and `forcePasswordChange`** take a JSON boolean (`false`) or the text `"true"` / `"false"`: `"active": false` disables the account.
+- **`localLogin`**, in each user's answer, says whether the account has a local password; `false` means it signs in through single sign-on only.
+
+An application allowed to act for users — a role with **Act for a user** — may name the user it calls for on any route: the call then runs with that user's own rights. See [Roles → Act for a user](./roles.md#features).
 
 ---
 

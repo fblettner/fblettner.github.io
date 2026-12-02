@@ -302,7 +302,7 @@ The designer **reads like the screen**: six stages drawn as a flow — **What it
 
 | Stage | Sections | The card says | Carries |
 |---|---|---|---|
-| **What it is** | General | The screen's label, *read only*. | Identity (label and description, each in the other languages too), connector override, audit table, row cap, key columns, behaviour flags (auto-load, editable, uploadable), grouping, treeview, default chart, row-click behaviour. |
+| **What it is** | General | The screen's label, *read only*. | Identity (label and description, each in the other languages too), connector override, audit table, row cap, key columns, behaviour flags (auto-load, editable, uploadable), grouping, treeview, default chart, row-click behaviour, and what the screen's application gives it ([From the application](#from-the-application)). |
 | **Data** | Queries | The read query and the number of save queries — in **orange** when no read query is set, or when an editable screen has nothing to save through. | The read (required), update, insert and delete — queries of the connector, or [API endpoints](./api-screens.md); **Saves through** for a screen read by SQL and saved by an API. |
 | **Grid** | Columns · Views · Summary | The number of columns, filters and views, *a summary*. | The columns; the shared [views](../../saved-views.md) of the grid, the period and the choices at the top, the counted groups, and the [reader, editor and rows views](./views.md) or *One record*; the grouping columns of the [Summary view](../../saved-views.md#summary). |
 | **Record form** | Dialog | The number of tabs and fields, or *no record form*. | The visual builder — **Add a field** / **Dialog** / **Inspector** — where fields are added to tabs. Optional: a screen without a record form still works as a read-only or grid-edit table. |
@@ -312,6 +312,17 @@ The designer **reads like the screen**: six stages drawn as a flow — **What it
 ### The columns \{#columns-list\}
 
 **Grid → Columns** is a list with the picked column's settings beside it. Each line gives the column's name, its label — the screen's own, else the dictionary's — and what is worth seeing without opening it: *key*, *filter*, *hidden*, *required*, *read only*, *sensitive*, and its kind of field. Drag a line by its grip to reorder, **Add a column**, remove one with its cross; past six columns, a filter box narrows the list (dragging is off while it is filtered). Beside the list, the picked column's settings are grouped in six tabs — **General**, **Display**, **Filter**, **Rules**, **Edit**, **Defaults** — described on [Columns](./columns.md); a condition or another kind of field opens in the same panel, with a breadcrumb back to the column.
+
+### From the application \{#from-the-application\}
+
+At the end of the *What it is* stage, under **When a row is clicked**, the section **From the application** names two functions of the screen's application, each picked in the list of its functions (*Pick a function…*):
+
+| Field | Effect |
+|---|---|
+| **Default view from** | The function that gives the grid its default view, as the application itself is set up: the columns shown and their order, their titles in the reader's language, widths, wrap, alignment, the sort and a row cap. It takes the place of the screen's default shared view; a user's own view still wins — see [The application's own view](../../saved-views.md#app-view). |
+| **Rights from** | The function that answers the signed-in user's rights in the application. An action that names a **Right** is offered only when it is granted — see [By the rights the application grants](./actions-and-lifecycle.md#rights). Once it is set, three fields follow: **Right to add**, **Right to change**, **Right to delete** — the rights the record operations need (blank: *none*). |
+
+Both are read when the screen opens, as the signed-in user; a screen that names neither opens as before.
 
 The next pages of this section walk through each stage as a separate task.
 
@@ -323,16 +334,17 @@ The settings of a screen, grouped by purpose, by the labels of the designer:
 
 | Group | Fields |
 |---|---|
-| **Identity** | **Id**, **Label**, **Description** (each with its translations), **Application of the data** *(blank = the screen's own)* |
-| **Reading** | **Read** (required), **Load on opening**, **Rows read at most**, **Rows per page** (blank = the installation's setting), **Key columns** |
+| **Identity** | **Id**, **Label**, **Description** (each in the other languages too, in the **In the other languages** block at the end of the stage), **Application of the data** *(blank = the screen's own)* |
+| **Reading** | **Read** (required), **Load on opening**, **Rows read at most**, **Rows per page** (blank = the installation's setting), **Read again every (seconds)** (a [live screen](./views.md#live)), **Key columns** |
 | **Saving** | **Save a change**, **Add**, **Delete**, **Save through** |
 | **Editing & display** | **Columns**, **Related tables**, **Edit in the grid**, **Editable only when**, **Read only** (a click on a row opens the dialog view only — no save, no record lock —, its detail tabs loading from the row), **No new record**, **Import from a file**, **Grouped by**, **Tree view**, **Chart** |
-| **Views & summary** | **Saved layouts** (shared views), **Reader view**, **Editor view**, **Rows view**, **One record** — see [Screen views](./views.md) —, **Summary view**, **Before / after view** |
+| **Views & summary** | **Saved layouts** (shared views), **Layouts as a switch** (the shared views as buttons above the grid — see [Views that change how the list is read](../../saved-views.md#views-params)), **Reader view**, **Editor view**, **Rows view**, **One record** — see [Screen views](./views.md) —, **Summary view**, **Before / after view** |
 | **Change packages** | **Track changes**, **Tracked as**, **Steps after a transfer** — see [Change packages](../../../nomaflow/change-packages.md) |
 | **Audit** | **History table** (e.g. `AUD_USERS` — mirrors writes with AUD_ACTION / AUD_USER / AUD_DATE) |
 | **Form** | **Record form** *(optional — the form on top of the table)* |
 | **Actions** | **Buttons** (toolbar), **Row menu** (right-click), **After adding** / **After a change** / **After deleting** / **After duplicating** |
 | **Row click** | **A click opens the form of** + **In the application** + **Values handed over** *(open a sibling screen as a dialog)* OR **A click opens the page** + **The page only when** *(open a page of the application, in place — see [A page opened from a row](./views.md#row-page))* |
+| **From the application** | **Default view from**, **Rights from**, **Right to add**, **Right to change**, **Right to delete** — see [From the application](#from-the-application) |
 | **Export** | **Export to workbooks** *(one Excel file per group, one sheet per sub-group)* |
 
 ---

@@ -332,7 +332,7 @@ Une plateforme unique qui aspire chaque source utile — ERP, base de données, 
   <line x1="1120" y1="297.0" x2="728" y2="289" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nxsor-arrow)"/>
 </svg>
 
-Un deuxième exemple : **Applications → Conflits → Synthèse**, les conflits de séparation des tâches par processus et par risque, avec le menu de ligne qui mène aux utilisateurs, rôles, objets et détails de chacun.
+Un deuxième exemple : **Applications → Conflits → Résumé**, les conflits de séparation des tâches par processus et par risque, avec le menu de ligne qui mène aux utilisateurs, rôles, objets et détails de chacun, et se termine par **Demander à l'assistant**.
 
 <svg viewBox="0 0 1320 374" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -343,7 +343,7 @@ Un deuxième exemple : **Applications → Conflits → Synthèse**, les conflits
   </defs>
 
   <rect x="220" y="20" width="880" height="334" rx="14" fill="url(#nxsso-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="58" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">SoD - Synthèse</text>
+  <text x="240" y="58" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">SoD - Résumé</text>
   <rect x="348.5608" y="46" width="44" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
   <text x="370.5608" y="57.2" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">SELECT</text>
   <text x="240" y="75" fill="#64748b" fontSize="8.5" fontFamily="ui-monospace, monospace">nomasx1.sod_summary_get</text>
@@ -427,15 +427,18 @@ Un deuxième exemple : **Applications → Conflits → Synthèse**, les conflits
   <text x="1045.0" y="335.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">1</text>
   <rect x="1058" y="322" width="18" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="1067.0" y="335.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">›</text>
-  <rect x="254" y="242" width="170" height="100" rx="6" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="266" y="263" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Users</text>
-  <text x="414" y="263" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
-  <text x="266" y="285" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Roles</text>
-  <text x="414" y="285" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
-  <text x="266" y="307" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Objects</text>
-  <text x="414" y="307" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
-  <text x="266" y="329" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Details</text>
-  <text x="414" y="329" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <rect x="254" y="242" width="190" height="110" rx="6" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="266" y="261" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Afficher les utilisateurs</text>
+  <text x="434" y="261" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="266" y="281" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Afficher les rôles</text>
+  <text x="434" y="281" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="266" y="301" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Afficher les objets</text>
+  <text x="434" y="301" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="266" y="321" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Afficher les détails</text>
+  <text x="434" y="321" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <line x1="258" y1="329" x2="440" y2="329" stroke="#334155" strokeWidth="1"/>
+  <text x="266" y="343" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Demander à l'assistant</text>
+  <text x="434" y="343" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">assistant</text>
   <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Processus × risque</text>
   <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">issus de la matrice SoD</text>
@@ -490,6 +493,12 @@ Nomasx-1 fait l'objet d'une licence propre, avec ou sans Nomajde ; Nomaflow et l
 | **Responsable licences** | Réconciliation requis-vs-acquis, preuves issues d'Object Usage Tracking, rapport d'écart financier avant chaque renouvellement. |
 | **CISO / Risque** | Le tableau de bord de conformité — posture SoD, indicateurs d'hygiène des comptes, exposition de licence. |
 | **DBA** | La photographie Oracle — options, fonctionnalités, partitions — sans écrire une seule requête. |
+
+---
+
+## Installation \{#install\}
+
+Un superutilisateur installe Nomasx-1 depuis **Liberty Next → Vue d'ensemble** : sa carte, sous *Applications disponibles*, ouvre sa page — ce qu'elle apporte, ce qu'il lui faut, ses chiffres — et **Installer** l'ajoute, crée sa base et charge ses données de référence, les règles de séparation des tâches et le paramétrage des licences. Quand la licence ne la couvre pas, la page propose **Demander à Nomana** à la place. Voir [La page d'une application](../framework/studio.md#app-page).
 
 ---
 

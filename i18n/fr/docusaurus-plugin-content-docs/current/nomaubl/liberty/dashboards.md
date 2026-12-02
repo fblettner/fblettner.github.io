@@ -1,7 +1,7 @@
 ---
 title: Tableaux de bord et Explorateur de données dans Liberty
 description: "Les tableaux de bord de NomaUBL dans Liberty — Synthèse de la facturation, Exploitation, Statistiques et le tableau de bord IT avec ses reprises — et l'Explorateur de données, qui analyse les factures de NomaUBL à côté du carnet d'adresses, des comptes clients et des comptes fournisseurs de JD Edwards. Ce qui diffère des pages de NomaUBL."
-keywords: [NomaUBL, Liberty, tableaux de bord, synthèse de la facturation, exploitation, statistiques, tableau de bord IT, reprises, tout renvoyer, tout retraiter, Explorateur de données, JD Edwards, comptes clients, comptes fournisseurs, SAP, NetSuite, ERP spécifique]
+keywords: [NomaUBL, Liberty, tableaux de bord, synthèse de la facturation, exploitation, statistiques, tableau de bord IT, reprises, planificateur, suspendre les relèves, recalculer, taux d'erreur, taux de relance, tout renvoyer, tout retraiter, Explorateur de données, JD Edwards, comptes clients, comptes fournisseurs, SAP, NetSuite, ERP spécifique]
 ---
 
 # Tableaux de bord et Explorateur de données dans Liberty
@@ -147,6 +147,7 @@ La signification de chaque chiffre est documentée dans les pages NomaUBL citée
 - **Chaque chiffre est comparé à la période précédente** de même durée ; l'écart est en vert ou en rouge selon qu'il est favorable ou non.
 - **Chaque chiffre, barre ou ligne ouvre ce qu'il compte** : la liste [E-Invoicing](./invoices.md) sur la même période, le même sens et les mêmes statuts — ou directement la facture quand la ligne en désigne une.
 - **Excel** et **PDF** exportent le tableau de bord tel qu'il est affiché ; **↻** le relit, et l'heure de la lecture est affichée à côté.
+- **Les indicateurs sont de petites cartes**, dans un bandeau à leur hauteur naturelle — ceux de la Synthèse de la facturation, des Statistiques et les cartes de reprise du tableau de bord IT.
 - **Chaque tableau de bord s'ouvre sur sa propre période** : le mois en cours pour la *Synthèse de la facturation*, les 30 derniers jours pour *Exploitation*, l'année en cours pour *Statistiques*.
 - **Chaque tableau de bord lit l'environnement NomaUBL choisi par l'utilisateur** — voir [Plusieurs environnements](./setup.md#environments).
 
@@ -198,9 +199,18 @@ Le tableau croisé de NomaUBL devient **Détail par activité, statut et motif**
 
 Santé de l'exploitation, ce que l'IT a à faire, les traitements et ce qui est en cours d'exécution. Documentation NomaUBL : [Tableau de bord IT](../application/tech-dashboard.md). Il n'a pas de période et se relit toutes les 30 secondes (*En direct*) ; il est réservé au rôle administrateur.
 
+**Recalculer**, dans la barre du tableau de bord, fait recompter à NomaUBL les chiffres qu'il conserve un moment — les documents traités par jour — ; un message indique l'heure du nouveau calcul. La relecture toutes les 30 secondes continue comme avant.
+
 ### Santé et activité
 
-*Application*, *Base de données*, *Disque*, *Mémoire*, *Planificateur* et *Configuration*, chacun sur une carte colorée selon son état ; puis *Documents traités par jour*, *Temps de traitement par modèle*, *Planificateur*, *Sessions actives*, *Taux de relance*, *Système*, *Contrôle de la configuration*, *Dossiers* et *Tables de la base*.
+*Application*, *Base de données*, *Disque*, *Mémoire* et *Planificateur*, chacun sur une carte colorée selon son état ; *Mémoire* ajoute les chiffres du ramasse-miettes (*GC : 68 passages, 0,3 s de pause (moy. 4 ms)*). Puis *Documents traités par jour*, *Temps de traitement par modèle*, *Traitements en cours*, *Événements de traitement en direct*, *Planificateur*, *Sessions actives*, *Erreurs récentes*, *Système*, *Contrôle de la configuration*, *Dossiers* et *Tables de la base*.
+
+| Carte | Dans Liberty |
+|---|---|
+| **Planificateur** | Combien de tâches de NomaUBL sont actives (*4 actives sur 6* : l'import, la récupération des statuts, l'e-reporting et chaque lot), la fenêtre silencieuse (*(en cours)* tant qu'elle dure) et la prochaine tâche avec son heure. **Suspendre les relèves** met en attente l'import plateforme et la récupération des statuts — ceux qui sont actifs — jusqu'au redémarrage de NomaUBL, sans toucher à leurs réglages ; **Reprendre les relèves** lève cette attente ; **Tâches planifiées** ouvre [la liste](./sync-and-jobs.md#scheduled-jobs). |
+| **Taux d'erreur · 14 j** | Les erreurs de validation du jour, colorées par rapport aux 13 jours précédents, comme dans NomaUBL : rouge à plus de 20 % au-dessus de leur moyenne par jour, orange à 20 % près, vert à plus de 20 % en dessous ; en dessous, le total sur 14 jours et la moyenne par jour. |
+| **Taux de relance · 14 j** | Les relances (9904 / 9907) rapportées aux factures envoyées, colorées selon les seuils de NomaUBL : orange dès 3 %, rouge dès 10 %. |
+| **Configuration** | Les erreurs et avertissements du contrôle de configuration de NomaUBL. |
 
 - **Traitements en cours** — chaque processus en cours avec un bouton **Arrêter** : après confirmation, le processus et ses propres sous-processus sont arrêtés ; les factures en cours restent dans leur état et les fichiers d'entrée sont conservés.
 - **Événements de traitement en direct** — relus toutes les 5 secondes.
@@ -217,24 +227,26 @@ Les quatre cartes « à faire » portent les reprises en masse de NomaUBL. Chacu
 | **À retraiter** | **Tout retraiter (n)** | Régénère à partir de leur source archivée les factures déposées (200) non transmises, sur un modèle qui le permet — sans envoi, le statut conservé. |
 | **À retraiter entièrement** | **Tout retraiter (n)** | Retraite en totalité les factures en échec de validation (9905) : enrichissement rafraîchi, UBL régénéré, validé et envoyé selon le paramétrage. |
 
-Chaque bouton demande une confirmation qui rappelle le nombre de factures, puis une fenêtre **suit la tâche de NomaUBL** : traitées, réussies, en échec, à mesure qu'elle avance. **Annuler** arrête un renvoi avant la facture suivante (les factures déjà envoyées le restent) ; **Continuer en arrière-plan** ferme la fenêtre pendant que la tâche se poursuit, signalée sur sa carte, et l'utilisateur est prévenu à la fin.
+**Ouvrir les factures**, sur *Échec d'envoi*, *À retraiter* et *À retraiter entièrement*, ouvre la liste [E-Invoicing](./invoices.md) sur leur statut (9904, 200, 9905).
+
+Chaque bouton de reprise demande une confirmation qui rappelle le nombre de factures, puis une fenêtre **suit la tâche de NomaUBL** : traitées, réussies, en échec, à mesure qu'elle avance. **Annuler** arrête un renvoi avant la facture suivante (les factures déjà envoyées le restent) ; **Continuer en arrière-plan** ferme la fenêtre pendant que la tâche se poursuit, signalée sur sa carte, et l'utilisateur est prévenu à la fin.
 
 ---
 
 ## Explorateur de données \{#data-explorer\}
 
-L'[Explorateur](../../liberty/framework/explorer/overview.md) de Liberty sur les données de NomaUBL, sous **Au quotidien → Explorateur de données**, modèle **E-invoicing (NomaUBL and JD Edwards)**. Contrairement à l'[Explorateur](../application/explorer.md) de NomaUBL, il lit les tables de NomaUBL **sur place** — en lecture seule, sans passer par l'API — et place à côté les données de JD Edwards : par exemple les factures déposées sur la plateforme mais toujours ouvertes dans JD Edwards, ou les rejets par catégorie de client.
+L'[Explorateur](../../liberty/framework/explorer/overview.md) de Liberty sur les données de NomaUBL, sous **Au quotidien → Explorateur de données**, modèle **Facturation électronique (NomaUBL et JD Edwards)**. Contrairement à l'[Explorateur](../application/explorer.md) de NomaUBL, il lit les tables de NomaUBL **sur place** — en lecture seule, sans passer par l'API — et place à côté les données de JD Edwards : par exemple les factures déposées sur la plateforme mais toujours ouvertes dans JD Edwards, ou les rejets par catégorie de client.
 
 | Entité | Contenu |
 |---|---|
-| **Invoices** | Une ligne par facture : statut, sens, dates, tiers, montants. Les autres entités s'y rattachent. |
+| **Factures** | Une ligne par facture : statut, sens, dates, tiers, montants. Les autres entités s'y rattachent. |
 | **Documents (archive)** | La source archivée de chaque facture : fichier, activité, routage, indicateur d'envoi, transaction plateforme. |
-| **Lifecycle events**, **Validation findings** | Chaque statut par lequel une facture est passée ; les constats de validation et d'intégration. |
-| **Invoice lines**, **VAT breakdown** | Les lignes quand NomaUBL les conserve ; les sous-totaux de TVA. |
+| **Évènements du cycle de vie**, **Contrôles de validation** | Chaque statut par lequel une facture est passée ; les constats de validation et d'intégration. |
+| **Lignes de facture**, **Ventilation de la TVA** | Les lignes quand NomaUBL les conserve ; les sous-totaux de TVA. |
 | **Notifications** | Ce que les règles de notification de NomaUBL ont enregistré par facture et par destinataire. |
-| **Party**, **Receivables**, **Payables (JD Edwards)** | Le client ou le fournisseur dans le carnet d'adresses de JD Edwards, le compte client et le compte fournisseur de la facture. |
+| **Tiers**, **Créances clients**, **Dettes fournisseurs (JD Edwards)** | Le client ou le fournisseur dans le carnet d'adresses de JD Edwards, le compte client et le compte fournisseur de la facture. |
 
-Le modèle est livré avec huit analyses — *Invoices this month*, *Invoices by status and month*, *Deposited but unpaid*, *E-invoicing status and payment*, *Rejections by reason and customer category*, *VAT by rate and month*, *Days from issue to deposit*, *Findings by rule* — et le tableau de bord **E-invoicing overview** qui les rassemble.
+Le modèle est livré avec huit analyses — *Factures du mois*, *Factures par statut et par mois*, *Déposées mais non payées*, *Statut de facturation électronique et paiement*, *Rejets par motif et catégorie de client*, *TVA par taux et par mois*, *Jours entre émission et dépôt*, *Contrôles par règle* — et le tableau de bord **Vue d'ensemble de la facturation électronique** qui les rassemble.
 
 Le modèle est attribué aux rôles lecteur, opérateur et administrateur. Sa base se configure une fois — voir [La base de l'Explorateur de données](./setup.md#explorer-database). Quand la base de NomaUBL ne peut pas atteindre celle de JD Edwards, les tâches nomaflow **Copier les tables JD Edwards pour l'Explorateur** et sa variante *en entier* recopient le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards à côté des tables de NomaUBL ; leur mise en place est décrite sur la même page.
 

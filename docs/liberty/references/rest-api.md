@@ -76,6 +76,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 |---|---|---|
 | `GET` | `/api/screens`, `/api/screens/{app}`, `/api/screens/{app}/{screen_id}` | Screen definitions, localised. |
 | `POST` | `/api/screens/{app}/{screen_id}/export` | Excel export of the screen's current view. |
+| `GET` | `/api/screens/{app}/{screen_id}/rights` | The rights the caller holds in the screen's application, as its function answers them (`{granted: [key, …]}`, `null` when they could not be read); `404` for a screen that names none. |
 | `GET` | `/api/dashboards`, `/api/dashboards/{dashboard_id}` | Dashboards and their widgets. |
 | `GET` | `/api/charts`, `/api/charts/{chart_id}` | Saved charts. |
 | `GET` | `/api/menus`, `/api/menus/{app}` | Menu trees, pruned to what the caller may open. |
@@ -94,6 +95,8 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `POST` | `/api/reports/{scope}/{report_id}/run` | Run a report (PDF or Markdown). A report's own refusal — no application picked, a value it cannot use — is answered `422` with its sentence in `detail`. |
 | `GET` | `/api/notifications` (`?unread=1`), `/api/notifications/unread_count` | The caller's notifications. |
 | `POST` | `/api/notifications/read` | Mark notifications read (`{ids}`, or all). |
+| `GET` | `/api/notifications/sources`, `/api/notifications/sources/{app}?limit=&before=` | The applications whose own notices the bell lists, as the caller may read them; one application's notices, read as the caller in the environment named by `X-Liberty-Pool` — see [Notifications](../nomaflow/notifications.md#sources). |
+| `POST` | `/api/notifications/sources/{app}/read` (`{id}`), `/api/notifications/sources/{app}/read_all` | Mark one of an application's notices read, or all of them. |
 | `POST` | `/api/notify/fire` | Fire an action-kind notification rule (used by the `send_notification` screen action). |
 | `GET` | `/api/license` | Licence mode, customer, plan, applications covered, expiry — see [What a key covers](../framework/build/secure/license-key.md#coverage). |
 
@@ -119,7 +122,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 |---|---|---|
 | Access | `/admin/access/users`, `/admin/access/users/{username}` (+ `/password`), `/admin/access/roles`, `/admin/access/roles/{name}`, `/admin/access/menu-rules`, `/admin/access/role-templates`, `/admin/access/user-accounts` | Users (create, update, attributes, password), roles (permissions, data scope), what each menu entry gives in read and in read and change, the predefined roles the applications ship, and the accounts a user may have on the servers the applications call — see [Users](../framework/build/secure/users.md#accounts). |
 | Configuration | `/admin/config/{section}/parsed` (`GET` / `PUT`) for `connectors`, `dictionary`, `menus`, `screens`, `charts`, `dashboards`, `actions`, `notifications`, `theme`, `jobs`, `app`, `reports`, `explorer`; `/admin/config/pools` | Read and save a configuration file as JSON; a save is validated, then applied. |
-| Configuration tools | `/admin/config/connectors/{connector}/test-sql`, `/admin/config/api/test`, `/admin/config/rename`, `/admin/config/move`, `/admin/config/clone-app`, `/admin/config/delete-app`, `/admin/config/integrity`, `/admin/config/schema` | Tests, cross-file renames and moves, integrity check, JSON schemas. |
+| Configuration tools | `/admin/config/connectors/{connector}/test-sql`, `/admin/config/api/test`, `/admin/config/rename`, `/admin/config/move`, `/admin/config/clone-app`, `/admin/config/delete-app`, `/admin/config/integrity`, `/admin/config/schema` | Tests, cross-file renames and moves, integrity check, JSON schemas — their labels and help in the request's language (`X-Liberty-Lang`). |
 | Studio, services, tests | `/admin/studio/overview`, `/admin/studio/map`, `/admin/studio/services`, `/admin/studio/run` and `/admin/studio/expose` (`POST`) — the [Overview and the Studio](../framework/studio.md), [Services](../framework/build/services.md). `/admin/tests` (`GET`), `/admin/tests/{suite}` (`GET` / `PUT` / `DELETE`), `/admin/tests/{suite}/run` and `/admin/tests/try` (`POST`), `/admin/test-results` — the [tests](../framework/build/tests.md), open to the holders of `tests:view` / `tests:run` / `tests:edit`. `/admin/config/api/generate` (`POST`) — [Create from…](../framework/build/api-endpoints.md#create-from); `/admin/config/pools/test` (`POST`) — **Test connection** on a pool. |
 | History | `/admin/config/versions…`, `/admin/config/screen-versions…`, `/admin/upgrades`, `/admin/upgrades/{id}/report`, `/admin/release-notes` | Configuration versions, upgrade history and reports, release notes. |
 | Reload | `POST /admin/reload` | Re-read every configuration file. |
@@ -142,7 +145,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 
 | Family | Paths | Description |
 |---|---|---|
-| Applications | `/admin/applications` (`GET`), `/admin/applications/new` (`POST`) | The applications installed and those that can be added, each with what removing or adding it takes (`{installed, addable}`); create a new application's base — its pool, its SQL connector and its menu — then reload (`409` when the id is taken). |
+| Applications | `/admin/applications` (`GET`), `/admin/applications/{app}/catalog` (`GET`), `/admin/applications/{app}/catalog/pictures/{file}` (`GET`), `/admin/applications/new` (`POST`) | The applications installed and those that can be added, each with its state (`installed`, `ready`, `unlicensed`), what its catalogue says on its card, its figures, and what removing or adding it takes (`{installed, addable}`); one application's page, in the request's language — see [An application's page](../framework/studio.md#app-page); a picture its catalogue lists (png, jpg, webp); create a new application's base — its pool, its SQL connector and its menu — then reload (`409` when the id is taken). |
 | Environments | `/admin/environments` (`GET`), `/admin/environments/{app}` (`GET` / `PUT`), `/admin/environments/{app}/{name}` (`DELETE`, `drop_pools`) | Per application that describes its environments: what one is made of and those set up; add or update one — its pools written and bound to the application's connectors, secrets encrypted, a password or key left blank kept —; unbind one (never the first), its pools removed when asked. |
 
 ---

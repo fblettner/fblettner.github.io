@@ -8,7 +8,7 @@ keywords: [NomaHub, Liberty, NomaUBL, hub, environnements, serveurs, grappe, Tou
 
 **NomaHub** pilote depuis Liberty les installations avec lesquelles Liberty travaille. Le **hub** de NomaUBL — un serveur NomaUBL qui fait fonctionner plusieurs environnements derrière une seule adresse — s'administre d'ici : ses environnements sont créés, démarrés, arrêtés, redémarrés et mis à jour, leurs journaux consultés, et les autres serveurs du client sont joints à travers lui. Les environnements des autres applications — une base JD Edwards avec son serveur AIS et son Server Manager, la base propre d'une application — se règlent chacun dans un seul formulaire, et les clés de licence sont prises dans NomaLMS à la demande.
 
-NomaHub est un outil d'administration : il n'est pas soumis à licence et s'adresse aux détenteurs de son rôle prédéfini, **Administrateur des installations**. Il s'ouvre depuis le sélecteur d'applications, sous **Administration**.
+NomaHub est un outil d'administration : il n'est pas soumis à licence et s'adresse aux détenteurs de son rôle prédéfini, **Administrateur des installations**. Il s'ouvre depuis le sélecteur d'applications, sous **Administration**. Un superutilisateur l'installe depuis **Liberty Next → Vue d'ensemble** : sa carte, sous *Applications disponibles*, ouvre sa page — ce qu'il apporte, ce qu'il lui faut — et **Installer** l'ajoute (voir [La page d'une application](../framework/studio.md#app-page)).
 
 ---
 

@@ -44,7 +44,7 @@ keywords: [Fichiers, nomafile, dossiers, droits d'accès, Lecture, Lecture et é
   <rect x="696" y="110" width="107" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="749.5" y="122.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Ne plus le proposer</text>
   <rect x="807" y="110" width="66" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="840.0" y="122.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Abandonner</text>
+  <text x="840.0" y="122.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
   <rect x="877" y="110" width="71" height="18" rx="5" fill="url(#nfadm-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="912.5" y="122.5" fill="#e2e8f0" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
   <text x="482" y="150" fill="#cbd5e1" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Libellé</text>
@@ -148,7 +148,7 @@ La partie droite dépend du dossier choisi :
 | **Type** | **Partagé** — tous ceux qui y ont accès voient les mêmes fichiers —, ou **Un dossier par utilisateur** — chaque utilisateur y a son propre dossier, que personne d'autre ne voit (sauf un administrateur). |
 | **Versions** | Le nombre de contenus précédents gardés quand un fichier est remplacé ou supprimé, et pendant combien de jours (10 et 90 par défaut). |
 
-**Ne plus le proposer**, **Abandonner** et **Enregistrer** se trouvent au-dessus du formulaire. Ne plus proposer un dossier demande confirmation : ses accès et ses avis sont retirés, ses fichiers restent sur le serveur, intacts. Un dossier proposé mais absent du disque est signalé : le créer, ou vérifier le volume.
+**Ne plus le proposer**, **Annuler** et **Enregistrer** se trouvent au-dessus du formulaire. Ne plus proposer un dossier demande confirmation : ses accès et ses avis sont retirés, ses fichiers restent sur le serveur, intacts. Un dossier proposé mais absent du disque est signalé : le créer, ou vérifier le volume.
 
 ### Qui a accès \{#access-rights\}
 
@@ -180,7 +180,7 @@ L'onglet **Paramètres** est réservé à un superutilisateur.
 | **Stockage des versions** | L'emplacement des versions précédentes et des fichiers supprimés. Vide : `.nomafile-store` dans le premier dossier autorisé, que Fichiers masque — jamais listé, compressé, déplacé ni accessible. Un dossier lu par un autre programme devrait le placer ailleurs. |
 | **Plus gros e-mail (Mo)** | Les fichiers joints à un e-mail, ensemble (20 par défaut). |
 
-Avec Docker, monter le disque en volume du conteneur Liberty (par exemple `- /srv/files:/files`) et autoriser `/files` ici ; le conteneur écrit en uid 1000. **Enregistrer** / **Abandonner** en dessous. Après un enregistrement sans dossier encore proposé, la page indique l'étape suivante, **Proposer un dossier**.
+Avec Docker, monter le disque en volume du conteneur Liberty (par exemple `- /srv/files:/files`) et autoriser `/files` ici ; le conteneur écrit en uid 1000. **Enregistrer** / **Annuler** en dessous. Après un enregistrement sans dossier encore proposé, la page indique l'étape suivante, **Proposer un dossier**.
 
 ### Destinations \{#destinations\}
 
@@ -213,7 +213,7 @@ curl -X POST https://liberty.example.com/api/plugins/upload \
 
 ## Accès \{#access\}
 
-La page est ouverte par le rôle **Fichiers — administrateur**, qui voit tous les dossiers et toute l'activité. L'onglet **Paramètres** demande un superutilisateur.
+La page est ouverte par le rôle **Fichiers — administrateur**, qui voit tous les dossiers et toute l'activité. Le rôle **Fichiers — gestionnaire de dossier**, donné avec **Fichiers — utilisateur**, l'ouvre sur les seuls dossiers où son titulaire a le niveau **Gestion** : leurs accès et les personnes prévenues à l'arrivée d'un fichier — ni les réglages du dossier, ni l'onglet **Activité**. L'onglet **Paramètres** demande un superutilisateur.
 
 ---
 

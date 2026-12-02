@@ -1,12 +1,12 @@
 ---
 title: NomaUBL dans Liberty
-description: "L'application NomaUBL de Liberty : ce qu'elle est, ce que Liberty ajoute à NomaUBL (éditeurs de paramétrage refondus — éditeur de documents, éditeur XSL, PDF vers XML, modèles PDF —, Explorateur de données croisant les factures avec les données de l'application source, en standard pour JD Edwards, tableaux de bord, fenêtre de facture, rôles, boîte de notifications par utilisateur, tâches nomaflow), la version de NomaUBL requise et la correspondance entre chaque entrée du menu Liberty et la page NomaUBL qui documente la fonction."
+description: "L'application NomaUBL de Liberty : ce qu'elle est, ce que Liberty ajoute à NomaUBL (éditeurs de paramétrage refondus — éditeur de documents, éditeur XSL, PDF vers XML, modèles PDF —, Explorateur de données croisant les factures avec les données de l'application source, en standard pour JD Edwards, tableaux de bord, fenêtre de facture, assistant qui connaît la facturation électronique, chaque appel fait au nom de l'utilisateur connecté, comptes NomaUBL des utilisateurs de Liberty, tâches nomaflow), la version de NomaUBL requise et la correspondance entre chaque entrée du menu Liberty et la page NomaUBL qui documente la fonction."
 keywords: [NomaUBL, Liberty, Liberty Next, facturation électronique, e-invoicing, application NomaUBL, menu, tableaux de bord, Explorateur de données, nomaflow, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # NomaUBL dans Liberty
 
-**NomaUBL** existe aussi sous la forme d'une application **Liberty** : la même facturation électronique, ouverte depuis le sélecteur d'applications de Liberty (groupe *Facturation électronique*), à côté des autres applications de l'installation. Liberty dessine les écrans ; **NomaUBL conserve son API, ses données, son paramétrage et sa logique de traitement**. Chaque lecture de facture, chaque renvoi, chaque réglage enregistré passe par l'API de NomaUBL : validation, échanges avec la plateforme, numérotation et notifications se déroulent exactement comme sur ses propres écrans, quel que soit le système source (JD Edwards, SAP, NetSuite ou un ERP spécifique).
+**NomaUBL** existe aussi sous la forme d'une application **Liberty** : la même facturation électronique, ouverte depuis le sélecteur d'applications de Liberty (groupe *Facturation électronique*), à côté des autres applications de l'installation. Liberty dessine les écrans ; **NomaUBL conserve son API, ses données, son paramétrage et sa logique de traitement**. Chaque lecture de facture, chaque renvoi, chaque réglage enregistré passe par l'API de NomaUBL, au nom de l'utilisateur connecté et avec ses droits NomaUBL : validation, échanges avec la plateforme, numérotation et notifications se déroulent exactement comme sur ses propres écrans, quel que soit le système source (JD Edwards, SAP, NetSuite ou un ERP spécifique).
 
 Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Pour les fonctions elles-mêmes, chaque page renvoie à la page NomaUBL qui les documente. Les deux apports majeurs — [des éditeurs de paramétrage refondus](#editors) et [les factures croisées avec les données de l'application source](#source-data) — ouvrent la liste de [ce qu'apporte Liberty](#what-liberty-brings).
 
@@ -64,16 +64,16 @@ Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Po
   <text x="240" y="368" fill="#94a3b8" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Liberty ajoute</text>
   <rect x="320" y="357" width="41" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
   <text x="340.5" y="369.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">rôles</text>
-  <rect x="367" y="357" width="117" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="425.5" y="369.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">boîte par utilisateur</text>
-  <rect x="490" y="357" width="89" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
-  <text x="534.5" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">tâches nomaflow</text>
-  <rect x="585" y="357" width="70" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
-  <text x="620.0" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Explorateur</text>
-  <rect x="661" y="357" width="60" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="691.0" y="369.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">assistant</text>
-  <rect x="727" y="357" width="117" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="785.5" y="369.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">choix d'environnement</text>
+  <rect x="367" y="357" width="137" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="435.5" y="369.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">un compte par utilisateur</text>
+  <rect x="510" y="357" width="89" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="554.5" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">tâches nomaflow</text>
+  <rect x="605" y="357" width="70" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="640.0" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Explorateur</text>
+  <rect x="681" y="357" width="60" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="711.0" y="369.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">assistant</text>
+  <rect x="747" y="357" width="117" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="805.5" y="369.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">choix d'environnement</text>
   <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Le menu de l'application</text>
   <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sept groupes, comme NomaUBL</text>
@@ -104,7 +104,7 @@ Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Po
 
 ## Ce qu'apporte Liberty \{#what-liberty-brings\}
 
-Deux apports se détachent : des **éditeurs de paramétrage refondus** pour ceux qui configurent NomaUBL, et un **Explorateur de données qui croise les factures avec les données de l'application source**. Le reste est présenté par usage : travailler sur les factures, être prévenu, exploiter plusieurs NomaUBL, automatiser, adapter et contrôler.
+Deux apports se détachent : des **éditeurs de paramétrage refondus** pour ceux qui configurent NomaUBL, et un **Explorateur de données qui croise les factures avec les données de l'application source**. Le reste est présenté par usage : travailler sur les factures, interroger l'assistant, être prévenu, exploiter plusieurs NomaUBL, automatiser, adapter et contrôler.
 
 ### Des éditeurs de paramétrage refondus \{#editors\}
 
@@ -152,7 +152,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="1049.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
   <rect x="240.0" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="249.0" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
-  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool → XSL → U…</text>
+  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Spool XML → XSL → U…</text>
   <text x="249.0" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">13 champs</text>
   <line x1="354.1428571428571" y1="137" x2="360.1428571428571" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="361.1428571428571" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(168,85,247,0.12)" stroke="#c084fc" strokeWidth="1.3"/>
@@ -160,11 +160,11 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="370.1428571428571" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">10 sur 12 renseignés</text>
   <line x1="475.2857142857142" y1="137" x2="481.2857142857142" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="482.2857142857143" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
-  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichment rule(s)</text>
+  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHISSEMENT</text>
+  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichissement</text>
   <line x1="596.4285714285714" y1="137" x2="602.4285714285714" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="603.4285714285714" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLES</text>
   <text x="612.4285714285714" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">3 règle(s) · 1 trai…</text>
   <line x1="717.5714285714286" y1="137" x2="723.5714285714286" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="724.5714285714286" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -173,12 +173,12 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="733.5714285714286" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">11 champs</text>
   <line x1="838.7142857142857" y1="137" x2="844.7142857142857" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="845.7142857142857" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SORTIE</text>
   <text x="854.7142857142857" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">PDF lisible</text>
   <text x="854.7142857142857" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">8 champs</text>
   <line x1="959.8571428571428" y1="137" x2="965.8571428571428" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="966.8571428571429" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AVANCÉ</text>
   <text x="975.8571428571429" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
   <text x="254" y="198" fill="#e2e8f0" fontSize="10.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
   <text x="370" y="198" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">choisissez un élément dans la liste d'un champ, ou cliquez la ligne du champ puis un élément de l'échantillon</text>
@@ -190,7 +190,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="712" y="235" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">RÈGLE QUI LE LIT</text>
   <text x="712" y="245" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">DANS LE PDF</text>
   <line x1="248" y1="252" x2="846" y2="252" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="271" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Activity</text>
+  <text x="254" y="271" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Activité</text>
   <text x="254" y="283" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">activite</text>
   <rect x="366" y="262" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="396.5" y="275.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Le document</text>
@@ -214,7 +214,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="562" y="315.5" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">FAC</text>
   <text x="554" y="332" fill="#4a9eff" fontSize="8" fontFamily="system-ui, sans-serif">3 règle(s) le décident ›</text>
   <line x1="248" y1="336" x2="846" y2="336" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="351" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Document ID</text>
+  <text x="254" y="351" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">ID du document</text>
   <text x="254" y="363" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">docID</text>
   <rect x="366" y="342" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="343" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -231,7 +231,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="630.0" y="388.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">+ une valeur s'il ne donne rien</text>
   <text x="712" y="355.5" fill="#94a3b8" fontSize="7.5" fontFamily="ui-monospace, monospace">règle: Facture N° (\d+)</text>
   <line x1="248" y1="396" x2="846" y2="396" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="411" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Document Type (JDE)</text>
+  <text x="254" y="411" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Type de document (JDE)</text>
   <text x="254" y="423" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">typeJDE</text>
   <rect x="366" y="402" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="403" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -246,7 +246,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="554" y="433" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= RI</text>
   <text x="712" y="415.5" fill="#94a3b8" fontSize="7.5" fontFamily="ui-monospace, monospace">règle: Type ([A-Z]+)</text>
   <line x1="248" y1="440" x2="846" y2="440" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="455" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Company (JDE)</text>
+  <text x="254" y="455" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Société (JDE)</text>
   <text x="254" y="467" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">societeJDE</text>
   <rect x="366" y="446" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="447" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -263,7 +263,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <line x1="248" y1="484" x2="846" y2="484" stroke="#1f2937" strokeWidth="1"/>
   <rect x="248" y="484" width="598" height="44" rx="4" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.35)" strokeWidth="1"/>
   <rect x="248" y="484" width="3" height="44" fill="#4a9eff"/>
-  <text x="254" y="499" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Customer Number</text>
+  <text x="254" y="499" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Numéro de client</text>
   <text x="254" y="511" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">numClient</text>
   <rect x="366" y="490" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="491" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -277,7 +277,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="690" y="503.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
   <text x="554" y="521" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= ACME</text>
   <line x1="248" y1="528" x2="846" y2="528" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="543" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Amount</text>
+  <text x="254" y="543" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Montant</text>
   <text x="254" y="555" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">montant</text>
   <rect x="366" y="534" width="156" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <rect x="367" y="535" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
@@ -291,7 +291,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="690" y="547.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
   <text x="554" y="565" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= 1 440,00</text>
   <line x1="248" y1="572" x2="846" y2="572" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="588" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Document Date · Due Date · Routing Code · Office · Processing Type…</text>
+  <text x="254" y="588" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Date du document · Date d'échéance · Code de routage · Établissement · Type de traitement…</text>
   <rect x="858" y="216" width="208" height="310" rx="8" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
   <text x="868" y="234" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">ÉCHANTILLON</text>
   <rect x="940" y="224" width="94" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
@@ -300,7 +300,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="1047.0" y="236.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
   <text x="868" y="256" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">invoices_sample.xml</text>
   <rect x="866" y="264" width="192" height="22" rx="5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <text x="874" y="278.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">Un clic écrit dans Customer Number</text>
+  <text x="874" y="278.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">Un clic écrit dans Numéro de client</text>
   <rect x="866" y="292" width="192" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="876" y="305.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Chercher un élément…</text>
   <text x="870" y="330" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Document</text>
@@ -339,7 +339,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <line x1="206" y1="232.0" x2="368" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldif-arrow)"/>
   <rect x="16" y="267" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="26" y="282" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Les règles le décident</text>
-  <text x="26" y="295" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'étape Rules fixe la valeur ;</text>
+  <text x="26" y="295" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'étape Règles fixe la valeur ;</text>
   <text x="26" y="307" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un clic l'ouvre</text>
   <line x1="206" y1="289.0" x2="551" y2="289" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldif-arrow)"/>
   <rect x="16" y="348" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -359,7 +359,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <line x1="1114" y1="382.0" x2="1066" y2="382" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldif-arrow)"/>
 </svg>
 
-*L'Éditeur de documents sur l'étape Rules — deux tables de décision dans l'ordre où NomaUBL les essaie, les conditions en pastilles, et un exemple essayé qui signale la règle gagnante.*
+*L'Éditeur de documents sur l'étape Règles — deux tables de décision dans l'ordre où NomaUBL les essaie, les conditions en pastilles, et un exemple essayé qui signale la règle gagnante.*
 
 <svg viewBox="0 0 1320 686" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -388,7 +388,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="1049.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
   <rect x="240.0" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="249.0" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
-  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool → XSL → U…</text>
+  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Spool XML → XSL → U…</text>
   <text x="249.0" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">13 champs</text>
   <line x1="354.1428571428571" y1="137" x2="360.1428571428571" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="361.1428571428571" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -396,11 +396,11 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="370.1428571428571" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">10 sur 12 renseignés</text>
   <line x1="475.2857142857142" y1="137" x2="481.2857142857142" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="482.2857142857143" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
-  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichment rule(s)</text>
+  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHISSEMENT</text>
+  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichissement</text>
   <line x1="596.4285714285714" y1="137" x2="602.4285714285714" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="603.4285714285714" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,159,10,0.10)" stroke="#fb923c" strokeWidth="1.3"/>
-  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLES</text>
   <text x="612.4285714285714" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">3 règle(s) · 1 trai…</text>
   <line x1="717.5714285714286" y1="137" x2="723.5714285714286" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="724.5714285714286" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -409,12 +409,12 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
   <text x="733.5714285714286" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">11 champs</text>
   <line x1="838.7142857142857" y1="137" x2="844.7142857142857" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="845.7142857142857" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SORTIE</text>
   <text x="854.7142857142857" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">PDF lisible</text>
   <text x="854.7142857142857" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">8 champs</text>
   <line x1="959.8571428571428" y1="137" x2="965.8571428571428" y2="137" stroke="#334155" strokeWidth="1"/>
   <rect x="966.8571428571429" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AVANCÉ</text>
   <text x="975.8571428571429" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
   <text x="254" y="197" fill="#4a9eff" fontSize="10" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ACTIVITÉ ET TYPE</text>
   <text x="380.0" y="197" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">fixés par la première règle qui s'applique ; sinon ce que lit l'Identification</text>
@@ -1670,7 +1670,7 @@ Les vues ci-dessous montrent chaque éditeur tel qu'il se présente dans Liberty
 
 L'[Explorateur de données](./dashboards.md#data-explorer) lit les tables de NomaUBL **sur place** et place à côté les **données propres à l'application source**, dans un même modèle à filtrer, regrouper et représenter en graphique sans écrire de requête : les factures déposées sur la plateforme mais encore ouvertes en comptabilité clients, les rejets par catégorie de client, le délai entre émission et dépôt, la TVA par taux et par mois.
 
-- **JD Edwards, en standard** : le modèle est livré avec le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards (F0101, F03B11, F0411) reliés aux factures de NomaUBL, huit analyses et le tableau de bord *E-invoicing overview*. Quand la base de NomaUBL n'atteint pas celle de JD Edwards, une tâche nomaflow copie ces tables à côté de celles de NomaUBL — voir [La base de l'Explorateur de données](./setup.md#explorer-database).
+- **JD Edwards, en standard** : le modèle est livré avec le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards (F0101, F03B11, F0411) reliés aux factures de NomaUBL, huit analyses et le tableau de bord *Vue d'ensemble de la facturation électronique*. Quand la base de NomaUBL n'atteint pas celle de JD Edwards, une tâche nomaflow copie ces tables à côté de celles de NomaUBL — voir [La base de l'Explorateur de données](./setup.md#explorer-database).
 - **Une autre application source** (SAP, NetSuite, un ERP spécifique) : ses tables s'ajoutent au modèle par un connecteur, dans l'[éditeur de modèle](../../liberty/framework/explorer/model.md) de Liberty.
 - **Enregistré, partagé, exporté** : les analyses et le tableau de bord sont enregistrés et partagés, avec tableaux croisés, graphiques et export Excel et PDF.
 - **Quand les bases sont séparées**, des tâches nomaflow copient chaque nuit les tables de JD Edwards à côté de celles de NomaUBL — les comptes clients et fournisseurs en delta sur leur date de mise à jour, les tables complètes une fois par semaine —, ce qui rend l'Explorateur utilisable dans les deux configurations.
@@ -1681,12 +1681,27 @@ L'[Explorateur de données](./dashboards.md#data-explorer) lit les tables de Nom
 - **Des actions sur les factures cochées, suivies dans une fenêtre** : renvoyer ou retraiter une sélection, avec la progression, les décomptes, **Annuler** et **Exécuter en arrière-plan** ; l'exécution reste visible sur sa carte de tableau de bord — voir [Factures et documents](./invoices.md#selection-actions).
 - **Parcourir les factures depuis la liste** : précédente / suivante dans l'ordre de la liste (*3 / 50*), aux touches fléchées — voir [Parcourir les factures](./invoices.md#stepping).
 - **Une fenêtre de facture plus complète** : document et type JD Edwards, marque de revue, codes motif et action, profil, commande client, remises et frais, détail des lignes, le PDF à côté de la facture — voir [La fenêtre de facture](./invoices.md#invoice).
-- **Les grilles de Liberty** : des listes paginées par NomaUBL sur l'ensemble de ses données (500 lignes par page, le total affiché), des [vues enregistrées](../../liberty/framework/saved-views.md) personnelles ou partagées, regroupement, filtres, choix des colonnes, export Excel ; les statuts en couleur d'après les groupes de NomaUBL ; une vue de lecture pour les notifications, les échecs et les références.
-- **Des cartes de tableau de bord qui agissent** : une carte lance ses actions sur ce qu'elle compte — *Tout renvoyer*, *Tout retraiter* sur le tableau de bord IT — voir [Reprises](./dashboards.md#recoveries). Chaque chiffre est comparé à la période précédente, chaque barre ou ligne ouvre les factures qu'elle compte.
+- **Les grilles de Liberty** : des listes paginées par NomaUBL sur l'ensemble de ses données (le total affiché), ouvertes sur les vues de liste réglées dans NomaUBL — colonnes, ordre, largeurs, tri —, des [vues enregistrées](../../liberty/framework/saved-views.md) personnelles ou partagées, regroupement, filtres, choix des colonnes, export Excel ; les statuts en couleur d'après les groupes de NomaUBL ; une vue de lecture pour les notifications, les échecs et les références.
+- **Seulement les actions permises** : chaque bouton suit le rôle NomaUBL de l'utilisateur ; ce que ce rôle n'accorde pas n'est pas proposé — voir [Les actions suivent le rôle NomaUBL](./setup.md#nomaubl-rights).
+- **Des cartes de tableau de bord qui agissent** : une carte lance ses actions sur ce qu'elle compte — *Tout renvoyer*, *Tout retraiter*, *Ouvrir les factures*, *Suspendre les relèves* sur le tableau de bord IT — voir [Reprises](./dashboards.md#recoveries). Chaque chiffre est comparé à la période précédente, chaque barre ou ligne ouvre les factures qu'elle compte.
+- **Un diagnostic qui suit l'erreur** : d'un événement ou d'un échec, on passe à sa facture, au détail de l'erreur, au journal de traitement de son fichier, à son exécution dans les tâches planifiées ou aux autres événements de sa règle ; les événements regroupés par facture, le journal de traitement par exécution ou à plat — voir [Diagnostic](./diagnostics-and-reports.md#diagnostics).
+- **Le fichier de TVA du comptable** : la déclaration de TVA exportée vers Excel avec une ligne par zone, taux et type d'opération, des sous-totaux et la TVA nette signée, et la même déclaration en PDF — voir [Déclaration de TVA](./diagnostics-and-reports.md#vat-declaration).
+
+### Interroger l'assistant \{#assistant\}
+
+L'[assistant](../../liberty/framework/ai-assistant.md) de Liberty connaît la facturation électronique et l'application :
+
+- **Des questions de départ**, par thème — reste à traiter, période, statuts et erreurs, TVA et e-reporting, technique, paramétrage — et sur les principaux écrans : factures, e-documents, e-reporting, tâches planifiées, diagnostic, journal du serveur, intégrité des statuts, déclaration de TVA, e-annuaire, documents à traiter.
+- **Des procédures suivies pas à pas**, qui citent les menus et les boutons de l'application : corriger et renvoyer une facture en erreur, répondre à un refus, un litige ou une suspension, débloquer une facture arrêtée dans un statut, traiter un destinataire introuvable, voir ce qui attend une action, préparer la déclaration de TVA, mener le cycle du e-reporting, corriger un document qui ne se convertit pas, retrouver une facture jamais arrivée dans NomaUBL, suivre les tâches planifiées de NomaUBL, donner un accès à un utilisateur, ajouter un environnement.
+- **Les chiffres de NomaUBL** : une facture complète (statut, motif, cycle de vie, constats, parties, totaux, et ce que NomaUBL accepterait d'en faire maintenant), les chiffres de la page Statistiques, ceux de la déclaration de TVA, un destinataire recherché dans l'e-annuaire — en lecture seule, au nom de l'utilisateur connecté, dans l'environnement choisi, chacun soumis au droit de la page dont il provient.
+- **La facture ouverte** : son numéro et ses clés JD Edwards, son statut et son motif, l'action attendue, le client, les dates, les montants et les constats sont transmis à l'assistant ; une question sur « cette facture » n'a donc pas besoin de numéro.
+- **Demander à l'assistant** termine le menu de ligne des quatre écrans du diagnostic : la question reprend les valeurs de la ligne, dans la langue de l'utilisateur.
+
+L'assistant est proposé aux utilisateurs dont le rôle autorise la conversation.
 
 ### Être prévenu \{#be-told\}
 
-- **Une seule cloche pour tout** : les avis de NomaUBL réunis avec ceux de Liberty, chacun ouvrant sa facture ; chaque utilisateur lit la boîte de son propre compte NomaUBL — voir [Notifications](./notifications.md#inbox).
+- **Une seule cloche pour tout** : les avis de NomaUBL à côté de ceux de Liberty, marqués *NomaUBL* — un clic marque l'avis lu dans NomaUBL et ouvre sa facture ; chaque utilisateur lit la boîte de son propre compte NomaUBL — voir [La cloche de Liberty](./notifications.md#bell).
 - **Des règles de notification lisibles et testables** : chaque règle écrite comme une phrase et modifiée une partie à la fois ; un essai à blanc indique si elle se déclencherait et pourquoi, pour qui et avec quels appels, avant tout envoi réel — voir [Règles de notification](./notifications.md#rules).
 
 ### Exploiter plusieurs NomaUBL \{#several\}
@@ -1702,15 +1717,16 @@ L'[Explorateur de données](./dashboards.md#data-explorer) lit les tables de Nom
 ### Adapter et contrôler \{#control\}
 
 - **Modifié sans code** : le [Studio](../../liberty/framework/studio.md) présente l'application entière ; une grille modifiée, un écran ajouté sur JD Edwards, une entrée de menu ajoutée — conservés lors des mises à jour.
-- **Droits et périmètre** : les rôles de Liberty avec un périmètre de données (un utilisateur ne voit que les lignes d'une société — voir [Accès par ligne](../../liberty/framework/cookbook/row-level-access.md)) ; des rôles prédéfinis — lecteur, opérateur, administrateur, développeur — qui se cumulent ([Rôles](./setup.md#roles)) ; l'authentification unique ([OIDC](../../liberty/framework/cookbook/oidc-sso.md)) ; NomaUBL appelé au nom de l'utilisateur connecté, ses propres droits continuant de s'appliquer ([Utilisateur agissant](./setup.md#acting-user)).
+- **Droits et périmètre** : les rôles de Liberty avec un périmètre de données (un utilisateur ne voit que les lignes d'une société — voir [Accès par ligne](../../liberty/framework/cookbook/row-level-access.md)) ; des rôles prédéfinis — lecteur, opérateur, administrateur, développeur — qui se cumulent ([Rôles](./setup.md#roles)) ; l'authentification unique ([OIDC](../../liberty/framework/cookbook/oidc-sso.md)) ; chaque appel à NomaUBL fait au nom de l'utilisateur connecté, si bien que son rôle NomaUBL décide de ce qu'il voit et fait ([Chaque appel au nom de l'utilisateur connecté](./setup.md#acting-user)).
+- **Des comptes NomaUBL tenus à jour** : les utilisateurs de Liberty qui ont NomaUBL reçoivent leur compte NomaUBL, avec le rôle qui correspond à leurs rôles Liberty — par une tâche de nuit, ou utilisateur par utilisateur depuis *Comptes* ; les rôles standard *operator* et *developer* de NomaUBL sont créés là où ils manquent — voir [Les comptes NomaUBL des utilisateurs de Liberty](./setup.md#users-sync).
 - **Livraison et contrôles** : l'[historique](../../liberty/framework/configuration/config-history.md) de chaque modification de configuration ; des [packages](../../liberty/framework/build/packages.md) promus du test à la production ; un contrôle d'intégrité qui repère ce qui n'est plus accessible ; des [tests de non-régression](../../liberty/framework/build/tests.md) sur l'API de NomaUBL.
-- **Bilingue et adaptatif** : anglais et français partout, utilisable sur tablette ou téléphone ([Mobile](../../liberty/framework/mobile.md)) ; l'assistant de Liberty prend la facture ouverte comme contexte.
+- **Bilingue et adaptatif** : anglais et français partout — étapes, champs et aides de l'éditeur de documents compris —, utilisable sur tablette ou téléphone ([Mobile](../../liberty/framework/mobile.md)).
 
 ---
 
 ## Version de NomaUBL requise \{#release\}
 
-L'application est construite sur **NomaUBL 2026.12.01.1** : utiliser cette version ou une version ultérieure. Avec un NomaUBL plus ancien, les fonctions qui demandent une version plus récente l'indiquent à l'écran (par exemple l'éditeur de facture ou le résultat de l'éditeur XSL) ; les autres fonctionnent normalement. La version de NomaUBL de chaque environnement est affichée dans **NomaHub** — voir [Environnements NomaUBL](../../liberty/nomahub/nomaubl-environments.md).
+L'application est construite sur **NomaUBL 2026.12.02.1** : utiliser cette version ou une version ultérieure. C'est elle qui exécute chaque appel avec les droits de l'utilisateur connecté et qui indique ces droits à Liberty. Avec un NomaUBL plus ancien, les actions qui suivent le rôle NomaUBL de l'utilisateur sont masquées, les autres fonctions qui demandent une version plus récente l'indiquent à l'écran (par exemple l'éditeur de facture ou le résultat de l'éditeur XSL), et le reste fonctionne normalement. La version de NomaUBL de chaque environnement est affichée dans **NomaHub** — voir [Environnements NomaUBL](../../liberty/nomahub/nomaubl-environments.md).
 
 ---
 
@@ -1731,7 +1747,7 @@ Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau 
 | **E-Annuaire** | [E-Directory](../application/edirectory.md) | [E-Annuaire](./diagnostics-and-reports.md#e-directory) |
 | **Déclaration de TVA** | [Déclaration de TVA](../application/vat-declaration.md) | [Déclaration de TVA](./diagnostics-and-reports.md#vat-declaration) |
 | **E-reporting** | [E-Reporting](../application/ereporting.md) | [E-reporting](./diagnostics-and-reports.md#e-reporting) |
-| **Notifications** | [Notifications](../application/notifications.md) | [Boîte de notifications](./notifications.md#inbox) |
+| **Notifications** | [Notifications](../application/notifications.md) | [Boîte de notifications](./notifications.md#inbox), [La cloche de Liberty](./notifications.md#bell) |
 
 ### Synchronisation \{#menu-sync\}
 
@@ -1769,8 +1785,9 @@ Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau 
 |---|---|---|
 | **Rapports → Contrôles d'intégrité** | [Rapports](../application/reports/overview.md#integrite) | [Rapports](./diagnostics-and-reports.md#reports) |
 | **Rapports → Rapport d'audit**, **Rapport d'implémentation**, **Rapport technique** | [Audit](../application/reports/audit-report.md), [Implémentation](../application/reports/implementation-report.md), [Technique](../application/reports/technical-report.md) | [Rapports](./diagnostics-and-reports.md#reports) |
+| **Documentation → Site de documentation** | — (ouvre cette section dans un nouvel onglet) | [Documentation](./diagnostics-and-reports.md#documentation) |
 | **Documentation → Versions** (Notes de version, Mises à jour) | [Notes de version](../release-notes.md), [Mise à jour](../installation/upgrade.md) | [Documentation](./diagnostics-and-reports.md#documentation) |
-| **Documentation → Facturation électronique** (Référence des statuts, Codes motifs, Référence UBL, Règles métier, Repères des règles de gestion, Jeux de règles, Schematrons) | [Référence des statuts](../references/status-reference.mdx), [Codes motifs](../references/reason-codes.mdx), [Référence UBL](../references/ubl-reference.mdx), [Règles métier](../references/business-rules.mdx), [Jeux de règles](../ubl-tools/rule-sets.md), [Schematrons](../references/schematrons.md) | [Documentation](./diagnostics-and-reports.md#documentation) |
+| **Documentation → Facturation électronique** (Référence des statuts, Codes motif, Référence UBL, Règles de gestion, Repères des règles de gestion, Jeux de règles, Schematrons) | [Référence des statuts](../references/status-reference.mdx), [Codes motifs](../references/reason-codes.mdx), [Référence UBL](../references/ubl-reference.mdx), [Règles métier](../references/business-rules.mdx), [Jeux de règles](../ubl-tools/rule-sets.md), [Schematrons](../references/schematrons.md) | [Documentation](./diagnostics-and-reports.md#documentation) |
 | **Documentation → Développeur** (Tables, Clés de configuration, Flux, API) | [Tables de la base](../references/database-tables.md), [Référence développeur](../references/developer.md), [Référence de l'API](/nomaubl/api-reference/) | [Documentation](./diagnostics-and-reports.md#documentation) |
 
 ### Paramétrage \{#menu-setup\}
@@ -1786,13 +1803,15 @@ Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau 
 | **Versions des fichiers** | [Versions des fichiers](../management/file-versions.md) | [Éditeurs de paramétrage](./setup-editors.md#file-versions) |
 | **Promotion** | [Promotion](../management/promotion.md) | [Éditeurs de paramétrage](./setup-editors.md#promotion) |
 | **Sécurité** | [Utilisateurs](../configuration/security/users.md), [Rôles](../configuration/security/roles.md) | [Paramètres et sécurité](./settings-and-security.md#security) |
+| **Utilisateurs Liberty vers NomaUBL** | [Utilisateurs](../configuration/security/users.md) | [Les comptes NomaUBL des utilisateurs de Liberty](./setup.md#users-sync) |
+| **Corpus de démonstration** | [Corpus de démonstration](../installation/demo-corpus.md) | [Synchronisation et tâches](./sync-and-jobs.md#demo-corpus) |
 | **Paramètres** | [Vue d'ensemble des paramètres](../configuration/settings-overview.md) | [Paramètres et sécurité](./settings-and-security.md#settings-home) |
 
 ---
 
 ## Accès
 
-L'application apparaît dans le sélecteur dès que la licence Liberty couvre NomaUBL et que l'utilisateur possède l'un de ses rôles. Sa mise en place — le serveur, le compte avec lequel Liberty se connecte, les environnements — est décrite dans [Connecter Liberty à NomaUBL](./setup.md).
+L'application apparaît dans le sélecteur dès que la licence Liberty couvre NomaUBL et que l'utilisateur possède l'un de ses rôles. Sa page, dans **Liberty → Vue d'ensemble**, indique ce qu'elle apporte et ce qu'elle demande, et permet de l'installer — voir [Vue d'ensemble](../../liberty/framework/studio.md#overview). Sa mise en place — le serveur, le compte avec lequel Liberty se connecte, les environnements, les comptes NomaUBL des utilisateurs — est décrite dans [Connecter Liberty à NomaUBL](./setup.md).
 
 ---
 
@@ -1800,4 +1819,4 @@ L'application apparaît dans le sélecteur dès que la licence Liberty couvre No
 
 - **Garder les écrans de NomaUBL pour ce qu'ils sont seuls à faire.** Liberty passe par l'API de NomaUBL : une fonction sans écran Liberty reste disponible dans NomaUBL.
 - **Mettre NomaUBL à jour en premier.** Une fonction qui demande une version plus récente l'indique ; aligner tous les environnements sur la version attendue par l'application fait disparaître ces messages.
-- **Mettre en place l'utilisateur représenté.** Sans lui, tous les utilisateurs lisent la boîte du compte de Liberty — voir [La boîte de chaque utilisateur](./setup.md#acting-user).
+- **Mettre en place l'utilisateur représenté, puis donner leurs comptes aux utilisateurs.** Sans secret partagé, chaque appel est fait au nom du compte de Liberty ; avec lui, un utilisateur sans compte NomaUBL est refusé — lancer *Utilisateurs Liberty vers NomaUBL* — voir [Chaque appel au nom de l'utilisateur connecté](./setup.md#acting-user).

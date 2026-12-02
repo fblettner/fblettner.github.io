@@ -8,7 +8,7 @@ keywords: [Nomasx-1, applications, conflits, séparation des tâches, SoD, utili
 
 L'écran **Conflits — Utilisateurs** est la liste distincte des utilisateurs présentant au moins un conflit SoD sur une application connectée. Une ligne par couple `(Application, Utilisateur)`. Chaque ligne porte le statut du compte, sa date de création et sa dernière connexion — exactement ce qu'il faut pour décider *comment* remédier.
 
-Si *Synthèse* indique combien de conflits il y a et *Détails* leur apparence, cet écran indique *à qui* ils appartiennent.
+Si *Résumé* indique combien de conflits il y a et *Détails* leur apparence, cet écran indique *à qui* ils appartiennent.
 
 ---
 
@@ -141,6 +141,16 @@ Les conflits se calculent sur les droits effectifs, qui comprennent les chemins 
 | **Statut** | `USR_STATUS` — `01` signifie *Actif*. | État côté source — détermine la remédiation. |
 | **Date de création** | `USR_DT_CREATION` — date. | Date de création du compte. |
 | **Date de connexion** | `USR_DT_LOGIN` — date. | Dernière authentification. Un compte actif depuis longtemps dormant et en conflit est la cible la plus simple à fermer. |
+
+---
+
+## Menu contextuel
+
+Le bouton **···** en début de ligne, ou un clic droit sur la ligne, ouvre son menu.
+
+| Action | Effet |
+|---|---|
+| **Demander à l'assistant** | Ouvre l'assistant sur une nouvelle conversation et lui demande de résumer les conflits de l'utilisateur : les risques, les rôles qui les créent, que faire. Voir [Assistant IA](../../ai-assistant.md#ask-row). |
 
 ---
 

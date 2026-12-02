@@ -144,6 +144,16 @@ The conflicts are computed on the effective rights, which include the access pat
 
 ---
 
+## Context menu
+
+Click the **···** button at the start of a row, or right-click the row, to open its menu.
+
+| Action | What it does |
+|---|---|
+| **Ask the assistant** | Opens the assistant on a new conversation and asks it to sum up the user's conflicts: the risks, the roles that cause them, what to do. See [AI assistant](../../ai-assistant.md#ask-row). |
+
+---
+
 ## Tips & best practices
 
 - **Sort by *Last Login* descending** — the users actively connecting carry the most operational risk. Deal with them first.

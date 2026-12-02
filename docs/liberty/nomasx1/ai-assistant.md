@@ -1,6 +1,6 @@
 ---
 title: AI assistant
-description: "What the AI assistant knows in Nomasx-1: two read-only tools that count on the server one user's segregation-of-duties conflicts and the licence position of any connected application, three procedures, the starter questions and the five screens that have their own — always under the screens' own permissions and the user's data scope."
+description: "What the AI assistant knows in Nomasx-1: two read-only tools that count on the server one user's segregation-of-duties conflicts and the licence position of any connected application, three procedures, the starter questions and the five screens that have their own, and Ask the assistant at the end of the conflict and activity rows' menu — always under the screens' own permissions and the user's data scope."
 keywords: [Nomasx-1, AI assistant, MCP, Claude Desktop, Claude Code, segregation of duties, SoD conflicts, licence position, licence compliance, exposure, playbooks, starter questions, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
@@ -132,6 +132,23 @@ Five screens have questions of their own, which take the place of the applicatio
 | **Last Refresh** | *Which module is the most out of date?* · *How do I refresh the security data?* |
 
 Every screen tells the assistant what is on it — the screen, its filters, the row clicked — so that *this user* or *the conflict I clicked* needs no explanation. The line under the assistant's header shows what is sent; its **×** stops it for as long as the user stays on the page.
+
+---
+
+## Ask about a row \{#ask-row\}
+
+Where a row deserves an explanation, its menu ends with **Ask the assistant**. The assistant opens on a new conversation — the one under way stays in its history — and receives a question filled with the row's values, in the user's language.
+
+| Screen | What the question asks |
+|---|---|
+| [Conflicts → Summary](./applications/conflicts/summary.md) | The risk and its process, with the number of conflicts: what it means, the activities in conflict, what to do. The four lists the row opens — users, roles, objects, details — ask about their own row the same way. |
+| [Conflicts → Details](./applications/conflicts/details.md) | The user's conflict — the risk and its process, each activity with the object and the role that grant it: why it is a risk and what to do. |
+| [Conflicts → Proven](./applications/conflicts/proven.md) | The conflict the user exercised, with its evidence and the last use of each activity: how serious it is and what to do. |
+| [Conflicts → Users](./applications/conflicts/users.md) | Every conflict of the user: the risks, the roles that cause them, what to do. |
+| [Conflicts → Roles](./applications/conflicts/roles.md) | The pair of roles: why holding both creates conflicts, which users hold both, how to fix it. |
+| [Activity log](./applications/activity-log.md) | What the user did through the object that day, how many records in which table, and whether it is a risk. |
+
+The entry is offered to whoever may use the assistant.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Sync and jobs in Liberty
 description: "NomaUBL in Liberty — the Sync folder: the Scheduled jobs screen (live list, run, pause, runs and their lines, each job's editor), the platform import, the status retrieval and NomaUBL's own jobs run as Nomaflow jobs, the Status integrity and Lifecycle order screens, and Documents to process with the watched folders."
-keywords: [NomaUBL, Liberty, scheduled jobs, Nomaflow, platform import, status retrieval, run one of NomaUBL's jobs, status integrity, lifecycle order, documents to process, watched folders, BI Publisher, JD Edwards, SAP, NetSuite, custom ERP]
+keywords: [NomaUBL, Liberty, scheduled jobs, Nomaflow, platform import, status retrieval, run one of NomaUBL's jobs, users sync, demo corpus, status integrity, lifecycle order, documents to process, watched folders, BI Publisher, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Sync and jobs in Liberty
@@ -118,7 +118,7 @@ Access: **Sync → Scheduled jobs**, **Platform import**, **Status retrieval**, 
 
 ## Scheduled jobs \{#scheduled-jobs\}
 
-**Sync → Scheduled jobs** lists NomaUBL's scheduler, one line per job, read again every ten seconds (*Live (every 10 s)*, ticked on arrival). It is the same list as NomaUBL's [Scheduled jobs](../sync/scheduled-jobs/overview.md) page, drawn as a Liberty screen:
+**Sync → Scheduled jobs** lists NomaUBL's scheduler, one line per job, read again every ten seconds (*Live (every 10 s)*, ticked on arrival). It is the same list as NomaUBL's [Scheduled jobs](../sync/scheduled-jobs/overview.md) page, drawn as a Liberty screen that opens on NomaUBL's own list view (`scheduledJobs`, as for the [invoices](./invoices.md#list)):
 
 - the jobs are **grouped by kind** — *Poll*, *Batch*, *Digest*, *Retry*, *Check*, *System* — and sorted by name, each line showing its name above its id;
 - the same rows are offered as a **List**, a **Table** (sorted, filtered, exported like any grid) or a **Chart**;
@@ -135,7 +135,7 @@ Access: **Sync → Scheduled jobs**, **Platform import**, **Status retrieval**, 
 
 ### Row buttons \{#row-buttons\}
 
-Each line starts with its buttons:
+Each line starts with its buttons. *Run now*, *Pause* and *Resume* need `integration.run` in the user's NomaUBL role (see [Actions follow the user's NomaUBL role](./setup.md#nomaubl-rights)):
 
 | Button | Effect |
 |---|---|
@@ -179,9 +179,11 @@ The NomaUBL application ships Nomaflow jobs that drive NomaUBL from Liberty. The
 | **Platform import** (`nomaubl-platform-import`) | Starts NomaUBL's [import](../sync/import.md) — what became of the invoices sent and waiting (9906) — and follows it until it ends |
 | **Status retrieval** (`nomaubl-status-retrieval`) | Starts NomaUBL's [status retrieval](../sync/retrieve-statuses.md) — the platform's events since the last retrieval — and follows it until it ends |
 | **Run one of NomaUBL's jobs** (`nomaubl-run-job`) | Has NomaUBL run one of its own scheduled jobs now and waits until it has finished |
-| **Copy JD Edwards' tables for the Explorer** (`nomaubl-jde-copy`, `nomaubl-jde-copy-full`) | Feeds the Data Explorer when NomaUBL's database cannot reach JD Edwards' — see [Dashboards](./setup.md#explorer-database) |
+| **Copy JD Edwards' tables for the Explorer** (`nomaubl-jde-copy`, `nomaubl-jde-copy-full`) | Feeds the Data Explorer when NomaUBL's database cannot reach JD Edwards' — see [The Data Explorer's database](./setup.md#explorer-database) |
+| **Liberty users to NomaUBL** (`nomaubl-users-sync`) | Gives Liberty's users their NomaUBL accounts, with the role their Liberty roles map to — see [NomaUBL accounts for Liberty's users](./setup.md#users-sync) |
+| **NomaUBL demo corpus** (`nomaubl-demo-data`) | Fills a demonstration instance with fictitious invoices, or resets it — see [Demo corpus](#demo-corpus) |
 
-The menu entries **Sync → Platform import** and **Sync → Status retrieval** open the job's page: *Run*, its schedules and its last runs.
+The menu entries **Sync → Platform import**, **Sync → Status retrieval**, **Setup → Liberty users to NomaUBL** and **Setup → Demo corpus** open the job's page: *Run*, its schedules and its last runs. A run started by hand acts in NomaUBL as the user who started it; a scheduled run as Liberty's account.
 
 ### What a run keeps \{#run-outcome\}
 
@@ -196,6 +198,21 @@ To plan NomaUBL's jobs from Liberty, add **one schedule per NomaUBL job**, each 
 :::warning[One trigger per job]
 A NomaUBL job planned from Nomaflow should have no trigger of its own in NomaUBL (no interval, no daily time, or *Active* off): otherwise it runs twice.
 :::
+
+### Demo corpus \{#demo-corpus\}
+
+**Setup → Demo corpus** runs the job **NomaUBL demo corpus** on a NomaUBL **demonstration** instance, as NomaUBL's *Settings › Global* does — see [Demo corpus](../installation/demo-corpus.md). **Run** asks:
+
+| Parameter | As delivered | What it does |
+|---|---|---|
+| **Fill the demo corpus, or reset it (removes what the demo made)** | `fill` | `fill` makes fictitious invoices through NomaUBL's real processing; `reset` removes every invoice, envelope, notification, file and document the demo made on the instance — it cannot be undone. |
+| **Invoices (fill)** | 300 | How many invoices. |
+| **Months, ending this month (fill)** | 6 | Over how many months. |
+| **Seed: the same seed, the same corpus (fill)** | 2026 | The same seed gives the same invoices. |
+| **Sources: any of ubl, jde, pdf, recv (fill)** | `ubl,jde,pdf,recv` | The kinds of source the invoices come from. |
+| **Environment (blank: the main one)** | — | The NomaUBL environment filled or reset. |
+
+The run refuses, nothing started, when the instance is not a demonstration instance or does not write to its database (*Update DB*). Otherwise it follows NomaUBL's background job to its end, writes its progress and result in the run log, and fails when NomaUBL's job fails. It always acts as Liberty's account, and is reserved to the *E-invoicing administrator* role.
 
 ---
 
@@ -256,7 +273,7 @@ The result gives one line per folder — **Found**, **New**, **Already taken**, 
 
 ## Access
 
-The **Sync** folder belongs to the *E-invoicing administrator* role. NomaUBL checks no permission on most of these routes: Liberty's role does. Every run and every change is written to Liberty's log with who made it; NomaUBL records Liberty's account.
+The **Sync** folder belongs to the *E-invoicing administrator* role. Each call is made as the signed-in user, so NomaUBL applies his own rights on top — the actions of *Scheduled jobs* need `integration.run` in his NomaUBL role. Every run and every change is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through.
 
 ---
 

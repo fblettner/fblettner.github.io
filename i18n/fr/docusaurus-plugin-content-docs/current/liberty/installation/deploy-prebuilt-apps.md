@@ -87,6 +87,7 @@ Un nouveau wheel apporte de nouveaux écrans, entrées de menu, éléments du di
 | Une valeur fixée sur le serveur là où le wheel livre une variable (`${JDE_AIS_VERIFY_SSL:-true}`) | Toujours la vôtre — une vérification TLS désactivée le reste. |
 | Le **Serveur** que désigne un connecteur API | Toujours le vôtre, comme les pools. |
 | `theme.toml` | Toujours le vôtre. |
+| `notifications.toml` | Fusionné règle par règle et source par source, comme les autres entités ; la source de notifications d'une application arrive et part avec elle. |
 
 **Les tâches Nomaflow** sont fusionnées tâche par tâche. La partie produit d'une tâche livrée — ses étapes, sa description, ses étiquettes, les paramètres qu'elle propose — est mise à jour ; ce qui a été réglé dessus est conservé : ses planifications, fuseau horaire, préréglages, alertes, réessais, niveau de journal, délai et valeurs de ses paramètres. Les tâches créées sur le serveur restent. Une tâche livrée dont les étapes ont été modifiées est conservée telle quelle et listée à la fin ; une tâche marquée `override = true` dans `jobs.toml` est toujours conservée telle qu'enregistrée.
 
@@ -116,7 +117,7 @@ Le wheel livre toutes les applications, mais une installation n'est pas tenue de
 - Une application que la livraison déclare **facultative** n'est pas installée sur une nouvelle installation. La démo des ventes (`nomademo`) en fait partie : une installation ne la reçoit que si elle est ajoutée.
 - Une application peut être **retirée** d'une installation : sa configuration disparaît, ses données restent.
 
-Les deux opérations se font depuis **Liberty Next → Vue d'ensemble**, par un superutilisateur : **…** sur une carte → **Retirer l'application…**, et **Ajouter** dans la section *Non installées ici*, chacune après une fenêtre qui annonce ce qui arrive ou ce qui part — voir [Ajouter ou retirer une application](../framework/studio.md#add-remove). Le travail est assuré par deux tâches du framework, listées sous **Framework** sur la page Tâches de Nomaflow et exécutables par un superutilisateur seulement (aucun rôle ne les donne) :
+Les deux opérations se font depuis **Liberty Next → Vue d'ensemble**, par un superutilisateur : **…** sur une carte → **Retirer l'application…** (ou **Retirer…** sur la page de l'application), et **Installer** sur la page d'une application de la section *Applications disponibles* — cette page indique aussi ce que l'application apporte, ce qu'il lui faut et ce qu'elle contient —, chacune après une fenêtre qui annonce ce qui arrive ou ce qui part — voir [La page d'une application](../framework/studio.md#app-page) et [Ajouter ou retirer une application](../framework/studio.md#add-remove). Le travail est assuré par deux tâches du framework, listées sous **Framework** sur la page Tâches de Nomaflow et exécutables par un superutilisateur seulement (aucun rôle ne les donne) :
 
 | Tâche | Rôle |
 |---|---|
@@ -125,7 +126,7 @@ Les deux opérations se font depuis **Liberty Next → Vue d'ensemble**, par un 
 
 Le choix est enregistré dans le dossier de configuration de l'installation, dans un fichier que les mises à jour ne touchent jamais : les mises à jour suivantes tiennent à jour une application ajoutée et laissent de côté une application retirée ici — configuration et tâches comprises. Une installation qui avait déjà une application facultative la garde, à jour, jusqu'à son retrait.
 
-Une application que la clé de licence ne couvre pas n'est pas proposée à l'ajout : elle resterait cachée — voir [Ce que couvre une clé](../framework/build/secure/license-key.md#coverage).
+Une application que la clé de licence ne couvre pas est signalée hors licence, avec **Demander à Nomana** à la place d'**Installer** : ajoutée, elle resterait cachée — voir [Ce que couvre une clé](../framework/build/secure/license-key.md#coverage).
 
 ---
 

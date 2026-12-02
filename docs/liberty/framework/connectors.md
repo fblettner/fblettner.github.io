@@ -362,7 +362,7 @@ A pool whose URL starts with `http://` or `https://` is the server an API connec
 | Account | **Password** | The account's password — or the token. Encrypted when saved; `${VARIABLE}` accepted. |
 | Account | **Signing key** | For a connector that makes each call as the signed-in user, or that names him in an [acting-user header](#api-acting-user): the key that signs the tokens — the PEM text, the path of a PEM file on the server, or the secret shared with the server. Encrypted when saved, like the password. Whoever holds it can act as any user of that server: protect it like the master key. |
 | Account | **Certificate** | Optional: the certificate of the signing key (the PEM text, or the path of the `.cer` / `.pem` file given to the server); its fingerprint is then written in the token's header. |
-| Account | **Verify SSL** | Checks the server's TLS certificate. Turn it off only for a test server with a self-signed certificate. |
+| Account | **Check the server's certificate** | Checks the server's TLS certificate. Turn it off only for a test server with a self-signed certificate. |
 
 An HTTP server runs no SQL: a query, a screen or a copy that names it is refused, with the reason.
 
@@ -498,8 +498,8 @@ The **Settings** card of a SQL connector holds its connection settings.
 | Stage | Fields |
 |---|---|
 | **What it is** | **Label** and **Description** — shown in the pickers, and read by the AI assistant to choose its queries. The name used in the URL (`/api/sql/billing/<name>`) and the permission (`sql:billing:<name>`) is the one in the header. |
-| **Statement** | **SQL** — the statement, with `:name` parameters and `{{TOKEN}}` server values; one text, or one variant per database (see [Per-dialect SQL](./build/queries/per-dialect-sql.md)). **Writable** — off: only a SELECT is accepted; on: INSERT / UPDATE / DELETE / CALL / MERGE. |
-| **Parameters** | The declared parameters, one line each: **Name**, **Label**, **Default**, **Help**, **Example**, **Choices**, **Required** — see [Parameter binding](./build/queries/parameter-binding.md). |
+| **Statement** | **Statement** — the SQL, with `:name` parameters and `{{TOKEN}}` server values; one text, or one variant per database (see [Per-dialect SQL](./build/queries/per-dialect-sql.md)). **Changes data** — off: only a SELECT is accepted; on: INSERT / UPDATE / DELETE / CALL / MERGE. |
+| **Parameters** | The declared parameters, one line each: **Name**, **Label**, **Default value**, **Help**, **Example**, **Allowed values**, **Required** — see [Parameter binding](./build/queries/parameter-binding.md). |
 
 The SQL editor highlights the syntax and completes table and column names from the pool. Above it, **Token** inserts a server value (`{{LOGIN}}`, `{{SYSDATE}}`…) or one of the pool's schemas, **Wizard** opens the SELECT builder, and **Run** tries a read statement on the connector's pool.
 
@@ -688,7 +688,7 @@ An API connector calls a web API. Its server — address, account, secrets, TLS 
 
 | Stage | Content |
 |---|---|
-| **Connection** | Section *App*: **Show in switcher**, **Home**, **Home per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases. Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
+| **Connection** | Section *App*: **Show in switcher**, **Home page**, **Home page per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases. Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
 | **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in — see [The signed-in user named to the server](#api-acting-user). |
 | **Environments** | One server per environment, for a connector used with several JDE environments — see [One server per environment](#api-environments). |
 | **Endpoints** | The named endpoints — see [API endpoints](./build/api-endpoints.md). |
@@ -838,6 +838,7 @@ Some servers take a service account and are told, call by call, for whom they wo
 | Field | Default | Effect |
 |---|---|---|
 | **Header** | blank | The header the server reads the user from (NomaUBL: `X-Acting-User`). Blank: never sent, and the other fields are hidden. |
+| **Which calls** | *The endpoints marked only* | Or *Every call*: every endpoint names the signed-in user, and the server applies his rights everywhere — an endpoint may still say no (see below). |
 | **Signing key** | — | The secret shared with the server (`HS…`) or a private key in PEM (`RS…`). Encrypted when saved. When the connector names a [server pool](#pool-http), it is the pool's **Signing key** and is not shown here. |
 | **Signature** | `HS256` | `HS256`, `HS384`, `HS512`, `RS256`, `RS384` or `RS512` — as the server checks it. |
 | **User attribute** | blank | The user attribute holding his name on the server. Blank: his Liberty user name. |
@@ -845,7 +846,9 @@ Some servers take a service account and are told, call by call, for whom they wo
 | **Field that carries the user** | `sub` | The claim of the token that holds the name. |
 | **Valid for (seconds)** | `300` | From 30 to 3600. |
 
-The header goes only with the endpoints marked for it: in an endpoint's **The call** stage, **Name the signed-in user to the server (the connector's acting-user header)** — see [API endpoints](./build/api-endpoints.md#call). With nobody signed in — a job, a schedule — or no signing key set up yet, no header is sent and the connector's own account acts.
+With *The endpoints marked only*, the header goes only with the endpoints marked for it: in an endpoint's **The call** stage, **Name the signed-in user to the server (the connector's acting-user header)** — see [API endpoints](./build/api-endpoints.md#call). With *Every call*, the box is ticked on every endpoint and reads *Name the signed-in user to the server (the connector names him on every call: untick to keep this one the connector's own)*: an endpoint unticked keeps the connector's own account — an account kept in step by a job, for instance.
+
+A call made for nobody — a scheduled job, a check the server makes by itself — carries no header, and the connector's own account acts; so does a call made before a signing key is set up. A job started by hand (**Run now**) acts as the person who started it; a scheduled one, as the connector's own account.
 
 When a user's name on that server differs from his Liberty user name, an administrator sets it in **Administer → Access → Users**, in the user's **Accounts on the applications** — one field per application whose connector names a **User attribute**, which the field fills; empty, his Liberty user name is sent. See [Users](./build/secure/users.md#accounts).
 

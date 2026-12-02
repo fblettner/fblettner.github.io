@@ -168,7 +168,7 @@ L'onglet charge un échantillon des lignes de la requête et dessine le graphiqu
 |---|---|
 | **Graphique** | Le type : barres, courbe, aire ou camembert. |
 | **Axe X** | La colonne portée par l'axe X — les libellés des parts pour un camembert. |
-| **Séries** | Un bloc par colonne Y : la colonne, une pastille de couleur, **L** / **R** pour placer la série sur l'axe Y de gauche ou de droite, et **✕** pour la retirer. **+** ajoute une série. Un camembert n'utilise que la première série. |
+| **Séries** | Un bloc par colonne Y : la colonne, sa couleur — **Couleur du thème**, une liste des couleurs du thème par leur nom (*Bleu*, *Vert*, *Rouge*, *Orange*, *Violet*, *Jaune*, *Gris*) qui suivent le thème clair / sombre, *Palette* par défaut, *Personnalisée* dès que la pastille voisine choisit une couleur fixe —, **L** / **R** pour placer la série sur l'axe Y de gauche ou de droite, et **✕** pour la retirer. **+** ajoute une série. Un camembert n'utilise que la première série. |
 | **Pivoter par** | Facultatif, absent pour un camembert. Une colonne dont chaque valeur distincte devient une série (un processus, un statut), chacune agrégeant la première colonne Y. Une requête qui renvoie *date de rafraîchissement · processus · lignes* donne une barre par rafraîchissement, empilée par processus, sans pivot en SQL. |
 | **Options** | La façon de dessiner le graphique, chaque case montrant ce qu'il fait actuellement : **Empilé** (barres et aires uniquement), **Légende**, **Quadrillage** (sauf secteurs) et **Trier l'axe X**. |
 | **Agréger** | La façon de combiner les lignes de même valeur X : **Somme**, **Moyenne**, **Compte** (compte les lignes, sans tenir compte de la valeur Y), **Min**, **Max**, ou **Aucune (par ligne)** pour conserver chaque ligne — pour une série chronologique dont l'axe X est déjà unique. |
@@ -194,7 +194,7 @@ Le widget **Graphique** d'un tableau de bord affiche un graphique enregistré pa
 
 - **Un clic ouvre**, sur le widget, fait de chaque barre, point ou secteur un lien vers les lignes concernées : une route de l'application dont les marqueurs `{COLONNE}` sont remplis à partir de la première ligne de la valeur X cliquée, les filtres du tableau de bord ajoutés — voir [Un clic ouvre les lignes concernées](./dashboards.md#open).
 - Un graphique peut lire un point d'accès d'un connecteur API qui renvoie des lignes ; les colonnes que le dictionnaire du connecteur connaît prennent leur libellé dans la langue du lecteur, et la légende se lit comme sur un écran — voir [Un widget sur un point d'accès API](./dashboards.md#api-endpoint). **Déployer → Intégrité** accepte un tel graphique, et signale celui dont la requête ou le point d'accès n'existe pas ou ne renvoie pas de lignes.
-- Dans la définition du graphique enregistrée dans le fichier, la couleur d'une série peut être un nom de couleur du thème — `blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted` — aussi bien qu'une couleur CSS : le graphique prend alors la nuance du thème, comme les cartes chiffrées.
+- Une série colorée par une couleur du thème (`blue`, `green`, `red`, `orange`, `purple`, `yellow`, `muted` dans le fichier) prend la nuance du thème, clair ou sombre, comme les cartes chiffrées ; une couleur fixe reste la même dans les deux thèmes.
 
 ---
 

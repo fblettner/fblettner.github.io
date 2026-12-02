@@ -152,6 +152,8 @@ The assistant quotes the page it used and gives its link. It never invents a set
 
 ### Data of the instance
 
+#### Invoices and figures \{#instance-invoices\}
+
 | Tool | Pill | What it returns |
 |---|---|---|
 | **`invoice_dossier`** | 🧾 | Everything about one invoice in one call: header (status, customer, amounts, dates, PA identifier), lines, VAT breakdown, validation errors and the full lifecycle with the PA reasons. |
@@ -162,6 +164,11 @@ The assistant quotes the page it used and gives its link. It never invents a set
 | **`billing_overview`** | 💶 | The figures of the [Billing overview](./billing-overview.md) for a period, sales or purchases: revenue excl. VAT with invoices and credit notes apart, VAT, counts, transmission or acceptance rate, compared with the previous period; twelve months by outcome; what needs a decision, all dates, in amounts; the split per company and per transaction type. Options: date basis (document date by default) and whether to count the reviewed errors. |
 | **`status_statistics`** | 📈 | The data of the [Statistics](./statistics.md) dashboard for a period, sales or purchases: invoices by stage, status, activity code, reason and transaction type (count and amount), the same for the previous period, the trend per day, and the open invoices by waiting time. Same options. |
 | **`dashboard_overview`** | 📊 | The counters of the [Operations](./dashboard.md) dashboard for a date range. |
+
+#### Operations and references \{#instance-operations\}
+
+| Tool | Pill | What it returns |
+|---|---|---|
 | **`tech_dashboard`** | 🩺 | The health of the instance, as on the [IT dashboard](./tech-dashboard.md): JVM, scheduled jobs and their last runs, send failures, waiting invoices, configuration issues, table sizes. |
 | **`server_log`** | 📜 | The end of the [server log](./diagnostics/server-log.md), newest first, filtered on level, module and text. |
 | **`integrity_checks`** | 🔎 | The configured [integrity checks](../configuration/system/integrity-reports.md) and, for one check, its result on a date range. |
@@ -170,6 +177,8 @@ The assistant quotes the page it used and gives its link. It never invents a set
 | **`reason_codes`** | 📋 | The PA rejection reasons and expected actions with their labels. |
 | **`edirectory_lookup`** | 🏢 | A company in the [e-directory](./edirectory.md) by SIREN, SIRET or name: legal data and routing lines. |
 | **`template_settings`** | ⚙️ | The settings of one template, secrets masked. Requires the *Settings access* feature. |
+
+#### Pages, statuses and rights \{#instance-scope\}
 
 The assistant knows every page of the application — among them the [Billing overview](./billing-overview.md), [Statistics](./statistics.md), the [Explorer](./explorer.md) and the [invoice stages](./invoices.md#status-by-stage) — and answers a question on revenue, credit notes, transmission rate or decisions with `billing_overview`, a question on stages, waiting time or reasons with `status_statistics`. Through the implementation report (`instance_docs`) it also knows the default periods and the dashboard rules of the instance. The two tools answer only when the user's role grants the page (Billing overview, Statistics).
 

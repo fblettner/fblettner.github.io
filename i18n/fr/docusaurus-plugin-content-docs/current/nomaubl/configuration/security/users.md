@@ -109,7 +109,7 @@ Le tableau en bas de la page liste l'ensemble des comptes utilisateurs. Quand la
 |---|---|
 | **Username** | Identifiant de connexion du compte. |
 | **Full Name** | Nom complet affiché dans l'interface. |
-| **Email** | Adresse e-mail du compte — utilisée pour les notifications et les processus de réinitialisation de mot de passe. |
+| **Email** | Adresse e-mail du compte — utilisée pour les notifications et les processus de réinitialisation de mot de passe. Un compte sans mot de passe local (connexion unique seulement) ne reçoit jamais de lien de réinitialisation. |
 | **Role** | Rôle actuellement affecté à l'utilisateur (l'un des rôles définis dans *Configuration → Security → Roles*). |
 | **Active** | `Yes` (vert) quand le compte peut se connecter ; `No` (rouge) quand il est désactivé mais conservé pour la traçabilité. |
 | **Actions** | **✏️** ouvre le formulaire d'édition de l'utilisateur ; **🗑** supprime l'utilisateur après une confirmation navigateur. |
@@ -162,6 +162,18 @@ Des messages en ligne s'affichent sous le tableau :
 
 - `User created` / `User updated` / `User deleted` en cas de succès.
 - Le message d'erreur original renvoyé par l'API en cas d'échec (par ex. doublon d'identifiant, champ manquant).
+
+---
+
+## Par l'API \{#api\}
+
+Les mêmes comptes se gèrent par l'API de NomaUBL (`/api/auth/users`, voir la [référence de l'API](/nomaubl/api-reference/)) :
+
+- **Une modification ne change que les champs envoyés.** Un rôle, un nom complet ou un e-mail absent de l'appel garde sa valeur enregistrée.
+- **`active` et `forcePasswordChange`** acceptent un booléen JSON (`false`) ou le texte `"true"` / `"false"` : `"active": false` désactive le compte.
+- **`localLogin`**, dans la réponse de chaque utilisateur, indique si le compte a un mot de passe local ; `false` signifie qu'il se connecte seulement par la connexion unique.
+
+Une application autorisée à agir pour les utilisateurs — un rôle avec **Agir pour un utilisateur** — peut désigner sur n'importe quelle route l'utilisateur pour qui elle appelle : l'appel s'exécute alors avec les droits propres de cet utilisateur. Voir [Rôles → Agir pour un utilisateur](./roles.md#features).
 
 ---
 

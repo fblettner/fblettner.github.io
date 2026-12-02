@@ -1,7 +1,7 @@
 ---
 title: Actions and lifecycle
-description: "The Actions tab of a Liberty Next screen — dialog hooks (on_load / on_save / on_cancel), toolbar buttons, actions on several ticked rows, row hooks (on_insert / on_update / on_delete / on_duplicate), the row menu and its bar on the hovered row, the action types (download a file, open a record form, follow a long job…) with their param_binds, prompts, chains, translations, who is offered an action, and services."
-keywords: [Liberty Next, actions, on_load, on_save, on_cancel, on_insert, on_update, on_delete, on_duplicate, selection_actions, visible_when, run_query, call_api, call_plugin, call_action, navigate, download, follow, notify, chain, param_binds, prompt_fields]
+description: "The Actions tab of a Liberty Next screen — dialog hooks (on_load / on_save / on_cancel), toolbar buttons, actions on several ticked rows, row hooks (on_insert / on_update / on_delete / on_duplicate), the row menu and its bar on the hovered row, the action types (download a file, open a record form, follow a long job, ask the assistant about a row…) with their param_binds, prompts, chains, texts in the other languages, who is offered an action (permissions, the rights the application grants), and services."
+keywords: [Liberty Next, actions, on_load, on_save, on_cancel, on_insert, on_update, on_delete, on_duplicate, selection_actions, visible_when, right, rights_from, run_query, call_api, call_plugin, call_action, navigate, download, follow, notify, ask_assistant, chain, param_binds, prompt_fields]
 ---
 
 # Actions and lifecycle
@@ -314,18 +314,31 @@ Every action takes **Offered when** (saved as `visible_when`): conditions on the
 
 ### To who may run them
 
-A toolbar button, a row-menu entry or an action on several rows that calls a function of an application (`call_plugin`, `follow`) or an API endpoint (`call_api`) is shown only to a user who holds its permission — `plugin:<function>`, `api:<connector>:<endpoint>`. For a chain, a condition or a loop, every step's permission is needed. A user without it does not see the action at all, instead of a button that would only answer a refusal. On a role, the screen's menu entry given in *read and change* gives what its actions need — see [Roles and permissions](../secure/roles-and-permissions.md).
+A toolbar button, a row-menu entry, an action on several rows or a button of a record form's tab that calls a function of an application (`call_plugin`, `follow`) or an API endpoint (`call_api`) is shown only to a user who holds its permission — `plugin:<function>`, `api:<connector>:<endpoint>`. For a chain, a condition or a loop, every step's permission is needed. A user without it does not see the action at all, instead of a button that would only answer a refusal. On a role, the screen's menu entry given in *read and change* gives what its actions need — see [Roles and permissions](../secure/roles-and-permissions.md).
+
+An action that [asks the assistant](#ask-assistant) needs the chat's own permission (`ai:chat`), and is offered only while the installation's assistant is on and has its key: elsewhere it is not drawn, whoever the user.
+
+### By the rights the application grants \{#rights\}
+
+An application that keeps its own rights — the actions a user's role allows there — tells them to the screen. The screen names the function that answers them (**Rights from**, on the *What it is* stage — see [The Screen Designer](./overview.md#from-the-application)), and each action that needs one names it in its **Right** field (`invoice.resend`):
+
+- the action is offered only to a user the application grants that right — on the toolbar, in the row menu, on several rows or in a form tab — a superuser included: the rights are the application's;
+- adding, changing and deleting a record follow the same rule with **Right to add**, **Right to change** and **Right to delete**: without the right, the grid offers no *Add*, no change, no *Delete*;
+- the rights are asked again after a minute; when they cannot be read, everything that asks one is hidden;
+- the assistant, running a screen's action for the user, is refused the same actions.
+
+An action whose **Right** is blank is offered as before, and a screen without **Rights from** asks no right at all.
 
 ### In the reader's language
 
-The label, a confirmation's question and its confirm button, a message, a follow window's title and its stop question each take a text per language (**Translations**), and the user reads them in his language — see [The label in other languages](#translations).
+The label, a confirmation's question and its confirm button, a message, a question to the assistant, a follow window's title and its stop question each take a text per language (the **In the other languages** block of the action's editor), and the user reads them in his language — see [The label in other languages](#translations).
 
 
 ---
 
 ## Action types \{#types\}
 
-Every action has an **id** (unique in its list, also its key in a chain's context), a **label** (button caption), its label in the other languages ([Translations](#translations)), **stop_on_error**, an optional **Icon** (a row action with an icon is also a one-click button of the [row's bar](#drill)) and **Offered when** ([on some rows only](#offered)).
+Every action has an **id** (unique in its list, also its key in a chain's context), a **label** (button caption), its label in the other languages ([In the other languages](#translations)), **stop_on_error**, an optional **Icon** (a row action with an icon is also a one-click button of the [row's bar](#drill)), **Offered when** ([on some rows only](#offered)) and **Right** ([the rights the application grants](#rights)).
 
 | Type | What it does | Main fields |
 |---|---|---|
@@ -342,6 +355,7 @@ Every action has an **id** (unique in its list, also its key in a chain's contex
 | **`refresh`** | Reloads the grid. | — |
 | **`download`** | Hands a text to the user as a file — what an earlier step returned or a column of the row ([below](#download)). | `source`, `filename`, `content_type` |
 | **`follow`** | Follows a long job an earlier step started, in a progress window ([below](#follow); on a dashboard card: [Buttons on a card](../../dashboards.md#card-actions)). | `callable`, `param_binds`, `cancel_callable`, `cancel_message`, `title`, `every_ms` |
+| **`ask_assistant`** | Opens the assistant's chat on a question filled from the row ([below](#ask-assistant)). Ends the chain. | `question`, `question_l`, `send` |
 
 `bind_result` keeps the rows (or the response) of the step in the chain's context, so that a later step reads them with `source = "<id>.first_row.<COLUMN>"`.
 
@@ -405,6 +419,20 @@ A **`follow`** step (*Follow a job*) follows a job an earlier step started — a
 
 **Run in background** closes the window: the job goes on, is still followed, and a message says when it ends; on a dashboard, the card that started it shows it and opens the window again ([Buttons on a card](../../dashboards.md#card-actions)). The last state is kept under the step's id (`<id>.first_row`) for the following steps; a job that failed is reported as an error.
 
+### Ask the assistant about a row \{#ask-assistant\}
+
+An **`ask_assistant`** step (*Ask the assistant*) opens the [assistant](../../ai-assistant.md)'s chat on a question about the record at hand — an error to understand, a conflict to explain. It sits in a row menu (usually its last entry), on the toolbar, on several rows, among a form tab's buttons or on a [dashboard card](../../dashboards.md#card-actions).
+
+| Field | Role |
+|---|---|
+| **Question** (`question`) | A template filled like a message: `{COLUMN}` takes a column of the row or a field of the form, `{INPUT.x}` a value asked first, `{step.first_row.X}` what an earlier step returned, `#POOL#` and the other built-ins too — `Help me understand this error: rule {RULE}, message {MESSAGE}, document {DOC} {DCT}`. A line left empty by a missing value is dropped. |
+| **Send at once** (`send`) | On by default: the question is sent as soon as the chat opens. Off: it waits in the chat's input, for the user to complete and send. |
+| **In the other languages** | The question per language (`question_l`), beside the label: the user asks in his own language. |
+
+The question opens a **new conversation** — the one under way stays in the chat's history — and travels with the page's context like any question: the screen, its filters, the row clicked. While an answer is still coming, nothing is interrupted: the question waits in the input. The step ends the chain, as an opened page does: the user's attention moves to the chat.
+
+The entry is offered only to a user who may chat (`ai:chat`), on an installation whose assistant is on; in the [reader view](./views.md#reader), a button that asks the assistant shows its mark (✦) when it names no icon of its own. When the assistant itself runs a screen's action for the user, it skips this step: only a browser opens the chat.
+
 ### Composite types
 
 | Type | What it does |
@@ -431,20 +459,22 @@ In the action editor, the list reads **Values passed**. Each line names the para
 | Field | Role |
 |---|---|
 | **prompt_fields** | The inputs to ask for — each with its name, label, dictionary entry, default, required / hidden / read-only flags and conditions. |
-| **prompt_title** (and its translations) | The window's title; defaults to the action's label. |
+| **prompt_title** (and its texts in the other languages) | The window's title; defaults to the action's label. |
 | **prompt_cols** | Number of columns of the form (2 by default). |
 
-A field's **Default value** may name a day relative to today: `today`, `today-7`, `today+30` — the field opens on that day (a check's first day a week back, a due date a month ahead).
+A field's **Default value** may name a day relative to today: `today`, `today-7`, `today+30` — the field opens on that day (a check's first day a week back, a due date a month ahead). A tick box says **Yes** or **No** beside it, so that a question such as *Only say what it would do* reads right.
 
 The values entered are available as `INPUT.<name>` to the action and to every later step of the same chain. **Cancel** stops the chain without an error.
 
 ### The label in other languages \{#translations\}
 
-The action's editor has three tabs under its target: **General** (id, label, stop on error), **Translations** and **Prompt**. **Translations** gives the label in each other language — a language picked in the list (`fr Français`), then its text; **+ add** for another. The label read by the user follows his language wherever the action shows: a row-menu entry, a toolbar or tab button, a step of a chain. A language with no line shows the label as written.
+The action's editor shows the fields of its type — in two tabs, **General** and **Prompt**, when the action can ask values first. Under the texts of a tab, the **In the other languages** block gives them in each other language: one line per language, one box per text of the tab — the label, a confirmation's question and its confirm button, a message, a question to the assistant, a follow window's title and its stop question. An empty box shows, greyed, the text as written; left blank, that text is what the user reads (*Left blank, the text above is shown.*). The prompt's title is given the same way on the **Prompt** tab.
 
-The texts a step shows take their translations the same way: a confirmation's question (**Question translations**) and its confirm button (**Text for yes, translations**), a message (**Message translations**), a follow window's title and its stop question. The user reads the confirmation, the message or the window in his language.
+The block offers the languages of the interface, plus any the action already carries. With one other language it stays open; with several, it starts folded and its heading says how many texts are given (*3 of 8 given*) — a click opens it.
 
-<svg viewBox="0 0 1200 483" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+The label read by the user follows his language wherever the action shows: a row-menu entry, a toolbar or tab button, a step of a chain; the confirmation, the message or the window read in his language too. The texts are saved as before (`l`, `message_l`, `confirm_l`, `question_l`…).
+
+<svg viewBox="0 0 1200 490" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="aclt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="aclt-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -452,82 +482,85 @@ The texts a step shows take their translations the same way: a confirmation's qu
     <marker id="aclt-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="445" rx="14" fill="url(#aclt-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="760" height="454" rx="14" fill="url(#aclt-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Row context menu</text>
   <rect x="936" y="32" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="948.0" y="46.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <text x="948.0" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
   <line x1="220" y1="64" x2="980" y2="64" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="86" fill="#4a9eff" fontSize="9" fontFamily="ui-monospace, monospace">Row context menu</text>
-  <text x="337.28" y="86" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">›  Show orders</text>
-  <line x1="240" y1="94" x2="960" y2="94" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="112" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TYPE</text>
-  <rect x="240" y="117" width="720" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="131.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="249" y="131.3" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">navigate</text>
-  <text x="948" y="131.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <text x="240" y="156" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TARGET TYPE</text>
-  <rect x="240" y="161" width="720" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="175.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="249" y="175.3" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Screen</text>
-  <text x="948" y="175.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <text x="240" y="200" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SCREEN</text>
-  <rect x="240" y="205" width="720" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="219.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="249" y="219.3" fill="#e2e8f0" fontSize="8.6" fontFamily="ui-monospace, monospace">orders</text>
-  <text x="285.992" y="219.3" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">Orders</text>
-  <text x="948" y="219.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <rect x="240" y="240" width="57" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="268.5" y="254.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">General</text>
-  <rect x="303" y="240" width="82" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="344.0" y="254.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Translations</text>
-  <rect x="391" y="240" width="52" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="417.0" y="254.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Prompt</text>
-  <line x1="240" y1="270" x2="960" y2="270" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="290" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TRANSLATIONS</text>
-  <rect x="240" y="295" width="259" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="309.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="249" y="309.3" fill="#e2e8f0" fontSize="8.6" fontFamily="ui-monospace, monospace">fr</text>
-  <text x="264.664" y="309.3" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">Français</text>
-  <text x="487" y="309.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <rect x="505" y="295" width="427" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="515" y="309.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Afficher les commandes</text>
-  <rect x="938" y="295" width="22" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="949.0" y="309.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="324" width="40" height="17" rx="4" fill="none" stroke="#334155" strokeWidth="1" strokeDasharray="3 2"/>
-  <text x="249" y="336" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">+ add</text>
-  <text x="240" y="353" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The label per language (a row-menu entry, a button).</text>
-  <text x="240" y="379" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Values passed</text>
-  <rect x="240" y="389" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="403.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">CUSTOMER_ID</text>
-  <rect x="448" y="389" width="140" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="472.0" y="403.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed</text>
-  <rect x="497" y="390" width="90" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="542.0" y="403.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Taken from</text>
-  <rect x="596" y="389" width="364" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="606" y="403.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">CUSTOMER_ID</text>
-  <line x1="220" y1="423" x2="980" y2="423" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="906" y="433" width="54" height="22" rx="5" fill="url(#aclt-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="933.0" y="447.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Close</text>
-  <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The action itself</text>
-  <text x="30" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">type and target</text>
-  <line x1="200" y1="127.0" x2="240" y2="128" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
-  <rect x="20" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Translations tab</text>
-  <text x="30" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">beside General and Prompt</text>
-  <line x1="200" y1="253.0" x2="307" y2="251" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
-  <rect x="20" y="292" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="307" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Language</text>
-  <text x="30" y="320" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one line per language</text>
-  <line x1="200" y1="309.0" x2="240" y2="306" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
-  <rect x="1000" y="292" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="307" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The label in that language</text>
-  <text x="1010" y="320" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">row menu, button, chain step</text>
-  <line x1="1000" y1="309.0" x2="800" y2="306" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
-  <rect x="1000" y="375" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="390" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Below: values passed</text>
-  <text x="1010" y="403" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">as on the General tab</text>
-  <line x1="1000" y1="392.0" x2="920" y2="400" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
+  <text x="240" y="86" fill="#4a9eff" fontSize="9.5" fontFamily="ui-monospace, monospace">Row context menu</text>
+  <text x="342.24" y="86" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">›  Ask the assistant</text>
+  <text x="240" y="108" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
+  <rect x="240" y="113" width="720" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="127.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif"></text>
+  <text x="250" y="127.5" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">ask_assistant</text>
+  <text x="334.57" y="127.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Ask the assistant</text>
+  <text x="948" y="127.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="240" y="150" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ID</text>
+  <rect x="240" y="155" width="354.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="169.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">ask</text>
+  <text x="606.0" y="150" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LABEL</text>
+  <rect x="606.0" y="155" width="354.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="616.0" y="169.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Ask the assistant</text>
+  <text x="240" y="192" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RIGHT</text>
+  <rect x="240" y="197" width="354.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="211.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif">e.g. invoice.resend</text>
+  <text x="606.0" y="192" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OFFERED WHEN</text>
+  <rect x="606.0" y="197" width="354.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="616.0" y="211.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">STATUS = Rejected</text>
+  <text x="240" y="234" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">QUESTION</text>
+  <rect x="240" y="239" width="720" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="253.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Why was invoice &#123;DOC&#125; &#123;DCT&#125; rejected, and what should I do? Status: &#123;STATUS&#125;. Message: &#123;MESSAGE&#125;.</text>
+  <text x="240" y="273" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">What the assistant is asked; a column of the row is written in braces: &#123;NAME&#125;.</text>
+  <text x="240" y="288" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEND AT ONCE</text>
+  <rect x="240" y="299" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M242.5,304.5 L244.8,306.8 L248.8,302" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="257" y="308" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">enabled</text>
+  <text x="240" y="326" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">Off: the question waits in the chat for the user to complete and send it.</text>
+  <rect x="240" y="340" width="720" height="74" rx="8" fill="none" stroke="#334155" strokeWidth="1" strokeDasharray="4 3"/>
+  <text x="252" y="357" fill="#94a3b8" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">IN THE OTHER LANGUAGES</text>
+  <text x="391.7584" y="357" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Left blank, the text above is shown.</text>
+  <text x="252" y="392" fill="#cbd5e1" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">French</text>
+  <text x="330" y="373" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">Label</text>
+  <rect x="330" y="378" width="304.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="340" y="392.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Demander à l’assistant</text>
+  <text x="644.0" y="373" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">Question</text>
+  <rect x="644.0" y="378" width="304.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="654.0" y="392.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Pourquoi la facture &#123;DOC&#125; &#123;DCT&#125; a-t-elle été rejetée, et que faire ?</text>
+  <line x1="220" y1="428" x2="980" y2="428" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="440" width="94" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="287.0" y="454.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Delete action</text>
+  <rect x="342" y="440" width="94" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="389.0" y="454.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Wrap in chain</text>
+  <rect x="900" y="440" width="60" height="22" rx="5" fill="url(#aclt-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="930.0" y="454.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Close</text>
+  <rect x="20" y="112" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="127" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Kind of step</text>
+  <text x="30" y="140" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its fields follow</text>
+  <line x1="200" y1="129.0" x2="240" y2="124" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Right</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">granted by the application</text>
+  <line x1="200" y1="213.0" x2="240" y2="210" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
+  <rect x="20" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Question</text>
+  <text x="30" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">&#123;COLUMN&#125; filled from the row</text>
+  <line x1="200" y1="297.0" x2="240" y2="272" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
+  <rect x="20" y="370" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="385" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">In the other languages</text>
+  <text x="30" y="398" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one line per language</text>
+  <line x1="200" y1="387.0" x2="240" y2="380" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
+  <rect x="1000" y="188" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="203" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Offered when</text>
+  <text x="1010" y="216" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">only on some rows</text>
+  <line x1="1000" y1="205.0" x2="960" y2="212" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
+  <rect x="1000" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Send at once</text>
+  <text x="1010" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">off: left in the chat's input</text>
+  <line x1="1000" y1="307.0" x2="300" y2="304" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
+  <rect x="1000" y="370" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="385" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Label and question</text>
+  <text x="1010" y="398" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">blank: the text as written</text>
+  <line x1="1000" y1="387.0" x2="950" y2="392" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aclt-arrow)"/>
 </svg>
 
 ---
@@ -593,6 +626,21 @@ steps = [
 
 With rows ticked, the button reads **Resend (n)**, *n* counting only the rejected ones; the function receives their keys in one call, and the window follows the resend until it ends.
 
+### Ask the assistant about a rejected invoice
+
+```toml
+[[screens.billing.invoices.row_menu]]
+type     = "ask_assistant"
+id       = "ask"
+label    = "Ask the assistant"
+l        = { fr = "Demander à l'assistant" }
+question = "Why was invoice {DOC} {DCT} rejected, and what should I do? Status: {STATUS}. Message: {MESSAGE}."
+question_l = { fr = "Pourquoi la facture {DOC} {DCT} a-t-elle été rejetée, et que faire ? Statut : {STATUS}. Message : {MESSAGE}." }
+visible_when = [{ field = "STATUS", value = "Rejected" }]
+```
+
+The last entry of the row menu opens the chat on a new conversation, the question already sent with the invoice's values; with `send = false`, the user completes it first.
+
 ### Open the deals of a customer
 
 ```toml
@@ -627,6 +675,8 @@ The Actions and Row menu sections edit the screen's lists; the Screen Designer's
 | A toolbar action reading a column of a row (`source = "CUSTOMER_ID"`). | The toolbar has no row: the value is the screen's parameter or filter of that name, as last run, else empty. | Move the action to the row menu, make it an [action on several rows](#selection), or ask for the value with a prompt (`INPUT.CUSTOMER_ID`). |
 | An action on several rows on a screen without key columns. | No box to tick, no button. | Mark the key columns on the *Grid* stage. |
 | A `call_plugin` button a user says he cannot see. | He lacks the function's permission: the action is not offered to him. | Give the screen's entry in read and change, or the `plugin:<function>` permission, on his role. |
+| A button with a **Right** nobody sees, superusers included. | The screen's **Rights from** does not grant it (or cannot be read). | Grant the right in the application, or check the key written in **Right**. |
+| *Ask the assistant* missing from the row menu. | The user lacks `ai:chat`, or the assistant is off. | Give the *AI assistant* rule on his role; turn the assistant on (Liberty Next → Administer → App → AI Assistant). |
 | `confirm` placed after the delete. | The question comes once the row is gone. | `confirm` first in the chain. |
 | A step reads `<id>.first_row.X` from a step without `bind_result`. | The value is empty. | Turn on `bind_result` on the step that produces the rows. |
 | `value = "#LOGIN_USER#"`. | The text is written as it is. | Use `source`. |

@@ -1,6 +1,6 @@
 ---
 title: Factures et documents dans Liberty
-description: "E-Invoicing et E-Documents de NomaUBL dans Liberty : la liste paginée par NomaUBL avec sa période, son sens et ses étapes, les actions sur les factures cochées suivies dans une fenêtre, la fenêtre de facture (parcours des lignes, PDF à côté, actions regroupées, historique et constats en listes) et l'éditeur de facture."
+description: "E-Invoicing et E-Documents de NomaUBL dans Liberty : la liste ouverte sur la vue de liste de NomaUBL, paginée par NomaUBL avec sa période, son sens et ses étapes, les actions sur les factures cochées suivies dans une fenêtre, la fenêtre de facture (parcours des lignes, PDF à côté, actions regroupées, historique et constats en listes) et l'éditeur de facture."
 keywords: [NomaUBL, Liberty, facturation électronique, factures, E-Documents, étapes, actions de sélection, renvoi, retraitement, marquer revue, fenêtre de facture, éditeur de facture, positionner un statut, corriger le destinataire, PDF, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
@@ -139,7 +139,7 @@ La signification des colonnes, des statuts et des actions est documentée dans N
 
 ## La liste des factures \{#list\}
 
-L'écran s'ouvre sur la vue par défaut de NomaUBL — ses colonnes dans son ordre, son tri, ses listes de valeurs affichées sous la forme `code · libellé` — et sur les factures **mises à jour dans les 30 derniers jours**.
+L'écran s'ouvre sur **la vue de liste de NomaUBL** — la vue `invoices` réglée dans *Paramètres › List views* de NomaUBL : ses colonnes dans leur ordre, leurs titres et leurs largeurs, son tri, ses listes de valeurs affichées sous la forme `code · libellé` — et sur les factures **mises à jour dans les 30 derniers jours**. La vue est lue dans NomaUBL à l'ouverture de l'écran (et gardée cinq minutes) ; une [vue enregistrée](../../liberty/framework/saved-views.md) propre à l'utilisateur l'emporte toujours, et quand NomaUBL est injoignable, l'écran s'ouvre sur sa propre vue. Voir [Vues de liste](../configuration/list-views.md).
 
 | En haut | Rôle |
 |---|---|
@@ -165,7 +165,7 @@ Cocher des factures fait apparaître au-dessus de la liste un bouton par action,
 | **Marquer revues** | Les factures en erreur technique ou métier | Elles quittent les erreurs à traiter. Le message indique combien ont été marquées et combien sont restées telles quelles (plus en erreur). |
 | **Retraiter** | Les factures déposées (200) ou en échec de validation (9905), sur un modèle qui le permet | NomaUBL régénère chacune depuis sa source archivée, validée et envoyée selon son paramétrage ; la fenêtre suit le traitement. |
 
-La liste est relue à la fin de l'action. Ces boutons sont réservés aux rôles opérateur et administrateur. **Nouvelle facture** ouvre l'[éditeur de facture](#editor).
+La liste est relue à la fin de l'action. Ces boutons sont réservés aux rôles opérateur et administrateur, et chacun demande sa clé dans le rôle NomaUBL de l'utilisateur — `invoice.resend` pour *Renvoyer* et *Retraiter*, `invoice.review` pour *Marquer revues* (voir [Les actions suivent le rôle NomaUBL de l'utilisateur](./setup.md#nomaubl-rights)). **Nouvelle facture**, proposée seulement avec `invoice.create`, ouvre l'[éditeur de facture](#editor).
 
 ---
 
@@ -221,7 +221,7 @@ Une ligne ouvre la facture dans sa propre fenêtre, par-dessus la liste. Documen
   <text x="593.0" y="196.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Fichiers 2 ▾</text>
   <rect x="640" y="182" width="27" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="653.5" y="196.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⋯</text>
-  <text x="240" y="234" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Synthèse</text>
+  <text x="240" y="234" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Résumé</text>
   <line x1="240" y1="242" x2="282.56" y2="242" stroke="#4a9eff" strokeWidth="2"/>
   <text x="304.56" y="234" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Lignes 3</text>
   <text x="369.12" y="234" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">TVA 1</text>
@@ -279,7 +279,7 @@ La barre au-dessus de la facture indique sa position dans la liste (`3 / 50`, da
 
 ### En-tête et chiffres clés
 
-Le numéro UBL, la pastille de statut (code et libellé), le client, le numéro et le type du document JD Edwards, et une pastille *Traité* quand le service client l'a marquée. Un bandeau donne **le motif** de ce statut — la raison, l'action attendue, le message de NomaUBL. En dessous, les chiffres clés lus dans l'UBL enregistré : *Client*, *Émise le*, *Échéance*, *HT*, *TVA*, *TTC*, *À payer*, *Transaction*, *Société*.
+Le numéro UBL, la pastille de statut (code et libellé), le client, le numéro et le type du document JD Edwards, et une pastille *Revue* quand le service client l'a marquée. Un bandeau donne **le motif** de ce statut — la raison, l'action attendue, le message de NomaUBL. En dessous, les chiffres clés lus dans l'UBL enregistré : *Client*, *Émise le*, *Échéance*, *HT*, *TVA*, *TTC*, *À payer*, *Transaction*, *Société*.
 
 ### Actions regroupées par usage \{#actions\}
 
@@ -291,16 +291,24 @@ Le numéro UBL, la pastille de statut (code et libellé), le client, le numéro 
 | **Fichiers** | *Télécharger l'UBL*, *Envoyer le PDF*. |
 | **⋯** | *Supprimer*, avec tout ce que NomaUBL garde de la facture (administrateur). |
 
-Chaque groupe ne présente que ce que NomaUBL propose sur cette facture et ce que le rôle de l'utilisateur autorise, chaque entrée accompagnée d'une ligne qui dit ce qu'elle fait. Une action qui modifie la facture demande d'abord une confirmation ; chacune se termine sur la réponse de NomaUBL, et une modification relit la facture.
+Chaque groupe ne présente que ce que NomaUBL propose sur cette facture et ce que les rôles de l'utilisateur autorisent — son rôle Liberty et son rôle NomaUBL, action par action —, chaque entrée accompagnée d'une ligne qui dit ce qu'elle fait. Une action qui modifie la facture demande d'abord une confirmation ; chacune se termine sur la réponse de NomaUBL, et une modification relit la facture.
 
 - **Positionner un statut**, **Corriger le destinataire** et **Envoyer le PDF** attendent la réponse de NomaUBL dans leur boîte de dialogue : un refus s'y affiche, et tout ce qui a été saisi est conservé. *Positionner un statut* permet de reformuler le motif et l'action attendue avant l'envoi. *Corriger le destinataire* recherche l'entreprise à l'INSEE et propose les adresses électroniques que l'annuaire PPF détient pour son SIREN ; il indique ensuite le statut obtenu, les erreurs de validation restantes et si le renvoi a abouti.
 - **Les actions vendeur et personnalisées de NomaUBL** demandent une confirmation qui liste les appels qu'elles effectuent ; le résultat donne chaque appel avec son issue.
 
 ### Onglets et PDF \{#tabs\}
 
-*Synthèse* (document, vendeur, acheteur, livraison, bénéficiaire, mandataire, paiement, remises et majorations, totaux — chacun sur une carte), *Lignes*, *TVA*, *Notes*, *Historique* et *Constats*, chaque onglet avec son nombre — celui des constats en rouge. *Historique* présente les événements du cycle de vie, un par ligne, chacun avec sa pastille de statut, son motif de refus et son action attendue ; un administrateur peut supprimer un événement (le statut de la facture suit alors le dernier événement restant). *Constats* présente les constats de validation avec leur niveau, leur règle et leur source.
+*Résumé* (document, vendeur, acheteur, livraison, bénéficiaire, mandataire, paiement, remises et majorations, totaux — chacun sur une carte), *Lignes*, *TVA*, *Notes*, *Historique* et *Constats*, chaque onglet avec son nombre — celui des constats en rouge. *Historique* présente les événements du cycle de vie, un par ligne, chacun avec sa pastille de statut, son motif de refus et son action attendue ; un administrateur peut supprimer un événement (le statut de la facture suit alors le dernier événement restant). *Constats* présente les constats de validation avec leur niveau, leur règle et leur source.
 
 **PDF** affiche le PDF lisible **à côté de la facture**, chaque partie défilant séparément, avec *Télécharger le PDF* et *Masquer le PDF* ; ce choix est conservé dans le navigateur pour la facture suivante. Sur un écran étroit, le PDF s'affiche sous les onglets.
+
+### Le PDF le plus gros \{#largest-pdf\}
+
+Le PDF arrive dans la page à l'intérieur de la réponse de Liberty, dans la limite fixée sur son point d'accès : **Réponse la plus grosse (Mo)** de `invoice_pdf` — et de `vat_declaration_pdf` pour la CA3 de la déclaration de TVA —, sous **Liberty Next → Données → Connecteurs → nomaubl** : 20 Mo à la livraison, vide pour aucune limite (voir [L'appel](../../liberty/framework/build/api-endpoints.md#call)). Au-delà, la page indique la taille du PDF et invite à l'ouvrir dans NomaUBL.
+
+### L'assistant connaît la facture \{#assistant\}
+
+Tant qu'une facture est ouverte, l'[assistant](./overview.md#assistant) de Liberty sait ce qu'il regarde : son numéro et ses clés JD Edwards (document, type, société), son statut et son motif, l'action attendue, le client, les dates, les montants et le nombre de constats. Une question sur « cette facture » n'a donc pas besoin de numéro.
 
 ---
 
@@ -318,14 +326,14 @@ Les sections sont celles de NomaUBL : les clés (numéro, type et société du d
 
 ## E-Documents \{#e-documents\}
 
-L'archive, documentée dans NomaUBL : [E-Documents](../application/edocuments.md). L'écran s'ouvre sur la vue par défaut de NomaUBL, avec une seule période en haut, portant sur la date d'archivage ou la date du document. NomaUBL filtre, trie et compte (*500 premières sur 12 480*) ; chaque filtre a son opérateur, ainsi que *vide* / *non vide*.
+L'archive, documentée dans NomaUBL : [E-Documents](../application/edocuments.md). L'écran s'ouvre sur la vue de liste de NomaUBL (`documents`, lue comme pour les factures), avec une seule période en haut, portant sur la date d'archivage ou la date du document. NomaUBL filtre, trie et compte (*500 premières sur 12 480*) ; chaque filtre a son opérateur, ainsi que *vide* / *non vide*.
 
 Une ligne ouvre la fiche du document : **Résumé** (les champs de NomaUBL, le statut en pastille colorée), **XML source** et **UBL**, chacun affiché comme du code avec *Copier* et *Télécharger*. Le menu de la ligne propose, à qui peut l'exécuter :
 
 | Entrée | Effet |
 |---|---|
-| **Changer le type de transaction** | Le type de transaction choisi dans la liste de NomaUBL ; le statut et la plateforme ne changent pas. |
-| **Modifier l'UBL** | L'UBL en texte, enregistré par NomaUBL, qui le valide à nouveau : le statut et chaque constat de validation restent affichés après la fermeture de la fiche. Refusé pour une facture déjà traitée par la plateforme. |
+| **Changer le type de transaction** | Le type de transaction choisi dans la liste de NomaUBL ; le statut et la plateforme ne changent pas. Demande `invoice.edit-ubl` dans le rôle NomaUBL de l'utilisateur. |
+| **Modifier l'UBL** | L'UBL en texte, enregistré par NomaUBL, qui le valide à nouveau : le statut et chaque constat de validation restent affichés après la fermeture de la fiche. Refusé pour une facture déjà traitée par la plateforme. Demande `invoice.edit-ubl`, comme la modification de l'onglet *UBL*. |
 | **Télécharger le fichier converti** | Le fichier dans lequel le modèle convertit l'UBL (CII…). |
 | **Extraire et traiter à nouveau** | Après confirmation, le document est extrait dans le dossier d'entrée de son modèle et traité à nouveau, en remplaçant ce que NomaUBL détient pour lui. Un avertissement de NomaUBL — un document déjà traité est ignoré — s'affiche comme un avertissement. |
 
@@ -339,7 +347,7 @@ Une ligne ouvre la fiche du document : **Résumé** (les champs de NomaUBL, le s
 | Opérateur de la facturation électronique | + les actions, les actions de sélection, l'éditeur de facture | comme le lecteur |
 | Administrateur de la facturation électronique | + *Supprimer*, la suppression d'un événement de l'historique | + toutes les entrées du menu de la ligne |
 
-Voir [Rôles](./setup.md#roles). NomaUBL contrôle aussi chaque action selon le [rôle du compte de Liberty](./setup.md#nomaubl-role).
+Voir [Rôles](./setup.md#roles). Chaque action n'est proposée que si le rôle NomaUBL de l'utilisateur accorde aussi sa clé, et NomaUBL la contrôle à nouveau de son côté — voir [Les actions suivent le rôle NomaUBL de l'utilisateur](./setup.md#nomaubl-rights).
 
 ---
 

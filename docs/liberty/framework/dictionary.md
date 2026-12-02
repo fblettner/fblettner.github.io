@@ -113,7 +113,6 @@ It is edited from **Liberty Next → Data → Dictionary**, which holds five kin
   <rect x="577" y="222" width="45" height="24" rx="5" fill="rgba(74,158,255,0.15)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="599.5" y="238" fill="#4a9eff" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Rule</text>
   <text x="662.0" y="238" fill="#cbd5e1" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Advanced</text>
-  <text x="737.0" y="238" fill="#cbd5e1" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Translations</text>
   <line x1="512" y1="252" x2="1070" y2="252" stroke="#1f2937" strokeWidth="1"/>
   <text x="512" y="270" fill="#94a3b8" fontSize="8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">KIND OF FIELD</text>
   <rect x="512" y="276" width="558" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
@@ -214,8 +213,7 @@ The left-hand list shows each entry's key with its label underneath, and a filte
 | Advanced | **Stored width** | The stored width of the item, used with **Align when saving** when the physical column is wider. |
 | Advanced | **Keep on upgrade** | Marks the entry as a local customisation: an upgrade package does not overwrite it. |
 | General | **Help** | A short line said under the field in a record form — what to type, what it changes. It takes one line, cut short; the whole text shows on hover and unfolds on a click. A screen column's own **Help** wins over the item's. |
-| Translations | one line per language | The label in that language. |
-| Translations | **Help translations** | The help line in the other languages. |
+| General | **In the other languages** | Under the tab's fields: one line per language, a box for the **Label** and one for the **Help** — the text in the configuration's language shown greyed in an empty box. Left blank, the label or the help as written is shown. With several other languages, the block starts folded, its heading saying how many texts are given (*3 of 8 given*). |
 
 The record bar offers **Find usages**, **Rename**, **Clone** and **Delete**. Renaming an entry, a lookup or a sequence updates its references in the other configuration files (screens, connectors, dictionary) and reloads; it asks to save pending changes first.
 
@@ -286,7 +284,7 @@ An enum is a fixed list of codes, for values known in advance (`L` / `M` / `H` f
 | Field | Effect |
 |---|---|
 | **Label** | The name of the list. |
-| **Values** | One line per code: **Code** (the stored code), **Label** (the text shown in its place), **Colour** and **Translations** of the label. |
+| **Values** | One line per code: **Code** (the stored code), **Label** (the text shown in its place), **Colour**, and the label in the other languages (the **In the other languages** block under it). |
 | **Keep on upgrade** | As for entries. |
 
 A value with a **Colour** (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) is shown as a tag of that colour in the grid's label column and in the read-only form — a status green when done, red when refused. Blank: plain text.

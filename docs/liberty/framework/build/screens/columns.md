@@ -217,7 +217,7 @@ The dictionary is Liberty's shared vocabulary — one entry defines a field's la
 | **Format** | How to render the value — date, number, yes / no, currency… Overrides the dictionary format. Drives both the grid cell and the form field. |
 | **Long Text**, **Name = value list** | Two formats worth knowing. *Long Text* is typed in a multi-line box, in the record form and in the grid's edit mode, and keeps its line breaks. *Name = value list* shows a text of `name = value` lines as rows of fields in the record form (add, remove, **As text** / **As fields**); with **Parameters of the service in** — the column of the screen that names an endpoint — it becomes that endpoint's own form, one labelled field per parameter. |
 | **XML text**, **Code or log text** | The formats `xml` and `code`, for a long text read as code — a UBL document, a log. The record form shows it in the code editor, with line numbers and, for XML, its colours; read only, an XML is laid out one element per line. **Copy** and **Download** sit above it — the file is named after the record's key and the column (`8001_RM_00001_ubl.xml`); what is copied, downloaded and saved is the stored text, not the laid-out one. The field stays editable when the screen saves it. |
-| **Help** | A short line said under the field in the record form — what to type, what it changes. It takes one line, cut short: the whole text shows on hover and unfolds on a click. Blank uses the dictionary item's help; **Help translations** gives the line in the other languages. |
+| **Help** | A short line said under the field in the record form — what to type, what it changes. It takes one line, cut short: the whole text shows on hover and unfolds on a click. Blank uses the dictionary item's help; the **In the other languages** block under the tab's fields gives the line in the other languages. |
 | **Said under it** | Another column of the row, said under the value in the grid in smaller, muted text — a label with its help under it, a name with its code. |
 | **Colour from** | A column of the row that gives the value its colour (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`): the value is shown as a tag of that colour — a state the query has already judged. Blank: plain text, or the colours of the column's list. |
 | **Several values as tags** | The value holds several, separated by commas (`global, crm`): each is shown as a tag. |
@@ -229,7 +229,7 @@ The dictionary is Liberty's shared vocabulary — one entry defines a field's la
 
 | Kind of field | Code | In the form | The field it needs |
 |---|---|---|---|
-| *A yes / no box* | `BOOLEAN` | A check box. | **Value that means yes** (`Y`, `1`, `true`…), and **Value for no**. |
+| *A yes / no box* | `BOOLEAN` | A check box, with **Yes** or **No** beside it in the record form. | **Value that means yes** (`Y`, `1`, `true`…), and **Value for no**. |
 | *A fixed list of values* | `ENUM` | A dropdown of the list's values. | **List of values** — an enum of the dictionary. |
 | *A list read from a table* | `LOOKUP` | A searchable list of the table's rows. | **List from a table** — a lookup of the dictionary, or a new one made from here: see [below](#list-from-table). |
 | *A number given automatically* | `SEQUENCE` | Filled by the server on insert. | **Numbering rule** — a sequence of the dictionary. |

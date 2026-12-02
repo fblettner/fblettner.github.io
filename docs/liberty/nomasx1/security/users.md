@@ -246,26 +246,26 @@ The dialog edits the flags of the account clicked — the same record as [Settin
   <text x="970" y="161.5" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">▾</text>
   <text x="340" y="188" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PRIVILEGED (Y/N)</text>
   <rect x="340" y="199" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="357" y="208" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">disabled</text>
+  <text x="357" y="208" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">No</text>
   <text x="670.0" y="188" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TECHNICAL (Y/N)</text>
   <rect x="670.0" y="199" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="687.0" y="208" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">disabled</text>
+  <text x="687.0" y="208" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">No</text>
   <text x="340" y="230" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GENERIC (Y/N)</text>
   <rect x="340" y="241" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="357" y="250" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">disabled</text>
+  <text x="357" y="250" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">No</text>
   <text x="670.0" y="230" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GENERIC COUNT</text>
   <rect x="670.0" y="236" width="310.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="680.0" y="250.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
   <text x="340" y="272" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IS LINKED (Y/N)</text>
   <rect x="340" y="283" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
   <path d="M342.5,288.5 L344.8,290.8 L348.8,286" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="357" y="292" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">enabled</text>
+  <text x="357" y="292" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Yes</text>
   <text x="670.0" y="272" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LINKED USER ID</text>
   <rect x="670.0" y="278" width="310.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="680.0" y="292.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">JDOE2</text>
   <text x="340" y="314" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IS RENAMED (Y/N)</text>
   <rect x="340" y="325" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="357" y="334" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">disabled</text>
+  <text x="357" y="334" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">No</text>
   <text x="670.0" y="314" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PREVIOUS USER ID</text>
   <rect x="670.0" y="320" width="310.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="680.0" y="334.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>

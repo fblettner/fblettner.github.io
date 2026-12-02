@@ -21,6 +21,8 @@ Partir du détail de l'exécution : la colonne **Erreur** de l'étape en échec,
 | *period … is closed* (file_load) | La requête de refus de l'étape a volontairement rejeté le chargement. |
 | *control total mismatch …* (file_load) | Le total chargé diffère du total attendu ; rien n'a été écrit. |
 
+Quand l'assistant est actif, **Demander à l'assistant** sur l'exécution, ou sur l'étape en échec, lui transmet la tâche, l'exécution et l'erreur — voir [La page Détail de l'exécution](./history.md#detail).
+
 Après correction, ne relancer que l'étape en échec : **Exécuter avec des paramètres**, décocher les étapes déjà réussies, **Run**.
 
 ---

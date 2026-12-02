@@ -184,7 +184,7 @@ The grid is not read when the screen opens: set the filters, then **Run**.
   <text x="250" y="195.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Voucher Entry · P0411  ▾</text>
   <text x="730" y="176" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SHOWN</text>
   <rect x="730" y="188" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="747" y="197" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">disabled</text>
+  <text x="747" y="197" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">No</text>
   <line x1="221" y1="222" x2="979" y2="222" stroke="#1f2937" strokeWidth="1"/>
   <rect x="918" y="232" width="42" height="22" rx="5" fill="url(#njmfd-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="939.0" y="246.5" fill="#e2e8f0" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>

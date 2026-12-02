@@ -158,6 +158,16 @@ Le détail par rôle et par objet reste dans [Conflits — Détails](./details.m
 
 ---
 
+## Menu contextuel
+
+Le bouton **···** en début de ligne, ou un clic droit sur la ligne, ouvre son menu.
+
+| Action | Effet |
+|---|---|
+| **Demander à l'assistant** | Ouvre l'assistant sur une nouvelle conversation et lui demande la gravité du conflit exercé par l'utilisateur et que faire, en citant la preuve et la dernière utilisation de chaque activité. Voir [Assistant IA](../../ai-assistant.md#ask-row). |
+
+---
+
 ## Conseils & bonnes pratiques
 
 - **Démarrer chaque revue SoD ici** — ou sur l'onglet *Exercés* de la [revue](../../sod-review.md), qui ajoute les noms et les chiffres par utilisateur.

@@ -1,6 +1,6 @@
 ---
 title: Assistant IA
-description: "Ce que connaît l'assistant IA dans Nomajde : huit outils en lecture seule sur les références croisées de JD Edwards EnterpriseOne, l'analyse de montée de version, les performances de la plateforme, les droits d'exécution d'un objet, les orchestrations et le paramétrage d'une version, trois procédures guidées, les questions de départ Montée de version et Plateforme, et les pages Références croisées, Préparer la montée de version et Performance qui lui indiquent ce qui est affiché — toujours sous les permissions des pages elles-mêmes."
+description: "Ce que connaît l'assistant IA dans Nomajde : huit outils en lecture seule sur les références croisées de JD Edwards EnterpriseOne, l'analyse de montée de version, les performances de la plateforme, les droits d'exécution d'un objet, les orchestrations et le paramétrage d'une version, trois procédures guidées, les questions de départ Montée de version et Plateforme, et les pages Références croisées, Préparer la montée de version et Performance qui lui indiquent ce qui est affiché, et « Demander à l'assistant » en fin de menu des lignes du contrôle de santé, des fonctions métier et du journal OMW — toujours sous les permissions des pages elles-mêmes."
 keywords: [Nomajde, assistant IA, JD Edwards, JDE E1, références croisées, où utilisé, montée de version, reprise, performance, sécurité, droits d'accès, orchestrations, versions, options de traitement, sélection des données, procédures, questions de départ, MCP, Claude Desktop, Claude Code]
 ---
 
@@ -136,6 +136,20 @@ Les pages **Références croisées**, **Préparer la montée de version** et **P
 - **Performance** — les conseils affichés, le plus lourd d'abord.
 
 La [Synthèse de la plateforme](./synthesis.md) et l'[Architecture](./monitoring/architecture.md) font de même avec leurs chiffres. La ligne sous l'en-tête de l'assistant montre ce qui est transmis ; sa **×** l'interrompt tant que l'utilisateur reste sur la page.
+
+---
+
+## Interroger l'assistant sur une ligne \{#ask-row\}
+
+Quand une ligne mérite une explication, son menu se termine par **Demander à l'assistant**. L'assistant s'ouvre sur une nouvelle conversation — celle en cours reste dans l'historique — et reçoit une question remplie avec les valeurs de la ligne, dans la langue de l'utilisateur.
+
+| Écran | Ce que demande la question |
+|---|---|
+| [Contrôle de santé JDE](./monitoring/jde-servers.md) | Pourquoi l'instance est dans cet état et cette santé, compte tenu de ses contrôles en échec et de son détail, et que vérifier — depuis la grille, et depuis chaque vérification de l'onglet **Historique** d'une instance. |
+| [Server Manager → Fonctions métier](./monitoring/server-manager.md#screens) | Ce que fait la fonction métier, d'où peuvent venir ses erreurs et ses dépassements de délai sur ses appels vers ce serveur d'entreprise, et que vérifier. |
+| [Journal OMW](./master-data/delivered-screens.md#omw) | Ce qu'a fait la ligne du journal : le projet, l'objet et son type, l'action, le changement de statut, l'utilisateur et la date. |
+
+L'entrée est proposée à qui peut utiliser l'assistant.
 
 ---
 

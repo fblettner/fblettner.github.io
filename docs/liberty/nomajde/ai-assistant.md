@@ -1,6 +1,6 @@
 ---
 title: AI assistant
-description: "What the AI assistant knows in Nomajde: eight read-only tools on the JD Edwards EnterpriseOne cross reference, the upgrade analysis, the platform's performance, who may run an object, the orchestrations and the setup of a version, three playbooks, the Upgrade and Platform starter questions, and the Cross Reference, Prepare for upgrade and Performance pages telling it what is on screen — always under the pages' own permissions."
+description: "What the AI assistant knows in Nomajde: eight read-only tools on the JD Edwards EnterpriseOne cross reference, the upgrade analysis, the platform's performance, who may run an object, the orchestrations and the setup of a version, three playbooks, the Upgrade and Platform starter questions, the Cross Reference, Prepare for upgrade and Performance pages telling it what is on screen, and Ask the assistant at the end of the health check, business function and OMW log rows' menu — always under the pages' own permissions."
 keywords: [Nomajde, AI assistant, JD Edwards, JDE E1, cross reference, where used, upgrade, retrofit, performance, security, object access, orchestrations, versions, processing options, data selection, playbooks, starter questions, MCP, Claude Desktop, Claude Code]
 ---
 
@@ -136,6 +136,20 @@ The **Cross Reference**, **Prepare for upgrade** and **Performance** pages tell 
 - **Performance** — the advice shown, the heaviest first.
 
 [Platform synthesis](./synthesis.md) and [Architecture](./monitoring/architecture.md) do the same with their figures. The line under the assistant's header shows what is sent; its **×** stops it for as long as the user stays on the page.
+
+---
+
+## Ask about a row \{#ask-row\}
+
+Where a row deserves an explanation, its menu ends with **Ask the assistant**. The assistant opens on a new conversation — the one under way stays in its history — and receives a question filled with the row's values, in the user's language.
+
+| Screen | What the question asks |
+|---|---|
+| [JDE Health Check](./monitoring/jde-servers.md) | Why the instance is in that state and health, given its failed checks and its detail, and what to check — from the grid, and from each check of an instance's **History** tab. |
+| [Server Manager → Business functions](./monitoring/server-manager.md#screens) | What the business function does, why it could have these errors and timeouts over its calls on that enterprise server, and what to check. |
+| [OMW Log](./master-data/delivered-screens.md#omw) | What the log entry did: the project, the object and its type, the action, the status change, the user and the date. |
+
+The entry is offered to whoever may use the assistant.
 
 ---
 

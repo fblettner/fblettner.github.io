@@ -8,7 +8,7 @@ keywords: [Nomajde, Data Explorer, JD Edwards, JDE, security, users, roles, secu
 
 **Data Explorer**, right under **Overview** in the Nomajde menu, opens the explorer on the JD Edwards EnterpriseOne data: rows, measures, filters and a period picked from a list of fields, shown as a table, a pivot, a chart or a KPI, then saved, shared, gathered into a dashboard and exported. The figures are read live from JD Edwards, under the user's rights.
 
-How the explorer works is described in the [Liberty Next documentation](../framework/explorer/analysis.md). This page lists what Nomajde ships.
+How the explorer works is described in the [Liberty Next documentation](../framework/explorer/analysis.md). This page lists what Nomajde ships. Every model, its entities and its shipped analyses and dashboards are named in the user's language.
 
 ---
 

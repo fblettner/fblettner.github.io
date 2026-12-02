@@ -196,6 +196,8 @@ The page refreshes itself every two seconds while the run is in progress (*live*
 
 The log keeps the last 5,000 lines of a run.
 
+**Ask the assistant** — a failed run offers **Ask the assistant** beside its state, and each failed step a small button of its own (*Ask the assistant why this step failed*). The chat opens on the question — *Why did step load_sales (sql_query) of job nightly-close fail?*, else *Why did job nightly-close fail?* when no step failed —, with the run, its start, its attempt, its environment and the error's telling line (a traceback's last line), in the user's language. The buttons are offered to who may chat with the assistant (`ai:chat`).
+
 ---
 
 ## How long runs are kept \{#retention\}

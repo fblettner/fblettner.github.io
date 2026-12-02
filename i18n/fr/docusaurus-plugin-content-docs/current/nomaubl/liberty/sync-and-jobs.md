@@ -1,7 +1,7 @@
 ---
 title: Synchronisation et tâches dans Liberty
 description: "NomaUBL dans Liberty — le dossier Synchronisation : l'écran Tâches planifiées (liste en direct, lancement, pause, exécutions et leurs lignes, éditeur de chaque tâche), l'import plateforme, la récupération des statuts et les tâches de NomaUBL exécutées par Nomaflow, les écrans Intégrité des statuts et Ordre du cycle de vie, et Documents à traiter avec les dossiers surveillés."
-keywords: [NomaUBL, Liberty, tâches planifiées, Nomaflow, import plateforme, récupération des statuts, lancer une tâche de NomaUBL, intégrité des statuts, ordre du cycle de vie, documents à traiter, dossiers surveillés, BI Publisher, JD Edwards, SAP, NetSuite, ERP spécifique]
+keywords: [NomaUBL, Liberty, tâches planifiées, Nomaflow, import plateforme, récupération des statuts, lancer une tâche de NomaUBL, synchronisation des utilisateurs, corpus de démonstration, intégrité des statuts, ordre du cycle de vie, documents à traiter, dossiers surveillés, BI Publisher, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # Synchronisation et tâches dans Liberty
@@ -118,7 +118,7 @@ Accès : **Synchronisation → Tâches planifiées**, **Import plateforme**, **R
 
 ## Tâches planifiées \{#scheduled-jobs\}
 
-**Synchronisation → Tâches planifiées** présente le planificateur de NomaUBL, une ligne par tâche, relue toutes les dix secondes (*En direct (toutes les 10 s)*, coché à l'ouverture). C'est la liste de la page [Tâches planifiées](../sync/scheduled-jobs/overview.md) de NomaUBL, sous forme d'écran Liberty :
+**Synchronisation → Tâches planifiées** présente le planificateur de NomaUBL, une ligne par tâche, relue toutes les dix secondes (*En direct (toutes les 10 s)*, coché à l'ouverture). C'est la liste de la page [Tâches planifiées](../sync/scheduled-jobs/overview.md) de NomaUBL, sous forme d'écran Liberty qui s'ouvre sur la vue de liste de NomaUBL (`scheduledJobs`, comme pour les [factures](./invoices.md#list)) :
 
 - les tâches sont **groupées par nature** — *Relevé*, *Lot*, *Synthèse*, *Reprise*, *Contrôle*, *Système* — et triées par nom, chaque ligne affichant le nom au-dessus de l'identifiant ;
 - les mêmes lignes s'affichent en **Liste**, en **Tableau** (trié, filtré, exporté comme toute grille) ou en **Graphique** ;
@@ -135,7 +135,7 @@ Accès : **Synchronisation → Tâches planifiées**, **Import plateforme**, **R
 
 ### Boutons de la ligne \{#row-buttons\}
 
-Chaque ligne commence par ses boutons :
+Chaque ligne commence par ses boutons. *Lancer maintenant*, la mise en pause et la reprise demandent `integration.run` dans le rôle NomaUBL de l'utilisateur (voir [Les actions suivent le rôle NomaUBL de l'utilisateur](./setup.md#nomaubl-rights)) :
 
 | Bouton | Effet |
 |---|---|
@@ -179,9 +179,11 @@ L'application NomaUBL livre des tâches Nomaflow qui pilotent NomaUBL depuis Lib
 | **Import plateforme** (`nomaubl-platform-import`) | Lance l'[import](../sync/import.md) de NomaUBL — le devenir des factures envoyées et en attente (9906) — et le suit jusqu'à la fin |
 | **Récupération des statuts** (`nomaubl-status-retrieval`) | Lance la [récupération des statuts](../sync/retrieve-statuses.md) de NomaUBL — les événements de la plateforme depuis la dernière récupération — et la suit jusqu'à la fin |
 | **Lancer une tâche de NomaUBL** (`nomaubl-run-job`) | Fait exécuter tout de suite une tâche planifiée de NomaUBL et attend sa fin |
-| **Copier les tables JD Edwards pour l'Explorateur** (`nomaubl-jde-copy`, `nomaubl-jde-copy-full`) | Alimente l'explorateur de données quand la base de NomaUBL n'accède pas à celle de JD Edwards — voir [Tableaux de bord](./setup.md#explorer-database) |
+| **Copier les tables JD Edwards pour l'Explorateur** (`nomaubl-jde-copy`, `nomaubl-jde-copy-full`) | Alimente l'explorateur de données quand la base de NomaUBL n'accède pas à celle de JD Edwards — voir [La base de l'Explorateur de données](./setup.md#explorer-database) |
+| **Utilisateurs Liberty vers NomaUBL** (`nomaubl-users-sync`) | Donne aux utilisateurs de Liberty leur compte NomaUBL, avec le rôle qui correspond à leurs rôles Liberty — voir [Les comptes NomaUBL des utilisateurs de Liberty](./setup.md#users-sync) |
+| **Corpus de démonstration NomaUBL** (`nomaubl-demo-data`) | Remplit une instance de démonstration de factures fictives, ou la réinitialise — voir [Corpus de démonstration](#demo-corpus) |
 
-Les entrées **Synchronisation → Import plateforme** et **Synchronisation → Récupération des statuts** ouvrent la page de la tâche : lancement, planifications et dernières exécutions.
+Les entrées **Synchronisation → Import plateforme**, **Synchronisation → Récupération des statuts**, **Paramétrage → Utilisateurs Liberty vers NomaUBL** et **Paramétrage → Corpus de démonstration** ouvrent la page de la tâche : lancement, planifications et dernières exécutions. Une exécution lancée à la main agit dans NomaUBL au nom de l'utilisateur qui l'a lancée ; une exécution planifiée, au nom du compte de Liberty.
 
 ### Ce que garde une exécution \{#run-outcome\}
 
@@ -196,6 +198,21 @@ Pour planifier les tâches de NomaUBL depuis Liberty, ajouter **une planificatio
 :::warning[Un seul déclencheur par tâche]
 Une tâche de NomaUBL planifiée depuis Nomaflow ne doit pas avoir de déclencheur propre dans NomaUBL (ni intervalle, ni heure quotidienne, ou *Active* décoché) : sinon elle s'exécute deux fois.
 :::
+
+### Corpus de démonstration \{#demo-corpus\}
+
+**Paramétrage → Corpus de démonstration** lance la tâche **Corpus de démonstration NomaUBL** sur une instance NomaUBL de **démonstration**, comme le fait *Paramètres › Global* dans NomaUBL — voir [Corpus de démonstration](../installation/demo-corpus.md). **Lancer** demande :
+
+| Paramètre | À la livraison | Effet |
+|---|---|---|
+| **Remplir le corpus de démonstration, ou le réinitialiser (retire ce que la démo a fait)** | `fill` | `fill` produit des factures fictives par les vrais traitements de NomaUBL ; `reset` retire toutes les factures, enveloppes, notifications, fichiers et documents produits par la démo sur l'instance — sans retour possible. |
+| **Factures (remplir)** | 300 | Le nombre de factures. |
+| **Mois, jusqu'à ce mois-ci (remplir)** | 6 | Le nombre de mois couverts. |
+| **Graine : même graine, même corpus (remplir)** | 2026 | La même graine donne les mêmes factures. |
+| **Sources : parmi ubl, jde, pdf, recv (remplir)** | `ubl,jde,pdf,recv` | Les types de source d'où viennent les factures. |
+| **Environnement (vide : le principal)** | — | L'environnement NomaUBL rempli ou réinitialisé. |
+
+L'exécution refuse, sans rien lancer, quand l'instance n'est pas une instance de démonstration ou n'écrit pas dans sa base (*Update DB*). Sinon, elle suit la tâche de fond de NomaUBL jusqu'au bout, en inscrit l'avancement et le résultat dans le journal de l'exécution, et échoue quand la tâche de NomaUBL échoue. Elle agit toujours au nom du compte de Liberty et est réservée au rôle *Administrateur de la facturation électronique*.
 
 ---
 
@@ -256,7 +273,7 @@ Le résultat donne une ligne par dossier — **Trouvés**, **Nouveaux**, **Déj�
 
 ## Accès
 
-Le dossier **Synchronisation** est réservé au rôle *Administrateur de la facturation électronique*. NomaUBL ne contrôle aucun droit sur la plupart de ces routes : c'est le rôle Liberty qui le fait. Chaque exécution et chaque modification sont inscrites au journal de Liberty avec leur auteur ; NomaUBL enregistre le compte de Liberty.
+Le dossier **Synchronisation** est réservé au rôle *Administrateur de la facturation électronique*. Chaque appel est fait au nom de l'utilisateur connecté : NomaUBL applique en plus ses propres droits — les actions des *Tâches planifiées* demandent `integration.run` dans son rôle NomaUBL. Chaque exécution et chaque modification sont inscrites au journal de Liberty avec leur auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé.
 
 ---
 

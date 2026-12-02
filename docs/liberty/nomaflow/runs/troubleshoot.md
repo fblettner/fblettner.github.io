@@ -21,6 +21,8 @@ Start from the run detail: the **Error** column of the failed step, then the **L
 | *period … is closed* (file_load) | The step's refuse query rejected the load on purpose. |
 | *control total mismatch …* (file_load) | The loaded total differs from the expected one; nothing was written. |
 
+With the assistant on, **Ask the assistant** on the run, or on the failed step, hands it the job, the run and the error — see [The Run detail page](./history.md#detail).
+
 After fixing, rerun only the failed step: **Run with parameters**, untick the steps that already succeeded, **Run**.
 
 ---

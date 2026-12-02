@@ -177,6 +177,8 @@ Tous les écrans se chargent à l'ouverture et ne font que lire ; les actions de
 
 Les chiffres sont des nombres : ils se trient, se totalisent et s'exportent comme tels. **Caches JDBj**, **Processus des serveurs** et **Fonctions métier** comptent de nombreuses lignes par serveur : ils s'ouvrent **groupés par instance**, pour lire séparément plusieurs serveurs web ou d'entreprise — **Grouper**, dans la barre d'outils, les dégroupe.
 
+Dans **Fonctions métier**, le menu d'une ligne se termine par **Demander à l'assistant** : l'assistant s'ouvre sur une nouvelle conversation, avec une question : que fait la fonction, d'où peuvent venir ses erreurs applicatives, ses erreurs système et ses dépassements de délai sur ses appels vers ce serveur d'entreprise, et que vérifier ? Voir [Assistant IA](../ai-assistant.md#ask-row).
+
 ### Utilisateurs connectés \{#users\}
 
 La liste déroulante **Show**, au-dessus de la grille, donne le choix entre **Sessions** — les sessions web et AIS, valeur par défaut — et **Sessions and server processes**, qui ajoute les processus du serveur d'entreprise auxquels chaque utilisateur est connecté. La grille est vide quand personne n'est connecté.

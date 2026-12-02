@@ -336,7 +336,7 @@ Elle travaille sur l'**Environnement** de la planification, sinon sur celui de l
 | Partie | Contenu |
 |---|---|
 | Compteurs | Les exécutions prévues dans les 24 h, les planifications actives, les planifications désactivées, les tâches lancées à la main uniquement. |
-| Avertissement | *Le planificateur ne tourne pas sur ce serveur : les planifications actives n'ont pas de prochaine exécution ici.* — affiché quand des planifications actives existent sans qu'aucune ait de prochaine exécution. |
+| Avertissement | *Le planificateur n'est pas actif sur ce serveur : les planifications actives n'ont pas de prochaine exécution ici.* — affiché quand des planifications actives existent sans qu'aucune ait de prochaine exécution. |
 | **Planifier une tâche** | Ouvre [Planifier une tâche](#schedule-a-job), la tâche à choisir d'abord. |
 | **À venir** | Chaque planification active à sa prochaine exécution, groupées par jour : *Aujourd'hui*, *Demain*, puis la date. Chaque ligne présente l'heure, le nom de la tâche avec celui de la planification à côté, l'horaire en clair (*chaque jour à 03:00*, *chaque lundi à 07:00*) avec le cron en dessous, l'échéance et l'état de la dernière exécution. |
 | **Actives, sans prochaine exécution** | Les planifications actives qui n'ont pas de prochaine exécution — le planificateur n'est pas lancé sur ce serveur. Elles restent actives et reprennent dès que le planificateur s'exécute. |

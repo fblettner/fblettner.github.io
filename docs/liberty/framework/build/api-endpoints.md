@@ -235,11 +235,14 @@ Each **parameter** is a line — its name, its label, its default, *Required* �
 
 **Method** and **URL path**, **Extra headers**, **Content-Type**, **Body** (with **Format JSON**) and **Query params**. **Leave out a query parameter whose value is blank** sends only the query parameters that have a value, for a server that reads an empty one as a filter on nothing.
 
-**Name the signed-in user to the server (the connector's acting-user header)** sends, with this endpoint's calls, the header that names the user signed in to Liberty — see [The signed-in user named to the server](../connectors.md#api-acting-user).
+**Name the signed-in user to the server (the connector's acting-user header)** sends, with this endpoint's calls, the header that names the user signed in to Liberty — see [The signed-in user named to the server](../connectors.md#api-acting-user). When the connector names him on every call, the box is ticked and reads *(the connector names him on every call: untick to keep this one the connector's own)*: unticked, this endpoint's calls stay the connector's own account.
 
 A body that is one placeholder whose value is a file — the bytes an application's function hands over — is sent as it is, raw, for a server that takes the file itself as its body (`application/octet-stream`).
 
-An endpoint may wait longer than its connector: its own `timeout`, in seconds, replaces the connector's **Timeout (ms)** for its calls — for a server that answers only when its work is done, a processing run of several minutes. It is written in the connector's configuration, on the endpoint.
+| Field | Default | Effect |
+|---|---|---|
+| **Timeout (seconds)** | *the connector's* | How long this endpoint's call may take, in place of the connector's **Timeout (ms)** — for a server that answers only when its work is done, a processing run of several minutes. |
+| **Largest answer (MB)** | *no limit* | The largest answer this endpoint takes: a larger one fails the call, its size said, and its body is not kept — for an answer handed on whole, such as a file a page shows inside the reply. |
 
 Instead of an HTTP call, the endpoint can be **Served by a function** or **Served by a service** — see below.
 

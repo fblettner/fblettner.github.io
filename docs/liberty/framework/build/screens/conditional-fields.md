@@ -106,14 +106,14 @@ The settings and their exact behaviour are listed on [Form conditions](../../for
   <rect x="566" y="241" width="504" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="575" y="255.3" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">STATUS</text>
   <text x="1058" y="255.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <text x="566" y="275" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The filter column whose value gates this column's visibility.</text>
-  <text x="566" y="296" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">VALUE ∗</text>
+  <text x="566" y="275" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The field whose value is tested.</text>
+  <text x="566" y="296" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">IS ONE OF ∗</text>
   <rect x="566" y="302" width="504" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="575" y="316.5" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">CANCELLED</text>
   <text x="1060" y="316.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
   <rect x="566" y="330" width="46" height="18" rx="4" fill="transparent" stroke="#475569" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="589" y="342.5" fill="#94a3b8" fontSize="8.2" textAnchor="middle" fontFamily="system-ui, sans-serif">+ add</text>
-  <text x="566" y="362" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The allowed value, or list of allowed values.</text>
+  <text x="566" y="362" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The value, or the values, that make the condition hold.</text>
   <text x="566" y="380" fill="#94a3b8" fontSize="8" fontStyle="italic" fontFamily="system-ui, sans-serif">from the Edit tab of the column:</text>
   <text x="591.0" y="400.3" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">General</text>
   <text x="645.0" y="400.3" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">Display</text>
@@ -124,10 +124,10 @@ The settings and their exact behaviour are listed on [Form conditions](../../for
   <text x="837.0" y="400.3" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">Defaults</text>
   <text x="566" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">REQUIRED</text>
   <text x="619.4272" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">☐ disabled</text>
-  <text x="716" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">REQUIRED WHEN</text>
-  <text x="797.8192" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ add</text>
-  <text x="866" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DISABLED WHEN</text>
-  <text x="947.8192" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ add</text>
+  <text x="716" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">REQUIRED ONLY WHEN</text>
+  <text x="830" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ add</text>
+  <text x="885" y="422" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">READ ONLY WHEN</text>
+  <text x="990" y="422" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">+ add</text>
   <line x1="220" y1="442" x2="1100" y2="442" stroke="#1f2937" strokeWidth="1"/>
   <rect x="1027" y="452" width="55" height="22" rx="5" fill="url(#cnd-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="1054.5" y="466.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
@@ -138,7 +138,7 @@ The settings and their exact behaviour are listed on [Form conditions](../../for
   <text x="30" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the field of the record form</text>
   <line x1="200" y1="227.0" x2="238" y2="234" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
   <rect x="20" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Edit tab ▸ Required when</text>
+  <text x="30" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Edit tab ▸ Required only when</text>
   <text x="30" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">+ add opens a new condition</text>
   <line x1="200" y1="337.0" x2="566" y2="419" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
   <rect x="1120" y="182" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -167,7 +167,7 @@ A dialog field displays a screen column, and the column carries every behaviour 
 
 1. On the **Record form** stage, click the field in the [Dialog builder](./dialog-builder.md) — or, on the **Grid** stage, pick the column in **Columns**.
 2. The column's settings show, split into tabs (**Column configuration** in the Inspector): the conditions sit in **Filter** (`visible_when`), **Edit** (`required_when`, `disabled_when`, `disable_on_add`, `disable_on_edit`), **Defaults** (`default_when`, `write_when`) and **Rules** (`rules_when`).
-3. Under the setting, **+ add** opens a new condition in the same panel — its breadcrumb reads *Required When: (new)*, for example: pick the **Field** among the screen's columns and give the **Value**, or several values (**+ add** under Value). The breadcrumb leads back to the column.
+3. Under the setting, **+ add** opens a new condition in the same panel — its breadcrumb reads *Required When: (new)*, for example: pick the **Field** among the screen's columns and give the values it **Is one of** — one, or several (**+ add** under it). The breadcrumb leads back to the column.
 
 All the lines of one setting must match together (AND). For an OR on the same field, list the values in one condition.
 

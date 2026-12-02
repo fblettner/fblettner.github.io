@@ -106,4 +106,4 @@ A parent role's effective security derives from these assignments, so wire the [
 - **Always set an Expiration Date** unless the relationship is genuinely permanent. Time-boxed inheritances surface on the dashboard before they expire — a much safer pattern than open-ended grants.
 - **Use the Excel upload** for SI-delivered bundles. The standard *Add* flow handles single rows; the upload is meant for the dozen or two dozen rows that ship with a new module.
 - **Sort by *Expiration Date* ascending** to bring the next expirations to the top — the natural list for the monthly access-review.
-- **Check *Nomasx-1 → Conflicts → Summary by Role*** after granting a new inheritance — combining two roles often creates a SoD conflict that was not visible on either role alone.
+- **Check *Nomasx-1 → Applications → Conflicts → Roles*** after granting a new inheritance — combining two roles often creates a SoD conflict that was not visible on either role alone.

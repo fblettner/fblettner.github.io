@@ -1,12 +1,12 @@
 ---
 title: NomaUBL in Liberty
-description: "The NomaUBL application of Liberty: what it is, what Liberty adds to NomaUBL (setup editors rebuilt — Document editor, XSL editor, PDF to XML, PDF templates —, a Data Explorer crossing the invoices with the source application's data, standard for JD Edwards, dashboards, an invoice window, roles, per-user inbox, nomaflow jobs), the NomaUBL release it needs, and the map from each Liberty menu entry to the NomaUBL page that documents the function."
+description: "The NomaUBL application of Liberty: what it is, what Liberty adds to NomaUBL (setup editors rebuilt — Document editor, XSL editor, PDF to XML, PDF templates —, a Data Explorer crossing the invoices with the source application's data, standard for JD Edwards, dashboards, an invoice window, an assistant that knows e-invoicing, every call made as the signed-in user, Liberty's users given their NomaUBL accounts, nomaflow jobs), the NomaUBL release it needs, and the map from each Liberty menu entry to the NomaUBL page that documents the function."
 keywords: [NomaUBL, Liberty, Liberty Next, e-invoicing, facturation électronique, NomaUBL application, menu map, dashboards, Data Explorer, nomaflow, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # NomaUBL in Liberty
 
-**NomaUBL** also runs as an application of **Liberty**: the same e-invoicing, opened from the Liberty application switcher (group *E-invoicing*), next to the other applications of the installation. Liberty draws the screens; **NomaUBL keeps its API, its data, its settings and its processing logic**. Every invoice read, every resend, every setting saved goes through NomaUBL's own API, so what NomaUBL does — validation, platform exchanges, numbering, notifications — is exactly what it does on its own screens, whatever the source system (JD Edwards, SAP, NetSuite or a custom ERP).
+**NomaUBL** also runs as an application of **Liberty**: the same e-invoicing, opened from the Liberty application switcher (group *E-invoicing*), next to the other applications of the installation. Liberty draws the screens; **NomaUBL keeps its API, its data, its settings and its processing logic**. Every invoice read, every resend, every setting saved goes through NomaUBL's own API, as the signed-in user and with his NomaUBL rights, so what NomaUBL does — validation, platform exchanges, numbering, notifications — is exactly what it does on its own screens, whatever the source system (JD Edwards, SAP, NetSuite or a custom ERP).
 
 This section describes **only what Liberty adds or does differently**. For the functions themselves, each page links to the NomaUBL page that documents them. The two biggest gains — [setup editors rebuilt](#editors) and [the invoices crossed with the source application's data](#source-data) — open the list of [what Liberty brings](#what-liberty-brings).
 
@@ -64,16 +64,16 @@ This section describes **only what Liberty adds or does differently**. For the f
   <text x="240" y="368" fill="#94a3b8" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Liberty adds</text>
   <rect x="320" y="357" width="41" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
   <text x="340.5" y="369.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">roles</text>
-  <rect x="367" y="357" width="84" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="409.0" y="369.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">inbox per user</text>
-  <rect x="457" y="357" width="79" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
-  <text x="496.5" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">nomaflow jobs</text>
-  <rect x="542" y="357" width="79" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
-  <text x="581.5" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Data Explorer</text>
-  <rect x="627" y="357" width="60" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="657.0" y="369.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">assistant</text>
-  <rect x="693" y="357" width="103" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="744.5" y="369.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">environment picker</text>
+  <rect x="367" y="357" width="127" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="430.5" y="369.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">each user's own account</text>
+  <rect x="500" y="357" width="79" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="539.5" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">nomaflow jobs</text>
+  <rect x="585" y="357" width="79" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="624.5" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Data Explorer</text>
+  <rect x="670" y="357" width="60" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="700.0" y="369.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">assistant</text>
+  <rect x="736" y="357" width="103" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="787.5" y="369.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">environment picker</text>
   <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The application's menu</text>
   <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">seven groups, as NomaUBL</text>
@@ -104,7 +104,7 @@ This section describes **only what Liberty adds or does differently**. For the f
 
 ## What Liberty brings \{#what-liberty-brings\}
 
-Two gains stand out: **setup editors rebuilt** for the people who configure NomaUBL, and a **Data Explorer that crosses the invoices with the data of the source application**. The rest follows by what it serves: working on invoices, being told, running several NomaUBL, automating, adapting and controlling.
+Two gains stand out: **setup editors rebuilt** for the people who configure NomaUBL, and a **Data Explorer that crosses the invoices with the data of the source application**. The rest follows by what it serves: working on invoices, asking the assistant, being told, running several NomaUBL, automating, adapting and controlling.
 
 ### Setup editors rebuilt \{#editors\}
 
@@ -1678,12 +1678,27 @@ The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in p
 - **Actions on ticked invoices, followed in a window**: resend or reprocess a selection, with progress, counts, **Cancel** and **Run in background**; the run stays visible on its dashboard card — see [Invoices and documents](./invoices.md#selection-actions).
 - **Step through invoices from the list**: previous / next in the order of the list (*3 / 50*), with the arrow keys — see [Stepping](./invoices.md#stepping).
 - **A fuller invoice window**: JD Edwards document and type, the review mark, reason and action codes, profile, sales order, allowances and charges, line details, the PDF beside the invoice — see [The invoice window](./invoices.md#invoice).
-- **Liberty's grids**: lists paged by NomaUBL on everything it holds (500 rows a page, the total said), [saved views](../../liberty/framework/saved-views.md) personal or shared, grouping, filters, column chooser, Excel export; statuses in colour from NomaUBL's own groups; a reader view for notifications, failures and references.
-- **Dashboard cards that act**: a card runs its actions on what it counts — *Resend all*, *Reprocess all* on the IT dashboard — see [Recoveries](./dashboards.md#recoveries). Every figure is compared with the previous period, every bar or line opens the invoices it counts.
+- **Liberty's grids**: lists paged by NomaUBL on everything it holds (the total said), opening on the list views the installation set in NomaUBL — columns, order, widths, sort —, [saved views](../../liberty/framework/saved-views.md) personal or shared, grouping, filters, column chooser, Excel export; statuses in colour from NomaUBL's own groups; a reader view for notifications, failures and references.
+- **Only the actions the user may take**: each button follows the user's NomaUBL role — what it does not grant is not offered — see [Actions follow the NomaUBL role](./setup.md#nomaubl-rights).
+- **Dashboard cards that act**: a card runs its actions on what it counts — *Resend all*, *Reprocess all*, *Open the invoices*, *Pause the pollers* on the IT dashboard — see [Recoveries](./dashboards.md#recoveries). Every figure is compared with the previous period, every bar or line opens the invoices it counts.
+- **Diagnostics that follow an error**: from an event or a failure to its invoice, its error detail, its file's processing log, its run in Scheduled jobs or the other events of its rule; events gathered by invoice, the processing log as runs or flat — see [Diagnostics](./diagnostics-and-reports.md#diagnostics).
+- **The accountant's VAT file**: the VAT declaration exported to Excel with a line per zone, rate and transaction type, subtotals and the net VAT signed, and the same declaration as a PDF — see [VAT declaration](./diagnostics-and-reports.md#vat-declaration).
+
+### Ask the assistant \{#assistant\}
+
+Liberty's [assistant](../../liberty/framework/ai-assistant.md) knows e-invoicing and the application:
+
+- **Questions to start from**, by theme — backlog, period, statuses and errors, VAT and e-reporting, technical, setup — and on the main screens: the invoices, the e-documents, e-reporting, the scheduled jobs, the diagnostics, the server log, status integrity, the VAT declaration, the e-directory, the documents to process.
+- **Procedures it follows step by step**, naming the application's menus and buttons: an invoice in error to fix and send again, a refusal, dispute or suspension to answer, an invoice stuck in a status, a buyer not found, what awaits an action, the VAT declaration, the e-reporting cycle, a document that does not convert, an invoice that never reached NomaUBL, NomaUBL's scheduled jobs, giving a user access, adding an environment.
+- **NomaUBL's own figures**: one invoice whole (status, reason, lifecycle, findings, parties, totals, and what NomaUBL would accept to do with it now), the Statistics page's figures, the VAT declaration's, a buyer looked up in the e-directory — read only, as the signed-in user, in the environment picked, each under the right of the page it comes from.
+- **The invoice opened**: its number and JD Edwards keys, its status and why, the expected action, the customer, the dates, the amounts and the findings are told to the assistant, so a question about "this invoice" needs no number.
+- **Ask the assistant** ends the row menu of the four Diagnostics screens: the question names the row's values, in the user's language.
+
+The assistant is offered to the users whose role allows the chat.
 
 ### Be told \{#be-told\}
 
-- **One bell for everything**: NomaUBL's notices together with Liberty's, each opening its invoice; each user reads the inbox of the user's own NomaUBL account — see [Notifications](./notifications.md#inbox).
+- **One bell for everything**: NomaUBL's notices beside Liberty's, tagged *NomaUBL* — a click marks one read in NomaUBL and opens its invoice; each user reads the inbox of his own NomaUBL account — see [Liberty's bell](./notifications.md#bell).
 - **Notification rules you can read and test**: each rule written as a sentence and edited one part at a time; a dry run says whether it would fire and why, to whom, and with which calls, before any real send — see [Notification rules](./notifications.md#rules).
 
 ### Run several NomaUBL \{#several\}
@@ -1699,15 +1714,16 @@ The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in p
 ### Adapt and control \{#control\}
 
 - **Changed without code**: the [Studio](../../liberty/framework/studio.md) shows the whole application; a grid changed, a screen added on JD Edwards, a menu entry added — kept through upgrades.
-- **Rights and scope**: Liberty's roles with a data scope (a user sees one company's rows only — see [Row-level access](../../liberty/framework/cookbook/row-level-access.md)); predefined roles — reader, operator, administrator, developer — that add up ([Roles](./setup.md#roles)); single sign-on ([OIDC](../../liberty/framework/cookbook/oidc-sso.md)); NomaUBL called as the signed-in user, so its own rights still apply ([Acting user](./setup.md#acting-user)).
+- **Rights and scope**: Liberty's roles with a data scope (a user sees one company's rows only — see [Row-level access](../../liberty/framework/cookbook/row-level-access.md)); predefined roles — reader, operator, administrator, developer — that add up ([Roles](./setup.md#roles)); single sign-on ([OIDC](../../liberty/framework/cookbook/oidc-sso.md)); every call to NomaUBL made as the signed-in user, so his NomaUBL role decides what he sees and does ([Every call as the signed-in user](./setup.md#acting-user)).
+- **NomaUBL accounts kept in step**: Liberty's users who have NomaUBL get their NomaUBL account, with the role their Liberty roles map to — by a nightly job, or one user pushed from *Accounts*; NomaUBL's standard *operator* and *developer* roles created where they are missing — see [NomaUBL accounts for Liberty's users](./setup.md#users-sync).
 - **Delivery and checks**: the [history](../../liberty/framework/configuration/config-history.md) of every configuration change; [packages](../../liberty/framework/build/packages.md) promoted from test to production; an integrity check that finds what is unreachable; [non-regression tests](../../liberty/framework/build/tests.md) on NomaUBL's API.
-- **Bilingual and responsive**: English and French throughout, usable on a tablet or a phone ([Mobile](../../liberty/framework/mobile.md)); Liberty's assistant reads the invoice opened as context.
+- **Bilingual and responsive**: English and French throughout — the Document editor's steps, fields and hints included —, usable on a tablet or a phone ([Mobile](../../liberty/framework/mobile.md)).
 
 ---
 
 ## The NomaUBL release it needs \{#release\}
 
-The application is built against **NomaUBL 2026.12.01.1**: use this release or a later one. With an older NomaUBL, the functions that need a newer one say so on screen (for example the invoice editor, or the result of the XSL editor) and the others work as usual. The NomaUBL release of each environment is shown under **NomaHub** — see [NomaUBL environments](../../liberty/nomahub/nomaubl-environments.md).
+The application is built against **NomaUBL 2026.12.02.1**: use this release or a later one. It is the one that runs each call with the signed-in user's rights and tells Liberty what those rights are: with an older NomaUBL, the actions that follow the user's NomaUBL role are hidden, the other functions that need a newer one say so on screen (for example the invoice editor, or the result of the XSL editor), and the rest works as usual. The NomaUBL release of each environment is shown under **NomaHub** — see [NomaUBL environments](../../liberty/nomahub/nomaubl-environments.md).
 
 ---
 
@@ -1728,7 +1744,7 @@ The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUB
 | **E-directory** | [E-Directory](../application/edirectory.md) | [E-directory](./diagnostics-and-reports.md#e-directory) |
 | **VAT declaration** | [VAT Declaration](../application/vat-declaration.md) | [VAT declaration](./diagnostics-and-reports.md#vat-declaration) |
 | **E-reporting** | [E-Reporting](../application/ereporting.md) | [E-reporting](./diagnostics-and-reports.md#e-reporting) |
-| **Notifications** | [Notifications](../application/notifications.md) | [Inbox](./notifications.md#inbox) |
+| **Notifications** | [Notifications](../application/notifications.md) | [Inbox](./notifications.md#inbox), [Liberty's bell](./notifications.md#bell) |
 
 ### Sync \{#menu-sync\}
 
@@ -1766,6 +1782,7 @@ The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUB
 |---|---|---|
 | **Reports → Integrity checks** | [Reports](../application/reports/overview.md#integrity) | [Reports](./diagnostics-and-reports.md#reports) |
 | **Reports → Audit**, **Implementation**, **Technical report** | [Audit](../application/reports/audit-report.md), [Implementation](../application/reports/implementation-report.md), [Technical](../application/reports/technical-report.md) | [Reports](./diagnostics-and-reports.md#reports) |
+| **Documentation → Documentation site** | — (opens this section in a new tab) | [Documentation](./diagnostics-and-reports.md#documentation) |
 | **Documentation → Releases** (Release notes, Upgrades) | [Release Notes](../release-notes.md), [Upgrade](../installation/upgrade.md) | [Documentation](./diagnostics-and-reports.md#documentation) |
 | **Documentation → E-invoicing** (Status reference, Reason codes, UBL reference, Business rules, Business rules guidance, Rule sets, Schematrons) | [Status Reference](../references/status-reference.mdx), [Reason Codes](../references/reason-codes.mdx), [UBL Reference](../references/ubl-reference.mdx), [Business Rules](../references/business-rules.mdx), [Rule Sets](../ubl-tools/rule-sets.md), [Schematrons](../references/schematrons.md) | [Documentation](./diagnostics-and-reports.md#documentation) |
 | **Documentation → Developer** (Tables, Configuration keys, Flows, API) | [Database Tables](../references/database-tables.md), [Developer Reference](../references/developer.md), [API Reference](/nomaubl/api-reference/) | [Documentation](./diagnostics-and-reports.md#documentation) |
@@ -1783,13 +1800,15 @@ The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUB
 | **File versions** | [File Versions](../management/file-versions.md) | [Setup editors](./setup-editors.md#file-versions) |
 | **Promotion** | [Promotion](../management/promotion.md) | [Setup editors](./setup-editors.md#promotion) |
 | **Security** | [Users](../configuration/security/users.md), [Roles](../configuration/security/roles.md) | [Settings and security](./settings-and-security.md#security) |
+| **Liberty users to NomaUBL** | [Users](../configuration/security/users.md) | [NomaUBL accounts for Liberty's users](./setup.md#users-sync) |
+| **Demo corpus** | [Demo corpus](../installation/demo-corpus.md) | [Sync and jobs](./sync-and-jobs.md#demo-corpus) |
 | **Settings** | [Settings Overview](../configuration/settings-overview.md) | [Settings and security](./settings-and-security.md#settings-home) |
 
 ---
 
 ## Access
 
-The application appears in the switcher once the Liberty licence covers NomaUBL and the user holds one of its roles. Setting it up — the server, the account Liberty signs in with, the environments — is described in [Connecting Liberty to NomaUBL](./setup.md).
+The application appears in the switcher once the Liberty licence covers NomaUBL and the user holds one of its roles. Its page under **Liberty → Overview** says what it brings and what it needs, and installs it — see [Overview](../../liberty/framework/studio.md#overview). Setting it up — the server, the account Liberty signs in with, the environments, the users' NomaUBL accounts — is described in [Connecting Liberty to NomaUBL](./setup.md).
 
 ---
 
@@ -1797,4 +1816,4 @@ The application appears in the switcher once the Liberty licence covers NomaUBL 
 
 - **Keep NomaUBL's own screens for what they alone do.** Liberty works through NomaUBL's API: a function that has no Liberty screen stays available in NomaUBL itself.
 - **Upgrade NomaUBL first.** A function that needs a newer NomaUBL says so; upgrading every environment to the release the application expects removes those messages.
-- **Set up the acting user.** Without it, every user reads the inbox of Liberty's own account — see [Each user's own inbox](./setup.md#acting-user).
+- **Set up the acting user, then give the users their accounts.** Without the shared secret, every call is made as Liberty's own account; with it, a user without a NomaUBL account is refused — run *Liberty users to NomaUBL* — see [Every call as the signed-in user](./setup.md#acting-user).

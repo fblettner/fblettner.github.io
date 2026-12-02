@@ -42,7 +42,7 @@ The empty screen appears in the list; click it to open the **Screen Designer**.
 
 ## Step 3 — What it is
 
-The designer opens on its first stage, **What it is**: identity, the connector override and the behaviour flags. The fields are a single scrolling list, in this order; a dropdown shows the connector the screen runs against, the app's own by default. Under the label and under the description, **Label translations** and **Description translations** give each of them in the other languages: one line per language, **+ add** for another.
+The designer opens on its first stage, **What it is**: identity, the connector override and the behaviour flags. The fields are a single scrolling list, in this order; a dropdown shows the connector the screen runs against, the app's own by default. At the end of the stage, the **In the other languages** block gives the label and the description in the other languages: one line per language, a box for each, the text as written shown greyed in an empty box; then **When a row is clicked** and **From the application** (see [The Screen Designer](./overview.md#from-the-application)).
 
 <svg viewBox="0 0 1320 606" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -98,40 +98,28 @@ The designer opens on its first stage, **What it is**: identity, the connector o
   <text x="238" y="215" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LABEL</text>
   <rect x="238" y="220" width="844" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="248" y="234.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Customers</text>
-  <text x="238" y="254" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">Short label shown in the menu / list.</text>
-  <text x="238" y="270" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LABEL TRANSLATIONS</text>
-  <rect x="238" y="275" width="303" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="248" y="289.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="247" y="289.3" fill="#e2e8f0" fontSize="8.6" fontFamily="ui-monospace, monospace">fr</text>
-  <text x="262.664" y="289.3" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">Français</text>
-  <text x="529" y="289.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <rect x="547" y="275" width="507" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="557" y="289.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Clients</text>
-  <rect x="1060" y="275" width="22" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1071.0" y="289.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="238" y="304" width="40" height="17" rx="4" fill="none" stroke="#334155" strokeWidth="1" strokeDasharray="3 2"/>
-  <text x="247" y="316" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">+ add</text>
-  <text x="238" y="333" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The label per language (the tab, the list of screens).</text>
-  <text x="238" y="351" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
-  <rect x="238" y="356" width="844" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="248" y="370.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Customers — codes from the sales, names completed by hand</text>
-  <text x="238" y="390" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">Longer description shown as the page title.</text>
-  <text x="238" y="406" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DESCRIPTION TRANSLATIONS</text>
-  <rect x="238" y="411" width="303" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="248" y="425.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="247" y="425.3" fill="#e2e8f0" fontSize="8.6" fontFamily="ui-monospace, monospace">fr</text>
-  <text x="262.664" y="425.3" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">Français</text>
-  <text x="529" y="425.3" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
-  <rect x="547" y="411" width="507" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="557" y="425.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Clients — codes issus des ventes, noms complétés à la main</text>
-  <rect x="1060" y="411" width="22" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1071.0" y="425.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="238" y="440" width="40" height="17" rx="4" fill="none" stroke="#334155" strokeWidth="1" strokeDasharray="3 2"/>
-  <text x="247" y="452" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">+ add</text>
-  <text x="238" y="469" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The description per language (the page's heading).</text>
-  <text x="238" y="487" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">AUDIT TABLE</text>
-  <rect x="238" y="492" width="844" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="248" y="506.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">e.g. AUD_USERS — leave blank to disable</text>
+  <text x="238" y="254" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The short name shown in the menu and on the tab.</text>
+  <text x="238" y="272" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
+  <rect x="238" y="277" width="844" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="248" y="291.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Customers — codes from the sales, names completed by hand</text>
+  <text x="238" y="311" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">The longer title shown at the top of the page.</text>
+  <text x="238" y="329" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">HISTORY TABLE</text>
+  <rect x="238" y="334" width="844" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="248" y="348.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">e.g. AUD_USERS — leave blank to disable</text>
+  <text x="660.0" y="376" fill="#64748b" fontSize="12" textAnchor="middle" fontFamily="system-ui, sans-serif">⋯</text>
+  <rect x="238" y="388" width="844" height="72" rx="8" fill="none" stroke="#334155" strokeWidth="1" strokeDasharray="4 3"/>
+  <text x="250" y="405" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">IN THE OTHER LANGUAGES</text>
+  <text x="380.12" y="405" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">Left blank, the text above is shown.</text>
+  <text x="250" y="441" fill="#cbd5e1" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">French</text>
+  <text x="330" y="421" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">Label</text>
+  <rect x="330" y="426" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="340" y="440.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Clients</text>
+  <text x="642" y="421" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">Description</text>
+  <rect x="642" y="426" width="428" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="652" y="440.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Clients — codes issus des ventes, noms complétés à la main</text>
+  <text x="238" y="484" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">WHEN A ROW IS CLICKED</text>
+  <text x="238" y="504" fill="#94a3b8" fontSize="7.8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">FROM THE APPLICATION</text>
+  <text x="238" y="520" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">Default view from · Rights from</text>
   <text x="660.0" y="532" fill="#64748b" fontSize="12" textAnchor="middle" fontFamily="system-ui, sans-serif">⋯</text>
   <line x1="220" y1="544" x2="1100" y2="544" stroke="#1f2937" strokeWidth="1"/>
   <rect x="1039" y="554" width="43" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
@@ -145,23 +133,23 @@ The designer opens on its first stage, **What it is**: identity, the connector o
   <rect x="20" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Label</text>
   <text x="30" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the menu, the list of screens</text>
-  <line x1="200" y1="237.0" x2="238" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
-  <rect x="20" y="292" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="307" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">In each language</text>
-  <text x="30" y="320" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the tab and the list of screens</text>
-  <line x1="200" y1="309.0" x2="238" y2="302" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
-  <rect x="1120" y="292" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="307" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The label in French</text>
-  <text x="1130" y="320" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">+ add: another language</text>
-  <line x1="1120" y1="309.0" x2="1052" y2="302" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
-  <rect x="20" y="428" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="443" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Heading per language</text>
-  <text x="30" y="456" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">shown at the top of the page</text>
-  <line x1="200" y1="445.0" x2="238" y2="438" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
-  <rect x="1120" y="484" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="499" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Audit table</text>
-  <text x="1130" y="512" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">then the behaviour flags</text>
-  <line x1="1120" y1="501.0" x2="1082" y2="500" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
+  <line x1="200" y1="237" x2="238" y2="231" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
+  <rect x="20" y="277" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="292" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Description</text>
+  <text x="30" y="305" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the heading of the page</text>
+  <line x1="200" y1="294" x2="238" y2="288" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
+  <rect x="20" y="410" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="425" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">In the other languages</text>
+  <text x="30" y="438" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one line per language</text>
+  <line x1="200" y1="427" x2="238" y2="424" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
+  <rect x="1120" y="410" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="425" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The texts in French</text>
+  <text x="1130" y="438" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">blank: the text as written</text>
+  <line x1="1120" y1="427" x2="1082" y2="437" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
+  <rect x="1120" y="490" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="505" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">From the application</text>
+  <text x="1130" y="518" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its view, the user's rights</text>
+  <line x1="1120" y1="507" x2="380" y2="504" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfq-arrow)"/>
 </svg>
 
 ### Field by field
@@ -170,9 +158,8 @@ The designer opens on its first stage, **What it is**: identity, the connector o
 |---|---|
 | **Connector** | Defaults to *Use the app's connector — \<app>*. Set explicitly only when the screen reads/writes through a **different** connector than the one the app is named after (rare but legitimate — e.g. a `crm` app that reads its reporting tables through a `reporting` connector). |
 | **Label** | Short text shown in menus and lists. Falls back to `description`, then `id`. |
-| **Label translations** | The label in each other language — a language picked in the list (`fr Français`), then its text. It names the screen's tab and its line in the list of screens for the users of that language. A language with no line shows the label as written. |
 | **Description** | Longer text shown as the page title. |
-| **Description translations** | The description in each other language: the page's heading for the users of that language. |
+| **In the other languages** | The label and the description in each other language: the screen's tab, its line in the list of screens and the page's heading for the users of that language. A box left blank shows the text as written. |
 | **auto_load** | When on, the grid runs the read query as soon as the screen opens. When off, the user clicks *Run* to fetch. Turn off only for screens with required filter parameters or genuinely expensive queries. |
 | **editable** | When on, the grid supports inline cell editing — click a cell, type, press Enter; *Save* commits via `update_query`. When off, the user edits only through the dialog. |
 | **uploadable** | When on, an Excel / CSV *Import* button appears in the grid toolbar. Requires `key_columns` to know which rows are updates vs inserts. |

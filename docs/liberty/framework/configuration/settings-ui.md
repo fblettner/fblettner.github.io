@@ -154,6 +154,8 @@ Users who are not superusers see neither the entry nor the button.
 
 The menu opens on **Overview** and then follows the order an application is built in.
 
+### Build the application \{#menu-build\}
+
 | Group | Page | Edits | See |
 |---|---|---|---|
 | — | **Overview** | The applications of the installation and the eight steps that build one. | [Overview and Studio](../studio.md#overview) |
@@ -169,6 +171,11 @@ The menu opens on **Overview** and then follows the order an application is buil
 | | **Tests** | Non-regression tests of the API endpoints. | [Tests](../build/tests.md) |
 | | **Notifications** | Notification rules. | [Notifications](../../nomaflow/notifications.md) |
 | | **AI** | What each application ships for the AI assistant: starter questions and playbooks. | [AI assistant](../ai-assistant.md#settings-ai) |
+
+### Insight, administration and delivery \{#menu-run\}
+
+| Group | Page | Edits | See |
+|---|---|---|---|
 | **Insight** | **Dashboards**, **Charts** | Dashboards and their cards; saved charts. | [Dashboards](../dashboards.md), [Charts](../charts.md) |
 | | **Explorer** | The Data Explorer's models. | [Build a model](../explorer/model.md) |
 | | **Report templates** | The report templates written by the operators; the PDF branding of the install is under App. | [Report templates](../report-templates.md) |
@@ -194,7 +201,7 @@ The editors share the same frame: the list on the left with a line that says wha
 
 ### What the forms say \{#forms\}
 
-The forms of the editors name each setting in plain words — *Dictionary item*, *Kind of field*, *History table*, *Read only when changing* — with one short sentence of help under the field; **more**, at the end of that sentence, opens the longer explanation and its examples. A choice is said in words too, with its code beside it when it has one (*LOOKUP — A list read from a table*).
+The forms of the editors follow the interface's language and name each setting in plain words — *Dictionary item*, *Kind of field*, *History table*, *Read only when changing* — with one short sentence of help under the field; **more**, at the end of that sentence, opens the longer explanation and its examples. A choice is said in words too, with its code beside it when it has one (*LOOKUP — A list read from a table*).
 
 In the forms laid out as a grid of fields, a long explanation takes one line, cut with an ellipsis: the whole text shows on hover, and a click unfolds it. A dropdown whose choice is long is cut inside its column rather than drawn over the next field.
 
@@ -214,7 +221,7 @@ Files are rewritten from the saved model: comments written by hand in a file are
 
 ### A refused save \{#refused\}
 
-A save the server refuses writes nothing. The editor shows, above what is being edited, one line per thing to correct: where it is, in the editors' own words — the application, then each object by its label and the field by its form label —, then what is wrong, and **Open** to go to the object.
+A save the server refuses writes nothing. The editor shows, above what is being edited, one line per thing to correct: where it is, in the editors' own words — the application, then each object by its label and the field by its form label, in the user's language —, then what is wrong, and **Open** to go to the object.
 
 <svg viewBox="0 0 1200 326" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>

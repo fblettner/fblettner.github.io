@@ -169,7 +169,7 @@ How the explorer works — fields, shelves, views, drill, calculated fields — 
 
 ## Where to find it \{#menu\}
 
-**Data Explorer**, in the Nomasx-1 menu right after the three dashboards, opens the explorer on the *nomasx1 · Security* model. The model picker, top right, lists every model the user may open, grouped by application: the three Nomasx-1 ones are *nomasx1 · Security*, *nomasx1 · Segregation of duties* and *nomasx1 · Licence compliance*. It switches from one model to another at any time; the analyses and dashboards follow the model.
+**Data Explorer**, in the Nomasx-1 menu right after the three dashboards, opens the explorer on the *nomasx1 · Security* model. The model picker, top right, lists every model the user may open, grouped by application: the three Nomasx-1 ones are *nomasx1 · Security*, *nomasx1 · Segregation of duties* and *nomasx1 · Licence compliance*. It switches from one model to another at any time; the analyses and dashboards follow the model. The models, their entities and the shipped analyses and dashboards are named in the user's language — in French, *Sécurité*, *Séparation des tâches* and *Conformité des licences*.
 
 **Analyses** and **Dashboards** give the number of analyses and dashboards of the model; the **Saved analyses…** list opens one of them, each shown with its name and its label. **Definition** shows the shelves — view, period, rows, measures, filters — and the field pane on the left lists the fields of the model, entity by entity.
 
@@ -213,7 +213,7 @@ The transactions and the object → system code → licence component chain come
 
 ## Shipped analyses \{#bundled\}
 
-The analyses and dashboards above are **shared**: every user who may open the model sees them. They are updated with new versions of Nomasx-1, until someone saves changes to one — the local version is then kept. To adapt one without touching it, open it and use **Save as**.
+The analyses and dashboards above are **shared**: every user who may open the model sees them. They are named in the user's language and updated with new versions of Nomasx-1, until someone saves changes to one — the local version is then kept, under the name it was saved with. To adapt one without touching it, open it and use **Save as**.
 
 ---
 

@@ -113,12 +113,12 @@ keywords: [Liberty Framework, colonnes, élément du dictionnaire, nature du cha
   <text x="762.0" y="201.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Edit</text>
   <rect x="785" y="188" width="58" height="20" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
   <text x="814.0" y="201.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Defaults</text>
-  <text x="530" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">KIND OF FIELD</text>
+  <text x="530" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE DE CHAMP</text>
   <rect x="530" y="232" width="536" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
   <text x="540" y="247" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">LOOKUP</text>
   <text x="587.312" y="247" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">A list read from a table</text>
   <text x="1054" y="247" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
-  <text x="530" y="268" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">What the field is: free text, a list, a yes / no box… Blank uses the dictionary's.</text>
+  <text x="530" y="268" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Ce qu’est le champ : texte libre, liste, case oui / non… Vide, celui du dictionnaire.</text>
   <text x="887.288" y="268" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">plus</text>
   <text x="530" y="290" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIST FROM A TABLE</text>
   <rect x="530" y="296" width="536" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
@@ -126,15 +126,15 @@ keywords: [Liberty Framework, colonnes, élément du dictionnaire, nature du cha
   <text x="1054" y="311" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
   <rect x="530" y="324" width="197" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="628.5" y="337.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">☰ Nouvelle liste depuis une table…</text>
-  <text x="530" y="356" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">What the kind of field uses: the list, the numbering rule, the value that means yes.</text>
+  <text x="530" y="356" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Ce qu’utilise le type de champ : la liste, la règle de numérotation, la valeur qui vaut oui.</text>
   <text x="895.856" y="356" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">plus</text>
-  <text x="530" y="378" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ANOTHER KIND WHEN</text>
+  <text x="530" y="378" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AUTRE TYPE SI</text>
   <rect x="530" y="384" width="50" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="555.0" y="396.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ ajouter</text>
-  <text x="530" y="420" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE ONLY</text>
+  <text x="530" y="420" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE SEUL</text>
   <rect x="530" y="431" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
   <text x="547" y="440" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">désactivé</text>
-  <text x="530" y="464" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALUES GIVEN TO THE LIST</text>
+  <text x="530" y="464" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALEURS PASSÉES À LA LISTE</text>
   <rect x="530" y="470" width="50" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="555.0" y="482.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ ajouter</text>
   <line x1="240" y1="548" x2="1080" y2="548" stroke="#1f2937" strokeWidth="1"/>
@@ -159,7 +159,7 @@ keywords: [Liberty Framework, colonnes, élément du dictionnaire, nature du cha
   <text x="1135" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Rules porte la nature du champ</text>
   <line x1="1125" y1="137.0" x2="717.5" y2="188" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svcol-arrow)"/>
   <rect x="1125" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1135" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Kind of field</text>
+  <text x="1135" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Type de champ</text>
   <text x="1135" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un choix en mots simples</text>
   <line x1="1125" y1="227.0" x2="1050" y2="243" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svcol-arrow)"/>
   <rect x="1125" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -180,12 +180,12 @@ La liste affiche une ligne par colonne avec ses repères — clé, filtre, natur
 
 | Onglet | Contenu |
 |---|---|
-| **General** | **Column**, **Dictionary item**, **Key**, **Sensitive data**, **Related table** (la table liée un à un dans laquelle la colonne s'écrit). |
-| **Display** | **Label**, **Hidden**, **Format**, **Alignment**, **Width**, **Wrap long text**, **Parameters of the service in**, **On a phone**, **Width in the form**, **Link that runs**. |
-| **Filter** | **Filter**, **Period shown at first**, **Narrowed by**, **Shown only when**. |
-| **Rules** | **Kind of field**, le champ propre à cette nature, **Another kind when** — et, pour une liste lue dans une table, **Code only**, **Values given to the list**, **Fills other fields**. |
-| **Edit** | **Required**, **Required only when**, **Read only**, **Read only when**, **Read only when adding**, **Read only when changing**, **Align when saving**, **Align as the item in**. |
-| **Defaults** | **Default value**, **Forced value when**, **Saved only when**. |
+| **General** | **Colonne**, **Élément du dictionnaire**, **Clé**, **Donnée sensible**, **Table liée** (la table liée un à un dans laquelle la colonne s'écrit). |
+| **Display** | **Libellé**, **Masquée**, **Format**, **Alignement**, **Largeur**, **Retour à la ligne**, **Paramètres du service dans**, **Sur un téléphone**, **Largeur dans le formulaire**, **Lien qui exécute**. |
+| **Filter** | **Filtre**, **Période affichée au départ**, **Restreint par**, **Affichée seulement si**. |
+| **Rules** | **Type de champ**, le champ propre à cette nature, **Autre type si** — et, pour une liste lue dans une table, **Code seul**, **Valeurs passées à la liste**, **Remplit d’autres champs**. |
+| **Edit** | **Obligatoire**, **Obligatoire seulement si**, **Lecture seule**, **Lecture seule si**, **Lecture seule à l’ajout**, **Lecture seule à la modification**, **Cadrer à l’enregistrement**, **Cadrer comme l’élément de**. |
+| **Defaults** | **Valeur par défaut**, **Valeur imposée si**, **Enregistrée seulement si**. |
 
 Un réglage en liste (une condition, un filtre en cascade) s'ouvre dans le même panneau ; le fil d'Ariane en haut ramène à la colonne.
 
@@ -199,9 +199,9 @@ Chaque colonne porte les mêmes réglages. Ils sont décrits ci-dessous par fina
 
 | Champ | Notes |
 |---|---|
-| **Column** | La colonne du résultat à laquelle s'appliquent ces réglages. Correspondance insensible à la casse avec les colonnes de la requête de lecture. Mise en MAJUSCULES à l'enregistrement. |
-| **Dictionary item** | L'entrée du dictionnaire qui donne à la colonne son libellé, son format et sa liste. *(par défaut)* prend le nom de la colonne comme clé. |
-| **Sensitive data** | Indique si la colonne porte une donnée sensible, pour l'assistant IA : elle est écartée de ce que l'assistant reçoit quand l'installation masque les données sensibles. Trois choix : *(par défaut)* suit l'entrée du dictionnaire de la colonne, *oui* marque la colonne, *non* l'exempte même si son entrée est marquée. Voir [Données sensibles](../../ai-data-sent.md#sensitive). |
+| **Colonne** | La colonne du résultat à laquelle s'appliquent ces réglages. Correspondance insensible à la casse avec les colonnes de la requête de lecture. Mise en MAJUSCULES à l'enregistrement. |
+| **Élément du dictionnaire** | L'entrée du dictionnaire qui donne à la colonne son libellé, son format et sa liste. *(par défaut)* prend le nom de la colonne comme clé. |
+| **Donnée sensible** | Indique si la colonne porte une donnée sensible, pour l'assistant IA : elle est écartée de ce que l'assistant reçoit quand l'installation masque les données sensibles. Trois choix : *(par défaut)* suit l'entrée du dictionnaire de la colonne, *oui* marque la colonne, *non* l'exempte même si son entrée est marquée. Voir [Données sensibles](../../ai-data-sent.md#sensitive). |
 
 Le dictionnaire est le vocabulaire partagé de Liberty — une entrée définit une fois le libellé, le format, la nature et la liste d'un champ ; chaque écran qui a une colonne de ce nom en hérite. Voir [Concepts → Dictionnaire](../../dictionary.md).
 
@@ -209,27 +209,27 @@ Le dictionnaire est le vocabulaire partagé de Liberty — une entrée définit 
 
 | Champ | Notes |
 |---|---|
-| **Label** | Le titre de l'en-tête de grille et le libellé du champ dans la fiche. À défaut, le libellé du dictionnaire, puis le nom de la colonne. |
-| **Hidden** | La colonne est masquée à l'ouverture. L'opérateur peut l'afficher depuis le menu *Colonnes* de la grille. |
-| **Wrap long text** | Un texte long passe à la ligne dans la grille au lieu d'être tronqué. |
-| **Width** | Largeur fixe de la colonne en pixels. Vide : ajustée au contenu. |
-| **Alignment** | À gauche, à droite ou centré. Vide : selon le type de valeur (nombres à droite, texte à gauche). |
+| **Libellé** | Le titre de l'en-tête de grille et le libellé du champ dans la fiche. À défaut, le libellé du dictionnaire, puis le nom de la colonne. |
+| **Masquée** | La colonne est masquée à l'ouverture. L'opérateur peut l'afficher depuis le menu *Colonnes* de la grille. |
+| **Retour à la ligne** | Un texte long passe à la ligne dans la grille au lieu d'être tronqué. |
+| **Largeur** | Largeur fixe de la colonne en pixels. Vide : ajustée au contenu. |
+| **Alignement** | À gauche, à droite ou centré. Vide : selon le type de valeur (nombres à droite, texte à gauche). |
 | **Format** | La façon d'afficher la valeur — date, nombre, oui / non, devise… Remplace le format du dictionnaire. Vaut pour la cellule de grille comme pour le champ de la fiche. |
-| **Long Text**, **Name = value list** | Deux formats à connaître. *Long Text* se saisit dans une zone multiligne, dans la fiche comme dans le mode édition de la grille, et conserve ses retours à la ligne. *Name = value list* présente un texte de lignes `nom = valeur` sous forme de champs dans la fiche (ajout, retrait, **En texte** / **En champs**) ; avec **Parameters of the service in** — la colonne de l'écran qui désigne un point d'accès —, il devient le formulaire de ce point d'accès, un champ libellé par paramètre. |
+| **Long Text**, **Name = value list** | Deux formats à connaître. *Long Text* se saisit dans une zone multiligne, dans la fiche comme dans le mode édition de la grille, et conserve ses retours à la ligne. *Name = value list* présente un texte de lignes `nom = valeur` sous forme de champs dans la fiche (ajout, retrait, **En texte** / **En champs**) ; avec **Paramètres du service dans** — la colonne de l'écran qui désigne un point d'accès —, il devient le formulaire de ce point d'accès, un champ libellé par paramètre. |
 | **XML text**, **Code or log text** | Les formats `xml` et `code`, pour un texte long qui se lit comme du code — un document UBL, un journal. La fiche l'affiche dans l'éditeur de code, avec les numéros de ligne et, pour le XML, sa coloration ; en lecture seule, un XML est mis en forme à raison d'un élément par ligne. **Copier** et **Télécharger** se trouvent au-dessus — le fichier porte la clé de l'enregistrement et le nom de la colonne (`8001_RM_00001_ubl.xml`) ; c'est le texte stocké, et non sa mise en forme, qui est copié, téléchargé et enregistré. Le champ reste modifiable quand l'écran l'enregistre. |
-| **Help** | Une ligne courte affichée sous le champ dans la fiche : ce qu'il faut saisir, ce que la valeur change. Elle tient sur une ligne, tronquée : le texte entier apparaît au survol et se déplie d'un clic. Vide : l'aide de l'élément du dictionnaire. **Help translations** la donne dans les autres langues. |
-| **Said under it** | Une autre colonne de la ligne, affichée sous la valeur dans la grille, en plus petit et en gris — un libellé et son aide, un nom et son code. |
-| **Colour from** | Une colonne de la ligne qui donne sa couleur à la valeur (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) : la valeur s'affiche en étiquette de cette couleur — un état déjà évalué par la requête. Vide : texte simple, ou les couleurs de la liste de la colonne. |
-| **Several values as tags** | La valeur en contient plusieurs, séparées par des virgules (`global, crm`) : chacune s'affiche en étiquette. |
-| **On a phone** | La place de la colonne sur une carte, quand la grille devient une liste de cartes : `title` la met dans le titre de la carte, `show` lui donne toujours une ligne, `hide` ne l'affiche jamais. Vide : la grille décide. Voir [Téléphone et tablette](../../mobile.md#card-setting). |
+| **Aide** | Une ligne courte affichée sous le champ dans la fiche : ce qu'il faut saisir, ce que la valeur change. Elle tient sur une ligne, tronquée : le texte entier apparaît au survol et se déplie d'un clic. Vide : l'aide de l'élément du dictionnaire. le bloc **Dans les autres langues**, sous les champs de l'onglet, la donne dans les autres langues. |
+| **Affiché dessous** | Une autre colonne de la ligne, affichée sous la valeur dans la grille, en plus petit et en gris — un libellé et son aide, un nom et son code. |
+| **Couleur depuis** | Une colonne de la ligne qui donne sa couleur à la valeur (`neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`) : la valeur s'affiche en étiquette de cette couleur — un état déjà évalué par la requête. Vide : texte simple, ou les couleurs de la liste de la colonne. |
+| **Plusieurs valeurs en étiquettes** | La valeur en contient plusieurs, séparées par des virgules (`global, crm`) : chacune s'affiche en étiquette. |
+| **Sur un téléphone** | La place de la colonne sur une carte, quand la grille devient une liste de cartes : `title` la met dans le titre de la carte, `show` lui donne toujours une ligne, `hide` ne l'affiche jamais. Vide : la grille décide. Voir [Téléphone et tablette](../../mobile.md#card-setting). |
 
 ### Nature du champ \{#kind\}
 
-**Kind of field** (onglet Rules) dit ce qu'est le champ, en mots simples, avec son code à côté. *(par défaut)* reprend celle du dictionnaire — la ligne sous le champ l'indique (*What the dictionary says for this item: ENUM (PERIOD_STATUS)*).
+**Type de champ** (onglet Rules) dit ce qu'est le champ, en mots simples, avec son code à côté. *(par défaut)* reprend celle du dictionnaire — la ligne sous le champ l'indique (*What the dictionary says for this item: ENUM (PERIOD_STATUS)*).
 
 | Nature du champ | Code | Dans la fiche | Le champ qu'elle demande |
 |---|---|---|---|
-| *A yes / no box* | `BOOLEAN` | Une case à cocher. | **Value that means yes** (`Y`, `1`, `true`…), et **Value for no**. |
+| *A yes / no box* | `BOOLEAN` | Une case à cocher, avec **Oui** ou **Non** à côté dans la fiche. | **Value that means yes** (`Y`, `1`, `true`…), et **Valeur pour non**. |
 | *A fixed list of values* | `ENUM` | Une liste déroulante des valeurs de la liste. | **List of values** — une énumération du dictionnaire. |
 | *A list read from a table* | `LOOKUP` | Une liste des lignes de la table, avec recherche. | **List from a table** — un lookup du dictionnaire, ou un nouveau créé d'ici : voir [plus bas](#list-from-table). |
 | *A number given automatically* | `SEQUENCE` | Renseigné par le serveur à l'insertion. | **Numbering rule** — une séquence du dictionnaire. |
@@ -237,7 +237,7 @@ Le dictionnaire est le vocabulaire partagé de Liberty — une entrée définit 
 | *Today's date* | `SYSDATE` | Renseigné avec la date du jour. | — |
 | *A password (hidden, stored encrypted)* | `PASSWORD` | Chiffré à l'écriture. | — |
 | *A database of this installation* | `POOL` | Une liste déroulante des pools. | **Only the databases of** — vide, tous les pools sont proposés. |
-| *Free text; left empty, it takes its default value* | `DEFAULT` | Saisie libre. | — (la **Default value** de l'onglet Defaults). |
+| *Free text; left empty, it takes its default value* | `DEFAULT` | Saisie libre. | — (la **Valeur par défaut** de l'onglet Defaults). |
 | *Free text, whatever the dictionary says* | `DISABLED` | Saisie libre : annule, pour cet écran, la nature donnée par le dictionnaire. | — |
 
 Seul le champ utile à la nature choisie s'affiche, sous le nom de ce qu'il représente pour elle. L'effet de chaque nature sur les écritures est décrit dans [Dictionnaire → Natures de champ](../../dictionary.md#rules).
@@ -246,14 +246,14 @@ Une liste — fixe ou lue dans une table — ajoute ces réglages :
 
 | Champ | Notes |
 |---|---|
-| **Code only** | Affiche le code seul dans la grille, sans sa description. |
-| **Shown as** | La liste en **une seule** colonne de grille au lieu de deux (la colonne du code et celle du libellé), comme l'explorateur de données présente un champ codé : *both* — le code et son libellé ensemble (`RI · Facture`) —, *label* ou *code*. Vide : les deux colonnes. Le filtrage, le tri et l'export portent sur le texte affiché ; la saisie choisit toujours un code. |
-| **Values given to the list** | Des valeurs de l'enregistrement qui restreignent la requête de la liste — par exemple l'application de la ligne, pour ne proposer que les rôles de cette application. Une valeur peut venir d'une colonne absente de la fiche (la clé masquée de l'enregistrement) : elle est lue dans l'enregistrement, les valeurs saisies dans la fiche prenant le dessus. Voir [Liaison des paramètres](../queries/parameter-binding.md). |
-| **Fills other fields** | Au choix d'une ligne, recopie des colonnes de cette ligne dans d'autres champs de l'enregistrement. |
+| **Code seul** | Affiche le code seul dans la grille, sans sa description. |
+| **Affiché comme** | La liste en **une seule** colonne de grille au lieu de deux (la colonne du code et celle du libellé), comme l'explorateur de données présente un champ codé : *both* — le code et son libellé ensemble (`RI · Facture`) —, *label* ou *code*. Vide : les deux colonnes. Le filtrage, le tri et l'export portent sur le texte affiché ; la saisie choisit toujours un code. |
+| **Valeurs passées à la liste** | Des valeurs de l'enregistrement qui restreignent la requête de la liste — par exemple l'application de la ligne, pour ne proposer que les rôles de cette application. Une valeur peut venir d'une colonne absente de la fiche (la clé masquée de l'enregistrement) : elle est lue dans l'enregistrement, les valeurs saisies dans la fiche prenant le dessus. Voir [Liaison des paramètres](../queries/parameter-binding.md). |
+| **Remplit d’autres champs** | Au choix d'une ligne, recopie des colonnes de cette ligne dans d'autres champs de l'enregistrement. |
 
-Une valeur de la liste peut porter une couleur, définie dans le dictionnaire (**Colour** sur une valeur d'énumération, **Colour column** sur une liste lue dans une table) : la colonne de libellé de la grille et la fiche en lecture seule l'affichent alors en étiquette de couleur — voir [Dictionnaire → Énumérations](../../dictionary.md#enums).
+Une valeur de la liste peut porter une couleur, définie dans le dictionnaire (**Couleur** sur une valeur d'énumération, **Colonne de la couleur** sur une liste lue dans une table) : la colonne de libellé de la grille et la fiche en lecture seule l'affichent alors en étiquette de couleur — voir [Dictionnaire → Énumérations](../../dictionary.md#enums).
 
-**Another kind when** donne au champ une autre nature — une autre liste, une autre énumération, une case oui / non — tant qu'une autre colonne a une valeur donnée. Voir [Conditions de formulaire](../../form-conditions.md).
+**Autre type si** donne au champ une autre nature — une autre liste, une autre énumération, une case oui / non — tant qu'une autre colonne a une valeur donnée. Voir [Conditions de formulaire](../../form-conditions.md).
 
 ### Une liste lue dans une table, d'un seul geste \{#list-from-table\}
 
@@ -276,53 +276,53 @@ Une colonne de liste peut contenir plusieurs codes dans une même valeur (`error
 
 | Champ | Notes |
 |---|---|
-| **Several codes** | La grille affiche une étiquette par code, avec son libellé et sa couleur ; la fiche propose une liste où en cocher plusieurs. La valeur est réécrite avec les codes dans l'ordre où ils ont été cochés. |
-| **Separator** | Le séparateur des codes dans la valeur — une virgule par défaut. |
-| **As cards to tick** | Dans la fiche, les choix en cartes plutôt qu'en liste : une carte par choix avec sa case, « n sur m cochés » et **Tous** / **Aucun** par groupe — à la manière d'un éditeur d'accès qui attribue des pages. |
-| **Cards grouped by** | Une colonne des lignes de la liste dont les valeurs donnent le titre des groupes de cartes (le menu d'une page, la vue d'une action). |
-| **Card hint** | Une colonne des lignes de la liste affichée sous le libellé de chaque carte — ce qu'apporte le choix. |
+| **Plusieurs codes** | La grille affiche une étiquette par code, avec son libellé et sa couleur ; la fiche propose une liste où en cocher plusieurs. La valeur est réécrite avec les codes dans l'ordre où ils ont été cochés. |
+| **Séparateur** | Le séparateur des codes dans la valeur — une virgule par défaut. |
+| **En cartes à cocher** | Dans la fiche, les choix en cartes plutôt qu'en liste : une carte par choix avec sa case, « n sur m cochés » et **Tous** / **Aucun** par groupe — à la manière d'un éditeur d'accès qui attribue des pages. |
+| **Cartes groupées par** | Une colonne des lignes de la liste dont les valeurs donnent le titre des groupes de cartes (le menu d'une page, la vue d'une action). |
+| **Aide de la carte** | Une colonne des lignes de la liste affichée sous le libellé de chaque carte — ce qu'apporte le choix. |
 
-**Separator** et **As cards to tick** apparaissent une fois **Several codes** coché ; **Cards grouped by** et **Card hint** une fois **As cards to tick** coché.
+**Séparateur** et **En cartes à cocher** apparaissent une fois **Plusieurs codes** coché ; **Cartes groupées par** et **Aide de la carte** une fois **En cartes à cocher** coché.
 
 ### Des noms à insérer dans un texte \{#insert-names\}
 
-**Names to insert** (onglet Rules) sert à un texte rédigé maintenant et complété plus tard — un message qui contient `{doc}` et `{status}`. Le réglage désigne une liste du dictionnaire : un sélecteur *Insérer un nom…* s'affiche sous le champ, et le nom choisi est inséré entre accolades à la position du curseur.
+**Noms à insérer** (onglet Rules) sert à un texte rédigé maintenant et complété plus tard — un message qui contient `{doc}` et `{status}`. Le réglage désigne une liste du dictionnaire : un sélecteur *Insérer un nom…* s'affiche sous le champ, et le nom choisi est inséré entre accolades à la position du curseur.
 
 ### Saisie
 
 | Champ | Notes |
 |---|---|
-| **Required** | Le champ porte un astérisque et **Enregistrer** reste bloqué tant qu'il est vide. |
-| **Read only** | L'opérateur voit la valeur sans pouvoir la modifier. |
-| **Read only when adding** / **Read only when changing** | Lecture seule uniquement à l'ajout d'un enregistrement, ou uniquement une fois celui-ci créé — le second pour les clés qui ne doivent plus changer. |
-| **Required only when** / **Read only when** | Obligatoire ou en lecture seule uniquement tant que des conditions sur d'autres champs sont remplies. Un champ obligatoire ne bloque l'enregistrement que s'il est visible. |
-| **Align when saving** | Le cadrage de la valeur écrite, pour les codes stockés cadrés à droite. Vide : comme le dit le dictionnaire. |
-| **Align as the item in** | La colonne qui désigne l'élément du dictionnaire dont cette valeur suit le cadrage et la largeur. |
+| **Obligatoire** | Le champ porte un astérisque et **Enregistrer** reste bloqué tant qu'il est vide. |
+| **Lecture seule** | L'opérateur voit la valeur sans pouvoir la modifier. |
+| **Lecture seule à l’ajout** / **Lecture seule à la modification** | Lecture seule uniquement à l'ajout d'un enregistrement, ou uniquement une fois celui-ci créé — le second pour les clés qui ne doivent plus changer. |
+| **Obligatoire seulement si** / **Lecture seule si** | Obligatoire ou en lecture seule uniquement tant que des conditions sur d'autres champs sont remplies. Un champ obligatoire ne bloque l'enregistrement que s'il est visible. |
+| **Cadrer à l’enregistrement** | Le cadrage de la valeur écrite, pour les codes stockés cadrés à droite. Vide : comme le dit le dictionnaire. |
+| **Cadrer comme l’élément de** | La colonne qui désigne l'élément du dictionnaire dont cette valeur suit le cadrage et la largeur. |
 
 ### Valeurs par défaut
 
 | Champ | Notes |
 |---|---|
-| **Default value** | La valeur de départ d'un nouvel enregistrement. |
-| **Forced value when** | Une valeur imposée (et verrouillée, sauf si **Locked** est décoché) tant qu'une autre colonne a une valeur donnée. |
-| **Saved only when** | La colonne n'est enregistrée que tant que la condition est remplie ; sinon elle est enregistrée vide. |
+| **Valeur par défaut** | La valeur de départ d'un nouvel enregistrement. |
+| **Valeur imposée si** | Une valeur imposée (et verrouillée, sauf si **Verrouillée** est décoché) tant qu'une autre colonne a une valeur donnée. |
+| **Enregistrée seulement si** | La colonne n'est enregistrée que tant que la condition est remplie ; sinon elle est enregistrée vide. |
 
 ### Clé
 
 | Champ | Notes |
 |---|---|
-| **Key** | Cette colonne identifie l'enregistrement, seule ou avec les autres colonnes clés. Elle pilote :<br/>– la correspondance mise à jour-ou-insertion de l'import Excel ;<br/>– en ajout, une colonne clé présente une saisie libre au lieu de sa liste (une nouvelle clé se saisit, elle ne se choisit pas) ;<br/>– la liaison `:NAME_ORIGINAL` de la requête `_put` (la convention de l'Assistant CRUD). |
+| **Clé** | Cette colonne identifie l'enregistrement, seule ou avec les autres colonnes clés. Elle pilote :<br/>– la correspondance mise à jour-ou-insertion de l'import Excel ;<br/>– en ajout, une colonne clé présente une saisie libre au lieu de sa liste (une nouvelle clé se saisit, elle ne se choisit pas) ;<br/>– la liaison `:NAME_ORIGINAL` de la requête `_put` (la convention de l'Assistant CRUD). |
 
-Une clé n'est pas verrouillée d'office à la modification : cocher **Read only when changing** (onglet Edit) sur les colonnes clés qui ne doivent plus changer une fois l'enregistrement créé. Marquer chaque colonne qui identifie un enregistrement de façon unique. Les clés multi-colonnes sont prises en charge — cocher **Key** sur chacune. Quand **Key columns** de l'écran est vide (le cas habituel), ce sont les colonnes marquées **Key** qui servent.
+Une clé n'est pas verrouillée d'office à la modification : cocher **Lecture seule à la modification** (onglet Edit) sur les colonnes clés qui ne doivent plus changer une fois l'enregistrement créé. Marquer chaque colonne qui identifie un enregistrement de façon unique. Les clés multi-colonnes sont prises en charge — cocher **Clé** sur chacune. Quand **Colonnes clés** de l'écran est vide (le cas habituel), ce sont les colonnes marquées **Clé** qui servent.
 
 ### Filtrage
 
 | Champ | Notes |
 |---|---|
-| **Filter** | Si le lecteur filtre sur cette colonne, et où — trois choix côte à côte : *No filter* ; *In the filters*, un champ du panneau **Filtres avancés**, ouvert à la demande ; *At the top*, sur la ligne au-dessus de la liste, toujours visible — pour les quelques choix que le lecteur fait en premier (voir [Les choix en haut](#choices-at-the-top)). Chaque champ a son [opérateur](#operators). Une colonne de date (format `date`, `datetime`, `timestamp`, ou type date dans la base) se filtre par une [période](#period) ; placée en haut, elle rejoint la [période en haut](#period-at-the-top) de l'écran. |
-| **Period shown at first** | Sur une colonne de date avec **Filter**, la période proposée à l'ouverture de l'écran : aujourd'hui, hier, 7 ou 30 derniers jours, ce mois-ci ou le mois dernier, ce trimestre, cette année ou l'année dernière, 12 derniers mois. Vide ou *all* : aucune période, toutes les lignes. Le premier chargement automatique de l'écran l'applique déjà. |
-| **Narrowed by** | Filtre en cascade — restreint les choix de cette colonne selon la valeur d'un autre filtre : **Filter** (l'autre filtre) et **Matched on** (la colonne de cette liste comparée à la valeur de ce filtre). |
-| **Shown only when** | Dans la grille, masque la colonne quand un filtre prend une valeur hors de la condition ; dans la fiche, n'affiche le champ que tant que les valeurs du formulaire remplissent la condition. |
+| **Filtre** | Si le lecteur filtre sur cette colonne, et où — trois choix côte à côte : *No filter* ; *In the filters*, un champ du panneau **Filtres avancés**, ouvert à la demande ; *At the top*, sur la ligne au-dessus de la liste, toujours visible — pour les quelques choix que le lecteur fait en premier (voir [Les choix en haut](#choices-at-the-top)). Chaque champ a son [opérateur](#operators). Une colonne de date (format `date`, `datetime`, `timestamp`, ou type date dans la base) se filtre par une [période](#period) ; placée en haut, elle rejoint la [période en haut](#period-at-the-top) de l'écran. |
+| **Période affichée au départ** | Sur une colonne de date avec **Filtre**, la période proposée à l'ouverture de l'écran : aujourd'hui, hier, 7 ou 30 derniers jours, ce mois-ci ou le mois dernier, ce trimestre, cette année ou l'année dernière, 12 derniers mois. Vide ou *all* : aucune période, toutes les lignes. Le premier chargement automatique de l'écran l'applique déjà. |
+| **Restreint par** | Filtre en cascade — restreint les choix de cette colonne selon la valeur d'un autre filtre : **Filtre** (l'autre filtre) et **Comparé à** (la colonne de cette liste comparée à la valeur de ce filtre). |
+| **Affichée seulement si** | Dans la grille, masque la colonne quand un filtre prend une valeur hors de la condition ; dans la fiche, n'affiche le champ que tant que les valeurs du formulaire remplissent la condition. |
 
 Les conditions sont détaillées dans [Conditions de formulaire](../../form-conditions.md), avec des exemples dans [Champs conditionnels](./conditional-fields.md).
 
@@ -332,14 +332,14 @@ Pour une colonne `STATUS` sur un écran clients, les réglages sont habituelleme
 
 | Champ | Valeur |
 |---|---|
-| **Column** | `STATUS` |
-| **Dictionary item** | *(par défaut)* — prend `STATUS` comme clé |
-| **Label**, **Format** | vides — hérités du dictionnaire |
-| **Kind of field** | *A fixed list of values* |
+| **Colonne** | `STATUS` |
+| **Élément du dictionnaire** | *(par défaut)* — prend `STATUS` comme clé |
+| **Libellé**, **Format** | vides — hérités du dictionnaire |
+| **Type de champ** | *A fixed list of values* |
 | **List of values** | `STATUS_CODES` (une énumération du dictionnaire) |
-| **Default value** | `OPEN` |
-| **Required** | ✓ |
-| **Filter** | *In the filters* |
+| **Valeur par défaut** | `OPEN` |
+| **Obligatoire** | ✓ |
+| **Filtre** | *In the filters* |
 
 La fiche présente alors une liste déroulante (alimentée par l'énumération `STATUS_CODES`), les nouveaux enregistrements partent de `OPEN`, une valeur est exigée et la grille gagne un filtre.
 
@@ -351,11 +351,11 @@ Le comportement par défaut — quand la plupart des champs sont vides — est d
 
 | Réglage de la colonne | Vide → repris de |
 |---|---|
-| **Label** | le libellé de l'entrée, puis le nom de la colonne |
+| **Libellé** | le libellé de l'entrée, puis le nom de la colonne |
 | **Format** | le format de l'entrée, puis le type de la valeur |
-| **Kind of field** et sa liste | la nature et la liste de l'entrée |
+| **Type de champ** et sa liste | la nature et la liste de l'entrée |
 
-Une colonne nommée `USR_ID` sur un écran lit donc automatiquement son libellé, son format, sa nature et sa liste dans l'entrée de dictionnaire `USR_ID` (ou celle choisie dans **Dictionary item**). L'écran ne surcharge que quand **cet** écran a besoin d'un comportement différent du reste.
+Une colonne nommée `USR_ID` sur un écran lit donc automatiquement son libellé, son format, sa nature et sa liste dans l'entrée de dictionnaire `USR_ID` (ou celle choisie dans **Élément du dictionnaire**). L'écran ne surcharge que quand **cet** écran a besoin d'un comportement différent du reste.
 
 La liste des colonnes est donc majoritairement **vide** pour les installations bien dictionnarisées — des entrées n'apparaissent que quand il y a quelque chose à surcharger.
 
@@ -363,7 +363,7 @@ La liste des colonnes est donc majoritairement **vide** pour les installations b
 
 ## Filtrage et filtres en cascade
 
-Une colonne dont le **Filter** vaut *In the filters* reçoit un champ dans le panneau **Filtres avancés** de la grille ; *At the top* la place sur la ligne au-dessus de la liste (voir [Au-dessus de la liste](#above-the-list)). L'utilisateur choisit une valeur et un opérateur, transmis ensemble à l'exécution : le serveur les applique aux lignes de la requête de lecture, qui n'a besoin d'aucun paramètre pour eux.
+Une colonne dont le **Filtre** vaut *In the filters* reçoit un champ dans le panneau **Filtres avancés** de la grille ; *At the top* la place sur la ligne au-dessus de la liste (voir [Au-dessus de la liste](#above-the-list)). L'utilisateur choisit une valeur et un opérateur, transmis ensemble à l'exécution : le serveur les applique aux lignes de la requête de lecture, qui n'a besoin d'aucun paramètre pour eux.
 
 ### Opérateurs \{#operators\}
 
@@ -376,7 +376,7 @@ Chaque champ de filtre commence par son opérateur — un petit bouton devant la
 
 *Est vide* et *n'est pas vide* se passent de valeur : ils testent seulement la présence d'une valeur dans la colonne. Un texte fait d'espaces compte comme vide, une date JD Edwards à 0 aussi. *Différent de* et *exclure* conservent les lignes sans aucune valeur.
 
-Sur un écran qui lit un point d'accès, un *égal à* accepte plusieurs valeurs séparées par des virgules (`a,b`) : une ligne est retenue si elle porte l'une d'elles — c'est ce qu'envoie un [groupe compté](#counted-groups). Sur une colonne à plusieurs valeurs (**Several values as tags**, **Several codes**), chacune de ses valeurs est comparée.
+Sur un écran qui lit un point d'accès, un *égal à* accepte plusieurs valeurs séparées par des virgules (`a,b`) : une ligne est retenue si elle porte l'une d'elles — c'est ce qu'envoie un [groupe compté](#counted-groups). Sur une colonne à plusieurs valeurs (**Plusieurs valeurs en étiquettes**, **Plusieurs codes**), chacune de ses valeurs est comparée.
 
 ### Une période sur une colonne de date \{#period\}
 
@@ -390,11 +390,11 @@ Les **filtres en cascade** restreignent les options d'un filtre selon un autre. 
 
 | Champ | Valeur sur `ROLE_ID` |
 |---|---|
-| **Kind of field** | *A list read from a table* |
+| **Type de champ** | *A list read from a table* |
 | **List from a table** | `get_roles` |
-| **Filter** | *In the filters* |
-| **Narrowed by → Filter** | `APPS_ID` (le filtre parent) |
-| **Narrowed by → Matched on** | `APP_ID` (la colonne de la requête de la liste comparée à la valeur du filtre parent) |
+| **Filtre** | *In the filters* |
+| **Restreint par → Filtre** | `APPS_ID` (le filtre parent) |
+| **Restreint par → Comparé à** | `APP_ID` (la colonne de la requête de la liste comparée à la valeur du filtre parent) |
 
 Quand l'utilisateur choisit une application, la recherche de rôles se réexécute avec l'identifiant d'application lié — l'utilisateur ne voit que les rôles de cette application.
 
@@ -539,7 +539,7 @@ Un écran peut placer au-dessus de sa liste ce que le lecteur choisit en premier
   <text x="1130" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le code et son libellé, une colonne</text>
   <line x1="1120" y1="257.0" x2="562" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
   <rect x="1120" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Said under it</text>
+  <text x="1130" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Affiché dessous</text>
   <text x="1130" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une autre colonne, en plus petit</text>
   <line x1="1120" y1="317.0" x2="692" y2="258" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cabv-arrow)"/>
   <rect x="1120" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -550,13 +550,13 @@ Un écran peut placer au-dessus de sa liste ce que le lecteur choisit en premier
 
 ### La période en haut \{#period-at-the-top\}
 
-**Period at the top** désigne les colonnes de date auxquelles s'applique la période de l'écran. Un seul sélecteur de période — préréglages et calendrier — s'affiche alors au-dessus des filtres, au lieu d'une période par colonne dans le panneau ; avec plusieurs colonnes, il propose aussi la date sur laquelle porte la période (la date du document, celle de la dernière modification…), la première colonne citée étant retenue par défaut. Chaque colonne citée doit être une colonne de date dotée d'un filtre ; elle quitte le panneau de filtres, et la période d'ouverture est son propre **Period shown at first**. Une colonne de date dont le **Filter** vaut *At the top* rejoint ce même sélecteur.
+**Période en haut** désigne les colonnes de date auxquelles s'applique la période de l'écran. Un seul sélecteur de période — préréglages et calendrier — s'affiche alors au-dessus des filtres, au lieu d'une période par colonne dans le panneau ; avec plusieurs colonnes, il propose aussi la date sur laquelle porte la période (la date du document, celle de la dernière modification…), la première colonne citée étant retenue par défaut. Chaque colonne citée doit être une colonne de date dotée d'un filtre ; elle quitte le panneau de filtres, et la période d'ouverture est son propre **Période affichée au départ**. Une colonne de date dont le **Filtre** vaut *At the top* rejoint ce même sélecteur.
 
-Sur un écran qui se charge à l'ouverture (**Load on opening**), choisir une période ou la date sur laquelle elle porte relit aussitôt la liste, sans clic sur **Exécuter**.
+Sur un écran qui se charge à l'ouverture (**Charger à l’ouverture**), choisir une période ou la date sur laquelle elle porte relit aussitôt la liste, sans clic sur **Exécuter**.
 
 ### Les choix en haut \{#choices-at-the-top\}
 
-**Choices at the top** désigne ce qui prend place sur la ligne de la période, dans cet ordre : des paramètres de la requête de lecture ou du point d'accès (un sens, un choix oui / non) et des colonnes de filtre. Les colonnes dont le **Filter** vaut *At the top* viennent ensuite.
+**Choix en haut** désigne ce qui prend place sur la ligne de la période, dans cet ordre : des paramètres de la requête de lecture ou du point d'accès (un sens, un choix oui / non) et des colonnes de filtre. Les colonnes dont le **Filtre** vaut *At the top* viennent ensuite.
 
 | Élément affiché | Présentation |
 |---|---|
@@ -569,19 +569,19 @@ Sur un écran qui se charge à l'ouverture, un choix fait à cet endroit relit a
 
 ### Les groupes comptés \{#counted-groups\}
 
-**Counted groups** présente les valeurs d'une colonne de filtre réunies en quelques groupes, chacun sous forme de pastille avec son nombre — des statuts en *À corriger 26 · En traitement 46 · Terminées 96*. Un clic sur une pastille filtre la liste sur les valeurs du groupe ; sa flèche les déplie, chacune avec son nombre et une case à cocher, et **Tout afficher** annule le choix. Les valeurs cochées sont transmises ensemble à la colonne de filtre, séparées par des virgules.
+**Groupes comptés** présente les valeurs d'une colonne de filtre réunies en quelques groupes, chacun sous forme de pastille avec son nombre — des statuts en *À corriger 26 · En traitement 46 · Terminées 96*. Un clic sur une pastille filtre la liste sur les valeurs du groupe ; sa flèche les déplie, chacune avec son nombre et une case à cocher, et **Tout afficher** annule le choix. Les valeurs cochées sont transmises ensemble à la colonne de filtre, séparées par des virgules.
 
 | Champ | Notes |
 |---|---|
-| **Column filtered** | La colonne de filtre qui reçoit les valeurs cochées. Elle quitte le panneau de filtres. |
-| **Groups and counts** | Une requête de lecture — ou un point d'accès qui renvoie des lignes — qui donne une ligne par valeur, dans l'ordre des pastilles : `GROUP` (l'identifiant du groupe), `GROUP_LABEL`, `TONE` (la couleur de la pastille : `neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`), `VALUE`, `LABEL`, `COUNT`. |
-| **Application of the query** | L'application qui porte cette requête ; vide pour celle de l'écran. |
+| **Colonne filtrée** | La colonne de filtre qui reçoit les valeurs cochées. Elle quitte le panneau de filtres. |
+| **Groupes et décomptes** | Une requête de lecture — ou un point d'accès qui renvoie des lignes — qui donne une ligne par valeur, dans l'ordre des pastilles : `GROUP` (l'identifiant du groupe), `GROUP_LABEL`, `TONE` (la couleur de la pastille : `neutral`, `blue`, `green`, `red`, `orange`, `purple`, `yellow`), `VALUE`, `LABEL`, `COUNT`. |
+| **Application de la requête** | L'application qui porte cette requête ; vide pour celle de l'écran. |
 
 Les nombres sont lus avec la période, les choix et les filtres de l'écran, la colonne filtrée exceptée : chaque nombre indique combien de lignes une coche ferait apparaître. Sur un écran qui lit un point d'accès, une période que le point d'accès reçoit en paramètres est appliquée par son serveur.
 
 ### Une liste à côté des lignes \{#side\}
 
-**List beside the rows** affiche, à gauche de la liste, les valeurs d'une colonne de filtre réparties en groupes, chaque valeur sur une ligne avec son libellé, son nombre et une courte note (*74 · 3 écarts*) : un clic affiche les lignes qui portent cette valeur, **Tous** les affiche toutes — pour consulter une référence par thème. Ses champs sont ceux des groupes comptés ; sa requête renvoie les mêmes colonnes, sans `TONE`, plus `NOTE`, affichée à côté du nombre. Sur une colonne à plusieurs valeurs (**Several values as tags**), une ligne est comptée sous chacune d'elles.
+**Liste à côté des lignes** affiche, à gauche de la liste, les valeurs d'une colonne de filtre réparties en groupes, chaque valeur sur une ligne avec son libellé, son nombre et une courte note (*74 · 3 écarts*) : un clic affiche les lignes qui portent cette valeur, **Tous** les affiche toutes — pour consulter une référence par thème. Ses champs sont ceux des groupes comptés ; sa requête renvoie les mêmes colonnes, sans `TONE`, plus `NOTE`, affichée à côté du nombre. Sur une colonne à plusieurs valeurs (**Plusieurs valeurs en étiquettes**), une ligne est comptée sous chacune d'elles.
 
 ### Liens qui ouvrent l'écran \{#links\}
 
@@ -594,7 +594,7 @@ Un lien qui ouvre un écran (`/screen/<app>/<screen>?…`) peut lui transmettre 
 | `<COLONNE>_month=2026-04` | Le mois entier — ce que transmet la barre d'un graphique par mois. |
 | Un paramètre de la lecture | Ce paramètre, renseigné. |
 
-Sur un écran doté d'une période en haut, la période du lien remplace celle du lecteur, et un lien sans période affiche toutes les dates. Un lien qui transmet des valeurs exécute l'écran aussitôt, même s'il attend d'ordinaire **Exécuter** (sans **Load on opening**) ; ouvert sans valeurs, un tel écran attend toujours.
+Sur un écran doté d'une période en haut, la période du lien remplace celle du lecteur, et un lien sans période affiche toutes les dates. Un lien qui transmet des valeurs exécute l'écran aussitôt, même s'il attend d'ordinaire **Exécuter** (sans **Charger à l’ouverture**) ; ouvert sans valeurs, un tel écran attend toujours.
 
 ---
 
@@ -607,7 +607,7 @@ Pour réorganiser :
 | Objectif | Action |
 |---|---|
 | Monter / descendre une colonne. | Glisser sa ligne dans la liste (la poignée de glissement est sur le bord gauche de la ligne). |
-| Masquer une colonne entièrement. | Cocher **Hidden**. L'opérateur peut quand même la rendre visible depuis le menu *Colonnes* de la grille. |
+| Masquer une colonne entièrement. | Cocher **Masquée**. L'opérateur peut quand même la rendre visible depuis le menu *Colonnes* de la grille. |
 | Retirer une colonne de la grille et du dialogue. | La retirer de la liste (✕) ET s'assurer qu'elle n'est sur les champs d'aucun onglet du dialogue. (Ou modifier la requête de lecture pour ne pas la retourner.) |
 
 ---
@@ -616,13 +616,13 @@ Pour réorganiser :
 
 | Erreur | Symptôme | Correction |
 |---|---|---|
-| **Dictionary item** `USR_ID` sans entrée de dictionnaire `USR_ID`. | Le libellé et le format reprennent tels quels le nom de la colonne. | Ajouter l'entrée de dictionnaire, ou renseigner **Label** et **Format** sur la colonne. |
+| **Élément du dictionnaire** `USR_ID` sans entrée de dictionnaire `USR_ID`. | Le libellé et le format reprennent tels quels le nom de la colonne. | Ajouter l'entrée de dictionnaire, ou renseigner **Libellé** et **Format** sur la colonne. |
 | *A list read from a table* avec **List from a table** vide. | La liste déroulante est vide. | Choisir une liste, ou en créer une avec **Nouvelle liste depuis une table…**. |
-| **Narrowed by** renseigné avec **Filter** à *No filter*. | La cascade ne fait rien — le filtre source ne se déclenche jamais. | Passer **Filter** à *In the filters* ou *At the top* ET renseigner **Narrowed by**. |
-| **Counted groups** ou **List beside the rows** sur une colonne dont le **Filter** vaut *No filter*. | Ni pastilles, ni liste à côté des lignes. | Donner un filtre à la colonne : les groupes transmettent leurs valeurs à une colonne de filtre. |
-| **Period at the top** cite une colonne qui n'est pas une colonne de date dotée d'un filtre. | Aucun sélecteur de période au-dessus de la liste. | Citer des colonnes de date dont le **Filter** est renseigné. |
-| **Required** sur une colonne que la requête de lecture ne retourne pas. | Le dialogue enregistre NULL ; si la base a une contrainte NOT NULL, l'écriture échoue. | Ajouter la colonne à la requête de lecture, ou décocher **Required**. |
-| **Key** sur une colonne non unique. | L'import Excel traite les valeurs en double comme des mises à jour de la même ligne. | Vérifier que les colonnes clés identifient véritablement une ligne de façon unique. |
+| **Restreint par** renseigné avec **Filtre** à *No filter*. | La cascade ne fait rien — le filtre source ne se déclenche jamais. | Passer **Filtre** à *In the filters* ou *At the top* ET renseigner **Restreint par**. |
+| **Groupes comptés** ou **Liste à côté des lignes** sur une colonne dont le **Filtre** vaut *No filter*. | Ni pastilles, ni liste à côté des lignes. | Donner un filtre à la colonne : les groupes transmettent leurs valeurs à une colonne de filtre. |
+| **Période en haut** cite une colonne qui n'est pas une colonne de date dotée d'un filtre. | Aucun sélecteur de période au-dessus de la liste. | Citer des colonnes de date dont le **Filtre** est renseigné. |
+| **Obligatoire** sur une colonne que la requête de lecture ne retourne pas. | Le dialogue enregistre NULL ; si la base a une contrainte NOT NULL, l'écriture échoue. | Ajouter la colonne à la requête de lecture, ou décocher **Obligatoire**. |
+| **Clé** sur une colonne non unique. | L'import Excel traite les valeurs en double comme des mises à jour de la même ligne. | Vérifier que les colonnes clés identifient véritablement une ligne de façon unique. |
 | **Format** *currency* alors que la valeur est en centimes (entier). | La grille affiche `1,234.00` pour `123456`. | Le format attend la valeur dans l'unité à afficher — diviser par 100 dans la requête, ou utiliser une étape Python avant l'affichage. |
 
 ---

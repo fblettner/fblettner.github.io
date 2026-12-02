@@ -124,16 +124,19 @@ It is the screen you open at the start of a quarterly review and the one you scr
   <text x="317" y="361.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">50  ⌄</text>
   <text x="375" y="361" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Showing 1–36 of 36</text>
   <text x="1087" y="361" fill="#94a3b8" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">«  ‹  1 2 … 3  ›  »</text>
-  <rect x="256" y="225.0" width="169" height="98" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <rect x="260" y="231.0" width="161" height="20" rx="4" fill="rgba(74,158,255,0.10)"/>
+  <rect x="256" y="225.0" width="189" height="124" rx="7" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <rect x="260" y="231.0" width="181" height="20" rx="4" fill="rgba(74,158,255,0.10)"/>
   <text x="268" y="245.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Display Users</text>
-  <text x="415" y="245.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="245.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
   <text x="268" y="267.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Display Roles</text>
-  <text x="415" y="267.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="267.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
   <text x="268" y="289.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Display Objects</text>
-  <text x="415" y="289.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="289.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
   <text x="268" y="311.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Display Details</text>
-  <text x="415" y="311.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="435" y="311.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <line x1="262" y1="321.0" x2="439" y2="321.0" stroke="#334155" strokeWidth="1"/>
+  <text x="268" y="337.0" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Ask the assistant</text>
+  <text x="435" y="337.0" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">assistant</text>
   <rect x="215.0" y="398" width="290.0" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="225.0" y="413" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Process</text>
   <text x="225.0" y="426" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">from Settings → SoD</text>
@@ -158,6 +161,10 @@ It is the screen you open at the start of a quarterly review and the one you scr
   <text x="1129" y="166" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Export</text>
   <text x="1129" y="179" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the summary to Excel</text>
   <line x1="1119" y1="168.0" x2="1048.0" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfs-arrow)"/>
+  <rect x="12" y="356.0" width="185" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="22" y="371.0" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ask the assistant</text>
+  <text x="22" y="384.0" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the row explained, in a new chat</text>
+  <line x1="197" y1="373.0" x2="266" y2="341.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cfs-arrow)"/>
 </svg>
 
 ---
@@ -200,6 +207,9 @@ Click the **···** button at the start of a row, or right-click the row, to op
 | **Display Roles** | Pairs of incompatible roles for the row's application, process and risk. |
 | **Display Objects** | Source-system objects backing the conflict, for the same row. |
 | **Display Details** | Full *Conflicts → Details* set filtered on the row's application, process and risk. |
+| **Ask the assistant** | Opens the assistant on a new conversation and asks it to explain the row's risk and process, with its number of conflicts: what it means, the activities in conflict, what to do. See [AI assistant](../../ai-assistant.md#ask-row). |
+
+The four lists the menu opens — users, roles, objects, details — end their own row menu with **Ask the assistant** too: why this user is in conflict on the risk, why these two roles create it, why these two programs conflict, or the conflict line itself.
 
 ---
 

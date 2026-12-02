@@ -160,11 +160,18 @@ Open it from **Reports → Implementation report**.
 
 ## What the report contains
 
+### The instance and how it works \{#contents-instance\}
+
 | Section | Content |
 |---|---|
 | **Context** | Environment, release and standard version (XP Z12-014), generation date, application home, database type and schema, companies, number of documents, author, and whether the instance is a demo instance. |
 | **Architecture** | The flows enabled on the instance and their trigger: sending to the PA, import poll, status poll, received invoices, e-reporting, directory check, scheduled batch jobs, watched folders, JDE print queue reports, connectors per type, authentication. A flow shown as *off* is configured without a trigger and can still be run on demand. Then the processing chain: sources, transform, validation, archive tables, directions. |
 | **How it works and built-in rules** | The functional guide: what every page is for (in menu order — Billing overview, Operations, IT dashboard, Statistics, … Explorer, Schematrons), the invoice lifecycle, the protection of deposited invoices, the rules of edit / fix buyer / resend / validate / set status / e-mail with the permission each one requires, the two reprocess modes, the status poll with the integrity and ordering checks, the review flag and notifications, a quick reference of the platform statuses (AFNOR XP Z12-014) and of the internal `99xx` stages, then **Dashboards, lists and exports**: sales or purchases, the comparison period, the five stages, *Exclude reviewed errors*, *Yesterday*, exports with labels, list views, and the table of the instance's [default periods](../../configuration/default-periods.md) (every view and per view, with their key). |
+
+### Configuration, security and appendices \{#contents-configuration\}
+
+| Section | Content |
+|---|---|
 | **Documents** | One table of every document (source, direction, processing type, PDF template), the path variables with their value on this instance, then one subsection per document: folders, XSL and RTF files, UBL sheet, reprocess options, links to its pre-transform and UBL sheet, index fields and other settings. Then the PDF templates: documents that use each one, layout, logo, colours, sections and their options. |
 | **UBL transform and rules** | Shared defaults (currency, specification identifier, schemes, defaults per BT), issuing companies, mapping tables and rules (transaction type, VAT category, exemption, payment means, unit of measure…), validation packs with their version and rule counts, house rules, coverage per document, then one subsection per pre-transform (renames, custom rules, drops) and per UBL sheet: profile, redefined mappings, and the full **source field → BT → UBL path** mapping. |
 | **Platform settings** | E-invoicing settings (default and per company), e-reporting, directory, document types with their send and validation flags. |

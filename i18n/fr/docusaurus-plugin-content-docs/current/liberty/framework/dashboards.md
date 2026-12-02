@@ -1,7 +1,7 @@
 ---
 title: Tableaux de bord
-description: "Les tableaux de bord de Liberty Next : indicateurs, cartes chiffrées, listes de décisions, barres de proportion, graphiques, tableaux et tableaux croisés sur des requêtes de connecteurs ou des points d'accès API, dans une grille de 12 colonnes ; des cartes qui ouvrent les lignes concernées et agissent sur elles, des tableaux de bord en direct, l'export Excel et PDF, une période avec préréglages et comparaison avec la période précédente, des filtres du dictionnaire et des choix fixes, un cache avec Actualiser — construits dans Liberty Next → Analyse → Tableaux de bord et ouverts depuis le menu."
-keywords: [Liberty Next, tableau de bord, KPI, indicateur, synthèse, liste, barres, tableau croisé, export, Excel, PDF, graphique, table, widget, période, période précédente, compare_previous, PERIOD_FROM, filtres, choix fixes, en direct, refresh_seconds, actions, row_actions, follow, intégrité, dashboards.toml, cache]
+description: "Les tableaux de bord de Liberty Next : indicateurs, cartes chiffrées, listes de décisions, barres de proportion, graphiques, tableaux et tableaux croisés sur des requêtes de connecteurs ou des points d'accès API, dans une grille de 12 colonnes ; des cartes qui ouvrent les lignes concernées et agissent sur elles, des boutons propres dans sa barre, des tableaux de bord en direct, l'export Excel et PDF, une période avec préréglages et comparaison avec la période précédente, des filtres du dictionnaire et des choix fixes, un cache avec Actualiser — construits dans Liberty Next → Analyse → Tableaux de bord et ouverts depuis le menu."
+keywords: [Liberty Next, tableau de bord, KPI, indicateur, synthèse, liste, barres, tableau croisé, export, Excel, PDF, graphique, table, widget, période, période précédente, compare_previous, PERIOD_FROM, filtres, choix fixes, en direct, refresh_seconds, actions, row_actions, boutons de la barre, Recalculer, ask_assistant, follow, intégrité, dashboards.toml, cache]
 ---
 
 # Tableaux de bord
@@ -391,19 +391,89 @@ Les lignes d'une Liste peuvent mener chacune à un endroit différent : **Ou cha
 
 Une route peut transmettre un mois entier à la colonne de date d'un écran : `?DOC_DATE_month=2026-04` ouvre l'écran sur avril 2026 — la route d'un graphique qui trace une barre par mois.
 
+La page ouverte affiche **Retour** au-dessus de son contenu : un clic ramène au tableau de bord et ferme l'onglet que la page occupait — voir [Revenir à la page d'origine](./build/screens/views.md#back).
+
 ### Boutons d'une carte \{#card-actions\}
 
-Une carte Chiffre et les lignes d'une Liste peuvent porter des boutons qui agissent sur ce qu'elles comptent : les mêmes [actions](./build/screens/actions-and-lifecycle.md) que celles d'un écran — une confirmation, une requête, une fonction de l'application, une notification —, exécutées avec la ligne de la carte comme contexte.
+Une carte Chiffre et les lignes d'une Liste peuvent porter des boutons qui agissent sur ce qu'elles comptent : les mêmes [actions](./build/screens/actions-and-lifecycle.md) que celles d'un écran — une confirmation, une requête, une fonction de l'application, une notification, une question à l'[assistant](./build/screens/actions-and-lifecycle.md#ask-assistant) —, exécutées avec la ligne de la carte comme contexte.
 
-- Sur un **Chiffre**, les boutons se placent sous le chiffre, le premier mis en avant. Leur libellé peut citer une colonne de la ligne — *Tout renvoyer (\{COUNT\})* devient *Tout renvoyer (12)* —, et leurs paramètres lisent les colonnes de la ligne (`source = "COUNT"`).
+- Sur un **Chiffre**, les boutons se placent sous le chiffre, le premier mis en avant. Leur libellé peut citer une colonne de la ligne — *Tout renvoyer (\{COUNT\})* devient *Tout renvoyer (12)* —, et leurs paramètres lisent les colonnes de la ligne (`source = "COUNT"`). Sur une petite carte (**Petite carte (une bande de cartes)**), les boutons sont petits eux aussi : une bande de petites cartes garde sa hauteur.
 - Sur une **Liste**, chaque ligne porte ses propres boutons à côté de son chiffre (*Arrêter* sur un traitement en cours), exécutés avec la ligne concernée ; ils n'ouvrent jamais la ligne.
 - Les conditions **visible_when** d'une action sont évaluées sur la ligne : le bouton n'apparaît que là où elles sont vérifiées (*Renvoyer* seulement s'il y a quelque chose à renvoyer).
-- Une carte ne propose que les boutons que son lecteur a le droit d'exécuter, chacun dans la langue du lecteur ; les autres ne sont pas dessinés.
+- Une carte ne propose que les boutons que son lecteur a le droit d'exécuter, chacun dans la langue du lecteur ; les autres ne sont pas dessinés. Un bouton qui interroge l'assistant n'apparaît qu'à un utilisateur autorisé à converser, et tant que l'assistant est activé.
 - Le message de l'action s'affiche sous les boutons, et la carte est relue une fois l'action terminée.
 
 Une tâche longue lancée par un bouton se suit avec une étape **`follow`** placée après celle qui la démarre. L'étape interroge toutes les quelques secondes (1,5 s par défaut) une fonction de l'application qui renvoie l'état de la tâche, et l'affiche dans une fenêtre : une barre de progression, le nombre d'éléments traités, réussis et en échec, et la ligne fournie par la fonction. **Annuler**, proposé quand l'étape désigne une fonction d'arrêt, demande confirmation puis laisse la tâche terminer l'élément en cours. **Continuer en arrière-plan** ferme la fenêtre : la tâche se poursuit, la carte l'affiche sous forme de pastille avec sa progression — un clic rouvre la fenêtre —, un message signale sa fin et la carte est relue. L'étape fonctionne aussi depuis la barre d'outils ou le menu de ligne d'un écran.
 
-Les boutons d'une carte s'écrivent dans le fichier du tableau de bord — voir [En TOML](#toml).
+Les boutons d'une carte se règlent dans la fenêtre du widget : **Actions sur ce qu’elle compte** pour un Chiffre (les boutons sous le chiffre, exécutés avec la ligne de la carte), **Actions de chaque ligne** pour une Liste (le menu d'une ligne, exécuté avec cette ligne). Chacune est la liste d'actions du concepteur d'écran — **Ajouter une action**, un clic sur une action ouvre le même éditeur d'action —, avec le connecteur de la carte comme connecteur des actions et les colonnes de sa requête comme valeurs qu'une étape peut lier. Sans aucune : *Aucune action.* Elles peuvent aussi s'écrire dans le fichier du tableau de bord — voir [En TOML](#toml).
+
+### Boutons de la barre du tableau de bord \{#bar-actions\}
+
+Un tableau de bord peut porter ses propres boutons, dans sa barre avant **Excel** et **PDF** : des actions sur l'ensemble du tableau de bord, comme un **Recalculer** qui fait recompter ses chiffres par la source. Ce sont les actions des écrans — une confirmation, une fonction de l'application, un message, une tâche suivie dans sa fenêtre — exécutées sans ligne ; une fois l'une d'elles exécutée, chaque carte est relue.
+
+<svg viewBox="0 0 1200 266" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="dbb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="dbb-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="dbb-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="dbb-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="216" rx="14" fill="url(#dbb-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Tableau de bord IT</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Santé de l’exploitation, ce que l’IT a à faire et ce qui s’exécute en ce moment.</text>
+  <rect x="240" y="80" width="720" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="948" y="104" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Mis à jour à 18:02</text>
+  <rect x="821.28" y="89" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="834.28" y="103.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <rect x="645.0799999999999" y="95" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M647.5799999999999,100.5 L649.8799999999999,102.8 L653.8799999999999,98" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="662.0799999999999" y="104" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">En direct (toutes les 30 s)</text>
+  <rect x="595.0799999999999" y="89" width="38" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="614.0799999999999" y="103.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF</text>
+  <rect x="537.0799999999999" y="89" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="562.0799999999999" y="103.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Excel</text>
+  <rect x="451.0799999999999" y="89" width="78" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="490.0799999999999" y="103.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Recalculer</text>
+  <rect x="240" y="134" width="232.0" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="134" width="3" height="86" rx="1.5" fill="#f87171"/>
+  <text x="254" y="152" fill="#64748b" fontSize="8.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ÉCHEC D’ENVOI (9904)</text>
+  <text x="254" y="176" fill="#e2e8f0" fontSize="16" fontWeight="700" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="254" y="188" width="102" height="18" rx="5" fill="url(#dbb-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="305.0" y="200.5" fill="#e2e8f0" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tout renvoyer (1)</text>
+  <rect x="362" y="188" width="112" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="418.0" y="200.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Ouvrir les factures</text>
+  <rect x="484.0" y="134" width="232.0" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="484.0" y="134" width="3" height="86" rx="1.5" fill="#94a3b8"/>
+  <text x="498.0" y="152" fill="#64748b" fontSize="8.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EN ATTENTE DE REVUE</text>
+  <text x="498.0" y="176" fill="#e2e8f0" fontSize="16" fontWeight="700" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="728.0" y="134" width="232.0" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="728.0" y="134" width="3" height="86" rx="1.5" fill="#4ade80"/>
+  <text x="742.0" y="152" fill="#64748b" fontSize="8.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">À RETRAITER</text>
+  <text x="742.0" y="176" fill="#e2e8f0" fontSize="16" fontWeight="700" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="742.0" y="188" width="112" height="18" rx="5" fill="url(#dbb-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="798.0" y="200.5" fill="#e2e8f0" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Ouvrir les factures</text>
+  <rect x="20" y="86" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="101" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Boutons de sa barre</text>
+  <text x="30" y="114" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">exécutés sans ligne</text>
+  <line x1="200" y1="103.0" x2="460.0799999999999" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+  <rect x="1000" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Chaque carte relue</text>
+  <text x="1010" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une fois le bouton exécuté</text>
+  <line x1="1000" y1="57.0" x2="920" y2="89" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+  <rect x="20" y="190" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="205" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Petites cartes</text>
+  <text x="30" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">petits boutons, même hauteur</text>
+  <line x1="200" y1="207.0" x2="254" y2="197" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+  <rect x="1000" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Boutons d’une carte</text>
+  <text x="1010" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">exécutés avec sa ligne</text>
+  <line x1="1000" y1="177.0" x2="860" y2="197" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dbb-arrow)"/>
+</svg>
+
+- Ils se règlent dans l'éditeur, sous le titre : **Boutons de sa barre** (*Agissent sur tout le tableau de bord (« Recalculer ») : exécutés sans ligne, puis chaque carte est relue.*), avec la même liste et le même éditeur d'actions que ceux d'une carte.
+- Seuls les boutons que le lecteur peut exécuter sont affichés, dans sa langue.
+- Une tâche lancée par un bouton et laissée en arrière-plan apparaît dans la barre sous forme de pastille avec sa progression ; un clic rouvre sa fenêtre. Le message du dernier bouton s'affiche à côté.
 
 ### Tableau croisé \{#pivot\}
 
@@ -720,6 +790,7 @@ Un widget dont la requête échoue devient une section d'erreur ; le reste de l'
 | **Titre**, **Description** | Affichés en tête du tableau de bord ; le bloc *Dans les autres langues* placé dessous les donne dans les autres langues — voir [Textes dans les autres langues](#languages). |
 | **Relire toutes les (secondes)** | À côté d'eux : met le tableau de bord [en direct](#live), de 5 à 3 600 secondes. Vide : à la demande. |
 | **Garder tel quel à la mise à jour (une mise à jour de l'application le laisse alors tel qu'enregistré ici)** | Cochée, cette case protège le tableau de bord : une mise à jour de l'application qui le livre le laisse tel qu'enregistré ici. |
+| **Boutons de sa barre** | Les boutons propres au tableau de bord, affichés dans sa barre — voir [Boutons de la barre du tableau de bord](#bar-actions). |
 | **Ajouter un widget** | Graphique, KPI, Table, **Chiffre**, **Liste**, **Barres**, **Tableau croisé**, **Texte**, **Liens** ou **Tâches** : la fenêtre du widget s'ouvre sur ce type, et **Annuler** ne laisse rien derrière soi. |
 | La grille | Les vrais widgets, dessinés avec leurs données comme sur le tableau de bord, chacun sous son libellé. Au survol, une carte affiche ses outils : la **poignée**, sa taille (`4 × 1`, colonnes × lignes), **✎** pour la modifier et la corbeille pour la retirer. Une carte se déplace par **glisser-déposer** — sa poignée glissée sur une autre carte, une barre indiquant le côté où elle sera déposée — et se dimensionne par son **coin inférieur droit**, en colonnes (1 à 12) et en lignes (1 à 8) entières. La poignée répond aussi au clavier : les flèches déplacent la carte, Maj + flèches la dimensionnent. |
 | **Période** | **Ajouter une période** / **Retirer la période** : **S'ouvre sur** (un préréglage, ou *Valeur de l'application (Liberty Next → Administrer → App)*), **Colonne de date** ou **ou élément du dictionnaire**, et des **Bases de date** facultatives (clé, libellé, colonne de date ou élément du dictionnaire). |
@@ -729,7 +800,7 @@ Le pied de l'éditeur compte les widgets et porte **Annuler** et **Enregistrer**
 
 ### La fenêtre du widget \{#widget-dialog\}
 
-Le **✎** d'une carte ouvre la fenêtre **Widget** : les dix types en onglets en haut — un widget peut changer de type —, puis **Libellé**, **Largeur (1–12)**, **Hauteur (lignes)**, **Relire toutes les (secondes)** (sauf pour Texte et Liens), **Sous-titre**, le connecteur et la requête, et les champs propres au type (voir [Widgets](#widgets)). Sous les champs, un aperçu dessine le widget avec ses données dès que les champs requis sont renseignés. Le pied de la fenêtre affiche le type du widget (`stat`, `list`…) à gauche, **Annuler** et **Enregistrer** à droite.
+Le **✎** d'une carte ouvre la fenêtre **Widget** : les dix types en onglets en haut — un widget peut changer de type —, puis **Libellé**, **Largeur (1–12)**, **Hauteur (lignes)**, **Relire toutes les (secondes)** (sauf pour Texte et Liens), **Sous-titre**, le connecteur et la requête, et les champs propres au type (voir [Widgets](#widgets)). La liste des connecteurs réunit les connecteurs SQL et les connecteurs API, chacun marqué *SQL* ou *API* : pour un connecteur API, la liste suivante propose ses points d'accès — voir [Un widget sur un point d'accès API](#api-endpoint). Un Chiffre reçoit **Actions sur ce qu’elle compte** et une Liste **Actions de chaque ligne** — voir [Boutons d'une carte](#card-actions). Sous les champs, un aperçu dessine le widget avec ses données dès que les champs requis sont renseignés. Le pied de la fenêtre affiche le type du widget (`stat`, `list`…) à gauche, **Annuler** et **Enregistrer** à droite.
 
 ### Textes dans les autres langues \{#languages\}
 
@@ -874,7 +945,7 @@ period = { column = "DOC_DATE", default = "thisMonth" }
   row_span = 2
 ```
 
-Les boutons d'une carte ne s'écrivent que dans le fichier, sous le widget : `actions` pour un Chiffre, `row_actions` pour une Liste — les actions d'un écran, avec leurs étapes. L'éditeur les conserve quand la carte est modifiée.
+Dans le fichier, les boutons d'une carte se placent sous le widget — `actions` pour un Chiffre, `row_actions` pour une Liste — et les boutons propres au tableau de bord sous le tableau de bord (`[[dashboards.<app>.<id>.actions]]`) : les actions d'un écran, avec leurs étapes.
 
 ```toml title="dashboards.toml — une carte chiffrée qui renvoie ce qu'elle compte"
 [[dashboards.billing.it.widgets]]
@@ -910,6 +981,27 @@ open = "/screen/billing/invoices?STATUS=9904"
     cancel_message = "Stop this resend? What is sent stays sent."
     cancel_message_l = { fr = "Arrêter ce renvoi ? Ce qui est envoyé le reste." }
     param_binds = [{ param = "id", source = "start.first_row.job_id" }]
+```
+
+```toml title="dashboards.toml — un bouton dans la barre du tableau de bord"
+[[dashboards.billing.it.actions]]
+id = "recompute"
+type = "chain"
+label = "Recompute"
+l = { fr = "Recalculer" }
+
+  [[dashboards.billing.it.actions.steps]]
+  id = "count"
+  type = "call_plugin"
+  callable = "billing.stats:recompute"     # fait recompter ses chiffres par la source
+  bind_result = true
+
+  [[dashboards.billing.it.actions.steps]]
+  id = "said"
+  type = "notify"
+  tone = "ok"
+  message = "Figures counted again at {count.first_row.at}."
+  message_l = { fr = "Chiffres recomptés à {count.first_row.at}." }
 ```
 
 La fonction désignée par une étape `follow` renvoie l'état de la tâche : `state` (`queued`, `running`, `succeeded`, `failed` ou `cancelled`) et, dans la mesure où elle les connaît, `total`, `processed`, `succeeded`, `failed`, une ligne `summary` et une `error`. Sa dernière réponse est conservée sous l'identifiant de l'étape pour les étapes suivantes.

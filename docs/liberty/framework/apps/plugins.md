@@ -203,6 +203,14 @@ The object the page receives is a contract: a field is added, never renamed or r
 | `PdfView`, `parseRegions` | A PDF drawn with the regions a server drew; with `ui.DocDesigner` and `ui.BlockTree`, a document designer — see the [Page kit](./page-kit.md#designer). | 19 |
 | `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Files sent to a function and a file it answers; with `ui.DropZone`, `ui.pickFiles` and `ui.FileViewer` — see [Files in and out of a function](#files). | 20 |
 
+#### Versions 21 to 23 \{#page-contract-latest\}
+
+| Field | Gives | Version |
+|---|---|---|
+| `rights(screen)` | The rights the signed-in user holds in the application, as one of its screens reads them — see [below](#page-rights). | 21 |
+| `Kpi` with `small` | A compact figure card, for a strip of them — see the [Page kit](./page-kit.md#figures). | 22 |
+| `askAssistant(question, { send })` | The assistant asked a question from the page — see [below](#page-assistant). | 23 |
+
 The shared components of `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) are added without a version of their own: a page checks that a recent one is there (`ui.TickCards`) before relying on it.
 
 #### A page opened on something \{#page-params\}
@@ -211,7 +219,7 @@ The values of a page's link reach it: `/app/billing/invoice?doc=9012&kco=00001` 
 
 - **From a screen's row.** A screen whose **Page route** (`row_click_route`) is `/app/billing/invoice?doc={DOC}&kco={KCO}` opens the page on the row clicked. Whoever may read the screen may open that page: reading the screen gives the page's permission too. What the page reads through its functions stays their own grant (`plugin:<function>`).
 - **From a menu entry.** A page entry's **Fixed values** (`params`) become the values of its link (`/app/billing/operations?view=jobs`): several entries share one page, each opening it on one of its parts, each tab named by its entry's label, and only the open entry is marked in the sidebar — see [Item types](../build/menus/item-types.md#app-page).
-- **As the application's home.** A page entry may be the application's **Home page** (**Home** on an API connector — the connector's settings, see [Make a connector an app](../build/menus/make-connector-an-app.md)): the application opens on that page.
+- **As the application's home.** A page entry may be the application's **Home page** (also **Home page** on an API connector — the connector's settings, see [Make a connector an app](../build/menus/make-connector-an-app.md)): the application opens on that page.
 
 #### Its texts \{#page-texts\}
 
@@ -240,6 +248,12 @@ An installation may reword these texts, or add a language, in its own `locales` 
 
 `useAssistantContext('Cross Reference', { object: 'P4210', form: 'W4210A' })` gives a title and a few facts in a few words — the object open, the tab, a filter, never rows. Blank facts are left out, long ones cut, 20 at most. The chat shows them as its usual chip, sends them with each question while this page is the one on screen, and offers the application's starter questions for the page — declared like a screen's, under the page's name (Liberty Next → Logic → AI, *Starter questions per screen*, or `[ai.<app>.screens.<page>]`).
 
+`askAssistant('Why was invoice 9012 refused?')` opens the chat and sends the question in a new conversation — the one under way stays in the chat's history —, with what the page told the assistant, as any question. With `{ send: false }`, the question is put in the chat's input for the user to complete. It answers `false` for a blank question. Show the button only to who may chat — `useCan()('ai:chat')` —; on an installation whose assistant is off, the chat says so. A screen gives its users the same button without code — an action *Ask the assistant* (`ask_assistant`).
+
+#### The user's rights in the application \{#page-rights\}
+
+An application that keeps its own rights — the actions a user may take on its server — tells its screens through a function (`rights_from`); `await rights('invoices')` gives the page the same answer: the keys granted to the signed-in user (`['invoice.create', 'invoice.resend']`), read as that screen reads them and kept a minute on the server, or `null` when they could not be read — then offer nothing that asks one. The server still decides when the action runs.
+
 #### A diagram \{#page-diagram\}
 
 For a picture of a platform or a system, the application's function builds the model — **groups** (a tier, drawn as a column, or a host, drawn as a box inside its tier), **nodes** (a card in a group: a kind, a label, a second line, a state `ok` / `warn` / `down` / `unknown`, whether it is declared, a few badges) and **links** (from a card or a box to another, with a label and the *evidence* each one is drawn on) — and returns it laid out by `liberty.diagram.lay_out`, on the server. The page draws it with `<Diagram layout={answer.diagram} picked={id} onPick={(node) => …} words={{ ok, warn, down, unknown, undeclared }} />`, in a box that has a height: the tiers as columns, a card per element with its state, a dashed outline for what is not declared, the links on their paths, a legend, the zoom. The same coordinates give the picture of a PDF report: `liberty.diagram.render_svg` paints it in print colours, the state as a mark and a word, each text cut to fit. In the PDF, a picture placed on a landscape page has that page to itself: the heading written just above it goes onto the landscape page with its number — the table of contents points at it there —, and the chapter that follows starts on a new portrait page.
@@ -265,6 +279,8 @@ Some pages read a whole platform, or every user and every rule, before they can 
 
 When the application runs on several databases, the page reads the one picked under the application list, as the screens do: the functions it calls are handed their connectors on that database, and an open page starts again when another one is picked — see [A connector on several databases](../connectors.md#pool-follows). `pool()` gives the name of the environment picked, `''` when none is (the connectors' main database). The server follows it by itself: a page needs it only to keep apart what it holds in the browser, one reading per environment.
 
+One request may name another environment than the one picked: `api.get(path, { pool: 'jde_prod' })`, `api.post(path, body, { pool })` — `''` or `null` for the connectors' main database. Liberty's bell reads each application's notices this way, each in the environment picked for that application.
+
 #### A screen's record form \{#page-record\}
 
 `<Record app="crm" screen="customers" mode="add" values={{ COUNTRY: 'FR' }} onClose={…} onSaved={…} />` adds or changes a record through a screen's own form — its fields, its rules per value, its lookups, its defaults, its save and its hooks — without sending the user to the screen. With `mode="add"` the form opens on `values`; with `mode="edit"`, `values` are the record's key values: the record is read through the screen and opened (without a match, the form opens on `values`). The values are given by column name. The menu entry of the page names the screen in **Screens the page works through** so that its users get what the form needs — see [A page an application ships](../build/menus/item-types.md#app-page).
@@ -274,6 +290,44 @@ When the application runs on several databases, the page reads the one picked un
 `<Import screens={[{ app: 'crm', screen: 'customers' }]} onClose={…} onSaved={(n) => …} />` opens the data screens' [import dialog](../cookbook/bulk-import.md) from the page: the same modes, the same check against the rules then the database, each row saved through its screen. For one screen, the file's first sheet is read; for several, a workbook with a sheet per screen, each found by its `sheet` name (else the screen's id). `onSaved` receives the number of rows saved.
 
 `workbook('customers-FR', [{ name: 'Customers', rows, columns }])` gives the user an Excel file of several sheets; `columns` are the headings in order (by default, the rows' keys). A sheet named as an `Import` screen's `sheet`, with the screen's column names as headings, is what that import reads back — an export to fix and load again.
+
+---
+
+## Its card and its page on the Overview \{#catalog\}
+
+An application says what it is on **Liberty Next → Overview** — its card under *Available applications* and [its page](../studio.md#app-page) — with a catalogue shipped beside its code, so that an application not installed has its page too: `plugins/<app>/catalog/catalog.toml`, its pictures in the same folder.
+
+```toml
+# plugins/billing/catalog/catalog.toml
+pitch = "Invoices issued and followed, inside Liberty."
+description = "A paragraph: what it is for, who uses it."
+points = ["Invoices drafted, checked and sent", "Payments matched every night"]
+needs = ["Its own PostgreSQL database, created at install", "Optional: an SMTP server, to send invoices by e-mail"]
+liberty = "7.0.107"        # the oldest Liberty Next it runs on (optional)
+installing = ""            # what installing it does, when more than the usual (optional)
+
+[l.fr]
+pitch = "Des factures émises et suivies, dans Liberty."
+points = ["Factures préparées, contrôlées et envoyées", "Paiements rapprochés chaque nuit"]
+
+[[pictures]]
+file = "invoices.png"
+caption = "Invoices: the list and the invoice open"
+l = { fr = { caption = "Factures : la liste et la facture ouverte" } }
+```
+
+| Key | What the page shows |
+|---|---|
+| `label` | The application's name, when the delivery does not give one. |
+| `pitch` | One line of what it is for — on its card and at the top of its page. |
+| `description`, `points` | A paragraph, then what it brings, as a short list. |
+| `needs` | What it needs besides Liberty — its databases, its servers, what is optional. The licence and the Liberty version are checked by the page itself. |
+| `liberty` | The oldest Liberty Next version it runs on, checked against the one running. |
+| `installing` | What installing it does, when it does more than adding its configuration and running its set-up jobs (sample files, reference data). |
+| `pictures` | `file` (png, jpg or webp, in the catalogue's folder) and `caption`; the first one is the card's cover. Only the pictures listed are served. |
+| `l.<lang>` | The texts in another language, as in the application's other files; a text left out keeps the first language's. |
+
+The figures — screens, pages, menu entries, dashboards, Explorer models, jobs, predefined roles, assistant procedures, interfaces, connectors — are never typed: they are counted from the delivery. An application without a catalogue still has its card and its page, with a cover drawn in a colour of the theme.
 
 ---
 

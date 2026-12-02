@@ -207,7 +207,7 @@ The line above the tree names the application — its name, else its id — with
 
 ## The Inspector form
 
-Click a row → the panel on the right loads the form of the entry, in three tabs — **General**, **Advanced** and **Translations**. Each field carries one short sentence of help, the longer explanation behind **more**. The fields adapt to what the entry opens:
+Click a row → the panel on the right loads the form of the entry, in two tabs — **General** and **Advanced**. Each field carries one short sentence of help, the longer explanation behind **more**. The fields adapt to what the entry opens:
 
 | Field | Tab | Notes |
 |---|---|---|
@@ -222,7 +222,7 @@ Click a row → the panel on the right loads the form of the entry, in three tab
 | **Only for the roles** | Advanced | Shows the entry to these roles only. See [Permissions and roles](./permissions-and-roles.md). |
 | **Screens the page works through** | Advanced | For an entry that opens a page an application ships: the screens of the application the page reads and saves through. Whoever is given the entry is given what those screens need — see [A page an application ships](./item-types.md#app-page). |
 | **Keep on upgrade** | Advanced | An upgrade of the application leaves this entry as saved here. |
-| **Translations** | Translations | The label in the other languages. See [Translations and icons](./translations-and-icons.md). |
+| **In the other languages** | General | Under the General fields: the label in each other language, one line per language. See [Translations and icons](./translations-and-icons.md). |
 
 Edits are **live in memory** — the tree row updates as you type. Page-level *Save* is what writes to disk.
 

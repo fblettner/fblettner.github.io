@@ -6,7 +6,7 @@ keywords: [Nomasx-1, applications, employés, effectif, métrique de licence, Em
 
 # Employés
 
-Le menu **Employés** compte les personnes qu'une application connectée connaît comme employés — la base des licences vendues par employé. Trois entrées : **Tableau de bord** trace l'effectif dans le temps, **Synthèse** le donne par jour de collecte et par groupe, **Détails** liste les personnes derrière chaque chiffre. Accès : **Applications → Employés**.
+Le menu **Employés** compte les personnes qu'une application connectée connaît comme employés — la base des licences vendues par employé. Trois entrées : **Tableau de bord** trace l'effectif dans le temps, **Résumé** le donne par jour de collecte et par groupe, **Détails** liste les personnes derrière chaque chiffre. Accès : **Applications → Employés**.
 
 Chaque collecte prend une photo du jour : l'historique s'enrichit d'exécution en exécution, et une tendance apparaît après quelques collectes.
 
@@ -95,9 +95,9 @@ Le **Tableau de bord** trace une courbe par groupe — **Internes** et **Externe
 
 ---
 
-## Synthèse \{#summary\}
+## Résumé \{#summary\}
 
-**Synthèse** (*Licences - Employés JDE*) donne, pour chaque application et chaque jour de collecte, le nombre de personnes distinctes de chaque groupe.
+**Résumé** (*Licences - Employés JDE*) donne, pour chaque application et chaque jour de collecte, le nombre de personnes distinctes de chaque groupe.
 
 <svg viewBox="0 0 1320 364" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>

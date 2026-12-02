@@ -1,12 +1,12 @@
 ---
 title: Notifications dans Liberty
-description: "Les notifications de NomaUBL dans Liberty : la boîte propre à chaque utilisateur, lue comme une messagerie (regroupée par jour, marquée lue à l'ouverture, avec ce qu'ont fait les actions de la règle), et la page Règles de notification — une règle lue comme une phrase, modifiée en quatre étapes, essayée sur une vraie facture sans rien envoyer."
-keywords: [NomaUBL, Liberty, notifications, boîte de notifications, règles de notification, utilisateur représenté, portail, e-mail, appels de connecteur, essai d'une règle, JD Edwards, SAP, NetSuite, ERP spécifique]
+description: "Les notifications de NomaUBL dans Liberty : dans la cloche de Liberty à côté des siennes, et la boîte propre à chaque utilisateur, lue comme une messagerie (regroupée par jour, marquée lue à l'ouverture, avec ce qu'ont fait les actions de la règle, jusqu'à 2 000), et la page Règles de notification — une règle lue comme une phrase, modifiée en quatre étapes, essayée sur une vraie facture sans rien envoyer."
+keywords: [NomaUBL, Liberty, notifications, cloche, boîte de notifications, règles de notification, utilisateur représenté, portail, e-mail, appels de connecteur, essai d'une règle, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # Notifications dans Liberty
 
-Les règles de notification de NomaUBL préviennent quand une facture atteint un statut — dans la boîte du portail, par e-mail — et peuvent appeler un connecteur. Dans Liberty, **Au quotidien → Notifications** est la boîte de chaque utilisateur, et **IT → Règles de notification** la page où les règles s'écrivent et s'essaient.
+Les règles de notification de NomaUBL préviennent quand une facture atteint un statut — dans la boîte du portail, par e-mail — et peuvent appeler un connecteur. Dans Liberty, les avis de NomaUBL arrivent dans **la cloche de Liberty**, **Au quotidien → Notifications** est la boîte de chaque utilisateur, et **IT → Règles de notification** la page où les règles s'écrivent et s'essaient.
 
 Le fonctionnement d'une règle et les noms utilisables dans un message sont documentés dans NomaUBL : [Notifications](../application/notifications.md) et [Règles de notification](../management/notification-rules.md). Cette page décrit ce qui diffère dans Liberty.
 
@@ -122,9 +122,15 @@ Le fonctionnement d'une règle et les noms utilisables dans un message sont docu
 
 Ouvrir une notification **la marque lue**. Son menu propose **Marquer lue**, **Ouvrir la facture** (quand elle en désigne une) et **Supprimer** — la notification est supprimée dans NomaUBL, après confirmation. **Tout marquer lu** traite toute la boîte.
 
+La liste lit jusqu'à **2 000** notifications — la limite de lignes de l'écran, ou les *Lignes max* de la grille —, prises dans NomaUBL par 500 ; quand NomaUBL en conserve de plus anciennes, l'écran indique que la liste est tronquée.
+
 ### La boîte de qui \{#whose-inbox\}
 
-NomaUBL tient une boîte par utilisateur NomaUBL. Quand l'[utilisateur représenté](./setup.md#acting-user) est en place, chaque utilisateur Liberty lit **sa propre** boîte et les notifications adressées à tous ; une notification adressée à tous qu'il lit ou supprime ne l'est que pour lui. Sinon, tous les utilisateurs lisent la boîte du compte de Liberty, et *Supprimer* retire la notification pour tout le monde.
+NomaUBL tient une boîte par utilisateur NomaUBL. Quand l'[utilisateur représenté](./setup.md#acting-user) est en place, chaque utilisateur Liberty lit **sa propre** boîte et les notifications adressées à tous ; une notification adressée à tous qu'il lit ou supprime ne l'est que pour lui. Un utilisateur sans compte dans NomaUBL n'a pas de boîte : l'écran le signale, et la [synchronisation des utilisateurs](./setup.md#users-sync) lui en donne un. Sans utilisateur représenté, tous les utilisateurs lisent la boîte du compte de Liberty, et *Supprimer* retire la notification pour tout le monde.
+
+### Dans la cloche de Liberty \{#bell\}
+
+La cloche de Liberty présente les notifications de NomaUBL **à côté de celles de Liberty**, la plus récente en tête, chacune marquée *NomaUBL* : son sujet, la première ligne de son message, la facture (`doc · dct · kco`) et ce qu'ont fait les actions de la règle — *1 action sur 2 en échec* en rouge. Un clic la marque lue dans NomaUBL et ouvre l'onglet de la facture ; **Tout marquer comme lu** marque aussi celles de NomaUBL ; le pied de la cloche mène à l'écran *Notifications*. Chaque utilisateur lit sa propre boîte NomaUBL, dans l'environnement choisi pour NomaUBL. Comment les avis d'une application rejoignent la cloche : [Notifications](../../liberty/nomaflow/notifications.md).
 
 ---
 
@@ -155,7 +161,7 @@ Une règle peut ne prévenir personne et seulement appeler : ses appels s'exécu
 
 ## Accès
 
-La boîte de notifications est attribuée aux rôles lecteur, opérateur et administrateur. La page *Règles de notification* est réservée au rôle administrateur — voir [Rôles](./setup.md#roles).
+La boîte de notifications et les avis de NomaUBL dans la cloche — lus et marqués lus — sont attribués aux rôles lecteur, opérateur et administrateur. La page *Règles de notification* est réservée au rôle administrateur — voir [Rôles](./setup.md#roles).
 
 ---
 

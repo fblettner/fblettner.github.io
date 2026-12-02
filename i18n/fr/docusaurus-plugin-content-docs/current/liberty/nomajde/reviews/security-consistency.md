@@ -146,9 +146,9 @@ La liste compte une ligne par constat : **Constat**, **Gravité**, **Utilisateur
 
 ### Nombre de lignes lues \{#read-limit\}
 
-Chaque lecture s'arrête au nombre de lignes que permet le connecteur JD Edwards : son **Rows read at most**, à défaut celui de son pool (voir [Réglages fins](../../framework/connectors.md#pool-tuning)), à défaut 1 000. Aucune autre limite ne s'applique : sur un gros système, ce réglage détermine si la page voit toute la sécurité.
+Chaque lecture s'arrête au nombre de lignes que permet le connecteur JD Edwards : son **Lignes lues au plus**, à défaut celui de son pool (voir [Réglages fins](../../framework/connectors.md#pool-tuning)), à défaut 1 000. Aucune autre limite ne s'applique : sur un gros système, ce réglage détermine si la page voit toute la sécurité.
 
-- Si la lecture des lignes du Security Workbench, des profils, des séquences de rôles ou des affectations de rôles atteint ce maximum, un bandeau le signale : *Une lecture s'est arrêtée à N lignes, le maximum que permet le pool JD Edwards … Augmentez-le pour tout lire.* Les constats sont alors incomplets ; il faut augmenter le **Rows read at most** du pool, puis actualiser la page.
+- Si la lecture des lignes du Security Workbench, des profils, des séquences de rôles ou des affectations de rôles atteint ce maximum, un bandeau le signale : *Une lecture s'est arrêtée à N lignes, le maximum que permet le pool JD Edwards … Augmentez-le pour tout lire.* Les constats sont alors incomplets ; il faut augmenter le **Lignes lues au plus** du pool, puis actualiser la page.
 - Si la liste des objets et des écrans (F9860 et F9865) atteint ce maximum, le contrôle *Une ligne sur un objet ou un écran qui n'existe pas* est écarté, avec le bandeau sur l'Object Librarian : sans cela, des objets présents mais non lus seraient signalés comme manquants.
 - Si la liste des rôles qui portent des lignes de filtrage des menus ou de sécurité des UDO atteint ce maximum, le contrôle *Un rôle sans ligne de sécurité* est écarté pour la même raison.
 

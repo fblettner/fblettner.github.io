@@ -149,9 +149,9 @@ L'[Assistant de création d'écran](../build/screen-assistant.md) enchaîne les 
 
 ## Applications prêtes à l'emploi \{#ready-made\}
 
-**Nomasx-1** et **Nomajde** sont livrées comme applications prêtes à l'emploi, avec leurs tâches Nomaflow. Leur installation et leur mise à jour sont décrites dans [Applications sous licence](../../installation/deploy-prebuilt-apps.md). Leurs écrans, menus et dictionnaire sont visibles et modifiables dans Liberty Next comme ceux de toute application ; un élément marqué **override** conserve les modifications locales au fil des mises à jour.
+**Nomasx-1**, **Nomajde**, **NomaUBL**, **NomaHub**, **Fichiers** et la démo des ventes sont livrées comme applications prêtes à l'emploi, avec leurs tâches Nomaflow. Leur installation et leur mise à jour sont décrites dans [Applications sous licence](../../installation/deploy-prebuilt-apps.md). Leurs écrans, menus et dictionnaire sont visibles et modifiables dans Liberty Next comme ceux de toute application ; un élément marqué **override** conserve les modifications locales au fil des mises à jour.
 
-Une application de la livraison peut être **facultative** — c'est le cas de la démo des ventes : une installation ne la reçoit que si elle la demande. **Liberty Next → Vue d'ensemble** ajoute ou retire une application de la livraison — voir [Ajouter ou retirer une application](../studio.md#add-remove). Une application retirée perd sa configuration mais garde ses données ; les mises à jour suivantes ne la ramènent pas.
+Une application de la livraison peut être **facultative** — c'est le cas de la démo des ventes : une installation ne la reçoit que si elle la demande. **Liberty Next → Vue d'ensemble** présente chaque application de la livraison non installée ici avec sa page — ce qu'elle apporte, ce qu'il lui faut, ce qu'elle contient — et ajoute ou retire une application de la livraison — voir [La page d'une application](../studio.md#app-page) et [Ajouter ou retirer une application](../studio.md#add-remove). Une application retirée perd sa configuration mais garde ses données ; les mises à jour suivantes ne la ramènent pas.
 
 Une application qui travaille sur plusieurs environnements — production et recette JD Edwards, plusieurs serveurs NomaUBL — les voit montés depuis un seul formulaire : voir [Les environnements d'une application](../environments.md).
 

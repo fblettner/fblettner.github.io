@@ -249,6 +249,8 @@ When a saved change needs a restart, the page says *Saved. Restart the server to
 
 ## AI Assistant \{#ai\}
 
+### Activation and model \{#ai-model\}
+
 | Field | Notes |
 |---|---|
 | **Enabled** | The assistant answers; users need the `ai:chat` permission. |
@@ -257,6 +259,11 @@ When a saved change needs a restart, the page says *Saved. Restart the server to
 | **Max tool iterations** | Tool rounds one question may use (default 15). A procedure that writes several records through its screens needs more rounds than a question. |
 | **Request timeout (s)** | Default 120. |
 | **System prompt** | Empty: the built-in instructions. |
+
+### Tools and data \{#ai-tools\}
+
+| Field | Notes |
+|---|---|
 | **Connector tools** | The assistant may list connectors and run their **read** queries. |
 | **Rows per query, at most (the assistant's own cap, not the pool's)** | 200 by default (1 to 10,000). Beyond it, a result is marked as truncated and the assistant is told not to count or add up its rows. |
 | **Data Explorer tools** | On by default: the assistant computes totals, rankings and trends on the [Data Explorer](../explorer/overview.md) models, and saves analyses and dashboards. |
@@ -268,11 +275,21 @@ When a saved change needs a restart, the page says *Saved. Restart the server to
 | **Allowed domains**, **Max fetches per turn** | Web pages the assistant may read; no domain means no web access. |
 | **Operations tools** | The assistant may read the jobs' status, the server log tail and the integrity checks — off by default, for installations whose chat users are administrators. |
 | **The applications' tools** | On by default: the tools each application ships under [Liberty Next → Logic → AI](../ai-assistant.md#settings-ai). Off: none is offered. |
+
+### Attachments, usage and MCP \{#ai-mcp\}
+
+| Field | Notes |
+|---|---|
 | **File attached to a question: megabytes at most** | 10 by default (0 to 30); `0` removes the paperclip of the drawer — see [Attach a file](../ai-assistant.md#attach). |
 | **Usage record kept (days; 0 = without limit)** | 90 by default — see [AI usage](../../monitoring/ai-usage.md#retention). |
 | **MCP endpoint (/mcp)** | Off by default: the same tools for an external client — Claude Desktop, claude.ai, Claude Code —, each user with a personal access token. Applied without a restart. See [Connect Claude (MCP)](../mcp.md). |
 | **Allow changes over MCP** | Off by default: an external client reads only. On: a tool that saves — a record through its screen, an action, a job, a saved analysis or dashboard — is offered to it; in the drawer the user applies a card, here the only gate is the client's own approval. See [Changes over MCP](../mcp.md#changes). |
 | **Personal access token: longest life (days)** | 366 by default: the longest validity of a token, and how long a sign-in from a Claude client lasts before the user allows it again. |
+
+### The chat drawer \{#ai-drawer\}
+
+| Field | Notes |
+|---|---|
 | **Models users may pick** | The models offered in the drawer's **Model** picker besides the one above; empty → the model above only, and no picker. |
 | **Starter questions** | Questions shown on an empty conversation: everywhere (`*`), per application, or per *application/screen* — the most specific set wins. They take precedence over the questions an application ships ([Liberty Next → Logic → AI](../ai-assistant.md#settings-ai)). |
 

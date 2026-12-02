@@ -158,6 +158,16 @@ The detail by role and by object stays in [Conflicts — Details](./details.md).
 
 ---
 
+## Context menu
+
+Click the **···** button at the start of a row, or right-click the row, to open its menu.
+
+| Action | What it does |
+|---|---|
+| **Ask the assistant** | Opens the assistant on a new conversation and asks it how serious the conflict the user exercised is and what to do, naming the evidence and the last use of each activity. See [AI assistant](../../ai-assistant.md#ask-row). |
+
+---
+
 ## Tips & best practices
 
 - **Start every SoD review here** — or on the *Exercised* tab of the [review](../../sod-review.md), which adds the names and the users' figures.

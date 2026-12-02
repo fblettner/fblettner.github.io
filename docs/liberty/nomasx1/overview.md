@@ -332,7 +332,7 @@ A single platform that pulls every relevant source — ERP, database, directory 
   <line x1="1120" y1="297.0" x2="709" y2="289" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nxsor-arrow)"/>
 </svg>
 
-A second example: **Applications → Conflicts → Summary**, the segregation-of-duties conflicts per process and risk, with the row menu that leads to the users, roles, objects and details behind each one.
+A second example: **Applications → Conflicts → Summary**, the segregation-of-duties conflicts per process and risk, with the row menu that leads to the users, roles, objects and details behind each one, and ends with **Ask the assistant**.
 
 <svg viewBox="0 0 1320 374" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -427,15 +427,18 @@ A second example: **Applications → Conflicts → Summary**, the segregation-of
   <text x="1045.0" y="335.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">1</text>
   <rect x="1058" y="322" width="18" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="1067.0" y="335.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">›</text>
-  <rect x="254" y="242" width="170" height="100" rx="6" fill="#111827" stroke="#334155" strokeWidth="1"/>
-  <text x="266" y="263" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Users</text>
-  <text x="414" y="263" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
-  <text x="266" y="285" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Roles</text>
-  <text x="414" y="285" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
-  <text x="266" y="307" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Objects</text>
-  <text x="414" y="307" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
-  <text x="266" y="329" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Details</text>
-  <text x="414" y="329" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <rect x="254" y="242" width="190" height="110" rx="6" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="266" y="261" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Users</text>
+  <text x="434" y="261" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="266" y="281" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Roles</text>
+  <text x="434" y="281" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="266" y="301" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Objects</text>
+  <text x="434" y="301" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <text x="266" y="321" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Display Details</text>
+  <text x="434" y="321" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">navigate</text>
+  <line x1="258" y1="329" x2="440" y2="329" stroke="#334155" strokeWidth="1"/>
+  <text x="266" y="343" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Ask the assistant</text>
+  <text x="434" y="343" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="ui-monospace, monospace">assistant</text>
   <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Process × risk</text>
   <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">from the SoD matrix</text>
@@ -490,6 +493,12 @@ Nomasx-1 is licensed on its own, with or without Nomajde; Nomaflow and the JD Ed
 | **Licence manager** | Required-vs-subscribed reconciliation, Object Usage Tracking evidence, financial-gap report before each renewal. |
 | **CISO / Risk** | The compliance dashboard — SoD posture, account hygiene KPIs, licence exposure. |
 | **DBA** | The Oracle picture — options, features, partitions — without writing a single query. |
+
+---
+
+## Installing it \{#install\}
+
+A superuser installs Nomasx-1 from **Liberty Next → Overview**: its card under *Available applications* opens its page — what it brings, what it needs, its figures — and **Install** adds it, creates its database and loads its reference data, the segregation-of-duties rules and the licence settings; when the licence does not cover it, the page offers **Ask Nomana** instead. See [An application's page](../framework/studio.md#app-page).
 
 ---
 

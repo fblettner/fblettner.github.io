@@ -13,7 +13,7 @@ Un **connecteur** est le moyen par lequel Liberty Next atteint une source de don
 | **SQL** | Une base de données, par un [pool](#pools). | Des **requêtes** nommées, de quatre types : tables, requêtes, séquences, lookups. |
 | **API** | Une API web (REST, JSON), par un [pool de type serveur HTTP](#pool-http) ou sa propre adresse. | Des **points d'accès** nommés : méthode, chemin, en-têtes, corps, extraction de la réponse. |
 
-Un connecteur doté d'un menu, avec **Show in the application list** activé, est une **application**, choisie dans le sélecteur — voir [Applications](./apps/overview.md).
+Un connecteur doté d'un menu, avec **Afficher dans le sélecteur** activé, est une **application**, choisie dans le sélecteur — voir [Applications](./apps/overview.md).
 
 ---
 
@@ -307,7 +307,7 @@ Le pool choisi est dessiné en cartes d'étape, chacune résumant son contenu : 
 | Étape | Champs |
 |---|---|
 | **Base de données** | L'adresse, saisie comme une adresse : le **Type de base** (PostgreSQL, Oracle, MySQL, MariaDB, SQL Server, Db2, *Db2 for i (IBM i, AS/400)*, SQLite, *Annuaire LDAP*, *Serveur HTTP (une API)*), l'**Hôte**, le **Port**, et le nom propre au type — **Base**, un **Nom de service** Oracle (un **SID** si l'URL est écrite ainsi), un **Fichier** SQLite, le **DN de base** d'un annuaire, le **Chemin de base** d'un serveur. Choisir un autre type y fait passer le pool : son pilote, son port habituel ; le type choisit aussi la [variante par dialecte](./build/queries/per-dialect-sql.md) d'une requête. **Avancé : pilote, options, URL** contient le **Pilote**, les **Options** (ce qui suit le `?` de l'URL) et l'**URL** composée à partir des champs, qui reste modifiable (`${VARIABLE}` accepté). Une URL que la page ne sait pas présenter champ par champ est gardée telle qu'elle est écrite. |
-| **Compte** | L'**Utilisateur** et le **Password**, tenu hors de l'URL et chiffré à l'enregistrement ; le champ du mot de passe a un bouton afficher / masquer. Un mot de passe écrit dans l'URL est signalé, avec le bouton **Le déplacer dans le champ mot de passe**. Le compte d'un annuaire se saisit tel quel dans **Compte (DN de liaison, DOMAINE\utilisateur ou utilisateur@domaine)** ; celui d'un serveur HTTP dans **Compte**, avec sa **Signing key**, son **Certificate** et **Verify SSL** — voir [plus bas](#pool-http). |
+| **Compte** | L'**Utilisateur** et le **Mot de passe**, tenu hors de l'URL et chiffré à l'enregistrement ; le champ du mot de passe a un bouton afficher / masquer. Un mot de passe écrit dans l'URL est signalé, avec le bouton **Le déplacer dans le champ mot de passe**. Le compte d'un annuaire se saisit tel quel dans **Compte (DN de liaison, DOMAINE\utilisateur ou utilisateur@domaine)** ; celui d'un serveur HTTP dans **Compte**, avec sa **Clé de signature**, son **Certificat** et **Vérifier le certificat du serveur** — voir [plus bas](#pool-http). |
 | **Schémas**, **Liens de base** | Les valeurs des jetons `#SCHEMA.<NOM>#` et `#DBLINK.<NOM>#` — voir [plus bas](#schema-and-db-link-tokens). |
 | **Réglages fins** | Le nombre de connexions gardées par le pool, leur renouvellement, ce qui est journalisé, et ce que demande chaque base (lignes par aller-retour sur Oracle, espaces de fin, valeurs vides, compilation des requêtes sur PostgreSQL) — voir [Réglages fins](#pool-tuning). |
 
@@ -317,27 +317,27 @@ Sur Oracle, le test exécute `SELECT 1 FROM DUAL`, sur Db2 et Db2 for i `SELECT 
 
 #### Réglages fins \{#pool-tuning\}
 
-L'étape **Réglages fins** d'un pool de base de données. Chaque champ affiche une aide d'une ligne sous son libellé ; **plus** déplie la description complète. Les libellés sont cités tels que l'application les affiche.
+L'étape **Réglages fins** d'un pool de base de données. Chaque champ affiche une aide d'une ligne sous son libellé ; **plus** déplie la description complète.
 
 | Champ | Par défaut | Effet |
 |---|---|---|
-| **Connections kept open** | 5 | Nombre de connexions gardées ouvertes, prêtes à l'emploi. |
-| **Extra connections** | 10 | Nombre de connexions supplémentaires autorisées quand le serveur est chargé. |
-| **Test before use** | activé | Vérifie qu'une connexion répond encore avant de la fournir. |
-| **Renew after (seconds)** | -1 | Une connexion plus ancienne que cette durée est remplacée ; -1 la conserve indéfiniment. |
-| **Log every statement** | désactivé | Écrit chaque instruction dans le journal du serveur. Pour un diagnostic uniquement. |
-| **Let PostgreSQL compile queries** | désactivé | PostgreSQL uniquement — voir [plus bas](#pool-jit). |
-| **Rows read at most** | vide (1 000) | Nombre de lignes qu'un écran lit dans cette base, sauf indication contraire de l'écran. |
-| **Rows per round trip** | vide (valeur du pilote) | Oracle uniquement : nombre de lignes lues à chaque aller-retour. À relever entre 500 et 1 000 pour les gros volumes. |
-| **Trim trailing spaces** | désactivé | Retire les espaces qu'une colonne texte de longueur fixe ajoute en fin de valeur (Oracle `CHAR`, JD Edwards). |
-| **Fill empty values** | désactivé | À l'écriture, met un espace ou un zéro à la place d'une valeur laissée vide, pour les colonnes qui refusent le vide (colonnes texte Oracle `NOT NULL`). |
-| **Log statements and values** | désactivé | Écrit chaque instruction avec ses valeurs dans le journal du serveur. Pour un diagnostic uniquement. |
+| **Connexions gardées ouvertes** | 5 | Nombre de connexions gardées ouvertes, prêtes à l'emploi. |
+| **Connexions supplémentaires** | 10 | Nombre de connexions supplémentaires autorisées quand le serveur est chargé. |
+| **Tester avant usage** | activé | Vérifie qu'une connexion répond encore avant de la fournir. |
+| **Renouveler après (secondes)** | -1 | Une connexion plus ancienne que cette durée est remplacée ; -1 la conserve indéfiniment. |
+| **Journaliser chaque instruction** | désactivé | Écrit chaque instruction dans le journal du serveur. Pour un diagnostic uniquement. |
+| **Laisser PostgreSQL compiler** | désactivé | PostgreSQL uniquement — voir [plus bas](#pool-jit). |
+| **Lignes lues au plus** | vide (1 000) | Nombre de lignes qu'un écran lit dans cette base, sauf indication contraire de l'écran. |
+| **Lignes par aller-retour** | vide (valeur du pilote) | Oracle uniquement : nombre de lignes lues à chaque aller-retour. À relever entre 500 et 1 000 pour les gros volumes. |
+| **Supprimer les espaces de fin** | désactivé | Retire les espaces qu'une colonne texte de longueur fixe ajoute en fin de valeur (Oracle `CHAR`, JD Edwards). |
+| **Remplir les valeurs vides** | désactivé | À l'écriture, met un espace ou un zéro à la place d'une valeur laissée vide, pour les colonnes qui refusent le vide (colonnes texte Oracle `NOT NULL`). |
+| **Journaliser avec les valeurs** | désactivé | Écrit chaque instruction avec ses valeurs dans le journal du serveur. Pour un diagnostic uniquement. |
 
 ##### Compilation des requêtes sur PostgreSQL \{#pool-jit\}
 
 PostgreSQL compile (JIT) une requête qu'il estime lourde avant de l'exécuter, et ce à chaque exécution. Sur les requêtes courtes des écrans, des recherches et des tableaux de bord, l'estimation est souvent fausse et la compilation coûte alors bien plus que la requête elle-même — mesuré sur une recherche : 145 ms de compilation pour 4 ms de travail, et plusieurs secondes sur un serveur à un seul processeur. Chaque pool PostgreSQL désactive donc la compilation pour ses propres sessions ; les autres utilisateurs de la base gardent le réglage du serveur. Les collectes et les tâches Nomaflow passent par les mêmes pools, et leurs lectures lourdes sont aussi rapides, voire plus rapides, sans elle.
 
-Activer **Let PostgreSQL compile queries** rend aux sessions du pool le réglage propre à la base. Le champ est sans effet sur les autres bases.
+Activer **Laisser PostgreSQL compiler** rend aux sessions du pool le réglage propre à la base. Le champ est sans effet sur les autres bases.
 
 #### SQL Server, Db2 et IBM i \{#pool-sql-server-db2\}
 
@@ -358,17 +358,17 @@ Un pool dont l'URL commence par `http://` ou `https://` est le serveur qu'appell
 | Étape | Champ | Effet |
 |---|---|---|
 | Serveur | **Hôte**, **Port**, **Chemin de base** | L'adresse à laquelle s'ajoutent les chemins des points d'accès. Le schéma (`https` ou `http`) est le **Pilote**, sous *Avancé*. |
-| Compte | **Compte** | Le compte avec lequel le connecteur s'authentifie. Vide quand le serveur prend un jeton : le champ **Password** porte alors le jeton. |
-| Compte | **Password** | Le mot de passe du compte — ou le jeton. Chiffré à l'enregistrement ; `${VARIABLE}` accepté. |
-| Compte | **Signing key** | Pour un connecteur qui fait chaque appel au nom de l'utilisateur connecté, ou qui le nomme dans un [en-tête d'utilisateur représenté](#api-acting-user) : la clé qui signe les jetons — le texte PEM, le chemin d'un fichier PEM sur le serveur, ou le secret partagé avec le serveur. Chiffrée à l'enregistrement, comme le mot de passe. Qui la détient peut agir au nom de n'importe quel utilisateur de ce serveur : elle se protège comme la clé maître. |
-| Compte | **Certificate** | Facultatif : le certificat de la clé de signature (le texte PEM, ou le chemin du fichier `.cer` / `.pem` remis au serveur) ; son empreinte est alors écrite dans l'en-tête du jeton. |
-| Compte | **Verify SSL** | Contrôle le certificat TLS du serveur. À désactiver seulement pour un serveur de test au certificat auto-signé. |
+| Compte | **Compte** | Le compte avec lequel le connecteur s'authentifie. Vide quand le serveur prend un jeton : le champ **Mot de passe** porte alors le jeton. |
+| Compte | **Mot de passe** | Le mot de passe du compte — ou le jeton. Chiffré à l'enregistrement ; `${VARIABLE}` accepté. |
+| Compte | **Clé de signature** | Pour un connecteur qui fait chaque appel au nom de l'utilisateur connecté, ou qui le nomme dans un [en-tête d'utilisateur représenté](#api-acting-user) : la clé qui signe les jetons — le texte PEM, le chemin d'un fichier PEM sur le serveur, ou le secret partagé avec le serveur. Chiffrée à l'enregistrement, comme le mot de passe. Qui la détient peut agir au nom de n'importe quel utilisateur de ce serveur : elle se protège comme la clé maître. |
+| Compte | **Certificat** | Facultatif : le certificat de la clé de signature (le texte PEM, ou le chemin du fichier `.cer` / `.pem` remis au serveur) ; son empreinte est alors écrite dans l'en-tête du jeton. |
+| Compte | **Vérifier le certificat du serveur** | Contrôle le certificat TLS du serveur. À désactiver seulement pour un serveur de test au certificat auto-signé. |
 
 Un serveur HTTP n'exécute pas de SQL : une requête, un écran ou une copie qui le désigne est refusé, avec la raison.
 
 #### Un annuaire LDAP \{#pool-ldap\}
 
-Un pool dont l'URL commence par `ldap://` ou `ldaps://` (chiffré par TLS) est un annuaire — un Active Directory, un OpenLDAP. Il se crée comme une base de données, avec le type **Annuaire LDAP** : **Hôte**, **Port** (636 en `ldaps`, 389 en `ldap`), **DN de base** — point de départ des recherches, facultatif —, le compte saisi tel quel dans **Compte (DN de liaison, DOMAINE\utilisateur ou utilisateur@domaine)** (`cn=liberty,ou=services,dc=example,dc=com`, `EXAMPLE\svc_liberty`, `svc_liberty@example.com`), et le **Password**, conservé comme celui de tout pool (`ENC:` ou `${VARIABLE}`). **Tester la connexion** s'authentifie une fois avec le compte puis se déconnecte.
+Un pool dont l'URL commence par `ldap://` ou `ldaps://` (chiffré par TLS) est un annuaire — un Active Directory, un OpenLDAP. Il se crée comme une base de données, avec le type **Annuaire LDAP** : **Hôte**, **Port** (636 en `ldaps`, 389 en `ldap`), **DN de base** — point de départ des recherches, facultatif —, le compte saisi tel quel dans **Compte (DN de liaison, DOMAINE\utilisateur ou utilisateur@domaine)** (`cn=liberty,ou=services,dc=example,dc=com`, `EXAMPLE\svc_liberty`, `svc_liberty@example.com`), et le **Mot de passe**, conservé comme celui de tout pool (`ENC:` ou `${VARIABLE}`). **Tester la connexion** s'authentifie une fois avec le compte puis se déconnecte.
 
 Ce qui lit un annuaire désigne le pool au lieu de porter un serveur et un compte : le **Pool d'annuaire** de l'[étape `ldap_sync`](../nomaflow/steps.md#ldap-sync) d'une tâche, et le code d'une application par `connectors.pools.directory(name)`. Un annuaire n'exécute pas de SQL, et un pool de base de données n'est pas un annuaire : l'une ou l'autre erreur est refusée, avec le nom du pool. `connectors.pools.where(name)` indique où pointe un pool — hôte, port, base ou DN de base — sans son compte : ce qu'un rapport imprime d'un système.
 
@@ -481,15 +481,15 @@ La carte **Réglages** d'un connecteur SQL regroupe ses réglages de connexion.
 
 | Champ | Effet |
 |---|---|
-| **Database** | Le pool sur lequel s'exécutent les requêtes — une liste des pools définis dans *Liberty Next → Administrer → Pools*. Le connecteur reprend l'adresse, les identifiants et le type de base du pool. |
-| **Other databases** | Les autres bases que l'utilisateur peut choisir — les mêmes écrans sur un autre environnement. Voir [Un connecteur sur plusieurs bases](#multi-pool). |
-| **Show in the application list** | Affiche le connecteur comme une application dans le sélecteur en haut du menu latéral — avec un menu, voir [Faire d'un connecteur une application](./build/menus/make-connector-an-app.md). |
-| **Home page** | L'entrée de menu ouverte quand l'application est choisie. |
-| **Home page per role** | Une entrée d'accueil par rôle : un utilisateur arrive sur l'entrée du premier de ses rôles listé ici, sinon sur **Home page**. |
-| **Serves the applications** | Les applications sous licence dont le connecteur fait partie : il est chargé si la licence couvre l'une d'elles. Vide : il est indépendant. Voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications). |
-| **Rows read at most** | Nombre maximal de lignes d'une lecture par défaut ; sinon celui du pool, puis 1 000. La limite d'un écran ou d'une requête l'emporte. |
-| **Optional schema names** | Les noms de schéma qu'une base n'est pas tenue de définir : un tel nom prend alors la valeur d'un autre (`UDO_SEC` = `SY`). Voir [Noms de schéma facultatifs](#schema-defaults). |
-| **Column prefix length** | Longueur du préfixe de table dans les noms de colonnes (JD Edwards : `2`, pour que `ABCO`, `MCCO` et `SDCO` portent tous l'élément `CO`). Utilisé par le [périmètre de données](./build/secure/roles-and-permissions.md#data-scope) des rôles. `0` : les noms de colonnes sont les éléments. |
+| **Base de données** | Le pool sur lequel s'exécutent les requêtes — une liste des pools définis dans *Liberty Next → Administrer → Pools*. Le connecteur reprend l'adresse, les identifiants et le type de base du pool. |
+| **Autres bases de données** | Les autres bases que l'utilisateur peut choisir — les mêmes écrans sur un autre environnement. Voir [Un connecteur sur plusieurs bases](#multi-pool). |
+| **Afficher dans le sélecteur** | Affiche le connecteur comme une application dans le sélecteur en haut du menu latéral — avec un menu, voir [Faire d'un connecteur une application](./build/menus/make-connector-an-app.md). |
+| **Page d'accueil** | L'entrée de menu ouverte quand l'application est choisie. |
+| **Page d'accueil par rôle** | Une entrée d'accueil par rôle : un utilisateur arrive sur l'entrée du premier de ses rôles listé ici, sinon sur **Page d'accueil**. |
+| **Applications servies** | Les applications sous licence dont le connecteur fait partie : il est chargé si la licence couvre l'une d'elles. Vide : il est indépendant. Voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications). |
+| **Lignes lues au plus** | Nombre maximal de lignes d'une lecture par défaut ; sinon celui du pool, puis 1 000. La limite d'un écran ou d'une requête l'emporte. |
+| **Noms de schéma facultatifs** | Les noms de schéma qu'une base n'est pas tenue de définir : un tel nom prend alors la valeur d'un autre (`UDO_SEC` = `SY`). Voir [Noms de schéma facultatifs](#schema-defaults). |
+| **Longueur du préfixe de colonne** | Longueur du préfixe de table dans les noms de colonnes (JD Edwards : `2`, pour que `ABCO`, `MCCO` et `SDCO` portent tous l'élément `CO`). Utilisé par le [périmètre de données](./build/secure/roles-and-permissions.md#data-scope) des rôles. `0` : les noms de colonnes sont les éléments. |
 
 ### Éditeur de requête
 
@@ -497,9 +497,9 @@ La carte **Réglages** d'un connecteur SQL regroupe ses réglages de connexion.
 
 | Étape | Champs |
 |---|---|
-| **Ce que c'est** | **Label** et **Description** — affichés dans les listes de choix, et lus par l'assistant IA pour choisir ses requêtes. Le nom utilisé dans l'URL (`/api/sql/billing/<nom>`) et dans la permission (`sql:billing:<nom>`) est celui de l'en-tête. |
-| **Instruction** | **SQL** — l'instruction, avec ses paramètres `:nom` et ses valeurs serveur `{{JETON}}` ; un texte unique, ou une variante par base de données (voir [Variantes SQL par dialecte](./build/queries/per-dialect-sql.md)). **Writable** — désactivé : seul un SELECT est accepté ; activé : INSERT / UPDATE / DELETE / CALL / MERGE. |
-| **Paramètres** | Les paramètres déclarés, une ligne chacun : **Name**, **Label**, **Default**, **Help**, **Example**, **Choices**, **Required** — voir [Liaison de paramètres](./build/queries/parameter-binding.md). |
+| **Ce que c'est** | **Libellé** et **Description** — affichés dans les listes de choix, et lus par l'assistant IA pour choisir ses requêtes. Le nom utilisé dans l'URL (`/api/sql/billing/<nom>`) et dans la permission (`sql:billing:<nom>`) est celui de l'en-tête. |
+| **Instruction** | **Instruction** — le SQL, avec ses paramètres `:nom` et ses valeurs serveur `{{JETON}}` ; un texte unique, ou une variante par base de données (voir [Variantes SQL par dialecte](./build/queries/per-dialect-sql.md)). **Modifie les données** — désactivé : seul un SELECT est accepté ; activé : INSERT / UPDATE / DELETE / CALL / MERGE. |
+| **Paramètres** | Les paramètres déclarés, une ligne chacun : **Nom**, **Libellé**, **Valeur par défaut**, **Aide**, **Exemple**, **Valeurs permises**, **Obligatoire** — voir [Liaison de paramètres](./build/queries/parameter-binding.md). |
 
 L'éditeur SQL colore la syntaxe et complète les noms de tables et de colonnes à partir du pool. Au-dessus, **Jeton** insère une valeur serveur (`{{LOGIN}}`, `{{SYSDATE}}`…) ou l'un des schémas du pool, **Assistant** ouvre le constructeur de SELECT, et **Tester** essaie une instruction de lecture sur le pool du connecteur.
 
@@ -518,7 +518,7 @@ Une valeur de DB link non vide doit être une référence `@lien` nue (commence 
 
 #### Noms de schéma facultatifs \{#schema-defaults\}
 
-Certaines tables se trouvent dans leur bibliothèque habituelle sur la plupart des installations, et ailleurs sur quelques-unes. Plutôt qu'une seconde requête, le connecteur déclare le nom de schéma comme facultatif, dans **Optional schema names** sur sa carte **Réglages** : une ligne par nom, avec le nom dont il reprend la valeur quand la base ne le définit pas — `UDO_SEC` = `SY`.
+Certaines tables se trouvent dans leur bibliothèque habituelle sur la plupart des installations, et ailleurs sur quelques-unes. Plutôt qu'une seconde requête, le connecteur déclare le nom de schéma comme facultatif, dans **Noms de schéma facultatifs** sur sa carte **Réglages** : une ligne par nom, avec le nom dont il reprend la valeur quand la base ne le définit pas — `UDO_SEC` = `SY`.
 
 `#SCHEMA.UDO_SEC#` vaut alors le `UDO_SEC` du pool quand celui-ci en définit un, et son `SY` sinon. Les liens de base suivent la même règle : `#DBLINK.UDO_SEC#` vaut le lien `UDO_SEC` du pool, à défaut son lien `SY`. Les requêtes nomment la table une seule fois ; seule l'installation qui diffère ajoute une ligne dans les **Schémas** de son pool (et dans ses **Liens de base**, si besoin).
 
@@ -535,7 +535,7 @@ Cocher **Oracle thick mode** dans **Liberty Next → Administrer → App** (sect
 
 ### Un connecteur sur plusieurs bases \{#multi-pool\}
 
-Un même connecteur SQL peut s'appuyer sur **plusieurs bases** — une par environnement : production, recette, développement, ou deux installations JD Edwards — sans cloner le connecteur ni dupliquer ses écrans. **Database** désigne sa base principale ; **Other databases** liste les autres (deux listes des pools configurés, sur la carte **Réglages** du connecteur). Les mêmes requêtes nommées et les mêmes écrans s'exécutent alors sur n'importe laquelle de ces bases.
+Un même connecteur SQL peut s'appuyer sur **plusieurs bases** — une par environnement : production, recette, développement, ou deux installations JD Edwards — sans cloner le connecteur ni dupliquer ses écrans. **Base de données** désigne sa base principale ; **Autres bases de données** liste les autres (deux listes des pools configurés, sur la carte **Réglages** du connecteur). Les mêmes requêtes nommées et les mêmes écrans s'exécutent alors sur n'importe laquelle de ces bases.
 
 #### L'environnement choisi sous la liste des applications \{#pool-picker\}
 
@@ -565,7 +565,7 @@ Une étape qui nomme son propre **Environnement** travaille sur celui-ci (pour u
 
 #### Ce qui est accessible \{#pool-reach\}
 
-L'ensemble accessible est la **Database** plus les **Other databases** : une requête ou une tâche ne peut jamais atteindre un pool en dehors, et seuls les **noms** de pool arrivent dans la liste — jamais d'URL ni d'identifiants. Un connecteur sans autre base ne s'exécute que sur sa base principale. Un appel à l'API désigne l'environnement par l'en-tête `X-Liberty-Pool` — voir [API REST → Conventions](../references/rest-api.md#conventions).
+L'ensemble accessible est la **Base de données** plus les **Autres bases de données** : une requête ou une tâche ne peut jamais atteindre un pool en dehors, et seuls les **noms** de pool arrivent dans la liste — jamais d'URL ni d'identifiants. Un connecteur sans autre base ne s'exécute que sur sa base principale. Un appel à l'API désigne l'environnement par l'en-tête `X-Liberty-Pool` — voir [API REST → Conventions](../references/rest-api.md#conventions).
 
 Un connecteur API appelé depuis ces écrans — AIS, pour JD Edwards — suit les mêmes environnements : voir [Un serveur par environnement](#api-environments).
 
@@ -688,7 +688,7 @@ Un connecteur API appelle une API web. Son serveur — adresse, compte, secrets,
 
 | Étape | Contenu |
 |---|---|
-| **Connexion** | Section *Application* : **Afficher dans le sélecteur**, **Accueil**, **Accueil par rôle** — une page d'accueil différente pour les utilisateurs d'un rôle : le rôle et l'entrée de menu se choisissent tous deux, une ligne par rôle —, et **Sert les applications** — les applications sous licence dont le connecteur fait partie, choisies parmi les autres connecteurs : il est chargé si la licence couvre l'une d'elles (voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications)). Section *Connexion* : **Serveur** — un pool de type serveur HTTP, ou *Réglé sur ce connecteur* ; avec un pool, l'adresse, le compte, le mot de passe ou le jeton et le contrôle TLS sont lus dans ce pool. Sans pool, **URL de base** (`https://api.example.com`, `${VARIABLE}` accepté) et **Vérification SSL** (*true*, *false*, ou une variable comme `${API_VERIFY_SSL:-true}`, conservée telle quelle) se règlent ici. **Délai (ms)** dans les deux cas. Section *En-têtes par défaut* : **En-têtes**, des paires `Clé:Valeur` séparées par des points-virgules, envoyées avec chaque requête. |
+| **Connexion** | Section *Application* : **Afficher dans le sélecteur**, **Page d'accueil**, **Page d'accueil par rôle** — une page d'accueil différente pour les utilisateurs d'un rôle : le rôle et l'entrée de menu se choisissent tous deux, une ligne par rôle —, et **Sert les applications** — les applications sous licence dont le connecteur fait partie, choisies parmi les autres connecteurs : il est chargé si la licence couvre l'une d'elles (voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications)). Section *Connexion* : **Serveur** — un pool de type serveur HTTP, ou *Réglé sur ce connecteur* ; avec un pool, l'adresse, le compte, le mot de passe ou le jeton et le contrôle TLS sont lus dans ce pool. Sans pool, **URL de base** (`https://api.example.com`, `${VARIABLE}` accepté) et **Vérification SSL** (*true*, *false*, ou une variable comme `${API_VERIFY_SSL:-true}`, conservée telle quelle) se règlent ici. **Délai (ms)** dans les deux cas. Section *En-têtes par défaut* : **En-têtes**, des paires `Clé:Valeur` séparées par des points-virgules, envoyées avec chaque requête. |
 | **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). |
 | **Environnements** | Un serveur par environnement, pour un connecteur utilisé avec plusieurs environnements JDE — voir [Un serveur par environnement](#api-environments). |
 | **Points d'accès** | Les points d'accès nommés — voir [Points d'accès d'API](./build/api-endpoints.md). |
@@ -840,14 +840,17 @@ Certains serveurs acceptent un compte de service et apprennent, appel par appel,
 | Champ | Défaut | Effet |
 |---|---|---|
 | **En-tête** | vide | L'en-tête où le serveur lit l'utilisateur (NomaUBL : `X-Acting-User`). Vide : jamais envoyé, et les autres champs sont masqués. |
-| **Clé de signature** | — | Le secret partagé avec le serveur (`HS…`) ou une clé privée PEM (`RS…`). Chiffrée à l'enregistrement. Quand le connecteur désigne un [pool serveur](#pool-http), c'est la **Signing key** du pool, et le champ n'apparaît pas ici. |
+| **Quels appels** | *Les points d'accès marqués seulement* | Ou *Chaque appel* : chaque point d'accès nomme l'utilisateur connecté, et le serveur applique partout ses droits — un point d'accès peut encore s'y soustraire (voir plus bas). |
+| **Clé de signature** | — | Le secret partagé avec le serveur (`HS…`) ou une clé privée PEM (`RS…`). Chiffrée à l'enregistrement. Quand le connecteur désigne un [pool serveur](#pool-http), c'est la **Clé de signature** du pool, et le champ n'apparaît pas ici. |
 | **Signature** | `HS256` | `HS256`, `HS384`, `HS512`, `RS256`, `RS384` ou `RS512` — selon ce que vérifie le serveur. |
 | **Attribut de l'utilisateur** | vide | L'attribut de l'utilisateur qui porte son nom sur le serveur. Vide : son nom d'utilisateur Liberty. |
 | **Nom envoyé** | *Tel qu'écrit* | Ou *En majuscules (JD Edwards)*. |
 | **Champ qui porte l'utilisateur** | `sub` | La revendication du jeton qui contient le nom. |
 | **Valide pendant (secondes)** | `300` | De 30 à 3600. |
 
-L'en-tête n'accompagne que les points d'accès marqués pour cela : dans l'étape **L'appel** d'un point d'accès, **Nommer l'utilisateur connecté au serveur (l'en-tête utilisateur représenté du connecteur)** — voir [Points d'accès d'API](./build/api-endpoints.md#call). Sans utilisateur connecté — une tâche, une planification — ou sans clé de signature encore renseignée, aucun en-tête n'est envoyé et c'est le compte du connecteur qui agit.
+Avec *Les points d'accès marqués seulement*, l'en-tête n'accompagne que les points d'accès marqués pour cela : dans l'étape **L'appel** d'un point d'accès, **Nommer l'utilisateur connecté au serveur (l'en-tête utilisateur représenté du connecteur)** — voir [Points d'accès d'API](./build/api-endpoints.md#call). Avec *Chaque appel*, la case est cochée sur chaque point d'accès et devient *Nommer l'utilisateur connecté au serveur (le connecteur le nomme sur chaque appel : décocher pour garder celui-ci au compte du connecteur)* : un point d'accès décoché reste au compte du connecteur — un compte tenu à jour par une tâche, par exemple.
+
+Un appel fait pour personne — une tâche planifiée, une vérification que le serveur mène de lui-même — ne porte aucun en-tête, et c'est le compte du connecteur qui agit ; de même tant qu'aucune clé de signature n'est renseignée. Une tâche lancée à la main (**Exécuter**) agit au nom de la personne qui l'a lancée ; une tâche planifiée, avec le compte du connecteur.
 
 Quand le nom d'un utilisateur sur ce serveur diffère de son nom d'utilisateur Liberty, un administrateur le renseigne dans **Administrer → Accès → Utilisateurs**, dans les **Comptes sur les applications** de l'utilisateur — un champ par application dont le connecteur désigne un **Attribut de l'utilisateur**, que le champ remplit ; vide, c'est son nom d'utilisateur Liberty qui est envoyé. Voir [Utilisateurs](./build/secure/users.md#accounts).
 

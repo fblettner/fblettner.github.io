@@ -302,9 +302,9 @@ Le concepteur **se lit comme l'écran** : six étapes dessinées en flux — **C
 
 | Étape | Sections | La carte indique | Contenu |
 |---|---|---|---|
-| **Ce qu'il est** | Général | Le libellé de l'écran, *lecture seule*. | Identité (libellé et description, chacun aussi dans les autres langues), surcharge du connecteur, table d'audit, plafond de lignes, colonnes clés, indicateurs de comportement (chargement automatique, éditable, importable), regroupement, vue arborescente, graphique par défaut, comportement au clic sur une ligne. |
+| **Ce qu'il est** | Général | Le libellé de l'écran, *lecture seule*. | Identité (libellé et description, chacun aussi dans les autres langues), surcharge du connecteur, table d'audit, plafond de lignes, colonnes clés, indicateurs de comportement (chargement automatique, éditable, importable), regroupement, vue arborescente, graphique par défaut, comportement au clic sur une ligne, et ce que l'application de l'écran lui fournit ([Depuis l'application](#from-the-application)). |
 | **Données** | Requêtes | La requête de lecture et le nombre de requêtes d'enregistrement — en **orange** si aucune requête de lecture n'est réglée, ou si un écran modifiable n'a rien pour enregistrer. | La lecture (obligatoire), la mise à jour, l'insertion et la suppression — des requêtes du connecteur, ou des [points d'accès d'API](./api-screens.md) ; **Enregistre par** pour un écran lu en SQL et enregistré par une API. |
-| **Grille** | Colonnes · Vues · Résumé | Le nombre de colonnes, de filtres et de vues, *une synthèse*. | Les colonnes ; les [vues](../../saved-views.md) partagées de la grille, la période et les choix du haut, les groupes avec effectifs, et les [vues Lecture, Édition et Liste](./views.md) ou *One record* ; les colonnes de regroupement de la [vue Résumé](../../saved-views.md#summary). |
+| **Grille** | Colonnes · Vues · Résumé | Le nombre de colonnes, de filtres et de vues, *une synthèse*. | Les colonnes ; les [vues](../../saved-views.md) partagées de la grille, la période et les choix du haut, les groupes avec effectifs, et les [vues Lecture, Édition et Liste](./views.md) ou *Un seul enregistrement* ; les colonnes de regroupement de la [vue Résumé](../../saved-views.md#summary). |
 | **Fiche** | Dialogue | Le nombre d'onglets et de champs, ou *pas de fiche*. | Le constructeur visuel — **Ajouter un champ** / **Dialogue** / **Inspecteur** — où les champs s'ajoutent aux onglets. Optionnel : un écran sans fiche fonctionne comme un tableau en lecture seule ou en édition de grille. |
 | **Actions** | Actions · Menu de ligne | Les actions de la barre d'outils, celles du menu de ligne, celles de l'enregistrement et du chargement. | *Hooks de dialogue* (on_load / on_save / on_cancel), boutons de la *Barre d'outils*, *Hooks de ligne* (on_insert / on_update / on_delete / on_duplicate), et le menu contextuel de la ligne. |
 | **Sortie** | Export | *export : N feuille(s)*, ou *l'export de la grille*. | L'export xlsx multi-feuilles — optionnel. |
@@ -312,6 +312,17 @@ Le concepteur **se lit comme l'écran** : six étapes dessinées en flux — **C
 ### Les colonnes \{#columns-list\}
 
 **Grille → Colonnes** est une liste, avec les réglages de la colonne choisie à côté. Chaque ligne donne le nom de la colonne, son libellé — celui de l'écran, sinon celui du dictionnaire — et l'essentiel, visible sans l'ouvrir : *clé*, *filtre*, *masquée*, *obligatoire*, *lecture seule*, *sensible*, et sa nature de champ. Une ligne se déplace par sa poignée, **Ajouter une colonne** en ajoute une, la croix en retire une ; au-delà de six colonnes, une zone de filtre réduit la liste (le déplacement est alors désactivé). À côté de la liste, les réglages de la colonne choisie se répartissent en six onglets — **General**, **Display**, **Filter**, **Rules**, **Edit**, **Defaults** —, décrits sur la page [Colonnes](./columns.md) ; une condition ou une autre nature de champ s'ouvre dans le même panneau, avec un fil d'Ariane pour revenir à la colonne.
+
+### Depuis l'application \{#from-the-application\}
+
+En fin d'étape *Ce qu'il est*, sous **Au clic sur une ligne**, la section **Depuis l'application** désigne deux fonctions de l'application de l'écran, choisies chacune dans la liste de ses fonctions (*Choisir une fonction…*) :
+
+| Champ | Effet |
+|---|---|
+| **Vue par défaut depuis** | La fonction qui donne à la grille sa vue par défaut, comme l'application elle-même est paramétrée : les colonnes affichées et leur ordre, leurs titres dans la langue du lecteur, les largeurs, le retour à la ligne, l'alignement, le tri et un plafond de lignes. Elle remplace la vue partagée par défaut de l'écran ; la vue propre d'un utilisateur l'emporte toujours — voir [La vue de l'application](../../saved-views.md#app-view). |
+| **Droits depuis** | La fonction qui donne les droits de l'utilisateur connecté dans l'application. Une action qui désigne un **Droit** n'est proposée que s'il est accordé — voir [Selon les droits accordés par l'application](./actions-and-lifecycle.md#rights). Une fois ce champ renseigné, trois champs suivent : **Droit d’ajouter**, **Droit de modifier**, **Droit de supprimer** — les droits qu'exigent les opérations sur un enregistrement (vide : *aucun*). |
+
+Les deux sont lues à l'ouverture de l'écran, au nom de l'utilisateur connecté ; un écran qui n'en désigne aucune s'ouvre comme avant.
 
 Les pages suivantes de cette section décrivent chaque étape comme une tâche distincte.
 
@@ -323,23 +334,24 @@ Les réglages d'un écran, regroupés par finalité, sous les libellés du conce
 
 | Groupe | Champs |
 |---|---|
-| **Identité** | **Id**, **Label**, **Description** (chacun avec ses traductions), **Application of the data** *(vide = celle de l'écran)* |
-| **Lecture** | **Read** (obligatoire), **Load on opening**, **Rows read at most**, **Rows per page** (vide = le réglage de l'installation), **Key columns** |
-| **Enregistrement** | **Save a change**, **Add**, **Delete**, **Save through** |
-| **Édition et affichage** | **Columns**, **Related tables**, **Edit in the grid**, **Editable only when**, **Read only** (un clic sur une ligne ouvre le dialogue en consultation — ni enregistrement, ni verrou —, ses onglets de détail se chargeant à partir de la ligne), **No new record**, **Import from a file**, **Grouped by**, **Tree view**, **Chart** |
-| **Vues et résumé** | **Saved layouts** (vues partagées), **Reader view**, **Editor view**, **Rows view**, **One record** — voir [Vues d'un écran](./views.md) —, **Summary view**, **Before / after view** |
-| **Paquets de modifications** | **Track changes**, **Tracked as**, **Steps after a transfer** — voir [Paquets de modifications](../../../nomaflow/change-packages.md) |
-| **Audit** | **History table** (ex. `AUD_USERS` — duplique les écritures avec AUD_ACTION / AUD_USER / AUD_DATE) |
-| **Formulaire** | **Record form** *(optionnel — le formulaire posé sur le tableau)* |
-| **Actions** | **Buttons** (barre d'outils), **Row menu** (clic droit), **After adding** / **After a change** / **After deleting** / **After duplicating** |
-| **Clic sur une ligne** | **A click opens the form of** + **In the application** + **Values handed over** *(ouvre un écran voisin comme dialogue)* OU **A click opens the page** + **The page only when** *(ouvre une page de l'application, sur place — voir [Une page ouverte depuis une ligne](./views.md#row-page))* |
-| **Export** | **Export to workbooks** *(un fichier Excel par groupe, une feuille par sous-groupe)* |
+| **Identité** | **Id**, **Libellé**, **Description** (chacun aussi dans les autres langues, dans le bloc **Dans les autres langues** en fin d'étape), **Application des données** *(vide = celle de l'écran)* |
+| **Lecture** | **Lecture** (obligatoire), **Charger à l’ouverture**, **Lignes lues au plus**, **Lignes par page** (vide = le réglage de l'installation), **Relire toutes les (secondes)** (un [écran en direct](./views.md#live)), **Colonnes clés** |
+| **Enregistrement** | **Mise à jour**, **Ajout**, **Suppression**, **Enregistre par** |
+| **Édition et affichage** | **Colonnes**, **Tables liées**, **Modifier dans la grille**, **Modifiable seulement si**, **Lecture seule** (un clic sur une ligne ouvre le dialogue en consultation — ni enregistrement, ni verrou —, ses onglets de détail se chargeant à partir de la ligne), **Pas de nouvel enregistrement**, **Importer un fichier**, **Regroupé par**, **Vue Arbre**, **Graphique** |
+| **Vues et résumé** | **Vues enregistrées** (vues partagées), **Vues en boutons** (les vues partagées en boutons au-dessus de la grille — voir [Des vues qui changent la lecture de la liste](../../saved-views.md#views-params)), **Vue Lecture**, **Vue Édition**, **Vue Liste**, **Un seul enregistrement** — voir [Vues d'un écran](./views.md) —, **Vue Résumé**, **Vue avant / après** |
+| **Paquets de modifications** | **Suivre les changements**, **Suivi sous le nom**, **Étapes après un transfert** — voir [Paquets de modifications](../../../nomaflow/change-packages.md) |
+| **Audit** | **Table d’historique** (ex. `AUD_USERS` — duplique les écritures avec AUD_ACTION / AUD_USER / AUD_DATE) |
+| **Formulaire** | **Formulaire** *(optionnel — le formulaire posé sur le tableau)* |
+| **Actions** | **Boutons** (barre d'outils), **Menu de ligne** (clic droit), **Après un ajout** / **Après une modification** / **Après une suppression** / **Après une duplication** |
+| **Clic sur une ligne** | **Un clic ouvre le formulaire de** + **Dans l’application** + **Valeurs transmises** *(ouvre un écran voisin comme dialogue)* OU **Un clic ouvre la page** + **La page seulement si** *(ouvre une page de l'application, sur place — voir [Une page ouverte depuis une ligne](./views.md#row-page))* |
+| **Depuis l'application** | **Vue par défaut depuis**, **Droits depuis**, **Droit d’ajouter**, **Droit de modifier**, **Droit de supprimer** — voir [Depuis l'application](#from-the-application) |
+| **Export** | **Export en classeurs** *(un fichier Excel par groupe, une feuille par sous-groupe)* |
 
 ---
 
 ## Mode lecture seule
 
-Cocher **Read only** sur un écran (une case à cocher de l'étape *Ce qu'il est*) pour rendre toute la vue non modifiable. Le titre du dialogue commence alors par **Consulter** au lieu de **Modifier** (*Consulter · Clients*) ; le réglage masque les boutons *Enregistrer*, *Supprimer* et *Dupliquer* du dialogue, les boutons *Ajouter* et *Supprimer la sélection* de la grille, l'édition de cellule en ligne, le collage et l'import Excel — dans les éditeurs de tables imbriquées aussi. C'est plus fort que *No new record* (qui ne bloque que les insertions) : c'est le bon réglage pour un écran de référence ou d'audit qui ne doit jamais être modifié depuis l'interface. Les permissions côté serveur s'appliquent en plus, indépendamment.
+Cocher **Lecture seule** sur un écran (une case à cocher de l'étape *Ce qu'il est*) pour rendre toute la vue non modifiable. Le titre du dialogue commence alors par **Consulter** au lieu de **Modifier** (*Consulter · Clients*) ; le réglage masque les boutons *Enregistrer*, *Supprimer* et *Dupliquer* du dialogue, les boutons *Ajouter* et *Supprimer la sélection* de la grille, l'édition de cellule en ligne, le collage et l'import Excel — dans les éditeurs de tables imbriquées aussi. C'est plus fort que *Pas de nouvel enregistrement* (qui ne bloque que les insertions) : c'est le bon réglage pour un écran de référence ou d'audit qui ne doit jamais être modifié depuis l'interface. Les permissions côté serveur s'appliquent en plus, indépendamment.
 
 ---
 

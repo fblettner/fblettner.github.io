@@ -164,7 +164,7 @@ Un changement de licence s'applique aussitôt : les applications, leurs menus et
 
 ### Connecteur au service d'une application \{#connector-applications\}
 
-Une application peut reposer sur plusieurs connecteurs — le sien, une seconde base, un connecteur qui porte ses services. Le réglage d'un connecteur qui désigne les applications sous licence dont il fait partie s'appelle **Serves the applications** sur un connecteur SQL (carte **Réglages**) et **Sert les applications** sur un connecteur API (étape **Connexion**) — voir [Connecteurs](../../connectors.md#connection-fields) :
+Une application peut reposer sur plusieurs connecteurs — le sien, une seconde base, un connecteur qui porte ses services. Le réglage d'un connecteur qui désigne les applications sous licence dont il fait partie s'appelle **Applications servies** sur un connecteur SQL (carte **Réglages**) et **Sert les applications** sur un connecteur API (étape **Connexion**) — voir [Connecteurs](../../connectors.md#connection-fields) :
 
 - le connecteur est chargé si la clé couvre l'une de ces applications, et écarté sinon ;
 - une application sous licence dont les données sont lues par une autre application désigne cette dernière : son connecteur reste chargé pour elle, sans que son menu, ses pages, ses fonctions ni ses tâches soient proposés ;

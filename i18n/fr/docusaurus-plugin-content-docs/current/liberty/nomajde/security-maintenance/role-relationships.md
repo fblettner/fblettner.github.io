@@ -106,4 +106,4 @@ La sécurité effective d'un rôle parent dérive de ces affectations ; branchez
 - **Toujours fixer une date d'expiration** sauf si la relation est vraiment permanente. Les héritages bornés dans le temps remontent sur le tableau de bord avant leur expiration — pratique bien plus sûre que des octrois sans terme.
 - **Utiliser l'upload Excel** pour les lots livrés par l'intégrateur. Le flux *Ajouter* gère les lignes unitaires ; l'upload est fait pour la dizaine ou vingtaine de lignes qui accompagnent un nouveau module.
 - **Trier par *Date d'expiration* croissante** pour faire remonter les prochaines expirations — liste naturelle pour la revue d'accès mensuelle.
-- **Contrôler *Nomasx-1 → Conflits → Synthèse par rôle*** après l'attribution d'un nouvel héritage — combiner deux rôles crée souvent un conflit SoD invisible sur chaque rôle pris séparément.
+- **Contrôler *Nomasx-1 → Applications → Conflits → Rôles*** après l'attribution d'un nouvel héritage — combiner deux rôles crée souvent un conflit SoD invisible sur chaque rôle pris séparément.

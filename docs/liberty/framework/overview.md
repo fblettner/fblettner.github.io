@@ -83,7 +83,7 @@ Around those five sit the supporting layers: the [dictionary](./dictionary.md) f
 
 Every concept page on this site opens with **what it is, why it exists, when you create one, how it fits with the others**. Once you've read those five, the framework's surface is essentially mapped.
 
-In the application itself, **Liberty Next → Overview** lists the applications of the installation and the eight steps an application is built in, and the **Studio** shows one application as a map — its menu, its screens, the data they use and the services they call — where every piece is edited in place. See [Overview and Studio](./studio.md). **Liberty Next → Build → New application** makes a whole application — its database, its tables, its screens, its menu — in one page: see [New application](./new-application.md).
+In the application itself, **Liberty Next → Overview** lists the applications of the installation, those of the delivery that can be added — each with its page: what it brings, what it needs, **Install** —, and the eight steps an application is built in, and the **Studio** shows one application as a map — its menu, its screens, the data they use and the services they call — where every piece is edited in place. See [Overview and Studio](./studio.md). **Liberty Next → Build → New application** makes a whole application — its database, its tables, its screens, its menu — in one page: see [New application](./new-application.md).
 
 ---
 

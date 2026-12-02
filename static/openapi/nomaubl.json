@@ -70,6 +70,19 @@
         }
       }
     },
+    "/api/auth/me": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "The request's user and what it may do",
+        "description": "The user the request acts as, as the session gives it: username, role, pages, companies, settings, readonly and actions (the effective action keys: none for a read-only role, every key for a role without an action list), and via: the application account the request came through, null for a direct call.\n\nActing user: an application signed in with an account whose role has the acting-user right may send on any route the header X-Acting-User, a JWT signed HS256 with global.actingUserSecret (claims sub = an enabled NomaUBL username, exp at most 600 s ahead). The whole request then runs with that user's rights (pages, companies, row filters, actions) and a change is logged with both names; a refused header answers 403 {success:false, error, code: forbidden}. Without the header, the caller's own rights apply, as before. An action the role does not allow answers {success:false, error: 'Action not allowed', code: 'forbidden', action: <key>}.\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "authEnabled": true, "user": { "username": "jdupont", "role": "accounting", "readonly": false, "actions": ["invoice.edit", "invoice.resend"] }, "via": "liberty" } } } }
+          }
+        }
+      }
+    },
     "/api/auth/session": {
       "get": {
         "tags": ["Auth"],
@@ -288,7 +301,7 @@
       "get": {
         "tags": ["Auth"],
         "summary": "List all users",
-        "description": "Returns the list of all registered users with their profiles (username, role, fullName, email, active status).\n\nPasswords are never included in the response. Requires authentication. Typically restricted to admin users in the frontend.\n\n**Access:** any signed-in user.",
+        "description": "Returns the list of all registered users with their profiles (username, role, fullName, email, active status, forcePasswd, localLogin: false when the account has no local password and signs in through single sign-on only; such an account can never sign in locally, and no password-reset link is sent to it).\n\nPasswords are never included in the response. Requires authentication. Typically restricted to admin users in the frontend.\n\n**Access:** any signed-in user.",
         "responses": {
           "200": {
             "description": "Success",
@@ -318,7 +331,7 @@
         "tags": ["Auth"],
         "x-permission": "settings (feature); without it, a user's own name and email only (same role, still active, no password)",
         "summary": "Update a user",
-        "description": "Updates an existing user's role, fullName, email, active status, and optionally resets their password (forcePasswordChange, default true, asks for a new one at the next local login).\n\nThe username is specified in the URL path. If newPassword is provided, the user's password is changed without requiring the old password (admin reset). Requires authentication.\n\n**Access:** settings (feature); without it, a user's own name and email only (same role, still active, no password).",
+        "description": "Updates an existing user's role, fullName, email, active status, and optionally resets their password (forcePasswordChange, default true, asks for a new one at the next local login).\n\nA field not sent keeps its stored value; active and forcePasswordChange take a JSON boolean or the text \"true\" / \"false\". The username is specified in the URL path. If newPassword is provided, the user's password is changed without requiring the old password (admin reset). Requires authentication.\n\n**Access:** settings (feature); without it, a user's own name and email only (same role, still active, no password).",
         "parameters": [
           { "name": "username", "in": "path", "schema": { "type": "string" }, "description": "Username to update", "required": true }
         ],
@@ -378,7 +391,7 @@
         "tags": ["Auth"],
         "x-permission": "settings (feature)",
         "summary": "Create a new role",
-        "description": "Creates a new role with the specified permissions.\n\nThe name must be unique. The pages field is a comma-separated list of allowed page identifiers (or '*' for all pages). The companies field restricts which company codes (UHKCO) the role can access. The settings flag controls access to the configuration management UI. Requires authentication.\n\n**Access:** settings (feature).",
+        "description": "Creates a new role with the specified permissions.\n\nPage and action ids must be those of GET /api/auth/roles/catalog: an unknown id answers HTTP 400 {success:false, code: \"unknown-ids\", unknown: {pages:[…], actions:[…]}} (an update keeps any id, so an older role stays editable). The name must be unique. The pages field is a comma-separated list of allowed page identifiers (or '*' for all pages). The companies field restricts which company codes (UHKCO) the role can access. The settings flag controls access to the configuration management UI. Requires authentication.\n\n**Access:** settings (feature).",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateRoleRequest" } } }
@@ -2097,7 +2110,7 @@
         "responses": {
           "200": {
             "description": "Success",
-            "content": { "application/json": { "schema": { "type": "string", "description": "the UBL text (application/xml)", "example": "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\">…</Invoice>" } } }
+            "content": { "application/xml": { "schema": { "type": "string", "description": "the UBL text (application/xml)", "example": "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\">…</Invoice>" } } }
           }
         }
       }
@@ -3261,7 +3274,7 @@
       "get": {
         "tags": ["Notifications"],
         "summary": "List notifications inbox",
-        "description": "Returns the current user's notification inbox, newest first: their own rows and the broadcast rows (username *).\n\nWith sign-in on, reading or dismissing a broadcast is kept for the caller only. Optional filters; paging by before: a full page carries nextBefore, the before of the next page. Each item carries actions: the rule's action calls as data ({state: ok | failed | skipped | stopped, text}), besides the [Actions] lines of message. Acting user: an application signed in with a role that has the acting-user right may send the header X-Acting-User: a JWT signed HS256 with global.actingUserSecret, claims sub (a NomaUBL username, enabled) and exp (at most 600 s ahead); every /api/notifications route then works on that user's inbox. Nowhere else.\n\n**Access:** any signed-in user.",
+        "description": "Returns the current user's notification inbox, newest first: their own rows and the broadcast rows (username *).\n\nWith sign-in on, reading or dismissing a broadcast is kept for the caller only. Optional filters; paging by before: a full page carries nextBefore, the before of the next page. Each item carries actions: the rule's action calls as data ({state: ok | failed | skipped | stopped, text}), besides the [Actions] lines of message. Acting user: an application signed in with a role that has the acting-user right may send the header X-Acting-User: a JWT signed HS256 with global.actingUserSecret, claims sub (a NomaUBL username, enabled) and exp (at most 600 s ahead); every /api/notifications route then works on that user's inbox. The same header is honoured on every route: see GET /api/auth/me.\n\n**Access:** any signed-in user.",
         "parameters": [
           { "name": "unread", "in": "query", "schema": { "type": "boolean" }, "description": "If true, return only unread notifications", "required": false },
           { "name": "limit", "in": "query", "schema": { "type": "integer" }, "description": "Max rows to return (1-500, default 50)", "required": false },
@@ -4003,7 +4016,7 @@
         "tags": ["System"],
         "x-permission": "any signed-in user",
         "summary": "Check a mapping against a rule set",
-        "description": "Body {file, ruleSet, tagVars, sampleXml, template}.\n\nLists the required fields of the set the mapping leaves blank (no source, not filled by the UBL defaults), then, when a sample is given, transforms it with the template as edited (the tag values of the body replace the file's, in a temporary copy next to it) and validates the UBL with the standard packs plus the template's custom ones. Each finding carries the BT read from its rule id or message. With \"returnUbl\": true, an answer whose transform succeeded also carries \"ubl\": the UBL the sample gave.\n\n**Access:** any signed-in user.",
+        "description": "Body {file, ruleSet, tagVars, sampleXml, template}.\n\nLists the required fields of the set the mapping leaves blank (no source, not filled by the UBL defaults), then, when a sample is given, transforms it with the template as edited (the tag values of the body replace the file's, in a temporary copy next to it) and validates the UBL with the standard packs plus the template's custom ones. Each finding carries the BT read from its rule id or message. With \"returnUbl\": true, an answer whose transform succeeded also carries \"ubl\": the UBL the sample gave. \"usePreTransformOf\": a document name — its pre-transform (transform, when transformYN is Y; never on a connector source) is applied to the sample before the mapping, as processing does; \"preTransform\": an explicit stylesheet path, winning. The answer then carries \"preTransformed\" (true when one was applied), \"preTransform\" (the path), with returnUbl \"preTransformedXml\"; a failure of the pre-transform is in transformError, prefixed \"pre-transform: \".\n\n**Access:** any signed-in user.",
         "requestBody": {
           "required": true,
           "content": { "application/json": { "schema": { "type": "object", "example": { "file": "/app/nomaubl/demo/ubl/invoice.xsl", "ruleSet": "en16931", "tagVars": { "TAG_DOCUMENT_ID": "Invoice_Number_ID27" }, "sampleXml": "<Report>…</Report>", "template": "invoices" } } } }

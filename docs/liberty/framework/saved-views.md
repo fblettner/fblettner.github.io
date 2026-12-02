@@ -1,7 +1,7 @@
 ---
 title: Saved grid views
-description: "Save a data grid's columns, sort, filters and grouping as a named view — your own views follow you across devices, and an admin can publish shared views with one set as the default. Also covers the screen's Summary view — parent rows counted by the database, detail rows loaded on demand — and day-grain filtering on timestamp columns."
-keywords: [Liberty Framework, grid views, saved views, table view, summary view, columns, filters, sort, grouping, default view, shared views, day-grain filter, timestamp filter, lazy load]
+description: "Save a data grid's columns, sort, filters and grouping as a named view — your own views follow you across devices, and an admin can publish shared views with one set as the default, views that change how the list is read (offered as a switch above the grid), and the default view a screen takes from its application. Also covers the screen's Summary view — parent rows counted by the database, detail rows loaded on demand — and day-grain filtering on timestamp columns."
+keywords: [Liberty Framework, grid views, saved views, views switch, views_switch, view parameters, view_from, application view, table view, summary view, columns, filters, sort, grouping, default view, shared views, day-grain filter, timestamp filter, lazy load]
 ---
 
 # Saved grid views
@@ -140,7 +140,7 @@ Any data grid — a screen's table or an ad-hoc Table View — can remember how 
 
 The **Views** menu on the grid toolbar lists two groups:
 
-- **Shared** — published, read-only views available to everyone on that screen. An admin authors them in the [Screen Designer](build/screens/overview.md) (*Grid* stage, *Views* section), and may mark one as the **default** — the layout the grid opens with.
+- **Shared** — published, read-only views available to everyone on that screen, each named in the reader's language. An admin authors them in the [Screen Designer](build/screens/overview.md) (*Grid* stage, *Views* section), and may mark one as the **default** — the layout the grid opens with.
 - **My views** — the views you save yourself. They are stored per user on the server, so they **follow you across devices and sessions**. You can have as many as you like per grid.
 
 A regular user reads shared views and manages their own; publishing a view for everyone is an admin action in the Designer. The menu's header carries **Save** (on one of your views), **Save as…** and **Reset to shipped**; the default shared view reads *Standard · default*, a tick marks the view in use, and the button takes the name of the active view.
@@ -166,6 +166,130 @@ Without any view saved, a screen keeps what its reader last chose above the list
 
 ---
 
+## Views that change how the list is read \{#views-params\}
+
+A shared view may do more than show the rows another way: it may set **parameters of the screen's read** — **Parameters it sets**, in the view's form (*Grid → Views*, a view picked in **Saved layouts**). A list of events read one line per event, or every event of the invoices found gathered under their invoice; a processing log read as its runs, or flat, one line per event.
+
+- Picking the view reads the list again with those values — only when one of them changes, so the view the grid opens on does not read the list twice.
+- A parameter a view sets is not offered as an input above the list: the view says it. A blank value clears it.
+- A view that sets no parameter only changes how the rows are shown, as before.
+
+A shared view is named per language: the **In the other languages** block of its form gives its **Name** in each other language, shown in the Views menu and in the switch below. The name as written stays the one the view is known by (a user's last view, the default).
+
+### The views as a switch \{#views-switch\}
+
+With **Layouts as a switch** ticked (*Grid → Views*), the screen offers its shared views as buttons at the left of the grid's toolbar, one click each — *Events / By invoice*, *Steps / Flat* — for a screen whose views are ways of reading the list. The **Views** menu stays beside the other tools, with the user's own views; its button names the view in use.
+
+<svg viewBox="0 0 1320 392" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="svs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="svs-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="svs-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="svs-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="880" height="346" rx="14" fill="url(#svs-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Integration events</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">The findings of the period, newest first.</text>
+  <rect x="240" y="84" width="100" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="98.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Last 30 days ▾</text>
+  <rect x="350" y="83" width="165" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="351" y="84" width="38" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="370.0" y="98.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">All</text>
+  <line x1="390" y1="88" x2="390" y2="102" stroke="#334155" strokeWidth="1"/>
+  <text x="410.0" y="98.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL</text>
+  <line x1="430" y1="88" x2="430" y2="102" stroke="#334155" strokeWidth="1"/>
+  <text x="472.5" y="98.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Integration</text>
+  <text x="240" y="128" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">10 rows · 66 ms</text>
+  <rect x="930" y="114" width="98" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="931" y="115" width="47" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="954.5" y="128.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Table</text>
+  <line x1="979" y1="119" x2="979" y2="131" stroke="#334155" strokeWidth="1"/>
+  <text x="1003.5" y="128.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Chart</text>
+  <rect x="240" y="142" width="137" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="268.5" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Events</text>
+  <rect x="298" y="143" width="78" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="337.0" y="157.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">By invoice</text>
+  <rect x="387" y="143" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="397" y="157.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Search…</text>
+  <rect x="567" y="143" width="50" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="592.0" y="157.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Run</text>
+  <rect x="1014" y="143" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1047.0" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Export ▾</text>
+  <rect x="945" y="143" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="975.5" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Columns</text>
+  <rect x="876" y="143" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="906.5" y="157.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Filters</text>
+  <rect x="779" y="143" width="89" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="823.5" y="157.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▦ By invoice</text>
+  <rect x="240" y="180" width="840" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LEVEL</text>
+  <text x="360" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ON</text>
+  <text x="510" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULE</text>
+  <text x="680" y="197.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MESSAGE</text>
+  <rect x="240" y="212" width="840" height="24" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="227.5" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">▾ Invoice 00001 · ACME (2)</text>
+  <text x="360" y="227.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="510" y="227.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="680" y="227.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <rect x="240" y="240" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="244.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="270.5" y="255.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="360" y="255.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">2026-11-24 08:07</text>
+  <text x="510" y="255.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">BR-FR-10_BT-30</text>
+  <text x="680" y="255.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">The seller's SIREN is missing.</text>
+  <rect x="240" y="268" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="272.0" width="51" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="275.5" y="283.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Warning</text>
+  <text x="360" y="283.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">2026-11-24 08:09</text>
+  <text x="510" y="283.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">DUPLICATE_DOC</text>
+  <text x="680" y="283.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Document already processed.</text>
+  <rect x="240" y="296" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="311.5" fill="#4a9eff" fontSize="9.5" fontFamily="system-ui, sans-serif">▾ Invoice 00002 · Beta SARL (1)</text>
+  <text x="360" y="311.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="510" y="311.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <text x="680" y="311.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <rect x="240" y="324" width="840" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="328.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="270.5" y="339.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="360" y="339.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">2026-11-30 09:20</text>
+  <text x="510" y="339.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">BR-FR-09_BT-29</text>
+  <text x="680" y="339.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">The SIRET must have 14 digits.</text>
+  <rect x="20" y="128" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="143" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Layouts as a switch</text>
+  <text x="30" y="156" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one click per shared view</text>
+  <line x1="200" y1="145.0" x2="240" y2="154" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+  <rect x="20" y="214" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="229" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Read again</text>
+  <text x="30" y="242" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">with the view's parameters</text>
+  <line x1="200" y1="231.0" x2="250" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+  <rect x="1120" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Views menu</text>
+  <text x="1130" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the user's own views too</text>
+  <line x1="1120" y1="127.0" x2="823.5" y2="143" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+  <rect x="1120" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Group per invoice</text>
+  <text x="1130" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the view's own grouping</text>
+  <line x1="1120" y1="247.0" x2="1070" y2="222" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#svs-arrow)"/>
+</svg>
+
+The switch shows once the screen has two shared views or more; a screen shown inside another one (a tab of a record form) does not draw it.
+
+---
+
+## The application's own view \{#app-view\}
+
+A screen may take its default view from its application (**Default view from**, on the *What it is* stage — see [From the application](build/screens/overview.md#from-the-application)). The application says which columns it shows and in what order, their titles in the reader's language, their widths, wrap and alignment, the sort and a row cap — as an administrator set up the same list in the application itself: a change made there shows in Liberty Next the next time the screen opens.
+
+- That view takes the place of the screen's default shared view: in the Views menu, it carries the default's name (else *The application's view*), and **Reset to shipped** comes back to it.
+- A user's own view still wins.
+- The columns it does not name are hidden, still offered in the column chooser; the dictionary's rules, the lists, the filters and the keys stay the screen's.
+- Its row cap applies when the reader types none in **Max rows**.
+
+It is read as the screen opens, as the signed-in user and in the environment picked for the application. When the application does not answer, the screen keeps its own view and says so quietly beside the row count — *the application's view could not be read: the screen's own is shown*, the reason on hover.
+
+---
+
 ## Summary view \{#summary\}
 
 The **Summary** view is set on the screen, not saved by the user: when the **Summary** section of the Screen Designer's *Grid* stage lists grouping columns, the grid gains a **Summary** button next to **Table** and **Chart**.
@@ -186,4 +310,5 @@ Filtering a timestamp column doesn't force you to type a full `YYYY-MM-DD HH:MM:
 
 - **Save the layouts you reuse.** A "month-end" view with the right columns, filter and sort is one click away every time.
 - **Publish the team's standard as a shared default.** Author it once in the Designer (*Grid → Views*) and mark it default, so everyone opens the grid on the agreed layout.
+- **Give ways of reading the list as a switch.** Two or three shared views that set the read's parameters (*Events / By invoice*) read best as **Layouts as a switch**: one click, no menu.
 - **Reach for *Reset* when a grid looks wrong after an upgrade.** If a column became conditionally hidden, an old saved state can fight the new rule — *Reset* clears it back to the screen's default.

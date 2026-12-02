@@ -10,7 +10,7 @@ keywords: [Files, nomafile, file sharing, server folders, drag and drop, preview
 
 The files stay on the disk as they are: a program that reads the folder — NomaUBL's input, an interface — sees what users and other systems put there, and never half a file.
 
-Files is a licensed application. Open it from the application switcher, under **Files**.
+Files is a licensed application. Open it from the application switcher, under **Files**. A superuser installs it from **Liberty Next → Overview**: its card under *Available applications* opens its page — what it brings, what it needs — and **Install** adds it, with its database (see [An application's page](../framework/studio.md#app-page)).
 
 ---
 
@@ -88,7 +88,7 @@ Inside an offered folder, a role or a user is given one level, at any place:
 |---|---|
 | **Read** | Browse, open, download, comment, signal, e-mail, send to a destination, *Notify me*. |
 | **Read & write** | Also upload, make a folder, rename, move, delete, restore a version. |
-| **Manage** | Also who may do what in that folder and who is told of new files. |
+| **Manage** | Also who may do what in that folder and who is told of new files — from **Folders & access**, with the **Files — folder manager** role. |
 | **No access** | Takes the access away at that place and below. |
 
 The nearest setting above a place applies; rights add up across a user's roles. A user given access only to a sub-folder passes through the folders above it to reach it, without seeing their content. Every right is checked on the server, and a path never leaves its folder.
@@ -107,6 +107,7 @@ What Files records — the folders offered, the rights, the versions' index, the
 |---|---|
 | **Files — user** | The **Files** page: the folders the user is given access to — each folder's rights decide what he may do there —, and *Send to…* where he may call the destination's endpoint. |
 | **Files — administrator** | Both pages: every folder, offering folders, access, notices, the whole activity. |
+| **Files — folder manager** | Given with **Files — user** to the people an administrator makes managers of a folder, with the **Manage** level on it: **Folders & access** shows them those folders only, where they set who has access and who is told when a file arrives. Offering a folder, its settings, the activity and the settings stay the administrators'. |
 | **Files — deposit by API** | For another system: an API token to put files in the folders it is given **Read & write** on, and list them. See [Deposit by API](./folders-and-access.md#api). |
 
 The **Settings** tab of Folders & access is a superuser's.

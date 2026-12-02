@@ -1,7 +1,7 @@
 ---
 title: Assistant IA
-description: "L'assistant IA de Liberty Next : le panneau ouvert par le bouton Assistant, le contexte de page qu'il reçoit, les fichiers joints à une question, les conversations conservées et les notes, les questions de départ et les relances, le choix du modèle, ce qu'il sait faire (lire les requêtes des connecteurs, chercher dans le catalogue, décrire l'installation, suivre des procédures, appeler les outils des applications, lire les tâches et le journal du serveur, appeler des endpoints d'API, proposer de la configuration), comment il est limité (ai:chat, les permissions de chaque outil, connecteurs autorisés, requêtes en lecture seule, périmètre de données), et ses réglages."
-keywords: [Liberty Next, assistant IA, Anthropic, Claude, ai:chat, contexte de page, questions de départ, procédures, outils d'exploitation, choix du modèle, outils, list_connectors, sql_query, search_catalog, screen_write, screen_write_many, screen_action, job_run, ai:write, données sensibles, api_call, scaffold, périmètre de données, fichier joint, conversations, notes, outils des applications, MCP]
+description: "L'assistant IA de Liberty Next : le panneau ouvert par le bouton Assistant, le contexte de page qu'il reçoit, les questions posées depuis une ligne, une carte ou une exécution de tâche en échec, les fichiers joints à une question, les conversations conservées et les notes, les questions de départ et les relances, le choix du modèle, ce qu'il sait faire (lire les requêtes des connecteurs, chercher dans le catalogue, décrire l'installation, suivre des procédures, appeler les outils des applications, lire les tâches et le journal du serveur, appeler des endpoints d'API, proposer de la configuration), comment il est limité (ai:chat, les permissions de chaque outil, connecteurs autorisés, requêtes en lecture seule, périmètre de données), et ses réglages."
+keywords: [Liberty Next, assistant IA, Anthropic, Claude, ai:chat, contexte de page, ask_assistant, Demander à l’assistant, exécution en échec, questions de départ, procédures, outils d'exploitation, choix du modèle, outils, list_connectors, sql_query, search_catalog, screen_write, screen_write_many, screen_action, job_run, ai:write, données sensibles, api_call, scaffold, périmètre de données, fichier joint, conversations, notes, outils des applications, MCP]
 ---
 
 # Assistant IA
@@ -181,6 +181,20 @@ Une ligne sous l'en-tête du panneau montre ce qui est envoyé — *Page : order
 
 ---
 
+## Interrogé depuis une ligne, une carte ou une exécution en échec \{#asked\}
+
+L'assistant peut aussi être interrogé là où la question se pose, sans la saisir :
+
+- **Le menu de ligne, la barre d'outils ou un onglet de fiche d'un écran, une carte de tableau de bord** — une action *Demander à l’assistant* (`ask_assistant`) construit la question à partir de la ligne : *Pourquoi cette erreur ? Règle BR-FR-10, message …, document 00001 RI*. Elle se règle comme toute action de l'écran — voir [Interroger l'assistant sur une ligne](./build/screens/actions-and-lifecycle.md#ask-assistant).
+- **Une page livrée par une application** — la page transmet sa propre question (`sdk.askAssistant`, voir [Pages livrées par une application](./apps/plugins.md#pages)).
+- **Une exécution de tâche en échec** — sur la page de l'exécution dans Nomaflow, **Demander à l’assistant** à côté de son état, et un petit bouton ✦ à côté de chaque étape en échec (*Demander à l’assistant pourquoi cette étape a échoué*). La question nomme la tâche, l'étape et son type, puis les faits de l'exécution — son identifiant, son démarrage, la tentative —, son environnement et la ligne révélatrice de l'erreur (la dernière ligne d'une erreur Python, coupée à 500 caractères) : *Pourquoi l’étape 2 (call_plugin) de la tâche nightly-import a-t-elle échoué ? Exécution 1842, démarrée le 2026-12-02 02:00, tentative 1. Environnement : jde_prod. Erreur : …*.
+
+Le panneau s'ouvre sur une **nouvelle conversation** — celle en cours reste dans l'historique — et la question part aussitôt, avec ce que la page lui indique, comme toute question ; une action peut aussi la laisser dans la zone de saisie, que l'utilisateur la complète. Tant qu'une réponse arrive, rien n'est interrompu : la question attend dans la zone de saisie.
+
+Ces entrées ne sont proposées qu'à un utilisateur qui détient `ai:chat`, et celles des écrans et des cartes seulement tant que l'assistant est activé.
+
+---
+
 ## Questions de départ \{#starters\}
 
 Sur une conversation vide, le panneau propose des questions adaptées à l'endroit où se trouve l'utilisateur : celles de l'écran en cours (ou de la page de l'explorateur de données, ou de la page livrée par une application), à défaut celles de l'application, à défaut celles prévues partout — l'emplacement le plus précis qui a des questions l'emporte. Une application peut les regrouper par rubriques, affichées en pastilles au-dessus des questions ; après une réponse, les relances prennent leur place. Quand une application livre ses questions en plusieurs langues, le panneau les affiche dans la langue de l'utilisateur.
@@ -194,6 +208,8 @@ Les questions ont deux origines :
 
 ## Ce qu'il sait faire \{#tools\}
 
+### Lire et rechercher \{#tools-read\}
+
 | Outil | Rôle | Réglage |
 |---|---|---|
 | `list_connectors` | Liste les connecteurs avec les requêtes **de lecture** et les endpoints que l'utilisateur peut lancer (descriptions, sans SQL ni identifiants). Sur une grande installation, il répond par une vue d'ensemble, puis se limite à un connecteur ou à des mots-clés. | **Outils connecteurs** (activé par défaut). |
@@ -204,13 +220,20 @@ Les questions ont deux origines :
 | `search_catalog` | Retrouve par mot-clé un écran, une entrée de menu, un tableau de bord, un modèle de l'explorateur de données, une tâche ou une procédure, sans lire toute la configuration. | Toujours. |
 | Outils des applications | Des fonctions livrées par une application pour son propre domaine, nommées `<app>_<id>`. En lecture seule. Voir [Liberty Next → Logique → IA](#settings-ai). | **Les outils des applications** (activé par défaut). |
 | `remember_note` | Propose une note pour les conversations suivantes — voir [Conversations et notes](#history). | Toujours. |
-| `screen_form`, `screen_write`, `screen_write_many`, `screen_action`, `job_form`, `job_run` | Lisent ce qu'un écran permet à son utilisateur, puis ajoutent, modifient ou suppriment un enregistrement — ou jusqu'à 50 enregistrements sur une seule carte —, ou lancent une action de l'écran, par les requêtes et les règles de l'écran lui-même ; lisent une tâche telle que sa page la présente, puis l'exécutent — voir [Écrire par un écran](#write). | **Outils d'écriture** (désactivé par défaut), avec la permission `ai:write`. |
 | Procédures | Liste les procédures des applications et charge celle qui convient — voir [Procédures](#playbooks). | Toujours. |
+
+### Écriture, exploitation et appels externes \{#tools-write\}
+
+| Outil | Rôle | Réglage |
+|---|---|---|
+| `screen_form`, `screen_write`, `screen_write_many`, `screen_action`, `job_form`, `job_run` | Lisent ce qu'un écran permet à son utilisateur, puis ajoutent, modifient ou suppriment un enregistrement — ou jusqu'à 50 enregistrements sur une seule carte —, ou lancent une action de l'écran, par les requêtes et les règles de l'écran lui-même ; lisent une tâche telle que sa page la présente, puis l'exécutent — voir [Écrire par un écran](#write). | **Outils d'écriture** (désactivé par défaut), avec la permission `ai:write`. |
 | `jobs_status`, `server_log`, `integrity_checks` | Les tâches Nomaflow avec leur planification, leur dernière exécution et leur prochain démarrage, et les exécutions récentes d'une tâche avec l'étape en échec ; les dernières lignes du journal du serveur, par niveau et par texte ; les contrôles croisés de la configuration. | **Outils d'exploitation** (désactivé par défaut) ; superutilisateurs uniquement. |
 | `api_call` | Appelle un endpoint d'un connecteur d'API. | **Outil API** (désactivé par défaut — un endpoint peut modifier des données). |
 | `api_run` | Appelle un endpoint marqué **Modifie des données** — un état soumis, une orchestration lancée. `api_call` refuse un tel endpoint. Dans la conversation, il propose une carte ; rien n'est envoyé tant que l'utilisateur ne l'applique pas. Voir [Points d'accès d'API](./build/api-endpoints.md#writable). | **Outil API** et **Outils d'écriture**, pour un utilisateur détenant `ai:write` et la permission de l'endpoint ; en MCP, **Autoriser les modifications en MCP** également. |
 | Outils de génération | Proposent une requête, une entrée du dictionnaire, un écran ou une entrée de menu ; l'utilisateur relit la proposition puis l'applique. | **Outils de construction** (désactivé par défaut) ; superutilisateurs uniquement. |
 | Lecture web | Lit les pages des domaines autorisés. | **Domaines autorisés** (aucun par défaut). |
+
+### Limites et garde-fous \{#tools-limits\}
 
 L'assistant n'utilise que des requêtes nommées existantes : il n'écrit pas de SQL sur la base. Au-delà de **Lignes par requête, au plus**, le résultat est signalé comme tronqué et l'assistant reçoit la consigne de ne ni compter ni additionner les lignes reçues : il resserre ses filtres, ou calcule le chiffre avec les outils de l'explorateur de données. Un résultat d'outil de plus de 60 000 caractères est tronqué, et l'assistant est invité à restreindre son appel. Une question qui épuise ses tours d'outils (**Itérations d'outils maximum**, 15 par défaut) se termine par une réponse de clôture : ce qui a été fait, ce qui a été trouvé, ce qui reste — et l'utilisateur peut demander de poursuivre.
 
@@ -233,13 +256,19 @@ Les **Outils d'exploitation** permettent à l'assistant de lire l'état du serve
 
 L'enregistrement est lu par la requête de lecture de l'écran, et les règles du formulaire s'appliquent : une colonne obligatoire absente, une valeur hors de sa liste, une colonne ou un enregistrement que l'écran tient en lecture seule sont refusés avec le motif. L'enregistrement se fait ensuite comme depuis le formulaire — règles du dictionnaire, séquences, tables liées, audit, périmètre de données, paquet de modifications, règles de notification — de même que les actions d'enregistrement de l'écran et les étapes de ses actions, chacune sous sa propre permission. Une valeur choisie dans une liste renseigne ses colonnes associées, comme dans le formulaire ; une colonne associée fournie dans la demande est conservée.
 
+### Verrous et confirmation \{#write-confirm\}
+
 **Trois verrous, tous nécessaires :** le réglage **Outils d'écriture**, la permission `ai:write` du rôle, et la permission de chaque requête, endpoint ou plugin exécuté, comme dans l'écran — `job:<id>` pour une tâche.
 
 **Qui confirme.** Dans le panneau, les outils se limitent à proposer : l'utilisateur reçoit une carte — *Change sales/orders — … — STATUS: 'OPEN' → 'CLOSED'*, ou l'action avec la confirmation de l'écran et ce qu'elle exécute — et rien ne se passe avant **Appliquer** ; **Ignorer** abandonne l'étape. En [MCP](./mcp.md#changes), ces outils n'existent que si **Autoriser les modifications en MCP** est activé, et le client demande l'accord de son utilisateur avant d'en appeler un.
 
+### Plusieurs enregistrements et tâches \{#write-many-jobs\}
+
 **Plusieurs enregistrements.** Tous les enregistrements de la liste sont contrôlés avant la première écriture : si l'écran en refuse un, rien n'est écrit et la réponse nomme chaque enregistrement refusé avec son motif. Un seul **Appliquer** les écrit ensuite dans l'ordre, chacun comme `screen_write` en écrit un. Si un enregistrement échoue malgré tout en cours de route, l'écriture s'arrête là : les précédents restent écrits, et la réponse en donne le nombre. Au-delà de 50 enregistrements, l'import Excel de la grille est le bon outil.
 
 **Tâches.** Une exécution est mise en file et se poursuit en arrière-plan ; l'assistant la suit par `job_form`, et l'utilisateur la retrouve dans l'[historique des exécutions](../nomaflow/runs/history.md) de Nomaflow. Une tâche déjà en cours est refusée. Une tâche qui charge un fichier fourni par l'utilisateur le demande **sur la carte** — un sélecteur par étape de fichier, avec les types acceptés par le dépôt de la tâche : **Appliquer** envoie le fichier par le dépôt de la tâche et l'exécute avec lui. Le fichier ne passe jamais par le modèle. Depuis Claude Desktop, il vient du [dossier de l'extension](./mcp.md#files).
+
+### Refus et ce qui est conservé \{#write-refused\}
 
 | Refusé | Motif indiqué |
 |---|---|
@@ -383,7 +412,7 @@ L'enregistrement écrit et recharge aussitôt. Ce contenu accompagne l'applicati
 ## Qui peut l'utiliser, et sur quoi \{#access\}
 
 - L'utilisateur a besoin de la permission `ai:chat` (règle *Assistant IA* d'un rôle, dans **Au-delà des menus**).
-- `ai:chat` ouvre le panneau ; chaque outil vérifie ensuite ce que vérifient les écrans, pour l'utilisateur connecté :
+- `ai:chat` ouvre le panneau et donne les entrées *Demander à l’assistant* des écrans, des cartes et des exécutions en échec ; chaque outil vérifie ensuite ce que vérifient les écrans, pour l'utilisateur connecté :
 
   | Outil | Permission de l'utilisateur |
   |---|---|

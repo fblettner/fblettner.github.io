@@ -1,6 +1,6 @@
 ---
 title: Invoices and documents in Liberty
-description: "NomaUBL's E-Invoicing and E-Documents in Liberty: the list paged by NomaUBL with its period, direction and stages, actions on ticked invoices followed in a window, the invoice window (rows stepped, PDF beside, actions grouped, history and findings as lists) and the invoice editor."
+description: "NomaUBL's E-Invoicing and E-Documents in Liberty: the list opening on NomaUBL's list view, paged by NomaUBL with its period, direction and stages, actions on ticked invoices followed in a window, the invoice window (rows stepped, PDF beside, actions grouped, history and findings as lists) and the invoice editor."
 keywords: [NomaUBL, Liberty, e-invoicing, invoices, E-Documents, stages, selection actions, resend, reprocess, mark reviewed, invoice window, invoice editor, set status, fix buyer, PDF, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
@@ -139,7 +139,7 @@ What the columns, statuses and actions mean is documented in NomaUBL: [E-Invoici
 
 ## The invoice list \{#list\}
 
-The screen opens on NomaUBL's own default view — its columns in its order, its sort, its value lists shown as `code · label` — and on the invoices **updated in the last 30 days**.
+The screen opens on **NomaUBL's own list view** — the `invoices` view set under NomaUBL's *Settings › List views*: its columns in their order, their titles and widths, its sort, its value lists shown as `code · label` — and on the invoices **updated in the last 30 days**. The view is read from NomaUBL as the screen opens (kept five minutes); a [saved view](../../liberty/framework/saved-views.md) of the user's own still wins, and when NomaUBL cannot be reached the screen opens on its own view. See [List Views](../configuration/list-views.md).
 
 | At the top | What it does |
 |---|---|
@@ -165,7 +165,7 @@ Ticking invoices shows a button per action above the list, each counting the tic
 | **Mark reviewed** | Invoices in a technical or business error | They leave the errors to handle. The notice says how many were marked and how many were left as they were (no longer in error). |
 | **Reprocess** | Deposited invoices (200) or invoices whose validation failed (9905), on a template that allows it | NomaUBL regenerates each from its archived source, validated and sent as its settings say; the window follows it. |
 
-The list is read again when the action ends. These buttons are given to the operator and administrator roles. **New invoice** opens the [invoice editor](#editor).
+The list is read again when the action ends. These buttons are given to the operator and administrator roles, and each needs its key in the user's NomaUBL role — *Resend* and *Reprocess* `invoice.resend`, *Mark reviewed* `invoice.review` (see [Actions follow the user's NomaUBL role](./setup.md#nomaubl-rights)). **New invoice**, offered only with `invoice.create`, opens the [invoice editor](#editor).
 
 ---
 
@@ -291,7 +291,7 @@ The UBL number, the status tag (code and label), the customer, the JD Edwards do
 | **Files** | *Download the UBL*, *Email the PDF*. |
 | **⋯** | *Delete*, with everything NomaUBL keeps of the invoice (administrator). |
 
-Each group lists only what NomaUBL offers on this invoice and what the user's role allows, each entry with a line saying what it does. An action that changes the invoice is confirmed first; each ends on NomaUBL's own answer, and a change reads the invoice again.
+Each group lists only what NomaUBL offers on this invoice and what the user's roles allow — his Liberty role and his NomaUBL role, action by action —, each entry with a line saying what it does. An action that changes the invoice is confirmed first; each ends on NomaUBL's own answer, and a change reads the invoice again.
 
 - **Set a status**, **Fix the buyer** and **Email the PDF** wait for NomaUBL's answer in their dialog: a refusal is said there, with everything typed kept. *Set a status* lets the reason and the expected action be reworded before they are sent. *Fix the buyer* searches the company at INSEE and picks the electronic address among those the PPF directory holds for its SIREN; it then says the resulting status, the validation errors left and whether the resend went through.
 - **NomaUBL's seller and custom actions** are confirmed before they run, with the list of the calls they make; the result lists each call with its outcome.
@@ -301,6 +301,14 @@ Each group lists only what NomaUBL offers on this invoice and what the user's ro
 *Summary* (document, seller, buyer, delivery, payee, agent, payment, allowances and charges, totals — each a card), *Lines*, *VAT*, *Notes*, *History* and *Findings*, each tab with its count — the findings' count in red. *History* lists the lifecycle events one per line, each with its status tag, its rejection reason and expected action; an administrator may delete an event (the invoice's status then follows the last remaining event). *Findings* lists the validation findings with their level, rule and source.
 
 **PDF** shows the readable PDF **beside the invoice**, each side scrolling on its own, with *Download the PDF* and *Hide the PDF*; the choice is kept in the browser for the next invoice. On a narrow screen the PDF comes under the tabs.
+
+### The largest PDF \{#largest-pdf\}
+
+The PDF reaches the page inside Liberty's answer, up to the size set on its endpoint: **Largest answer (MB)** of `invoice_pdf` — and of `vat_declaration_pdf` for the VAT declaration's CA3 —, under **Liberty Next → Data → Connectors → nomaubl**: 20 MB as delivered, blank for no limit (see [The call](../../liberty/framework/build/api-endpoints.md#call)). Beyond it, the page gives the PDF's size and says to open it in NomaUBL.
+
+### The assistant knows the invoice \{#assistant\}
+
+While an invoice is open, Liberty's [assistant](./overview.md#assistant) is told what it is looking at: its number and JD Edwards keys (document, type, company), its status and why, the expected action, the customer, the dates, the amounts and the number of findings. A question about "this invoice" needs no number.
 
 ---
 
@@ -318,14 +326,14 @@ The sections are NomaUBL's: the keys (document number, type and company — for 
 
 ## E-Documents \{#e-documents\}
 
-The archive, documented in NomaUBL: [E-Documents](../application/edocuments.md). The screen opens on NomaUBL's default view, with one period at the top on the archive date or the document date. NomaUBL filters, sorts and counts (*first 500 of 12 480*); each filter takes its operator, and *empty* / *not empty*.
+The archive, documented in NomaUBL: [E-Documents](../application/edocuments.md). The screen opens on NomaUBL's own list view (`documents`, read as for the invoices), with one period at the top on the archive date or the document date. NomaUBL filters, sorts and counts (*first 500 of 12 480*); each filter takes its operator, and *empty* / *not empty*.
 
 A row opens the document's form: **Summary** (NomaUBL's fields, the status as a coloured tag), **Source XML** and **UBL**, each shown as code with *Copy* and *Download*. The row menu offers, to who may run each entry:
 
 | Entry | What it does |
 |---|---|
-| **Change the transaction type** | The transaction type picked in NomaUBL's list; the status and the platform are untouched. |
-| **Edit the UBL** | The UBL as text, saved through NomaUBL, which validates it again: the status and each validation finding stay on screen once the form is closed. Refused on an invoice the platform already processed. |
+| **Change the transaction type** | The transaction type picked in NomaUBL's list; the status and the platform are untouched. Needs `invoice.edit-ubl` in the user's NomaUBL role. |
+| **Edit the UBL** | The UBL as text, saved through NomaUBL, which validates it again: the status and each validation finding stay on screen once the form is closed. Refused on an invoice the platform already processed. Needs `invoice.edit-ubl`, as the *UBL* tab's edit. |
 | **Download the converted file** | The file the template converts the UBL to (CII…). |
 | **Extract and process again** | Confirmed first: the document is extracted into the input folder of its template and processed again, replacing what NomaUBL holds for it. A warning from NomaUBL — a document already processed is ignored — is said as a warning. |
 
@@ -339,7 +347,7 @@ A row opens the document's form: **Summary** (NomaUBL's fields, the status as a 
 | E-invoicing operator | + the actions, the selection actions, the invoice editor | as the reader |
 | E-invoicing administrator | + *Delete*, deleting a history event | + every row menu entry |
 
-See [Roles](./setup.md#roles). NomaUBL also checks each action against the [role of Liberty's account](./setup.md#nomaubl-role).
+See [Roles](./setup.md#roles). Each action is offered only when the user's NomaUBL role grants its key too, and NomaUBL checks it again on its side — see [Actions follow the user's NomaUBL role](./setup.md#nomaubl-rights).
 
 ---
 

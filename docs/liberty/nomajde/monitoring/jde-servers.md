@@ -158,9 +158,11 @@ The grid is read-only and lists every check kept for the [environment picked](..
 
 The **Host**, **Instance**, **Server type** and **Health** columns can be filtered too. With a check every five minutes, an instance adds 288 rows a day: to follow a single server, filter on its instance or open its history.
 
+A row's menu — the **···** button at its start, or a right-click — ends with **Ask the assistant**: the assistant opens on a new conversation and is asked why the instance is in that state and health, given its failed checks and its detail, and what to check. See [AI assistant](../ai-assistant.md#ask-row).
+
 ## The history of an instance \{#history\}
 
-Opening a row shows the instance in a dialog. The **General** tab repeats the fields of the grid; the **History** tab lists every check kept for that instance, most recent first: time, state, health, failed checks, enterprise server, action, detail.
+Opening a row shows the instance in a dialog. The **General** tab repeats the fields of the grid; the **History** tab lists every check kept for that instance, most recent first: time, state, health, failed checks, enterprise server, action, detail. Each check of the tab has **Ask the assistant** in its menu as well: why the instance was in that state at that time, and what to check.
 
 ---
 

@@ -249,6 +249,8 @@ Quand un changement enregistré demande un redémarrage, la page l'indique : *En
 
 ## Assistant IA \{#ai\}
 
+### Activation et modèle \{#ai-model\}
+
 | Champ | Remarques |
 |---|---|
 | **Activé** | L'assistant répond ; les utilisateurs ont besoin de la permission `ai:chat`. |
@@ -257,6 +259,11 @@ Quand un changement enregistré demande un redémarrage, la page l'indique : *En
 | **Itérations d'outils maximum** | Nombre de tours d'outils qu'une question peut utiliser (15 par défaut). Une procédure qui écrit plusieurs enregistrements par ses écrans demande plus de tours qu'une question. |
 | **Délai de la requête (s)** | 120 par défaut. |
 | **Invite système** | Vide : les consignes intégrées. |
+
+### Outils et données \{#ai-tools\}
+
+| Champ | Remarques |
+|---|---|
 | **Outils de l'Explorateur de données** | Activé par défaut : l'assistant calcule totaux, classements et tendances sur les modèles de l'[explorateur de données](../explorer/overview.md), et enregistre analyses et tableaux de bord. |
 | **Outils connecteurs** | L'assistant peut lister les connecteurs et lancer leurs requêtes **de lecture**. |
 | **Lignes par requête, au plus (plafond propre à l'assistant, pas celui du pool)** | 200 par défaut (de 1 à 10 000). Au-delà, le résultat est signalé comme tronqué et l'assistant reçoit la consigne de ne ni compter ni additionner ses lignes. |
@@ -268,11 +275,21 @@ Quand un changement enregistré demande un redémarrage, la page l'indique : *En
 | **Domaines autorisés**, **Lectures maximum par tour** | Les pages web que l'assistant peut lire ; sans domaine, aucun accès au web. |
 | **Outils d'exploitation** | L'assistant peut lire l'état des tâches, la fin du journal du serveur et les contrôles d'intégrité — désactivé par défaut, réservé aux installations dont les utilisateurs du chat sont des administrateurs. |
 | **Les outils des applications** | Activé par défaut : les outils livrés par chaque application sous [Liberty Next → Logique → IA](../ai-assistant.md#settings-ai). Désactivé : aucun n'est proposé. |
+
+### Pièces jointes, usage et MCP \{#ai-mcp\}
+
+| Champ | Remarques |
+|---|---|
 | **Fichier joint à une question : mégaoctets au plus** | 10 par défaut (de 0 à 30) ; `0` retire le trombone du panneau — voir [Joindre un fichier](../ai-assistant.md#attach). |
 | **Enregistrement d'usage conservé (jours ; 0 = sans limite)** | 90 par défaut — voir [Usage de l'IA](../../monitoring/ai-usage.md#retention). |
 | **Point d'accès MCP (/mcp)** | Désactivé par défaut : les mêmes outils pour un client externe — Claude Desktop, claude.ai, Claude Code —, chaque utilisateur avec un jeton d'accès personnel. Appliqué sans redémarrage. Voir [Connecter Claude (MCP)](../mcp.md). |
 | **Autoriser les modifications en MCP** | Désactivé par défaut : un client externe se limite à la lecture. Activé : un outil qui enregistre — un enregistrement par son écran, une action, une tâche, une analyse ou un tableau de bord sauvegardé — lui est proposé ; dans le panneau l'utilisateur applique une carte, ici le seul garde-fou est l'approbation du client. Voir [Modifications en MCP](../mcp.md#changes). |
 | **Jeton d'accès personnel : durée maximale (jours)** | 366 par défaut : la plus longue validité d'un jeton, et la durée d'une connexion depuis un client Claude avant une nouvelle autorisation. |
+
+### Le panneau de l'assistant \{#ai-drawer\}
+
+| Champ | Remarques |
+|---|---|
 | **Modèles au choix des utilisateurs** | Les modèles proposés par le sélecteur **Modèle** du panneau en plus du modèle ci-dessus ; vide : le modèle ci-dessus seul, sans sélecteur. |
 | **Questions de départ** | Les questions affichées sur une conversation vide : partout (`*`), par application, ou par couple *application/écran* — l'ensemble le plus précis l'emporte. Elles priment sur les questions livrées par une application ([Liberty Next → Logique → IA](../ai-assistant.md#settings-ai)). |
 
