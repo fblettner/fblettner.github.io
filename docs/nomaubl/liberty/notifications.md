@@ -126,7 +126,7 @@ The list reads up to **2 000** notifications — the screen's row limit, or the 
 
 ### Whose inbox \{#whose-inbox\}
 
-NomaUBL keeps one inbox per NomaUBL user. When the [acting user](./setup.md#acting-user) is set up, each Liberty user reads **his own** inbox and the notifications sent to everyone; a notification for everyone that he reads or dismisses is so for him alone. A user NomaUBL has no account for has no inbox: the screen says so — the [users sync](./setup.md#users-sync) gives him one. Without the acting user, every user reads the inbox of Liberty's own account, and *Dismiss* deletes the notification for everyone.
+NomaUBL keeps one inbox per NomaUBL user. When the [acting user](./setup.md#acting-user) is set up, each Liberty user reads **his own** inbox and the notifications sent to everyone; a notification for everyone that he reads or dismisses is so for him alone. A user NomaUBL has no account for has no inbox: the screen says so — the [users sync](./setup.md#users-sync) gives him one. An administrator or a superuser, whose calls go [as Liberty's account](./setup.md#as-liberty), reads that account's inbox. Without the acting user, every user reads the inbox of Liberty's own account, and *Dismiss* deletes the notification for everyone.
 
 ### In Liberty's bell \{#bell\}
 

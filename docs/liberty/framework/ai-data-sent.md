@@ -176,7 +176,7 @@ The [licence usage report](./build/secure/license-key.md#usage-report) goes to t
 | **File attached to a question** | Same section | `0`: no attachment. |
 | **MCP endpoint (/mcp)** | Same section | Off by default: no Claude client can connect. |
 | **Allow changes over MCP** | Same section | Off by default: a Claude client reads only — see [Changes over MCP](./mcp.md#changes). |
-| `ai:chat`, `ai:write`, `mcp:use` | Administer → Access → a role → Beyond the menus | Who uses the assistant, who writes through it, who connects Claude. |
+| `ai:chat`, `ai:write`, `mcp:use` | Administer → Access → a role → Other access | Who uses the assistant, who writes through it, who connects Claude. |
 | `sql:`, `explorer:`, `api:` permissions and the data scope | The role | What the assistant reads for that user. |
 
 ---

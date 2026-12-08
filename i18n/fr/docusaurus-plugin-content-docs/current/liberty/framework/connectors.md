@@ -159,7 +159,7 @@ Un connecteur doté d'un menu, avec **Afficher dans le sélecteur** activé, est
 
 ## Liberty Next → Données → Connecteurs \{#page\}
 
-La liste de gauche a un filtre et deux groupes : **Applications** (connecteurs dotés d'un menu) et **Sources de données** (les autres). Chaque ligne indique ce que contient le connecteur, chaque type sous son propre nom — `sql · 118 table(s) · 34 requête(s) · 19 séquence(s) · 14 liste(s) de valeurs`, `api · 68 point(s) d'accès`. L'en-tête de la page regroupe **＋ Connecteur** (un nom, le type SQL ou API), **Abandonner** (annule les modifications en attente), **Enregistrer** (écrit `connectors.toml` et applique la modification sans redémarrage) et **Recharger la config**. Le connecteur choisi s'ouvre à droite, avec ses boutons dans son en-tête — **Rechercher les usages**, **Cloner** (avec sa portée du dictionnaire, ses écrans, son menu, ses graphiques et tableaux de bord), **Renommer** (toutes les références réécrites), **Supprimer** (avec tout ce qui lui appartient).
+La liste de gauche a un filtre et deux groupes : **Applications** (connecteurs dotés d'un menu) et **Sources de données** (les autres). Chaque ligne indique ce que contient le connecteur, chaque type sous son propre nom — `sql · 118 table(s) · 34 requête(s) · 19 séquence(s) · 14 liste(s) de valeurs`, `api · 68 point(s) d'accès`. L'en-tête de la page regroupe **＋ Connecteur** (un nom, le type SQL ou API), **Abandonner** (annule les modifications en attente), **Enregistrer** (n'écrit dans `connectors.toml` que les connecteurs modifiés — les autres, les pools et les commentaires restent tels qu'ils sont écrits, et un enregistrement sans modification n'écrit rien — puis applique la modification sans redémarrage) et **Recharger la config**. Le connecteur choisi s'ouvre à droite, avec ses boutons dans son en-tête — **Rechercher les usages**, **Cloner** (avec sa portée du dictionnaire, ses écrans, son menu, ses graphiques et tableaux de bord), **Renommer** (toutes les références réécrites), **Supprimer** (avec tout ce qui lui appartient).
 
 ### Pools \{#pools\}
 
@@ -688,8 +688,8 @@ Un connecteur API appelle une API web. Son serveur — adresse, compte, secrets,
 
 | Étape | Contenu |
 |---|---|
-| **Connexion** | Section *Application* : **Afficher dans le sélecteur**, **Page d'accueil**, **Page d'accueil par rôle** — une page d'accueil différente pour les utilisateurs d'un rôle : le rôle et l'entrée de menu se choisissent tous deux, une ligne par rôle —, et **Sert les applications** — les applications sous licence dont le connecteur fait partie, choisies parmi les autres connecteurs : il est chargé si la licence couvre l'une d'elles (voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications)). Section *Connexion* : **Serveur** — un pool de type serveur HTTP, ou *Réglé sur ce connecteur* ; avec un pool, l'adresse, le compte, le mot de passe ou le jeton et le contrôle TLS sont lus dans ce pool. Sans pool, **URL de base** (`https://api.example.com`, `${VARIABLE}` accepté) et **Vérification SSL** (*true*, *false*, ou une variable comme `${API_VERIFY_SSL:-true}`, conservée telle quelle) se règlent ici. **Délai (ms)** dans les deux cas. Section *En-têtes par défaut* : **En-têtes**, des paires `Clé:Valeur` séparées par des points-virgules, envoyées avec chaque requête. |
-| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). |
+| **Connexion** | Section *Application* : **Afficher dans le sélecteur**, **Page d'accueil**, **Page d'accueil par rôle** — une page d'accueil différente pour les utilisateurs d'un rôle : le rôle et l'entrée de menu se choisissent tous deux, une ligne par rôle —, et **Sert les applications** — les applications sous licence dont le connecteur fait partie, choisies parmi les autres connecteurs : il est chargé si la licence couvre l'une d'elles (voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications)). Section *Connexion* : **Serveur** — un pool de type serveur HTTP, ou *Réglé sur ce connecteur* ; avec un pool, l'adresse, le compte, le mot de passe ou le jeton et le contrôle TLS sont lus dans ce pool. Sans pool, **URL de base** (`https://api.example.com`, `${VARIABLE}` accepté) et **Vérification SSL** (*true*, *false*, ou une variable comme `${API_VERIFY_SSL:-true}`, conservée telle quelle) se règlent ici. **Délai (ms)** dans les deux cas, puis **Format de date** et **Format de date détecté par** — voir [Les dates envoyées au serveur](#api-dates). Section *En-têtes par défaut* : **En-têtes**, des paires `Clé:Valeur` séparées par des points-virgules, envoyées avec chaque requête. |
+| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur, et les utilisateurs qu'il ne nomme jamais — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). |
 | **Environnements** | Un serveur par environnement, pour un connecteur utilisé avec plusieurs environnements JDE — voir [Un serveur par environnement](#api-environments). |
 | **Points d'accès** | Les points d'accès nommés — voir [Points d'accès d'API](./build/api-endpoints.md). |
 | **Webhooks** | Pas encore disponible : un système externe ne peut pas pousser d'événements vers Liberty Next. |
@@ -841,6 +841,8 @@ Certains serveurs acceptent un compte de service et apprennent, appel par appel,
 |---|---|---|
 | **En-tête** | vide | L'en-tête où le serveur lit l'utilisateur (NomaUBL : `X-Acting-User`). Vide : jamais envoyé, et les autres champs sont masqués. |
 | **Quels appels** | *Les points d'accès marqués seulement* | Ou *Chaque appel* : chaque point d'accès nomme l'utilisateur connecté, et le serveur applique partout ses droits — un point d'accès peut encore s'y soustraire (voir plus bas). |
+| **Jamais nommés : ces rôles** | aucun | Des rôles Liberty, choisis dans la liste des rôles d'Accès ou saisis : leurs titulaires ne sont jamais nommés au serveur. Leurs appels passent par le compte du connecteur, sur chaque point d'accès — y compris un point d'accès marqué pour l'en-tête. |
+| **Superutilisateurs** | *Nommés comme tout le monde* | Ou *Jamais nommés : le compte du connecteur* : les appels des superutilisateurs de Liberty passent eux aussi par le compte du connecteur. |
 | **Clé de signature** | — | Le secret partagé avec le serveur (`HS…`) ou une clé privée PEM (`RS…`). Chiffrée à l'enregistrement. Quand le connecteur désigne un [pool serveur](#pool-http), c'est la **Clé de signature** du pool, et le champ n'apparaît pas ici. |
 | **Signature** | `HS256` | `HS256`, `HS384`, `HS512`, `RS256`, `RS384` ou `RS512` — selon ce que vérifie le serveur. |
 | **Attribut de l'utilisateur** | vide | L'attribut de l'utilisateur qui porte son nom sur le serveur. Vide : son nom d'utilisateur Liberty. |
@@ -848,11 +850,104 @@ Certains serveurs acceptent un compte de service et apprennent, appel par appel,
 | **Champ qui porte l'utilisateur** | `sub` | La revendication du jeton qui contient le nom. |
 | **Valide pendant (secondes)** | `300` | De 30 à 3600. |
 
+#### Les appels qui le portent \{#api-acting-calls\}
+
 Avec *Les points d'accès marqués seulement*, l'en-tête n'accompagne que les points d'accès marqués pour cela : dans l'étape **L'appel** d'un point d'accès, **Nommer l'utilisateur connecté au serveur (l'en-tête utilisateur représenté du connecteur)** — voir [Points d'accès d'API](./build/api-endpoints.md#call). Avec *Chaque appel*, la case est cochée sur chaque point d'accès et devient *Nommer l'utilisateur connecté au serveur (le connecteur le nomme sur chaque appel : décocher pour garder celui-ci au compte du connecteur)* : un point d'accès décoché reste au compte du connecteur — un compte tenu à jour par une tâche, par exemple.
+
+**Jamais nommés** répond au cas d'un serveur qui refuse d'agir au nom de l'un de ses administrateurs : NomaUBL refuse un compte dont le rôle donne accès à ses *Paramètres*, si bien que son connecteur ne nomme jamais ses administrateurs, ni les superutilisateurs de Liberty. Leurs appels passent par le compte du connecteur, quel que soit le point d'accès ; les autres utilisateurs sont nommés comme d'habitude. Une tâche d'application qui synchronise les comptes du serveur pose la même question au connecteur et laisse ces utilisateurs de côté.
 
 Un appel fait pour personne — une tâche planifiée, une vérification que le serveur mène de lui-même — ne porte aucun en-tête, et c'est le compte du connecteur qui agit ; de même tant qu'aucune clé de signature n'est renseignée. Une tâche lancée à la main (**Exécuter**) agit au nom de la personne qui l'a lancée ; une tâche planifiée, avec le compte du connecteur.
 
 Quand le nom d'un utilisateur sur ce serveur diffère de son nom d'utilisateur Liberty, un administrateur le renseigne dans **Administrer → Accès → Utilisateurs**, dans les **Comptes sur les applications** de l'utilisateur — un champ par application dont le connecteur désigne un **Attribut de l'utilisateur**, que le champ remplit ; vide, c'est son nom d'utilisateur Liberty qui est envoyé. Voir [Utilisateurs](./build/secure/users.md#accounts).
+
+### Les dates envoyées au serveur \{#api-dates\}
+
+Un serveur ne lit souvent une date que dans son propre format : un écran JD Edwards la lit au format de date du compte sous lequel les appels sont faits, et refuse `2026-12-07` — *Date - Order/Transaction is invalid*. Les champs date de Liberty et l'assistant IA donnent une date sous la forme `2026-12-07` ; le connecteur indique comment son serveur l'écrit, et chaque variable marquée **Date** est envoyée sous cette forme.
+
+<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="cnd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="cnd-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="cnd-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="cnd-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="360" rx="14" fill="url(#cnd-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="ui-monospace, monospace">[connectors.erp_api]  ·  api</text>
+  <rect x="240" y="60" width="350" height="300" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">CONNEXION</text>
+  <text x="254" y="102" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DÉLAI (MS)</text>
+  <rect x="254" y="108" width="322" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="264" y="122.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">30000</text>
+  <text x="254" y="150" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FORMAT DE DATE</text>
+  <rect x="254" y="156" width="322" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="264" y="170.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">MM/dd/yyyy</text>
+  <text x="254" y="198" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">Vide : le format détecté sur le serveur est utilisé — MM/dd/yyyy</text>
+  <text x="568" y="198" fill="#64748b" fontSize="11" fontFamily="system-ui, sans-serif">↻</text>
+  <text x="254" y="234" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FORMAT DE DATE DÉTECTÉ PAR</text>
+  <rect x="254" y="240" width="322" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="264" y="254.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">nomajde.ais_steps:j_date_format</text>
+  <text x="254" y="278" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Demandé une fois par environnement, à nouveau après un rechargement.</text>
+  <text x="254" y="312" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">Aucun des deux : une date est envoyée telle quelle (2026-12-07),</text>
+  <text x="254" y="324" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">ce qu'un écran JD Edwards refuse.</text>
+  <rect x="610" y="60" width="350" height="300" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="624" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ENTRÉES  ·  SALES_ORDER_ADD</text>
+  <rect x="624" y="92" width="322" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="634" y="109" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">ORDER_DATE</text>
+  <text x="720" y="109" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Date de commande</text>
+  <rect x="872" y="96" width="67" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="905.5" y="107.2" fill="#94a3b8" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Obligatoire</text>
+  <text x="634" y="140" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM</text>
+  <rect x="634" y="146" width="302" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="644" y="160.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">ORDER_DATE</text>
+  <text x="634" y="186" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EXEMPLE</text>
+  <rect x="634" y="192" width="302" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="644" y="206.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">2026-12-07</text>
+  <rect x="634" y="227" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M636.5,232.5 L638.8,234.8 L642.8,230" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="651" y="236" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Obligatoire</text>
+  <rect x="740" y="227" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M742.5,232.5 L744.8,234.8 L748.8,230" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="757" y="236" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Date</text>
+  <text x="634" y="262" fill="#4ade80" fontSize="9" fontFamily="ui-monospace, monospace">2026-12-07 donnée → 12/07/2026 envoyée</text>
+  <rect x="624" y="282" width="322" height="58" rx="6" fill="rgba(255,159,10,0.08)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="634" y="299" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">Sur un connecteur sans format ni fonction :</text>
+  <text x="634" y="312" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">Les dates de ORDER_DATE sont envoyées telles</text>
+  <text x="634" y="325" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">quelles (2026-12-07) … Connexion → Format de date.</text>
+  <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Format de date</text>
+  <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">renseigné : toujours retenu</text>
+  <line x1="200" y1="167.0" x2="254" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ce qui est détecté</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">affiché sous le champ vide</text>
+  <line x1="200" y1="217.0" x2="254" y2="196" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Détecté par</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une fonction d'application</text>
+  <line x1="200" y1="267.0" x2="254" y2="252" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="1000" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Variable de type Date</text>
+  <text x="1010" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">cochée sur le paramètre</text>
+  <line x1="1000" y1="237.0" x2="751" y2="232" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="1000" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Avertissement</text>
+  <text x="1010" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dates envoyées telles quelles</text>
+  <line x1="1000" y1="317.0" x2="946" y2="311" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+</svg>
+
+| Champ (Connexion) | Défaut | Effet |
+|---|---|---|
+| **Format de date** | vide | La façon dont le serveur lit une date — `MM/dd/yyyy`, `dd.MM.yyyy`, `yyyyMMdd` : une année (`yyyy` ou `yy`), un mois (`MM` ou `M`) et un jour (`dd` ou `d`), séparés ou non. Un format renseigné ici l'emporte toujours. |
+| **Format de date détecté par** | *Aucune fonction — le format ci-dessus seulement* | Quand **Format de date** est vide : la fonction d'une application qui demande au serveur comment il lit une date — pour JD Edwards, `nomajde.ais_steps:j_date_format` lit le format du compte dans AIS. Elle est interrogée une fois par environnement — une fois par utilisateur quand chaque appel est fait [au nom de l'utilisateur connecté](#api-user-jwt) —, la réponse est conservée jusqu'au rechargement suivant, et la question est reposée une minute après un échec. |
+
+Sous le **Format de date** laissé vide, l'éditeur indique ce qui s'applique : *Vide : le format détecté sur le serveur est utilisé — MM/dd/yyyy* (↻ interroge à nouveau le serveur), *Enregistrez le connecteur : son format de date est alors détecté sur le serveur* pour une fonction pas encore enregistrée, ou — en orange — *Non détecté (…)* et *Vide et rien ne le détecte : une date est envoyée telle quelle (2026-12-07)…*. La carte **Test** écrit les dates de la même façon.
+
+Sur un point d'accès, une variable est une date quand la case **Date** est cochée parmi ses champs (étape *Entrées*) : une valeur donnée sous la forme `2026-12-07` est envoyée au format du connecteur, toute autre valeur telle quelle. Un point d'accès doté de variables date, sur un connecteur qui n'écrit ni ne détecte de format, le signale au-dessus de ses variables — *Les dates de ORDER_DATE sont envoyées telles quelles (2026-12-07)…* —, et **Déployer → Intégrité** le relève aussi (*Date format not set*).
+
+Quand le serveur refuse un appel et que son erreur parle d'une date, l'erreur précise, dans la langue de l'utilisateur, comment chaque date a été envoyée — telle quelle, ou dans quel format, renseigné ou détecté — et quel réglage de quel connecteur en décide. L'assistant lit le même texte : il explique au lieu de réessayer.
+
+La fonction de **Format de date détecté par** est une fonction du plugin d'une application (nom en `j_`) : elle reçoit `connectors`, `connector` (le nom du connecteur), `pool` (l'environnement) et `settings` quand elle les déclare, et répond le motif — `"MM/dd/yyyy"` ou `{"date_format": "MM/dd/yyyy"}`. Toute autre réponse n'est pas un format : les dates sont alors envoyées telles quelles, et l'éditeur comme le journal du serveur en donnent la raison.
 
 ### Un serveur par environnement \{#api-environments\}
 
@@ -905,7 +1000,18 @@ Chaque requête et chaque point d'accès a sa propre permission :
 | `sql:<connecteur>:<requête>` | L'exécution de la requête — en lecture comme en écriture. |
 | `api:<connecteur>:<point d'accès>` | L'appel du point d'accès. |
 
-Elles s'accordent par les rôles : autoriser une entrée de menu accorde ce qu'elle ouvre, et **Au-delà des menus** accorde une requête, un point d'accès ou un connecteur entier — des motifs comme `sql:billing:report_*` sont acceptés. Voir [Rôles et permissions](./build/secure/roles-and-permissions.md).
+Elles s'accordent par les rôles : autoriser une entrée de menu accorde ce qu'elle ouvre, et l'onglet **Autres accès** accorde une requête, un point d'accès ou un connecteur entier — des motifs comme `sql:billing:report_*` sont acceptés. Voir [Rôles et permissions](./build/secure/roles-and-permissions.md#other).
+
+### Qui modifie les connecteurs \{#who-edits\}
+
+La page Connecteurs est réservée aux superutilisateurs et aux développeurs (`liberty:develop`, voir [Rôles et permissions](./build/secure/roles-and-permissions.md)). Un développeur construit les connecteurs, leurs requêtes et leurs points d'accès, jamais les secrets de l'installation :
+
+- **les pools restent l'affaire d'un superutilisateur** — un développeur les lit sans leurs mots de passe, et un enregistrement de connecteurs de sa part n'écrit jamais de pool ;
+- **les pools propres à Liberty lui sont fermés** — les bases qui contiennent les comptes et les rôles, les exécutions et les approbations de tâches, les lots de modifications, la boîte de réception, les plans de bascule… : un connecteur sur l'une d'elles ne peut être ni ajouté, ni modifié, ni déplacé vers elle ou hors d'elle, ni supprimé, et ses tables, ses schémas et son test SQL sont refusés (403) ;
+- **un secret ne suit jamais son serveur ailleurs** — quand il dirige un connecteur API vers un autre endroit (son **URL de base**, son point d'accès de jeton, un chemin de point d'accès absolu, son **Serveur**, celui d'un environnement), les secrets qu'il n'a pas saisis à nouveau sont retirés : mots de passe, jetons, clés de signature, valeurs `ENC:` et références `${VARIABLE}`. **Enregistrer** les nomme — *Dirigé vers un autre serveur, il part sans les secrets qui n'ont pas été saisis à nouveau (…) : saisir ceux de ce serveur.* Un nouveau connecteur ou un nouveau pool ne reprend pas non plus un secret écrit pour un autre serveur ;
+- **pas de nouvelle `${VARIABLE}`** — une référence à l'environnement du serveur qui n'est pas déjà écrite au même endroit est refusée : c'est à un superutilisateur de l'écrire.
+
+Une écriture sous `/admin` qui enfreint l'une de ces règles, quelle que soit la route, est annulée — chaque fichier de configuration remis dans son état antérieur — et reçoit une réponse 403.
 
 ---
 
@@ -915,6 +1021,7 @@ Elles s'accordent par les rôles : autoriser une entrée de menu accorde ce qu'e
 - **Décrire les requêtes** que doit utiliser l'assistant IA : libellé et description (étape *Ce que c'est*).
 - **Préférer le dictionnaire aux libellés par écran** : une entrée sert tous les écrans.
 - **Placer l'adresse et le compte d'un serveur dans un pool**, pas sur le connecteur API : un seul endroit pour changer un mot de passe, et un connecteur qu'une mise à jour peut rafraîchir.
+- **Indiquer comment le serveur lit une date** — **Format de date**, ou la fonction qui le détecte — dès qu'un point d'accès prend une date, et cocher **Date** sur ces variables.
 - **Tenir les secrets hors des fichiers** par des références `${VARIABLE}` quand un gestionnaire de secrets est en place — voir [Chiffrement et secrets](./configuration/encryption-secrets.md).
 
 ---

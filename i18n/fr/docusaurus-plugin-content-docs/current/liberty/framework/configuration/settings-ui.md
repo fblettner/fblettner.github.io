@@ -1,12 +1,12 @@
 ---
 title: L'espace Liberty Next
-description: "L'espace Liberty Next réservé aux superutilisateurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, nouvelle application, interfaces, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement."
-keywords: [Liberty Next, espace, paramètres, Construire, Administrer, Exploiter, Déployer, Documenter, éditeurs, connecteurs, écrans, paramètres de l'application, recharger la config, superutilisateur]
+description: "L'espace Liberty Next des superutilisateurs et des développeurs : les pages du framework dans le sélecteur d'applications, ouvertes sur la Vue d'ensemble et regroupées dans l'ordre de construction d'une application — Construire (Studio, nouvelle application, interfaces, assistant), Données (connecteurs, dictionnaire), Écrans (écrans, menus), Logique (services, tests, notifications, IA), Analyse (tableaux de bord, graphiques, explorateur, modèles de rapport) — puis Administrer, Exploiter, Déployer et Documenter ; un même cadre pour tous les éditeurs, Recharger la config, la validation et l'application d'un enregistrement."
+keywords: [Liberty Next, espace, paramètres, Construire, Administrer, Exploiter, Déployer, Documenter, éditeurs, connecteurs, écrans, paramètres de l'application, recharger la config, superutilisateur, développeur, liberty:develop]
 ---
 
 # L'espace Liberty Next
 
-Les pages propres au framework — les éditeurs de la configuration, l'administration de l'installation, son exploitation, son déploiement et sa documentation — forment un espace à part entière, **Liberty Next**, proposé aux superutilisateurs dans le sélecteur d'applications, après les applications. Les menus des applications gardent ainsi leur place pour les utilisateurs finaux.
+Les pages propres au framework — les éditeurs de la configuration, l'administration de l'installation, son exploitation, son déploiement et sa documentation — forment un espace à part entière, **Liberty Next**, proposé dans le sélecteur d'applications, après les applications, aux superutilisateurs et aux développeurs (`liberty:develop`), qui le voient sans **Administrer** — voir [Développeurs](../build/secure/developers.md). Les menus des applications gardent ainsi leur place pour les utilisateurs finaux.
 
 ---
 
@@ -146,7 +146,7 @@ Les pages propres au framework — les éditeurs de la configuration, l'administ
 - Dans le **sélecteur d'applications** du menu latéral, **Liberty Next** vient après les applications, sous le titre *Administration* quand les applications sont regroupées — voir [Le sélecteur d'application](../apps/overview.md#picker).
 - Le bouton à droite de la barre du haut — *Liberty Next — les pages du framework* — l'ouvre depuis n'importe quelle application ; dans l'espace, le même bouton devient *Retour à &lt;application&gt;* et ramène à la dernière application utilisée.
 
-Les utilisateurs qui ne sont pas superutilisateurs ne voient ni l'entrée ni le bouton.
+Les utilisateurs qui ne sont ni superutilisateurs ni développeurs ne voient ni l'entrée ni le bouton ; un développeur voit l'espace sans son dossier **Administrer**.
 
 ---
 
@@ -217,7 +217,7 @@ Un éditeur désigne ce qu'il modifie par son libellé, suivi — en plus petit 
 
 **Recharger la config**, en haut de chaque page d'édition, relit tous les fichiers de configuration dans le serveur en service — *Rechargé — 12 connecteurs, 340 entrées de dictionnaire, 4 applications.* Un rechargement reconstruit les connecteurs à partir des nouveaux fichiers ; s'il échoue, la configuration précédente reste active. Les pools ne sont pas rechargés par la surveillance des fichiers, pour qu'une requête en cours ne perde jamais sa connexion : après la modification d'un pool, utiliser **Recharger la config**.
 
-Les fichiers sont réécrits à partir du modèle enregistré : les commentaires écrits à la main dans un fichier ne sont pas conservés.
+Le fichier des connecteurs est modifié sur place : un enregistrement ne réécrit que les connecteurs modifiés — les autres, les pools et les commentaires restent tels qu'ils sont écrits — et n'écrit rien quand rien n'a changé. Les autres fichiers sont réécrits à partir du modèle enregistré, chaque entrée ne gardant que ce qu'elle définit : les commentaires écrits à la main n'y sont pas conservés.
 
 ### Un enregistrement refusé \{#refused\}
 

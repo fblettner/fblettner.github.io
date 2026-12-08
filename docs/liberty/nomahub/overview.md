@@ -8,7 +8,7 @@ keywords: [NomaHub, Liberty, NomaUBL, hub, environments, servers, cluster, Resta
 
 **NomaHub** runs from Liberty the installations Liberty works with. NomaUBL's **hub** — one NomaUBL server running several environments behind one address — is administered from here: its environments created, started, stopped, restarted and upgraded, their logs read, the other servers of the customer reached through it. The environments of the other applications — a JD Edwards database with its AIS server and its Server Manager, an application's own database — are set up from one form each, and the licence keys are taken from NomaLMS when asked.
 
-NomaHub is an administration tool: it is not licensed and is offered to whoever holds its predefined role, **Installations administrator**. Open it from the application switcher, under **Administration**. A superuser installs it from **Liberty Next → Overview**: its card under *Available applications* opens its page — what it brings, what it needs — and **Install** adds it (see [An application's page](../framework/studio.md#app-page)).
+NomaHub is an administration tool: it is not licensed and is offered to whoever holds its predefined role, **Installations administrator**. Open it from the application switcher, under **Administration**. A superuser installs it from **Liberty Next → Overview**: its card, **NomaHub**, under *Available applications* opens its page — what it brings, what it needs — and **Install** adds it (see [An application's page](../framework/studio.md#app-page)).
 
 ---
 

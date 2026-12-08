@@ -71,7 +71,11 @@ async def reissue_drafts(*, connectors, ctx, period: str, dry_run: bool = False,
 | **`uploads`** | Injected for a call that sends files: one entry per file — see [Files in and out of a function](#files). |
 | **`instance`** | Injected: the installation. `await instance.notify(subject=…, recipients=[…], body=…, link=…, channels=["portal", "email"], attachments=[(name, bytes)])` tells people as a notification rule does — recipients written `user:<name>`, `role:<name>` or `email:<address>` — and answers who was reached; `await instance.people()` gives the active users (name, full name, roles, whether they have an e-mail) and the roles, for a picker. Changing the licence key or a pool's secret through it is for a superuser only. |
 
-An injected argument is passed only when the function declares it by name or accepts `**kwargs`; a value set in `op_kwargs` under the same name wins.
+An injected argument is passed only when the function declares it by name or accepts `**kwargs`.
+
+**What the server hands is never the caller's.** `connectors`, `ctx`, `settings`, `changesets`, `instance`, `uploads`, `app_state` — and `connector` for an endpoint served by a function — given by a caller are refused (400, whatever their case), whether this call hands them or not: in a step's `op_kwargs`, an action's binds, what a page sends to `/api/plugins/run`, `/upload` or `/file`, an assistant's tool. A caller never replaces the connector registry, the run or the files received. A parameter that only shares the name and is annotated as a plain value — `instance: str`, an instance of JD Edwards — stays the function's own argument, given by the caller like any other, and the server hands it nothing.
+
+**A function pointed at another connector.** The `plugin:` permission covers what the function does on its own connector. When a caller gives it another one — a parameter named `connector` or ending in `_connector`, or any parameter whose default is a connector's name, set to another value — the caller must also be allowed that connector: one of its queries or endpoints, by name, a pattern or a menu grant. Otherwise the call is refused (403, *Missing permission: the connector …*). A superuser may point it anywhere; a job's own run is not asked.
 
 ### Querying connectors
 
@@ -137,7 +141,7 @@ curl -H "Authorization: Bearer <token>" -F callable=billing.inbound:j_deposit -F
 
 ### A file a function answers \{#files-out\}
 
-`POST /api/plugins/file` with `{ callable, params, inline }` runs the function, which returns the file to send: `{ path, filename?, media_type?, delete_after? }` — a file on the server's disk. It goes as a download, or with `inline` to be shown in the page; its name is `filename`, else the file's; its type `media_type`, else the one its name gives; `delete_after` removes it once sent (a zip made for this answer). It is sent so that the browser never runs it as a page of the site. A function that names no file gets a 404, *no file to send*.
+`POST /api/plugins/file` with `{ callable, params, inline }` runs the function, which returns the file to send: `{ path, filename, media_type?, delete_after? }` — a file on the server's disk, named by an **absolute** `path` **and** its `filename`. An answer with a relative path, or with a `path` alone (a place of the function's own: a folder it made, a name inside a space), names no file. The path is followed to its target, which must be a regular file and never one of the installation's own: the configuration folders (the applications', the connectors' and the accounts' files), the plugins, the folder the server runs in, the framework's code, `/proc`, `/sys`, `/dev` — a file of the server's temporary folder (a zip made for the answer) excepted. It goes as a download, or with `inline` to be shown in the page; its name is `filename`, else the file's; its type `media_type`, else the one its name gives; `delete_after` removes it once sent (a zip made for this answer). It is sent so that the browser never runs it as a page of the site. A function that names no file gets a 404, *no file to send*.
 
 From a page: `sdk.upload`, `sdk.fetchFile` and `sdk.downloadFile`, with the drop zone and the file viewer — see [Page kit → Files](./page-kit.md#files).
 

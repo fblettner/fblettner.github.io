@@ -17,9 +17,9 @@ Deux besoins reviennent sans cesse :
 
 L'objectif : les titulaires du rôle *subsidiary* ne voient que les lignes de leurs propres sociétés, sur chaque écran, export et tableau de bord, tandis que le rôle *group* voit tout.
 
-1. **Donner ses sociétés à chaque utilisateur.** Dans **Liberty Next → Administrer → Accès → Users**, ouvrir l'utilisateur et ajouter un attribut de périmètre de données : clé `company`, valeur `00001, 00050`.
-2. **Créer le rôle.** Dans **Liberty Next → Administrer → Accès → Roles**, ajouter *subsidiary* et lui accorder ses menus dans l'onglet **Access**.
-3. **Ajouter la règle.** Dans l'onglet **Data scope** : **Dictionary item** `CO — Company`, **From the user's attribute** `company`, et pour *A query without this item* : **returns nothing** — un écran qui ne porte pas la société n'affiche rien plutôt que tout.
+1. **Donner ses sociétés à chaque utilisateur.** Dans **Liberty Next → Administrer → Accès → Utilisateurs**, ouvrir l'utilisateur et ajouter un attribut de périmètre de données : clé `company`, valeur `00001, 00050`.
+2. **Créer le rôle.** Dans **Liberty Next → Administrer → Accès → Rôles**, ajouter *subsidiary* et lui accorder ses menus dans l'onglet **Menus**.
+3. **Ajouter la règle.** Dans l'onglet **Périmètre de données** : **Élément du dictionnaire** `CO — Société`, **Depuis l'attribut de l'utilisateur** `company`, et pour *Une requête sans cet élément :* **ne renvoie rien** — un écran qui ne porte pas la société n'affiche rien plutôt que tout.
 4. **Laisser *group* sans règle** : il voit toutes les lignes.
 
 Chaque requête dont le résultat a une colonne société est désormais filtrée sur le serveur pour les titulaires de *subsidiary* — quel que soit l'écran, et aussi pour les exports, tableaux de bord, rapports et l'assistant. Une écriture sur une ligne d'une autre société est refusée.
@@ -40,10 +40,10 @@ Variantes :
 
 | Besoin | Règle |
 |---|---|
-| Une liste fixe pour tout le rôle | **Fixed values** `00001, 00050` au lieu de l'attribut. |
-| Masquer certaines valeurs | **Exclude these values instead** : `SY not in 00`. |
-| Une colonne absente du dictionnaire | **Column name** `REGION` au lieu d'un élément du dictionnaire. |
-| Sur un seul connecteur | Choisir le **Connector** ; la règle ne dit rien des autres. |
+| Une liste fixe pour tout le rôle | **Valeurs fixes** `00001, 00050` au lieu de l'attribut. |
+| Masquer certaines valeurs | **Exclure ces valeurs au lieu de les garder** : `SY not in 00`. |
+| Une colonne absente du dictionnaire | **Nom de colonne** `REGION` au lieu d'un élément du dictionnaire. |
+| Sur un seul connecteur | Choisir le **Connecteur** ; la règle ne dit rien des autres. |
 | Tables JD Edwards (`ABCO`, `MCCO`, `SDCO`…) | Définir **Dd Prefix** `2` sur le connecteur : une seule règle `CO` les atteint toutes. |
 
 La référence complète se trouve sur [Rôles et permissions → Périmètre de données](../build/secure/roles-and-permissions.md#data-scope).

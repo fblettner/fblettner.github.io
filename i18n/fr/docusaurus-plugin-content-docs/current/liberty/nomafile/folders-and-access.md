@@ -1,12 +1,12 @@
 ---
 title: Dossiers et accès
-description: "Fichiers → Dossiers et accès : les dossiers du serveur en arborescence, choisis par leur nom ; un dossier proposé en un clic, son libellé, son type (partagé ou un dossier par utilisateur) et ses versions ; qui peut faire quoi par rôle ou utilisateur jusque dans les sous-dossiers ; qui est prévenu à l'arrivée d'un fichier ; l'activité de tous ; les paramètres — dossiers du serveur par leur nom, stockage des versions, taille maximale d'un e-mail, destinations d'Envoyer vers…, dépôt par API."
-keywords: [Fichiers, nomafile, dossiers, droits d'accès, Lecture, Lecture et écriture, Gestion, Aucun accès, proposer un dossier, versions, avis, activité, destinations, point d'accès API, dépôt par API, volume Docker]
+description: "Fichiers → Dossiers et accès : les dossiers du serveur en arborescence, choisis par leur nom ; un dossier proposé en un clic, son libellé, son type (partagé ou un dossier par utilisateur) et ses versions ; qui peut faire quoi par rôle ou utilisateur jusque dans les sous-dossiers ; qui est prévenu à l'arrivée d'un fichier ; l'activité de tous ; les paramètres — liens de la vue d'ensemble, dossiers du serveur par leur nom, stockage des versions, taille maximale d'un e-mail, dossiers personnels, destinations d'Envoyer vers…, dépôt par API."
+keywords: [Fichiers, NomaFile, nomafile, dossiers, dossiers personnels, liens de la vue d'ensemble, droits d'accès, Lecture, Lecture et écriture, Gestion, Aucun accès, proposer un dossier, versions, avis, activité, destinations, point d'accès API, dépôt par API, volume Docker]
 ---
 
 # Dossiers et accès
 
-**Fichiers → Dossiers et accès** détermine quels dossiers du serveur apparaissent dans Fichiers et ce que chacun peut y faire. Aucun chemin n'est saisi : les dossiers du serveur se choisissent par leur nom, dans une arborescence. La page comporte trois onglets — **Dossiers**, **Activité** et, pour un superutilisateur, **Paramètres**. Rien ne s'ouvre automatiquement : un dossier doit être choisi.
+**Fichiers → Dossiers et accès** détermine quels dossiers du serveur apparaissent dans Fichiers et ce que chacun peut y faire. Aucun chemin n'est saisi : les dossiers du serveur se choisissent par leur nom, dans une arborescence. La page comporte trois onglets — **Dossiers**, **Activité** et **Paramètres**, les deux derniers pour les administrateurs. Rien ne s'ouvre automatiquement : un dossier doit être choisi.
 
 ---
 
@@ -129,7 +129,7 @@ keywords: [Fichiers, nomafile, dossiers, droits d'accès, Lecture, Lecture et é
 
 ## Dossiers \{#folders\}
 
-**Les dossiers du serveur**, à gauche, présentent chaque dossier du serveur autorisé dans les [paramètres](#settings) sous son nom, les dossiers en dessous étant lus au fil du dépliage. Un dossier proposé est marqué avec ses accès (*proposé · 3 accès*, *proposé · un dossier par utilisateur*). Un dossier proposé hors des dossiers du serveur est listé à part, marqué *absent du serveur*.
+**Les dossiers du serveur**, à gauche, présentent chaque dossier du serveur autorisé dans les [paramètres](#settings) sous son nom, les dossiers en dessous étant lus au fil du dépliage. Un dossier proposé est marqué avec ses accès (*proposé · 3 accès*, *proposé · un dossier par utilisateur*, *dossiers personnels*). Un dossier proposé hors des dossiers du serveur est listé à part, marqué *absent du serveur*.
 
 La partie droite dépend du dossier choisi :
 
@@ -145,7 +145,7 @@ La partie droite dépend du dossier choisi :
 |---|---|
 | **Libellé** | Ce que les utilisateurs voient dans Fichiers. |
 | **Description** | Affichée sous le libellé, sur la carte de l'utilisateur. |
-| **Type** | **Partagé** — tous ceux qui y ont accès voient les mêmes fichiers —, ou **Un dossier par utilisateur** — chaque utilisateur y a son propre dossier, que personne d'autre ne voit (sauf un administrateur). |
+| **Type** | **Partagé** — tous ceux qui y ont accès voient les mêmes fichiers —, ou **Un dossier par utilisateur** — chaque utilisateur y a son propre dossier, le gère et le partage comme il veut (**Partager**, dans Fichiers) ; sinon personne d'autre ne le voit (sauf un administrateur). |
 | **Versions** | Le nombre de contenus précédents gardés quand un fichier est remplacé ou supprimé, et pendant combien de jours (10 et 90 par défaut). |
 
 **Ne plus le proposer**, **Annuler** et **Enregistrer** se trouvent au-dessus du formulaire. Ne plus proposer un dossier demande confirmation : ses accès et ses avis sont retirés, ses fichiers restent sur le serveur, intacts. Un dossier proposé mais absent du disque est signalé : le créer, ou vérifier le volume.
@@ -170,7 +170,107 @@ Les rôles, utilisateurs ou adresses e-mail prévenus quand un fichier arrive à
 
 ## Paramètres \{#settings\}
 
-L'onglet **Paramètres** est réservé à un superutilisateur.
+L'onglet **Paramètres** présente à un administrateur les **Liens de la vue d'ensemble** ; un superutilisateur voit toutes les sections : le serveur, les dossiers personnels, les liens de la vue d'ensemble, les destinations et le dépôt par API.
+
+<svg viewBox="0 0 1200 544" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="nfst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nfst-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nfst-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nfst-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="494" rx="14" fill="url(#nfst-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="34" width="216" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="274.0" y="49.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Dossiers</text>
+  <line x1="308" y1="39" x2="308" y2="53" stroke="#334155" strokeWidth="1"/>
+  <text x="342.0" y="49.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Activité</text>
+  <rect x="377" y="35" width="78" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="416.0" y="49.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Paramètres</text>
+  <text x="240" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DOSSIERS PERSONNELS</text>
+  <rect x="877" y="65" width="83" height="22" rx="5" fill="url(#nfst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="918.5" y="79.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
+  <rect x="808" y="65" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="838.5" y="79.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
+  <text x="240" y="100" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Un dossier à soi pour chaque utilisateur, un sous-dossier à son nom sous l'endroit choisi, créé à sa première ouverture.</text>
+  <text x="240" y="130" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Dossiers personnels</text>
+  <rect x="440" y="116" width="138" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="478.5" y="130.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Désactivés</text>
+  <rect x="518" y="117" width="59" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="547.5" y="130.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Activés</text>
+  <text x="240" y="162" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Dossier du serveur</text>
+  <rect x="440" y="148" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="450" y="162.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Documents ▾</text>
+  <text x="240" y="194" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Endroit dans celui-ci</text>
+  <rect x="440" y="180" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="450" y="194.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">personal</text>
+  <text x="440" y="218" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">Le dossier de chaque utilisateur : /files/personal/&lt;nom d'utilisateur&gt;</text>
+  <line x1="240" y1="232" x2="960" y2="232" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="250" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">LIENS DE LA VUE D'ENSEMBLE</text>
+  <rect x="877" y="235" width="83" height="22" rx="5" fill="url(#nfst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="918.5" y="249.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
+  <rect x="808" y="235" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="838.5" y="249.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
+  <text x="240" y="270" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Dans cet ordre, après le dossier de l'utilisateur : un dossier proposé ou une adresse.</text>
+  <rect x="240" y="284" width="720" height="176" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="306" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Portail fournisseurs</text>
+  <rect x="885" y="292" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="915.5" y="306.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
+  <rect x="847" y="292" width="30" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="862.0" y="306.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↓</text>
+  <rect x="809" y="292" width="30" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="824.0" y="306.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↑</text>
+  <text x="254" y="338" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Libellé</text>
+  <rect x="400" y="324" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410" y="338.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Supplier portal</text>
+  <rect x="650" y="324" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="660" y="338.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Portail fournisseurs</text>
+  <text x="254" y="368" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Description</text>
+  <rect x="400" y="354" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410" y="368.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">En anglais</text>
+  <rect x="650" y="354" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="660" y="368.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">En français</text>
+  <text x="254" y="398" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Icône</text>
+  <rect x="400" y="384" width="160" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410" y="398.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">globe ▾</text>
+  <text x="254" y="428" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Ouvre</text>
+  <rect x="400" y="414" width="159" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="438.5" y="428.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Un dossier</text>
+  <rect x="478" y="415" width="80" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="518.0" y="428.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Une adresse</text>
+  <rect x="571" y="414" width="250" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="581" y="428.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">https://portal.example.com</text>
+  <rect x="240" y="474" width="117" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="298.5" y="488.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter un lien</text>
+  <rect x="20" y="106" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="121" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Activés ou non</text>
+  <text x="30" y="134" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le choix d'un superutilisateur</text>
+  <line x1="200" y1="123.0" x2="236" y2="127" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="20" y="176" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="191" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Où ils se trouvent</text>
+  <text x="30" y="204" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un dossier du serveur, un endroit</text>
+  <line x1="200" y1="193.0" x2="236" y2="176" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Libellé et sa traduction</text>
+  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">puis une description</text>
+  <line x1="200" y1="347.0" x2="250" y2="335" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="20" y="430" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="445" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un dossier ou une adresse</text>
+  <text x="30" y="458" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dossier : proposé, un endroit</text>
+  <line x1="200" y1="447.0" x2="250" y2="425" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="1000" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Le dossier de chacun</text>
+  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un sous-dossier à son nom</text>
+  <line x1="1000" y1="167.0" x2="798.8" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="1000" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ordre</text>
+  <text x="1010" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">celui de la vue d'ensemble</text>
+  <line x1="1000" y1="317.0" x2="877" y2="312" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="1000" y="420" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="435" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Adresse</text>
+  <text x="1010" y="448" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">https:// ou mailto:</text>
+  <line x1="1000" y1="437.0" x2="821" y2="425" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+</svg>
 
 ### Le serveur \{#server\}
 
@@ -181,6 +281,33 @@ L'onglet **Paramètres** est réservé à un superutilisateur.
 | **Plus gros e-mail (Mo)** | Les fichiers joints à un e-mail, ensemble (20 par défaut). |
 
 Avec Docker, monter le disque en volume du conteneur Liberty (par exemple `- /srv/files:/files`) et autoriser `/files` ici ; le conteneur écrit en uid 1000. **Enregistrer** / **Annuler** en dessous. Après un enregistrement sans dossier encore proposé, la page indique l'étape suivante, **Proposer un dossier**.
+
+Un dossier ne se propose qu'à l'intérieur d'un dossier du serveur de cette liste, par un chemin sans `..` ; un dossier dont le dossier du serveur est retiré de la liste est refusé à sa prochaine utilisation — voir [Des dossiers toujours dans les dossiers du serveur](./overview.md#safety).
+
+### Dossiers personnels \{#personal\}
+
+Un dossier à soi pour chaque utilisateur, à lui seul tant qu'il ne le partage pas — désactivés tant qu'un superutilisateur ne les active pas :
+
+| Paramètre | Contenu |
+|---|---|
+| **Dossiers personnels** | **Désactivés** ou **Activés**. |
+| **Dossier du serveur** | L'un des dossiers du serveur ci-dessus, choisi par son nom. |
+| **Endroit dans celui-ci** | Le dossier qui les contient (`personal` par défaut), créé s'il manque. En dessous, la page indique où se trouvera le dossier de chacun : *Le dossier de chaque utilisateur :* `/files/personal/<nom d'utilisateur>`. |
+
+Le dossier de chaque utilisateur est un sous-dossier à son nom, créé à sa première ouverture ; un utilisateur dont le nom pourrait mener ailleurs n'en a pas. **Activés**, chaque utilisateur trouve **Mon dossier** dans Fichiers — voir [Dossiers personnels et partage](./files.md#personal). **Désactivés**, les dossiers personnels sont masqués et leurs fichiers gardés sur le serveur ; réactivés, ils reviennent tels quels. Dans l'arborescence de **Dossiers**, leur dossier porte la mention *dossiers personnels*.
+
+### Liens de la vue d'ensemble \{#links\}
+
+Les liens de la [Vue d'ensemble](./home.md), dans leur ordre — réservés à un administrateur. **+ Ajouter un lien** en ajoute un ; chaque lien a **↑** / **↓** pour le déplacer et **Retirer** :
+
+| Champ | Contenu |
+|---|---|
+| **Libellé** | En anglais, et en français à côté. |
+| **Description** | Sous le libellé, en anglais et en français. |
+| **Icône** | Une icône d'une courte liste (dossier, globe, livre, courrier…) ; vide, celle de son genre. |
+| **Ouvre** | **Un dossier** — un dossier proposé, choisi par son nom, et un endroit dans celui-ci (vide : sa racine) — ou **Une adresse** — `https://…` ou `mailto:…`. |
+
+Un lien vers un dossier s'affiche dans la carte **Dossiers** pour qui peut ouvrir ce dossier, et ouvre Fichiers dessus ; une adresse s'affiche dans la carte **Liens** pour tous ceux qui voient la vue d'ensemble. **Enregistrer** / **Annuler** au-dessus de la liste.
 
 ### Destinations \{#destinations\}
 
@@ -213,7 +340,7 @@ curl -X POST https://liberty.example.com/api/plugins/upload \
 
 ## Accès \{#access\}
 
-La page est ouverte par le rôle **Fichiers — administrateur**, qui voit tous les dossiers et toute l'activité. Le rôle **Fichiers — gestionnaire de dossier**, donné avec **Fichiers — utilisateur**, l'ouvre sur les seuls dossiers où son titulaire a le niveau **Gestion** : leurs accès et les personnes prévenues à l'arrivée d'un fichier — ni les réglages du dossier, ni l'onglet **Activité**. L'onglet **Paramètres** demande un superutilisateur.
+La page est ouverte par le rôle **Fichiers — administrateur**, qui voit tous les dossiers et toute l'activité. Le rôle **Fichiers — gestionnaire de dossier**, donné avec **Fichiers — utilisateur**, l'ouvre sur les seuls dossiers où son titulaire a le niveau **Gestion** : leurs accès et les personnes prévenues à l'arrivée d'un fichier — ni les réglages du dossier, ni l'emplacement des dossiers sur le serveur, ni les onglets **Activité** et **Paramètres**. L'emplacement des dossiers, les chemins des dossiers du serveur et le stockage des versions sont réservés aux administrateurs ; dans **Paramètres**, les liens de la vue d'ensemble sont réservés à un administrateur, tout le reste à un superutilisateur.
 
 ---
 

@@ -204,7 +204,7 @@ Ouverte sur un contrat compté avec un autre, la page l'indique — *Les lignes 
 
 ## Le questionnaire \{#questionnaire\}
 
-Quatre étapes numérotées occupent la partie gauche. Chaque modification est enregistrée immédiatement — une liste dès qu'une valeur est choisie, un nombre à la sortie du champ — puis l'analyse de droite est relue.
+Quatre étapes numérotées occupent la partie gauche. Chaque modification est enregistrée immédiatement — une liste dès qu'une valeur est choisie, un nombre à la sortie du champ — puis l'analyse de droite est relue. Répondre — ajouter ou retirer une machine, renseigner une réponse, compter des contrats ensemble — demande le dossier **Licences** en lecture et modification : le **Gestionnaire des licences** et l'**Administrateur** ; les autres rôles consultent les réponses et l'analyse.
 
 ### 1 · Quels serveurs hébergent Analytics Server ? \{#step-servers\}
 

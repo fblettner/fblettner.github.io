@@ -645,7 +645,7 @@ It ships five sample cases of a closed, separated security on the roles JD Edwar
 | Write suites, cases and steps | **Write the tests: suites, cases, steps (and play them)** |
 | Run the job from the menu | The job's permission |
 
-The three test permissions are in a role's *Beyond the menus* rules, type **Tests**: a functional team can write and play the tests without being administrators. Every call runs under the JD Edwards account of the AIS connector: JD Edwards security applies to that account.
+The three test permissions are in a role's [**Other access**](../framework/build/secure/roles-and-permissions.md#other) tab, type **Tests**: a functional team can write and play the tests without being administrators. Every call runs under the JD Edwards account of the AIS connector: JD Edwards security applies to that account.
 
 ---
 

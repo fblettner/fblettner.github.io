@@ -1,6 +1,6 @@
 ---
 title: Monitoring — overview
-description: "How to watch a running Liberty Next server: the Monitoring page for superusers (sessions, record locks, database pools, runtime, live log), the health endpoints for probes, and the command-line status and doctor."
+description: "How to watch a running Liberty Next server: the Monitoring page for superusers and developers (sessions, record locks, database pools, runtime, live log), the health endpoints for probes, and the command-line status and doctor."
 keywords: [Liberty Next, monitoring, technical dashboard, connected users, record locks, pools, log tail, health, ready, info]
 ---
 
@@ -8,9 +8,9 @@ keywords: [Liberty Next, monitoring, technical dashboard, connected users, recor
 
 | Surface | Shows | For |
 |---|---|---|
-| **The Monitoring page** | What happens now: connected users, record locks, database pools, runtime, the live log. | Superusers, from **Liberty Next → Operate → Monitoring**. See [The Monitoring page](./dashboard.md). |
-| **Server log**, **AI usage** and **Retention** | Every line the server wrote, searchable; who uses the AI assistant, with its tokens and tool calls; what the server keeps and how much it takes. | Superusers, the other three views of the Monitoring page. See [Server log](./server-log.md), [AI usage](./ai-usage.md) and [Retention](./retention.md). |
-| **Databases** | Size, growth, vacuum and connections of the PostgreSQL databases of the pools; a backup or a drop of each one. | Superusers, from **Liberty Next → Operate → Databases**. See [Databases](./databases.md). |
+| **The Monitoring page** | What happens now: connected users, record locks, database pools, runtime, the live log. | Superusers and developers (in read), from **Liberty Next → Operate → Monitoring**. See [The Monitoring page](./dashboard.md). |
+| **Server log**, **AI usage** and **Retention** | Every line the server wrote, searchable; who uses the AI assistant, with its tokens and tool calls; what the server keeps and how much it takes. | The other three views of the Monitoring page: AI usage for superusers; Server log and Retention also for developers, in read (export, level, purge: superusers). See [Server log](./server-log.md), [AI usage](./ai-usage.md) and [Retention](./retention.md). |
+| **Databases** | Size, growth, vacuum and connections of the PostgreSQL databases of the pools; a backup or a drop of each one. | Superusers; developers read the list and the figures. From **Liberty Next → Operate → Databases**. See [Databases](./databases.md). |
 | **Health endpoints** | `/health` (the process is up), `/ready` (the framework database answers), `/info` (version and counts). | Load balancers, container healthchecks, external probes. See [Health endpoints](./health-endpoints.md). |
 | **`./liberty status` / `doctor`** | Versions, health, pending migrations, configuration problems. | Administrators on the server. See [Operations](../installation/operations.md). |
 

@@ -314,8 +314,14 @@ See [AI assistant](../ai-assistant.md), and [Data sent to Anthropic](../ai-data-
 | **Redirect URL override (proxy)**, **Frontend redirect** | Only behind a proxy that rewrites the host, or for a front-end that handles the tokens itself. |
 | **Attributes from claims** | One line per attribute: the user attribute ← the ID-token claim (`company` ← `org_id`). The attributes feed the roles' [data scope](./secure/roles-and-permissions.md#data-scope) and are refreshed at every sign-in; a claim missing from the token removes the attribute. |
 | **Session secret** | Signs the sign-in cookie; blank = the JWT secret. Encrypted. **Restart needed.** |
+| **Create the account at the first sign-in** | On by default: a person without an account gets one; a person who already has one — same username, else same verified e-mail — is linked to it. Off: only people with an account sign in. |
+| **Roles given to a created account** | The Liberty roles a created account starts with; none: it signs in but sees nothing until a role is given in Access. |
+| **E-mail domains an account may be created for** | Empty = any. |
+| **Roles claim** | The claim carrying the person's groups or roles (`groups`, `roles`, `realm_access.roles`); empty = roles managed in Liberty only. |
+| **A value equal to a Liberty role's id gives that role** | A value of the roles claim that is a role's id gives it. |
+| **Provider value → Liberty roles** | Each value the provider sends (a group, an Entra ID group id) → the Liberty roles it gives. The roles it gave and no longer sends are taken away at the next sign-in; the roles given in Liberty stay. |
 
-Register `https://<host>/auth/oidc/callback` as redirect URI at the provider. See [Sign-in](./secure/sign-in.md#oidc).
+A claim may be named by its dotted path when it is nested (`realm_access.roles`). Register `https://<host>/auth/oidc/callback` as redirect URI at the provider. See [Sign-in](./secure/sign-in.md#oidc) and [Accounts and roles](./secure/sign-in.md#oidc-roles).
 
 ---
 

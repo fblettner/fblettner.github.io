@@ -1,12 +1,12 @@
 ---
 title: Vues du plan
-description: "Les quatre vues d'un plan de bascule de Liberty Next : Vue d'ensemble (chiffres, phases, équipes, ce qui demande attention, ce qui vient), Tâches (recherchées, filtrées, modifiées à côté de la liste), Planning (barres, dépendances, jalons, maintenant, fin à tenir, chemin critique mis en évidence, Resserrer / Ajuster / Élargir) et le runbook Excel."
-keywords: [Liberty Next, plan de bascule, planning, Gantt, chemin critique, jalon, runbook, Excel, bascule, tâches, vue d'ensemble]
+description: "Les vues d'un plan de bascule de Liberty Next : Vue d'ensemble (chiffres, phases, équipes, ce qui demande attention, ce qui vient), Tâches (recherchées, filtrées par phase, équipe, application, entité et statut, modifiées à côté de la liste), Planning (barres, dépendances, jalons, maintenant, fin à tenir, chemin critique mis en évidence, Resserrer / Ajuster / Élargir), Ressources (les personnes du projet et qui est prévenu), et le runbook Excel téléchargé, rempli dans Excel puis réimporté."
+keywords: [Liberty Next, plan de bascule, planning, Gantt, chemin critique, jalon, runbook, Excel, importer le runbook, bascule, tâches, vue d'ensemble, ressources, référent, contributeurs]
 ---
 
 # Vues du plan
 
-Un [plan de bascule](./overview.md) ouvert propose quatre vues, choisies dans les cartes sous son en-tête : **Vue d'ensemble**, **Tâches**, **Planning** et **Exécutions**. La page mémorise la dernière vue utilisée. Cette page décrit les trois premières et le **runbook Excel** ; les exécutions sont décrites dans [Répétitions et bascule](./runs.md).
+Un [plan de bascule](./overview.md) ouvert propose cinq vues, choisies dans les cartes sous son en-tête : **Vue d'ensemble**, **Tâches**, **Planning**, **Exécutions** et **Ressources**. La page mémorise la dernière vue utilisée. Cette page les décrit toutes sauf les exécutions — présentées dans [Répétitions et bascule](./runs.md) —, ainsi que le **runbook Excel**, téléchargé puis réimporté.
 
 ---
 
@@ -255,20 +255,28 @@ Les durées s'écrivent `2 h 05`, puis en jours à partir de deux jours (`3,5 j`
 
 ### La liste
 
-La liste regroupe les tâches par phase et par section. Ses colonnes : **#** (le code, avec une marque rouge quand la tâche est sur le chemin critique), **Tâche**, **Équipe** avec le responsable, **Type**, **Minutes**, **Après (codes)**, **Prévu** — l'heure de début dans la fenêtre, sinon l'échéance, en rouge en cas de retard — et **Statut**.
+La liste regroupe les tâches par phase et par section. Ses colonnes : **#** (le code, avec une marque rouge quand la tâche est sur le chemin critique), **Tâche** — avec son application et son entité en étiquettes et son fichier sous l'intitulé —, **Équipe** avec le responsable, **Type**, **Minutes**, **Après (codes)** — une longue liste tient sur une ligne, ses premiers codes puis *+n*, la liste complète dans l'infobulle —, **Prévu** — l'heure de début dans la fenêtre, sinon l'échéance, en rouge en cas de retard — et **Statut**. Quand une tâche est ouverte à côté, la liste ne garde que le code, l'intitulé, les minutes et le statut.
 
 Au-dessus :
 
 - **Chercher une tâche…** porte sur les codes, les intitulés dans les deux langues, les équipes, les responsables et les commentaires ;
-- **Toutes les phases**, **Toutes les équipes** et **Tous les statuts** filtrent la liste — le filtre de statut propose aussi **Non faites** ;
+- **Toutes les phases**, **Toutes les équipes**, **Toutes les applications**, **Toutes les entités** et **Tous les statuts** filtrent la liste — les filtres d'application et d'entité apparaissent dès qu'une tâche en porte une, le filtre de statut propose aussi **Non faites** ;
 - le nombre de tâches affichées ;
 - **Ajouter une tâche** ouvre une tâche vide dans la phase filtrée, ou dans la première phase de la fenêtre.
 
 ### Modifier une tâche \{#task-panel\}
 
-Un clic sur une ligne ouvre la tâche à côté de la liste, avec son code, sa phase et la mention *chemin critique* le cas échéant. Les champs sont ceux décrits dans [Contenu d'une tâche](./overview.md#task-fields) : l'intitulé dans la langue de la session et, sous **En anglais** (ou **En français**), l'autre ; **Phase**, **Section** (une section de la phase, ou une nouvelle saisie), **Statut**, **Type**, **Équipe**, **Responsable**, **Minutes**, puis **Après (codes)** pour une tâche de la fenêtre ou **Échéance** pour les autres. En dessous, **Prévu** situe la tâche dans la fenêtre (`T+0:15 → T+1:15` et les heures), et **Commencée** / **Terminée** s'affichent quand la tâche les a.
+Un clic sur une ligne ouvre la tâche à côté de la liste, avec son code, sa phase et la mention *chemin critique* le cas échéant ; **Retirer**, **Annuler les changements**, **Enregistrer** et **Fermer** se trouvent dans l'en-tête du volet. Les champs décrits dans [Contenu d'une tâche](./overview.md#task-fields) sont regroupés :
 
-**Enregistrer** demande un intitulé dans au moins une langue. Un code de **Après (codes)** absent du plan est refusé. **Retirer** demande une confirmation ; les tâches qui attendaient la tâche retirée attendent alors ce qu'elle attendait, et la chaîne reste continue.
+| Groupe | Champs |
+|---|---|
+| **Tâche** | L'intitulé dans la langue de la session et, sous **En anglais** (ou **En français**), l'autre. |
+| **Planification** | **Phase**, **Section** (une section de la phase, ou une nouvelle saisie), **Type**, **Minutes**, **Statut**, **Échéance** hors de la fenêtre, **Après (codes)** ; puis **Prévu** — la place de la tâche dans la fenêtre (`T+0:15 → T+1:15` et les heures) — et **Commencée** / **Terminée** quand la tâche les a. |
+| **Personnes** | **Équipe**, **Responsable**, **Référent** et **Contributeurs** — une étiquette par personne, **Ajouter un contributeur…** pour en ajouter un. Les personnes se choisissent parmi les [ressources](#resources) du plan, chacune avec la façon dont elle est prévenue (une pastille de couleur, son organisation et son rôle) ; un plan encore sans ressources propose les utilisateurs de Liberty. |
+| **Contexte** | **Application** et **Entité** (choisies parmi les valeurs du plan ou saisies), **Fichier** — un lien s'affiche dessous. |
+| **Commentaires** | **Commentaires, preuves**. |
+
+**Enregistrer** demande un intitulé dans au moins une langue. Sur un plan qui a des ressources, un nom saisi qui n'en est pas encore une le devient à l'enregistrement. Un code de **Après (codes)** absent du plan est refusé. **Retirer** demande une confirmation ; les tâches qui attendaient la tâche retirée attendent alors ce qu'elle attendait, et la chaîne reste continue. Une tâche aux modifications non enregistrées demande confirmation avant la fermeture de son onglet.
 
 ---
 
@@ -298,15 +306,182 @@ Tant qu'aucune tâche n'est dans la fenêtre, la vue l'indique. Les tâches excl
 
 ---
 
+## Ressources \{#resources\}
+
+*Les personnes du projet, qui est prévenu.* La vue **Ressources** recense les personnes du projet — celles de l'intégrateur, du métier, d'un fournisseur, avec ou sans compte Liberty — et la façon dont chacune est prévenue quand une de ses tâches peut commencer.
+
+<svg viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="cor-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="cor-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="cor-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="cor-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="420" rx="14" fill="url(#cor-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="40" width="420" height="380" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="252" y="52" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="262" y="66.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">Trouver une personne…</text>
+  <rect x="428" y="52" width="130" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="438" y="66.5" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Toutes les organisations  ▾</text>
+  <text x="568" y="67" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">4</text>
+  <rect x="252" y="82" width="121" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="312.5" y="96.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Ajouter une ressource</text>
+  <rect x="379" y="82" width="221" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="489.5" y="96.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Reprendre les noms des tâches (2 nouveaux)</text>
+  <rect x="240" y="118" width="420" height="24" fill="rgba(255,255,255,0.03)"/>
+  <text x="252" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM</text>
+  <text x="352" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UTILISATEUR LIBERTY</text>
+  <text x="470" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TÂCHES</text>
+  <text x="540" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PRÉVENU</text>
+  <text x="252" y="162" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Jane Smith</text>
+  <rect x="352" y="151" width="44" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="374.0" y="162.2" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">JSMITH</text>
+  <text x="470" y="162" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">6 · 2 · 1</text>
+  <circle cx="544" cy="159" r="4" fill="#4ade80"/>
+  <text x="552" y="162" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Liberty + e-mail</text>
+  <rect x="241" y="178" width="418" height="30" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="252" y="196" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Marc Jones</text>
+  <text x="352" y="196" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">non lié</text>
+  <text x="470" y="196" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">3 · 0 · 2</text>
+  <circle cx="544" cy="193" r="4" fill="#fb923c"/>
+  <text x="552" y="196" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">e-mail seul</text>
+  <text x="252" y="230" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Paul Martin</text>
+  <text x="352" y="230" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">non lié</text>
+  <text x="470" y="230" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 · 4 · 0</text>
+  <circle cx="544" cy="227" r="4" fill="#64748b"/>
+  <text x="552" y="230" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">non prévenu</text>
+  <text x="252" y="264" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Anna Lee</text>
+  <rect x="352" y="253" width="35" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="369.5" y="264.2" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">ALEE</text>
+  <text x="470" y="264" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">2 · 0 · 3</text>
+  <circle cx="544" cy="261" r="4" fill="#4ade80"/>
+  <text x="552" y="264" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Liberty + e-mail</text>
+  <rect x="672" y="40" width="288" height="380" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="684" y="60" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Marc Jones</text>
+  <rect x="684" y="68" width="40" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="704.0" y="80.5" fill="#94a3b8" fontSize="7.2" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
+  <rect x="728" y="68" width="104" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="780.0" y="80.5" fill="#94a3b8" fontSize="7.2" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler les changements</text>
+  <rect x="836" y="68" width="56" height="18" rx="5" fill="url(#cor-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="864.0" y="80.5" fill="#e2e8f0" fontSize="7.2" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
+  <rect x="896" y="68" width="36" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="914.0" y="80.5" fill="#94a3b8" fontSize="7.2" textAnchor="middle" fontFamily="system-ui, sans-serif">Fermer</text>
+  <rect x="684" y="96" width="264" height="128" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <circle cx="694" cy="108" r="3.5" fill="#c084fc"/>
+  <text x="702" y="111" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Personne</text>
+  <text x="694" y="126" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM</text>
+  <rect x="694" y="130" width="244" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="142.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Marc Jones</text>
+  <text x="694" y="160" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ORGANISATION</text>
+  <rect x="694" y="164" width="116" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="176.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">ACME</text>
+  <text x="822" y="160" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÔLE</text>
+  <rect x="822" y="164" width="116" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="832" y="176.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">DBA</text>
+  <text x="694" y="194" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">E-MAIL</text>
+  <rect x="694" y="198" width="244" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="210.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">m.jones@acme.example</text>
+  <rect x="684" y="232" width="264" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <circle cx="694" cy="244" r="3.5" fill="#4a9eff"/>
+  <text x="702" y="247" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Utilisateur Liberty</text>
+  <rect x="694" y="254" width="244" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="266.5" fill="#475569" fontSize="8" fontFamily="system-ui, sans-serif">non lié  ▾</text>
+  <text x="694" y="288" fill="#cbd5e1" fontSize="7.3" fontFamily="system-ui, sans-serif">Même personne dans Liberty : Marc Jones (MJONES)</text>
+  <rect x="906" y="277" width="34" height="16" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="923.0" y="288.5" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">Lier</text>
+  <circle cx="698" cy="305" r="4" fill="#fb923c"/>
+  <text x="706" y="308" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Prévenu par e-mail à m.jones@acme.example</text>
+  <rect x="684" y="326" width="264" height="80" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <circle cx="694" cy="338" r="3.5" fill="#4ade80"/>
+  <text x="702" y="341" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches</text>
+  <rect x="694" y="352" width="46" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="717.0" y="364.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="ui-monospace, monospace">2.1.06</text>
+  <text x="746" y="364.5" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">Sauvegarde des bases</text>
+  <rect x="874" y="353" width="68" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="908.0" y="364.2" fill="#94a3b8" fontSize="7" textAnchor="middle" fontFamily="system-ui, sans-serif">responsable</text>
+  <rect x="694" y="376" width="46" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="717.0" y="388.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="ui-monospace, monospace">2.1.07</text>
+  <text x="746" y="388.5" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">Instantané des bases</text>
+  <rect x="874" y="377" width="68" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="908.0" y="388.2" fill="#94a3b8" fontSize="7" textAnchor="middle" fontFamily="system-ui, sans-serif">contributeur</text>
+  <rect x="20" y="94" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="109" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Reprendre les noms</text>
+  <text x="30" y="122" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une ressource par nom des tâches</text>
+  <line x1="200" y1="111.0" x2="419" y2="105" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Prévenu</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Liberty + e-mail · e-mail seul · non</text>
+  <line x1="200" y1="217.0" x2="538" y2="227" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches</text>
+  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">responsable · référent · contributeur</text>
+  <line x1="200" y1="347.0" x2="466" y2="263" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="1000" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Renommer</text>
+  <text x="1010" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans toutes les tâches du plan</text>
+  <line x1="1000" y1="127.0" x2="938" y2="139" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="1000" y="262" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="277" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Même personne dans Liberty</text>
+  <text x="1010" y="290" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">liée en un clic</text>
+  <line x1="1000" y1="279.0" x2="940" y2="285" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="1000" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ses tâches</text>
+  <text x="1010" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un code ouvre la tâche</text>
+  <line x1="1000" y1="337.0" x2="760" y2="337" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+</svg>
+
+| Colonne | Contenu |
+|---|---|
+| **Nom** | Le nom de la personne — unique dans le plan, sans tenir compte des majuscules. |
+| **Organisation · rôle** | Sa provenance et sa fonction. |
+| **E-mail** | Son adresse personnelle. |
+| **Utilisateur Liberty** | Le compte qui lui correspond, ou *non lié*. |
+| **Tâches** | Le nombre de tâches qui la citent comme responsable · référent · contributeur. |
+| **Prévenu** | *Liberty + e-mail* — liée à un utilisateur, ou son nom est un identifiant : la boîte de réception et un mail —, *e-mail seul* — une adresse et pas d'utilisateur —, ou *non prévenu*. |
+
+**Trouver une personne…** cherche dans la liste, **Toutes les organisations** la filtre. **Reprendre les noms des tâches (n nouveaux)** crée une ressource pour chaque nom porté par les tâches comme responsable, référent ou contributeur qui n'en est pas encore une, chacune liée à l'utilisateur Liberty correspondant — par identifiant, nom affiché ou e-mail ; la page indique combien ont été créées et liées.
+
+Un clic sur une personne l'ouvre à côté de la liste, en trois groupes :
+
+- **Personne** — **Nom**, **Organisation**, **Rôle**, **E-mail**, **Téléphone**. Renommer une personne la renomme dans toutes les tâches du plan ; la page indique dans combien.
+- **Utilisateur Liberty** — le compte choisi, ou *non lié*. Une personne non liée affiche l'utilisateur de même e-mail ou de même nom (*Même personne dans Liberty : …*), à lier par **Lier**. Dessous, la façon dont la personne est prévenue, en clair.
+- **Tâches** — les tâches qui la citent, chacune avec son rôle (responsable, référent, contributeur) ; un code ouvre la tâche dans la vue **Tâches**.
+
+**Ajouter une ressource** ouvre une personne vide. **Retirer** demande confirmation ; quand des tâches citent la personne, le message en donne le nombre, et leurs textes restent tels quels.
+
+---
+
 ## Runbook Excel \{#excel\}
 
-**Runbook Excel**, dans l'en-tête du plan, télécharge `cutover-<plan>.xlsx` : une feuille, une ligne par tâche, dans la langue de la session — **#**, **Phase**, **Section**, **Tâche**, **Équipe**, **Responsable**, **Type**, **Minutes**, **Après (codes)**, **Prévu** (les heures quand T0 est renseigné, sinon `T+…`), **Échéance**, **Statut**, **Commencée**, **Terminée** et **Commentaires, preuves**. C'est le document à imprimer ou à diffuser aux équipes avant la bascule.
+**Runbook Excel**, dans l'en-tête du plan, télécharge `<nom du plan>.runbook.xlsx`, rédigé dans la langue de la session avec les heures dans le fuseau du navigateur — pour qui suit la bascule dans Excel.
+
+| Feuille | Contenu |
+|---|---|
+| **Runbook** | Chaque tâche sous sa phase et sa section — lignes de titre, regroupées : les boutons **1 2 3** d'Excel replient le plan sur ses phases ou ses sections —, avec son code (en rouge sur le chemin critique), sa nature, son équipe, son responsable, ses contributeurs, son référent, son application, son entité, ce qu'elle attend, sa durée, son début et sa fin prévus — des dates à partir de T0, ou `T0+h:mm` tant que T0 n'est pas fixé ; une tâche avant ou après la fenêtre affiche son échéance —, son **Statut** choisi dans une liste, **Commencée** et **Terminée** à saisir, **A pris** (une formule, en rouge au-delà du prévu), ses commentaires et son fichier sous forme de lien. L'en-tête et les premières colonnes restent visibles, chaque colonne a un filtre, les lignes faites, en cours et en échec sont colorées ; l'impression se fait en A3 paysage, sur une page de large. |
+| **Synthèse** | Les faits du plan — T0, la fin, la fenêtre, la marge, les tâches critiques, les notes — et son avancement par phase, par équipe et par responsable : des formules sur le Runbook, si bien que ce qui y est saisi compte aussitôt. |
+| **Ressources** | Les personnes du plan : organisation, rôle, e-mail, téléphone, utilisateur Liberty, et les tâches dont elles sont responsables, référentes ou contributrices. |
+
+Une feuille **Listes** masquée contient les statuts et l'identité du classeur : elle doit être conservée, l'import la lit.
+
+### Importer le runbook \{#runbook-import\}
+
+**Importer le runbook**, dans l'en-tête du plan, reprend le runbook une fois rempli dans Excel. Le classeur est d'abord lu et la fenêtre montre ce qu'il changerait — tâche par tâche, chaque champ *avant → après* — avec le nombre de tâches lues ; rien n'est écrit avant **Appliquer**, qui écrit tout en une seule fois.
+
+| Règle | Détail |
+|---|---|
+| **Repris** | Statut (choisi dans la liste), **Commencée**, **Terminée**, durée, responsable, contributeurs, référent, application, entité, commentaires. Une cellule vide efface la valeur ; une colonne retirée du classeur ne change rien. |
+| **Non repris** | Le code, l'intitulé, la phase et la section, la nature, ce que la tâche attend, les dates prévues, le chemin critique, **A pris** et le fichier. |
+| **Rapprochement** | Les tâches par leur code. Celles du plan absentes du classeur restent telles quelles ; une ligne sans code est ignorée et comptée ; un code absent du plan est cité et laissé de côté. |
+| **Heures** | Lues dans le fuseau horaire du runbook. Une durée peut être au format `[h]:mm`, une fraction de jour, ou saisie — `1:30`, `1 h 30`, des minutes. |
+
+Un statut hors de la liste, une date ou une durée illisible, une tâche présente deux fois : l'import est refusé, chaque cellule étant désignée par sa ligne (*Ligne 12 (2.1.03) : « … » n'est pas un statut de la liste*), jusqu'à correction du classeur. Un en-tête reformulé ou une colonne insérée ne fait perdre aucune colonne. Un fichier qui n'est pas un runbook, ou le runbook d'une autre application, est refusé ; un runbook téléchargé depuis un autre plan de l'application est rapproché par code et appliqué seulement une fois **L'appliquer quand même à ce plan** coché. Le classeur est lu jusqu'à 10 Mo.
 
 ---
 
 ## Accès
 
-Les vues et le runbook demandent `cutover:<app>` ; modifier une tâche demande `cutover:<app>:change` — voir [Accès](./overview.md#access).
+Les vues, les ressources, le téléchargement du runbook et l'export demandent `cutover:<app>` ; modifier une tâche ou une ressource, importer le runbook et importer un plan demandent `cutover:<app>:change` — voir [Accès](./overview.md#access).
 
 ---
 

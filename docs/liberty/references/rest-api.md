@@ -13,7 +13,7 @@ This page maps the endpoints by domain. The exact request and response shapes ar
 ## Conventions \{#conventions\}
 
 - **Authentication** — `Authorization: Bearer <access token>` on every call, except `/health`, `/ready`, `/info`, `/api/theme`, `/api/locales`, `POST /auth/login`, `POST /auth/refresh` and the OIDC pair. Another system calling the `/api/…` routes sends a personal API token instead — see [A token for another system](../framework/build/secure/sign-in.md#api-token).
-- **Access rules** — data endpoints check the permission of what they run (`sql:<connector>:<query>`, `api:<connector>:<endpoint>`), and SQL reads and writes apply the caller's [data scope](../framework/build/secure/roles-and-permissions.md#data-scope). Everything under **`/admin/`** is reserved to superusers.
+- **Access rules** — data endpoints check the permission of what they run (`sql:<connector>:<query>`, `api:<connector>:<endpoint>`), and SQL reads and writes apply the caller's [data scope](../framework/build/secure/roles-and-permissions.md#data-scope). Everything under **`/admin/`** is reserved to superusers, except the routes that build the applications, which a developer (`liberty:develop`) may also use — the developer reference says `liberty:develop` on each of them — and those opened to a permission of their own (the tests, the jobs). A caller never gives what the server hands an application's function (`connectors`, `ctx`, `settings`, `uploads`…): such a parameter is refused with `400`.
 - **Language** — `X-Liberty-Lang: fr` (else `Accept-Language`) chooses the language of labels in screens, dictionary and menus.
 - **Pool** — `X-Liberty-Pool: <pool>` names the environment of the call: a connector on several databases runs on that one when it is among its databases — its queries, the functions of `/api/plugins/run`, the Data Explorer, the reports — and an API connector with one server per environment calls that environment's server. Without the header, each connector reads its main database. See [A connector on several databases](../framework/connectors.md#multi-pool).
 - **Errors** — a JSON `{"detail": …}` body with a non-2xx status. A database error gives regular users the driver's message and an `error_id`; the statement itself is never echoed to them.
@@ -65,8 +65,8 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `POST` | `/api/http/{connector}/{endpoint}` | Call an API connector's endpoint. |
 | `GET` | `/api/actions`, `/api/actions/{action_id}` | Services (Logic → Services). |
 | `POST` | `/api/plugins/upload` | Hand files to an application's function (multipart: `callable`, `files`, `params`, `paths` for a folder dropped): each file written to a temporary folder first — at most **Largest file uploaded (MB)** each, App settings —, the function given `uploads` (name, path inside the folder sent, place on disk, size, type), the folder removed after the call. Same rule as `run`: `plugin:<function>`, the licence. |
-| `POST` | `/api/plugins/file` | The file a function names (`{callable, params, inline}`), sent to download or, with `inline`, to show — never run as a page of the site. |
-| `GET` / `POST` | `/api/plugins/callables`, `/api/plugins/run` | Plugin functions callable from screens. `kept: "use"` in the body of `run` returns the function's [kept answer](../framework/apps/plugins.md#page-kept) at once, `kept: "refresh"` computes it anew and keeps it — one answer per environment named by `X-Liberty-Pool`. A function of an application the licence does not cover is refused. |
+| `POST` | `/api/plugins/file` | The file a function names (`{callable, params, inline}`), sent to download or, with `inline`, to show — never run as a page of the site. Only an answer naming an absolute `path` and its `filename` is a file; never one of the installation's own (its configuration, plugins, code, `/proc`…) — see [A file a function answers](../framework/apps/plugins.md#files-out). |
+| `GET` / `POST` | `/api/plugins/callables`, `/api/plugins/run` | Plugin functions callable from screens: `callables` gives a developer or a superuser every function the licence offers, with the plugins' folder; anyone else only the functions they may run (`plugin:<function>`, a menu grant on a page included), without the folder. A function pointed at another connector than its own asks the caller's grant on that connector (`403` otherwise). `kept: "use"` in the body of `run` returns the function's [kept answer](../framework/apps/plugins.md#page-kept) at once, `kept: "refresh"` computes it anew and keeps it — one answer per environment named by `X-Liberty-Pool`. A function of an application the licence does not cover is refused. |
 
 ---
 
@@ -97,8 +97,8 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `POST` | `/api/notifications/read` | Mark notifications read (`{ids}`, or all). |
 | `GET` | `/api/notifications/sources`, `/api/notifications/sources/{app}?limit=&before=` | The applications whose own notices the bell lists, as the caller may read them; one application's notices, read as the caller in the environment named by `X-Liberty-Pool` — see [Notifications](../nomaflow/notifications.md#sources). |
 | `POST` | `/api/notifications/sources/{app}/read` (`{id}`), `/api/notifications/sources/{app}/read_all` | Mark one of an application's notices read, or all of them. |
-| `POST` | `/api/notify/fire` | Fire an action-kind notification rule (used by the `send_notification` screen action). |
-| `GET` | `/api/license` | Licence mode, customer, plan, applications covered, expiry — see [What a key covers](../framework/build/secure/license-key.md#coverage). |
+| `POST` | `/api/notify/fire` | Fire an action-kind notification rule (used by the `send_notification` screen action) — for who may read a screen whose actions send that rule; a superuser may fire any. |
+| `GET` | `/api/license` | Whether the licensed applications run and, when they do not, why — for everyone; the licence holder's name and e-mail, the plan, the applications covered and the expiry for a superuser — see [What a key covers](../framework/build/secure/license-key.md#coverage). |
 
 ---
 
@@ -109,21 +109,26 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `GET` | `/ai/tools` | The assistant's tool catalogue. |
 | `POST` | `/ai/chat` | Send the conversation (`{messages, model?}`); the answer streams back. Requires `ai:chat`. |
 | `POST` | `/ai/attachments` | A file attached to a question. |
-| `POST` | `/ai/screen-write`, `/ai/screen-write-many`, `/ai/screen-action`, `/ai/job-run`, `/ai/api-run` | Apply a card of the drawer: a record written through its screen (one or several), an action, a job run, an API endpoint that changes data. Requires `ai:write` and the permission of what is run. |
+| `POST` | `/ai/screen-write`, `/ai/screen-write-many`, `/ai/screen-action`, `/ai/job-run`, `/ai/api-run`, `/ai/app-tool` | Apply a card of the drawer: a record written through its screen (one or several), an action, a job run, an API endpoint that changes data, an application's tool that changes something. Requires `ai:write` and the permission of what is run. |
 | — | `/mcp` | The MCP endpoint: the assistant's tools for an external client, with `Authorization: Bearer <personal access token>`. See [Connect Claude (MCP)](../framework/mcp.md). |
 | `POST` | `/mcp/files?job=<id>&filename=<name>` | A file sent by the Claude Desktop extension for a job that loads one: it lands in the job's upload area, nothing runs. Personal access token; requires `ai:write`, `job:<id>` and **Allow changes over MCP**. |
 | `GET` | `/admin/ai-usage` | The assistant's usage over a period (`days`, `username`, `channel`, `failed`, `limit`). Superusers. See [AI usage](../monitoring/ai-usage.md). |
 
 ---
 
-## Administration (superusers) \{#admin-config\}
+## Administration \{#admin-config\}
 
 | Family | Paths | Description |
 |---|---|---|
-| Access | `/admin/access/users`, `/admin/access/users/{username}` (+ `/password`), `/admin/access/roles`, `/admin/access/roles/{name}`, `/admin/access/menu-rules`, `/admin/access/role-templates`, `/admin/access/user-accounts` | Users (create, update, attributes, password), roles (permissions, data scope), what each menu entry gives in read and in read and change, the predefined roles the applications ship, and the accounts a user may have on the servers the applications call — see [Users](../framework/build/secure/users.md#accounts). |
+| Access | `/admin/access/users`, `/admin/access/users/{username}` (+ `/password`; `PATCH` `is_active` disables or enables, `DELETE` removes), `/admin/access/users/{username}/duplicate` (`POST`), `/admin/access/check` (`GET`: what a person can use in an application, entry by entry), `/admin/access/roles`, `/admin/access/roles/{name}`, `/admin/access/menu-rules`, `/admin/access/role-templates`, `/admin/access/user-accounts` | Users (create, update, attributes, password), roles (permissions, data scope), what each menu entry gives in read and in read and change, the predefined roles the applications ship, and the accounts a user may have on the servers the applications call — see [Users](../framework/build/secure/users.md#accounts). |
 | Configuration | `/admin/config/{section}/parsed` (`GET` / `PUT`) for `connectors`, `dictionary`, `menus`, `screens`, `charts`, `dashboards`, `actions`, `notifications`, `theme`, `jobs`, `app`, `reports`, `explorer`; `/admin/config/pools` | Read and save a configuration file as JSON; a save is validated, then applied. |
-| Configuration tools | `/admin/config/connectors/{connector}/test-sql`, `/admin/config/api/test`, `/admin/config/rename`, `/admin/config/move`, `/admin/config/clone-app`, `/admin/config/delete-app`, `/admin/config/integrity`, `/admin/config/schema` | Tests, cross-file renames and moves, integrity check, JSON schemas — their labels and help in the request's language (`X-Liberty-Lang`). |
-| Studio, services, tests | `/admin/studio/overview`, `/admin/studio/map`, `/admin/studio/services`, `/admin/studio/run` and `/admin/studio/expose` (`POST`) — the [Overview and the Studio](../framework/studio.md), [Services](../framework/build/services.md). `/admin/tests` (`GET`), `/admin/tests/{suite}` (`GET` / `PUT` / `DELETE`), `/admin/tests/{suite}/run` and `/admin/tests/try` (`POST`), `/admin/test-results` — the [tests](../framework/build/tests.md), open to the holders of `tests:view` / `tests:run` / `tests:edit`. `/admin/config/api/generate` (`POST`) — [Create from…](../framework/build/api-endpoints.md#create-from); `/admin/config/pools/test` (`POST`) — **Test connection** on a pool. |
+| Configuration tools | `/admin/config/connectors/{connector}/test-sql`, `/admin/config/api/test`, `/admin/config/api/date-format` (`POST`: the date format an API connector's function detects — [Dates sent to the server](../framework/connectors.md#api-dates)), `/admin/config/api/export` (`POST`, steps `options`, `build`, and — experimental — `check`, `deliver`: [Export for another tool](../framework/build/api-endpoints.md#export)), `/admin/config/rename`, `/admin/config/move`, `/admin/config/clone-app`, `/admin/config/delete-app`, `/admin/config/integrity`, `/admin/config/schema` | Tests, cross-file renames and moves, integrity check, JSON schemas — their labels and help in the request's language (`X-Liberty-Lang`). |
+| Studio, services, tests | `/admin/studio/overview`, `/admin/studio/map`, `/admin/studio/services`, `/admin/studio/run` and `/admin/studio/expose` (`POST`) — the [Overview and the Studio](../framework/studio.md), [Services](../framework/build/services.md). `/admin/tests` (`GET`), `/admin/tests/{suite}` (`GET` / `PUT` / `DELETE`), `/admin/tests/{suite}/run`, `/admin/tests/try` and `/admin/tests/starter` (`POST`), `/admin/test-results` — the [tests](../framework/build/tests.md), open to the holders of `tests:view` / `tests:run` / `tests:edit` and to a developer; each call a test makes asks its endpoint's `api:` permission. `/admin/config/api/generate` (`POST`) — [Create from…](../framework/build/api-endpoints.md#create-from); `/admin/config/pools/test` (`POST`) — **Test connection** on a pool. |
+
+### History, packages and the server \{#admin-ops\}
+
+| Family | Paths | Description |
+|---|---|---|
 | History | `/admin/config/versions…`, `/admin/config/screen-versions…`, `/admin/upgrades`, `/admin/upgrades/{id}/report`, `/admin/release-notes` | Configuration versions, upgrade history and reports, release notes. |
 | Reload | `POST /admin/reload` | Re-read every configuration file. |
 | Packages | `/admin/find-dependencies`, `/admin/build-package`, `/admin/import-package`, `/admin/clone-with-deps`, `/admin/delete-with-deps` | Packages and dependency-aware clone and delete. |
@@ -150,12 +155,14 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 
 ---
 
-## Nomaflow jobs (superusers) \{#jobs\}
+## Nomaflow jobs \{#jobs\}
 
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/admin/jobs` | Jobs with their state, next and last run. |
-| `POST` | `/admin/jobs/{job_id}/run` | Run now. Body (optional): `{params, op_kwargs, step_enabled, log_level}` → `{job_id, run_id, triggered_by, status: "queued"}`. |
+| `POST` | `/admin/jobs/{job_id}/run` | Run now. Body (optional): `{params, op_kwargs, step_enabled, log_level}` → `{job_id, run_id, triggered_by, status: "queued"}`. The overrides — a step's arguments, the steps switched, the log level, an undeclared parameter, a file path — are for a superuser or a holder of `nomaflow:edit`; with `job:<id>` alone, only the job's declared parameters and its uploads (`403` otherwise). `409` while the job awaits approval. |
+| `GET` | `/admin/jobs/approvals` (`?job=`) | The jobs whose steps that reach the server await a superuser's approval: who changed them, the `digest` to approve, each step with its function and arguments or its folders. Superusers. |
+| `POST` | `/admin/jobs/{job_id}/approve` | `{digest}`: approve those steps as shown (`409` when they changed since). Superusers. See [Create a job](../nomaflow/jobs/create.md#approval). |
 | `POST` | `/admin/jobs/{job_id}/upload` | Upload a file for a `file_load` step (multipart `file`). |
 | `GET` | `/admin/jobs/runs/{run_id}` | Run detail: steps, log, overrides. |
 | `POST` | `/admin/jobs/runs/{run_id}/cancel` | Cancel a run in progress. |
@@ -167,7 +174,7 @@ See [Sign-in](../framework/build/secure/sign-in.md).
 | `GET` / `POST` | `/admin/jobs/missed`, `/admin/jobs/missed/check` | Missed-schedule status; run a check now. |
 | `POST` | `/admin/jobs/{job_id}/enabled` | `{enabled}`: switches all the job's schedules off or on. `422` when switching on would leave a required parameter empty. |
 
-Jobs themselves are edited through `/admin/config/jobs/parsed`; a save whose changed jobs hold an active schedule that leaves a required parameter empty is refused with `422`, the job, the schedule and the parameter named — see [Schedules](../nomaflow/jobs/schedules.md#required).
+The pages, the list and `/admin/jobs/{id}/definition` give the jobs as the file writes them: a `${VAR}` reference is never sent with its value. Jobs themselves are edited through `/admin/config/jobs/parsed` (`nomaflow:edit`; a new `${VAR}` reference is a superuser's); a save whose changed jobs hold an active schedule that leaves a required parameter empty is refused with `422`, the job, the schedule and the parameter named — see [Schedules](../nomaflow/jobs/schedules.md#required).
 
 ---
 

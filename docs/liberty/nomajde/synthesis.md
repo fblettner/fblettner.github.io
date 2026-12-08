@@ -317,7 +317,7 @@ The same document is on the **Reports** page (*JD Edwards platform synthesis*), 
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry. It reads with the functions of the four Monitoring pages — `plugin:nomajde.architecture:*`, `plugin:nomajde.platform:*`, `plugin:nomajde.performance:*` and `plugin:nomajde.dbaudit:*` — and, for Capacity and Improvements, `plugin:nomajde.capacity:*`, `plugin:nomajde.sizing:*` and `plugin:nomajde.proposals:*`: a role that lacks one sees that tab not read. The PDF needs the right to run the application's reports. The predefined roles **Platform operator** and **Administrator** hold them all (see [Predefined roles](./overview.md#roles)).
+The page shows to the roles that hold its menu entry. It reads with the functions of the four Monitoring pages — Architecture, Platform analysis, Performance, Database audit — and, for Capacity and Improvements, those of Capacity, Server sizes and the improvements; the menu entries give them: a role that lacks one of these pages sees that tab not read. The PDF needs the right to run the application's reports. The predefined roles **Platform operator** and **Administrator** hold them all (see [Predefined roles](./overview.md#roles)).
 
 It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./monitoring/server-manager.md#connection)) and the JD Edwards database.
 

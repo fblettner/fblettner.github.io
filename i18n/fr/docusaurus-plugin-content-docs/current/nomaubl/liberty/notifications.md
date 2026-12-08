@@ -126,7 +126,7 @@ La liste lit jusqu'à **2 000** notifications — la limite de lignes de l'écra
 
 ### La boîte de qui \{#whose-inbox\}
 
-NomaUBL tient une boîte par utilisateur NomaUBL. Quand l'[utilisateur représenté](./setup.md#acting-user) est en place, chaque utilisateur Liberty lit **sa propre** boîte et les notifications adressées à tous ; une notification adressée à tous qu'il lit ou supprime ne l'est que pour lui. Un utilisateur sans compte dans NomaUBL n'a pas de boîte : l'écran le signale, et la [synchronisation des utilisateurs](./setup.md#users-sync) lui en donne un. Sans utilisateur représenté, tous les utilisateurs lisent la boîte du compte de Liberty, et *Supprimer* retire la notification pour tout le monde.
+NomaUBL tient une boîte par utilisateur NomaUBL. Quand l'[utilisateur représenté](./setup.md#acting-user) est en place, chaque utilisateur Liberty lit **sa propre** boîte et les notifications adressées à tous ; une notification adressée à tous qu'il lit ou supprime ne l'est que pour lui. Un utilisateur sans compte dans NomaUBL n'a pas de boîte : l'écran le signale, et la [synchronisation des utilisateurs](./setup.md#users-sync) lui en donne un. Un administrateur ou un super-utilisateur, dont les appels passent [par le compte de Liberty](./setup.md#as-liberty), lit la boîte de ce compte. Sans utilisateur représenté, tous les utilisateurs lisent la boîte du compte de Liberty, et *Supprimer* retire la notification pour tout le monde.
 
 ### Dans la cloche de Liberty \{#bell\}
 

@@ -1,7 +1,7 @@
 ---
 title: Sign-in — local and OIDC
-description: "Local users, optional OIDC sign-in against any compliant provider (Keycloak, Azure AD, Auth0, Okta…). What the user sees at sign-in."
-keywords: [Liberty Framework, sign-in, login, authentication, OIDC, Keycloak, Azure AD, Auth0, Okta, local users]
+description: "Local users, optional OIDC sign-in against any compliant provider (Keycloak, Entra ID, Auth0, Okta…): one account per person, linked or created at the first sign-in, the roles the provider sends mapped onto Liberty roles, the reasons a sign-in is refused. What the user sees at sign-in."
+keywords: [Liberty Framework, sign-in, login, authentication, OIDC, SSO, Keycloak, Entra ID, Azure AD, Auth0, Okta, local users, roles claim, groups, role mapping, allowed domains]
 ---
 
 # Sign-in — local and OIDC
@@ -11,7 +11,7 @@ A user signs into Liberty through one of two paths:
 | Path | When |
 |---|---|
 | **Local username + password** | The user types credentials on the sign-in screen. The framework checks them against the stored users and mints a JWT. |
-| **OIDC** | The user clicks *Sign in with OIDC*, is redirected to the IdP, signs in there, and returns to Liberty with their identity. The framework provisions / updates the user and mints a JWT. |
+| **OIDC** | The user clicks *Sign in with OIDC*, is redirected to the IdP, signs in there, and returns to Liberty with their identity. The framework finds, links or creates their account, applies the roles the provider sends, and mints a JWT. |
 
 Both can coexist — once OIDC is enabled, the sign-in screen carries both, and users pick whichever applies.
 
@@ -106,8 +106,26 @@ OIDC is set in **Liberty Next → Administer → App → OpenID Connect (SSO)**.
 | **Scopes** | yes | At least `openid`; `email` and `profile` bring those claims (`openid email profile` by default). |
 | **Username claim** | no | The claim that becomes the Liberty user name (`preferred_username` by default; then `email`, then `sub` when absent). |
 | **Email claim**, **Name claim** | no | The claims that fill the e-mail address and the full name. |
+| **Attributes from claims (data scope: attribute → claim)** | no | One line per user attribute and the claim that fills it at each sign-in. |
 | **Redirect URL override (proxy)** | no | Only behind a reverse proxy that rewrites the host. |
 | **Frontend redirect** | no | Only for a front end that handles the tokens itself. |
+
+A claim — the username, e-mail, name and attribute claims as the roles claim — may be nested: it is then named by its dotted path (`realm_access.roles`).
+
+### Accounts and roles \{#oidc-roles\}
+
+The last part of the section — *Accounts and roles from the identity provider* — decides who gets an account and with which roles. **Roles are defined in Liberty**, in Access: the provider's groups or roles are mapped onto them, never created from a token.
+
+| Field | Notes |
+|---|---|
+| **Create the account at the first sign-in** | On by default: a person without an account gets one, without a local password. Off: only people who already have an account sign in. |
+| **Roles given to a created account** | Liberty roles every created account starts with. None (and no role from the provider): the account signs in but sees nothing until a role is given in Access. |
+| **E-mail domains an account may be created for** | Empty = any. Filled (`corp.com`), an account is created only for an e-mail of these domains: a person outside them, without an e-mail, or whose e-mail the provider marks unverified gets none. |
+| **Roles claim** | The claim that carries the person's groups or roles: `groups`, `roles`, `realm_access.roles`… — a list, or a text separated by spaces or commas. Empty: the roles are managed in Liberty only. |
+| **A value equal to a Liberty role's id gives that role** | A value of the roles claim that is exactly a role's id gives that role. |
+| **Provider value → Liberty roles** | One line per value the provider sends — a group name, an Entra ID group id — and the Liberty roles it gives (**Add a value**, **+ role…**). |
+
+At every sign-in, before the session starts, the roles the provider gives are added to the account, those it gave before and no longer sends are taken away, and the roles given in Liberty stay. A mapped role Liberty does not define is ignored (logged once). When Entra ID leaves the groups out of a token because there are too many, the roles stay as they are — send fewer groups (a group filter on the application at the provider). In **Access → Users**, these accounts carry *SSO* and each role from the provider *role · SSO* — see [Users](./users.md#sso).
 
 See [App settings → OpenID Connect](../settings-app.md#section-4--openid-connect-sso).
 
@@ -123,33 +141,39 @@ Add it to the OAuth2 client's *Redirect URIs* in the provider's console. Without
 
 ---
 
-## Step 3 — What happens on OIDC sign-in
+## Step 3 — What happens on OIDC sign-in \{#oidc-account\}
 
 1. User clicks **Sign in with OIDC** on the sign-in screen.
 2. Liberty redirects to the provider's authorization endpoint (`/auth/oidc/login`).
 3. User signs in at the provider — including MFA, password resets, all the IdP's own flows.
 4. The provider redirects back to `https://<host>/auth/oidc/callback?code=…&state=…`.
 5. Liberty exchanges the code for an ID token, validates the signature via JWKS, extracts the claims.
-6. Liberty **provisions** or **updates** the local user:
-   - First sign-in: a new user row is created with `provider = "oidc"`, `provider_subject = <sub>`, `username = <username_claim>`, `email`, `full_name` from claims. `is_active = true`, **no roles**.
-   - Subsequent sign-ins: the email + full name fields are refreshed from the latest claims; roles stay as configured in Liberty.
-7. Liberty mints its own JWT pair (access + refresh) and the user is signed in.
+6. Liberty finds the person's account — **never a second one for the same person**:
+   - the account already linked to this identity;
+   - else the Liberty account of the same username, else the one account whose e-mail is the provider's verified e-mail (compared without case; an e-mail the provider marks unverified is not matched). That account is **linked**: it signs in through single sign-on from then on, and a local password it had is removed;
+   - else, with **Create the account at the first sign-in**, a new account: the username from the username claim, the name and e-mail from theirs, no local password, the roles given to a created account and those the provider maps.
+7. At this and every sign-in, the name, the e-mail and the attributes are refreshed from the claims, and the roles from the provider are applied — see [Accounts and roles](#oidc-roles).
+8. Liberty mints its own JWT pair (access + refresh) and the user is signed in.
 
 The provider's tokens are **not propagated** — Liberty issues fresh tokens with its own signing key. The provider's session ends; Liberty's begins.
+
+### A refused sign-in \{#oidc-refused\}
+
+A sign-in that gets no account says why on the page it comes back to, in the user's language — never guessed:
+
+| Message | Cause |
+|---|---|
+| *You have no account in Liberty. Ask an administrator to create one.* | No account matches and **Create the account at the first sign-in** is off. |
+| *Accounts are not created for your e-mail domain. Ask an administrator.* | The person's e-mail is outside the allowed domains, missing or unverified. |
+| *The Liberty account with your username or e-mail is linked to another identity. Ask an administrator.* | The account found is already linked to another identity of the provider. |
+| *Several Liberty accounts have your e-mail address. Ask an administrator to keep only one.* | Two accounts carry the e-mail: an administrator keeps one. |
+| *Your account is disabled. Ask an administrator.* | The account is disabled in Access. |
 
 ---
 
 ## OIDC users in the Access page
 
-OIDC users **appear in *Liberty Next → Administer → Access → Users* only after their first sign-in** — Liberty doesn't pre-create them. So the typical onboarding pattern is:
-
-1. The new hire signs in via OIDC. They land with no roles → they see an empty app.
-2. The operator opens *Liberty Next → Administer → Access → Users*, finds the new user, assigns the right roles.
-3. The user refreshes (or signs back in) and now has access.
-
-For installs with many OIDC users, an automation script can pre-create them via `POST /admin/access/users` so roles are ready at first sign-in — but the standard flow assumes manual role assignment.
-
-See [Users](./users.md) for the assignment UI.
+An account that signs in through OIDC appears in *Liberty Next → Administer → Access → Users* at its first sign-in — or before, when an administrator prepares it with **Signs in through the SSO only (no password)** and its roles. The list marks it *SSO*, and each role from the provider *role · SSO*. See [Users → Single sign-on accounts](./users.md#sso).
 
 A user signed in through OIDC has no local password: their **Profile** window has no Security tab.
 
@@ -164,7 +188,7 @@ When sign-in succeeds (local or OIDC), Liberty mints two tokens:
 | **Access token** | 1 hour | The user's `username`, roles, permissions, attributes and resolved data scope. Sent on every API call as `Authorization: Bearer <token>`. |
 | **Refresh token** | 14 days | Used at `POST /auth/refresh` to mint a new access token without re-typing credentials. |
 
-**Refresh tokens are single-use.** Each `POST /auth/refresh` returns a new refresh token and consumes the one presented. The same token presented again more than 60 seconds later (two browser tabs racing) is refused. An API client must store the refresh token of every reply. The renewal also reads the user again: a deactivated user is refused, and changed roles, attributes and data scope apply from that moment.
+**Refresh tokens are single-use.** Each `POST /auth/refresh` returns a new refresh token and consumes the one presented. The same token presented again more than 60 seconds later (two browser tabs racing) is refused. An API client must store the refresh token of every reply. The renewal also reads the user again: a disabled user is refused, and changed roles, attributes and data scope apply from that moment.
 
 ### Silent refresh
 
@@ -182,7 +206,7 @@ The two paths are complementary. The proactive timer covers the common case wher
 
 Another system — an interface, a script, a partner's server — may call Liberty's `/api` routes as a user, with a personal token instead of a sign-in.
 
-1. A role gives the permission: **Administer → Access**, a role, *Beyond the menus*, type **API endpoint**, first line — **Call the /api routes from another system — create an API token** (`token:api`).
+1. A role gives the permission: **Administer → Access**, a role, **Other access**, type **API endpoint**, first line — **Call the /api routes from another system — create an API token** (`token:api`).
 2. The user opens their profile — their name in the top bar —, tab **Access tokens**, **For another system (API)**: the page gives the **API address** and says how to send the token; **Valid for (days)** (90 by default), then **Create a token**. The token is shown once and not stored: copy it at once.
 3. The other system sends it with each call: `Authorization: Bearer <token>`. The routes are listed in **Liberty Next → Document → API reference** — see [REST API](../../../references/rest-api.md).
 
@@ -196,7 +220,7 @@ curl -H "Authorization: Bearer $LIBERTY_TOKEN" \
 | Where it is taken | On the `/api/…` routes only — never the administration (`/admin`), `/auth` nor the assistant. |
 | As whom | The account as it is at each call: the permissions its roles give and its data scope — **never as a superuser**, even when the account is one. |
 | How long | **Valid for (days)**, capped by **Longest API token (days)** in **Liberty Next → Administer → App → Sign-in** (366 by default). |
-| When it ends | At its expiry, when the account is deactivated or loses `token:api`, and when its password changes — the way to end a token that leaked. |
+| When it ends | At its expiry, when the account is disabled, removed or loses `token:api`, and when its password changes — the way to end a token that leaked. A token of a removed account is never taken by an account created again under the same name. |
 | Apart from Claude's | The token for Claude (MCP) and the token for another system are refused where the other goes. |
 
 ---
@@ -213,6 +237,8 @@ The counts are kept in the server's memory: a restart clears them.
 
 Sign-out is **client-side only** — the access token is removed from local storage and the user redirects to the sign-in screen. The token itself remains valid until its TTL expires (it just can't be re-presented without the storage).
 
+The open tabs and the page to go back to belong to the person who opened them: someone else signing in on the same browser tab starts from their own home page, while the same person signing in again finds their tabs.
+
 For OIDC installs that want **provider sign-out** (terminate the IdP session too), point the provider's *Post-logout redirect URI* at Liberty and configure the provider's end-session endpoint. Liberty doesn't initiate provider logout itself.
 
 ---
@@ -224,13 +250,15 @@ For OIDC installs that want **provider sign-out** (terminate the IdP session too
 | The redirect URL registered at the provider differs from Liberty's. | Sign-in returns `redirect_uri_mismatch`. | Register the exact URL Liberty sends — including the scheme and port. |
 | The **Discovery URL** returns 404 or HTML. | Sign-in fails at startup with a config error. | Verify the URL — most providers add `/.well-known/openid-configuration` to a base URL; Liberty needs the full path. |
 | The **Username claim** is not in the token. | First sign-in fails with "no username". | Either change the claim to one the IdP actually emits (`email` works for most) or configure the IdP to emit the expected claim. |
-| OIDC user signs in but sees an empty app. | Expected — OIDC users land with no roles. | Operator assigns roles via *Liberty Next → Administer → Access → Users*. |
+| OIDC user signs in but sees an empty app. | The account was created without roles: no role from the provider and no **Roles given to a created account**. | Assign roles in *Liberty Next → Administer → Access → Users*, or map the provider's groups — see [Accounts and roles](#oidc-roles). |
+| A role from the provider is not given. | Its value is not in **Provider value → Liberty roles**, or the mapped role is not defined in Liberty (the server log says so once). | Add the line, or create the role in Access. |
+| *The Liberty account with your username or e-mail is linked to another identity.* | The account is linked to another identity of the provider. | An administrator checks which identity owns the account. |
 | OIDC configured but not enabled. | The sign-in screen shows no **Sign in with OIDC** button. | Tick **Enabled**. |
 
 ---
 
 ## What's next
 
-- [Users](./users.md) — add local users, manage OIDC users post-first-sign-in, assign roles.
+- [Users](./users.md) — add local users, manage single sign-on accounts, assign roles.
 - [Roles and permissions](./roles-and-permissions.md) — what to assign once a user has signed in.
 - [Concepts → Authentication](./sign-in.md) — the deep reference.

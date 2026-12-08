@@ -398,6 +398,89 @@ Le **+** d'un lien du flux insère une étape à cet endroit, parmi onze types e
 
 ---
 
+## Les étapes qui atteignent le serveur : un superutilisateur les approuve \{#approval\}
+
+Quiconque modifie les tâches (`nomaflow:edit`) peut enregistrer n'importe quelle étape. Certaines étapes agissent pourtant sur le serveur lui-même, et une tâche qui en contient ne s'exécute qu'une fois ces étapes **approuvées par un superutilisateur** :
+
+| Étape | Approbation requise quand |
+|---|---|
+| **Exécuter une fonction** (`python`) | Toujours : la fonction s'exécute dans le processus du serveur. |
+| **Charger un fichier** (`file_load`) | Elle lit un **Fichier sur le serveur** ou surveille un **Dossier** situé hors de l'espace de travail des tâches (le dossier de fichiers de Nomaflow, voir [Administration](../administration.md#settings)). Un fichier fourni par la personne qui lance la tâche n'en demande pas. |
+| **Exécuter une requête**, **Copier une table**, **Charger un fichier**, **Exporter vers un fichier**, **Exécuter une interface**, **Lire un annuaire** | Elle lit ou écrit l'un des pools propres à Liberty — les bases qui contiennent les comptes et les rôles, les exécutions de tâches, les lots de modifications, la boîte de réception… |
+
+<svg viewBox="0 0 1200 450" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="nfa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nfa-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nfa-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nfa-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="420" rx="14" fill="url(#nfa-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="30" width="720" height="50" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="51" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Charger les ventes</text>
+  <text x="254" y="66" fill="#64748b" fontSize="8.5" fontFamily="ui-monospace, monospace">sales-load</text>
+  <rect x="380" y="44" width="141" height="18" rx="9.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="450.5" y="56.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⛨ En attente d'approbation</text>
+  <text x="620" y="59" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">chaque jour à 02:30</text>
+  <rect x="820" y="44" width="26" height="22" rx="5" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="833" y="59" fill="#334155" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <rect x="850" y="44" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="863" y="59" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⛨</text>
+  <rect x="880" y="44" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="893" y="59" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">🗓</text>
+  <rect x="910" y="44" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="923" y="59" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <rect x="280" y="100" width="640" height="320" rx="10" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="300" y="126" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Approuver la tâche Charger les ventes</text>
+  <text x="300" y="150" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Ces étapes atteignent le serveur. Une fois approuvées, la tâche s'exécute tel quel ;</text>
+  <text x="300" y="163" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">toute modification ultérieure de l'une d'elles demande une nouvelle approbation.</text>
+  <text x="300" y="182" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">modifiée par JSMITH</text>
+  <rect x="300" y="194" width="600" height="84" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="312" y="212" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">refresh-totals</text>
+  <text x="402" y="212" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">python</text>
+  <text x="312" y="232" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Fonction: sales.loads:j_refresh_totals</text>
+  <text x="312" y="248" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">period = 2026-10</text>
+  <text x="312" y="264" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">target_connector = reporting</text>
+  <rect x="300" y="286" width="600" height="58" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="312" y="304" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">load-sales</text>
+  <text x="378" y="304" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">file_load</text>
+  <text x="312" y="324" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Dossier surveillé: /data/in/sales</text>
+  <rect x="720" y="370" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="760.0" y="384.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
+  <rect x="810" y="370" width="90" height="22" rx="5" fill="url(#nfa-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="855.0" y="384.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⛨ Approuver</text>
+  <rect x="20" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">En attente d'approbation</text>
+  <text x="30" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">liste, éditeur, planning</text>
+  <line x1="200" y1="57.0" x2="380" y2="53" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une étape python</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sa fonction et ses arguments</text>
+  <line x1="200" y1="217.0" x2="300" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un dossier du serveur</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">hors de l'espace des tâches</text>
+  <line x1="200" y1="317.0" x2="300" y2="320" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="1000" y="95" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="110" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exécuter grisé, Approuver</text>
+  <text x="1010" y="123" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Approuver : superutilisateurs</text>
+  <line x1="1000" y1="112.0" x2="863" y2="66" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="1000" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Approuver</text>
+  <text x="1010" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">liée aux étapes affichées</text>
+  <line x1="1000" y1="377.0" x2="900" y2="381" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+</svg>
+
+- **Enregistrée par un autre qu'un superutilisateur**, une tâche dont ces étapes ont changé passe *En attente d'approbation* : l'étiquette s'affiche sur sa ligne dans la liste des tâches, dans l'éditeur de la tâche et dans la vue Planning, avec l'auteur de la modification dans son info-bulle, et les superutilisateurs reçoivent une notification dans leur cloche. La tâche ne s'exécute d'aucune façon — **Exécuter** est désactivé (*Non exécuté : ses étapes qui atteignent le serveur attendent l'approbation d'un superutilisateur.*), et ni un menu, ni l'assistant, ni une autre tâche (*Lancer une autre tâche*), ni l'installation d'une application, ni une planification ne la lancent : un déclenchement planifié est consigné comme une exécution annulée qui en donne la raison, sans alerte de planification manquée ou de retard.
+- **Un superutilisateur approuve** avec l'icône du bouclier sur la ligne de la tâche, ou **Approuver** dans l'éditeur de la tâche : la fenêtre liste chaque étape à approuver — sa fonction et les arguments avec lesquels elle est appelée, le fichier ou le dossier qu'elle lit — et **Approuver** approuve exactement ce qui est affiché. Si la tâche a changé entre-temps, l'approbation est refusée : *La tâche a changé depuis son affichage : revoyez ses étapes.*
+- **L'approbation vaut pour ces étapes telles qu'elles sont.** Une modification ultérieure de l'une d'elles demande une nouvelle approbation ; une modification des autres étapes de la tâche — une étape SQL, un message, une planification — n'en demande pas. Désactiver ou réactiver une étape ne change rien.
+- **Enregistrée par un superutilisateur**, une tâche est approuvée aussitôt. Les tâches livrées par une application, telles que livrées, et les tâches propres au framework comptent comme approuvées — jusqu'à ce que l'une de ces étapes soit modifiée.
+
+Le filtre de statut de la liste des tâches propose *En attente d'approbation*. Les approbations sont enregistrées dans la base de Nomaflow, jamais dans `jobs.toml` : aucune modification du fichier n'approuve une tâche.
+
+---
+
 ## Dans jobs.toml \{#toml-only\}
 
 Chaque champ de l'éditeur est enregistré dans `jobs.toml`. Une tâche écrite à la main suit les mêmes clés — les champs ci-dessus, et celles des étapes décrites dans [Étapes](../steps.md) :

@@ -137,7 +137,7 @@ So far everything was done as a superuser, who sees everything. This step adds t
   <text x="1021.0" y="417.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
   <line x1="1032" y1="408" x2="1032" y2="420" stroke="#334155" strokeWidth="1"/>
   <text x="1043.0" y="417.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <text x="460" y="452" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Beyond the menus</text>
+  <text x="460" y="452" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Other access</text>
   <text x="460" y="468" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Nothing beyond the menus.</text>
   <rect x="984" y="498" width="80" height="22" rx="5" fill="url(#tcrm-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
   <text x="1024.0" y="512.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
@@ -187,7 +187,7 @@ The holders see the screens and the dashboard, but every write is refused: the w
 | Baseline | **No access** |
 | Menus | **Read and change** on the whole `crm` application. |
 
-Nothing to add under *Beyond the menus*: the writes of Customers and Deals come with **Read and change**. **Save** each role.
+Nothing to add under [**Other access**](../build/secure/roles-and-permissions.md#other): the writes of Customers and Deals come with **Read and change**. **Save** each role.
 
 ---
 

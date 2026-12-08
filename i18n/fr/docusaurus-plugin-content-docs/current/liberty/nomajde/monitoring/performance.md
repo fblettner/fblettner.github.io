@@ -173,7 +173,7 @@ L'encadré du bas de page en donne les limites :
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu et les permissions `plugin:nomajde.performance:*` ; **Détails** ne demande rien de plus. Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./server-manager.md#connection)) et la base de JD Edwards.
+La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit ; **Détails** ne demande rien de plus. Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./server-manager.md#connection)) et la base de JD Edwards.
 
 L'assistant connaît ce qu'affiche la page — le conseil le plus lourd — et propose ses propres questions : *Que faut-il regarder en premier, et pourquoi ?* Voir [Assistant IA](../ai-assistant.md).
 

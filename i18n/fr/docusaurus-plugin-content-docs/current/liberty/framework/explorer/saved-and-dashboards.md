@@ -179,7 +179,7 @@ En mode **Tableaux de bord**, un tableau de bord est une grille de **tuiles** su
 
 ## Ajouter à un menu \{#menu\}
 
-Sur une analyse ou un tableau de bord enregistré, **Ajouter à un menu** le publie comme entrée du menu d'une application. Le bouton n'apparaît qu'aux superutilisateurs : les menus font partie de la configuration. La fenêtre *Ajouter « … » à un menu* demande :
+Sur une analyse ou un tableau de bord enregistré, **Ajouter à un menu** le publie comme entrée du menu d'une application. Le bouton n'apparaît qu'aux superutilisateurs et aux développeurs (`liberty:develop`) : les menus font partie de la configuration. La fenêtre *Ajouter « … » à un menu* demande :
 
 | Champ | Usage |
 |---|---|

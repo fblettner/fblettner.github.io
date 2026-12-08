@@ -109,7 +109,7 @@ A **job** menu item puts a Nomaflow job in an application's menu, for users who 
 | Title and description | The menu item's label — or, without one, the job's name in the reader's language —, then the job's description. |
 | Parameters | The [user parameters](#user-params) the job declares: a dropdown when the values are fixed, a text input otherwise, each pre-filled with its default. A required one carries `*`; an optional dropdown offers *(all)*. A parameter that accepts several values shows as checkboxes headed by **All**. |
 | Files | One picker per `file_load` step that needs a file — **File for the step “load”**, with the sheet when the step names one. Accepted: `.xlsx`, `.xlsm`, `.csv`, `.txt`, `.tsv`. A step with its own path or a watched folder asks for nothing: it reads its file. |
-| **Run** | Uploads the files and starts the run. *Pick the file(s) first.* or *“Company” is required.* when something is missing. One run at a time: while one is going, the button waits. |
+| **Run** | Uploads the files and starts the run. *Pick the file(s) first.* or *“Company” is required.* when something is missing. One run at a time: while one is going, the button waits. While the job awaits a superuser's [approval](./create.md#approval), a banner says *Not run: its steps that reach the server await a superuser's approval.* and the button is disabled. |
 | **Log** | The run's state and its log, refreshed every 2 seconds while the run is queued or running, the error in red. **Files of the run** offers the files it produced — the rejected rows of a load. |
 | **File loaded** | Under the log, the file uploaded for the selected run, to download again. |
 | **Previous runs** | The last 20 runs: start, state, duration, who ran it (or the trigger, for a scheduled run), rows and the start of the error. A click on a run shows its log. |
@@ -136,7 +136,7 @@ An item can pin one of the job's [presets](./schedules.md#presets) with `params 
 
 ## Who may run it \{#access\}
 
-The item and its page are for who may run the job — in **Liberty Next → Administer → Access → Roles**, the entry or its folder in **Read and change** (**Read** alone does not show it), or the permission `job:<id>` under **Beyond the menus**, rule type **Job**, then the job. A deny (`!job:<id>`) hides the item even when the menu would show it. Superusers see every job.
+The item and its page are for who may run the job — in **Liberty Next → Administer → Access → Roles**, the entry or its folder in **Read and change** (**Read** alone does not show it), or the permission `job:<id>` under [**Other access**](../../framework/build/secure/roles-and-permissions.md#other), rule type **Job**, then the job. A deny (`!job:<id>`) hides the item even when the menu would show it. Superusers see every job.
 
 Every holder of the permission sees **all** the runs of the job — the previous runs list, their logs and their files —, not only their own.
 

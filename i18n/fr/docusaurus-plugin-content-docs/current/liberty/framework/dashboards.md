@@ -131,7 +131,7 @@ Les widgets se placent sur une grille de 12 colonnes, dans leur ordre de déclar
 | **Table** | Les lignes d'une requête. | Connecteur, requête, colonnes à afficher (toutes si vide), nombre maximal de lignes. |
 | **Texte** | Un bloc de Markdown : à quoi sert la page, comment la lire. Titres, listes et liens sont acceptés. | **Texte (Markdown)**. |
 | **Tâches** | Les tâches Nomaflow avec leur prochaine exécution, leur planification en clair et leur dernier état, et **Exécuter** / **Mettre en pause** / **Reprendre**. Réservé aux superutilisateurs. | **Tâches (ids, dans l'ordre)** — vide = toutes les tâches planifiées —, **Seulement ces étiquettes**, **Lignes maximum** (12 si vide). |
-| **Liens** | Une carte de points d'entrée : des éléments du menu de l'application du tableau de bord, ou des adresses web. | **Liens par ligne** (1 à 4) ; pour chaque lien, un **Élément de menu** ou une **URL**, une **Icône**, un **Libellé** (vide : celui de l'élément de menu) et une **Description**. |
+| **Liens** | Des points d'entrée : éléments du menu de l'application, pages de Liberty, adresses web, et les liens qu'une fonction donne au lecteur. | **Liens par ligne** (1 à 4), **Liens donnés par une fonction** ; pour chaque lien, un **Élément de menu**, une **Page de Liberty** ou une **URL**, une **Icône**, un **Libellé** (vide : celui de l'élément de menu) et une **Description** — voir [Texte et liens](#text-links). |
 
 Un widget dont l'utilisateur ne peut pas lancer la requête est masqué ; le reste du tableau de bord s'affiche. Chaque carte porte son titre et son sous-titre à l'intérieur, et la page s'agrandit avec ses widgets : elle défile jusqu'au dernier.
 
@@ -500,6 +500,8 @@ Ces deux widgets font d'un tableau de bord la **page d'accueil d'une application
 
 - Un widget **Texte** ou **Liens** occupant toute la largeur de la grille (12 colonnes) prend la hauteur de son contenu, sans barre de défilement ; plus étroit, il défile dans sa tuile.
 - Un widget **Liens** n'affiche que les éléments de menu que l'utilisateur peut ouvrir : une entrée que ses rôles n'accordent pas disparaît de la carte. Une URL s'ouvre dans un nouvel onglet du navigateur. Un lien vers une URL exige un libellé.
+- Une **Page de Liberty** ouvre une page de Liberty dans un onglet, comme une entrée de menu, sur ce que précise son adresse — `/app/nomafile/files?space=3&path=invoices` ouvre un espace de fichiers sur un dossier, `/screen/<app>/<screen>?STATUS=OPEN` un écran filtré. Seul un chemin partant de la racine de Liberty est accepté — jamais `//hôte`, un schéma ou une barre oblique inverse — et il exige un libellé.
+- **Liens donnés par une fonction** désigne une fonction d'application : à l'ouverture du tableau de bord, la fonction est interrogée pour le lecteur et renvoie les liens — les dossiers que cet utilisateur peut ouvrir, ses propres emplacements —, ajoutés après les liens de la carte, qui deviennent alors facultatifs. Ces liens sont lus par qui peut ouvrir le tableau de bord (ce que donne son entrée de menu) ou exécuter la fonction ; les autres ne voient que les liens propres de la carte. Un lien renvoyé dans une forme incorrecte est écarté ; une fonction en échec le signale sur sa carte (*Ces liens n’ont pas pu être lus : …*) et le reste du tableau de bord se charge ; une carte à laquelle la fonction ne donne aucun lien — et qui n'en a aucun en propre — n'est pas affichée.
 - À l'export, un texte garde son Markdown et une carte de liens devient un tableau (*Lien*, *Description*).
 
 ---
@@ -1005,6 +1007,23 @@ l = { fr = "Recalculer" }
 ```
 
 La fonction désignée par une étape `follow` renvoie l'état de la tâche : `state` (`queued`, `running`, `succeeded`, `failed` ou `cancelled`) et, dans la mesure où elle les connaît, `total`, `processed`, `succeeded`, `failed`, une ligne `summary` et une `error`. Sa dernière réponse est conservée sous l'identifiant de l'étape pour les étapes suivantes.
+
+Une carte de liens alimentée par une fonction d'application, avec une page de Liberty écrite dans la carte :
+
+```toml title="dashboards.toml — une carte de liens"
+[[dashboards.files.home.widgets]]
+type = "links"
+label = "Mes dossiers"
+callable = "files.home:j_folder_links"   # renvoie {links: [...]} pour le lecteur
+col_span = 6
+
+  [[dashboards.files.home.widgets.links]]
+  route = "/app/nomafile/files?space=3&path=invoices"
+  label = "Factures"
+  icon = "folder"
+```
+
+La fonction renvoie `{links: [...]}`, chaque lien ayant la forme de ceux de la carte : `menu`, `route` ou `url`, avec `label`, `description`, `icon` et les libellés dans d'autres langues (`l`).
 
 ---
 

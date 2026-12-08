@@ -345,7 +345,7 @@ Sa planification se modifie, se suspend ou se reprend comme toute autre — voir
 
 ## Accès \{#access\}
 
-La page fait partie de l'espace Liberty Next : elle est réservée aux superutilisateurs. Le serveur le vérifie à chaque appel — lecture des bases, sauvegarde, suppression.
+La page fait partie de l'espace Liberty Next : un développeur (`liberty:develop`) en lit la liste et les chiffres, la sauvegarde ou la suppression d'une base reste réservée au superutilisateur — voir [Développeurs](../framework/build/secure/developers.md). Le serveur le vérifie à chaque appel — lecture des bases, sauvegarde, suppression.
 
 ---
 

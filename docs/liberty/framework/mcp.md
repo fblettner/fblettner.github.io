@@ -115,7 +115,7 @@ The endpoint needs the `mcp` extra of the package (`pip install "liberty-next[mc
 
 ## Grant the permission \{#permission\}
 
-In **Liberty Next → Administer → Access**, give the role the rule **AI assistant → AI tools from an external client (MCP) — create a personal access token** (`mcp:use`), in **Beyond the menus**. The user then sees the **Access tokens** tab in their profile; a superuser always does.
+In **Liberty Next → Administer → Access**, give the role the rule **AI assistant → AI tools from an external client (MCP) — create a personal access token** (`mcp:use`), in the [**Other access**](build/secure/roles-and-permissions.md#other) tab. The user then sees the **Access tokens** tab in their profile; a superuser always does.
 
 `mcp:use` only opens the endpoint: what the client reaches still depends on the user's other permissions — see [Who can use it, and on what](./ai-assistant.md#access).
 

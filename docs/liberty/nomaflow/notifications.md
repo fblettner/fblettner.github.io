@@ -303,6 +303,8 @@ The rules are listed on the left, each with its trigger and its channels; **Add 
 
 `long_run` is checked when the run ends: it reports a run that lasted at least the threshold, not a run still in progress.
 
+A screen action fires its rule only for a user who may read a screen whose actions send that rule — a button, a step of a chain, a shared action the screen calls; anyone else is refused (403, *Missing permission: a screen that sends the notification …*). A superuser may fire any rule, and a rule that no screen sends is a superuser's to fire.
+
 ### Channels \{#channels\}
 
 In the editor, the channels are ticked by their names: **In the application** (`portal`), **Email** (`email`), **A query or an endpoint** (`action`).

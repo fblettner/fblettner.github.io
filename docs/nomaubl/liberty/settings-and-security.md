@@ -230,7 +230,7 @@ These roles are NomaUBL's and apply to NomaUBL's accounts. A Liberty user reache
 
 ## Access
 
-Settings and Security belong to the *E-invoicing administrator* role. Every save is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through. *Push a Liberty user* and *Create the standard roles* always act as Liberty's account.
+Settings and Security belong to the *E-invoicing administrator* role. Every save is written to Liberty's log with who made it. An administrator's calls — and a superuser's — go as Liberty's account, so NomaUBL's log names that account (see [Calls made as Liberty's account](./setup.md#as-liberty)); so do the accounts and roles of *Security*, for every user. *Push a Liberty user* and *Create the standard roles* always act as Liberty's account.
 
 ---
 

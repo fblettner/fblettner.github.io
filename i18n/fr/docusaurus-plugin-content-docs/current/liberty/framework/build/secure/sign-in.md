@@ -1,7 +1,7 @@
 ---
 title: Se connecter — local et OIDC
-description: "Utilisateurs locaux, connexion OIDC facultative sur n'importe quel fournisseur conforme (Keycloak, Azure AD, Auth0, Okta…). Ce que voit l'utilisateur à la connexion."
-keywords: [Liberty Framework, connexion, authentification, OIDC, Keycloak, Azure AD, Auth0, Okta, utilisateurs locaux]
+description: "Utilisateurs locaux et connexion OIDC facultative avec tout fournisseur conforme (Keycloak, Entra ID, Auth0, Okta…) : un seul compte par personne, relié ou créé à la première connexion, les rôles envoyés par le fournisseur associés aux rôles Liberty, les motifs de refus d'une connexion. Ce que voit l'utilisateur à la connexion."
+keywords: [Liberty Framework, connexion, authentification, OIDC, SSO, authentification unique, Keycloak, Entra ID, Azure AD, Auth0, Okta, utilisateurs locaux, claim des rôles, groupes, association des rôles, domaines autorisés]
 ---
 
 # Se connecter — local et OIDC
@@ -11,7 +11,7 @@ Un utilisateur se connecte à Liberty par l'un de ces deux chemins :
 | Chemin | Quand |
 |---|---|
 | **Nom d'utilisateur + mot de passe local** | L'utilisateur saisit ses identifiants sur l'écran de connexion. Le framework les vérifie auprès des utilisateurs enregistrés et émet un JWT. |
-| **OIDC** | L'utilisateur clique sur *Se connecter avec OIDC*, est redirigé vers l'IdP, s'y connecte, puis revient sur Liberty avec son identité. Le framework provisionne / met à jour l'utilisateur et émet un JWT. |
+| **OIDC** | L'utilisateur clique sur *Se connecter avec OIDC*, est redirigé vers l'IdP, s'y connecte, puis revient sur Liberty avec son identité. Le framework retrouve, relie ou crée son compte, applique les rôles envoyés par le fournisseur et émet un JWT. |
 
 Les deux peuvent coexister — une fois l'OIDC activé, l'écran de connexion propose les deux, et chacun choisit celui qui le concerne.
 
@@ -107,8 +107,26 @@ L'OIDC se règle dans **Liberty Next → Administrer → App → OpenID Connect 
 | **Scopes** | oui | Au moins `openid` ; `email` et `profile` apportent ces claims (`openid email profile` par défaut). |
 | **Revendication identifiant** | non | Le claim qui devient le nom d'utilisateur Liberty (`preferred_username` par défaut ; puis `email`, puis `sub` s'il manque). |
 | **Revendication e-mail**, **Revendication nom** | non | Les claims qui renseignent l'adresse e-mail et le nom complet. |
+| **Attributs depuis les claims (périmètre : attribut → claim)** | non | Une ligne par attribut de l'utilisateur et le claim qui le renseigne à chaque connexion. |
 | **URL de redirection (proxy)** | non | Uniquement derrière un proxy inverse qui réécrit l'hôte. |
 | **Redirection frontend** | non | Uniquement pour une interface qui gère elle-même les jetons. |
+
+Un claim — identifiant, e-mail, nom, attributs comme claim des rôles — peut être imbriqué : il se désigne alors par son chemin à points (`realm_access.roles`).
+
+### Comptes et rôles \{#oidc-roles\}
+
+La dernière partie de la section — *Comptes et rôles venant du fournisseur d'identité* — décide qui obtient un compte et avec quels rôles. **Les rôles sont définis dans Liberty**, dans Accès : les groupes ou rôles du fournisseur y sont associés, jamais créés à partir d'un jeton.
+
+| Champ | Remarques |
+|---|---|
+| **Créer le compte à la première connexion** | Coché par défaut : une personne sans compte en obtient un, sans mot de passe local. Décoché : seules les personnes qui ont déjà un compte se connectent. |
+| **Rôles donnés à un compte créé** | Les rôles Liberty que reçoit tout compte créé. Aucun (et aucun rôle du fournisseur) : le compte se connecte mais ne voit rien tant qu'un rôle ne lui est pas donné dans Accès. |
+| **Domaines de messagerie pour lesquels un compte peut être créé** | Vide = tous. Renseigné (`corp.com`), un compte n'est créé que pour un e-mail de ces domaines : une personne hors de ces domaines, sans e-mail, ou dont l'e-mail est signalé non vérifié par le fournisseur n'en obtient pas. |
+| **Claim des rôles** | Le claim qui porte les groupes ou rôles de la personne : `groups`, `roles`, `realm_access.roles`… — une liste, ou un texte séparé par des espaces ou des virgules. Vide : les rôles se gèrent dans Liberty seulement. |
+| **Une valeur égale à l'identifiant d'un rôle Liberty donne ce rôle** | Une valeur du claim des rôles identique à l'identifiant d'un rôle donne ce rôle. |
+| **Valeur du fournisseur → rôles Liberty** | Une ligne par valeur envoyée par le fournisseur — un nom de groupe, l'identifiant d'un groupe Entra ID — et les rôles Liberty qu'elle donne (**Ajouter une valeur**, **+ rôle…**). |
+
+À chaque connexion, avant l'ouverture de la session, les rôles que donne le fournisseur sont ajoutés au compte, ceux qu'il donnait et n'envoie plus sont retirés, et les rôles donnés dans Liberty restent. Un rôle associé que Liberty ne définit pas est ignoré (signalé une fois dans le journal). Quand Entra ID omet les groupes d'un jeton parce qu'ils sont trop nombreux, les rôles restent en l'état — il faut alors envoyer moins de groupes (un filtre de groupes sur l'application, chez le fournisseur). Dans **Accès → Utilisateurs**, ces comptes portent *SSO* et chaque rôle venant du fournisseur *rôle · SSO* — voir [Utilisateurs](./users.md#sso).
 
 Voir [Paramètres de l'application → OpenID Connect](../settings-app.md#section-4--openid-connect-sso).
 
@@ -124,33 +142,39 @@ L'ajouter dans les *Redirect URIs* du client OAuth2 dans la console du fournisse
 
 ---
 
-## Étape 3 — Ce qui se passe à la connexion OIDC
+## Étape 3 — Ce qui se passe à la connexion OIDC \{#oidc-account\}
 
 1. L'utilisateur clique sur **Se connecter avec OIDC** sur l'écran de connexion.
 2. Liberty redirige vers le endpoint d'autorisation du fournisseur (`/auth/oidc/login`).
 3. L'utilisateur se connecte chez le fournisseur — MFA, réinitialisation de mot de passe, tous les flux propres à l'IdP compris.
 4. Le fournisseur renvoie sur `https://<host>/auth/oidc/callback?code=…&state=…`.
 5. Liberty échange le code contre un ID token, valide la signature via JWKS, extrait les claims.
-6. Liberty **provisionne** ou **met à jour** l'utilisateur local :
-   - Première connexion : une nouvelle ligne utilisateur est créée avec `provider = "oidc"`, `provider_subject = <sub>`, `username = <username_claim>`, `email`, `full_name` issus des claims. `is_active = true`, **aucun rôle**.
-   - Connexions suivantes : les champs courriel + nom complet sont rafraîchis depuis les derniers claims ; les rôles restent tels que configurés dans Liberty.
-7. Liberty émet sa propre paire JWT (accès + rafraîchissement) et l'utilisateur est connecté.
+6. Liberty retrouve le compte de la personne — **jamais un second compte pour la même personne** :
+   - le compte déjà relié à cette identité ;
+   - sinon le compte Liberty du même nom d'utilisateur, sinon l'unique compte dont l'e-mail est l'e-mail vérifié du fournisseur (comparé sans tenir compte de la casse ; un e-mail signalé non vérifié par le fournisseur n'est pas retenu). Ce compte est **relié** : il se connecte ensuite par l'authentification unique, et un mot de passe local éventuel est supprimé ;
+   - sinon, avec **Créer le compte à la première connexion**, un nouveau compte : le nom d'utilisateur tiré de la revendication identifiant, le nom et l'e-mail des leurs, sans mot de passe local, avec les rôles donnés à un compte créé et ceux qu'associe le fournisseur.
+7. À cette connexion comme aux suivantes, le nom, l'e-mail et les attributs sont repris des claims, et les rôles du fournisseur appliqués — voir [Comptes et rôles](#oidc-roles).
+8. Liberty émet sa propre paire JWT (accès + rafraîchissement) et l'utilisateur est connecté.
 
 Les jetons du fournisseur **ne sont pas propagés** — Liberty émet de nouveaux jetons avec sa propre clé de signature. La session du fournisseur se termine ; celle de Liberty commence.
+
+### Une connexion refusée \{#oidc-refused\}
+
+Une connexion qui n'aboutit à aucun compte en donne la raison sur la page de retour, dans la langue de l'utilisateur — rien n'est deviné :
+
+| Message | Cause |
+|---|---|
+| *Vous n'avez pas de compte dans Liberty. Demandez à un administrateur de vous en créer un.* | Aucun compte ne correspond et **Créer le compte à la première connexion** est décoché. |
+| *Aucun compte n'est créé pour votre domaine de messagerie. Adressez-vous à un administrateur.* | L'e-mail de la personne est hors des domaines autorisés, absent ou non vérifié. |
+| *Le compte Liberty de votre nom d'utilisateur ou de votre e-mail est lié à une autre identité. Adressez-vous à un administrateur.* | Le compte trouvé est déjà relié à une autre identité du fournisseur. |
+| *Plusieurs comptes Liberty ont votre adresse e-mail. Demandez à un administrateur de n'en garder qu'un.* | Deux comptes portent cet e-mail : un administrateur n'en garde qu'un. |
+| *Votre compte est désactivé. Adressez-vous à un administrateur.* | Le compte est désactivé dans Accès. |
 
 ---
 
 ## Les utilisateurs OIDC dans la page Accès
 
-Les utilisateurs OIDC **apparaissent dans *Liberty Next → Administrer → Accès → Utilisateurs* uniquement après leur première connexion** — Liberty ne les pré-crée pas. Le motif d'onboarding habituel est donc :
-
-1. La nouvelle recrue se connecte via OIDC. Elle arrive sans rôle → elle voit une application vide.
-2. L'opérateur ouvre *Liberty Next → Administrer → Accès → Utilisateurs*, trouve le nouvel utilisateur et lui attribue les bons rôles.
-3. L'utilisateur rafraîchit (ou se reconnecte) et dispose alors de ses accès.
-
-Pour les installations comptant beaucoup d'utilisateurs OIDC, un script d'automatisation peut les pré-créer via `POST /admin/access/users` pour que les rôles soient prêts à la première connexion — mais le flux standard suppose une attribution manuelle des rôles.
-
-Voir [Utilisateurs](./users.md) pour l'interface d'attribution.
+Un compte qui se connecte par OIDC apparaît dans *Liberty Next → Administrer → Accès → Utilisateurs* à sa première connexion — ou avant, quand un administrateur le prépare avec **Se connecte par le SSO seulement (sans mot de passe)** et ses rôles. La liste le signale par *SSO*, et chaque rôle venant du fournisseur par *rôle · SSO*. Voir [Utilisateurs → Comptes en authentification unique](./users.md#sso).
 
 Un utilisateur connecté par OIDC n'a pas de mot de passe local : sa fenêtre **Profil** n'a pas d'onglet Sécurité.
 
@@ -183,7 +207,7 @@ Les deux mécanismes se complètent. Le minuteur proactif couvre le cas courant 
 
 Un autre système — une interface, un script, le serveur d'un partenaire — peut appeler les routes `/api` de Liberty au nom d'un utilisateur, avec un jeton personnel au lieu d'une connexion.
 
-1. Un rôle donne la permission : **Administrer → Accès**, un rôle, *Au-delà des menus*, type **Point d'accès API**, première ligne — **Appeler les routes /api depuis un autre système — créer un jeton d'API** (`token:api`).
+1. Un rôle donne la permission : **Administrer → Accès**, un rôle, **Autres accès**, type **Point d'accès API**, première ligne — **Appeler les routes /api depuis un autre système — créer un jeton d'API** (`token:api`).
 2. L'utilisateur ouvre son profil — son nom dans la barre du haut —, onglet **Jetons d'accès**, **Pour un autre système (API)** : la page donne l'**Adresse de l'API** et la façon d'envoyer le jeton ; **Valable (jours)** (90 par défaut), puis **Créer un jeton**. Le jeton n'est affiché qu'une fois et n'est pas conservé : il se copie aussitôt.
 3. L'autre système l'envoie à chaque appel : `Authorization: Bearer <jeton>`. Les routes sont décrites dans **Liberty Next → Documenter → Référence de l'API** — voir [Référence de l'API REST](../../../references/rest-api.md).
 
@@ -197,7 +221,7 @@ curl -H "Authorization: Bearer $LIBERTY_TOKEN" \
 | Où il est accepté | Sur les routes `/api/…` seulement — jamais l'administration (`/admin`), `/auth` ni l'assistant. |
 | Au nom de qui | Le compte tel qu'il est à chaque appel : les permissions de ses rôles et son périmètre de données — **jamais en superutilisateur**, même quand le compte en est un. |
 | Durée | **Valable (jours)**, plafonnée par **Jeton d'API le plus long (jours)** dans **Liberty Next → Administrer → App → Connexion** (366 par défaut). |
-| Fin | À son expiration, quand le compte est désactivé ou perd `token:api`, et quand son mot de passe change — le moyen de mettre fin à un jeton qui a fuité. |
+| Fin | À son expiration, quand le compte est désactivé, supprimé ou perd `token:api`, et quand son mot de passe change — le moyen de mettre fin à un jeton qui a fuité. Le jeton d'un compte supprimé n'est jamais accepté pour un compte recréé sous le même nom. |
 | Distinct de celui de Claude | Le jeton pour Claude (MCP) et le jeton pour un autre système sont refusés là où va l'autre. |
 
 ---
@@ -214,6 +238,8 @@ Les compteurs sont tenus en mémoire par le serveur : un redémarrage les remet 
 
 La déconnexion est **uniquement côté client** — le jeton d'accès est retiré du stockage local et l'utilisateur est redirigé vers l'écran de connexion. Le jeton en lui-même reste valide jusqu'à expiration de son TTL (il ne peut simplement plus être présenté sans le stockage).
 
+Les onglets ouverts et la page de retour appartiennent à la personne qui les a ouverts : une autre personne qui se connecte dans le même onglet du navigateur part de sa propre page d'accueil, tandis que la même personne qui se reconnecte retrouve ses onglets.
+
 Pour les installations OIDC qui souhaitent une **déconnexion côté fournisseur** (terminer aussi la session de l'IdP), pointer le *Post-logout redirect URI* du fournisseur sur Liberty et configurer son endpoint de fin de session. Liberty n'initie pas lui-même la déconnexion du fournisseur.
 
 ---
@@ -225,13 +251,15 @@ Pour les installations OIDC qui souhaitent une **déconnexion côté fournisseur
 | L'URL de redirection déclarée chez le fournisseur diffère de celle de Liberty. | La connexion renvoie `redirect_uri_mismatch`. | Enregistrer l'URL exacte envoyée par Liberty — schéma et port compris. |
 | L'**URL de découverte** renvoie 404 ou du HTML. | La connexion échoue au démarrage avec une erreur de config. | Vérifier l'URL — la plupart des fournisseurs ajoutent `/.well-known/openid-configuration` à une URL de base ; Liberty attend le chemin complet. |
 | La **Revendication identifiant** est absente du jeton. | La première connexion échoue avec « no username ». | Soit changer le claim pour un que l'IdP émet réellement (`email` convient à la plupart), soit configurer l'IdP pour qu'il émette le claim attendu. |
-| Un utilisateur OIDC se connecte mais voit une application vide. | Comportement attendu — les utilisateurs OIDC arrivent sans rôle. | L'opérateur attribue les rôles via *Liberty Next → Administrer → Accès → Utilisateurs*. |
+| Un utilisateur OIDC se connecte mais voit une application vide. | Le compte a été créé sans rôle : aucun rôle du fournisseur et aucun **Rôles donnés à un compte créé**. | Attribuer les rôles dans *Liberty Next → Administrer → Accès → Utilisateurs*, ou associer les groupes du fournisseur — voir [Comptes et rôles](#oidc-roles). |
+| Un rôle du fournisseur n'est pas donné. | Sa valeur ne figure pas dans **Valeur du fournisseur → rôles Liberty**, ou le rôle associé n'existe pas dans Liberty (le journal du serveur le signale une fois). | Ajouter la ligne, ou créer le rôle dans Accès. |
+| *Le compte Liberty de votre nom d'utilisateur ou de votre e-mail est lié à une autre identité.* | Le compte est relié à une autre identité du fournisseur. | Un administrateur vérifie à quelle identité appartient le compte. |
 | OIDC configuré mais non activé. | L'écran de connexion n'affiche pas le bouton **Se connecter avec OIDC**. | Cocher **Activé**. |
 
 ---
 
 ## Suite
 
-- [Utilisateurs](./users.md) — ajouter des utilisateurs locaux, gérer les utilisateurs OIDC après la première connexion, attribuer des rôles.
+- [Utilisateurs](./users.md) — ajouter des utilisateurs locaux, gérer les comptes en authentification unique, attribuer des rôles.
 - [Rôles et permissions](./roles-and-permissions.md) — ce qu'il faut attribuer une fois l'utilisateur connecté.
 - [Concepts → Authentification](./sign-in.md) — la référence détaillée.

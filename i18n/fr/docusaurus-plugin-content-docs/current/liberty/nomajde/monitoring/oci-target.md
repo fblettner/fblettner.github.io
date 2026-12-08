@@ -248,7 +248,7 @@ Le même document figure sur la page **Rapports** (*JD Edwards on Oracle Cloud I
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu et lit avec `plugin:nomajde.oci:*` ; le PDF demande le droit d'exécuter les rapports de l'application. Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** détiennent les deux (voir [Rôles prédéfinis](../overview.md#roles)).
+La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit ; le PDF demande le droit d'exécuter les rapports de l'application. Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** détiennent les deux (voir [Rôles prédéfinis](../overview.md#roles)).
 
 Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./server-manager.md#connection)) et la base de JD Edwards. Une source qui ne répond pas est signalée par un avertissement (*Non lu — …*).
 

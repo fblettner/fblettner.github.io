@@ -264,7 +264,7 @@ The **Instances** screen (*JDE instances*) has three row actions in each row's m
 | **Stop this instance** | Sent to Server Manager as it is. Its users are disconnected and what they were doing is lost. |
 | **Restart this instance** | Liberty stops the instance, waits until Server Manager says it is stopped, starts it and waits until it runs — a few minutes. An instance that does not stop is **not** started again; an instance that does not come back says so. In both cases the message gives the state it was left in, to look at in Server Manager. An instance found stopped is simply started. |
 
-Everything goes through Server Manager's REST API: nothing is installed on the JD Edwards servers.
+Everything goes through Server Manager's REST API: nothing is installed on the JD Edwards servers. The three actions are the **Administrator**'s — see [Access](#access).
 
 The **Watch the instances** job asks every enterprise, HTML and AIS server for its state and for the console's own health checks, keeps what is wrong and alerts; it can also restart an instance whose checks fail, within guards. It is described in [Jobs](../jobs.md).
 
@@ -327,7 +327,7 @@ Provisioning (create, register or delete an instance), passwords, TLS, users and
 
 ## Access \{#access\}
 
-Each screen shows to the roles that hold its menu entry. **Start this instance** and **Stop this instance** call the services `sm_startinstance` and `stopinstance` and need their API endpoint permission; **Restart this instance** runs with `plugin:nomajde.instances:*`, which the predefined roles **Platform operator** and **Administrator** hold. A raw service of the catalogue needs the permission `api:jde_server_manager:<service>` (rule type **API endpoint** in a role's *Beyond the menus* rules): grant the reading ones widely, those that change the platform — the cache clearing of the row menus included — to the platform team only.
+Each screen shows to the roles that hold its menu entry. Starting, stopping and restarting an instance are the **Administrator**'s: the row menu's three actions are not shown to the **Platform operator**, who reads the screens. **Start this instance** and **Stop this instance** call the services `sm_startinstance` and `stopinstance` and need their API endpoint permission. A raw service of the catalogue needs the permission `api:jde_server_manager:<service>` (rule type **API endpoint** in a role's [**Other access**](../../framework/build/secure/roles-and-permissions.md#other) tab): grant the reading ones widely, those that change the platform — the cache clearing of the row menus included — to the platform team only.
 
 ---
 

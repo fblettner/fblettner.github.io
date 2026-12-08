@@ -75,4 +75,4 @@ On the explorer page, the assistant offers to create what the user describes: *C
 
 ## Who sees what \{#access\}
 
-A model is offered to the holders of a role that grants it (**Data Explorer** in the role's *Beyond the menus* rules). The row-level scope of the user's roles applies inside every analysis.
+A model is offered to the holders of a role that grants it (**Data Explorer** in the role's [**Other access**](../framework/build/secure/roles-and-permissions.md#other) tab). The row-level scope of the user's roles applies inside every analysis.

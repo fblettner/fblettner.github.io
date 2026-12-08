@@ -180,7 +180,7 @@ Ce que JD Edwards refuse est rapporté dans ses propres termes. Une erreur de fo
 
 ## Accès \{#access\}
 
-Chaque service a sa permission, `api:ais_connection:<service>`, accordée dans les règles *Au-delà des menus* d'un rôle. Un rôle peut donc lire des tables sans pouvoir soumettre un état, ou lancer une orchestration et aucune autre.
+Chaque service a sa permission, `api:ais_connection:<service>`, accordée dans l'onglet [**Autres accès**](../../framework/build/secure/roles-and-permissions.md#other) d'un rôle. Un rôle peut donc lire des tables sans pouvoir soumettre un état, ou lancer une orchestration et aucune autre.
 
 - Accorder les services de lecture aux équipes qui construisent les écrans et les tests.
 - Accorder avec parcimonie les cinq services qui modifient JD Edwards — ou, mieux, accorder les points d'accès dédiés créés avec **Créer à partir de…**.

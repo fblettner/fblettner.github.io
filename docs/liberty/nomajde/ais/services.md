@@ -180,7 +180,7 @@ What JD Edwards refuses is reported in its own words. A business function's erro
 
 ## Access \{#access\}
 
-Each service has its permission, `api:ais_connection:<service>`, granted in a role's *Beyond the menus* rules. A role can therefore read tables without being able to submit a report, or run one orchestration and no other.
+Each service has its permission, `api:ais_connection:<service>`, granted in a role's [**Other access**](../../framework/build/secure/roles-and-permissions.md#other) tab. A role can therefore read tables without being able to submit a report, or run one orchestration and no other.
 
 - Grant the reading services to the teams that build screens and tests.
 - Grant the five services that change JD Edwards sparingly — or better, grant the specific endpoints made with **Create from…**.

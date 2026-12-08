@@ -219,7 +219,7 @@ The analyses and dashboards above are **shared**: every user who may open the mo
 
 ## Who sees what \{#access\}
 
-- A model is offered to the holders of a role that grants it (**Data Explorer** in the role's *Beyond the menus* rules) — see [Roles & permissions](../framework/build/secure/roles-and-permissions.md#access).
+- A model is offered to the holders of a role that grants it (**Data Explorer** in the role's **Other access** tab) — see [Roles & permissions](../framework/build/secure/roles-and-permissions.md#other).
 - The row-level scope of the user's roles applies inside every analysis: a user limited to one application or company sees only its rows, totals included.
 
 ---

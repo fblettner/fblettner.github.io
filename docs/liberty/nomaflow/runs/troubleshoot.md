@@ -53,6 +53,13 @@ SQL, HTTP, file-load and `async` Python steps stop at once. A Python function wr
 | The day is wrong | The scheduler counts the days of the week from 0 = Monday. Write `mon-fri`, not `1-5` — see [Schedules](../jobs/schedules.md#cron). |
 | The **Next runs** preview is not what was expected | Fix the cron or the timezone. |
 | The server was down at that time | The run is recorded **MISSED**; run it by hand. |
+| The run is recorded **CANCELED**, *not run (the schedule …)* | The job awaits a superuser's approval — see below. |
+
+---
+
+## The job does not run: Awaiting approval \{#awaiting\}
+
+The job's line shows *Awaiting approval* and **Run now** is disabled: one of its steps that reach the server — a function, a server file or folder, one of Liberty's own pools — was changed by someone who is not a superuser. A run by hand answers 409 naming the steps; a scheduled fire is recorded **CANCELED** with the reason. A superuser opens the job, looks at the steps and **Approve**s them — see [Create a job](../jobs/create.md#approval).
 
 ---
 
@@ -70,4 +77,4 @@ The run's log level is `WARNING`, or a Python plugin logs under a namespace that
 
 ## 403 on the Jobs page \{#forbidden\}
 
-The Jobs, Schedule and Job Runs pages need *Follow the jobs* (`nomaflow:view`); creating or changing a job needs *Create and edit jobs* (`nomaflow:edit`); the retention and missed-schedule policies stay with the superusers. See [Administration](../administration.md#permissions).
+The Jobs, Schedule and Job Runs pages need *Follow the jobs* (`nomaflow:view`); creating or changing a job needs *Create and edit jobs* (`nomaflow:edit`); the retention and missed-schedule policies stay with the superusers. **Run with parameters** answers 403 to a holder of `job:<id>` alone when it changes how the job runs — a step's arguments, the steps that run, the log level: only the parameters the job declares for the user, and its files, are theirs. See [Administration](../administration.md#permissions).

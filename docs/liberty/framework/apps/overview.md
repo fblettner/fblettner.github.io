@@ -99,7 +99,7 @@ Services have a single namespace. Nomaflow jobs are not tied to an app.
 The picker sits at the top of the sidebar:
 
 - it lists the apps whose menu the user can see, and appears only when there are at least two;
-- each app shows under its menu's name, in the reader's language, sorted by the menu's **Order** (lower first; blank: after them, by name) and gathered under its menu's **Group** heading — *JD Edwards*, *E-invoicing*, *Administration*… —, the groups in the order of their first app; for superusers, **Liberty Next** comes last, under *Administration*. Name, order and group are set on the app's menu — see [below](#order);
+- each app shows under its menu's name, in the reader's language, sorted by the menu's **Order** (lower first; blank: after them, by name) and gathered under its menu's **Group** heading — *JD Edwards*, *E-invoicing*, *Administration*… —, the groups in the order of their first app; for superusers and developers, **Liberty Next** comes last, under *Administration*. Name, order and group are set on the app's menu — see [below](#order);
 - its list opens as tall as the window allows, so that every app is seen at once; a search box narrows it;
 - picking an app switches the sidebar menu and the workspace tabs to that app — it is a switch, not a filter;
 - the choice is remembered in the browser;
@@ -116,7 +116,7 @@ In **Liberty Next → Screens → Menus**, the app picked with nothing selected 
 | **Group** | The heading it sits under — *JD Edwards*, *E-invoicing*. The apps of one group are listed together. |
 | **In the other languages** | The name and the group in each other language. |
 
-The apps delivered by the vendor come with theirs: Nomasx-1 and Nomajde under *JD Edwards*, NomaUBL under *E-invoicing*, Files under *Files*, the sales demo under *Demo*, NomaHub and Nomaflow under *Administration*.
+The apps delivered by the vendor come with theirs: NomaSX1 and NomaJDE under *JD Edwards*, NomaUBL under *E-invoicing*, Files under *Files*, the sales demo under *Demo*, NomaHub and Nomaflow under *Administration*.
 
 A connector's **show_in_switcher** (on by default) and **home** settings decide whether it is offered in the picker and which menu item opens first. See [Make a connector an app](../build/menus/make-connector-an-app.md).
 
@@ -149,7 +149,7 @@ The [Screen Creation Assistant](../build/screen-assistant.md) chains steps 1 to 
 
 ## Ready-made apps \{#ready-made\}
 
-**Nomasx-1**, **Nomajde**, **NomaUBL**, **NomaHub**, **Files** and the sales demo are delivered as ready-made apps with their Nomaflow jobs. They are installed and upgraded as described in [Deploy the licensed apps](../../installation/deploy-prebuilt-apps.md). Their screens, menus and dictionary are visible and editable in Liberty Next like any app; an entry marked **override** keeps local changes through upgrades.
+**NomaSX1**, **NomaJDE**, **NomaUBL**, **NomaHub**, **Files** and the sales demo are delivered as ready-made apps with their Nomaflow jobs. They are installed and upgraded as described in [Deploy the licensed apps](../../installation/deploy-prebuilt-apps.md). Their screens, menus and dictionary are visible and editable in Liberty Next like any app; an entry marked **override** keeps local changes through upgrades.
 
 An app of the delivery may be **optional** — the sales demo is: an installation gets it only when it asks for it. **Liberty Next → Overview** shows each app of the delivery not installed here with its page — what it brings, what it needs, what it holds — and adds or removes an app of the delivery — see [An application's page](../studio.md#app-page) and [Add or remove an application](../studio.md#add-remove). Removed, an app's configuration goes and its data stays; the next upgrades do not bring it back.
 
@@ -160,6 +160,8 @@ An app that works on several environments — JD Edwards production and test, se
 ## Who sees an app \{#access\}
 
 An app appears for a user when it is shown in the switcher and its menu has items that user may open. Roles decide which menu items, screens and queries each user reaches — see [Roles & permissions](../build/secure/roles-and-permissions.md) and [Menus → Permissions and roles](../build/menus/permissions-and-roles.md).
+
+The ready-made apps ship **predefined roles**, added from **Liberty Next → Administer → Access → Roles → Add a predefined role…**. Their menu entries give what the screens and pages under them need, and they follow the delivery: what an upgrade adds to them or withdraws reaches their holders, while local changes are kept. An app removed leaves the roles that name it as delivered: they give nothing on it while it is away and work again when it comes back. See [Predefined roles](../build/secure/roles-and-permissions.md#predefined).
 
 ---
 

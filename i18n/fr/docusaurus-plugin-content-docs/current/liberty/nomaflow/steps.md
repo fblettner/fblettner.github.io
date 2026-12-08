@@ -360,6 +360,8 @@ Le formulaire de l'étape pose cinq questions, dans l'ordre où on se les pose �
 
 Choisir une source vide les champs des autres. Un fichier donné au lancement l'emporte toujours.
 
+Un **Fichier sur le serveur** ou un **Dossier** situé hors de l'espace de travail des tâches fait attendre à la tâche l'[approbation](./jobs/create.md#approval) de l'étape par un superutilisateur ; un fichier donné au lancement n'en demande pas.
+
 ### Comment le lire \{#file-load-reading\}
 
 | Champ | Défaut | Remarques |
@@ -503,6 +505,10 @@ Appelle une fonction du plugin d'une application.
 - sous le champ figurent ce qui est enregistré (`module:fonction`) et la description complète ; un nom absent de la liste reste saisissable, et la ligne du dessous indique *absente des fonctions livrées par les applications : vérifiez le nom*.
 
 La fonction reçoit ses arguments par mot-clé et, quand elle les déclare par leur nom, `connectors` (le registre des connecteurs), `ctx` (l'exécution : `ctx.run_id`, `ctx.job_id`, `ctx.trigger`) et `settings`. Elle peut être `async` ou non. Sa valeur de retour : un `int` donne le nombre de lignes modifiées, un `dict` est conservé comme détail de l'étape, `None` convient ; une exception fait échouer l'étape. Pour écrire dans le journal de l'exécution, utiliser un logger d'un espace de noms enregistré. Le contrat complet se trouve dans [Écrire un callable](../framework/build/plugins/write-a-callable.md).
+
+**Quelles fonctions.** L'étape exécute une fonction des plugins d'une application, ou l'une des fonctions de tâche propres au framework — celles que propose le sélecteur, comme `liberty.kept:j_keep`. Une fonction de la bibliothèque standard de Python (`os:system`, `subprocess`, `shutil`…) ou d'un paquet installé est refusée à l'enregistrement de la tâche, puis à nouveau à l'exécution de l'étape. Une tâche qu'un enregistrement laisse inchangée n'est pas recontrôlée. Les arguments que le serveur remet à la fonction — `connectors`, `ctx`, `settings`… — ne sont jamais fournis par l'étape : un argument d'étape portant l'un de ces noms est refusé.
+
+**Un superutilisateur l'approuve.** Une tâche qui contient une étape python ne s'exécute qu'une fois cette étape approuvée, telle qu'elle est, par un superutilisateur — voir [Créer une tâche](./jobs/create.md#approval).
 
 ### Préparer une réponse conservée \{#kept\}
 

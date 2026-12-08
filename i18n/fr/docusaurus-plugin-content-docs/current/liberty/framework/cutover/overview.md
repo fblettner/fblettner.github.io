@@ -1,7 +1,7 @@
 ---
 title: Plans de bascule
-description: "Plans de bascule de Liberty Next : le démarrage d'une montée de version ou d'un projet, tâche par tâche — un plan créé depuis un modèle fourni par l'application ou vide, des phases avant la bascule, dans sa fenêtre et après, des tâches avec équipe, responsable, type, durée, dépendances et échéance, la fenêtre calculée depuis T0 avec son chemin critique, conservés par application et par environnement."
-keywords: [Liberty Next, plan de bascule, bascule, mise en production, montée de version, projet de mise en œuvre, runbook, T0, chemin critique, répétition, go / no-go, modèle de bascule, plans d'exemple]
+description: "Plans de bascule de Liberty Next : le démarrage d'une montée de version ou d'un projet, tâche par tâche — un plan créé depuis un modèle fourni par l'application ou vide, des phases avant la bascule, dans sa fenêtre et après, des tâches avec équipe, responsable, référent, contributeurs, application, entité, fichier, type, durée, dépendances et échéance, la fenêtre calculée depuis T0 avec son chemin critique, conservés par application et par environnement, un plan exporté puis importé d'une installation à l'autre."
+keywords: [Liberty Next, plan de bascule, bascule, mise en production, montée de version, projet de mise en œuvre, runbook, T0, chemin critique, répétition, go / no-go, modèle de bascule, plans d'exemple, référent, contributeurs, exporter un plan, importer un plan, .cutover.json]
 ---
 
 # Plans de bascule
@@ -14,7 +14,7 @@ Les plans de bascule appartiennent à une application : une entrée de menu de t
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1200 486" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 518" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="cop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="cop-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -22,135 +22,146 @@ Les plans de bascule appartiennent à une application : une entrée de menu de t
     <marker id="cop-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="450" rx="14" fill="url(#cop-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="760" height="482" rx="14" fill="url(#cop-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Plans de bascule</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Le démarrage d'une montée de version ou d'un projet, tâche par tâche : planifié, répété, exécuté.</text>
   <rect x="240" y="84" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="270.5" y="98.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Plans</text>
   <text x="316" y="92" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Montée de version ERP — week-end</text>
   <text x="316" y="106" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">T0 2026-12-12 21:00 · Doit finir avant 2026-12-13 11:00</text>
-  <rect x="853" y="84" width="107" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="906.5" y="98.5" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Supprimer le plan</text>
-  <rect x="760" y="84" width="87" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="803.5" y="98.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Runbook Excel</text>
-  <text x="240" y="120" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">DÉBUT DE LA BASCULE (T0)</text>
-  <rect x="240" y="125" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="139.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2026-12-12   21:00</text>
-  <text x="452" y="120" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">DOIT FINIR AVANT</text>
-  <rect x="452" y="125" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="462" y="139.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2026-12-13   11:00</text>
-  <text x="664" y="120" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">ÉTAT</text>
-  <rect x="664" y="125" width="120" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="674" y="139.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Planifié ▾</text>
-  <rect x="240.0" y="158" width="172.5" height="38" rx="8" fill="rgba(50,215,75,0.08)" stroke="rgba(50,215,75,0.55)" strokeWidth="1.1"/>
-  <text x="252.0" y="174" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Vue d'ensemble</text>
-  <text x="252.0" y="188" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">Où en est le plan</text>
-  <rect x="422.5" y="158" width="172.5" height="38" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
-  <text x="434.5" y="174" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches</text>
-  <text x="434.5" y="188" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">Chaque tâche, modifiée à côté</text>
-  <rect x="605.0" y="158" width="172.5" height="38" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
-  <text x="617.0" y="174" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Planning</text>
-  <text x="617.0" y="188" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">La fenêtre depuis T0</text>
-  <rect x="787.5" y="158" width="172.5" height="38" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
-  <text x="799.5" y="174" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Exécutions</text>
-  <text x="799.5" y="188" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">Répétitions et bascule</text>
-  <rect x="240.0" y="208" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="249.0" y="230" fill="#4ade80" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">10 / 44</text>
-  <text x="249.0" y="243" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">TÂCHES FAITES</text>
-  <rect x="343.7142857142857" y="208" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="352.7142857142857" y="230" fill="#4ade80" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">0</text>
-  <text x="352.7142857142857" y="243" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">À REVOIR OU EN ÉCHEC</text>
-  <rect x="447.42857142857144" y="208" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="456.42857142857144" y="230" fill="#f87171" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">3</text>
-  <text x="456.42857142857144" y="243" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">EN RETARD</text>
-  <rect x="551.1428571428571" y="208" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="560.1428571428571" y="230" fill="#4a9eff" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">10 h 30</text>
-  <text x="560.1428571428571" y="243" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">LA FENÊTRE PREND</text>
-  <rect x="654.8571428571429" y="208" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="663.8571428571429" y="230" fill="#4a9eff" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">14 h 00</text>
-  <text x="663.8571428571429" y="243" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">LA FENÊTRE PERMET</text>
-  <rect x="758.5714285714286" y="208" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="767.5714285714286" y="230" fill="#4ade80" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">3 h 30</text>
-  <text x="767.5714285714286" y="243" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">MARGE</text>
-  <rect x="862.2857142857142" y="208" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="871.2857142857142" y="230" fill="#f87171" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">17</text>
-  <text x="871.2857142857142" y="243" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">SUR LE CHEMIN CRITIQUE</text>
-  <rect x="240" y="266" width="720" height="196" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="284" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PHASES</text>
-  <text x="252" y="306" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PHASE</text>
-  <text x="462" y="306" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">QUAND</text>
-  <text x="652" y="306" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TÂCHES</text>
-  <text x="712" y="306" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FAITES</text>
-  <text x="772" y="306" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">À REVOIR / ÉCHEC</text>
-  <text x="872" y="306" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AVANCEMENT</text>
-  <line x1="248" y1="316" x2="952" y2="316" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="330" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">1 · Préparation</text>
-  <text x="252" y="341" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">avant la bascule</text>
-  <text x="462" y="334" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">2026-11-14 → 2026-12-05</text>
-  <text x="652" y="334" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">19</text>
-  <text x="712" y="334" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">10</text>
-  <rect x="872" y="328" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
-  <rect x="872" y="328" width="42.1" height="6" rx="3" fill="#4ade80"/>
-  <line x1="248" y1="344" x2="952" y2="344" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="358" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">2 · Gel et arrêt</text>
-  <text x="252" y="369" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">dans la fenêtre</text>
-  <text x="462" y="362" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">T+0:00 → T+3:00</text>
-  <text x="652" y="362" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">7</text>
-  <text x="712" y="362" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
-  <rect x="872" y="356" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
-  <line x1="248" y1="372" x2="952" y2="372" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="386" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">3 · Montée de version</text>
-  <text x="252" y="397" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">dans la fenêtre</text>
-  <text x="462" y="390" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">T+2:30 → T+8:30</text>
-  <text x="652" y="390" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">9</text>
-  <text x="712" y="390" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
-  <rect x="872" y="384" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
-  <line x1="248" y1="400" x2="952" y2="400" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="414" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">4 · Validation</text>
-  <text x="252" y="425" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">dans la fenêtre</text>
-  <text x="462" y="418" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">T+8:30 → T+10:30</text>
-  <text x="652" y="418" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">5</text>
-  <text x="712" y="418" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
-  <rect x="872" y="412" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
-  <line x1="248" y1="428" x2="952" y2="428" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="442" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">5 · Ouverture et hypercare</text>
-  <text x="252" y="453" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">après la bascule</text>
-  <text x="462" y="446" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">2026-12-13 → 2026-12-17</text>
-  <text x="652" y="446" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">4</text>
-  <text x="712" y="446" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
-  <rect x="872" y="440" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
+  <rect x="593" y="114" width="81" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="633.5" y="128.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Runbook Excel</text>
+  <rect x="680" y="114" width="111" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="735.5" y="128.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Importer le runbook</text>
+  <rect x="797" y="114" width="56" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="825.0" y="128.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Exporter</text>
+  <rect x="859" y="114" width="101" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="909.5" y="128.5" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Supprimer le plan</text>
+  <text x="240" y="152" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">DÉBUT DE LA BASCULE (T0)</text>
+  <rect x="240" y="157" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="171.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2026-12-12   21:00</text>
+  <text x="452" y="152" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">DOIT FINIR AVANT</text>
+  <rect x="452" y="157" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="462" y="171.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">2026-12-13   11:00</text>
+  <text x="664" y="152" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">ÉTAT</text>
+  <rect x="664" y="157" width="120" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="674" y="171.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Planifié ▾</text>
+  <rect x="240.0" y="190" width="136.0" height="38" rx="8" fill="rgba(50,215,75,0.08)" stroke="rgba(50,215,75,0.55)" strokeWidth="1.1"/>
+  <text x="250.0" y="206" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Vue d'ensemble</text>
+  <text x="250.0" y="220" fill="#94a3b8" fontSize="7.4" fontFamily="system-ui, sans-serif">Où en est le plan</text>
+  <rect x="386.0" y="190" width="136.0" height="38" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="396.0" y="206" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches</text>
+  <text x="396.0" y="220" fill="#94a3b8" fontSize="7.4" fontFamily="system-ui, sans-serif">Chaque tâche, modifiée à côté</text>
+  <rect x="532.0" y="190" width="136.0" height="38" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="542.0" y="206" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Planning</text>
+  <text x="542.0" y="220" fill="#94a3b8" fontSize="7.4" fontFamily="system-ui, sans-serif">La fenêtre depuis T0</text>
+  <rect x="678.0" y="190" width="136.0" height="38" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="688.0" y="206" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Exécutions</text>
+  <text x="688.0" y="220" fill="#94a3b8" fontSize="7.4" fontFamily="system-ui, sans-serif">Répétitions et bascule</text>
+  <rect x="824.0" y="190" width="136.0" height="38" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="834.0" y="206" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Ressources</text>
+  <text x="834.0" y="220" fill="#94a3b8" fontSize="7.4" fontFamily="system-ui, sans-serif">Les personnes du projet</text>
+  <rect x="240.0" y="240" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="249.0" y="262" fill="#4ade80" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">10 / 44</text>
+  <text x="249.0" y="275" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">TÂCHES FAITES</text>
+  <rect x="343.7142857142857" y="240" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="352.7142857142857" y="262" fill="#4ade80" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">0</text>
+  <text x="352.7142857142857" y="275" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">À REVOIR OU EN ÉCHEC</text>
+  <rect x="447.42857142857144" y="240" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="456.42857142857144" y="262" fill="#f87171" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">3</text>
+  <text x="456.42857142857144" y="275" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">EN RETARD</text>
+  <rect x="551.1428571428571" y="240" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="560.1428571428571" y="262" fill="#4a9eff" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">10 h 30</text>
+  <text x="560.1428571428571" y="275" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">LA FENÊTRE PREND</text>
+  <rect x="654.8571428571429" y="240" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="663.8571428571429" y="262" fill="#4a9eff" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">14 h 00</text>
+  <text x="663.8571428571429" y="275" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">LA FENÊTRE PERMET</text>
+  <rect x="758.5714285714286" y="240" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="767.5714285714286" y="262" fill="#4ade80" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">3 h 30</text>
+  <text x="767.5714285714286" y="275" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">MARGE</text>
+  <rect x="862.2857142857142" y="240" width="97.71428571428571" height="44" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="871.2857142857142" y="262" fill="#f87171" fontSize="14" fontWeight="700" fontFamily="system-ui, sans-serif">17</text>
+  <text x="871.2857142857142" y="275" fill="#94a3b8" fontSize="6.6" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">SUR LE CHEMIN CRITIQUE</text>
+  <rect x="240" y="298" width="720" height="196" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="316" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PHASES</text>
+  <text x="252" y="338" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PHASE</text>
+  <text x="462" y="338" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">QUAND</text>
+  <text x="652" y="338" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TÂCHES</text>
+  <text x="712" y="338" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FAITES</text>
+  <text x="772" y="338" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">À REVOIR / ÉCHEC</text>
+  <text x="872" y="338" fill="#cbd5e1" fontSize="7.8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AVANCEMENT</text>
+  <line x1="248" y1="348" x2="952" y2="348" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="362" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">1 · Préparation</text>
+  <text x="252" y="373" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">avant la bascule</text>
+  <text x="462" y="366" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">2026-11-14 → 2026-12-05</text>
+  <text x="652" y="366" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">19</text>
+  <text x="712" y="366" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">10</text>
+  <rect x="872" y="360" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
+  <rect x="872" y="360" width="42.1" height="6" rx="3" fill="#4ade80"/>
+  <line x1="248" y1="376" x2="952" y2="376" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="390" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">2 · Gel et arrêt</text>
+  <text x="252" y="401" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">dans la fenêtre</text>
+  <text x="462" y="394" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">T+0:00 → T+3:00</text>
+  <text x="652" y="394" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">7</text>
+  <text x="712" y="394" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="872" y="388" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
+  <line x1="248" y1="404" x2="952" y2="404" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="418" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">3 · Montée de version</text>
+  <text x="252" y="429" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">dans la fenêtre</text>
+  <text x="462" y="422" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">T+2:30 → T+8:30</text>
+  <text x="652" y="422" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">9</text>
+  <text x="712" y="422" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="872" y="416" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
+  <line x1="248" y1="432" x2="952" y2="432" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="446" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">4 · Validation</text>
+  <text x="252" y="457" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">dans la fenêtre</text>
+  <text x="462" y="450" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">T+8:30 → T+10:30</text>
+  <text x="652" y="450" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">5</text>
+  <text x="712" y="450" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="872" y="444" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
+  <line x1="248" y1="460" x2="952" y2="460" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="474" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">5 · Ouverture et hypercare</text>
+  <text x="252" y="485" fill="#64748b" fontSize="7.8" fontFamily="system-ui, sans-serif">après la bascule</text>
+  <text x="462" y="478" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">2026-12-13 → 2026-12-17</text>
+  <text x="652" y="478" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">4</text>
+  <text x="712" y="478" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">0</text>
+  <rect x="872" y="472" width="80" height="6" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="0.8"/>
   <rect x="20" y="50" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="65" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Retour aux plans</text>
   <text x="30" y="78" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la liste de cet environnement</text>
-  <line x1="200" y1="67.0" x2="240" y2="95" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
-  <rect x="20" y="164" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="179" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Quatre vues</text>
-  <text x="30" y="192" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ensemble · tâches · planning · exécutions</text>
-  <line x1="200" y1="181.0" x2="240" y2="177" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
-  <rect x="20" y="270" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="285" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Phases</text>
-  <text x="30" y="298" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">avant · dans la fenêtre · après</text>
-  <line x1="200" y1="287.0" x2="252" y2="326" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
-  <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">T0 et la fin</text>
-  <text x="30" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">déplacer T0 décale les échéances</text>
-  <line x1="200" y1="127.0" x2="240" y2="136" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <line x1="200" y1="67" x2="240" y2="95" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Cinq vues</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">de l'ensemble aux ressources</text>
+  <line x1="200" y1="213" x2="240" y2="209" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <rect x="20" y="302" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="317" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Phases</text>
+  <text x="30" y="330" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">avant · dans la fenêtre · après</text>
+  <line x1="200" y1="319" x2="252" y2="358" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <rect x="20" y="142" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="157" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">T0 et la fin</text>
+  <text x="30" y="170" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">déplacer T0 décale les échéances</text>
+  <line x1="200" y1="159" x2="240" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
   <rect x="1000" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Runbook Excel</text>
-  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">chaque tâche sur une ligne</text>
-  <line x1="1000" y1="77.0" x2="803.5" y2="84" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
-  <rect x="1000" y="190" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="205" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Marge ou dépassement</text>
-  <text x="1010" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">fenêtre face à la fin</text>
-  <line x1="1000" y1="207.0" x2="807.4285714285714" y2="228" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
-  <rect x="1000" y="260" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="275" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Chemin critique</text>
-  <text x="1010" y="288" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la chaîne qui fixe la fin</text>
-  <line x1="1000" y1="277.0" x2="950" y2="246" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
-  <rect x="1000" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Avancement</text>
-  <text x="1010" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">tâches faites et sautées</text>
-  <line x1="1000" y1="377.0" x2="952" y2="332" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à télécharger, à réimporter rempli</text>
+  <line x1="1000" y1="77" x2="633.5" y2="114" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <rect x="1000" y="222" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="237" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Marge ou dépassement</text>
+  <text x="1010" y="250" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">fenêtre face à la fin</text>
+  <line x1="1000" y1="239" x2="807.4285714285714" y2="260" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <rect x="1000" y="292" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="307" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Chemin critique</text>
+  <text x="1010" y="320" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la chaîne qui fixe la fin</text>
+  <line x1="1000" y1="309" x2="950" y2="278" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <rect x="1000" y="392" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="407" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Avancement</text>
+  <text x="1010" y="420" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">tâches faites et sautées</text>
+  <line x1="1000" y1="409" x2="952" y2="364" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
+  <rect x="1000" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exporter · Importer un plan</text>
+  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vers une autre installation</text>
+  <line x1="1000" y1="167" x2="825.0" y2="136" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cop-arrow)"/>
 </svg>
 
 ---
@@ -168,7 +179,7 @@ La page s'ouvre sur la liste des plans de l'**environnement choisi** — la base
 | **Tâches** / **Faites** | Le nombre de tâches du plan et celles faites ou sautées ; un nombre orange à côté de **Faites** donne les tâches à revoir ou en échec. |
 | **État** | Brouillon, Planifié, En cours, Terminé ou Annulé. |
 
-**Relire** recharge la liste ; **Nouveau plan** ouvre la fenêtre de création. Les dates et heures sont affichées et saisies dans le fuseau horaire du navigateur.
+**Relire** recharge la liste ; **Importer un plan** crée un plan à partir du fichier d'un plan — voir [Déplacer un plan vers une autre installation](#transfer) ; **Nouveau plan** ouvre la fenêtre de création. Les dates et heures sont affichées et saisies dans le fuseau horaire du navigateur.
 
 ---
 
@@ -185,6 +196,23 @@ La page s'ouvre sur la liste des plans de l'**environnement choisi** — la base
 **Créer depuis le modèle** crée le plan à partir de la carte sélectionnée ; **Partir de zéro** crée un plan de trois phases — *Préparation* (avant la bascule), *Bascule* (la fenêtre) et *Hypercare* (après) — sans aucune tâche. Le nouveau plan s'ouvre aussitôt. Une application sans modèle ne propose que **Partir de zéro**.
 
 Un plan créé depuis un modèle en reprend toutes les phases, sections et tâches, en anglais et en français. Avant et après la fenêtre, l'échéance de chaque tâche est calculée depuis T0 selon sa section (28 jours avant, par exemple) ; dans la fenêtre, chaque tâche attend la précédente.
+
+---
+
+## Déplacer un plan vers une autre installation \{#transfer\}
+
+Un plan préparé sur une installation de Liberty — une plateforme de test, celle de l'intégrateur — passe sur une autre sous forme de fichier.
+
+**Exporter**, dans l'en-tête du plan, télécharge `<nom du plan>.cutover.json` : sa fenêtre, ses notes, ses phases et ses tâches dans l'ordre du plan, chacune avec son équipe, son responsable, son référent, ses contributeurs, son application, son entité, son fichier, son type, sa durée, ce qu'elle attend, son statut, ses commentaires et son échéance, ainsi que les [ressources](./views.md#resources) du plan. Les exécutions n'y figurent pas, ni les heures de début et de fin des tâches.
+
+**Importer un plan**, sur la liste des plans, lit un tel fichier : la fenêtre indique ce qu'il contient — ses phases, ses tâches, ses responsables, et combien de tâches sont commencées ou faites — et en fait un **nouveau plan** de l'application, dans l'environnement choisi.
+
+| Champ | Contenu |
+|---|---|
+| **Nom** | Le nom du plan dans le fichier, modifiable. |
+| **Chaque tâche repasse à faire** | Coché par défaut : un plan déplacé sur une autre plateforme repart de zéro — ses tâches repassent *À faire*, leurs commentaires sont gardés. Décocher pour conserver les statuts du fichier. |
+
+Le fichier est contrôlé en entier avant toute écriture, et chaque problème est signalé avec sa tâche : phase, type ou statut inconnu, attente d'un code absent du fichier, code utilisé deux fois, minutes négatives, texte trop long, date invalide. Un fichier d'une autre application est refusé (*importez-le dans sa propre application*), de même qu'un fichier écrit par une version plus récente de Liberty. Une ressource garde son utilisateur Liberty quand cette installation le connaît.
 
 ---
 
@@ -213,10 +241,15 @@ Dans une phase, les tâches sont regroupées en **sections**. Chaque tâche port
 | **Tâche** | Ce qui est à faire, en anglais et en français — la page affiche la langue de la session, et l'autre langue quand un texte manque. |
 | **Phase**, **Section** | L'emplacement de la tâche. |
 | **Équipe** | L'équipe qui s'en charge (CNC, DBA, métier…), choisie parmi les équipes du plan ou saisie. |
-| **Responsable** | La personne en charge : un utilisateur de Liberty choisi dans la liste, ou un nom saisi librement. Un utilisateur de Liberty est prévenu, pendant une exécution, quand sa tâche peut commencer. |
+| **Responsable** | La personne en charge, choisie parmi les [ressources](./views.md#resources) du plan — ou, tant que le plan n'en a aucune, parmi les utilisateurs de Liberty — ou un nom saisi librement. Prévenue, pendant une exécution, quand la tâche peut commencer — voir [Qui est prévenu](./runs.md#notify). |
+| **Référent** | Qui valide la tâche, choisi ou saisi comme le responsable. |
+| **Contributeurs** | Qui y travaille avec le responsable, séparés par des virgules (`jdupont, Jeanne Martin`). Ils sont prévenus quand la tâche peut commencer, comme le responsable. |
+| **Application** | Le système concerné par la tâche : JDE, Excel, un outil tiers… Les listes se filtrent sur ce champ. |
+| **Entité** | La société ou l'entité concernée : `ALL`, une société… Les listes se filtrent sur ce champ. |
+| **Fichier** | Le fichier de paramétrage ou le script utilisé : un nom, un chemin ou un lien. Un lien s'affiche sous son nom et s'ouvre dans un nouvel onglet. |
 | **Type** | **Manuelle**, **Contrôle**, **Job** ou **Go / no-go**. |
 | **Minutes** | La durée. Une tâche de la fenêtre à 0 minute est un **jalon**. |
-| **Après (codes)** | Tâches de la fenêtre seulement : les codes des tâches attendues, séparés par des virgules, des espaces ou des points-virgules (`2.1.03, 2.1.04`). Chaque code doit exister dans le plan. |
+| **Après (codes)** | Les codes des tâches attendues, séparés par des virgules, des espaces ou des points-virgules (`2.1.03, 2.1.04`). Chaque code doit exister dans le plan. Dans la fenêtre, ils fixent le planning. |
 | **Échéance** | Tâches avant ou après la fenêtre : la date à laquelle elle doit être faite. |
 | **Statut** | À faire, En cours, Faite, À revoir, En échec ou Sautée. *En cours* enregistre l'heure de début ; *Faite*, *En échec* ou *Sautée*, l'heure de fin. |
 | **Commentaires, preuves** | Texte libre : ce qui a été vérifié, où se trouve la preuve. |
@@ -275,7 +308,7 @@ tasks = [
 ]
 ```
 
-Une tâche s'écrit `[équipe, minutes, type, anglais, français]` ; une sixième valeur `"with"` l'exécute en même temps que la tâche précédente. Une section peut aussi croiser une liste d'objets et une liste d'étapes — une section par objet, une tâche par étape —, ce qui convient à une reprise de données. Les fichiers sont lus à l'ouverture de la fenêtre de création : un modèle modifié est proposé sans redémarrage, pour les nouveaux plans uniquement.
+Une tâche s'écrit `[équipe, minutes, type, anglais, français]` ; une sixième valeur `"with"` l'exécute en même temps que la tâche précédente. L'application, le référent, les contributeurs, l'entité et le fichier d'une tâche se règlent sur sa section — pour toutes ses tâches — ou par une table en ligne en fin de tâche, qui l'emporte : `["DBA", 60, "manual", "Backup", "Sauvegarde", {application = "JDE", entity = "ALL"}]`. Une section peut aussi croiser une liste d'objets et une liste d'étapes — une section par objet, une tâche par étape —, ce qui convient à une reprise de données. Les fichiers sont lus à l'ouverture de la fenêtre de création : un modèle modifié est proposé sans redémarrage, pour les nouveaux plans uniquement.
 
 ---
 
@@ -295,8 +328,8 @@ L'étape reçoit l'application dans `app`. Les plans sont créés pour l'environ
 
 | Permission | Donne |
 |---|---|
-| `cutover:<app>` | L'ouverture des plans de l'application, de leurs vues, de leurs exécutions et du runbook Excel — en lecture seule. |
-| `cutover:<app>:change` | La création, la modification et la suppression des plans et des tâches, le lancement et le suivi des exécutions. Comprend la lecture. |
+| `cutover:<app>` | L'ouverture des plans de l'application, de leurs vues, de leurs exécutions et de leurs ressources ; le téléchargement du runbook Excel et l'export d'un plan — en lecture seule. |
+| `cutover:<app>:change` | La création, la modification et la suppression des plans, des tâches et des ressources, l'import d'un plan ou d'un runbook rempli, le lancement et le suivi des exécutions. Comprend la lecture. |
 
 Les deux viennent de l'entrée de menu qui ouvre `/cutover/<app>` : dans un rôle, l'entrée (ou son dossier) en **Lecture** donne `cutover:<app>`, en **Lecture et modification** donne `cutover:<app>:change` — voir [L'onglet Accès](../build/secure/roles-and-permissions.md#access). L'application doit être couverte par la licence.
 
@@ -305,7 +338,8 @@ Les deux viennent de l'entrée de menu qui ouvre `/cutover/<app>` : dans un rôl
 ## Conseils & bonnes pratiques \{#tips\}
 
 - Renseigner **Doit finir avant** dès que la fenêtre est arrêtée : la marge et la zone de dépassement grisée du planning n'apparaissent qu'avec elle.
-- Désigner un utilisateur de Liberty comme **responsable** des tâches de la fenêtre : il est prévenu quand sa tâche peut commencer, dans sa boîte de réception et par mail.
+- Désigner un utilisateur de Liberty comme **responsable** des tâches de la fenêtre : il est prévenu quand sa tâche peut commencer, dans sa boîte de réception et par mail. Les personnes du projet sans compte s'ajoutent en [ressources](./views.md#resources) avec leur e-mail.
+- Renseigner **Application** et **Entité** sur un plan volumineux : chaque équipe filtre alors les tâches et le suivi en direct sur son propre système ou sa propre société.
 - Répéter au moins une fois sur un environnement inférieur, puis utiliser **Prendre ses durées comme plan** pour que le plan de la bascule repose sur des durées mesurées.
 - Consigner la preuve de chaque contrôle dans **Commentaires, preuves** : le runbook Excel la reprend.
 

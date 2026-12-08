@@ -1811,7 +1811,7 @@ Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau 
 
 ## Accès
 
-L'application apparaît dans le sélecteur dès que la licence Liberty couvre NomaUBL et que l'utilisateur possède l'un de ses rôles. Sa page, dans **Liberty → Vue d'ensemble**, indique ce qu'elle apporte et ce qu'elle demande, et permet de l'installer — voir [Vue d'ensemble](../../liberty/framework/studio.md#overview). Sa mise en place — le serveur, le compte avec lequel Liberty se connecte, les environnements, les comptes NomaUBL des utilisateurs — est décrite dans [Connecter Liberty à NomaUBL](./setup.md).
+L'application apparaît dans le sélecteur dès que la licence Liberty couvre NomaUBL et que l'utilisateur possède l'un de ses rôles. Sa carte, **NomaUBL**, dans **Liberty → Vue d'ensemble**, ouvre sa page, qui indique ce qu'elle apporte et ce qu'elle demande, et permet de l'installer — voir [Vue d'ensemble](../../liberty/framework/studio.md#overview). Sa mise en place — le serveur, le compte avec lequel Liberty se connecte, les environnements, les comptes NomaUBL des utilisateurs — est décrite dans [Connecter Liberty à NomaUBL](./setup.md).
 
 ---
 
@@ -1819,4 +1819,4 @@ L'application apparaît dans le sélecteur dès que la licence Liberty couvre No
 
 - **Garder les écrans de NomaUBL pour ce qu'ils sont seuls à faire.** Liberty passe par l'API de NomaUBL : une fonction sans écran Liberty reste disponible dans NomaUBL.
 - **Mettre NomaUBL à jour en premier.** Une fonction qui demande une version plus récente l'indique ; aligner tous les environnements sur la version attendue par l'application fait disparaître ces messages.
-- **Mettre en place l'utilisateur représenté, puis donner leurs comptes aux utilisateurs.** Sans secret partagé, chaque appel est fait au nom du compte de Liberty ; avec lui, un utilisateur sans compte NomaUBL est refusé — lancer *Utilisateurs Liberty vers NomaUBL* — voir [Chaque appel au nom de l'utilisateur connecté](./setup.md#acting-user).
+- **Mettre en place l'utilisateur représenté, puis donner leurs comptes aux utilisateurs.** Sans secret partagé, chaque appel est fait au nom du compte de Liberty ; avec lui, un utilisateur sans compte NomaUBL est refusé — lancer *Utilisateurs Liberty vers NomaUBL* ; les administrateurs et les super-utilisateurs agissent au nom du compte de Liberty et n'en ont pas besoin — voir [Chaque appel au nom de l'utilisateur connecté](./setup.md#acting-user).

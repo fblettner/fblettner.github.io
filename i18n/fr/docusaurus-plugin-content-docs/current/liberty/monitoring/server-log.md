@@ -6,7 +6,7 @@ keywords: [Liberty Next, surveillance, journal du serveur, fichier de journal, r
 
 # Journal du serveur
 
-**Surveillance → Journal du serveur** permet de chercher dans ce que le serveur a écrit : le framework, les applications et les bibliothèques qu'elles utilisent, quel que soit le mode de démarrage du serveur. Le journal est conservé sur disque, dans des fichiers à rotation par taille — 10 Mo par fichier, les cinq fichiers précédents conservés —, et survit donc à un redémarrage. Seuls les superutilisateurs voient la page Surveillance.
+**Surveillance → Journal du serveur** permet de chercher dans ce que le serveur a écrit : le framework, les applications et les bibliothèques qu'elles utilisent, quel que soit le mode de démarrage du serveur. Le journal est conservé sur disque, dans des fichiers à rotation par taille — 10 Mo par fichier, les cinq fichiers précédents conservés —, et survit donc à un redémarrage. Les superutilisateurs et les développeurs voient la page Surveillance ; l'export ou le téléchargement du journal et le changement d'un niveau de journalisation restent réservés au superutilisateur.
 
 ---
 

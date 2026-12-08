@@ -858,7 +858,7 @@ Le **Jeu de règles** choisi affiche *Obligatoires m / n renseignés* et filtre 
 
 ### Exemple et « Traité comme » \{#xsl-sample\}
 
-**Charger un exemple** propose quatre sources : **Un fichier XML de cet ordinateur**, **Un fichier du serveur de NomaUBL**, **Un PDF, lu avec les règles de son document** (un PDF texte, ou un PDF JD Edwards lu par le convertisseur de NomaUBL avec le manifeste du dossier surveillé par le document et sa clé de facture) et **La réponse d'un connecteur** (l'appel source d'un document, avec ses paramètres — rien n'est traité ni enregistré).
+**Charger un exemple** propose quatre sources : **Un fichier XML de cet ordinateur**, **Un fichier du serveur de NomaUBL** (dans les dossiers propres à NomaUBL — voir [Les fichiers des serveurs de NomaUBL](#server-files)), **Un PDF, lu avec les règles de son document** (un PDF texte, ou un PDF JD Edwards lu par le convertisseur de NomaUBL avec le manifeste du dossier surveillé par le document et sa clé de facture) et **La réponse d'un connecteur** (l'appel source d'un document, avec ses paramètres — rien n'est traité ni enregistré).
 
 Un même mapping peut servir plusieurs documents, chacun avec sa pré-transformation ou sans. **Traité comme** désigne le document dont le contrôle reproduit le traitement : sa pré-transformation est appliquée à l'exemple avant le mapping, et ses propres règles valident l'UBL ; *— le mapping seul —* contrôle sans. Avec une pré-transformation, les chemins choisis et les valeurs affichées proviennent de l'exemple après celle-ci (*XML lu*).
 
@@ -1787,6 +1787,16 @@ Le dossier **Traitement** lance les traitements de NomaUBL à la main, chaque t�
 *Le serveur JD Edwards*, *BI Publisher* et le PDF JD Edwards lisent les sorties et les tables de JD Edwards. Une tâche BI Publisher traitée par un modèle XML est marquée comme prise dans JD Edwards, selon les paramètres de NomaUBL ; les pages Extraction ne modifient rien dans JD Edwards.
 :::
 
+### Les fichiers des serveurs de NomaUBL \{#server-files\}
+
+Ce que Liberty lit ou écrit sur les serveurs de NomaUBL reste dans les **dossiers propres à NomaUBL**, pour tout utilisateur — un super-utilisateur compris : la règle protège les serveurs.
+
+- Le navigateur du serveur — sur les pages **Traitement** et **Extraction** et dans **PDF vers XML** — et un exemple lu sur le serveur dans l'[éditeur XSL](#xsl-sample) ne voient que les dossiers de l'environnement NomaUBL : son propre dossier et chaque dossier que nomment ses paramètres, les variables résolues comme NomaUBL les résout (`%APP_HOME%`, `%ENV%`, `%PROCESS_HOME%`). Jamais le dossier au-dessus de l'environnement, ni ceux des autres environnements.
+- Ce qu'écrit un téléchargement ou une extraction va dans l'un des **dossiers d'entrée** de NomaUBL — le dossier global, ou celui d'un document. Sans dossier d'entrée dans les paramètres de NomaUBL, la page le signale.
+- Les pages **Serveur JDE**, en SFTP, ne lisent que le dossier que nomme la connexion SFTP des paramètres de NomaUBL ; un chemin relatif est lu à l'intérieur de celui-ci.
+
+Un chemin hors de ces dossiers — ou qui contient `..` — est refusé, avec le motif.
+
 ---
 
 ## Accès
@@ -1794,7 +1804,7 @@ Le dossier **Traitement** lance les traitements de NomaUBL à la main, chaque t�
 - Le rôle *Développeur de la facturation électronique* donne les cinq éditeurs du Paramétrage qui font d'un document une facture — éditeur de documents, éditeur XSL, valeurs UBL par défaut, PDF vers XML, modèles PDF — et les pages de traitement ; ni Actions, ni Versions des fichiers, ni Promotion, ni Sécurité, ni Paramètres.
 - Le rôle *Administrateur de la facturation électronique* donne tout, y compris Actions, Versions des fichiers, Promotion, Sécurité et Paramètres.
 
-Chaque appel est fait au nom de l'utilisateur connecté : NomaUBL applique aussi ses propres droits. Chaque enregistrement et chaque exécution sont inscrits au journal de Liberty avec leur auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé.
+Chaque appel est fait au nom de l'utilisateur connecté : NomaUBL applique aussi ses propres droits — les appels d'un administrateur passent par le compte de Liberty (voir [Les appels faits au nom du compte de Liberty](./setup.md#as-liberty)). Chaque enregistrement et chaque exécution sont inscrits au journal de Liberty avec leur auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé.
 
 ---
 

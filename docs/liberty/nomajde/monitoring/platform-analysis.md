@@ -138,7 +138,7 @@ Each tab says, beside its description, how many of its points are to review.
 | **Overview** | Six figures — **instances running**, **server processes**, **zombie processes**, **sessions**, **business function calls**, **of them in error** —, **What the figures say** and the list of **Instances** (instance, type, state, version). |
 | **Servers** | The **Web and AIS** nodes — up for, users online, Java heap used against its maximum, with a bar — and the enterprise server **Processes**: waiting requests, open transactions, database connections, threads, memory, users; the busiest first. |
 | **Business functions** | Calls, average and longest time, timeouts, system and application errors; the ones in error or the slowest first. |
-| **INI settings** | An instance's INI, read or compared with another's. |
+| **INI settings** | An instance's INI, read or compared with another's — for the Administrator only (see [Access](#access)). |
 
 ---
 
@@ -164,7 +164,7 @@ Pick **An instance**, optionally another under **Compared with**, then **Read it
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry and the permissions `plugin:nomajde.platform:*`. It reads Server Manager through the `jde_server_manager` connector for the user: the permissions of the [Server Manager services](./server-manager.md#catalogue) do not apply here.
+The page shows to the roles that hold its menu entry, which gives the functions it reads with. The **INI settings** tab is the **Administrator**'s: reading an instance's INI needs the entry in **Read and change**, and the tab is not shown to anyone else — the **Platform operator** included. It reads Server Manager through the `jde_server_manager` connector for the user: the permissions of the [Server Manager services](./server-manager.md#catalogue) do not apply here.
 
 ---
 

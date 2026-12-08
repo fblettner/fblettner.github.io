@@ -192,6 +192,8 @@ La restauration est sûre et réversible — l'état courant est capturé *d'abo
 - Une **restauration de fichier** réécrit la version choisie et recharge les connecteurs pour la rendre active aussitôt.
 - Une **restauration de bundle** ré-applique ensemble l'écran et ses dépendances capturées. Les entités que vous avez marquées `override = true` sur cette installation sont **préservées** : une personnalisation locale survit donc au retour en arrière.
 
+Un développeur (`liberty:develop`) utilise aussi l'Historique, sans les fichiers qui contiennent les secrets de l'installation : l'historique des réglages de l'application, du fichier des pools, des comptes, des rôles et du thème n'est pour lui ni listé, ni lu, ni restauré, et une version de `connectors.toml` n'est restaurée que si elle laisse les pools inchangés.
+
 ### Élaguer
 
 La suppression retire un seul snapshot (ou vide tout l'historique d'un fichier / d'un écran). La configuration active n'est jamais touchée par une suppression — seul l'historique l'est.

@@ -684,7 +684,7 @@ The [Data Explorer](../data-explorer.md) model **Upgrade analysis** gives the to
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry, with the permissions `page:nomajde:upgrade` and `plugin:nomajde.upgrade_view:*`. Saving the planning needs `sql:nomajde:jde_upg_object_put`; the two job buttons need the `job:` permission of their job, and the weekly report the right to run Nomajde's reports, which the **Developer** and **Administrator** roles hold. The connection used to read JD Edwards needs read access to the Object Librarian tables of the central objects.
+The page shows to the roles that hold its menu entry, which gives the functions it reads with. Saving the planning needs `sql:nomajde:jde_upg_object_put`; the two job buttons need the `job:` permission of their job, and the weekly report the right to run Nomajde's reports, which the **Developer** and **Administrator** roles hold. The connection used to read JD Edwards needs read access to the Object Librarian tables of the central objects.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Répétitions et bascule
-description: "Exécutions d'un plan de bascule de Liberty Next : une répétition sur un environnement inférieur, puis la bascule — les tâches de la fenêtre copiées et suivies en direct (horloge depuis T0, avance ou retard, fin prévue, Commencer / Fait / Échec / À revoir / Sauter, notes et journal), responsables prévenus quand leur tâche peut commencer, exécutions comparées au plan phase par phase, leçons, durées réelles reprises dans le plan."
+description: "Exécutions d'un plan de bascule de Liberty Next : une répétition sur un environnement inférieur, puis la bascule — les tâches de la fenêtre copiées et suivies en direct (horloge depuis T0, avance ou retard, fin prévue, Commencer / Fait / Échec / À revoir / Sauter, notes et journal, filtrées par application ou par entité), responsables et contributeurs prévenus quand leur tâche peut commencer, exécutions comparées au plan phase par phase, leçons, durées réelles reprises dans le plan."
 keywords: [Liberty Next, plan de bascule, répétition, répétition générale, bascule, exécution, suivi en direct, go / no-go, retour arrière, retour d'expérience, notifications]
 ---
 
@@ -210,9 +210,11 @@ L'en-tête cite le plan et l'exécution, son type, son environnement et son T0. 
 
 Une tâche **peut commencer** quand ce qu'elle attend est fait ou sauté ; une tâche qui n'attend rien peut commencer quand les phases de la fenêtre qui précèdent la sienne sont terminées.
 
+Sur un plan dont les tâches portent une application ou une entité, **Toutes les applications** et **Toutes les entités** restreignent les listes du suivi à un système ou à une société, avec le nombre de tâches de l'exécution affichées ; les chiffres restent ceux de l'exécution entière.
+
 ### Maintenant \{#now\}
 
-*Ce qui est en cours, ce qui attend, ce qui peut commencer.* Les tâches en échec, à revoir, en cours et celles qui peuvent commencer — dans cet ordre —, chacune avec son équipe, son responsable, sa durée et son heure de début, et les boutons de l'étape suivante :
+*Ce qui est en cours, ce qui attend, ce qui peut commencer.* Les tâches en échec, à revoir, en cours et celles qui peuvent commencer — dans cet ordre —, chacune avec son application, son entité et son fichier, son équipe, son responsable, sa durée et son heure de début, et les boutons de l'étape suivante :
 
 | La tâche est | Boutons |
 |---|---|
@@ -232,9 +234,17 @@ Toutes les tâches de l'exécution avec leur phase et leur section, l'équipe et
 
 ---
 
-## Responsables prévenus \{#notify\}
+## Qui est prévenu \{#notify\}
 
-Quand un statut libère des tâches — ce qu'elles attendaient vient d'être terminé ou sauté —, le **responsable** de chaque tâche libérée est prévenu qu'elle peut commencer, s'il est utilisateur de Liberty : dans la boîte de réception de la cloche, et par mail quand un compte de messagerie est configuré (voir [Ce que voient les utilisateurs](../../nomaflow/notifications.md#inbox)). Le message ouvre le suivi en direct de l'exécution. Le journal enregistre `prévenu — <utilisateur> (<code>)`. Une notification en échec n'interrompt jamais l'exécution.
+Quand un statut libère des tâches — ce qu'elles attendaient vient d'être terminé ou sauté —, le **responsable** et les **contributeurs** de chaque tâche libérée sont prévenus qu'elle peut commencer, chacun une seule fois, selon les [ressources](./views.md#resources) du plan :
+
+| La personne est | Prévenue |
+|---|---|
+| Un utilisateur de Liberty — une ressource liée à un utilisateur, ou un nom qui est un identifiant | Dans la boîte de réception de la cloche, et par mail quand un compte de messagerie est configuré (voir [Ce que voient les utilisateurs](../../nomaflow/notifications.md#inbox)). |
+| Une ressource avec un e-mail, sans utilisateur Liberty | Par mail, à cette adresse. |
+| Ni l'un ni l'autre | Pas prévenue. |
+
+Le message ouvre le suivi en direct de l'exécution. Le journal enregistre `prévenu — <personne> (<code>)`. Une notification en échec n'interrompt jamais l'exécution.
 
 ---
 

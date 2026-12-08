@@ -1,12 +1,12 @@
 ---
 title: Developer reference
-description: "The Developer reference of Liberty Next (Liberty Next → Document): the data model of the framework and of every connector, every setting with the page that edits it and the code that reads it, every API route with the access it requires and its response, every command line with its arguments, and the impact of a change on the configuration — searchable, for superusers."
+description: "The Developer reference of Liberty Next (Liberty Next → Document): the data model of the framework and of every connector, every setting with the page that edits it and the code that reads it, every API route with the access it requires and its response, every command line with its arguments, and the impact of a change on the configuration — searchable, for developers and superusers."
 keywords: [Liberty Next, developer reference, data model, configuration reference, settings, API routes, permissions, command line, CLI, impact analysis, dependencies, unused entities, superuser, documentation]
 ---
 
 # Developer reference
 
-**Liberty Next → Document → Developer reference** describes the running installation from the inside: its tables, its settings, its API routes, its command lines and the links between the pieces of its configuration, read from the code and the configuration in force. It is for the people who support the install — superusers only — and changes nothing.
+**Liberty Next → Document → Developer reference** describes the running installation from the inside: its tables, its settings, its API routes, its command lines and the links between the pieces of its configuration, read from the code and the configuration in force. It is for the people who build and support the install — a developer (`liberty:develop`) or a superuser — and changes nothing.
 
 The page has five tabs, in its header — **Data model**, **Configuration**, **API**, **Command line**, **Impact**; it opens on **Configuration** and then on the last tab used.
 
@@ -190,7 +190,7 @@ The header counts the settings edited in a screen, those set in the file or the 
 
 ## API \{#api\}
 
-Every route of the server, by module: **Method**, **Path**, **Summary**, **Module** and **Access** — *public*, *any signed-in user*, *superuser*, a *permission* or a *role*, read from the code. A click on a route opens its parameters, its request and its response, and the place of its handler. For the main read routes — connectors, menus, screens, external addresses, the Data Explorer, Nomaflow jobs and runs — the **Response** section gives the shape of the JSON returned, with an example. The buttons in the header open the interactive API documentation of the server.
+Every route of the server, by module: **Method**, **Path**, **Summary**, **Module** and **Access** — *public*, *any signed-in user*, *superuser*, a *permission* — `liberty:develop` on the routes a developer uses — or a *role*, read from the code. A click on a route opens its parameters, its request and its response, and the place of its handler. For the main read routes — connectors, menus, screens, external addresses, the Data Explorer, Nomaflow jobs and runs — the **Response** section gives the shape of the JSON returned, with an example. The buttons in the header open the interactive API documentation of the server.
 
 The search runs across every module and shows, per group, the number of matches.
 

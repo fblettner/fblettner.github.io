@@ -69,7 +69,7 @@ callable = "myapp.cleanup:purge_old_sessions"
 op_kwargs = { apps_id = 10, max_age_days = 30 }
 ```
 
-La fonction reçoit `apps_id=10, max_age_days=30` en plus des auto-injections. Les valeurs fournies par l'opérateur **priment** sur les auto-injections en cas de conflit de clé — utile pour les tests qui passent un registre `connectors` factice.
+La fonction reçoit `apps_id=10, max_age_days=30` en plus des auto-injections. Les noms injectés appartiennent au serveur : une clé `op_kwargs` nommée `connectors`, `ctx`, `settings`, `changesets`, `instance`, `uploads` ou `app_state` (quelle que soit la casse) est refusée, et l'étape échoue — sauf si la fonction annote ce paramètre comme une valeur simple (`instance: str`), ce qui en fait son propre argument. Un test unitaire qui a besoin d'un registre `connectors` factice appelle directement la fonction.
 
 ---
 
@@ -318,6 +318,8 @@ La fonction :
 | Erreur | Symptôme | Correctif |
 |---|---|---|
 | La fonction déclare des arguments positionnels. | L'injection par nom échoue sur le conflit. | Utiliser `*,` pour forcer une signature en kwargs uniquement. |
+| L'étape désigne une fonction extérieure aux plugins des applications (`os:system`, un paquet installé). | La tâche est refusée à l'enregistrement, ou l'étape échoue à l'exécution. | Une étape python exécute une fonction d'application ou l'une des fonctions de tâche du framework — voir [Étapes → Python](../../../nomaflow/steps.md#python). |
+| La tâche ne s'exécute plus après une modification de l'étape de la fonction. | *En attente d'approbation* sur la tâche ; un lancement reçoit une réponse 409. | Un superutilisateur approuve l'étape — voir [Créer une tâche](../../../nomaflow/jobs/create.md#approval). |
 | La fonction n'accepte pas `**` et rejette un kwarg injecté. | `TypeError: function got unexpected keyword argument 'connectors'`. | Soit nommer le kwarg explicitement, soit l'avaler avec `**_`. |
 | Fonction synchrone en boucle serrée sans rendre la main. | ✕ Annuler ne l'arrête pas ; l'étape va jusqu'au bout. | Soit la passer en asynchrone avec des points de contrôle `await asyncio.sleep(0)`, soit la découper en plus petits morceaux. |
 | Retourner un gros objet (une liste de 10 000 dicts). | L'historique d'exécution gonfle ; la page Détail d'exécution se charge lentement. | Retourner des agrégats, pas les données brutes. Enregistrer les données volumineuses dans une table, retourner le nombre de lignes + une clé. |

@@ -8,7 +8,7 @@ keywords: [Liberty Next, Studio, Vue d'ensemble, applications disponibles, page 
 
 Deux pages donnent la vision complète avant d'ouvrir le moindre éditeur. **Vue d'ensemble** présente les applications de l'installation, celles de la livraison qui peuvent être ajoutées — chacune avec sa page —, et le chemin qui en construit une. Le **Studio** présente une application sous forme de **carte** — son menu, ses écrans, les données qu'ils utilisent, les services qu'ils appellent — et permet de tout modifier sans quitter la page.
 
-Accès : **Liberty Next → Vue d'ensemble** et **Liberty Next → Construire → Studio**, pour les superutilisateurs.
+Accès : **Liberty Next → Vue d'ensemble** et **Liberty Next → Construire → Studio**, pour les superutilisateurs et les développeurs (`liberty:develop` — voir [Développeurs](build/secure/developers.md)) ; ajouter ou retirer une application de la livraison reste réservé au superutilisateur.
 
 ---
 

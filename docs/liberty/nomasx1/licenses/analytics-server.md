@@ -204,7 +204,7 @@ Opened on a contract counted with another one, the page says so — *The lines o
 
 ## The questionnaire \{#questionnaire\}
 
-Four numbered steps on the left. Every change is saved at once — a list when a value is picked, a number when the field is left — and the analysis on the right is read again.
+Four numbered steps on the left. Every change is saved at once — a list when a value is picked, a number when the field is left — and the analysis on the right is read again. Answering — a machine added or removed, an answer, the contracts counted together — needs the **Licenses** folder in read and change: the **Licence manager** and the **Administrator**; the other roles read the answers and the analysis.
 
 ### 1 · Which servers run Analytics Server? \{#step-servers\}
 

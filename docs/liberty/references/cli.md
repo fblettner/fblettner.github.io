@@ -31,7 +31,7 @@ Two options apply to every command: `--config-app <app.toml>` and `--config-conn
 | Command | Effect |
 |---|---|
 | `init-db [--admin-username admin] [--password P \| --password-env VAR]` | Creates the user store (the `auth.toml` file or the database tables) and the missing framework tables, then the first superuser. Without a password, a random one is generated and printed. Running it again changes nothing. |
-| `set-default-pool` | Rewrites the application's default database connection from `POSTGRES_HOST`, `_PORT`, `_USER`, `_PASSWORD` and `_DB` — after the database moved. The password is stored encrypted. `./liberty db external` runs it for you. |
+| `set-default-pool` | Rewrites the application's default database connection from `POSTGRES_HOST`, `_PORT`, `_USER`, `_PASSWORD` and `_DB` — after the database moved. The password is stored encrypted. `./liberty db external` runs it for you. When the default pool is kept in the installation's local pools file, the one that runs, it names that file and writes nothing: the default pool is set there — and `init-db` creates the accounts in that pool's database. |
 | `retarget-pools --from host[:port] --to host[:port] [--dry-run]` | Points every pool on one database server at another (`--from pg:5432`); `--dry-run` lists them without writing. A pool whose host is a `${VAR}` is left alone. |
 | `run-install-jobs [--force]` | Runs, in order, every Nomaflow job of the licensed apps marked as an installation step (`deploy-databases`, `nomasx1-import-reference`). Jobs already completed are skipped unless `--force`. |
 
@@ -42,6 +42,9 @@ Two options apply to every command: `--config-app <app.toml>` and `--config-conn
 | `create-user <name> [--email E] [--full-name N] [--role R]… [--attribute KEY=VALUE]… [--superuser] [--password P \| --password-env VAR]` | Creates a local user. Without a password, one is generated and printed. |
 | `set-password <name> [--password P \| --password-env VAR]` | Changes a password; without one, generates and prints it. |
 | `set-active <name> --active \| --inactive` | Enables or disables a user. |
+| `disable-user <name>`, `enable-user <name>` | Disables a user — no sign-in, and their refresh, personal and API tokens refused at their next use — or enables them again. |
+| `duplicate-user <source> <name> [--email E] [--full-name N] [--must-change] [--password P \| --password-env VAR \| --no-password]` | Creates a user with the roles, the data-scope attributes and the superuser flag of another — not the password, the tokens, the saved views or the notifications. `--no-password`: an account that signs in through single sign-on. |
+| `delete-user <name>` | Removes a user. Refused for the last enabled superuser. |
 | `set-attributes <name> KEY=VALUE… [--replace]` | Sets the user's data-scope attributes. `company=00001,00050` gives a list; `company=` removes the key; `--replace` drops the attributes not given. |
 | `list-users` | Lists the users. |
 

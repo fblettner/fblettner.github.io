@@ -24,7 +24,7 @@ The [AI assistant](../ai-assistant.md) answers questions by running the connecto
 
 ### 1. Grant the assistant
 
-In **Liberty Next → Administer → Access → Roles**, give the users' role the *AI assistant* rule (`ai:chat`), in **Beyond the menus**. See [Roles & permissions](../build/secure/roles-and-permissions.md).
+In **Liberty Next → Administer → Access → Roles**, give the users' role the *AI assistant* rule (`ai:chat`), in the **Other access** tab. See [Roles & permissions](../build/secure/roles-and-permissions.md#other).
 
 ### 2. Limit the connectors
 

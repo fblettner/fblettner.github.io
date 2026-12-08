@@ -786,7 +786,7 @@ Ce n'est pas le [rapport d'audit des licences](./reports/audit-licences.md), doc
 
 ## Accès \{#access\}
 
-Les quatre rôles prédéfinis de Nomasx-1 — auditeur, responsable sécurité, gestionnaire des licences, administrateur — ouvrent la page et son PDF. Un rôle construit à la main demande l'entrée **Revues → Licences** et le droit de lire la position de licences (`plugin:nomasx1.licence_position`), que portent les rôles prédéfinis. L'assistant IA de Nomasx-1 lit la même position quand on l'interroge sur les licences, avec la même réserve : une hypothèse aux prix publics (voir [Assistant IA](./ai-assistant.md#licence-position)).
+Les quatre rôles prédéfinis de Nomasx-1 — auditeur, responsable sécurité, gestionnaire des licences, administrateur — ouvrent la page et son PDF. Un rôle construit à la main demande l'entrée **Revues → Licences**, qui donne les fonctions avec lesquelles la page lit. L'assistant IA de Nomasx-1 lit la même position quand on l'interroge sur les licences, avec la même réserve : une hypothèse aux prix publics (voir [Assistant IA](./ai-assistant.md#licence-position)).
 
 ---
 

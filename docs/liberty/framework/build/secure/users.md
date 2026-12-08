@@ -1,20 +1,20 @@
 ---
 title: Users
-description: "The Liberty Next → Administer → Access → Users tab — add local users, manage OIDC users that landed at first sign-in, assign roles, toggle is_active and is_superuser, reset passwords."
-keywords: [Liberty Framework, users, AccessBuilder, local user, OIDC user, password, is_active, is_superuser, roles assignment]
+description: "Liberty Next → Administer → Access → Users: add local users or accounts that sign in through single sign-on only, see the OpenID Connect accounts and the roles their provider gives, assign roles, duplicate, disable or remove an account, reset passwords."
+keywords: [Liberty Framework, users, Access, local user, OIDC user, single sign-on, SSO, password, duplicate user, disable user, remove user, superuser, roles assignment]
 ---
 
 # Users
 
-A **user** in Liberty is the identity that signs in and carries roles. The Liberty Next → Administer → Access → Users tab is where you create local users, see OIDC users that have signed in at least once, assign roles, and toggle the active and superuser flags.
+A **user** in Liberty is the identity that signs in and carries roles. **Liberty Next → Administer → Access → Users** is where local users are created, where the accounts that sign in through OpenID Connect appear, where roles are assigned, and where an account is duplicated, disabled or removed.
 
-The same UI manages both identity backends (TOML / DB) and both identity sources (local / OIDC). The differences land on **what fields are editable**: OIDC users have no password (it's at the IdP), and their `provider` field is read-only.
+The same page manages both identity stores (TOML / database) and both identity sources (local / OpenID Connect). The differences land on **what fields are editable**: an account that signs in through single sign-on has no password here (it is the provider's).
 
 ---
 
 ## The Users tab
 
-<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 430" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="accu-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="accu-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -22,88 +22,100 @@ The same UI manages both identity backends (TOML / DB) and both identity sources
     <marker id="accu-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="360" rx="14" fill="url(#accu-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <rect x="236" y="32" width="14" height="14" rx="3" fill="none" stroke="#4a9eff" strokeWidth="1.4"/>
-  <text x="258" y="44" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Access</text>
-  <rect x="865" y="28" width="99" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="914.5" y="42.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">⟳ Reload config</text>
-  <line x1="220" y1="60" x2="980" y2="60" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="236.0" y="74" width="359.0" height="40" rx="8" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <rect x="245.0" y="84" width="20" height="20" rx="5" fill="#4a9eff" fillOpacity="0.18"/>
-  <circle cx="255.0" cy="94" r="4" fill="none" stroke="#4a9eff" strokeWidth="1.4"/>
-  <text x="272.0" y="91" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Users</text>
-  <text x="272.0" y="104" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Accounts, their roles and attributes</text>
-  <rect x="605.0" y="74" width="359.0" height="40" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
-  <rect x="614.0" y="84" width="20" height="20" rx="5" fill="#c084fc" fillOpacity="0.18"/>
-  <circle cx="624.0" cy="94" r="4" fill="none" stroke="#c084fc" strokeWidth="1.4"/>
-  <text x="641.0" y="91" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
-  <text x="641.0" y="104" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">What each role may open and the data it sees</text>
-  <rect x="889" y="124" width="75" height="22" rx="5" fill="url(#accu-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="926.5" y="138.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add user</text>
-  <rect x="244" y="164" width="712" height="44" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
-  <circle cx="262" cy="186" r="6" fill="none" stroke="#94a3b8" strokeWidth="1.2"/>
-  <text x="278" y="182" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">admin — Admin User</text>
-  <rect x="278" y="189" width="58" height="15" rx="7.5" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="307.0" y="199.7" fill="#fb923c" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">superuser</text>
-  <rect x="244" y="214" width="712" height="44" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
-  <circle cx="262" cy="236" r="6" fill="none" stroke="#94a3b8" strokeWidth="1.2"/>
-  <text x="278" y="232" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">jdoe — John Doe</text>
-  <rect x="278" y="239" width="40" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="298.0" y="249.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">sales</text>
-  <rect x="323" y="239" width="44" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="345.0" y="249.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">reader</text>
-  <text x="374" y="250" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">company=00001,00050</text>
-  <rect x="244" y="264" width="712" height="44" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
-  <circle cx="262" cy="286" r="6" fill="none" stroke="#94a3b8" strokeWidth="1.2"/>
-  <text x="278" y="282" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">asmith — Ann Smith</text>
-  <rect x="278" y="289" width="49" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="302.5" y="299.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">auditor</text>
-  <rect x="244" y="314" width="712" height="44" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
-  <circle cx="262" cy="336" r="6" fill="none" stroke="#94a3b8" strokeWidth="1.2"/>
-  <text x="278" y="332" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">bmartin — Bob Martin</text>
-  <rect x="278" y="339" width="53" height="15" rx="7.5" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="304.5" y="349.7" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">inactive</text>
-  <rect x="336" y="339" width="44" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="358.0" y="349.7" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">reader</text>
-  <rect x="236" y="156" width="728" height="210" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="20" y="70" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="85" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Users · Roles</text>
-  <text x="30" y="98" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">two cards at the top</text>
-  <line x1="200" y1="87.0" x2="236" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
-  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A click on a row</text>
-  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">opens the user</text>
-  <line x1="200" y1="217.0" x2="244" y2="236" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
+  <rect x="220" y="20" width="760" height="358" rx="14" fill="url(#accu-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Access</text>
+  <rect x="854" y="32" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="907.0" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⟳ Reload config</text>
+  <rect x="240.0" y="62" width="233.33333333333334" height="38" rx="8" fill="rgba(168,85,247,0.10)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <rect x="250.0" y="71" width="20" height="20" rx="5" fill="rgba(255,255,255,0.05)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="278.0" y="79" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Users</text>
+  <text x="278.0" y="92" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Accounts, their roles and attributes</text>
+  <rect x="483.33333333333337" y="62" width="233.33333333333334" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="493.33333333333337" y="71" width="20" height="20" rx="5" fill="rgba(255,255,255,0.05)" stroke="#a855f7" strokeWidth="1"/>
+  <text x="521.3333333333334" y="79" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
+  <text x="521.3333333333334" y="92" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">What each role may open…</text>
+  <rect x="726.6666666666667" y="62" width="233.33333333333334" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="736.6666666666667" y="71" width="20" height="20" rx="5" fill="rgba(255,255,255,0.05)" stroke="#4ade80" strokeWidth="1"/>
+  <text x="764.6666666666667" y="79" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Check a user</text>
+  <text x="764.6666666666667" y="92" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">What a person can use…</text>
+  <rect x="240" y="119" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M242.5,124.5 L244.8,126.8 L248.8,122" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="257" y="128" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Show the disabled users (1)</text>
+  <rect x="864" y="114" width="96" height="22" rx="5" fill="url(#accu-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="912.0" y="128.5" fill="#e2e8f0" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add user</text>
+  <rect x="240" y="146" width="720" height="50" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="166" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">admin — Admin User</text>
+  <rect x="256" y="174" width="55" height="15" rx="7.5" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="283.5" y="184.7" fill="#fb923c" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">superuser</text>
+  <rect x="316" y="174" width="39" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="335.5" y="184.7" fill="#4a9eff" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">admin</text>
+  <rect x="240" y="202" width="720" height="50" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="222" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">jsmith — John Smith</text>
+  <rect x="256" y="230" width="72" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="292.0" y="240.7" fill="#4a9eff" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">sales_manager</text>
+  <text x="337" y="241" fill="#94a3b8" fontSize="8" fontFamily="ui-monospace, monospace">company=00001,00050</text>
+  <rect x="240" y="258" width="720" height="50" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="278" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">asmith — Ann Smith</text>
+  <rect x="256" y="286" width="30" height="15" rx="7.5" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="271.0" y="296.7" fill="#94a3b8" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">SSO</text>
+  <rect x="291" y="286" width="72" height="15" rx="7.5" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="327.0" y="296.7" fill="#c084fc" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">auditor · SSO</text>
+  <rect x="368" y="286" width="43" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="389.5" y="296.7" fill="#4a9eff" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">reader</text>
+  <rect x="240" y="314" width="720" height="50" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="334" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">bmartin — Bob Martin</text>
+  <rect x="256" y="342" width="51" height="15" rx="7.5" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="281.5" y="352.7" fill="#94a3b8" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">disabled</text>
+  <rect x="312" y="342" width="43" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="333.5" y="352.7" fill="#4a9eff" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">reader</text>
+  <rect x="20" y="66" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="81" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Three tabs</text>
+  <text x="30" y="94" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">users, roles, check a user</text>
+  <line x1="200" y1="83.0" x2="240" y2="80" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
+  <rect x="20" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Disabled users</text>
+  <text x="30" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">listed, or hidden by a click</text>
+  <line x1="200" y1="157.0" x2="240" y2="125" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
+  <rect x="20" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A click on a row</text>
+  <text x="30" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">opens the user</text>
+  <line x1="200" y1="237.0" x2="256" y2="218" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
   <rect x="20" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Inactive</text>
-  <text x="30" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">cannot sign in</text>
-  <line x1="200" y1="337.0" x2="278" y2="346" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
+  <text x="30" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Single sign-on</text>
+  <text x="30" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a role from the provider</text>
+  <line x1="200" y1="337.0" x2="310" y2="294" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
   <rect x="1000" y="130" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="145" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Add user</text>
-  <text x="1010" y="158" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a local account</text>
-  <line x1="1000" y1="147.0" x2="964" y2="135" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
-  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Roles, attributes</text>
-  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">under the name</text>
-  <line x1="1000" y1="247.0" x2="494" y2="246" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
+  <text x="1010" y="158" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">local, or SSO only</text>
+  <line x1="1000" y1="147.0" x2="960" y2="125" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
+  <rect x="1000" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Roles, attributes</text>
+  <text x="1010" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">under the name</text>
+  <line x1="1000" y1="267.0" x2="560" y2="241" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
+  <rect x="1000" y="350" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="365" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Disabled</text>
+  <text x="1010" y="378" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">cannot sign in</text>
+  <line x1="1000" y1="367.0" x2="310" y2="350" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accu-arrow)"/>
 </svg>
 
-Each line shows the username and the full name, then the chips — inactive, superuser, the assigned roles — and the data-scope attributes (`company=00001,00050`). A click on a line opens the user.
+Each line shows the username and the full name, then the chips and the data-scope attributes (`company=00001,00050`). A click on a line opens the user. Once an account is disabled, **Show the disabled users (n)** appears above the list, ticked: unticked, the disabled accounts leave the list.
 
 | Chip | Meaning |
 |---|---|
-| **superuser** (orange) | `is_superuser = true` — bypasses every permission check. |
-| **inactive** (red) | `is_active = false` — the user can't sign in. Their existing sessions stop on next token refresh. |
-| **No roles** (muted) | No roles assigned and not a superuser — the user signs in but sees nothing. |
-| **Role names** (blue) | Each assigned role, one chip per role. |
+| **superuser** (orange) | Bypasses every permission check. |
+| **disabled** | The account cannot sign in — see [Disable and enable](#deactivate). |
+| **SSO** | The account signs in through single sign-on (OpenID Connect). |
+| **role · SSO** (purple) | A role given by the identity provider, reviewed at each sign-in — see [Roles from the provider](./sign-in.md#oidc-roles). |
+| **(no roles)** | No roles assigned and not a superuser — the user signs in but sees nothing. |
+| **Role names** (blue) | Each role given in Liberty, one chip per role. |
 
 ---
 
 ## Add a local user
 
-Click **＋ Add user**. The **Add user** dialog opens with every field empty: Username, then Full name and Email side by side, Roles, Data-scope attributes, the **Active** and **superuser** boxes, Password and **Ask for a new password at the next sign-in**.
+Click **＋ Add user**. The **Add user** dialog opens with every field empty: Username, then Full name and Email side by side, Roles, Data-scope attributes, the **Active** and **superuser** boxes, **Signs in through the SSO only (no password)**, Password and **Ask for a new password at the next sign-in**.
 
-<svg viewBox="0 0 1200 442" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="accd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="accd-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -111,71 +123,73 @@ Click **＋ Add user**. The **Add user** dialog opens with every field empty: Us
     <marker id="accd-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="280" y="20" width="640" height="402" rx="14" fill="url(#accd-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="300" y="50" fill="#e2e8f0" fontSize="12.5" fontWeight="700" fontFamily="system-ui, sans-serif">Add user</text>
-  <line x1="280" y1="66" x2="920" y2="66" stroke="#1f2937" strokeWidth="1"/>
-  <text x="300" y="86" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">USERNAME</text>
-  <rect x="300" y="92" width="600" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="310" y="106.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">jdoe</text>
-  <text x="300" y="132" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FULL NAME</text>
-  <rect x="300" y="138" width="294.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="310" y="152.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">John Doe</text>
-  <text x="606.0" y="132" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EMAIL</text>
-  <rect x="606.0" y="138" width="294.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="616.0" y="152.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">jdoe@example.com</text>
-  <text x="300" y="178" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROLES</text>
-  <rect x="300" y="187" width="56" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="328.0" y="199.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">sales  ×</text>
-  <rect x="362" y="184" width="180" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="372" y="198.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif">Add role</text>
-  <text x="530" y="198.5" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
-  <text x="300" y="224" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DATA-SCOPE ATTRIBUTES</text>
-  <rect x="300" y="230" width="110" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="310" y="244.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">company</text>
-  <rect x="416" y="230" width="140" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="426" y="244.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">00001</text>
-  <rect x="562" y="230" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="574.0" y="244.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">×</text>
-  <rect x="300" y="258" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="310" y="272.5" fill="#475569" fontSize="9.5" fontFamily="system-ui, sans-serif">Add an attribute…</text>
-  <text x="508" y="272.5" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
-  <rect x="300" y="289" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M302.5,294.5 L304.8,296.8 L308.8,292" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="317" y="298" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Active</text>
-  <rect x="366.92" y="289" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="383.92" y="298" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">superuser</text>
-  <text x="300" y="316" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PASSWORD</text>
-  <rect x="300" y="322" width="600" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="310" y="336.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">••••••••••</text>
-  <text x="886" y="337" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">◉</text>
-  <rect x="300" y="351" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M302.5,356.5 L304.8,358.8 L308.8,354" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="317" y="360" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Ask for a new password at the next sign-in (the password given here is a temporary one)</text>
-  <line x1="280" y1="376" x2="920" y2="376" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="770" y="388" width="64" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="802.0" y="402.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Cancel</text>
-  <rect x="840" y="388" width="64" height="22" rx="5" fill="url(#accd-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="872.0" y="402.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
-  <rect x="40" y="110" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="50" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Identity</text>
-  <text x="50" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">username, full name, e-mail</text>
-  <line x1="240" y1="127.0" x2="300" y2="110" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
-  <rect x="40" y="200" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="50" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
-  <text x="50" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">picked from the list</text>
-  <line x1="240" y1="217.0" x2="300" y2="195" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
-  <rect x="40" y="290" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="50" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Data-scope attributes</text>
-  <text x="50" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">feed the roles' row rules</text>
-  <line x1="240" y1="307.0" x2="300" y2="245" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
-  <rect x="960" y="300" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="970" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Active, superuser</text>
-  <text x="970" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sign in; every permission</text>
-  <line x1="960" y1="317.0" x2="448.92" y2="294" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
-  <rect x="960" y="380" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="970" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Temporary password</text>
-  <text x="970" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">changed at the next sign-in</text>
-  <line x1="960" y1="397.0" x2="900" y2="356" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
+  <rect x="220" y="20" width="760" height="440" rx="14" fill="url(#accd-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="280" y="50" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">◎ Add user</text>
+  <line x1="220" y1="64" x2="980" y2="64" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="84" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">USERNAME</text>
+  <rect x="280" y="90" width="640" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="104.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">jsmith</text>
+  <text x="280" y="130" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FULL NAME</text>
+  <rect x="280" y="136" width="314.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="150.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">John Smith</text>
+  <text x="606.0" y="130" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EMAIL</text>
+  <rect x="606.0" y="136" width="314.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="616.0" y="150.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">jsmith@example.com</text>
+  <text x="280" y="176" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROLES</text>
+  <rect x="280" y="184" width="94" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="327.0" y="196.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">sales_manager  ×</text>
+  <rect x="382" y="182" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="392" y="196.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Add role  ▾</text>
+  <text x="280" y="222" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DATA-SCOPE ATTRIBUTES</text>
+  <rect x="280" y="228" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="242.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">company</text>
+  <rect x="438" y="228" width="450" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="448" y="242.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">00001, 00050</text>
+  <text x="908" y="243" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">×</text>
+  <rect x="280" y="256" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="270.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Add an attribute…  ▾</text>
+  <rect x="280" y="291" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M282.5,296.5 L284.8,298.8 L288.8,294" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="297" y="300" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Active</text>
+  <rect x="354.6" y="291" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="371.6" y="300" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">superuser</text>
+  <rect x="280" y="315" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="297" y="324" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Signs in through the SSO only (no password)</text>
+  <text x="280" y="348" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PASSWORD</text>
+  <rect x="280" y="354" width="640" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="290" y="368.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">••••••••••</text>
+  <rect x="280" y="387" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M282.5,392.5 L284.8,394.8 L288.8,390" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="297" y="396" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Ask for a new password at the next sign-in (the password given here is a temporary one)</text>
+  <line x1="220" y1="412" x2="980" y2="412" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="917" y="424" width="43" height="22" rx="5" fill="url(#accd-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="938.5" y="438.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="856" y="424" width="53" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="882.5" y="438.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Cancel</text>
+  <rect x="20" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Identity</text>
+  <text x="30" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">username, full name, e-mail</text>
+  <line x1="200" y1="107.0" x2="280" y2="101" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
+  <rect x="20" y="180" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="195" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
+  <text x="30" y="208" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">picked from the list</text>
+  <line x1="200" y1="197.0" x2="280" y2="193" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Data-scope attributes</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">feed the roles' row rules</text>
+  <line x1="200" y1="267.0" x2="280" y2="239" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
+  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">SSO only</text>
+  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">linked at the first sign-in</text>
+  <line x1="200" y1="347.0" x2="280" y2="320" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
+  <rect x="1000" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Active, superuser</text>
+  <text x="1010" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sign in; every permission</text>
+  <line x1="1000" y1="297.0" x2="426.0" y2="296" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
+  <rect x="1000" y="380" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Temporary password</text>
+  <text x="1010" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">changed at the next sign-in</text>
+  <line x1="1000" y1="397.0" x2="739.48" y2="392" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accd-arrow)"/>
 </svg>
 
 ### Fields
@@ -185,10 +199,11 @@ Click **＋ Add user**. The **Add user** dialog opens with every field empty: Us
 | **Username** | yes | Letters, digits, underscores, dots and hyphens. Used as the sign-in handle, the JWT subject, and the audit identity. **Immutable** after creation. |
 | **Full name** | no | The display name shown in headers and audit columns. |
 | **Email** | no | Where a *Forgot password?* link is mailed (see [below](#forgot)), and the notifications' address. |
-| **Password** | yes (for new users) | At least 8 characters. Stored as an Argon2id hash, never readable back. Leave blank on edit to keep the current password. |
+| **Password** | yes (for new users, unless SSO only) | At least 8 characters. Stored as an Argon2id hash, never readable back. Leave blank on edit to keep the current password. |
+| **Signs in through the SSO only (no password)** | new accounts only | No local password: the account is linked to the person at their first sign-in through OpenID Connect (same username). Password and the temporary-password box are then hidden. |
 | **Ask for a new password at the next sign-in** | default on for a new user | The password given here is a temporary one: the user chooses their own at the first sign-in (see [below](#first-sign-in)). Local accounts only. |
 | **Roles** | no | Chip picker — type or pick from the dropdown. The dropdown lists every role configured under the Roles tab. Several roles add up — see [Predefined roles](./roles-and-permissions.md#predefined). |
-| **Active** | yes (default on) | When off, the user can't sign in; existing sessions die on next token refresh. |
+| **Active** | yes (default on) | Unticked, the user can't sign in — see [Disable and enable](#deactivate). |
 | **Superuser** | no | When on, bypasses every permission check and every data scope. Use sparingly. |
 | **Accounts on the applications** | no | Shown when an application's connector names its users to its server: the user's name there — see [below](#accounts). |
 | **Data-scope attributes** | no | Key / value pairs read by the roles' data scope — see [below](#attributes). |
@@ -202,6 +217,9 @@ Click **Save** — the user is created and the modal closes. The new user appear
 | Create | `POST /admin/access/users` |
 | Update | `PATCH /admin/access/users/{username}` |
 | Password change | `POST /admin/access/users/{username}/password` |
+| Duplicate | `POST /admin/access/users/{username}/duplicate` |
+| Disable / enable | `PATCH /admin/access/users/{username}` with `is_active` |
+| Remove | `DELETE /admin/access/users/{username}` |
 
 The TOML backend writes to `config/auth.toml` atomically; the DB backend commits to `ly2_users` / `ly2_user_roles`. Either way, the change takes effect immediately — the user can sign in with the new password right away.
 
@@ -209,23 +227,126 @@ The TOML backend writes to `config/auth.toml` atomically; the DB backend commits
 
 ## Edit an existing user
 
-Click any user row to open the editor with their current values:
+Click any user row to open the editor with their current values; its header holds **Duplicate**, **Disable** (or **Enable**) and **Remove** — see [below](#duplicate).
 
 | Field | Editable | Notes |
 |---|---|---|
 | **Username** | no | Pinned at creation. |
-| **Full name** / **Email** | yes | Update freely. |
-| **Password** | yes (local users only) | Leave blank to keep the current password. Typing a new one (8+ chars) sets it on Save. |
+| **Full name** / **Email** | yes | Update freely — for a single sign-on account they are refreshed from the provider at each sign-in. |
+| **New password (optional)** | yes (local users only) | Leave blank to keep the current password. Typing a new one (8+ chars) sets it on Save. |
 | **Roles** | yes | Add / remove chips. |
-| **Active** | yes | Untick to deactivate. |
+| **Active** | yes | Unticked and saved, the account is disabled — as with **Disable**. |
 | **Superuser** | yes | Tick or untick to grant or revoke superuser. |
 | **Data-scope attributes** | yes | See [below](#attributes). |
 
 Saves go through `PATCH /admin/access/users/{username}` for the property updates and `POST /admin/access/users/{username}/password` if a new password was typed.
 
 :::tip[When the user is signed in]
-Changes don't break their current session. The new roles / disabled flag / password take effect on the next **refresh** (within the access token TTL — default 1 hour) or **sign-out + sign-in**.
+New roles, attributes or a new password take effect at the next **renewal** of the session (within the access token's lifetime — one hour by default) or after signing out and in. A disabled account is refused at once wherever it presents a token — see [Disable and enable](#deactivate).
 :::
+
+---
+
+## Duplicate, disable, remove \{#duplicate\}
+
+<svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="accm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="accm-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="accm-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="accm-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="440" rx="14" fill="url(#accm-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="34" width="720" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="59" fill="#4a9eff" fontSize="11" fontFamily="system-ui, sans-serif">◎</text>
+  <text x="272" y="59" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">jsmith</text>
+  <rect x="891" y="43" width="53" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="917.5" y="57.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="814" y="43" width="69" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="848.5" y="57.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘ Disable</text>
+  <rect x="726" y="43" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="766.0" y="57.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉ Duplicate</text>
+  <rect x="340" y="92" width="520" height="356" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="356" y="116" fill="#e2e8f0" fontSize="11.5" fontWeight="700" fontFamily="system-ui, sans-serif">⧉ Duplicate jsmith</text>
+  <line x1="340" y1="128" x2="860" y2="128" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="356" y="138" width="488" height="96" rx="7" fill="#0a0e1a" stroke="#1f2937" strokeWidth="1"/>
+  <text x="368" y="156" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Copied from jsmith:</text>
+  <text x="368" y="176" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Roles:</text>
+  <rect x="402.56" y="165" width="72" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="438.56" y="175.7" fill="#4a9eff" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">sales_manager</text>
+  <text x="368" y="196" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Data-scope attributes:</text>
+  <rect x="478.72" y="185" width="47" height="15" rx="7.5" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="502.22" y="195.7" fill="#94a3b8" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">company</text>
+  <text x="368" y="214" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">Not copied: the password, the tokens and connected clients,</text>
+  <text x="368" y="226" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">the saved views and notifications. The new account is enabled.</text>
+  <text x="356" y="252" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">USERNAME</text>
+  <rect x="356" y="258" width="488" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="366" y="272.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">mdupont</text>
+  <text x="356" y="296" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FULL NAME</text>
+  <rect x="356" y="302" width="238.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="366" y="316.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Marie Dupont</text>
+  <text x="606.0" y="296" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EMAIL</text>
+  <rect x="606.0" y="302" width="238.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="616.0" y="316.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">mdupont@example.com</text>
+  <text x="356" y="340" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PASSWORD (OPTIONAL)</text>
+  <rect x="356" y="346" width="488" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="366" y="360.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif"></text>
+  <text x="356" y="384" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">Empty: no password here — the account signs in through single sign-on (OIDC).</text>
+  <line x1="340" y1="400" x2="860" y2="400" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="700" y="414" width="53" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="726.5" y="428.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Cancel</text>
+  <rect x="761" y="414" width="69" height="22" rx="5" fill="url(#accm-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="795.5" y="428.5" fill="#e2e8f0" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Duplicate</text>
+  <rect x="20" y="6" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="21" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Duplicate</text>
+  <text x="30" y="34" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">same roles, scope, superuser</text>
+  <line x1="200" y1="23.0" x2="746.0" y2="43" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accm-arrow)"/>
+  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What is copied</text>
+  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">and what is not</text>
+  <line x1="200" y1="177.0" x2="356" y2="186" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accm-arrow)"/>
+  <rect x="20" y="260" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="275" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The new account</text>
+  <text x="30" y="288" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its own name and e-mail</text>
+  <line x1="200" y1="277.0" x2="356" y2="270" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accm-arrow)"/>
+  <rect x="20" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">No password</text>
+  <text x="30" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">an SSO account</text>
+  <line x1="200" y1="377.0" x2="356" y2="358" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accm-arrow)"/>
+  <rect x="1000" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Disable · Enable</text>
+  <text x="1010" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">every token refused</text>
+  <line x1="1000" y1="127.0" x2="848.5" y2="65" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accm-arrow)"/>
+  <rect x="1000" y="190" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="205" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Remove</text>
+  <text x="1010" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">after a confirmation</text>
+  <line x1="1000" y1="207.0" x2="927.5" y2="65" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accm-arrow)"/>
+  <rect x="1000" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Not on your own account</text>
+  <text x="1010" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nor the last superuser</text>
+  <line x1="1000" y1="297.0" x2="878.5" y2="65" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accm-arrow)"/>
+</svg>
+
+### Duplicate a user
+
+**Duplicate** opens *Duplicate …*: the new account's **Username**, **Full name**, **Email** and **Password (optional)**. The dialog says what is copied — the roles (with the developer access they give), the data-scope attributes (the companies…, the accounts on the applications) and the superuser flag — and what is not: *the password, the tokens and connected clients, the saved views and notifications. The new account is enabled.* Without a password, the account signs in through single sign-on, as when adding one; with one, **Ask for a new password at the next sign-in** applies.
+
+### Disable and enable \{#deactivate\}
+
+**Disable** applies at once — the form's other changes are not saved by it. The account signs in no more: its password, single sign-on, a refresh token, a personal token (MCP), an API token and the clients connected through it are all refused at their next use, so an open session ends within the hour. Roles, attributes and history stay; the list marks the account *disabled*. **Enable** gives it back as it was.
+
+### Remove \{#remove\}
+
+**Remove**, once confirmed: *The account … is removed, with the clients it connected (MCP). Its saved views, notifications and the cutover tasks naming it stay. To keep the account, disable it instead.*
+
+**Disable** and **Remove** are refused on one's own account (*Not on your own account.*) and on the last enabled superuser (*The last enabled superuser: the installation would have none.*); the server also refuses to take the superuser flag from the last one.
+
+From the command line: `liberty-admin duplicate-user <source> <username>`, `liberty-admin disable-user`, `liberty-admin enable-user`, `liberty-admin delete-user` ([CLI](../../../references/cli.md#liberty-admin)).
+
+### A name used again is another account \{#same-name\}
+
+An account removed and created again under the same name is another account: each account carries a key of its own, and the tokens issued to the removed person — refresh, personal (MCP), API, password reset, connected clients — are refused for the new one. The new person creates their own.
 
 ---
 
@@ -255,34 +376,22 @@ The users list shows the attributes on each card (`company=00001,00050`), and th
 
 ---
 
-## OIDC users — the differences
+## Single sign-on accounts \{#sso\}
 
-OIDC users land in the Users list **after their first sign-in** — Liberty auto-creates them with `provider = "oidc"`. The editor for an OIDC user looks the same, but:
+An account that signs in through OpenID Connect is found, linked or created at its first sign-in — see [Sign-in → What happens at an OIDC sign-in](./sign-in.md#oidc-account). Liberty keeps **one account per person**: a person who already has an account — the same username, else the same verified e-mail — is linked to it and signs in through single sign-on from then on; a local password it had is removed.
 
-| Field | Editable for OIDC? | Notes |
-|---|---|---|
-| **Username** | no | Same as local. |
-| **Full name** / **Email** | technically yes, but… | On every OIDC sign-in, these fields are **refreshed from the IdP claims**. Manual edits get overwritten. Edit them at the IdP instead. |
-| **Password** | no | The IdP holds the password. The field is disabled or rejected with HTTP 400. |
-| **Roles** | yes | This is the main reason operators visit OIDC users — to assign roles. |
-| **Active** | yes | When off, sign-in is rejected even with valid OIDC tokens. |
-| **Superuser** | yes | Tick to grant the bypass. |
+The list marks these accounts **SSO**, and each role the provider gives **role · SSO** (*given by the identity provider (single sign-on): changed at each sign-in*). Their editor is the same, but:
 
-The standard onboarding sequence:
+| Field | Notes |
+|---|---|
+| **Username** | Pinned, as for a local account. |
+| **Full name** / **Email** | Refreshed from the provider's claims at each sign-in: change them at the provider. |
+| **Password** | None here: the provider holds it. |
+| **Roles** | The roles given here stay. The roles the provider gives are added at each sign-in, and taken away once it no longer sends them. |
+| **Active** | Unticked, the sign-in is refused even with valid tokens from the provider: *Your account is disabled. Ask an administrator.* |
+| **Superuser** | As for a local account. |
 
-1. The new hire signs in via OIDC for the first time.
-2. They land with **no roles** → they see an empty app.
-3. They tell their admin "I'm in but see nothing".
-4. The admin opens *Liberty Next → Administer → Access → Users*, finds them, assigns the right roles, saves.
-5. The user refreshes the page (or signs out + back in) and now has access.
-
-For installs that want to pre-create OIDC users with roles already attached, scripts can hit `POST /admin/access/users` with `provider = "oidc"` and the expected `provider_subject` (the `sub` claim). On first sign-in the framework finds the pre-created user and uses it. Standard installs skip this and assign roles after first sign-in.
-
----
-
-## Deactivating a user \{#deactivate\}
-
-Users are not deleted: to take someone out, untick **Active** and save. They can no longer sign in; their current session ends when its access token expires (one hour at most), since the renewal is refused. Roles, attributes and history are kept, and ticking **Active** again restores the account as it was.
+**Onboarding.** With roles from the provider or **Roles given to a created account** set (see [Sign-in](./sign-in.md#oidc-roles)), a new person lands with their roles. Otherwise their account is created without roles: they sign in but see nothing until a role is given here. To prepare an account before the first sign-in, add it with **Signs in through the SSO only (no password)**, the same username as the provider sends, and its roles: it is linked at the first sign-in.
 
 ---
 
@@ -297,26 +406,32 @@ Users are not deleted: to take someone out, untick **Active** and save. They can
 5. Send them the temporary credentials through whatever channel your company uses.
 6. They sign in with it and land on *Choose your password* — with **Ask for a new password at the next sign-in** ticked (the default), nothing else opens until they've set their own.
 
-### Onboard an OIDC hire
+### Onboard a single sign-on hire
 
-1. They sign in via OIDC the first time — Liberty auto-creates the account.
-2. They report no access.
-3. *Liberty Next → Administer → Access → Users*, find them, assign roles, save.
-4. They refresh → they're in.
+1. With roles mapped from the provider, nothing to do: they sign in and get their roles.
+2. Otherwise, either prepare the account beforehand (**Signs in through the SSO only (no password)** and its roles), or let them sign in once and assign their roles in *Liberty Next → Administer → Access → Users*.
+3. [Check a user](./check-a-user.md) shows what they can use.
+
+### Onboard someone like a colleague
+
+1. Open the colleague, **Duplicate**.
+2. Give the username, name, e-mail — and a password, or none for single sign-on.
+3. **Duplicate**: the new account has the colleague's roles, attributes and superuser flag.
 
 ### Change a user's password (you're the admin)
 
 1. *Liberty Next → Administer → Access → Users*, click the user.
-2. Type the new password in the **Password** field (8+ chars); tick **Ask for a new password at the next sign-in** to make it a temporary one.
+2. Type the new password in the **New password** field (8+ chars); tick **Ask for a new password at the next sign-in** to make it a temporary one.
 3. Save.
 4. Tell the user. They sign in with the new password (and, if temporary, choose their own); their existing session keeps working until the access token expires.
 
 With SMTP configured, users can also reset it themselves — [Forgot password?](#forgot).
 
-### Revoke an account immediately
+### Take an account away
 
-1. Untick **Active** and save.
-2. If you can't tolerate the up-to-1-hour delay until their current access token expires, rotate the JWT signing secret (`LIBERTY_JWT_SECRET`) and restart. Every existing token is invalidated — a heavy hammer but the only **immediate** revocation Liberty offers.
+1. Open the user, **Disable**: every token is refused at its next use and the open session ends within the hour.
+2. To end every session at once, change the JWT signing secret (`LIBERTY_JWT_SECRET`) and restart: every token of every user is invalidated.
+3. Once the account is no longer needed, **Remove** it.
 
 ---
 
@@ -324,17 +439,19 @@ With SMTP configured, users can also reset it themselves — [Forgot password?](
 
 | Mistake | Symptom | Fix |
 |---|---|---|
-| OIDC user has no roles after sign-in. | Expected — the operator hasn't assigned any yet. | Open *Liberty Next → Administer → Access → Users*, assign roles. |
-| Editing an OIDC user's email reverts on next sign-in. | The IdP claim wins; the framework refreshes from the latest token. | Edit the email at the IdP. |
-| Trying to set a password for an OIDC user. | Backend rejects with 400. | OIDC users have no local password — they sign in through the provider. |
-| Changing a user's role doesn't take effect immediately. | The user's JWT still has the old roles. | They refresh (or sign-out + sign-in) — within the access token TTL the new roles apply. |
+| A single sign-on account has no roles after its first sign-in. | Neither the provider's roles nor **Roles given to a created account** apply to it. | Assign roles here, or map the provider's groups — see [Sign-in](./sign-in.md#oidc-roles). |
+| A role removed from a single sign-on account comes back. | The provider still sends it: it is given again at each sign-in. | Change the person's groups at the provider, or the mapping. |
+| Editing a single sign-on account's email reverts on next sign-in. | The provider's claim wins at each sign-in. | Edit the email at the provider. |
+| Changing a user's role doesn't take effect immediately. | The session still carries the old roles. | They sign out and in — or wait for the renewal, within the hour. |
 | A user with an attribute-based scope sees nothing. | The user has no value for the attribute the rule reads. | Add it under **Data-scope attributes**. |
-| Marking a user superuser to fix a permission gap. | Works, but bypasses every check — including ones the user shouldn't be bypassing. | Add the missing permission to one of their roles instead. |
+| **Disable** or **Remove** is greyed out. | It is your own account, or the last enabled superuser. | Another administrator does it, or another superuser is made first. |
+| Marking a user superuser to fix a permission gap. | Works, but bypasses every check — including ones the user shouldn't be bypassing. | Add the missing permission to one of their roles instead — [Check a user](./check-a-user.md) names it. |
 
 ---
 
 ## What's next
 
 - [Roles and permissions](./roles-and-permissions.md) — what to assign once a user is created.
+- [Check a user](./check-a-user.md) — what a person can use, entry by entry.
 - [Sign-in](./sign-in.md) — how users actually authenticate.
 - [Encrypted secrets](./encrypted-secrets.md) — the 🔒 toggle for credentials elsewhere in the framework.

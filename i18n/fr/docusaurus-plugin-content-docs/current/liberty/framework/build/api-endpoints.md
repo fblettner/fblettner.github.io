@@ -196,6 +196,7 @@ Chaque ligne commence par une pastille — la méthode HTTP, **FN** pour un poin
 | **Créer à partir de…** | Écrit un point d'accès d'après ce que le serveur décrit — voir [plus bas](#create-from). Affiché quand le connecteur a des générateurs. |
 | **Vérifier N générés** | Affiché quand le connecteur contient des points d'accès générés : réinterroge le serveur pour chacun et liste ceux qui ne correspondent plus. |
 | **N générateurs** | Déplie les générateurs déclarés par le connecteur — un id, ce qu'il crée, la fonction du plugin, une description — pour les modifier ou **Ajouter un générateur**. |
+| **N exports** | Déplie les exports déclarés par le connecteur — un id, ce qu'il écrit, la fonction du plugin, une description, et *Importer aussi dans l'autre outil (expérimental)* — pour les modifier ou **Ajouter un export**. Voir [Exporter vers un autre outil](#export). |
 
 Le nom d'un point d'accès est unique dans son connecteur : deux points d'accès de même nom sont refusés au chargement de la configuration, comme deux requêtes de même nom dans un connecteur SQL.
 
@@ -214,6 +215,7 @@ Un point d'accès s'ouvre sur un flux de quatre cartes, l'une sous l'autre sur u
 | **Nom**, **Libellé**, **Description** | L'identifiant utilisé par les actions et les permissions, le libellé court des listes, une phrase de description. |
 | **Modifie des données** | À cocher quand l'appel soumet, crée ou lance quelque chose — voir [Les points d'accès qui modifient des données](#writable). |
 | **Groupe** | Le titre sous lequel le point d'accès est rangé. Affichage seulement. |
+| **Autre outil** | **Exporter…** — écrit le point d'accès en fichiers qu'un autre outil importe. Présent quand le connecteur déclare un export — voir [Exporter vers un autre outil](#export). |
 | **Créé à partir de** | Pour un point d'accès généré, son origine, avec **Modifier…** et **Actualiser depuis le serveur** — voir [plus bas](#create-from). |
 
 ### Entrées \{#inputs\}
@@ -227,7 +229,10 @@ Chaque **paramètre** est une ligne — son nom, son libellé, sa valeur par dé
 | **Exemple**, **Aide — quoi y mettre** | Affichés sous le champ partout où le point d'accès se renseigne, et transmis à l'assistant IA. |
 | **Valeurs autorisées** | Une liste fermée : le champ devient une liste déroulante, toute autre valeur est refusée avant tout envoi, et la casse est corrigée. |
 | **Obligatoire** | Un appel sans ce paramètre est refusé avant tout envoi. |
+| **Date** | La variable est une date : une valeur donnée sous la forme `2026-12-07` — les champs date de Liberty, l'assistant — est envoyée au format de date du connecteur. Voir [Les dates envoyées au serveur](../connectors.md#api-dates). |
 | **Liste où choisir (un lookup du dictionnaire)**, **Connecteur du lookup**, **Ce qui restreint la liste** | La valeur du paramètre se choisit dans un lookup du dictionnaire partout où le point d'accès se renseigne — la page d'appel qu'ouvre une entrée de menu de type point d'accès, une étape de test, un écran. Indiquer le connecteur du lookup : un connecteur API n'a pas de périmètre de dictionnaire propre. Voir [Un paramètre choisi dans une liste](./queries/parameter-binding.md#param-lookup). |
+
+Quand le connecteur n'écrit ni ne détecte de format de date, un point d'accès doté de variables date le signale au-dessus d'elles : *Les dates de … sont envoyées telles quelles (2026-12-07)… Renseignez-le sous Connexion → Format de date.*
 
 **La langue du lecteur.** Un point d'accès qui déclare un paramètre nommé `LIBERTY_LANG` reçoit `en` ou `fr` — la langue de l'utilisateur qui le lit — quand un écran ou un lookup le lit. C'est le serveur qui le renseigne, jamais l'appelant, comme `:LIBERTY_POOL` pour une requête, et un écran ne le propose pas en saisie : un lookup sur un point d'accès dont les libellés existent en deux langues les présente dans celle du lecteur.
 
@@ -351,12 +356,98 @@ Les générateurs du connecteur AIS de JD Edwards sont décrits dans [Nomajde �
 
 ---
 
+## Exporter vers un autre outil \{#export\}
+
+Un point d'accès construit dans Liberty peut être remis à un autre outil sous forme de fichiers à importer — pour JD Edwards, un point d'accès sur un écran écrit en orchestration Orchestrator Studio, avec sa requête de service (voir [Nomajde](../../nomajde/ais/create-from.md)). La façon de l'écrire appartient à l'application derrière le connecteur : un **export** est une fonction de son plugin, déclarée sur le connecteur sous **N exports** (un id, *Ce qu'il écrit*, la fonction, une description).
+
+Sur un point d'accès, **Autre outil → Exporter…** ouvre la fenêtre :
+
+<svg viewBox="0 0 1200 358" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="epx-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="epx-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="epx-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="epx-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="324" rx="14" fill="url(#epx-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Exporter sales_order_add</text>
+  <line x1="220" y1="62" x2="980" y2="62" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="84" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">La description de l'export : ce qu'il écrit, comment l'autre outil l'importe.</text>
+  <text x="240" y="110" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FICHIERS</text>
+  <rect x="240" y="118" width="720" height="26" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="135" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">ServiceRequests/SR_SalesOrderAdd.xml</text>
+  <rect x="850" y="120" width="100" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="900.0" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Télécharger</text>
+  <rect x="240" y="144" width="720" height="26" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="161" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">Orchestrations/ORCH_SalesOrderAdd.xml</text>
+  <rect x="850" y="146" width="100" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="900.0" y="160.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Télécharger</text>
+  <text x="240" y="196" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IMPORT INTO THE ORCHESTRATOR STUDIO · EXPÉRIMENTAL</text>
+  <rect x="240" y="204" width="720" height="24" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="220" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">SR_SalesOrderAdd</text>
+  <rect x="480" y="208" width="51" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="505.5" y="219.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">nouveau</text>
+  <rect x="240" y="228" width="720" height="24" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="244" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">ORCH_SalesOrderAdd</text>
+  <rect x="480" y="232" width="51" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="505.5" y="243.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">nouveau</text>
+  <rect x="240" y="262" width="90" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="285.0" y="276.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ Vérifier</text>
+  <rect x="338" y="262" width="229" height="22" rx="5" fill="url(#epx-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="452.5" y="276.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⤒ Import into the Orchestrator Studio</text>
+  <line x1="220" y1="298" x2="980" y2="298" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="840" y="308" width="120" height="22" rx="5" fill="url(#epx-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="900.0" y="322.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Tout télécharger</text>
+  <rect x="760" y="308" width="70" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="795.0" y="322.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Fermer</text>
+  <rect x="680" y="308" width="70" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="715.0" y="322.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retour</text>
+  <rect x="20" y="70" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="85" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Demandé d'abord</text>
+  <text x="30" y="98" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les questions de la fonction</text>
+  <line x1="200" y1="87.0" x2="240" y2="80" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="20" y="130" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="145" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Les fichiers</text>
+  <text x="30" y="158" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un par un, ou tous</text>
+  <line x1="200" y1="147.0" x2="240" y2="140" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="20" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Expérimental</text>
+  <text x="30" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">activé par connecteur</text>
+  <line x1="200" y1="237.0" x2="240" y2="196" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Vérifier</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nouveau · existe · refusé</text>
+  <line x1="1000" y1="217.0" x2="550" y2="216" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="1000" y="262" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="277" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">L'import</text>
+  <text x="1010" y="290" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">si tous les fichiers sont nouveaux</text>
+  <line x1="1000" y1="279.0" x2="567" y2="273" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="1000" y="302" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="317" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tout télécharger</text>
+  <text x="1010" y="330" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Liberty n'écrit rien</text>
+  <line x1="1000" y1="319.0" x2="960" y2="319" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+</svg>
+
+1. La fonction pose d'abord ses questions — un nom, un choix, ce qui dépend du point d'accès — ; un export qui ne sait pas écrire ce point d'accès en donne aussitôt la raison. Avec plusieurs exports, **Écrit en** désigne celui à utiliser.
+2. **Écrire les fichiers** — le point d'accès est transmis tel qu'il est en cours de modification, enregistré ou non ; les fichiers s'affichent, chacun avec **Télécharger**, et **Tout télécharger** les remet ensemble. **Retour** ramène aux questions.
+
+Liberty n'écrit rien sur le serveur. Les fichiers sont contrôlés avant d'être remis : un chemin relatif pour chacun, du texte ou du base64, 5 Mo au total.
+
+:::caution[Expérimental — l'import dans l'autre outil]
+Un export peut aussi remettre lui-même ses fichiers à l'autre outil, quand son application le sait. L'option s'active connecteur par connecteur — **Importer aussi dans l'autre outil (expérimental)** sous l'export, désactivée par défaut : l'autre outil peut n'offrir pour cela qu'un service non documenté, qu'une nouvelle version peut modifier. Une fois activée, la fenêtre présente, après les fichiers, la section d'import de l'export : **Vérifier** indique comment l'outil lit chaque fichier — *nouveau*, *existe déjà*, *refusé*, sans rien créer —, et l'import n'est proposé que si tous les fichiers sont nouveaux. Il s'exécute avec le compte du connecteur, et chaque import est inscrit au journal du serveur avec le nom de qui l'a demandé.
+:::
+
+L'export est l'affaire d'un développeur : la page Connecteurs, comme la route d'export, est réservée à un développeur (`liberty:develop`) ou à un superutilisateur. L'assistant IA exporte aussi un point d'accès (`export_endpoint`) : il pose les mêmes questions et propose les fichiers dans une carte, dont *Télécharger* les remet au navigateur.
+
+---
+
 ## Les points d'accès qui modifient des données \{#writable\}
 
 Un point d'accès marqué **Modifie des données** est traité à part :
 
 - un écran peut le désigner comme insertion, mise à jour ou suppression — voir [Un écran sur un point d'accès d'API](./screens/api-screens.md#save) ;
-- l'**assistant IA** ne l'appelle pas comme une lecture : il faut que l'*Outil API* et les *Outils d'écriture* soient activés dans **Administrer → App → Assistant IA**, que l'utilisateur soit autorisé à modifier des données par l'assistant, et l'assistant propose une **carte** dans la conversation — rien n'est envoyé tant que l'utilisateur ne l'applique pas. En MCP, *Autoriser les modifications en MCP* est également nécessaire ;
+- l'**assistant IA** ne l'appelle pas comme une lecture : il faut que les *Outils d'écriture* soient activés dans **Administrer → App → Assistant IA** — l'*Outil API* n'est pas nécessaire pour cela —, que l'utilisateur soit autorisé à modifier des données par l'assistant et détienne la permission du point d'accès, et l'assistant propose une **carte** dans la conversation — rien n'est envoyé tant que l'utilisateur ne l'applique pas. En MCP, *Autoriser les modifications en MCP* est également nécessaire ;
 - l'appel est consigné dans l'[utilisation de l'IA](../../monitoring/ai-usage.md), comme les autres modifications faites par l'assistant.
 
 Un point d'accès non marqué est traité comme une lecture : **marquer tous les points d'accès qui écrivent**.

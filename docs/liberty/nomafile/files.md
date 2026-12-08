@@ -1,12 +1,12 @@
 ---
 title: The Files page
-description: "Files → Files: the folders a user may open as cards, a folder's tree and content, drag and drop of files and whole folders, a file opened in a panel or full screen, download as zip, Send by e-mail, Signal to…, Send to… another system, move, rename, delete and Recently deleted, comments, versions, activity, Notify me."
-keywords: [Files, nomafile, upload, drag and drop, preview, PDF, XML, zip, e-mail, signal, Send to, versions, comments, activity, Recently deleted, Notify me]
+description: "Files → Files: the folders a user may open as cards — his personal folder first, the folders shared with him after —, Share on a folder he manages, a folder's tree and content, drag and drop of files and whole folders, a file opened in a panel or full screen, download as zip, Send by e-mail, Signal to…, Send to… another system, move, rename, delete and Recently deleted, comments, versions, activity, Notify me."
+keywords: [Files, NomaFile, nomafile, personal folder, My folder, Share, upload, drag and drop, preview, PDF, XML, zip, e-mail, signal, Send to, versions, comments, activity, Recently deleted, Notify me]
 ---
 
 # The Files page
 
-**Files → Files** is where users work with the folders they are given. It opens on **their folders**, one card each — its label, its description and the user's level there (*Read*, *Read & write*, *Manage*) —, a person icon marking a folder of his own. A click on a card opens the folder.
+**Files → Files** is where users work with the folders they are given. It opens on **their folders**, one card each — its label, its description and the user's level there (*Read*, *Read & write*, *Manage*). **My folder**, the user's personal folder, comes first, marked with a person icon; the folders colleagues shared with him come last, each named after its owner (*JSMITH's folder*) and marked with a group icon. A click on a card opens the folder. A link of the [Overview](./home.md), or of a notice, opens the page straight on its folder.
 
 ---
 
@@ -146,10 +146,106 @@ keywords: [Files, nomafile, upload, drag and drop, preview, PDF, XML, zip, e-mai
 The page is laid out in three parts:
 
 - **the tree** on the left: **‹ My folders** back to the cards, then the folders the user may open, their sub-folders read as they are unfolded. It folds away to give the list room (the choice is kept in the browser). **Recently deleted (n)** sits under it when files were deleted in the folder;
-- **the list** in the middle: the path at the top, each part a link; **Find in this folder…**; **Notify me**; **New folder** and **Upload** (with its button for a whole folder) when the user may write. Folders come first, then the files, with their **Name**, **Size**, **Changed** (*2 h ago*, the exact time on hover) and **By** (who last put the file); a version count and a comment count beside a file's name; a lock beside a folder the user only passes through. A click on a column title sorts by it;
+- **the list** in the middle: the path at the top, each part a link; **Find in this folder…**; **Notify me**; **Share** on a folder the user manages; **New folder** and **Upload** (with its button for a whole folder) when the user may write. Folders come first, then the files, with their **Name**, **Size**, **Changed** (*2 h ago*, the exact time on hover) and **By** (who last put the file); a version count and a comment count beside a file's name; a lock beside a folder the user only passes through. A click on a column title sorts by it;
 - **the file's panel** on the right, when a file is picked. Its edge is dragged to widen or narrow it; a double-click puts it back to its width.
 
 A folder the user may only read says so when something is dropped on it.
+
+---
+
+## Personal folders and sharing \{#personal\}
+
+When a superuser has turned the [personal folders](./folders-and-access.md#personal) on, each user finds **My folder** first among his cards: a sub-folder named after him, made the first time he opens it. He holds **Manage** there and does everything; nobody else sees it — an administrator excepted — unless he shares it. Turned off, the personal folders are hidden and their files stay on the server.
+
+**Share**, in the list's bar, opens on the folder open — the personal folder, or any folder the user manages, a sub-folder included:
+
+<svg viewBox="0 0 1200 338" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="nfsh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nfsh-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nfsh-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nfsh-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="284" rx="14" fill="url(#nfsh-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Share My folder › Contracts</text>
+  <text x="960" y="46" fill="#94a3b8" fontSize="12" textAnchor="end" fontFamily="system-ui, sans-serif">✕</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Who may use this folder besides you: a colleague or a role, here and in its sub-folders.</text>
+  <line x1="240" y1="84" x2="960" y2="84" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="106" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">●</text>
+  <text x="264" y="106" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Role · Accounting</text>
+  <rect x="650" y="92" width="187" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="651" y="93" width="43" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="672.5" y="106.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="695" y1="97" x2="695" y2="109" stroke="#334155" strokeWidth="1"/>
+  <text x="738.5" y="106.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read &amp; write</text>
+  <line x1="782" y1="97" x2="782" y2="109" stroke="#334155" strokeWidth="1"/>
+  <text x="809.5" y="106.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Manage</text>
+  <rect x="905" y="92" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="932.5" y="106.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <line x1="240" y1="122" x2="960" y2="122" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="144" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">●</text>
+  <text x="264" y="144" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">JSMITH</text>
+  <rect x="650" y="130" width="187" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="672.5" y="144.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <rect x="696" y="131" width="85" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="738.5" y="144.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Read &amp; write</text>
+  <line x1="782" y1="135" x2="782" y2="147" stroke="#334155" strokeWidth="1"/>
+  <text x="809.5" y="144.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Manage</text>
+  <rect x="905" y="130" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="932.5" y="144.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <line x1="240" y1="160" x2="960" y2="160" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="182" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">●</text>
+  <text x="264" y="182" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">ADUPONT</text>
+  <text x="315.16" y="182" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">· set on My folder</text>
+  <rect x="650" y="168" width="187" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="651" y="169" width="43" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="672.5" y="182.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="695" y1="173" x2="695" y2="185" stroke="#334155" strokeWidth="1"/>
+  <text x="738.5" y="182.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read &amp; write</text>
+  <line x1="782" y1="173" x2="782" y2="185" stroke="#334155" strokeWidth="1"/>
+  <text x="809.5" y="182.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Manage</text>
+  <line x1="240" y1="198" x2="960" y2="198" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="214" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="228.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">A colleague or a role…</text>
+  <rect x="510" y="213" width="187" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="511" y="214" width="43" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="532.5" y="228.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="555" y1="218" x2="555" y2="232" stroke="#334155" strokeWidth="1"/>
+  <text x="598.5" y="228.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read &amp; write</text>
+  <line x1="642" y1="218" x2="642" y2="232" stroke="#334155" strokeWidth="1"/>
+  <text x="669.5" y="228.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Manage</text>
+  <rect x="707" y="214" width="50" height="22" rx="5" fill="url(#nfsh-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="732.0" y="228.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Share</text>
+  <line x1="220" y1="258" x2="980" y2="258" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="910" y="270" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="935.0" y="284.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Close</text>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Who has access</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one line per colleague or role</text>
+  <line x1="200" y1="99.0" x2="260" y2="102" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfsh-arrow)"/>
+  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Set above</text>
+  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">shown, changed here</text>
+  <line x1="200" y1="177.0" x2="264" y2="182" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfsh-arrow)"/>
+  <rect x="20" y="232" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="247" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Share with</text>
+  <text x="30" y="260" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a user or a role, a level</text>
+  <line x1="200" y1="249.0" x2="240" y2="225" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfsh-arrow)"/>
+  <rect x="1000" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Remove</text>
+  <text x="1010" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">takes back what is set here</text>
+  <line x1="1000" y1="99.0" x2="960" y2="103" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfsh-arrow)"/>
+  <rect x="1000" y="176" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="191" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Level</text>
+  <text x="1010" y="204" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one click changes it</text>
+  <line x1="1000" y1="193.0" x2="837" y2="179" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfsh-arrow)"/>
+</svg>
+
+- each line is a colleague or a role with access there: its level — **Read**, **Read & write**, **Manage** — changed with one click, **Remove** to take back what is set here; a share set on a folder above is shown with where it is set (*set on My folder*), and a level picked here replaces it for that colleague;
+- **A colleague or a role…**, a level, **Share** gives access to that folder and its sub-folders.
+
+What each level allows: [Rights](./overview.md#rights). A colleague given access finds the folder among his cards, after his own folders. **Signal to…** on a file of a personal folder names back a colleague the folder is not shared with.
 
 ---
 
@@ -219,7 +315,7 @@ The dialog asks the **Destination**, then the values the destination asks at sen
 
 ## Access \{#access\}
 
-The page is given by the **Files — user** and **Files — administrator** roles. What a user may do in each folder follows its [rights](./overview.md#rights).
+The page is given by the **Files — user** and **Files — administrator** roles; **Share** is offered on the folders the user manages. What a user may do in each folder follows its [rights](./overview.md#rights). A role built by hand that sets the **Files** entry to **Read** lists the folders and the files but opens none — see [Access](./overview.md#access).
 
 ---
 
@@ -235,4 +331,5 @@ The page is given by the **Files — user** and **Files — administrator** role
 ## See also
 
 - [Files](./overview.md)
+- [Overview](./home.md)
 - [Folders & access](./folders-and-access.md)

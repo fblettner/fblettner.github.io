@@ -360,6 +360,8 @@ The step's form asks five questions, in the order a person asks them — **The f
 
 Picking a source empties the fields of the others. A file given when the job is started always wins.
 
+A **File on the server** or a **Folder** outside the jobs' work area makes the job wait for a superuser's [approval](./jobs/create.md#approval) of the step; a file given when the job is started needs none.
+
 ### How to read it \{#file-load-reading\}
 
 | Field | Default | Notes |
@@ -503,6 +505,10 @@ Calls a function of an application's plugin.
 - under the field, what is stored (`module:function`) and the description in full; a name the list does not hold can still be typed, and the line under it says *not among the functions the applications ship: check the name*.
 
 The function receives its arguments as keyword arguments and, when it declares them by name, `connectors` (the connector registry), `ctx` (the run: `ctx.run_id`, `ctx.job_id`, `ctx.trigger`) and `settings`. It may be `async` or not. Its return value: an `int` is the number of rows affected, a `dict` is kept as the step's details, `None` is fine; an exception fails the step. To reach the run log, write with a logger of a registered namespace. The full contract is in [Write a callable](../framework/build/plugins/write-a-callable.md).
+
+**Which functions.** The step runs a function of an application's plugins, or one of the framework's own job functions — those the picker lists, such as `liberty.kept:j_keep`. A function of the Python standard library (`os:system`, `subprocess`, `shutil`…) or of an installed package is refused when the job is saved, and again when the step runs. A job that a save leaves unchanged is not checked again. The arguments the server hands the function — `connectors`, `ctx`, `settings`… — are never given by the step: a step argument of one of those names is refused.
+
+**A superuser approves it.** A job holding a python step runs only once a superuser has approved that step as it is — see [Create a job](./jobs/create.md#approval).
 
 ### Prepare a kept answer \{#kept\}
 

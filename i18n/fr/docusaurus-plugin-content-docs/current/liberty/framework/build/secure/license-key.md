@@ -1,12 +1,12 @@
 ---
 title: Clé de licence
-description: "La clé de licence de Liberty Next : ce qu'elle active (Nomasx-1, Nomajde — une application, une autre ou toutes), les connecteurs et tâches rattachés à une application, où la coller (Liberty Next → Administrer → App → Licence), comment la vérifier (liberty-license, /api/license), ce qui se passe sans elle, et comment la remplacer avant son expiration."
-keywords: [Liberty Next, licence, clé de licence, Nomasx-1, Nomajde, Paramètres App, liberty-license, api license, expiration, mode restreint]
+description: "La clé de licence de Liberty Next : ce qu'elle active (NomaSX1, NomaJDE — une application, une autre ou toutes), les connecteurs et tâches rattachés à une application, où la coller (Liberty Next → Administrer → App → Licence), comment la vérifier (liberty-license, /api/license), ce qui se passe sans elle, et comment la remplacer avant son expiration."
+keywords: [Liberty Next, licence, clé de licence, NomaSX1, NomaJDE, Paramètres App, liberty-license, api license, expiration, mode restreint]
 ---
 
 # Clé de licence
 
-Les applications sous licence — **Nomasx-1** et **Nomajde** — sont activées par une clé de licence fournie par Nomana-IT.
+Les applications sous licence — **NomaSX1** et **NomaJDE** — sont activées par une clé de licence fournie par Nomana-IT.
 
 Liberty Next est lui-même publié sous **Business Source License 1.1** : code source disponible, libre de lecture, de modification et de fork, et d'exploitation en production pour sa propre organisation et les applications construites dessus — ces applications, leur configuration et leurs plugins restent à leur auteur. Vendre Liberty Next lui-même, ou une version modifiée, ou le proposer en service hébergé payant demande l'accord écrit de Nomana-IT. Chaque version passe sous licence GNU AGPL v3 ou ultérieure quatre ans après sa sortie. Les applications de Nomana-IT sont des produits distincts, sous leurs propres conditions.
 
@@ -138,7 +138,7 @@ Avant de la coller, la clé peut être vérifiée sur le serveur : `liberty-lice
 |---|---|
 | La ligne **Licence** de la page App, et l'en-tête de sa section | *configurée*, ou *absente — mode restreint*. |
 | `liberty-license status` | Validité, produits couverts, date d'expiration de la clé configurée. |
-| `GET /api/license` | `{mode, customer, plan, apps, expires_at, error}`. |
+| `GET /api/license` | Pour tout utilisateur connecté, `{mode, valid, error}` — si les applications sous licence fonctionnent et, sinon, pourquoi (le bandeau). Pour un superutilisateur, en plus `customer`, `email`, `plan`, `apps` et `expires_at`. |
 | `GET /info` | `license.mode` : `full` ou `restricted`. |
 | **Surveillance**, bloc *Exécution* | La ligne **Licence** : *complète* avec le client, l'offre et les applications couvertes — voir [Surveillance](../../../monitoring/dashboard.md#runtime). |
 
@@ -146,7 +146,7 @@ Avant de la coller, la clé peut être vérifiée sur le serveur : `liberty-lice
 
 ## Ce que couvre une clé \{#coverage\}
 
-Une clé couvre une application sous licence, une autre, ou toutes — selon l'offre souscrite. Une clé qui ne nomme aucune application les couvre toutes. `liberty-license status`, `GET /api/license` et la ligne **Licence** de la page Surveillance indiquent les applications couvertes.
+Une clé couvre une application sous licence, une autre, ou toutes — selon l'offre souscrite. Une clé qui ne nomme aucune application les couvre toutes. `liberty-license status`, `GET /api/license` (pour un superutilisateur) et la ligne **Licence** de la page Surveillance indiquent les applications couvertes.
 
 Une application que la clé ne couvre pas n'est proposée nulle part — elle n'est pas seulement absente du menu :
 

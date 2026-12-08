@@ -1,7 +1,7 @@
 ---
 title: Cutover plans
-description: "Reviews → Cutover plans in Nomajde: the go-live of a JD Edwards EnterpriseOne Tools upgrade, an application upgrade or an implementation project, task by task — three templates ready to use, planned, rehearsed on a lower environment and run live — and the Sample cutover plans job."
-keywords: [Nomajde, JD Edwards, JDE E1, cutover plan, go-live, Tools upgrade, application upgrade, implementation project, data migration, cut-off, rehearsal, go / no-go, hypercare, runbook]
+description: "Reviews → Cutover plans in Nomajde: the go-live of a JD Edwards EnterpriseOne Tools upgrade, an application upgrade or an implementation project, task by task — three templates ready to use, planned, rehearsed on a lower environment and run live — the project's people and who is told, the Excel runbook followed by the teams and imported back, a plan moved between installations, and the Sample cutover plans job."
+keywords: [Nomajde, JD Edwards, JDE E1, cutover plan, go-live, Tools upgrade, application upgrade, implementation project, data migration, cut-off, rehearsal, go / no-go, hypercare, runbook, Excel runbook, resources, referent, contributors, export plan]
 ---
 
 # Cutover plans
@@ -162,6 +162,17 @@ A plan made from a template is its own: tasks can be added, changed, removed, gi
 
 ---
 
+## Running a JD Edwards project with its plan \{#project\}
+
+Beyond its template, a plan holds the project's people and the details of each task, follows the teams in Excel and moves from one installation to another. On a JD Edwards project:
+
+- **The project's people** — the integrator's consultants, the CNC and DBA teams, the key users of each module, a hosting provider — are the plan's [resources](../../framework/cutover/views.md#resources). **Take the names from the tasks** makes them from the owners the tasks hold; a person without a Liberty account is told by e-mail when a task of theirs may start.
+- **Each task's details** — **Application** (*JDE*, a third-party tool, *Excel*), **Entity** (*ALL*, or a company on an implementation project going live company by company), the **Referent** who validates it — a key user for a business check —, the **Contributors** beside the owner, and the **File** it uses (a setup workbook, a script) — let each team filter the tasks and the live board on its own part — see [What a task holds](../../framework/cutover/overview.md#task-fields).
+- **The Excel runbook** goes to the teams who follow the cutover in Excel — the integrator's, a supplier's — and comes back filled: **Import the runbook** shows each change before it is applied — see [Excel runbook](../../framework/cutover/views.md#excel).
+- **A plan prepared on another installation** — the integrator's, a test platform — comes to the production installation with **Export** and **Import a plan**, its tasks back to *To do* — see [Move a plan to another installation](../../framework/cutover/overview.md#transfer).
+
+---
+
 ## The plans of each environment \{#environment\}
 
 The plans follow the [environment picked](../overview.md#environment): the plans of production and those of a test environment are listed apart. A rehearsal is still run from the production plan — the **Environment** of the run names where it takes place (`PY920`, a pre-production) — see [Rehearsals and go-live](../../framework/cutover/runs.md#start).
@@ -176,7 +187,7 @@ The job **Sample cutover plans** (`nomajde-cutover-samples`), under **Demonstrat
 
 ## Access \{#access\}
 
-The page is the **Cutover plans** entry of the **Reviews** folder. On a role, the entry (or the folder) in **Read** opens the plans, their views, their runs and the Excel runbook; in **Read and change**, it also creates and changes plans and runs them (see [The Access tab](../../framework/build/secure/roles-and-permissions.md#access)). Among the [predefined roles](../overview.md#roles), the **Cutover lead** and the **Administrator** hold it in read and change; the **Developer** and the **Platform operator** in read.
+The page is the **Cutover plans** entry of the **Reviews** folder. On a role, the entry (or the folder) in **Read** opens the plans, their views, their runs and their resources, downloads the Excel runbook and exports a plan; in **Read and change**, it also creates and changes plans, tasks and resources, imports a plan or a filled runbook, and runs them (see [The Access tab](../../framework/build/secure/roles-and-permissions.md#access)). Among the [predefined roles](../overview.md#roles), the **Cutover lead** and the **Administrator** hold it in read and change; the **Developer** and the **Platform operator** in read.
 
 Running the *Sample cutover plans* job is granted like any other job.
 
@@ -185,7 +196,7 @@ Running the *Sample cutover plans* job is granted like any other job.
 ## Tips & best practices \{#tips\}
 
 - Start from the template closest to the project, then remove what does not apply — the *New infrastructure* section when the platform stays, for example.
-- Give each window task an owner who is a Liberty user: during the go-live, they are told when their task may start.
+- Give each window task an owner who is a Liberty user: during the go-live, they are told when their task may start. Add the people without an account as resources with their e-mail.
 - Rehearse on a refreshed copy of production, then take the rehearsal's durations as the plan before the go / no-go.
 
 ---

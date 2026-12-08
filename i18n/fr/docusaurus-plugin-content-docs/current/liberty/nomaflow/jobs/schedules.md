@@ -376,6 +376,8 @@ Le panneau **Planifications manquées** de la page des Tâches (à côté du pan
 
 La politique s'enregistre dans `jobs.toml`, sous `[meta.missed]`. Une heure manquée n'est enregistrée qu'une fois : un redémarrage ne la signale pas de nouveau.
 
+Une tâche *En attente d'approbation* — ses étapes qui atteignent le serveur n'ont pas encore été approuvées par un superutilisateur, voir [Créer une tâche](./create.md#approval) — ne s'exécute pas sur sa planification : chaque déclenchement est consigné comme une exécution à l'état **CANCELED** qui en donne la raison (*not run (the schedule …)*), et aucune alerte de planification manquée ou de retard n'est levée pour elle. La vue Planning affiche l'étiquette à côté de la tâche.
+
 ---
 
 ## Suspendre une planification \{#pause\}

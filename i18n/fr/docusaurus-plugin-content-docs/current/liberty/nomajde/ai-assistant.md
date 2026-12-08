@@ -1,6 +1,6 @@
 ---
 title: Assistant IA
-description: "Ce que connaît l'assistant IA dans Nomajde : huit outils en lecture seule sur les références croisées de JD Edwards EnterpriseOne, l'analyse de montée de version, les performances de la plateforme, les droits d'exécution d'un objet, les orchestrations et le paramétrage d'une version, trois procédures guidées, les questions de départ Montée de version et Plateforme, et les pages Références croisées, Préparer la montée de version et Performance qui lui indiquent ce qui est affiché, et « Demander à l'assistant » en fin de menu des lignes du contrôle de santé, des fonctions métier et du journal OMW — toujours sous les permissions des pages elles-mêmes."
+description: "Ce que connaît l'assistant IA dans Nomajde : huit outils en lecture seule sur les références croisées de JD Edwards EnterpriseOne, l'analyse de montée de version, les performances de la plateforme, les droits d'exécution d'un objet, les orchestrations et le paramétrage d'une version, un outil qui exporte un point d'accès en orchestration, cinq procédures guidées, les questions de départ Montée de version et Plateforme, et les pages Références croisées, Préparer la montée de version et Performance qui lui indiquent ce qui est affiché, et « Demander à l'assistant » en fin de menu des lignes du contrôle de santé, des fonctions métier et du journal OMW — toujours sous les permissions des pages elles-mêmes."
 keywords: [Nomajde, assistant IA, JD Edwards, JDE E1, références croisées, où utilisé, montée de version, reprise, performance, sécurité, droits d'accès, orchestrations, versions, options de traitement, sélection des données, procédures, questions de départ, MCP, Claude Desktop, Claude Code]
 ---
 
@@ -68,7 +68,7 @@ Le fonctionnement de l'assistant — le panneau, les conversations, les cartes �
 
 ## Ce qu'on peut lui demander \{#tools\}
 
-Huit outils, **tous en lecture seule** : ils lisent JD Edwards et les analyses, sans jamais rien modifier.
+Huit outils **lisent** JD Edwards et les analyses, sans jamais rien modifier ; un neuvième, pour les développeurs, **propose une modification** sur une carte — rien n'est fait avant l'application de la carte.
 
 | Outil | Ce qu'il donne | Par exemple |
 |---|---|---|
@@ -79,6 +79,7 @@ Huit outils, **tous en lecture seule** : ils lisent JD Edwards et les analyses, 
 | **Conseils de performance** (`nomajde_performance_advice`) | Ce qui ralentit la plateforme maintenant, le plus lourd d'abord, chaque ligne avec ce qu'elle signifie et que faire. | *JD Edwards est lent : par où commencer ?* |
 | **Droits sur un objet** (`nomajde_object_access`) | Qui peut lancer une application ou un état, et ce qui est accordé à un utilisateur ou à un rôle — voir [ci-dessous](#object-access). | *Qui peut lancer P4210 ?* · *JSMITH peut-il le modifier ?* |
 | **Orchestrations** (`nomajde_orchestrations`) | Les orchestrations que présente JD Edwards, retrouvées par des mots de leur nom, de leur description ou de leur catégorie (avec leur nombre total), ou une orchestration décrite : son rôle, sa version, les entrées qu'elle attend et ce qu'elle renvoie. | *Existe-t-il une orchestration qui crée une commande client ?* |
+| **Exporter en orchestration** (`nomajde_export_orchestration`) | Transforme un point d'accès du connecteur AIS qui saisit quelque chose en orchestration de l'Orchestrator Studio : une carte indique ce qui sera créé — ou remplacé — dans JD Edwards, et le point d'accès qui la lance. Voir [Exporter en orchestration](./ais/export-orchestration.md#assistant). | *Fais une orchestration du point d'accès qui ajoute une commande client.* |
 | **Paramétrage d'une version** (`nomajde_version_options`) | Le paramétrage d'une version : pour un état, sa sélection des données et son tri en clair, ses options de traitement par onglet sous la forme *titre = valeur* et son imprimante ; pour une application, les valeurs de ses options de traitement. Les options vides sont comptées, pas listées. | *Quelles sont les options de traitement de P4210 ZJDE0001 ?* |
 
 Les pages répondent avec des milliers de lignes ; une réponse de l'assistant est réduite à ce qu'un modèle peut lire. Les **totaux comptent toujours tout**, et une liste indique combien de lignes elle a laissées de côté — la liste complète reste sur la page, où elle s'exporte.
@@ -101,12 +102,14 @@ La décision suit l'ordre de JD Edwards : les règles propres à l'utilisateur d
 
 ## Les procédures qu'il suit \{#playbooks\}
 
-À côté des procédures déjà livrées par Nomajde (créer un utilisateur, sécuriser une application, charger des valeurs UDC, préparer une montée de version, tester JD Edwards après une modification…), trois accompagnent les outils :
+À côté des procédures déjà livrées par Nomajde (créer un utilisateur, sécuriser une application, charger des valeurs UDC, préparer une montée de version, tester JD Edwards après une modification…), cinq accompagnent les outils :
 
 | Procédure | Ce que fait l'assistant |
 |---|---|
 | **Voir ce qu'une modification toucherait** | Identifie l'objet exactement, demande où il est utilisé, lit la réponse dans l'ordre — applications et états, vues et structures, règles d'événement —, puis les objets définis par l'utilisateur qui l'entourent, et rappelle les limites des références croisées. |
 | **Passer en revue les objets définis par l'utilisateur** | Les compte par type, liste ceux d'une application, décrit l'un d'eux et ce qui le porte, et renvoie à l'onglet *Objets définis par l'utilisateur* de la montée de version pour ceux à retester. |
+| **Créer un écran Liberty sur une application ou un formulaire JDE** | Construit lui-même les points d'accès, l'écran et son entrée de menu à partir des générateurs du connecteur AIS — l'application (P4210) recherchée, la clé, les champs et quelques colonnes de filtre demandés —, et les propose sur **une seule carte**. Pour un enregistrement saisi dans un formulaire en-tête + lignes (W4210A de P4210), il construit aussi le point d'accès du formulaire de saisie, renomme ses variables d'après les colonnes de l'écran et y fait pointer l'ajout de l'écran, sur deux cartes de plus ; un point d'accès déjà présent est reconstruit avec ce qui lui manque, et celui que plus rien n'utilise est supprimé. Voir [Créer à partir de…](./ais/create-from.md#application). |
+| **Transformer un point d'accès en orchestration** | Retrouve le point d'accès, demande un nom métier court, puis propose la carte qui crée l'orchestration dans JD Edwards et le point d'accès qui la lance — ou, sur demande, les deux fichiers seuls. Voir [Exporter en orchestration](./ais/export-orchestration.md#assistant). |
 | **JD Edwards est lent : où regarder** | Lit les conseils de performance, les reprend dans l'ordre, décrit les appelants d'une fonction métier lente, et précise ce que les chiffres ne disent pas (pas d'historique, ni AWR ni ASH). |
 
 La procédure de préparation d'une montée de version désigne l'outil correspondant : l'assistant lit l'état de la reprise au lieu de décrire les écrans.
@@ -155,7 +158,7 @@ L'entrée est proposée à qui peut utiliser l'assistant.
 
 ## Qui peut s'en servir \{#access\}
 
-Un outil est proposé à qui peut ouvrir la page dont il dépend : les trois outils des références croisées demandent les permissions de la page Références croisées (`plugin:nomajde.xref:*`), l'outil de montée de version celles de Préparer la montée de version (`plugin:nomajde.upgrade_view:*`), l'outil de performance celles de Performance (`plugin:nomajde.performance:*`). **Droits sur un objet** est proposé à l'**Administrateur de la sécurité** et à l'**Administrateur** ; **Orchestrations** et **Paramétrage d'une version** au **Développeur** et à l'**Administrateur** — les deux outils AIS demandent aussi la connexion AIS de Nomajde. Rien de plus à accorder : un rôle qui ouvre les pages dispose des outils, et l'assistant lui-même demande `ai:chat` — que détient chacun des [rôles prédéfinis](./overview.md#roles) de Nomajde.
+Un outil est proposé à qui peut ouvrir la page dont il dépend : les trois outils des références croisées à qui ouvre Références croisées, l'outil de montée de version à qui ouvre Préparer la montée de version, l'outil de performance à qui ouvre Performance — l'entrée de menu donne les fonctions de la page. **Droits sur un objet** est proposé à l'**Administrateur de la sécurité** et à l'**Administrateur** ; **Orchestrations** et **Paramétrage d'une version** au **Développeur** et à l'**Administrateur** — les deux outils AIS demandent aussi la connexion AIS de Nomajde. **Exporter en orchestration** est proposé à un développeur (`liberty:develop`) qui détient aussi `ai:write`, quand les **Outils d'écriture** de l'assistant sont activés. Rien de plus à accorder : un rôle qui ouvre les pages dispose des outils, et l'assistant lui-même demande `ai:chat` — que détient chacun des [rôles prédéfinis](./overview.md#roles) de Nomajde.
 
 ---
 

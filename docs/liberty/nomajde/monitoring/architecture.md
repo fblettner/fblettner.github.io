@@ -281,7 +281,7 @@ The diagram is drawn from what was read:
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry and the permissions `plugin:nomajde.architecture:*`. The predefined roles **Platform operator** and **Administrator** hold both (see [Predefined roles](../overview.md#roles)). It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./server-manager.md#connection)) and the JD Edwards database, with the statements the [Database audit](./database-audit.md) already sends: no new statement, no AWR, no ASH.
+The page shows to the roles that hold its menu entry, which gives the functions it reads with. The predefined roles **Platform operator** and **Administrator** hold it (see [Predefined roles](../overview.md#roles)). It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./server-manager.md#connection)) and the JD Edwards database, with the statements the [Database audit](./database-audit.md) already sends: no new statement, no AWR, no ASH.
 
 ---
 

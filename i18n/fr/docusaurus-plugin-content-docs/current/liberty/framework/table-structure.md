@@ -385,7 +385,7 @@ La structure est enregistrée avec la table dans `connectors.toml`, sous la clé
 
 ## Accès \{#access\}
 
-La page des connecteurs fait partie de l'espace Liberty Next : elle est réservée aux superutilisateurs. Le serveur le vérifie à chaque appel — aperçu, application, lecture, chargement.
+La page des connecteurs fait partie de l'espace Liberty Next : elle est réservée aux superutilisateurs et aux développeurs (`liberty:develop`) ; un développeur n'atteint jamais les tables des pools propres à Liberty — voir [Développeurs](build/secure/developers.md). Le serveur le vérifie à chaque appel — aperçu, application, lecture, chargement.
 
 ---
 

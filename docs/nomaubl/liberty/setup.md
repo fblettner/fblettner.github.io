@@ -120,13 +120,14 @@ The connector signs in on NomaUBL's login route (*OAuth2 / JWT*, endpoint path `
 
 ### The role of Liberty's account in NomaUBL \{#nomaubl-role\}
 
-Liberty's account signs in, then names the user each call is made for: NomaUBL applies that user's rights, not the account's. The account itself does three things, and its role in NomaUBL's [Roles](../configuration/security/roles.md) must allow them:
+Liberty's account signs in, then names the user each call is made for: NomaUBL applies that user's rights, not the account's. The account itself does four things, and its role in NomaUBL's [Roles](../configuration/security/roles.md) must allow them:
 
 - **Act for a user** — the feature that lets it name the signed-in user;
 - **Settings access** — the [users sync](#users-sync) creates NomaUBL's accounts and roles through it;
-- **every action** (no list of actions) — a scheduled job acts as Liberty's account: the platform import, the status retrieval, NomaUBL's own jobs.
+- **every action** (no list of actions) — a scheduled job acts as Liberty's account: the platform import, the status retrieval, NomaUBL's own jobs;
+- **NomaUBL's administration** — the calls of the administrators and superusers, and the management of NomaUBL's users and roles, its database and its upgrades, are made as Liberty's account — see [Calls made as Liberty's account](#as-liberty).
 
-A copy of NomaUBL's `admin` role with *Act for a user* ticked does all three.
+A copy of NomaUBL's `admin` role with *Act for a user* ticked does all four.
 
 :::info[Who did it]
 A call made for a user is that user's in NomaUBL: his role decides it, and NomaUBL's log names both him and Liberty's account he came through. Where an action carries a text — a status reason, a note — Liberty also adds the name of the Liberty user who did it: `[JSMITH via Liberty]`.
@@ -142,10 +143,19 @@ Liberty names the signed-in user to NomaUBL **on every call**, in a short-lived 
 2. **In Liberty, on the pool** — the same secret in **Signing key**. The connector's *Acting user* section already names NomaUBL's header, `X-Acting-User`.
 3. **For each user** — under **Liberty Next → Administer → Access → Users**, *Accounts on the applications*: his NomaUBL user name, when it differs from his Liberty name (blank: his Liberty user name). See [Users](../../liberty/framework/build/secure/users.md).
 
-Each Liberty user then needs an **enabled account in NomaUBL**, or NomaUBL refuses his calls: the job [Liberty users to NomaUBL](#users-sync) gives one to every user who has the application.
+Each Liberty user then needs an **enabled account in NomaUBL**, or NomaUBL refuses his calls — except those whose calls go as Liberty's account ([below](#as-liberty)): the job [Liberty users to NomaUBL](#users-sync) gives one to every user who has the application.
 
 - A job started by hand acts as the user who started it; a scheduled run acts as Liberty's account. The users sync and the demo corpus always act as Liberty's account.
 - Without the secret, every call is made as Liberty's account, and every user reads that account's inbox.
+
+### Calls made as Liberty's account \{#as-liberty\}
+
+NomaUBL refuses to be acted as an account whose role holds its Settings. So Liberty never names to NomaUBL:
+
+- **a holder of the *E-invoicing administrator* role, nor a Liberty superuser**: every call of theirs goes as Liberty's account. They need no NomaUBL account; NomaUBL's log names Liberty's account, and Liberty's log names who did it;
+- for **every user**, the calls that manage NomaUBL's users and roles (*Setup → Security*), the **initialization** of its database and its **upgrade history**: they go as Liberty's account, and Liberty's own permissions decide who reaches them.
+
+The call that tells Liberty who the signed-in user is in NomaUBL is still made as him.
 
 ### Actions follow the user's NomaUBL role \{#nomaubl-rights\}
 
@@ -165,7 +175,7 @@ The job **Liberty users to NomaUBL** keeps NomaUBL's accounts in step with Liber
 | **Account name** | His NomaUBL name under *Accounts on the applications*, else his Liberty user name — the name each call is made under. |
 | **NomaUBL role** | The one the role map gives for his Liberty roles; with several, the highest. A role the environment lacks is created first ([standard roles](#standard-roles)); failing that, the user is skipped and the run log says so. |
 | **Password** | None: the user comes through Liberty. |
-| **Superuser** | A Liberty superuser gets an account too, with at least the role `superuser_role` names — `admin` as delivered: he sees all of NomaUBL in Liberty. |
+| **Administrators and superusers** | A holder of *E-invoicing administrator* and a Liberty superuser act as [Liberty's account](#as-liberty) and need no NomaUBL account: none is made or changed for them, one they already have is left as it is — never disabled as a leaver —, and the run log says *acts as Liberty's account*. |
 | **Leavers** | An account the job created whose user no longer has NomaUBL — disabled, removed, role taken away — is disabled, never deleted. |
 | **Other accounts** | An account the job did not create — NomaUBL's own admin, an API account, Liberty's account — is never touched. |
 
@@ -182,7 +192,7 @@ The role map and its rules are parameters of the job, changed in **Nomaflow → 
 | `role_map` | `nomaubl_viewer = viewer, nomaubl_operator = operator, nomaubl_developer = developer, nomaubl_admin = admin` | Each Liberty role and the NomaUBL role it gives: reader → `viewer`, operator → `operator`, developer → `developer`, administrator → `admin`. |
 | `role_order` | `viewer, operator, developer, admin` | From the lowest to the highest: the highest of a user's roles wins. |
 | `default_role` | `viewer` | The NomaUBL role of a Liberty role that opens the menu without being in the map. |
-| `superuser_role` | `admin` | The least a Liberty superuser gets. Blank: only what his roles give. |
+| `superuser_role` | blank | The least NomaUBL role a Liberty superuser gets. Blank: a superuser counts through his roles only. |
 | `create_roles` | `yes` | Creates the standard roles an environment lacks; `no` never creates any. |
 
 ### Push a Liberty user \{#push-user\}
@@ -196,9 +206,9 @@ NomaUBL ships two roles, `admin` and `viewer`. The role map also names `operator
 | NomaUBL role | Mirrors | Gives |
 |---|---|---|
 | `operator` | *E-invoicing operator* | The dashboards, the invoices, the e-documents, e-reporting, the VAT declaration, the e-directory, the notifications, the audit report, the diagnostics and the e-invoicing documentation; every invoice action but deleting an invoice, deleting a lifecycle event and editing the raw UBL. No settings. |
-| `developer` | *E-invoicing developer* | The documents, the XSL editor, the UBL defaults, the PDF templates, processing and extraction, the e-documents, the diagnostics and the documentation. No invoice action, no settings. |
+| `developer` | *E-invoicing developer* | The documents, the XSL editor, the UBL defaults, the PDF templates, processing and extraction, the e-documents, the diagnostics and the documentation, with the action `integration.run` that NomaUBL asks on its processing routes (process, validate, BI Publisher extraction…). No invoice action, no settings. |
 
-Both cover every company. **Setup → Security → Roles** offers **Create the standard roles**: the missing ones are created in the environment picked, with a dry run if wanted — reserved to the *E-invoicing administrator* role.
+Both cover every company. A `developer` role already created in an environment keeps what it had: add `integration.run` to it there by hand, in NomaUBL's [Roles](../configuration/security/roles.md). **Setup → Security → Roles** offers **Create the standard roles**: the missing ones are created in the environment picked, with a dry run if wanted — reserved to the *E-invoicing administrator* role.
 
 ---
 

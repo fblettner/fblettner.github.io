@@ -343,7 +343,7 @@ Its schedule is changed, paused or resumed like any other — see [Schedules](..
 
 ## Access \{#access\}
 
-The page belongs to the Liberty Next workspace: superusers only. The server checks it on each call — reading the databases, backing one up, dropping one.
+The page belongs to the Liberty Next workspace: a developer (`liberty:develop`) reads the list and the figures, a backup or a drop is a superuser's — see [Developers](../framework/build/secure/developers.md). The server checks it on each call — reading the databases, backing one up, dropping one.
 
 ---
 

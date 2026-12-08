@@ -192,6 +192,8 @@ Restore is safe and reversible — the current state is snapshotted *first*, so 
 - A **file restore** writes the chosen version back and reloads the connectors so it is live immediately.
 - A **bundle restore** re-applies the screen and its captured dependencies together. Entities you have marked `override = true` on this install are **preserved**, so a local customisation survives the revert.
 
+A developer (`liberty:develop`) uses the History as well, without the files that hold the installation's secrets: the history of the application settings, the pools' file, the accounts, the roles and the theme is neither listed, read nor restored for him, and a version of `connectors.toml` is restored only when it leaves the pools as they are.
+
 ### Pruning
 
 Delete removes a single snapshot (or clears one file's / one screen's whole history). The live configuration is never touched by a delete — only the history is.

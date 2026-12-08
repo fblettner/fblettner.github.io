@@ -8,7 +8,7 @@ keywords: [Liberty Next, services, shared actions, notification step, flow desig
 
 A **service** composes several steps into one call: read a row, check it, call an endpoint, branch on the answer, write, answer. It is built by drawing — no code — and used two ways: a screen calls it from a button, or it is **exposed as an API endpoint** that a job, the assistant or an outside system calls like any other.
 
-Access: **Liberty Next → Logic → Services**, for superusers. A screen calls a service with `call_action`; see [Actions and lifecycle](./screens/actions-and-lifecycle.md) for the actions of a screen.
+Access: **Liberty Next → Logic → Services**, for superusers and developers (`liberty:develop` — see [Developers](secure/developers.md)). A screen calls a service with `call_action`; see [Actions and lifecycle](./screens/actions-and-lifecycle.md) for the actions of a screen.
 
 ---
 

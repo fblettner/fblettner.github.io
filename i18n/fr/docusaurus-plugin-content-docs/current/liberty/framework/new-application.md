@@ -8,7 +8,7 @@ keywords: [Liberty Next, nouvelle application, PostgreSQL, création de base, ta
 
 **Nouvelle application** crée une application à partir de rien, sur une seule page : son nom, la base qui garde ses données, ses tables, un écran par table et son menu. Chaque étape ne fait que décrire ; rien n'est écrit avant **Créer**, qui exécute le travail étape par étape et affiche l'avancement de chacune. L'application s'ouvre ensuite dans le [Studio](./studio.md#studio), où tout ce qu'elle contient se modifie comme dans n'importe quelle application.
 
-Accès : **Liberty Next → Construire → Nouvelle application**, ou **Une nouvelle application** sur la [Vue d'ensemble](./studio.md#overview). Réservé aux superutilisateurs.
+Accès : **Liberty Next → Construire → Nouvelle application**, ou **Une nouvelle application** sur la [Vue d'ensemble](./studio.md#overview). Réservé aux superutilisateurs et aux développeurs (`liberty:develop` — voir [Développeurs](build/secure/developers.md)).
 
 ---
 
@@ -327,7 +327,7 @@ Quand toutes les étapes sont faites — *Commandes est prête.* —, **Ouvrir d
 
 ## Accès \{#access\}
 
-La page est réservée aux superutilisateurs, comme le reste de l'espace **Liberty Next**. La nouvelle application apparaît ensuite dans la liste des applications des utilisateurs dont les rôles donnent accès à ses entrées de menu.
+La page est réservée aux superutilisateurs et aux développeurs, comme le reste de l'espace **Liberty Next** ; un développeur ne crée pas d'application sur l'un des pools propres à Liberty — voir [Développeurs](build/secure/developers.md). La nouvelle application apparaît ensuite dans la liste des applications des utilisateurs dont les rôles donnent accès à ses entrées de menu.
 
 ---
 

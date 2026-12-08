@@ -6,7 +6,7 @@ keywords: [Liberty Next, surveillance, tableau de bord technique, pools, session
 
 # La page Surveillance
 
-**Liberty Next → Exploiter → Surveillance** ouvre une vue en direct du serveur. Elle n'est proposée qu'aux superutilisateurs et se rafraîchit par la connexion en temps réel (Socket.IO). Ses quatre vues se choisissent dans une rangée de cartes en haut de page — une icône, le nom et une ligne sur l'usage de la vue. Cette page décrit la première, **En direct** ; les trois autres sont [Journal du serveur](./server-log.md), [Usage de l'IA](./ai-usage.md) et [Rétention](./retention.md).
+**Liberty Next → Exploiter → Surveillance** ouvre une vue en direct du serveur. Elle est proposée aux superutilisateurs et aux développeurs (`liberty:develop`, en lecture — voir [Développeurs](../framework/build/secure/developers.md)) et se rafraîchit par la connexion en temps réel (Socket.IO). Ses quatre vues se choisissent dans une rangée de cartes en haut de page — une icône, le nom et une ligne sur l'usage de la vue. Cette page décrit la première, **En direct** ; les trois autres sont [Journal du serveur](./server-log.md), [Usage de l'IA](./ai-usage.md) et [Rétention](./retention.md).
 
 ---
 

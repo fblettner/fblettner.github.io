@@ -295,7 +295,7 @@ The count is a reading of Oracle's rules, an assumption to discuss — never a c
 
 ## Access \{#access\}
 
-The screen shows to the roles that hold its menu entry; saving a line needs the right to change it (`edit:nomajde:server_sizes`), and **List the servers** the functions `plugin:nomajde.sizing:*`. The predefined roles **Platform operator** and **Administrator** hold them (see [Predefined roles](../overview.md#roles)).
+The screen shows to the roles that hold its menu entry; saving a line and **List the servers** need the entry in **Read and change** (`edit:nomajde:server_sizes`). The predefined roles **Platform operator** and **Administrator** hold them (see [Predefined roles](../overview.md#roles)).
 
 ---
 

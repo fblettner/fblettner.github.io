@@ -408,7 +408,7 @@ An application and a report say in their heading **Last used … · n user(s)**,
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry; the functions it reads need the permissions `plugin:nomajde.xref:*`. **Refresh from JDE** needs the right to run the job that reads one object again.
+The page shows to the roles that hold its menu entry, which gives the functions it reads with. **Refresh from JDE** needs the right to run the job that reads one object again.
 
 ---
 

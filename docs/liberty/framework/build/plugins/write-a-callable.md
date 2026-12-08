@@ -69,7 +69,7 @@ callable = "myapp.cleanup:purge_old_sessions"
 op_kwargs = { apps_id = 10, max_age_days = 30 }
 ```
 
-The function gets `apps_id=10, max_age_days=30` in addition to the auto-injections. Operator-provided values **win** over auto-injections on key conflict — useful for tests that pass a fake `connectors` registry.
+The function gets `apps_id=10, max_age_days=30` in addition to the auto-injections. The injected names are the server's: an `op_kwargs` key named `connectors`, `ctx`, `settings`, `changesets`, `instance`, `uploads` or `app_state` (in any case) is refused, and the step fails — unless the function annotates that parameter as a plain value (`instance: str`), which makes it its own argument. A unit test that needs a fake `connectors` registry calls the function directly.
 
 ---
 
@@ -318,6 +318,8 @@ The function:
 | Mistake | Symptom | Fix |
 |---|---|---|
 | Function declares positional args. | The injection by-name fails on the conflict. | Use `*,` to force kwargs-only signatures. |
+| The step names a function outside the applications' plugins (`os:system`, an installed package). | The job is refused when saved, or the step fails when it runs. | A python step runs an application's function or one of the framework's job functions — see [Steps → Python](../../../nomaflow/steps.md#python). |
+| The job does not run after the function's step was changed. | *Awaiting approval* on the job; a run answers 409. | A superuser approves the step — see [Create a job](../../../nomaflow/jobs/create.md#approval). |
 | Function doesn't accept `**` and rejects an injected kwarg. | `TypeError: function got unexpected keyword argument 'connectors'`. | Either name the kwarg explicitly or swallow with `**_`. |
 | Sync function that's a tight loop without yielding. | ✕ Cancel doesn't stop it; the step runs to completion. | Either async-ify with `await asyncio.sleep(0)` checkpoints, or split into smaller chunks. |
 | Returning a large object (a list of 10k dicts). | The run history bloats; the Run detail page loads slowly. | Return aggregates, not raw data. Persist large data to a table, return its row count + key. |

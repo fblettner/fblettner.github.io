@@ -62,7 +62,9 @@ url = "postgresql+asyncpg://report@${REPORTING_HOST:-db}:5432/reporting"
 password = "${REPORTING_PASSWORD}"
 ```
 
-The Liberty Next pages show such a reference as it is written. For a secret field (a password, a key), saving a new value from those pages replaces the reference with an encrypted `ENC:` value.
+The Liberty Next pages show such a reference as it is written — the job pages too: a reference in a job's description or in a step's argument is never shown with its value, and the runner resolves it when the job runs. For a secret field (a password, a key), saving a new value from those pages replaces the reference with an encrypted `ENC:` value.
+
+Writing a new reference is a superuser's. A developer (`liberty:develop`), who edits jobs (`nomaflow:edit`) or who writes the tests (`tests:edit`) keeps the references already written at the same place, but a new one is refused (403): the configuration is read with its references resolved, and a new one would bring the server's environment — its signing secret, its master key — where it can be read back.
 
 ---
 

@@ -317,7 +317,7 @@ Le même document figure sur la page **Rapports** (*JD Edwards platform synthesi
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu. Elle lit avec les fonctions des quatre pages de supervision — `plugin:nomajde.architecture:*`, `plugin:nomajde.platform:*`, `plugin:nomajde.performance:*` et `plugin:nomajde.dbaudit:*` — et, pour Capacité et Améliorations, `plugin:nomajde.capacity:*`, `plugin:nomajde.sizing:*` et `plugin:nomajde.proposals:*` : un rôle qui n'en a pas une voit l'onglet correspondant non lu. Le PDF demande le droit d'exécuter les rapports de l'application. Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** les détiennent toutes (voir [Rôles prédéfinis](./overview.md#roles)).
+La page s'affiche pour les rôles qui détiennent son entrée de menu. Elle lit avec les fonctions des quatre pages de supervision — Architecture, Analyse de la plateforme, Performance, Audit de la base de données — et, pour Capacité et Améliorations, celles de la capacité, de la taille des serveurs et des améliorations ; les entrées de menu les donnent : un rôle à qui manque l'une de ces pages voit l'onglet correspondant non lu. Le PDF demande le droit d'exécuter les rapports de l'application. Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** les détiennent toutes (voir [Rôles prédéfinis](./overview.md#roles)).
 
 Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./monitoring/server-manager.md#connection)) et la base de JD Edwards.
 

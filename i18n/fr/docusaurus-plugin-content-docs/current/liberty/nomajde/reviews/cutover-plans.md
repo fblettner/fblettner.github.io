@@ -1,7 +1,7 @@
 ---
 title: Plans de bascule
-description: "Revues → Plans de bascule dans Nomajde : le démarrage d'une montée de version Tools, d'une montée de version applicative ou d'un projet de mise en œuvre JD Edwards EnterpriseOne, tâche par tâche — trois modèles prêts à l'emploi, planifiés, répétés sur un environnement inférieur et exécutés en direct — et la tâche Plans de bascule d'exemple."
-keywords: [Nomajde, JD Edwards, JDE E1, plan de bascule, bascule, montée de version Tools, montée de version applicative, projet de mise en œuvre, reprise de données, arrêté, répétition, go / no-go, hypercare, runbook]
+description: "Revues → Plans de bascule dans Nomajde : le démarrage d'une montée de version Tools, d'une montée de version applicative ou d'un projet de mise en œuvre JD Edwards EnterpriseOne, tâche par tâche — trois modèles prêts à l'emploi, planifiés, répétés sur un environnement inférieur et exécutés en direct — les personnes du projet et qui est prévenu, le runbook Excel suivi par les équipes puis réimporté, un plan déplacé d'une installation à l'autre, et la tâche Plans de bascule d'exemple."
+keywords: [Nomajde, JD Edwards, JDE E1, plan de bascule, bascule, montée de version Tools, montée de version applicative, projet de mise en œuvre, reprise de données, arrêté, répétition, go / no-go, hypercare, runbook, runbook Excel, ressources, référent, contributeurs, exporter un plan]
 ---
 
 # Plans de bascule
@@ -164,6 +164,17 @@ Un plan créé depuis un modèle est autonome : ses tâches peuvent être ajout�
 
 ---
 
+## Conduire un projet JD Edwards avec son plan \{#project\}
+
+Au-delà de son modèle, un plan recense les personnes du projet et les détails de chaque tâche, accompagne les équipes qui travaillent dans Excel et passe d'une installation à l'autre. Sur un projet JD Edwards :
+
+- **Les personnes du projet** — les consultants de l'intégrateur, les équipes CNC et DBA, les utilisateurs clés de chaque module, un hébergeur — sont les [ressources](../../framework/cutover/views.md#resources) du plan. **Reprendre les noms des tâches** les crée à partir des responsables cités dans les tâches ; une personne sans compte Liberty est prévenue par e-mail quand une de ses tâches peut commencer.
+- **Les détails de chaque tâche** — **Application** (*JDE*, un outil tiers, *Excel*), **Entité** (*ALL*, ou une société sur un projet de mise en œuvre qui démarre société par société), le **Référent** qui la valide — un utilisateur clé pour un contrôle métier —, les **Contributeurs** aux côtés du responsable, et le **Fichier** utilisé (un classeur de paramétrage, un script) — permettent à chaque équipe de filtrer les tâches et le suivi en direct sur sa propre partie — voir [Contenu d'une tâche](../../framework/cutover/overview.md#task-fields).
+- **Le runbook Excel** part aux équipes qui suivent la bascule dans Excel — celles de l'intégrateur, d'un fournisseur — et revient rempli : **Importer le runbook** montre chaque changement avant de l'appliquer — voir [Runbook Excel](../../framework/cutover/views.md#excel).
+- **Un plan préparé sur une autre installation** — celle de l'intégrateur, une plateforme de test — arrive sur l'installation de production par **Exporter** puis **Importer un plan**, ses tâches remises *À faire* — voir [Déplacer un plan vers une autre installation](../../framework/cutover/overview.md#transfer).
+
+---
+
 ## Les plans de chaque environnement \{#environment\}
 
 Les plans suivent l'[environnement choisi](../overview.md#environment) : ceux de la production et ceux d'un environnement de test sont présentés séparément. Une répétition se lance malgré tout depuis le plan de production — le champ **Environnement** de l'exécution indique où elle a lieu (`PY920`, une pré-production) — voir [Répétitions et bascule](../../framework/cutover/runs.md#start).
@@ -178,7 +189,7 @@ La tâche Nomaflow **Plans de bascule d'exemple** (`nomajde-cutover-samples`), d
 
 ## Accès \{#access\}
 
-La page correspond à l'entrée **Plans de bascule** du dossier **Revues**. Dans un rôle, l'entrée (ou le dossier) en **Lecture** ouvre les plans, leurs vues, leurs exécutions et le runbook Excel ; en **Lecture et modification**, elle permet aussi de créer et de modifier les plans et de les exécuter (voir [L'onglet Accès](../../framework/build/secure/roles-and-permissions.md#access)). Parmi les [rôles prédéfinis](../overview.md#roles), le **Responsable de bascule** et l'**Administrateur** en disposent en lecture et modification ; le **Développeur** et l'**Exploitant de la plateforme**, en lecture.
+La page correspond à l'entrée **Plans de bascule** du dossier **Revues**. Dans un rôle, l'entrée (ou le dossier) en **Lecture** ouvre les plans, leurs vues, leurs exécutions et leurs ressources, télécharge le runbook Excel et exporte un plan ; en **Lecture et modification**, elle permet aussi de créer et de modifier les plans, les tâches et les ressources, d'importer un plan ou un runbook rempli, et d'exécuter les plans (voir [L'onglet Accès](../../framework/build/secure/roles-and-permissions.md#access)). Parmi les [rôles prédéfinis](../overview.md#roles), le **Responsable de bascule** et l'**Administrateur** en disposent en lecture et modification ; le **Développeur** et l'**Exploitant de la plateforme**, en lecture.
 
 Le lancement de la tâche *Plans de bascule d'exemple* s'accorde comme pour toute autre tâche.
 
@@ -187,7 +198,7 @@ Le lancement de la tâche *Plans de bascule d'exemple* s'accorde comme pour tout
 ## Conseils & bonnes pratiques \{#tips\}
 
 - Partir du modèle le plus proche du projet, puis retirer ce qui ne s'applique pas — la section *Nouvelle infrastructure* quand la plateforme ne change pas, par exemple.
-- Confier chaque tâche de la fenêtre à un responsable utilisateur de Liberty : pendant la bascule, il est prévenu quand sa tâche peut commencer.
+- Confier chaque tâche de la fenêtre à un responsable utilisateur de Liberty : pendant la bascule, il est prévenu quand sa tâche peut commencer. Les personnes sans compte s'ajoutent en ressources avec leur e-mail.
 - Répéter sur une copie rafraîchie de la production, puis reprendre les durées de la répétition dans le plan avant le go / no-go.
 
 ---

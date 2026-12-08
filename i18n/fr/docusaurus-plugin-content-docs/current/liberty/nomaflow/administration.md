@@ -73,6 +73,7 @@ Nomaflow s'exécute dans le serveur Liberty Next : son planificateur, son moteur
 | Journal d'exécution | Les 5 000 dernières lignes de chaque exécution sont conservées. |
 | Fichiers | Les fichiers envoyés par **Exécuter avec des paramètres** et les fichiers de rejets des étapes `file_load` sont rangés dans `.nomaflow/files`, à côté de la configuration. |
 | Taille d'envoi | 200 Mo au plus par fichier. |
+| Approbations | Les approbations, par les superutilisateurs, des étapes qui atteignent le serveur, dans la base de Nomaflow — jamais dans `jobs.toml`. Voir [Créer une tâche](./jobs/create.md#approval). |
 
 ---
 
@@ -114,15 +115,15 @@ Chaque exécution collecte ses lignes de journal en mémoire — loggers `libert
 
 ## Qui peut utiliser Nomaflow \{#permissions\}
 
-Les superutilisateurs voient et font tout. Les autres utilisateurs reçoivent ce que leurs rôles accordent, dans **Liberty Next → Administrer → Accès**, bloc *Au-delà des menus* :
+Les superutilisateurs voient et font tout. Les autres utilisateurs reçoivent ce que leurs rôles accordent, dans **Liberty Next → Administrer → Accès**, onglet [**Autres accès**](../framework/build/secure/roles-and-permissions.md#other) :
 
 | Droit | Donne |
 |---|---|
 | **nomaflow → Suivre les tâches** (`nomaflow:view`) | Les pages Tâches, Planning et Exécutions : les tâches, leurs planifications, leurs exécutions avec journaux et fichiers. |
-| **Tâche → Toutes les tâches** (`job:*`), ou une tâche (`job:<id>`) | Lancer la tâche — avec ses fichiers et paramètres — et annuler ses exécutions. |
-| **nomaflow → Créer et modifier les tâches** (`nomaflow:edit`) | Comprend *Suivre les tâches* ; créer, modifier, cloner, supprimer, planifier, suspendre et reprendre des tâches, enregistrer des préréglages. Les étapes exécutent SQL et Python sans le périmètre de données de l'utilisateur : à accorder avec prudence. |
+| **Tâche → Toutes les tâches** (`job:*`), ou une tâche (`job:<id>`) | Lancer la tâche — avec ses fichiers et les paramètres qu'elle déclare pour l'utilisateur — et annuler ses exécutions. Changer la façon dont elle s'exécute — les arguments d'une étape, les étapes désactivées ou activées, le niveau de journal, un paramètre qu'elle ne déclare pas, un fichier du serveur — est refusé (403) : c'est l'affaire de qui modifie les tâches. |
+| **nomaflow → Créer et modifier les tâches** (`nomaflow:edit`) | Comprend *Suivre les tâches* ; créer, modifier, cloner, supprimer, planifier, suspendre et reprendre des tâches, enregistrer des préréglages. Les étapes exécutent SQL et Python sans le périmètre de données de l'utilisateur : à accorder avec prudence. Une tâche dont les étapes atteignent le serveur — une fonction, un dossier du serveur, les pools propres à Liberty — ne s'exécute qu'une fois ces étapes [approuvées](./jobs/create.md#approval) par un superutilisateur. |
 
-Les règles de rétention et de planifications manquées, ainsi que l'export d'une tâche, restent réservés aux superutilisateurs. Les autres utilisateurs sont informés des tâches par les règles de notification — voir [Notifications](./notifications.md).
+Un développeur (`liberty:develop`) suit les tâches comme le permet *Suivre les tâches*, et les exporte ; leur modification reste soumise à `nomaflow:edit`. L'approbation des étapes qui atteignent le serveur, ainsi que les règles de rétention et de planifications manquées, restent réservées aux superutilisateurs. Les autres utilisateurs sont informés des tâches par les règles de notification — voir [Notifications](./notifications.md).
 
 ---
 

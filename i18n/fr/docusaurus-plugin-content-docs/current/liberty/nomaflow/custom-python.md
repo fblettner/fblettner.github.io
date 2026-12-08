@@ -26,6 +26,8 @@ op_kwargs = { period = "2026-10", target_connector = "reporting" }
 
 Les modules ne sont importés qu'une fois : après une modification du code, redémarrer le serveur (`./liberty restart` ou `liberty-ops restart`).
 
+La fonction doit appartenir à une application — un module du dossier des plugins — ou être l'une des fonctions de tâche propres au framework. Un module de la bibliothèque standard de Python ou d'un paquet installé est refusé à l'enregistrement de la tâche et à l'exécution de l'étape. Une tâche qui contient une étape python ne s'exécute qu'une fois l'étape [approuvée](./jobs/create.md#approval) par un superutilisateur ; toute modification de l'étape demande une nouvelle approbation.
+
 ---
 
 ## Ce que reçoit la fonction \{#arguments\}
@@ -54,6 +56,8 @@ async def refresh(*, period: str, target_connector: str,
 | `ctx` | L'exécution : `ctx.run_id`, `ctx.job_id`, `ctx.trigger`, `ctx.prev_rows_affected` (lignes de l'étape précédente). Fourni seulement s'il est déclaré. |
 | `settings` | Les paramètres du serveur. Fourni seulement s'il est déclaré. |
 | `app_state` | L'état vivant du serveur en cours d'exécution (applications, modèles de l'explorateur de données, dictionnaire…), pour une fonction qui agit sur la configuration elle-même — comme la tâche de rafraîchissement du dictionnaire. Fourni seulement s'il est déclaré. |
+
+`connectors`, `ctx`, `settings`, `changesets`, `instance`, `uploads` et `app_state` sont remis par le serveur : un argument d'étape portant l'un de ces noms, quelle que soit la casse, est refusé, que la fonction le déclare ou non. Un paramètre qui ne fait que porter ce nom et qui est annoté comme une valeur simple (`instance: str`) reste un argument propre à la fonction.
 
 La fonction peut être `async` (recommandé) ou un simple `def`, exécuté dans un thread de travail.
 

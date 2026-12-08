@@ -99,7 +99,7 @@ Les services ont un espace de noms unique. Les tâches Nomaflow ne sont rattach�
 Le sélecteur se trouve en haut du menu latéral :
 
 - il liste les applications dont l'utilisateur voit le menu, et n'apparaît qu'à partir de deux applications ;
-- chaque application y figure sous le nom de son menu, dans la langue du lecteur, triée selon l'**Ordre** du menu (le plus petit d'abord ; vide : après les autres, par nom) et rangée sous le titre de son **Groupe** — *JD Edwards*, *Facturation électronique*, *Administration*… —, les groupes dans l'ordre de leur première application ; pour les superutilisateurs, **Liberty Next** vient en dernier, sous *Administration*. Le nom, l'ordre et le groupe se règlent sur le menu de l'application — voir [plus bas](#order) ;
+- chaque application y figure sous le nom de son menu, dans la langue du lecteur, triée selon l'**Ordre** du menu (le plus petit d'abord ; vide : après les autres, par nom) et rangée sous le titre de son **Groupe** — *JD Edwards*, *Facturation électronique*, *Administration*… —, les groupes dans l'ordre de leur première application ; pour les superutilisateurs et les développeurs, **Liberty Next** vient en dernier, sous *Administration*. Le nom, l'ordre et le groupe se règlent sur le menu de l'application — voir [plus bas](#order) ;
 - sa liste s'ouvre sur toute la hauteur disponible de la fenêtre, pour voir toutes les applications d'un coup d'œil ; une zone de recherche la filtre ;
 - choisir une application bascule le menu latéral et les onglets de travail sur cette application — c'est un changement d'application, pas un filtre ;
 - le choix est conservé dans le navigateur ;
@@ -116,7 +116,7 @@ Dans **Liberty Next → Écrans → Menus**, l'application choisie, sans éléme
 | **Groupe** | Le titre sous lequel elle se range — *JD Edwards*, *Facturation électronique*. Les applications d'un même groupe sont présentées ensemble. |
 | **Dans les autres langues** | Le nom et le groupe dans chacune des autres langues. |
 
-Les applications livrées par l'éditeur arrivent avec les leurs : Nomasx-1 et Nomajde sous *JD Edwards*, NomaUBL sous *Facturation électronique*, Fichiers sous *Fichiers*, la démo des ventes sous *Démo*, NomaHub et Nomaflow sous *Administration*.
+Les applications livrées par l'éditeur arrivent avec les leurs : NomaSX1 et NomaJDE sous *JD Edwards*, NomaUBL sous *Facturation électronique*, Fichiers sous *Fichiers*, la démo des ventes sous *Démo*, NomaHub et Nomaflow sous *Administration*.
 
 Les réglages **show_in_switcher** (activé par défaut) et **home** du connecteur déterminent s'il est proposé dans le sélecteur et quelle entrée de menu s'ouvre en premier. Voir [Transformer un connecteur en application](../build/menus/make-connector-an-app.md).
 
@@ -149,7 +149,7 @@ L'[Assistant de création d'écran](../build/screen-assistant.md) enchaîne les 
 
 ## Applications prêtes à l'emploi \{#ready-made\}
 
-**Nomasx-1**, **Nomajde**, **NomaUBL**, **NomaHub**, **Fichiers** et la démo des ventes sont livrées comme applications prêtes à l'emploi, avec leurs tâches Nomaflow. Leur installation et leur mise à jour sont décrites dans [Applications sous licence](../../installation/deploy-prebuilt-apps.md). Leurs écrans, menus et dictionnaire sont visibles et modifiables dans Liberty Next comme ceux de toute application ; un élément marqué **override** conserve les modifications locales au fil des mises à jour.
+**NomaSX1**, **NomaJDE**, **NomaUBL**, **NomaHub**, **Fichiers** et la démo des ventes sont livrées comme applications prêtes à l'emploi, avec leurs tâches Nomaflow. Leur installation et leur mise à jour sont décrites dans [Applications sous licence](../../installation/deploy-prebuilt-apps.md). Leurs écrans, menus et dictionnaire sont visibles et modifiables dans Liberty Next comme ceux de toute application ; un élément marqué **override** conserve les modifications locales au fil des mises à jour.
 
 Une application de la livraison peut être **facultative** — c'est le cas de la démo des ventes : une installation ne la reçoit que si elle la demande. **Liberty Next → Vue d'ensemble** présente chaque application de la livraison non installée ici avec sa page — ce qu'elle apporte, ce qu'il lui faut, ce qu'elle contient — et ajoute ou retire une application de la livraison — voir [La page d'une application](../studio.md#app-page) et [Ajouter ou retirer une application](../studio.md#add-remove). Une application retirée perd sa configuration mais garde ses données ; les mises à jour suivantes ne la ramènent pas.
 
@@ -160,6 +160,8 @@ Une application qui travaille sur plusieurs environnements — production et rec
 ## Qui voit une application \{#access\}
 
 Une application apparaît pour un utilisateur quand elle est affichée dans le sélecteur et que son menu contient des entrées que cet utilisateur peut ouvrir. Les rôles déterminent les entrées de menu, les écrans et les requêtes accessibles à chacun — voir [Rôles et permissions](../build/secure/roles-and-permissions.md) et [Menus → Permissions et rôles](../build/menus/permissions-and-roles.md).
+
+Les applications prêtes à l'emploi livrent des **rôles prédéfinis**, ajoutés depuis **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…**. Leurs entrées de menu donnent ce dont ont besoin les écrans et les pages qu'elles couvrent, et ils suivent la livraison : ce qu'une mise à jour leur ajoute ou leur retire parvient à leurs titulaires, les modifications locales étant conservées. Une application retirée laisse tels que livrés les rôles qui la citent : ils ne donnent rien sur elle pendant son absence et s'appliquent de nouveau à son retour. Voir [Rôles prédéfinis](../build/secure/roles-and-permissions.md#predefined).
 
 ---
 

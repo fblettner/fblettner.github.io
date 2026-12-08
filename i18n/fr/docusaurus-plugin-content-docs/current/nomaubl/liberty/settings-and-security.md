@@ -230,7 +230,7 @@ Ces rôles sont ceux de NomaUBL et s'appliquent à ses comptes. Un utilisateur L
 
 ## Accès
 
-Paramètres et Sécurité sont réservés au rôle *Administrateur de la facturation électronique*. Chaque enregistrement est inscrit au journal de Liberty avec son auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé. *Pousser un utilisateur Liberty* et *Créer les rôles standard* agissent toujours au nom du compte de Liberty.
+Paramètres et Sécurité sont réservés au rôle *Administrateur de la facturation électronique*. Chaque enregistrement est inscrit au journal de Liberty avec son auteur. Les appels d'un administrateur — et d'un super-utilisateur — sont faits au nom du compte de Liberty, que cite donc le journal de NomaUBL (voir [Les appels faits au nom du compte de Liberty](./setup.md#as-liberty)) ; il en va de même, pour tout utilisateur, des comptes et des rôles de *Sécurité*. *Pousser un utilisateur Liberty* et *Créer les rôles standard* agissent toujours au nom du compte de Liberty.
 
 ---
 

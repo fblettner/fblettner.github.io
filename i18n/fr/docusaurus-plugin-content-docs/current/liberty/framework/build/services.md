@@ -8,7 +8,7 @@ keywords: [Liberty Next, services, actions partagées, concepteur de flux, low-c
 
 Un **service** compose plusieurs étapes en un seul appel : lire une ligne, la contrôler, appeler un point d'accès, bifurquer selon la réponse, écrire, répondre. Il se construit en le dessinant — sans code — et s'utilise de deux façons : un écran l'appelle depuis un bouton, ou il est **exposé comme point d'accès d'API**, qu'une tâche, l'assistant ou un système extérieur appelle comme un autre.
 
-Accès : **Liberty Next → Logique → Services**, pour les superutilisateurs. Un écran appelle un service avec `call_action` ; voir [Actions et cycle de vie](./screens/actions-and-lifecycle.md) pour les actions d'un écran.
+Accès : **Liberty Next → Logique → Services**, pour les superutilisateurs et les développeurs (`liberty:develop` — voir [Développeurs](secure/developers.md)). Un écran appelle un service avec `call_action` ; voir [Actions et cycle de vie](./screens/actions-and-lifecycle.md) pour les actions d'un écran.
 
 ---
 

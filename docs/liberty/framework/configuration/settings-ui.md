@@ -1,12 +1,12 @@
 ---
 title: The Liberty Next workspace
-description: "The Liberty Next workspace for superusers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, new application, interfaces, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied."
-keywords: [Liberty Next, workspace, settings, Build, Administer, Operate, Deploy, Document, editors, connectors, screens, app settings, reload config, superuser]
+description: "The Liberty Next workspace for superusers and developers: the framework's pages in the app picker, opening on Overview and grouped in the order an application is built — Build (Studio, new application, interfaces, assistant), Data (connectors, dictionary), Screens (screens, menus), Logic (services, tests, notifications, AI), Insight (dashboards, charts, Explorer, report templates) — then Administer, Operate, Deploy and Document; one frame for every editor, Reload config, how a save is validated and applied."
+keywords: [Liberty Next, workspace, settings, Build, Administer, Operate, Deploy, Document, editors, connectors, screens, app settings, reload config, superuser, developer, liberty:develop]
 ---
 
 # The Liberty Next workspace
 
-The framework's own pages — the editors of the configuration, the administration of the install, its operation, its deployment and its documentation — form a workspace of their own, **Liberty Next**, offered to superusers in the application picker after the applications. The applications' menus keep their space for the end users.
+The framework's own pages — the editors of the configuration, the administration of the install, its operation, its deployment and its documentation — form a workspace of their own, **Liberty Next**, offered in the application picker after the applications to superusers and to developers (`liberty:develop`), who see it without **Administer** — see [Developers](../build/secure/developers.md). The applications' menus keep their space for the end users.
 
 ---
 
@@ -146,7 +146,7 @@ The framework's own pages — the editors of the configuration, the administrati
 - In the **application picker** of the sidebar, **Liberty Next** comes after the applications, under the *Administration* heading when the applications are grouped — see [The app picker](../apps/overview.md#picker).
 - The button at the right of the top bar — *Liberty Next — the framework's pages* — opens it from any application; inside the workspace, the same button reads *Back to &lt;app&gt;* and returns to the last application used.
 
-Users who are not superusers see neither the entry nor the button.
+Users who are neither superusers nor developers see neither the entry nor the button; a developer sees the workspace without its **Administer** folder.
 
 ---
 
@@ -217,7 +217,7 @@ An editor names what it edits by its label, followed — smaller — by its appl
 
 **Reload config**, at the top of every editor page, re-reads every configuration file into the running server — *Reloaded — 12 connectors, 340 dictionary entries, 4 apps.* A reload rebuilds the connectors from the new files; if they fail, the previous configuration stays active. The pools are not reloaded by the file watcher, so that a running query never loses its connection: after changing a pool, use **Reload config**.
 
-Files are rewritten from the saved model: comments written by hand in a file are not kept.
+The connectors file is edited in place: a save rewrites only the connectors that changed — the others, the pools and the comments stay as written — and writes nothing when nothing changed. The other files are rewritten from the saved model, each entry keeping only what it sets: comments written by hand in them are not kept.
 
 ### A refused save \{#refused\}
 

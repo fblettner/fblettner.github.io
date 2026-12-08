@@ -1,16 +1,16 @@
 ---
 title: Files
-description: "Files (nomafile) offers folders of the server — a drive or a share mounted for the files — to the people who use them, inside Liberty: drag and drop, preview, download, e-mail, signal, send to another system through an API endpoint, comments, versions, activity; folders picked by name and access per role or user, a deposit by API for another system."
-keywords: [Files, nomafile, file sharing, server folders, drag and drop, preview, versions, comments, access rights, Send to, API endpoint, deposit by API, NomaUBL input, Liberty]
+description: "Files (NomaFile) offers folders of the server — a drive or a share mounted for the files — to the people who use them, inside Liberty: an overview of links, a personal folder for each user, drag and drop, preview, download, e-mail, signal, share, send to another system through an API endpoint, comments, versions, activity; folders picked by name and access per role or user, a deposit by API for another system."
+keywords: [Files, NomaFile, nomafile, file sharing, server folders, personal folder, Share, overview, drag and drop, preview, versions, comments, access rights, Send to, API endpoint, deposit by API, NomaUBL input, Liberty]
 ---
 
 # Files
 
-**Files** puts folders of the server — a disk or a share mounted for the files, a Docker volume — in front of the people who use them, inside Liberty. Users open the folders they are given, drop files or whole folders into them, open a PDF, an image or an XML in place, download, e-mail, signal a file to colleagues or send it to another system. Each file keeps its comments, its versions and its activity; a deleted file can be put back.
+**Files** puts folders of the server — a disk or a share mounted for the files, a Docker volume — in front of the people who use them, inside Liberty. Users open the folders they are given and, when the personal folders are on, a folder of their own; they drop files or whole folders into them, open a PDF, an image or an XML in place, download, e-mail, signal a file to colleagues or send it to another system. Each file keeps its comments, its versions and its activity; a deleted file can be put back.
 
 The files stay on the disk as they are: a program that reads the folder — NomaUBL's input, an interface — sees what users and other systems put there, and never half a file.
 
-Files is a licensed application. Open it from the application switcher, under **Files**. A superuser installs it from **Liberty Next → Overview**: its card under *Available applications* opens its page — what it brings, what it needs — and **Install** adds it, with its database (see [An application's page](../framework/studio.md#app-page)).
+Files is a licensed application. Open it from the application switcher, under **Files**. A superuser installs it from **Liberty Next → Overview**: its card, **NomaFile**, under *Available applications* opens its page — what it brings, what it needs — and **Install** adds it, with its database (see [An application's page](../framework/studio.md#app-page)).
 
 ---
 
@@ -60,12 +60,13 @@ Files is a licensed application. Open it from the application switcher, under **
 
 ---
 
-## The two pages \{#pages\}
+## The three pages \{#pages\}
 
 | Page | For | What it does |
 |---|---|---|
-| **[Files](./files.md)** | Every user of Files | The folders the user may open, as cards, then a folder's tree and content: upload, preview, download, e-mail, signal, send, move, rename, delete; comments, versions, activity; *Notify me*. |
-| **[Folders & access](./folders-and-access.md)** | Administrators | The server's folders as a tree, each one offered or not; who may do what in an offered folder and its sub-folders; who is told when a file arrives; everyone's activity; the settings (a superuser's): the server folders by name, where versions are kept, the largest e-mail, the destinations of *Send to…*, the deposit by API. |
+| **[Overview](./home.md)** | Every user of Files | The first entry of the menu: the web addresses to know, then the user's folders — **Files**, his own folder, the folders an administrator points to. |
+| **[Files](./files.md)** | Every user of Files | The folders the user may open, as cards — his own folder first —, then a folder's tree and content: upload, preview, download, e-mail, signal, send, move, rename, delete; comments, versions, activity; *Notify me*; **Share** on a folder he manages. |
+| **[Folders & access](./folders-and-access.md)** | Administrators | The server's folders as a tree, each one offered or not; who may do what in an offered folder and its sub-folders; who is told when a file arrives; everyone's activity; the settings: the overview's links (an administrator's), then a superuser's — the server folders by name, where versions are kept, the largest e-mail, the personal folders, the destinations of *Send to…*, the deposit by API. |
 
 ---
 
@@ -75,6 +76,7 @@ Files is a licensed application. Open it from the application switcher, under **
 2. **Allow the server folder** — **Folders & access → Settings → The server**: one line per drive, a **Name** and **Where on the server** (`/files`). Its state says *found · writable*, *found · read only* or *not found*.
 3. **Offer a folder** — **Folders & access → Folders**: pick the server folder, or a folder under it, by its name, then **Offer this folder**.
 4. **Give access** to the roles or users who should see it, and say who is told when a file arrives.
+5. Optionally, **turn the personal folders on** — **Folders & access → Settings → Personal folders** — and **set the overview's links** — **Overview links**, in the same tab.
 
 Users then find the folder among their cards in **Files**. Until a folder is offered, the Files page says so, and offers **Offer a folder** to an administrator.
 
@@ -93,6 +95,16 @@ Inside an offered folder, a role or a user is given one level, at any place:
 
 The nearest setting above a place applies; rights add up across a user's roles. A user given access only to a sub-folder passes through the folders above it to reach it, without seeing their content. Every right is checked on the server, and a path never leaves its folder.
 
+In **his personal folder** a user holds **Manage**: he does everything there and decides, with **Share**, who else may use it — see [Personal folders](./files.md#personal).
+
+### Folders kept inside the server folders \{#safety\}
+
+Every folder of Files lies inside a server folder allowed in the settings, and this is checked **each time a folder is used**, not only when it is offered:
+
+- a path holding `..` is refused when a folder is offered;
+- a user whose name could lead elsewhere — blank, `..`, a separator, a control character, an account named so by a directory or a single sign-on — gets no folder of his own;
+- a folder offered earlier that no longer lies inside an allowed server folder — the settings changed since — is refused with its reason: *the folder of … is outside the server folders allowed (Settings)*. An administrator moves it back inside, or allows its server folder again.
+
 ---
 
 ## Its database \{#database\}
@@ -105,12 +117,14 @@ What Files records — the folders offered, the rights, the versions' index, the
 
 | Predefined role | What it gives |
 |---|---|
-| **Files — user** | The **Files** page: the folders the user is given access to — each folder's rights decide what he may do there —, and *Send to…* where he may call the destination's endpoint. |
-| **Files — administrator** | Both pages: every folder, offering folders, access, notices, the whole activity. |
+| **Files — user** | The **Overview** and **Files** pages: the folders the user is given access to — each folder's rights decide what he may do there —, his personal folder and **Share** on the folders he manages, and *Send to…* where he may call the destination's endpoint. |
+| **Files — administrator** | Every page: every folder, offering folders, access, notices, the whole activity, the overview's links. He keeps his access to every personal folder. |
 | **Files — folder manager** | Given with **Files — user** to the people an administrator makes managers of a folder, with the **Manage** level on it: **Folders & access** shows them those folders only, where they set who has access and who is told when a file arrives. Offering a folder, its settings, the activity and the settings stay the administrators'. |
 | **Files — deposit by API** | For another system: an API token to put files in the folders it is given **Read & write** on, and list them. See [Deposit by API](./folders-and-access.md#api). |
 
-The **Settings** tab of Folders & access is a superuser's.
+In the **Settings** tab of Folders & access, the overview's links are an administrator's; everything else is a superuser's.
+
+A role built by hand opens a page through its menu entry: in **Read**, the **Files** page lists the folders and the files, their comments, versions and activity, but **opens no file** — a preview, a download, an earlier version each write an entry of the activity log; in **Read and change**, it does everything the folder's rights allow. The predefined roles hold every function of the page.
 
 ---
 
@@ -118,12 +132,13 @@ The **Settings** tab of Folders & access is a superuser's.
 
 - **Offer the narrowest folder** that serves a team, and give access to roles rather than to users: people come and go, roles stay.
 - **Keep the versions store out of a folder another program reads** (NomaUBL's input, an interface's drop folder): set it elsewhere in the settings.
-- **Use a folder per user** for personal drops: each user gets his own, nobody else sees it.
+- **Turn the personal folders on** for personal drops: each user gets his own, nobody else sees it until he shares it.
 - **Ask users to click Notify me** on the folders they wait on, instead of checking them.
 
 ---
 
 ## See also
 
+- [Overview](./home.md)
 - [Files](./files.md)
 - [Folders & access](./folders-and-access.md)

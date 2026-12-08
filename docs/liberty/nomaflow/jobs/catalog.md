@@ -146,7 +146,7 @@ The **Jobs** page lists every job of `jobs.toml`, one line per job, grouped by a
 | Element | Use |
 |---|---|
 | **Search** | Finds a job by its id, its name, its description or a tag. |
-| **All applications**, **Any status**, **Any tag** | Narrow the list. Status: *Scheduled (a schedule is active)*, *Run by hand only*, *Running now*, *Last run failed*. |
+| **All applications**, **Any status**, **Any tag** | Narrow the list. Status: *Scheduled (a schedule is active)*, *Run by hand only*, *Running now*, *Last run failed*, *Awaiting approval*. |
 | **Clear** | Resets the search and the filters. |
 | *N of M jobs* | How many jobs the filters leave. |
 | **New job** | Opens the job editor — see [Create a job](./create.md). |
@@ -185,7 +185,7 @@ A click on a group's title or on a category folds or unfolds it. **Installation 
 
 | Element | Meaning |
 |---|---|
-| Name, id | The job's name in the reader's language, its id under it — a job without a name shows its id only. A click opens the job editor. |
+| Name, id | The job's name in the reader's language, its id under it — a job without a name shows its id only. A click opens the job editor. *Awaiting approval* follows the name when the job's steps that reach the server wait for a superuser — see [Create a job](./create.md#approval). |
 | Description | The job's description, cut to the width of the line. |
 | Last run | The state of the last run; a click opens its detail. |
 | When it runs | *Run by hand only*, the job's one schedule in words (*every day at 02:30*), or *N schedules*; with the next run (*next in 9 h*) when one is active. Struck through when the job has schedules but none is active. A click opens [Schedule a job](./schedules.md#schedule-a-job) on the job's schedules. |
@@ -194,14 +194,15 @@ The icons at the end of the line:
 
 | Icon | Effect |
 |---|---|
-| **Run now** | Runs the job. When there is something to choose — parameters, step arguments, several steps, a `file_load` step — it opens **Run with parameters** first. While the job runs, it becomes **Cancel**. |
+| **Run now** | Runs the job. When there is something to choose — parameters, step arguments, several steps, a `file_load` step — it opens **Run with parameters** first. While the job runs, it becomes **Cancel**. Disabled while the job awaits approval. |
+| **Approve** (shield) | For a superuser, on a job awaiting approval: lists the steps to approve, then approves them — see [Create a job](./create.md#approval). |
 | **Schedule a job** | Opens [Schedule a job](./schedules.md#schedule-a-job) on a new schedule, the job already picked. |
 | **Edit** | Opens the job editor. |
 | **Clone** | Asks for a new id, creates the copy and opens it in the editor. The copy has no schedule: it does not run alongside the original until it is given one of its own. |
 | **Export** | Downloads a ZIP with the job's `jobs.toml` entry and a `MANIFEST.md`. The connectors and queries it uses are not included. |
 | **Delete** | Removes the job from `jobs.toml` after confirmation — its schedules with it. Its run history is kept. |
 
-**Run now** shows for whoever may run the job; **Schedule a job**, **Edit**, **Clone** and **Delete** for the roles that may create and edit jobs; **Export** for superusers — see [Administration](../administration.md#permissions).
+**Run now** shows for whoever may run the job; **Schedule a job**, **Edit**, **Clone** and **Delete** for the roles that may create and edit jobs; **Approve** for superusers; **Export** for a developer (`liberty:develop`) or a superuser — see [Administration](../administration.md#permissions).
 
 ---
 
@@ -218,6 +219,8 @@ The window applies to this run only — `jobs.toml` is not changed.
 | **Run** | Uploads the chosen files, then starts the run. |
 
 **Several values, several runs.** A job built to run *per value* — per application, per company — runs once for each value ticked, one run after the other, each with a single value; a failed value does not stop the next ones. **All** takes every value offered. In [Job Runs](../runs/history.md), each run shows the value it ran for.
+
+Who may only run the job (`job:<id>`) sets the parameters it declares for the user and the files its steps take; changing a step's arguments, the steps that run or the log level is refused (403) — that is for who edits jobs.
 
 Typical uses: rerun only the step that failed, load one month again, run with `DEBUG` to see the SQL, run a preset by hand, collect three applications in one go.
 

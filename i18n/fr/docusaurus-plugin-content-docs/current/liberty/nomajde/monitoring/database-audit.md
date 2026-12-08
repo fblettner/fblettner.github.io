@@ -190,7 +190,7 @@ Le compte doit pouvoir lire les services de `QSYS2` ; l'instruction exécutée p
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu et la permission `plugin:nomajde.dbaudit:j_db_audit`. Elle lit la base par la connexion à la base de JD Edwards ; les droits nécessaires au compte sont indiqués pour chaque base sous [Selon la base](#databases).
+La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne la fonction avec laquelle elle lit. Elle lit la base par la connexion à la base de JD Edwards ; les droits nécessaires au compte sont indiqués pour chaque base sous [Selon la base](#databases).
 
 ---
 

@@ -6,7 +6,7 @@ keywords: [Liberty Next, monitoring, server log, log file, rotation, search, lev
 
 # Server log
 
-**Monitoring → Server log** searches what the server has written: the framework, the applications and the libraries they use, whatever started the server. The log is kept on disk, in files rotated by size — 10 MB per file, the five previous files kept —, so it survives a restart. Only superusers see the Monitoring page.
+**Monitoring → Server log** searches what the server has written: the framework, the applications and the libraries they use, whatever started the server. The log is kept on disk, in files rotated by size — 10 MB per file, the five previous files kept —, so it survives a restart. Superusers and developers see the Monitoring page; exporting or downloading the log and changing a log level are a superuser's.
 
 ---
 

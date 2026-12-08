@@ -1,12 +1,12 @@
 ---
 title: License key
-description: "The Liberty Next licence key: what it unlocks (Nomasx-1, Nomajde — one application, another or all), the connectors and jobs that follow an application, where to paste it (Liberty Next → Administer → App → License), how to check it (liberty-license, /api/license), what happens without it, and how to replace it before it expires."
-keywords: [Liberty Next, licence, license key, Nomasx-1, Nomajde, Settings App, liberty-license, api license, expiry, restricted mode]
+description: "The Liberty Next licence key: what it unlocks (NomaSX1, NomaJDE — one application, another or all), the connectors and jobs that follow an application, where to paste it (Liberty Next → Administer → App → License), how to check it (liberty-license, /api/license), what happens without it, and how to replace it before it expires."
+keywords: [Liberty Next, licence, license key, NomaSX1, NomaJDE, Settings App, liberty-license, api license, expiry, restricted mode]
 ---
 
 # License key
 
-The licensed applications — **Nomasx-1** and **Nomajde** — are unlocked by a licence key delivered by Nomana-IT.
+The licensed applications — **NomaSX1** and **NomaJDE** — are unlocked by a licence key delivered by Nomana-IT.
 
 Liberty Next itself is published under the **Business Source License 1.1**: source-available, free to read, modify and fork, and to run in production for your own organisation and the applications you build on it — those applications, their configuration and plugins are yours. Selling Liberty Next itself, or a modified version, or offering it as a paid hosted service needs Nomana-IT's written agreement. Each version becomes available under the GNU AGPL v3 or later four years after its release. Nomana-IT's applications are separate products under their own terms.
 
@@ -138,7 +138,7 @@ Before pasting it, the key can be checked from the server: `liberty-license veri
 |---|---|
 | The **License** line of the App page, and its section header | *configured*, or *not set — restricted mode*. |
 | `liberty-license status` | Validity, products covered, expiry date of the configured key. |
-| `GET /api/license` | `{mode, customer, plan, apps, expires_at, error}`. |
+| `GET /api/license` | For any signed-in user, `{mode, valid, error}` — whether the licensed applications run and, when they do not, why (the banner). For a superuser, also `customer`, `email`, `plan`, `apps` and `expires_at`. |
 | `GET /info` | `license.mode`: `full` or `restricted`. |
 | **Monitoring**, *Runtime* block | The **License** line: *full* with the customer, the plan and the applications covered — see [Monitoring](../../../monitoring/dashboard.md#runtime). |
 
@@ -146,7 +146,7 @@ Before pasting it, the key can be checked from the server: `liberty-license veri
 
 ## What a key covers \{#coverage\}
 
-A key covers one licensed application, another, or all of them — what the plan sold. A key that names no application covers every one. `liberty-license status`, `GET /api/license` and the **License** line of the monitoring page name the applications covered.
+A key covers one licensed application, another, or all of them — what the plan sold. A key that names no application covers every one. `liberty-license status`, `GET /api/license` (for a superuser) and the **License** line of the monitoring page name the applications covered.
 
 An application the key does not cover is not offered at all — not only hidden from the menu:
 

@@ -281,7 +281,7 @@ Le schéma est dessiné à partir de ce qui a été lu :
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu et les permissions `plugin:nomajde.architecture:*`. Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** détiennent les deux (voir [Rôles prédéfinis](../overview.md#roles)). Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./server-manager.md#connection)) et la base de JD Edwards, avec les requêtes que l'[Audit de la base de données](./database-audit.md) envoie déjà : aucune requête nouvelle, ni AWR, ni ASH.
+La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit. Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** la détiennent (voir [Rôles prédéfinis](../overview.md#roles)). Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./server-manager.md#connection)) et la base de JD Edwards, avec les requêtes que l'[Audit de la base de données](./database-audit.md) envoie déjà : aucune requête nouvelle, ni AWR, ni ASH.
 
 ---
 

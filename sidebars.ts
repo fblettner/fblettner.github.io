@@ -191,6 +191,8 @@ const sidebars: SidebarsConfig = {
             'liberty/framework/build/secure/overview',
             'liberty/framework/build/secure/sign-in',
             'liberty/framework/build/secure/roles-and-permissions',
+            'liberty/framework/build/secure/check-a-user',
+            'liberty/framework/build/secure/developers',
             'liberty/framework/build/secure/users',
             'liberty/framework/build/secure/encrypted-secrets',
             'liberty/framework/build/secure/license-key',
@@ -505,6 +507,7 @@ const sidebars: SidebarsConfig = {
 
   nomafileSidebar: [
     'liberty/nomafile/overview',
+    'liberty/nomafile/home',
     'liberty/nomafile/files',
     'liberty/nomafile/folders-and-access',
   ],
@@ -591,7 +594,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'JD Edwards services (AIS)',
-      items: ['liberty/nomajde/ais/services', 'liberty/nomajde/ais/create-from'],
+      items: ['liberty/nomajde/ais/services', 'liberty/nomajde/ais/create-from', 'liberty/nomajde/ais/export-orchestration'],
     },
   ],
 

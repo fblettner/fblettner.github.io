@@ -6,7 +6,7 @@ keywords: [Liberty Next, monitoring, technical dashboard, pools, sessions, recor
 
 # The Monitoring page
 
-**Liberty Next → Operate → Monitoring** opens a live view of the server. It is shown to superusers only and refreshes itself through the live connection (Socket.IO). Its four views are picked from a row of cards at the top — an icon, the name and one line on what the view is for. This page describes the first, **Live**; the other three are [Server log](./server-log.md), [AI usage](./ai-usage.md) and [Retention](./retention.md).
+**Liberty Next → Operate → Monitoring** opens a live view of the server. It is shown to superusers and developers (`liberty:develop`, in read — see [Developers](../framework/build/secure/developers.md)) and refreshes itself through the live connection (Socket.IO). Its four views are picked from a row of cards at the top — an icon, the name and one line on what the view is for. This page describes the first, **Live**; the other three are [Server log](./server-log.md), [AI usage](./ai-usage.md) and [Retention](./retention.md).
 
 ---
 

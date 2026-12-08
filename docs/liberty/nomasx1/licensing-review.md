@@ -786,7 +786,7 @@ It is not the [licence audit report](./reports/audit-licences.md), the full docu
 
 ## Access \{#access\}
 
-The four predefined roles of Nomasx-1 — auditor, security officer, licence manager, administrator — open the page and its PDF. A role built by hand needs the **Reviews → Licences** entry and the right to read the licence position (`plugin:nomasx1.licence_position`), which the predefined roles carry. The AI assistant of Nomasx-1 reads the same position when asked about licences, and says the same thing: an assumption at list prices (see [AI assistant](./ai-assistant.md#licence-position)).
+The four predefined roles of Nomasx-1 — auditor, security officer, licence manager, administrator — open the page and its PDF. A role built by hand needs the **Reviews → Licences** entry, which gives the functions the page reads with. The AI assistant of Nomasx-1 reads the same position when asked about licences, and says the same thing: an assumption at list prices (see [AI assistant](./ai-assistant.md#licence-position)).
 
 ---
 

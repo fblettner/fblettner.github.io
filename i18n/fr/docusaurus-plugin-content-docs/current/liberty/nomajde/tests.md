@@ -645,7 +645,7 @@ Elle est livrée avec cinq cas d'exemple d'une sécurité fermée et séparée, 
 | Écrire les suites, les cas et les étapes | **Écrire les tests : suites, cas, étapes (et les jouer)** |
 | Lancer la tâche depuis le menu | La permission de la tâche |
 
-Les trois permissions de tests se trouvent dans les règles *Au-delà des menus* d'un rôle, type **Tests** : une équipe fonctionnelle peut écrire et jouer les tests sans être administratrice. Chaque appel s'exécute sous le compte JD Edwards du connecteur AIS : la sécurité de JD Edwards s'applique à ce compte.
+Les trois permissions de tests se trouvent dans l'onglet [**Autres accès**](../framework/build/secure/roles-and-permissions.md#other) d'un rôle, type **Tests** : une équipe fonctionnelle peut écrire et jouer les tests sans être administratrice. Chaque appel s'exécute sous le compte JD Edwards du connecteur AIS : la sécurité de JD Edwards s'applique à ce compte.
 
 ---
 

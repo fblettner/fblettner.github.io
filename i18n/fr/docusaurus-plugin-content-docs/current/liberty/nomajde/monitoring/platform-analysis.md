@@ -138,7 +138,7 @@ Chaque onglet indique, à côté de sa description, combien de ses points sont �
 | **Vue d'ensemble** | Six chiffres — **instances en marche**, **processus serveur**, **processus zombies**, **sessions**, **appels de fonctions métier**, **dont en erreur** —, **Ce que disent les chiffres** et la liste des **Instances** (instance, type, état, version). |
 | **Serveurs** | Les nœuds **Web et AIS** — durée de fonctionnement, utilisateurs en ligne, mémoire Java utilisée par rapport à son maximum, avec une barre — et les **Processus** du serveur d'entreprise : requêtes en attente, transactions ouvertes, connexions à la base, threads, mémoire, utilisateurs ; les plus chargés d'abord. |
 | **Fonctions métier** | Appels, durée moyenne et la plus longue, délais dépassés, erreurs système et applicatives ; celles en erreur ou les plus lentes d'abord. |
-| **Paramètres INI** | L'INI d'une instance, lu ou comparé à celui d'une autre. |
+| **Paramètres INI** | L'INI d'une instance, lu ou comparé à celui d'une autre — pour l'Administrateur seulement (voir [Accès](#access)). |
 
 ---
 
@@ -164,7 +164,7 @@ Choisir **Une instance**, éventuellement une autre dans **Comparée à**, puis 
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu et les permissions `plugin:nomajde.platform:*`. Elle lit Server Manager par le connecteur `jde_server_manager` pour l'utilisateur : les permissions des [services de Server Manager](./server-manager.md#catalogue) ne s'appliquent pas ici.
+La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit. L'onglet **Paramètres INI** est réservé à l'**Administrateur** : lire l'INI d'une instance demande l'entrée en **Lecture et modification**, et l'onglet n'est présenté à personne d'autre — l'**Exploitant de la plateforme** compris. Elle lit Server Manager par le connecteur `jde_server_manager` pour l'utilisateur : les permissions des [services de Server Manager](./server-manager.md#catalogue) ne s'appliquent pas ici.
 
 ---
 

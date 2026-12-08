@@ -1,6 +1,6 @@
 ---
 title: Rehearsals and go-live
-description: "Runs of a Liberty Next cutover plan: a rehearsal on a lower environment, then the go-live — the window's tasks copied and followed live (clock since T0, ahead or behind, expected end, Start / Done / Failed / Review / Skip, notes and log), owners notified when their task may start, runs compared with the plan phase by phase, lessons, real durations taken as the plan."
+description: "Runs of a Liberty Next cutover plan: a rehearsal on a lower environment, then the go-live — the window's tasks copied and followed live (clock since T0, ahead or behind, expected end, Start / Done / Failed / Review / Skip, notes and log, filtered by application or entity), owners and contributors told when their task may start, runs compared with the plan phase by phase, lessons, real durations taken as the plan."
 keywords: [Liberty Next, cutover plan, rehearsal, dress rehearsal, go-live, run, live board, go / no-go, rollback, lessons learned, notifications]
 ---
 
@@ -209,9 +209,11 @@ The header names the plan and the run, its kind, environment and T0. While the r
 
 A task **may start** when what it waits for is done or skipped; a task that waits for nothing may start when the window phases before its own are over.
 
+On a plan whose tasks name an application or an entity, **All applications** and **All entities** narrow the lists of the board to one system or one company, with how many of the run's tasks are shown; the figures stay those of the whole run.
+
 ### Now \{#now\}
 
-*What runs, what waits, what may start.* The tasks failed, in review, in progress and that may start — in that order — each with its team, owner, duration and start time, and the buttons of what can be done next:
+*What runs, what waits, what may start.* The tasks failed, in review, in progress and that may start — in that order — each with its application, entity and file, its team, owner, duration and start time, and the buttons of what can be done next:
 
 | The task is | Buttons |
 |---|---|
@@ -231,9 +233,17 @@ All the tasks of the run with their phase and section, team and owner, planned m
 
 ---
 
-## Owners notified \{#notify\}
+## Who is told \{#notify\}
 
-When a status frees tasks — what they waited for is now done or skipped —, the **owner** of each freed task is told that it may start, when that owner is a Liberty user: in the inbox of the bell and by mail where an e-mail account is set up (see [What users see](../../nomaflow/notifications.md#inbox)). The message opens the live board of the run. The log records `notified — <user> (<code>)`. A notification that fails never stops the run.
+When a status frees tasks — what they waited for is now done or skipped —, the **owner** and the **contributors** of each freed task are told that it may start, each once, according to the plan's [resources](./views.md#resources):
+
+| The person is | Told |
+|---|---|
+| A Liberty user — a resource linked to one, or a name that is a user name | In the inbox of the bell, and by mail where an e-mail account is set up (see [What users see](../../nomaflow/notifications.md#inbox)). |
+| A resource with an e-mail and no Liberty user | By mail, to that address. |
+| Neither | Not told. |
+
+The message opens the live board of the run. The log records `notified — <person> (<code>)`. A notification that fails never stops the run.
 
 ---
 

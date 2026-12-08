@@ -376,6 +376,8 @@ The **Missed schedules** panel of the Jobs page (next to the retention panel) sh
 
 The policy is saved in `jobs.toml` under `[meta.missed]`. A missed time is recorded once: a restart does not report it again.
 
+A job *Awaiting approval* — its steps that reach the server not yet approved by a superuser, see [Create a job](./create.md#approval) — does not run on its schedule: each fire is recorded as a run in state **CANCELED** that says why (*not run (the schedule …)*), and neither a missed nor a late alert is raised for it. The Schedule view shows the tag beside the job.
+
 ---
 
 ## Pausing a schedule \{#pause\}

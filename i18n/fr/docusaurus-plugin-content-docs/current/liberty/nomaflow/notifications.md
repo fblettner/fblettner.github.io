@@ -302,6 +302,8 @@ Les règles sont listées à gauche, chacune avec son déclencheur et ses canaux
 
 `long_run` se vérifie à la fin de l'exécution : il signale une exécution qui a duré au moins le seuil, pas une exécution encore en cours.
 
+Une action d'écran ne déclenche sa règle que pour un utilisateur qui peut lire un écran dont les actions envoient cette règle — un bouton, une étape d'une chaîne, une action partagée que l'écran appelle ; tout autre utilisateur est refusé (403, *Missing permission: a screen that sends the notification …*). Un superutilisateur peut déclencher n'importe quelle règle, et une règle qu'aucun écran n'envoie ne peut être déclenchée que par un superutilisateur.
+
 ### Canaux \{#channels\}
 
 Dans l'éditeur, les canaux se cochent sous leur nom : **Dans l'application** (`portal`), **E-mail** (`email`), **Une requête ou un point d'accès** (`action`).

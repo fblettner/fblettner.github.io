@@ -1808,7 +1808,7 @@ The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUB
 
 ## Access
 
-The application appears in the switcher once the Liberty licence covers NomaUBL and the user holds one of its roles. Its page under **Liberty → Overview** says what it brings and what it needs, and installs it — see [Overview](../../liberty/framework/studio.md#overview). Setting it up — the server, the account Liberty signs in with, the environments, the users' NomaUBL accounts — is described in [Connecting Liberty to NomaUBL](./setup.md).
+The application appears in the switcher once the Liberty licence covers NomaUBL and the user holds one of its roles. Its card, **NomaUBL**, under **Liberty → Overview** opens its page, which says what it brings and what it needs, and installs it — see [Overview](../../liberty/framework/studio.md#overview). Setting it up — the server, the account Liberty signs in with, the environments, the users' NomaUBL accounts — is described in [Connecting Liberty to NomaUBL](./setup.md).
 
 ---
 
@@ -1816,4 +1816,4 @@ The application appears in the switcher once the Liberty licence covers NomaUBL 
 
 - **Keep NomaUBL's own screens for what they alone do.** Liberty works through NomaUBL's API: a function that has no Liberty screen stays available in NomaUBL itself.
 - **Upgrade NomaUBL first.** A function that needs a newer NomaUBL says so; upgrading every environment to the release the application expects removes those messages.
-- **Set up the acting user, then give the users their accounts.** Without the shared secret, every call is made as Liberty's own account; with it, a user without a NomaUBL account is refused — run *Liberty users to NomaUBL* — see [Every call as the signed-in user](./setup.md#acting-user).
+- **Set up the acting user, then give the users their accounts.** Without the shared secret, every call is made as Liberty's own account; with it, a user without a NomaUBL account is refused — run *Liberty users to NomaUBL*; administrators and superusers act as Liberty's account and need none — see [Every call as the signed-in user](./setup.md#acting-user).

@@ -1,6 +1,6 @@
 ---
 title: AI assistant
-description: "What the AI assistant knows in Nomajde: eight read-only tools on the JD Edwards EnterpriseOne cross reference, the upgrade analysis, the platform's performance, who may run an object, the orchestrations and the setup of a version, three playbooks, the Upgrade and Platform starter questions, the Cross Reference, Prepare for upgrade and Performance pages telling it what is on screen, and Ask the assistant at the end of the health check, business function and OMW log rows' menu — always under the pages' own permissions."
+description: "What the AI assistant knows in Nomajde: eight read-only tools on the JD Edwards EnterpriseOne cross reference, the upgrade analysis, the platform's performance, who may run an object, the orchestrations and the setup of a version, a tool that exports an endpoint as an orchestration, five playbooks, the Upgrade and Platform starter questions, the Cross Reference, Prepare for upgrade and Performance pages telling it what is on screen, and Ask the assistant at the end of the health check, business function and OMW log rows' menu — always under the pages' own permissions."
 keywords: [Nomajde, AI assistant, JD Edwards, JDE E1, cross reference, where used, upgrade, retrofit, performance, security, object access, orchestrations, versions, processing options, data selection, playbooks, starter questions, MCP, Claude Desktop, Claude Code]
 ---
 
@@ -68,7 +68,7 @@ How the assistant works — the drawer, the conversations, the cards to approve 
 
 ## What you can ask \{#tools\}
 
-Eight tools, **all read-only**: they read JD Edwards and the analyses, never change anything.
+Eight tools **read** JD Edwards and the analyses, and never change anything; a ninth, for developers, **proposes a change** on a card — nothing is done before the card is applied.
 
 | Tool | What it answers | For example |
 |---|---|---|
@@ -79,6 +79,7 @@ Eight tools, **all read-only**: they read JD Edwards and the analyses, never cha
 | **Performance advice** (`nomajde_performance_advice`) | What slows the platform down now, the heaviest first, each line with what it means and what to do. | *JD Edwards is slow: where should I look first?* |
 | **Object access** (`nomajde_object_access`) | Who may run an application or a report, and what a user or a role is given — see [below](#object-access). | *Who can run P4210?* · *Can JSMITH change it?* |
 | **Orchestrations** (`nomajde_orchestrations`) | The orchestrations JD Edwards exposes, found by words of their name, description or category (with how many there are in all), or one described: what it does, its version, the inputs it takes and what it gives back. | *Is there an orchestration that creates a sales order?* |
+| **Export as an orchestration** (`nomajde_export_orchestration`) | Turns an endpoint of the AIS connector that enters something into an Orchestrator Studio orchestration: a card says what will be created — or replaced — in JD Edwards, and the endpoint that runs it. See [Export as an orchestration](./ais/export-orchestration.md#assistant). | *Make an orchestration of the endpoint that adds a sales order.* |
 | **Version setup** (`nomajde_version_options`) | How a version is set up: for a report, its data selection and sequence in words, its processing options per tab as *title = value* and its printer; for an application, its processing option values. Blank options are counted, not listed. | *What are the processing options of P4210 ZJDE0001?* |
 
 The pages answer with thousands of rows; an answer of the assistant is cut to what a model can read. The **totals always count everything**, and a list says how many lines it left out — the full list stays on the page, where it can be exported.
@@ -101,12 +102,14 @@ The decision follows JD Edwards' order: the user's own rules first, then the rol
 
 ## The procedures it follows \{#playbooks\}
 
-Next to the procedures Nomajde already ships (create a user, secure an application, load UDC values, prepare an upgrade, test JD Edwards after a change…), three go with the tools:
+Next to the procedures Nomajde already ships (create a user, secure an application, load UDC values, prepare an upgrade, test JD Edwards after a change…), five go with the tools:
 
 | Playbook | What the assistant does |
 |---|---|
 | **See what a change would touch** | Names the object exactly, asks where it is used, reads the answer in order — applications and reports, views and structures, event rules —, then the user defined objects around it, and says the limits of the cross reference. |
 | **Review the user defined objects** | Counts them by type, lists those on an application, describes one and what carries it, and points to the upgrade's *User defined objects* tab for those to test again. |
+| **Create a Liberty screen on a JDE application or form** | Builds the endpoints, the screen and its menu entry itself, from the AIS connector's generators — the application (P4210) searched, the key, the fields and a few filter columns asked —, and proposes them on **one card**. For a record entered in a header + lines form (P4210's W4210A), it also builds the entry form's endpoint, renames its variables to the screen's columns and points the screen's add at it, on two more cards; an endpoint already there is built again with what it lacks, and one nothing uses any more is removed. See [Create from…](./ais/create-from.md#application). |
+| **Turn an endpoint into an orchestration** | Finds the endpoint, asks for a short business name, then proposes the card that creates the orchestration in JD Edwards and the endpoint that runs it — or, asked, only the two files. See [Export as an orchestration](./ais/export-orchestration.md#assistant). |
 | **JD Edwards is slow: where to look** | Reads the performance advice, takes the lines in order, describes the callers of a slow business function, and says what the figures do not tell (no history, no AWR / ASH). |
 
 The procedure *Prepare an upgrade* names the upgrade tool, so the assistant reads the status of the retrofit instead of describing the screens.
@@ -155,7 +158,7 @@ The entry is offered to whoever may use the assistant.
 
 ## Who can use it \{#access\}
 
-A tool is offered to whoever may open the page it stands on: the three cross-reference tools need the Cross Reference page's permissions (`plugin:nomajde.xref:*`), the upgrade tool those of Prepare for upgrade (`plugin:nomajde.upgrade_view:*`), the performance tool those of Performance (`plugin:nomajde.performance:*`). **Object access** goes to the **Security administrator** and the **Administrator**; **Orchestrations** and **Version setup** to the **Developer** and the **Administrator** — the two AIS tools also need the AIS connection of Nomajde. Nothing more to grant: a role that opens the pages has the tools, and the assistant itself needs `ai:chat` — every [predefined role](./overview.md#roles) of Nomajde holds it.
+A tool is offered to whoever may open the page it stands on: the three cross-reference tools to who opens the Cross Reference, the upgrade tool to who opens Prepare for upgrade, the performance tool to who opens Performance — the menu entry gives the page's functions. **Object access** goes to the **Security administrator** and the **Administrator**; **Orchestrations** and **Version setup** to the **Developer** and the **Administrator** — the two AIS tools also need the AIS connection of Nomajde. **Export as an orchestration** goes to a developer (`liberty:develop`) who also holds `ai:write`, with the assistant's **Write tools** on. Nothing more to grant: a role that opens the pages has the tools, and the assistant itself needs `ai:chat` — every [predefined role](./overview.md#roles) of Nomajde holds it.
 
 ---
 

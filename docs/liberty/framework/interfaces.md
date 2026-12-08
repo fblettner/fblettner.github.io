@@ -8,7 +8,7 @@ keywords: [Liberty Next, interfaces, ETL, data integration, source, target, mapp
 
 An **interface** brings data into a table of a database, from another database or from an API. It reads a **source** — a table with its joins, a query of one's own, or an API endpoint —, every row or only the rows changed since its last run, **transforms** each column by a rule or takes it as it is, and writes the rows to a **target** table, on the same pool or on another one. It is built on one page, drawn as its flow, previewed without writing anything, run from the page, and scheduled in a Nomaflow job.
 
-Access: **Liberty Next → Build → Interfaces**, for superusers.
+Access: **Liberty Next → Build → Interfaces**, for superusers and developers (`liberty:develop` — see [Developers](build/secure/developers.md)).
 
 ---
 
@@ -428,7 +428,7 @@ An application may ship interfaces with their jobs — NomaUBL's copies of the J
 
 ## Access \{#access\}
 
-The page, its preview and its run are for superusers. Putting an interface in a job is open to whoever edits jobs (*Create and edit jobs*, `nomaflow:edit`): the step's list of interfaces comes from the jobs' own routes. On a schedule, the interface runs as a step of that job — see [Administration](../nomaflow/administration.md#permissions).
+The page, its preview and its run are for superusers and developers (`liberty:develop`). Liberty's own pools — the databases holding the accounts and roles, the job runs, the change packages, the inbox… — are a superuser's: a developer does not see them among the pools of the source and the target, and an interface that reads or writes one is refused to him (403) — its preview, its run, and its save unless he left it unchanged. Putting an interface in a job is open to whoever edits jobs (*Create and edit jobs*, `nomaflow:edit`): the step's list of interfaces comes from the jobs' own routes. On a schedule, the interface runs as a step of that job — see [Administration](../nomaflow/administration.md#permissions); a step whose interface reaches one of Liberty's own pools waits for a superuser's [approval](../nomaflow/jobs/create.md#approval).
 
 ---
 

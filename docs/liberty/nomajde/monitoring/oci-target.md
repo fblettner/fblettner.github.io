@@ -248,7 +248,7 @@ The same document is on the **Reports** page (*JD Edwards on Oracle Cloud Infras
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry and reads with `plugin:nomajde.oci:*`; the PDF needs the right to run the application's reports. The predefined roles **Platform operator** and **Administrator** hold both (see [Predefined roles](../overview.md#roles)).
+The page shows to the roles that hold its menu entry, which gives the functions it reads with; the PDF needs the right to run the application's reports. The predefined roles **Platform operator** and **Administrator** hold both (see [Predefined roles](../overview.md#roles)).
 
 It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./server-manager.md#connection)) and the JD Edwards database. A source that does not answer is said in a warning (*Not read — …*).
 

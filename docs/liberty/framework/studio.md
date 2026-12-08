@@ -8,7 +8,7 @@ keywords: [Liberty Next, Studio, Overview, available applications, application p
 
 Two pages give the whole picture before any editor is opened. **Overview** lists the applications of the installation, those of the delivery that can be added — each with its own page —, and the path that builds one. The **Studio** shows one application as a **map** — its menu, its screens, the data they use, the services they call — and edits any of it without leaving the page.
 
-Access: **Liberty Next → Overview** and **Liberty Next → Build → Studio**, for superusers.
+Access: **Liberty Next → Overview** and **Liberty Next → Build → Studio**, for superusers and developers (`liberty:develop` — see [Developers](build/secure/developers.md)); adding or removing an application of the delivery stays a superuser's.
 
 ---
 

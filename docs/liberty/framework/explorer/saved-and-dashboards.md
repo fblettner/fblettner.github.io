@@ -179,7 +179,7 @@ In **Dashboards** mode, a dashboard is a grid of **tiles**, four columns wide, e
 
 ## Add to a menu \{#menu\}
 
-On a saved analysis or dashboard, **Add to a menu** publishes it as an entry of an application's menu. The button is shown to superusers only: the menus are configuration. The window *Add “…” to a menu* asks for:
+On a saved analysis or dashboard, **Add to a menu** publishes it as an entry of an application's menu. The button is shown to superusers and developers (`liberty:develop`): the menus are configuration. The window *Add “…” to a menu* asks for:
 
 | Field | Use |
 |---|---|

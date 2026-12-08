@@ -684,7 +684,7 @@ Le modèle **Analyse de montée de version** de l'[explorateur de données](../d
 
 ## Accès \{#access\}
 
-La page est visible des rôles qui détiennent son entrée de menu, avec les permissions `page:nomajde:upgrade` et `plugin:nomajde.upgrade_view:*`. Enregistrer la planification demande `sql:nomajde:jde_upg_object_put` ; les deux boutons de tâche demandent la permission `job:` de leur tâche, et le rapport hebdomadaire le droit de lancer les rapports de Nomajde, que détiennent les rôles **Développeur** et **Administrateur**. La connexion utilisée pour lire JD Edwards doit pouvoir lire les tables de l'Object Librarian et des objets centraux.
+La page est visible des rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit. Enregistrer la planification demande `sql:nomajde:jde_upg_object_put` ; les deux boutons de tâche demandent la permission `job:` de leur tâche, et le rapport hebdomadaire le droit de lancer les rapports de Nomajde, que détiennent les rôles **Développeur** et **Administrateur**. La connexion utilisée pour lire JD Edwards doit pouvoir lire les tables de l'Object Librarian et des objets centraux.
 
 ---
 

@@ -397,6 +397,89 @@ The **+** on a link of the flow inserts a step at that place, among eleven kinds
 
 ---
 
+## Steps that reach the server: a superuser approves them \{#approval\}
+
+Whoever edits jobs (`nomaflow:edit`) may save any step. Some steps, though, act on the server itself, and a job holding one runs only once a **superuser has approved** those steps:
+
+| Step | Needs an approval when |
+|---|---|
+| **Run a function** (`python`) | Always: the function runs in the server's process. |
+| **Load a file** (`file_load`) | It reads a **File on the server** or a **Folder** watched outside the jobs' work area (Nomaflow's files folder, see [Administration](../administration.md#settings)). A file given by the person who starts the job needs none. |
+| **Run a query**, **Copy a table**, **Load a file**, **Export to a file**, **Run an interface**, **Read a directory** | It reads or writes one of Liberty's own pools — the databases holding the accounts and roles, the job runs, the change packages, the inbox… |
+
+<svg viewBox="0 0 1200 450" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="nfa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nfa-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nfa-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nfa-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="420" rx="14" fill="url(#nfa-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="30" width="720" height="50" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="51" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Load the sales</text>
+  <text x="254" y="66" fill="#64748b" fontSize="8.5" fontFamily="ui-monospace, monospace">sales-load</text>
+  <rect x="380" y="44" width="108" height="18" rx="9.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="434.0" y="56.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⛨ Awaiting approval</text>
+  <text x="620" y="59" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">every day at 02:30</text>
+  <rect x="820" y="44" width="26" height="22" rx="5" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="833" y="59" fill="#334155" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶</text>
+  <rect x="850" y="44" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="863" y="59" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⛨</text>
+  <rect x="880" y="44" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="893" y="59" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">🗓</text>
+  <rect x="910" y="44" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="923" y="59" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
+  <rect x="280" y="100" width="640" height="320" rx="10" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="300" y="126" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Approve the job Load the sales</text>
+  <text x="300" y="150" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">These steps reach the server. Once approved, the job runs as they are;</text>
+  <text x="300" y="163" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">any later change to one of them asks for approval again.</text>
+  <text x="300" y="182" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">changed by JSMITH</text>
+  <rect x="300" y="194" width="600" height="84" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="312" y="212" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">refresh-totals</text>
+  <text x="402" y="212" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">python</text>
+  <text x="312" y="232" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Function: sales.loads:j_refresh_totals</text>
+  <text x="312" y="248" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">period = 2026-10</text>
+  <text x="312" y="264" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">target_connector = reporting</text>
+  <rect x="300" y="286" width="600" height="58" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="312" y="304" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">load-sales</text>
+  <text x="378" y="304" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">file_load</text>
+  <text x="312" y="324" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Watched folder: /data/in/sales</text>
+  <rect x="720" y="370" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="760.0" y="384.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Cancel</text>
+  <rect x="810" y="370" width="90" height="22" rx="5" fill="url(#nfa-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="855.0" y="384.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⛨ Approve</text>
+  <rect x="20" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Awaiting approval</text>
+  <text x="30" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">list, editor, schedule</text>
+  <line x1="200" y1="57.0" x2="380" y2="53" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A python step</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its function and arguments</text>
+  <line x1="200" y1="217.0" x2="300" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A server folder</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">outside the jobs' work area</text>
+  <line x1="200" y1="317.0" x2="300" y2="320" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="1000" y="95" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="110" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Run off, Approve on</text>
+  <text x="1010" y="123" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Approve: superusers only</text>
+  <line x1="1000" y1="112.0" x2="863" y2="66" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+  <rect x="1000" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Approve</text>
+  <text x="1010" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">bound to the steps shown</text>
+  <line x1="1000" y1="377.0" x2="900" y2="381" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfa-arrow)"/>
+</svg>
+
+- **Saved by someone else than a superuser**, a job whose steps of that kind changed is *Awaiting approval*: the tag shows on its line in the Jobs list, in the job editor and in the Schedule view, with who changed it in its tooltip, and the superusers get a notification in their bell. The job does not run in any way — **Run now** is disabled (*Not run: its steps that reach the server await a superuser's approval.*), and neither a menu, the assistant, another job (*Start another job*), an application's installation nor a schedule starts it: a scheduled fire is recorded as a cancelled run that says why, and raises no missed or late alert.
+- **A superuser approves** with the shield icon on the job's line, or **Approve** in the job editor: the dialog lists each step to approve — its function and the arguments it is called with, the file or the folder it reads — and **Approve** approves exactly what was shown. When the job changed in between, the approval is refused: *The job changed since it was shown: look at its steps again.*
+- **The approval holds for those steps as they are.** A later change to one of them asks again; a change to the job's other steps — a SQL step, a message, a schedule — does not. Switching a step off or on changes nothing.
+- **Saved by a superuser**, a job is approved at once. The jobs an application delivers, as delivered, and the framework's own jobs count as approved — until one of those steps is changed.
+
+The status filter of the Jobs list has *Awaiting approval*. The approvals are kept in Nomaflow's database, never in `jobs.toml`: no edit of the file approves a job.
+
+---
+
 ## In jobs.toml \{#toml-only\}
 
 Every field of the editor is saved in `jobs.toml`. A job written by hand follows the same keys — the fields above, the steps' keys on [Steps](../steps.md):

@@ -408,7 +408,7 @@ Une application et un état indiquent dans leur en-tête **Dernière utilisation
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu ; les fonctions qu'elle lit demandent les permissions `plugin:nomajde.xref:*`. **Actualiser depuis JDE** demande le droit de lancer la tâche qui relit un objet.
+La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit. **Actualiser depuis JDE** demande le droit de lancer la tâche qui relit un objet.
 
 ---
 

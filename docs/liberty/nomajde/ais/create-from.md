@@ -141,19 +141,30 @@ Each endpoint created has its own permission and sits under the heading of its J
 
 ## A JDE application — the easy way \{#application\}
 
-This is the one to start with. It asks what an operator knows, and finds the rest: the application's **list** (its find / browse form) and the **form a record is edited in**.
+This is the one to start with. It asks what an operator knows, and finds the rest: the application's **list** (its find / browse form) and the **form a record is edited in** — the one the list's **Add** opens, as a user would open it: Add is pressed once while the options are asked, nothing saved (for P4210, W4210A where an order is entered). When AIS cannot say, the first form of an editing kind is taken.
 
 | Question | Meaning |
 |---|---|
 | **What to create** | *The endpoints and a screen on them* (the default), or *The endpoints only (read, add, change, delete)*. |
 | **What identifies a record** | The column(s) of the list a record is found by before it is changed or deleted. The first column is proposed. |
+| **The columns to filter on** | Each one is a filter of the screen. Proposed: the key and the list's first six columns — a list of 80 columns would otherwise show 80 filters. The key is always among them. |
 | **The fields a record is edited with** | Proposed: the fields the list shows. Tick the others to fill — each becomes a field of the add and of the change. |
 | **The list's own fields when it looks for a record** | Only when the list does not find a record by its key alone: a fixed value per field, by alias (`AT1=*` — every search type). Usually blank. |
 | **Version of the application** | `ZJDE0001` by default. |
 
-The dialog says what it found — the list, its number of columns, the form a record is edited in — and warns when the list shows nothing without a filter on the JD Edwards in use: the screen will then ask for one.
+The dialog says what it found — the list, its number of columns, the form a record is edited in — and warns when the list shows nothing without a filter on the JD Edwards in use: the screen will then ask for one. Asked again with another list or edit form, the options offer **that** form's fields. A field name the edit form does not have is refused, saying what it is — not a field, or a column of the form's grid — and listing the form's fields with their titles.
+
+A record entered in a **header + lines** form (P4210's W4210A: the order's header, then its lines in a grid) is added through an endpoint of [A JDE form](#form) that adds grid rows; the screen built here reads and changes the records. The AI assistant builds both and wires the add for you — see [The procedures it follows](../ai-assistant.md#playbooks).
 
 The screen created reads the list in a grid and opens a row in a **record form**: the same columns, the key locked once the record exists, a column no save carries shown but not typed.
+
+---
+
+### JD Edwards dates \{#dates\}
+
+A form reads a date only the way its user writes one. Each variable whose JD Edwards alias is a date in Nomajde's dictionary (`TRDJ`, `DRQJ`…) is marked as a **date** when the endpoint is built, by every generator: an ISO date given to it — by a date field of a screen, by the assistant — is sent in the date format of the JD Edwards account the calls are made as.
+
+That format is the AIS connector's **Date format** (*Liberty Next → Data → Connectors*, `ais_connection`, section *Connection*). Left blank, it is **detected**: AIS says how the connector's account writes a date — MDE → `MM/dd/yyyy`, DME → `dd/MM/yyyy`, EMD → `yyyy/MM/dd`, with its separator —, asked once per environment, the session closed at once. A format typed in the field wins. See [Dates sent to the server](../../framework/connectors.md#api-dates).
 
 ---
 
@@ -242,11 +253,13 @@ An endpoint remembers what it was created from. When the report, the table, the 
 - For a UDC-like form, name the **values passed by the calling form**: typed in the fields instead, the form saves a blank code.
 - Give the endpoints that change JD Edwards to the roles that may do the same thing in JD Edwards — no more.
 - Add a [non-regression case](../tests.md) on each generated endpoint the business depends on.
-- The AI assistant knows the procedure: ask it to *create a Liberty screen on a JDE form*.
+- The AI assistant knows the procedure: ask it to *create a Liberty screen on a JDE application*. It proposes the endpoints, the screen and its menu entry on one card.
+- An endpoint that adds a record can become a JD Edwards orchestration: see [Export as an orchestration](./export-orchestration.md).
 
 ---
 
 ## Related
 
 - [JD Edwards services (AIS)](./services.md) — the catalogue.
+- [Export as an orchestration](./export-orchestration.md) — an endpoint written for the Orchestrator Studio.
 - [API endpoints](../../framework/build/api-endpoints.md) and [A screen on an API endpoint](../../framework/build/screens/api-screens.md) — the framework side.

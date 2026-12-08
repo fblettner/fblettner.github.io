@@ -196,6 +196,7 @@ Each line starts with a pill — the HTTP method, **FN** for an endpoint [served
 | **Create from…** | Writes an endpoint from what the server describes — see [below](#create-from). Shown when the connector has generators. |
 | **Check N generated** | Shown when the connector holds generated endpoints: asks the server again for each of them and lists those that no longer match. |
 | **N generators** | Unfolds the generators the connector declares — an id, what it creates, the plugin function, a description — to edit them or **Add a generator**. |
+| **N exports** | Unfolds the exports the connector declares — an id, what it writes, the plugin function, a description, and *Also import into the other tool (experimental)* — to edit them or **Add an export**. See [Export for another tool](#export). |
 
 An endpoint's name is unique in its connector: two endpoints of one name are refused when the configuration loads, as two queries of one name are in a SQL connector.
 
@@ -214,6 +215,7 @@ An endpoint opens as a flow of four cards, one under the other on a canvas that 
 | **Name**, **Label**, **Description** | The identifier used by actions and permissions, the short label of the lists, one sentence of description. |
 | **Changes data** | Tick it when the call submits, creates or runs something — see [Endpoints that change data](#writable). |
 | **Group** | The heading the endpoint is listed under. Display only. |
+| **Another tool** | **Export…** — writes the endpoint as files another tool imports. Shown when the connector declares an export — see [Export for another tool](#export). |
 | **Created from** | For a generated endpoint, what it was created from, with **Modify…** and **Refresh from the server** — see [below](#create-from). |
 
 ### Inputs \{#inputs\}
@@ -227,7 +229,10 @@ Each **parameter** is a line — its name, its label, its default, *Required* �
 | **Example**, **Help — what to put in it** | Shown under the field wherever the endpoint is filled, and given to the AI assistant. |
 | **Allowed values** | A closed list: the field becomes a dropdown, another value is refused before anything is sent, and the letter case is corrected. |
 | **Required** | A call without it is refused before anything is sent. |
+| **Date** | The variable is a date: a value given as `2026-12-07` — Liberty's date fields, the assistant — is sent in the connector's date format. See [Dates sent to the server](../connectors.md#api-dates). |
 | **List to pick in (a dictionary lookup)**, **Connector of the lookup**, **What narrows the list** | The parameter's value is picked in a lookup of the dictionary wherever the endpoint is filled — the call page an endpoint menu entry opens, a test step, a screen. Give the connector of the lookup: an API connector has no dictionary scope of its own. See [A parameter picked in a list](./queries/parameter-binding.md#param-lookup). |
+
+When the connector neither writes nor detects a date format, an endpoint with date variables says so above them: *The dates of … are sent as given (2026-12-07)… Set it under Connection → Date format.*
 
 **The reader's language.** An endpoint that declares a parameter named `LIBERTY_LANG` receives `en` or `fr` — the language of the user reading it — when a screen or a lookup reads it. The server sets it, never the caller, as it sets `:LIBERTY_POOL` for a query, and a screen does not offer it as an input: a lookup on an endpoint whose labels come in two languages lists them in the reader's.
 
@@ -351,12 +356,98 @@ The generators of the JD Edwards AIS connector are described in [Nomajde — Cre
 
 ---
 
+## Export for another tool \{#export\}
+
+An endpoint built in Liberty can be handed to another tool as files it imports — for JD Edwards, a form endpoint written as an Orchestrator Studio orchestration and its service request (see [Nomajde](../../nomajde/ais/create-from.md)). The way of writing it belongs to the application behind the connector: an **export** is a function of its plugin, declared on the connector under **N exports** (an id, *What it writes*, the function, a description).
+
+On an endpoint, **Another tool → Export…** opens the dialog:
+
+<svg viewBox="0 0 1200 358" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="epx-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="epx-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="epx-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="epx-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="324" rx="14" fill="url(#epx-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Export sales_order_add</text>
+  <line x1="220" y1="62" x2="980" y2="62" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="84" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">The export's description: what it writes, how the other tool imports it.</text>
+  <text x="240" y="110" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FILES</text>
+  <rect x="240" y="118" width="720" height="26" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="135" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">ServiceRequests/SR_SalesOrderAdd.xml</text>
+  <rect x="850" y="120" width="100" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="900.0" y="134.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Download</text>
+  <rect x="240" y="144" width="720" height="26" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="161" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">Orchestrations/ORCH_SalesOrderAdd.xml</text>
+  <rect x="850" y="146" width="100" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="900.0" y="160.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Download</text>
+  <text x="240" y="196" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IMPORT INTO THE ORCHESTRATOR STUDIO · EXPERIMENTAL</text>
+  <rect x="240" y="204" width="720" height="24" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="220" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">SR_SalesOrderAdd</text>
+  <rect x="480" y="208" width="32" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="496.0" y="219.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">new</text>
+  <rect x="240" y="228" width="720" height="24" rx="0" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="244" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">ORCH_SalesOrderAdd</text>
+  <rect x="480" y="232" width="32" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="496.0" y="243.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">new</text>
+  <rect x="240" y="262" width="90" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="285.0" y="276.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ Check</text>
+  <rect x="338" y="262" width="229" height="22" rx="5" fill="url(#epx-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="452.5" y="276.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⤒ Import into the Orchestrator Studio</text>
+  <line x1="220" y1="298" x2="980" y2="298" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="840" y="308" width="120" height="22" rx="5" fill="url(#epx-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="900.0" y="322.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Download all</text>
+  <rect x="760" y="308" width="70" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="795.0" y="322.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Close</text>
+  <rect x="680" y="308" width="70" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="715.0" y="322.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Back</text>
+  <rect x="20" y="70" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="85" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Asked first</text>
+  <text x="30" y="98" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the function's questions</text>
+  <line x1="200" y1="87.0" x2="240" y2="80" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="20" y="130" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="145" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The files</text>
+  <text x="30" y="158" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each downloaded, or all</text>
+  <line x1="200" y1="147.0" x2="240" y2="140" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="20" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Experimental</text>
+  <text x="30" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">turned on per connector</text>
+  <line x1="200" y1="237.0" x2="240" y2="196" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Check</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">new · exists · refused</text>
+  <line x1="1000" y1="217.0" x2="550" y2="216" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="1000" y="262" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="277" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The import</text>
+  <text x="1010" y="290" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">only once every file is new</text>
+  <line x1="1000" y1="279.0" x2="567" y2="273" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+  <rect x="1000" y="302" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="317" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Download all</text>
+  <text x="1010" y="330" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nothing written by Liberty</text>
+  <line x1="1000" y1="319.0" x2="960" y2="319" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#epx-arrow)"/>
+</svg>
+
+1. The function asks its questions first — a name, a choice, what depends on the endpoint —; an export that cannot write this endpoint says why at once. With several exports, **Written as** picks one.
+2. **Write the files** — the endpoint is sent as it is edited, saved or not; the files are listed, each with **Download**, and **Download all** hands them over together. **Back** returns to the questions.
+
+Liberty writes nothing on the server. The files are checked before they are handed over: a relative path each, text or base64, 5 MB in all.
+
+:::caution[Experimental — the import into the other tool]
+An export may also hand its files to the other tool itself, when its application can. It is turned on per connector — **Also import into the other tool (experimental)** under the export, off by default: the other tool may only offer an undocumented service for it, which a new release may change. Once on, the dialog shows, after the files, the export's import section: **Check** says how the tool reads each file — *new*, *exists already*, *refused*, nothing created —, and the import is offered only once every file is new. It runs with the connector's account, and each import is written to the server log with who asked it.
+:::
+
+Exporting is a developer's: the Connectors page, and the export route, are for a developer (`liberty:develop`) or a superuser. The AI assistant exports an endpoint as well (`export_endpoint`): it asks the same questions and proposes the files as a card whose *Download* hands them to the browser.
+
+---
+
 ## Endpoints that change data \{#writable\}
 
 An endpoint marked **Changes data** is treated apart:
 
 - a screen can name it as its insert, update or delete — see [A screen on an API endpoint](./screens/api-screens.md#save);
-- the **AI assistant** does not call it like a read: it needs the *API tool* and the *Write tools* switched on in **Administer → App → AI Assistant**, a user allowed to change data through the assistant, and it proposes a **card** in the chat — nothing is sent until the user applies it. Over MCP, *Allow changes over MCP* is needed as well;
+- the **AI assistant** does not call it like a read: it needs the *Write tools* switched on in **Administer → App → AI Assistant** — the *API tool* is not needed for it —, a user allowed to change data through the assistant and the endpoint's own permission, and it proposes a **card** in the chat — nothing is sent until the user applies it. Over MCP, *Allow changes over MCP* is needed as well;
 - the call is recorded in the [AI usage](../../monitoring/ai-usage.md) like the other changes made through the assistant.
 
 An endpoint that is not marked is treated as a read: **mark every endpoint that writes**.

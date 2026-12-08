@@ -314,8 +314,14 @@ Voir [Assistant IA](../ai-assistant.md), et [Données transmises à Anthropic](.
 | **Attributs depuis les claims** | Une ligne par attribut : l'attribut utilisateur ← le claim du jeton d'identité (`company` ← `org_id`). Les attributs alimentent le [périmètre de données](./secure/roles-and-permissions.md#data-scope) des rôles et sont actualisés à chaque connexion ; un claim absent du jeton retire l'attribut. |
 | **Secret de session** | Signe le cookie de connexion ; vide = le secret JWT. Chiffré. **Redémarrage nécessaire.** |
 | **URL de redirection (proxy)**, **Redirection frontend** | Seulement derrière un proxy qui réécrit l'hôte, ou pour un front qui gère lui-même les jetons. |
+| **Créer le compte à la première connexion** | Coché par défaut : une personne sans compte en obtient un ; une personne qui en a déjà un — même nom d'utilisateur, sinon même e-mail vérifié — y est reliée. Décoché : seules les personnes qui ont un compte se connectent. |
+| **Rôles donnés à un compte créé** | Les rôles Liberty que reçoit un compte créé ; aucun : il se connecte mais ne voit rien tant qu'un rôle ne lui est pas donné dans Accès. |
+| **Domaines de messagerie pour lesquels un compte peut être créé** | Vide = tous. |
+| **Claim des rôles** | Le claim qui porte les groupes ou rôles de la personne (`groups`, `roles`, `realm_access.roles`) ; vide = rôles gérés dans Liberty seulement. |
+| **Une valeur égale à l'identifiant d'un rôle Liberty donne ce rôle** | Une valeur du claim des rôles égale à l'identifiant d'un rôle le donne. |
+| **Valeur du fournisseur → rôles Liberty** | Chaque valeur envoyée par le fournisseur (un groupe, l'identifiant d'un groupe Entra ID) → les rôles Liberty qu'elle donne. Les rôles qu'il donnait et n'envoie plus sont retirés à la connexion suivante ; les rôles donnés dans Liberty restent. |
 
-Déclarer `https://<hôte>/auth/oidc/callback` comme URI de redirection chez le fournisseur. Voir [Se connecter](./secure/sign-in.md#oidc).
+Un claim imbriqué se désigne par son chemin à points (`realm_access.roles`). Déclarer `https://<hôte>/auth/oidc/callback` comme URI de redirection chez le fournisseur. Voir [Se connecter](./secure/sign-in.md#oidc) et [Comptes et rôles](./secure/sign-in.md#oidc-roles).
 
 ---
 

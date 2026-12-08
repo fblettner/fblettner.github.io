@@ -141,19 +141,30 @@ Chaque point d'accès créé a sa propre permission et se range sous le titre de
 
 ## A JDE application — le chemin simple \{#application\}
 
-C'est par là qu'il faut commencer. Les questions portent sur ce qu'un opérateur connaît ; le reste est trouvé automatiquement : la **liste** de l'application (son formulaire de recherche) et le **formulaire dans lequel un enregistrement se modifie**.
+C'est par là qu'il faut commencer. Les questions portent sur ce qu'un opérateur connaît ; le reste est trouvé automatiquement : la **liste** de l'application (son formulaire de recherche) et le **formulaire dans lequel un enregistrement se modifie** — celui qu'ouvre le bouton **Add** de la liste, comme pour un utilisateur : Add est actionné une fois pendant la lecture des options, sans rien enregistrer (pour P4210, W4210A, où se saisit une commande). Si AIS ne peut pas le dire, le premier formulaire de modification est retenu.
 
 | Question | Signification |
 |---|---|
 | **What to create** | *The endpoints and a screen on them* (par défaut), ou *The endpoints only (read, add, change, delete)*. |
 | **What identifies a record** | La ou les colonnes de la liste qui permettent de retrouver un enregistrement avant de le modifier ou de le supprimer. La première colonne est proposée. |
+| **The columns to filter on** | Chacune devient un filtre de l'écran. Proposées : la clé et les six premières colonnes de la liste — une liste de 80 colonnes afficherait sinon 80 filtres. La clé en fait toujours partie. |
 | **The fields a record is edited with** | Proposés : les champs affichés par la liste. Cocher les autres champs à remplir — chacun devient un champ de l'ajout et de la modification. |
 | **The list's own fields when it looks for a record** | Uniquement si la liste ne retrouve pas un enregistrement par sa seule clé : une valeur fixe par champ, par alias (`AT1=*` — tous les types de recherche). Vide le plus souvent. |
 | **Version of the application** | `ZJDE0001` par défaut. |
 
-La fenêtre indique ce qu'elle a trouvé — la liste, son nombre de colonnes, le formulaire de modification — et prévient si la liste n'affiche rien sans filtre sur le JD Edwards utilisé : l'écran en demandera alors un.
+La fenêtre indique ce qu'elle a trouvé — la liste, son nombre de colonnes, le formulaire de modification — et prévient si la liste n'affiche rien sans filtre sur le JD Edwards utilisé : l'écran en demandera alors un. Redemandées avec une autre liste ou un autre formulaire de modification, les options proposent les champs de **ce** formulaire. Un nom de champ que le formulaire de modification ne connaît pas est refusé, avec sa nature — pas un champ, ou une colonne de la grille du formulaire — et la liste des champs du formulaire avec leurs titres.
+
+Un enregistrement saisi dans un formulaire **en-tête + lignes** (W4210A de P4210 : l'en-tête de la commande, puis ses lignes dans une grille) s'ajoute par un point d'accès de [A JDE form](#form) qui ajoute des lignes de grille ; l'écran construit ici lit et modifie les enregistrements. L'assistant IA construit les deux et branche l'ajout lui-même — voir [Les procédures qu'il suit](../ai-assistant.md#playbooks).
 
 L'écran créé lit la liste dans une grille et ouvre une ligne dans une **fiche** : les mêmes colonnes, la clé verrouillée une fois l'enregistrement créé, une colonne qu'aucun enregistrement ne transmet affichée mais non saisissable.
+
+---
+
+### Les dates JD Edwards \{#dates\}
+
+Un formulaire ne lit une date que telle que son utilisateur l'écrit. Chaque variable dont l'alias JD Edwards est une date dans le dictionnaire de Nomajde (`TRDJ`, `DRQJ`…) est marquée comme **date** à la construction du point d'accès, quel que soit le générateur : une date ISO qui lui est donnée — par un champ date d'un écran, par l'assistant — est envoyée au format de date du compte JD Edwards sous lequel les appels sont faits.
+
+Ce format est le **Format de date** du connecteur AIS (*Liberty Next → Données → Connecteurs*, `ais_connection`, section *Connexion*). Laissé vide, il est **détecté** : AIS indique comment le compte du connecteur écrit une date — MDE → `MM/dd/yyyy`, DME → `dd/MM/yyyy`, EMD → `yyyy/MM/dd`, avec son séparateur —, une fois par environnement, la session étant fermée aussitôt. Un format saisi dans le champ l'emporte. Voir [Les dates envoyées au serveur](../../framework/connectors.md#api-dates).
 
 ---
 
@@ -242,11 +253,13 @@ Un point d'accès garde la trace de son origine. Quand l'état, la table, le for
 - Pour un formulaire de type UDC, nommer les **valeurs transmises par le formulaire appelant** : saisies dans les champs à la place, le formulaire enregistre un code vide.
 - Accorder les points d'accès qui modifient JD Edwards aux rôles qui peuvent faire la même chose dans JD Edwards — pas davantage.
 - Ajouter un [cas de non-régression](../tests.md) sur chaque point d'accès généré dont dépend le métier.
-- L'assistant IA connaît la procédure : lui demander de *créer un écran Liberty sur un formulaire JDE*.
+- L'assistant IA connaît la procédure : lui demander de *créer un écran Liberty sur une application JDE*. Il propose les points d'accès, l'écran et son entrée de menu sur une seule carte.
+- Un point d'accès qui ajoute un enregistrement peut devenir une orchestration JD Edwards : voir [Exporter en orchestration](./export-orchestration.md).
 
 ---
 
 ## Voir aussi
 
 - [Services JD Edwards (AIS)](./services.md) — le catalogue.
+- [Exporter en orchestration](./export-orchestration.md) — un point d'accès écrit pour l'Orchestrator Studio.
 - [Points d'accès d'API](../../framework/build/api-endpoints.md) et [Un écran sur un point d'accès d'API](../../framework/build/screens/api-screens.md) — le côté framework.

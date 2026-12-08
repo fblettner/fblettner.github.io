@@ -173,7 +173,7 @@ The box at the bottom of the page states its limits:
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry and the permissions `plugin:nomajde.performance:*`; **Details** needs nothing more. It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./server-manager.md#connection)) and the JD Edwards database.
+The page shows to the roles that hold its menu entry, which gives the functions it reads with; **Details** needs nothing more. It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./server-manager.md#connection)) and the JD Edwards database.
 
 The assistant is told what the page shows — the heaviest advice — and offers its own questions: *What should I look at first, and why?* See [AI assistant](../ai-assistant.md).
 

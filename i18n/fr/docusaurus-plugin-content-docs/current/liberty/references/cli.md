@@ -31,7 +31,7 @@ Deux options valent pour toutes les commandes : `--config-app <app.toml>` et `--
 | Commande | Effet |
 |---|---|
 | `init-db [--admin-username admin] [--password P \| --password-env VAR]` | Crée le stockage des utilisateurs (le fichier `auth.toml` ou les tables en base) et les tables manquantes du framework, puis le premier superutilisateur. Sans mot de passe, un mot de passe aléatoire est généré et affiché. Relancée, la commande ne change rien. |
-| `set-default-pool` | Réécrit la connexion par défaut de l'application à partir de `POSTGRES_HOST`, `_PORT`, `_USER`, `_PASSWORD` et `_DB` — après un déplacement de la base. Le mot de passe est enregistré chiffré. `./liberty db external` le lance de lui-même. |
+| `set-default-pool` | Réécrit la connexion par défaut de l'application à partir de `POSTGRES_HOST`, `_PORT`, `_USER`, `_PASSWORD` et `_DB` — après un déplacement de la base. Le mot de passe est enregistré chiffré. `./liberty db external` le lance de lui-même. Quand le pool par défaut se trouve dans le fichier de pools local de l'installation, celui qui est utilisé, la commande nomme ce fichier et n'écrit rien : c'est là que se règle le pool par défaut — et `init-db` crée les comptes dans la base de ce pool. |
 | `retarget-pools --from hôte[:port] --to hôte[:port] [--dry-run]` | Redirige tous les pools d'un serveur de bases vers un autre (`--from pg:5432`) ; `--dry-run` les liste sans rien écrire. Un pool dont l'hôte est une variable `${VAR}` n'est pas touché. |
 | `run-install-jobs [--force]` | Lance dans l'ordre chaque tâche Nomaflow des applications sous licence marquée comme étape d'installation (`deploy-databases`, `nomasx1-import-reference`). Les tâches déjà terminées sont ignorées, sauf avec `--force`. |
 
@@ -42,6 +42,9 @@ Deux options valent pour toutes les commandes : `--config-app <app.toml>` et `--
 | `create-user <nom> [--email E] [--full-name N] [--role R]… [--attribute CLÉ=VALEUR]… [--superuser] [--password P \| --password-env VAR]` | Crée un utilisateur local. Sans mot de passe, il en génère un et l'affiche. |
 | `set-password <nom> [--password P \| --password-env VAR]` | Change un mot de passe ; sans valeur, en génère un et l'affiche. |
 | `set-active <nom> --active \| --inactive` | Active ou désactive un utilisateur. |
+| `disable-user <nom>`, `enable-user <nom>` | Désactive un utilisateur — plus de connexion, et ses jetons de rafraîchissement, personnels et d'API refusés à leur prochain usage — ou le réactive. |
+| `duplicate-user <source> <nom> [--email E] [--full-name N] [--must-change] [--password P \| --password-env VAR \| --no-password]` | Crée un utilisateur avec les rôles, les attributs de périmètre de données et l'indicateur superutilisateur d'un autre — sans le mot de passe, les jetons, les vues enregistrées ni les notifications. `--no-password` : un compte qui se connecte par l'authentification unique. |
+| `delete-user <nom>` | Supprime un utilisateur. Refusé pour le dernier superutilisateur actif. |
 | `set-attributes <nom> CLÉ=VALEUR… [--replace]` | Définit les attributs de périmètre de données de l'utilisateur. `company=00001,00050` donne une liste ; `company=` supprime la clé ; `--replace` retire les attributs non cités. |
 | `list-users` | Liste les utilisateurs. |
 

@@ -254,7 +254,7 @@ Une suite est un fichier de la configuration (`tests/<suite>.toml`) : elle est e
 
 ## Accès \{#access\}
 
-Les tests ont leurs propres permissions, dans les règles *Au-delà des menus* d'un rôle, type **Tests** — chacune inclut la précédente, et un superutilisateur les détient toutes :
+Les tests ont leurs propres permissions, dans l'onglet [**Autres accès**](secure/roles-and-permissions.md#other) d'un rôle, type **Tests** — chacune inclut la précédente, et un superutilisateur les détient toutes :
 
 | Permission | Libellé dans l'éditeur de rôle | Autorise |
 |---|---|---|
@@ -263,6 +263,10 @@ Les tests ont leurs propres permissions, dans les règles *Au-delà des menus* d
 | `tests:edit` | **Écrire les tests : suites, cas, étapes (et les jouer)** | Créer, modifier et supprimer des suites, des cas et des étapes. |
 
 Une équipe fonctionnelle peut donc être propriétaire de ses tests sans être administratrice. La page n'affiche que les boutons permis : sans `tests:edit`, ni **Enregistrer**, ni boutons de création ou de suppression, et une ligne l'indique — *Vous pouvez jouer ces tests, pas les modifier* ; sans `tests:run` non plus, ni **Jouer**, ni **Enregistrer la référence**, ni **Remplir depuis la réponse** — *Vous pouvez lire ces tests, pas les jouer ni les modifier*.
+
+**Les tests n'appellent que ce que le testeur peut appeler.** `tests:run` permet de jouer les tests ; il ne donne pas les points d'accès qu'ils appellent. Chaque appel d'un cas — une exécution, **Remplir depuis la réponse**, **Cas depuis un point d'accès** — demande la permission de ce point d'accès, `api:<connecteur>:<point d'accès>` : un cas qui appelle un point d'accès interdit au testeur est refusé (403, *Missing permission: api:…*) avant tout envoi. Un superutilisateur les détient toutes.
+
+Un développeur (`liberty:develop`) écrit et joue les tests comme le permet `tests:edit`. Une suite enregistrée par un utilisateur qui n'est pas superutilisateur ne peut pas introduire de nouvelle référence `${VARIABLE}` — voir [Variables d'environnement](../configuration/environment-variables.md#references).
 
 ---
 

@@ -73,6 +73,7 @@ Nomaflow runs inside the Liberty Next server: its scheduler, its runner and its 
 | Run log | The last 5,000 lines of each run are kept. |
 | Files | Files uploaded with **Run with parameters** and the reject files of `file_load` steps go to `.nomaflow/files`, next to the configuration. |
 | Upload size | 200 MB at most per file. |
+| Approvals | The superusers' approvals of the steps that reach the server, in Nomaflow's database — never in `jobs.toml`. See [Create a job](./jobs/create.md#approval). |
 
 ---
 
@@ -114,15 +115,15 @@ Each run collects its log lines in memory — the `liberty.*` loggers, the `noma
 
 ## Who can use Nomaflow \{#permissions\}
 
-Superusers see and do everything. Other users get what their roles grant, in **Liberty Next → Administer → Access**, *Beyond the menus*:
+Superusers see and do everything. Other users get what their roles grant, in **Liberty Next → Administer → Access**, a role's [**Other access**](../framework/build/secure/roles-and-permissions.md#other) tab:
 
 | Grant | Gives |
 |---|---|
 | **nomaflow → Follow the jobs** (`nomaflow:view`) | The Jobs, Schedule and Job Runs pages: the jobs, their schedules, their runs with logs and files. |
-| **Job → Every job** (`job:*`), or one job (`job:<id>`) | Run the job — with its files and parameters — and cancel its runs. |
-| **nomaflow → Create and edit jobs** (`nomaflow:edit`) | Includes *Follow the jobs*; create, change, clone, delete, schedule, pause and resume jobs, save presets. The steps run SQL and Python without the row scope of the user: grant it with care. |
+| **Job → Every job** (`job:*`), or one job (`job:<id>`) | Run the job — with its files and the parameters it declares for the user — and cancel its runs. Changing how it runs — a step's arguments, the steps switched off or on, the log level, a parameter it does not declare, a file of the server — is refused (403): that is for who edits jobs. |
+| **nomaflow → Create and edit jobs** (`nomaflow:edit`) | Includes *Follow the jobs*; create, change, clone, delete, schedule, pause and resume jobs, save presets. The steps run SQL and Python without the row scope of the user: grant it with care. A job whose steps reach the server — a function, a server folder, Liberty's own pools — runs only once a superuser has [approved them](./jobs/create.md#approval). |
 
-The retention and missed-schedule policies and the export of a job stay with the superusers. Notifications about jobs reach other users through notification rules — see [Notifications](./notifications.md).
+A developer (`liberty:develop`) follows the jobs as *Follow the jobs* does, and exports them; editing them stays `nomaflow:edit`. The approval of the steps that reach the server, and the retention and missed-schedule policies, stay with the superusers. Notifications about jobs reach other users through notification rules — see [Notifications](./notifications.md).
 
 ---
 

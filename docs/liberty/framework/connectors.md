@@ -159,7 +159,7 @@ A connector with a menu and **Show in the application list** on is an **app**, p
 
 ## Liberty Next → Data → Connectors \{#page\}
 
-The left list has a filter and two groups: **Apps** (connectors with a menu) and **Data sources** (the others). Each line says what the connector holds, each kind under its own name — `sql · 118 table(s) · 34 query(ies) · 19 sequence(s) · 14 lookup(s)`, `api · 68 endpoint(s)`. The page header holds **＋ Connector** (a name, the type SQL or API), **Discard** (drops the pending changes), **Save** (writes `connectors.toml` and applies the change without a restart) and **Reload config**. The picked connector opens on the right, its buttons in its header — **Find usages**, **Clone** (with its dictionary scope, screens, menu, charts and dashboards), **Rename** (every reference rewritten), **Delete** (with everything that belongs to it).
+The left list has a filter and two groups: **Apps** (connectors with a menu) and **Data sources** (the others). Each line says what the connector holds, each kind under its own name — `sql · 118 table(s) · 34 query(ies) · 19 sequence(s) · 14 lookup(s)`, `api · 68 endpoint(s)`. The page header holds **＋ Connector** (a name, the type SQL or API), **Discard** (drops the pending changes), **Save** (writes in `connectors.toml` only the connectors that changed — the others, the pools and the comments stay as written, and a save that changes nothing writes nothing — then applies the change without a restart) and **Reload config**. The picked connector opens on the right, its buttons in its header — **Find usages**, **Clone** (with its dictionary scope, screens, menu, charts and dashboards), **Rename** (every reference rewritten), **Delete** (with everything that belongs to it).
 
 ### Pools \{#pools\}
 
@@ -688,8 +688,8 @@ An API connector calls a web API. Its server — address, account, secrets, TLS 
 
 | Stage | Content |
 |---|---|
-| **Connection** | Section *App*: **Show in switcher**, **Home page**, **Home page per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases. Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
-| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in — see [The signed-in user named to the server](#api-acting-user). |
+| **Connection** | Section *App*: **Show in switcher**, **Home page**, **Home page per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases, then **Date format** and **Date format detected by** — see [Dates sent to the server](#api-dates). Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
+| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). |
 | **Environments** | One server per environment, for a connector used with several JDE environments — see [One server per environment](#api-environments). |
 | **Endpoints** | The named endpoints — see [API endpoints](./build/api-endpoints.md). |
 | **Webhooks** | Not available yet: external systems cannot push events into Liberty Next. |
@@ -839,6 +839,8 @@ Some servers take a service account and are told, call by call, for whom they wo
 |---|---|---|
 | **Header** | blank | The header the server reads the user from (NomaUBL: `X-Acting-User`). Blank: never sent, and the other fields are hidden. |
 | **Which calls** | *The endpoints marked only* | Or *Every call*: every endpoint names the signed-in user, and the server applies his rights everywhere — an endpoint may still say no (see below). |
+| **Never named: these roles** | none | Liberty roles, picked in the list of Access or typed: their holders are never named to the server. Their calls go as the connector's own account, on every endpoint — one marked for the header included. |
+| **Superusers** | *Named like everyone* | Or *Never named: the connector's account*: the calls of Liberty's superusers go as the connector's own account too. |
 | **Signing key** | — | The secret shared with the server (`HS…`) or a private key in PEM (`RS…`). Encrypted when saved. When the connector names a [server pool](#pool-http), it is the pool's **Signing key** and is not shown here. |
 | **Signature** | `HS256` | `HS256`, `HS384`, `HS512`, `RS256`, `RS384` or `RS512` — as the server checks it. |
 | **User attribute** | blank | The user attribute holding his name on the server. Blank: his Liberty user name. |
@@ -846,11 +848,104 @@ Some servers take a service account and are told, call by call, for whom they wo
 | **Field that carries the user** | `sub` | The claim of the token that holds the name. |
 | **Valid for (seconds)** | `300` | From 30 to 3600. |
 
+#### Which calls carry it \{#api-acting-calls\}
+
 With *The endpoints marked only*, the header goes only with the endpoints marked for it: in an endpoint's **The call** stage, **Name the signed-in user to the server (the connector's acting-user header)** — see [API endpoints](./build/api-endpoints.md#call). With *Every call*, the box is ticked on every endpoint and reads *Name the signed-in user to the server (the connector names him on every call: untick to keep this one the connector's own)*: an endpoint unticked keeps the connector's own account — an account kept in step by a job, for instance.
+
+**Never named** is made for a server that refuses to act as one of its administrators: NomaUBL refuses an account whose role has its *Settings*, so its connector never names its administrators, nor Liberty's superusers. Their calls go as the connector's account, whatever the endpoint; the other users are named as usual. An application's job that keeps the server's accounts in step asks the connector the same question, and leaves those users out.
 
 A call made for nobody — a scheduled job, a check the server makes by itself — carries no header, and the connector's own account acts; so does a call made before a signing key is set up. A job started by hand (**Run now**) acts as the person who started it; a scheduled one, as the connector's own account.
 
 When a user's name on that server differs from his Liberty user name, an administrator sets it in **Administer → Access → Users**, in the user's **Accounts on the applications** — one field per application whose connector names a **User attribute**, which the field fills; empty, his Liberty user name is sent. See [Users](./build/secure/users.md#accounts).
+
+### Dates sent to the server \{#api-dates\}
+
+A server often reads a date in its own format only: a JD Edwards form reads it in the date format of the account the calls are made as, and refuses `2026-12-07` — *Date - Order/Transaction is invalid*. Liberty's date fields and the AI assistant give a date as `2026-12-07`; the connector says how its server writes one, and each variable marked **Date** is sent that way.
+
+<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="cnd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="cnd-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="cnd-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="cnd-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="360" rx="14" fill="url(#cnd-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="ui-monospace, monospace">[connectors.erp_api]  ·  api</text>
+  <rect x="240" y="60" width="350" height="300" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">CONNECTION</text>
+  <text x="254" y="102" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TIMEOUT (MS)</text>
+  <rect x="254" y="108" width="322" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="264" y="122.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">30000</text>
+  <text x="254" y="150" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DATE FORMAT</text>
+  <rect x="254" y="156" width="322" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="264" y="170.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">MM/dd/yyyy</text>
+  <text x="254" y="198" fill="#94a3b8" fontSize="8.2" fontFamily="system-ui, sans-serif">Blank: the format detected on the server is used — MM/dd/yyyy</text>
+  <text x="568" y="198" fill="#64748b" fontSize="11" fontFamily="system-ui, sans-serif">↻</text>
+  <text x="254" y="234" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DATE FORMAT DETECTED BY</text>
+  <rect x="254" y="240" width="322" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="264" y="254.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">nomajde.ais_steps:j_date_format</text>
+  <text x="254" y="278" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Asked once per environment, again after a reload.</text>
+  <text x="254" y="312" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">Neither set: a date is sent as given (2026-12-07),</text>
+  <text x="254" y="324" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">which a JD Edwards form refuses.</text>
+  <rect x="610" y="60" width="350" height="300" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="624" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">INPUTS  ·  SALES_ORDER_ADD</text>
+  <rect x="624" y="92" width="322" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="634" y="109" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">ORDER_DATE</text>
+  <text x="720" y="109" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Order date</text>
+  <rect x="872" y="96" width="53" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="898.5" y="107.2" fill="#94a3b8" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Required</text>
+  <text x="634" y="140" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NAME</text>
+  <rect x="634" y="146" width="302" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="644" y="160.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">ORDER_DATE</text>
+  <text x="634" y="186" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EXAMPLE</text>
+  <rect x="634" y="192" width="302" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="644" y="206.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">2026-12-07</text>
+  <rect x="634" y="227" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M636.5,232.5 L638.8,234.8 L642.8,230" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="651" y="236" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Required</text>
+  <rect x="740" y="227" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M742.5,232.5 L744.8,234.8 L748.8,230" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="757" y="236" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Date</text>
+  <text x="634" y="262" fill="#4ade80" fontSize="9" fontFamily="ui-monospace, monospace">2026-12-07 given → 12/07/2026 sent</text>
+  <rect x="624" y="282" width="322" height="58" rx="6" fill="rgba(255,159,10,0.08)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="634" y="299" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">On a connector without a format nor a function:</text>
+  <text x="634" y="312" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">The dates of ORDER_DATE are sent as given</text>
+  <text x="634" y="325" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">(2026-12-07) … Set it under Connection → Date format.</text>
+  <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Date format</text>
+  <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">written: always wins</text>
+  <line x1="200" y1="167.0" x2="254" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What is detected</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">said under the blank field</text>
+  <line x1="200" y1="217.0" x2="254" y2="196" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Detected by</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">an application's function</text>
+  <line x1="200" y1="267.0" x2="254" y2="252" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="1000" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Variable of type Date</text>
+  <text x="1010" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ticked on the parameter</text>
+  <line x1="1000" y1="237.0" x2="751" y2="232" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+  <rect x="1000" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Warning</text>
+  <text x="1010" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dates sent as given</text>
+  <line x1="1000" y1="317.0" x2="946" y2="311" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cnd-arrow)"/>
+</svg>
+
+| Field (Connection) | Default | Effect |
+|---|---|---|
+| **Date format** | blank | How the server reads a date — `MM/dd/yyyy`, `dd.MM.yyyy`, `yyyyMMdd`: one year (`yyyy` or `yy`), one month (`MM` or `M`) and one day (`dd` or `d`), with or without separators. A format written here always wins. |
+| **Date format detected by** | *No function — the format above only* | When **Date format** is blank: an application's function that asks the server how it reads a date — for JD Edwards, `nomajde.ais_steps:j_date_format` reads the account's format from AIS. It is asked once per environment — once per user when each call is made [as the signed-in user](#api-user-jwt) —, kept until the next reload, and asked again a minute after a failure. |
+
+Under the blank **Date format**, the editor says what applies: *Blank: the format detected on the server is used — MM/dd/yyyy* (↻ asks the server again), *Save the connector: its date format is then detected on the server* for a function not saved yet, or — in orange — *Not detected (…)* and *Blank and nothing detects it: a date is sent as given (2026-12-07)…*. The **Test** card writes the dates the same way.
+
+On an endpoint, a variable is a date when **Date** is ticked among its fields (stage *Inputs*): a value given as `2026-12-07` is sent in the connector's format, any other value as it is given. An endpoint with date variables on a connector that neither writes nor detects a format says so above its variables — *The dates of ORDER_DATE are sent as given (2026-12-07)…* —, and **Deploy → Integrity** warns about it too (*Date format not set*).
+
+When the server refuses a call and its error speaks of a date, the error says, in the user's language, how each date was sent — as given, or in which format, written or detected — and which setting of which connector decides it. The assistant reads the same text, and explains instead of trying again.
+
+A function for **Date format detected by** is a function of an application's plugin (`j_` name): it receives `connectors`, `connector` (the connector's name), `pool` (the environment) and `settings` when it declares them, and answers the pattern — `"MM/dd/yyyy"` or `{"date_format": "MM/dd/yyyy"}`. Anything else is not a format: the dates are then sent as given, and the editor and the server log say why.
 
 ### One server per environment \{#api-environments\}
 
@@ -903,7 +998,18 @@ Each query and each endpoint has its own permission:
 | `sql:<connector>:<query>` | Running the query — read or write alike. |
 | `api:<connector>:<endpoint>` | Calling the endpoint. |
 
-They are granted through roles: allowing a menu entry grants what it opens, and **Beyond the menus** grants a query, an endpoint or a whole connector — patterns such as `sql:billing:report_*` are accepted. See [Roles & permissions](./build/secure/roles-and-permissions.md).
+They are granted through roles: allowing a menu entry grants what it opens, and the **Other access** tab grants a query, an endpoint or a whole connector — patterns such as `sql:billing:report_*` are accepted. See [Roles & permissions](./build/secure/roles-and-permissions.md#other).
+
+### Who edits the connectors \{#who-edits\}
+
+The Connectors page is for the superusers and for a developer (`liberty:develop`, see [Roles & permissions](./build/secure/roles-and-permissions.md)). A developer builds the connectors, their queries and their endpoints, never the installation's secrets:
+
+- **the pools stay a superuser's** — a developer reads them without their passwords, and a connectors save of his never writes a pool;
+- **Liberty's own pools are out of reach** — the databases holding the accounts and roles, the job runs and approvals, the change packages, the inbox, the cutover plans…: a connector on one of them is not added, changed, moved there or removed, and its tables, schemas and SQL test are refused (403);
+- **a secret never follows its server elsewhere** — when he points an API connector at another place (its **Base URL**, its token endpoint, an absolute endpoint path, its **Server**, an environment's), the secrets he did not type again are dropped: passwords, tokens, signing keys, `ENC:` values and `${VARIABLE}` references. **Save** says which — *Pointed at another server, it goes without the secrets that were not typed again (…): type that server's own.* A new connector or a new pool does not take a secret written for another server either;
+- **no new `${VARIABLE}`** — a reference to the server's environment that is not already written at the same place is refused: a superuser writes it.
+
+A write under `/admin` that breaks one of these rules, whatever the route, is undone — every configuration file put back as it was — and answered 403.
 
 ---
 
@@ -913,6 +1019,7 @@ They are granted through roles: allowing a menu entry grants what it opens, and 
 - **Describe the queries** the AI assistant should use: label and description (stage *What it is*).
 - **Prefer the dictionary to per-screen labels**: one entry serves every screen.
 - **Put a server's address and account in a pool**, not on the API connector: one place to change a password, and a connector an upgrade can refresh.
+- **Say how the server reads a date** — **Date format**, or the function that detects it — as soon as an endpoint takes a date: tick **Date** on those variables.
 - **Keep secrets out of the files** with `${VARIABLE}` references when a secrets manager is used — see [Encryption & secrets](./configuration/encryption-secrets.md).
 
 ---

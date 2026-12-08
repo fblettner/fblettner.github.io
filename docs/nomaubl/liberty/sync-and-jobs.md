@@ -183,7 +183,7 @@ The NomaUBL application ships Nomaflow jobs that drive NomaUBL from Liberty. The
 | **Liberty users to NomaUBL** (`nomaubl-users-sync`) | Gives Liberty's users their NomaUBL accounts, with the role their Liberty roles map to — see [NomaUBL accounts for Liberty's users](./setup.md#users-sync) |
 | **NomaUBL demo corpus** (`nomaubl-demo-data`) | Fills a demonstration instance with fictitious invoices, or resets it — see [Demo corpus](#demo-corpus) |
 
-The menu entries **Sync → Platform import**, **Sync → Status retrieval**, **Setup → Liberty users to NomaUBL** and **Setup → Demo corpus** open the job's page: *Run*, its schedules and its last runs. A run started by hand acts in NomaUBL as the user who started it; a scheduled run as Liberty's account.
+The menu entries **Sync → Platform import**, **Sync → Status retrieval**, **Setup → Liberty users to NomaUBL** and **Setup → Demo corpus** open the job's page: *Run*, its schedules and its last runs. A run started by hand acts in NomaUBL as the user who started it — an administrator or a superuser as Liberty's account (see [Calls made as Liberty's account](./setup.md#as-liberty)); a scheduled run as Liberty's account.
 
 ### What a run keeps \{#run-outcome\}
 
@@ -273,7 +273,7 @@ The result gives one line per folder — **Found**, **New**, **Already taken**, 
 
 ## Access
 
-The **Sync** folder belongs to the *E-invoicing administrator* role. Each call is made as the signed-in user, so NomaUBL applies his own rights on top — the actions of *Scheduled jobs* need `integration.run` in his NomaUBL role. Every run and every change is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through.
+The **Sync** folder belongs to the *E-invoicing administrator* role. Each call is made as the signed-in user, so NomaUBL applies his own rights on top — the actions of *Scheduled jobs* need `integration.run` in his NomaUBL role; an administrator's calls go as Liberty's account. Every run and every change is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through.
 
 ---
 

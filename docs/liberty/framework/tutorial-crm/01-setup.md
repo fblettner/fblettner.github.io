@@ -98,7 +98,7 @@ This first step prepares the database and creates the `crm` connector.
 | Need | Why |
 |---|---|
 | **Liberty Next installed** | See [Installation](../../installation/overview.md). |
-| **A superuser account** | The Liberty Next pages are reserved to superusers. |
+| **A superuser account** | The Liberty Next pages are for superusers — and for developers, without **Administer** (see [Developers](../build/secure/developers.md)); this tutorial also uses Administer → Access. |
 | **A SQL client** | To create the tables — `psql`, DBeaver, or any client connected to the database of the `default` pool. |
 
 The `default` pool points at the bundled PostgreSQL database on a Docker install, or at a local SQLite file on a Python install without PostgreSQL. The SQL below is written for PostgreSQL; on SQLite, replace `SERIAL` with `INTEGER`.

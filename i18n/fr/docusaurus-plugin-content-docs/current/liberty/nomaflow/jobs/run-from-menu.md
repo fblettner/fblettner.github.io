@@ -109,7 +109,7 @@ Une entrée de menu de type **job** place une tâche Nomaflow dans le menu d'une
 | Titre et description | Le libellé de l'entrée de menu — à défaut, le nom de la tâche dans la langue du lecteur —, puis la description de la tâche. |
 | Paramètres | Les [paramètres utilisateur](#user-params) déclarés par la tâche : une liste déroulante quand les valeurs sont fixées, une zone de saisie sinon, chacun prérempli de sa valeur par défaut. Un paramètre obligatoire porte `*` ; une liste facultative propose *(tous)*. Un paramètre qui accepte plusieurs valeurs s'affiche en cases à cocher précédées de **Tout**. |
 | Fichiers | Un sélecteur par étape `file_load` qui attend un fichier — **Fichier pour l'étape « load »**, avec la feuille quand l'étape en nomme une. Formats acceptés : `.xlsx`, `.xlsm`, `.csv`, `.txt`, `.tsv`. Une étape dotée de son propre chemin ou d'un dossier surveillé ne demande rien : elle lit son fichier. |
-| **Lancer** | Envoie les fichiers et démarre l'exécution. *Choisissez d'abord le ou les fichiers.* ou *« Société » est obligatoire.* quand un élément manque. Une seule exécution à la fois : tant qu'une exécution est en cours, le bouton reste en attente. |
+| **Lancer** | Envoie les fichiers et démarre l'exécution. *Choisissez d'abord le ou les fichiers.* ou *« Société » est obligatoire.* quand un élément manque. Une seule exécution à la fois : tant qu'une exécution est en cours, le bouton reste en attente. Tant que la tâche attend l'[approbation](./create.md#approval) d'un superutilisateur, un bandeau indique *Non exécuté : ses étapes qui atteignent le serveur attendent l'approbation d'un superutilisateur.* et le bouton est désactivé. |
 | **Journal** | L'état de l'exécution et son journal, rafraîchi toutes les 2 secondes tant que l'exécution est en attente ou en cours, l'erreur en rouge. **Fichiers de l'exécution** propose les fichiers produits — les lignes rejetées d'un chargement. |
 | **Fichier chargé** | Sous le journal, le fichier envoyé pour l'exécution sélectionnée, à télécharger à nouveau. |
 | **Exécutions précédentes** | Les 20 dernières exécutions : début, état, durée, auteur (ou déclencheur, pour une exécution planifiée), lignes traitées et début de l'erreur. Un clic sur une exécution affiche son journal. |
@@ -136,7 +136,7 @@ Une entrée peut fixer l'un des [préréglages](./schedules.md#presets) de la t�
 
 ## Qui peut la lancer \{#access\}
 
-L'entrée et sa page sont réservées à qui peut lancer la tâche — dans **Liberty Next → Administrer → Accès → Rôles**, l'entrée ou son dossier en **Lecture et modification** (la **Lecture** seule ne l'affiche pas), ou la permission `job:<id>` dans le bloc **Au-delà des menus**, type de règle **Tâche**, puis la tâche. Un refus (`!job:<id>`) masque l'entrée même quand le menu l'afficherait. Les superutilisateurs voient toutes les tâches.
+L'entrée et sa page sont réservées à qui peut lancer la tâche — dans **Liberty Next → Administrer → Accès → Rôles**, l'entrée ou son dossier en **Lecture et modification** (la **Lecture** seule ne l'affiche pas), ou la permission `job:<id>` dans l'onglet [**Autres accès**](../../framework/build/secure/roles-and-permissions.md#other), type de règle **Tâche**, puis la tâche. Un refus (`!job:<id>`) masque l'entrée même quand le menu l'afficherait. Les superutilisateurs voient toutes les tâches.
 
 Chaque titulaire de la permission voit **toutes** les exécutions de la tâche — la liste des exécutions précédentes, leurs journaux et leurs fichiers —, pas seulement les siennes.
 

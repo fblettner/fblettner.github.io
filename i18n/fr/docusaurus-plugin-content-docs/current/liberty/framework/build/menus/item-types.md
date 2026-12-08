@@ -319,7 +319,7 @@ Une feuille `job` ouvre la page d'une tâche Nomaflow pour des utilisateurs qui 
 | **`connector`** | NE doit PAS être renseigné. |
 | **`params`** (**Valeurs fixes**) | Facultatif : `{ preset = "Licences" }` lance la tâche avec l'un de ses préréglages — une tâche, plusieurs entrées de menu. |
 
-L'entrée s'affiche pour qui peut lancer la tâche : l'entrée ou son dossier en **Lecture et modification** dans le rôle, ou la permission `job:<id>` (type de règle **Tâche** dans le bloc *Au-delà des menus* d'un rôle) ; `!job:<id>` la masque. Voir [Lancer une tâche depuis le menu d'une application](../../../nomaflow/jobs/run-from-menu.md).
+L'entrée s'affiche pour qui peut lancer la tâche : l'entrée ou son dossier en **Lecture et modification** dans le rôle, ou la permission `job:<id>` (type de règle **Tâche** dans l'onglet [**Autres accès**](../secure/roles-and-permissions.md#other) d'un rôle) ; `!job:<id>` la masque. Voir [Lancer une tâche depuis le menu d'une application](../../../nomaflow/jobs/run-from-menu.md).
 
 ### Exemple
 

@@ -498,7 +498,7 @@ Nomasx-1 is licensed on its own, with or without Nomajde; Nomaflow and the JD Ed
 
 ## Installing it \{#install\}
 
-A superuser installs Nomasx-1 from **Liberty Next → Overview**: its card under *Available applications* opens its page — what it brings, what it needs, its figures — and **Install** adds it, creates its database and loads its reference data, the segregation-of-duties rules and the licence settings; when the licence does not cover it, the page offers **Ask Nomana** instead. See [An application's page](../framework/studio.md#app-page).
+A superuser installs Nomasx-1 from **Liberty Next → Overview**: its card, **NomaSX1**, under *Available applications* opens its page — what it brings, what it needs, its figures — and **Install** adds it, creates its database and loads its reference data, the segregation-of-duties rules and the licence settings; when the licence does not cover it, the page offers **Ask Nomana** instead. See [An application's page](../framework/studio.md#app-page).
 
 ---
 
@@ -513,8 +513,8 @@ Nomasx-1 ships four predefined roles:
 | **Licence manager** (`nomasx1_licence_manager`) | Licences and database in read and change, with the licence settings, the licence collection and its report. The rest in read. |
 | **Administrator** (`nomasx1_admin`) | Everything in the application: read and change, the settings and the jobs of its menu included. |
 
-Each role names menu folders, so it follows them when a version adds screens to a folder. A person may hold several — a security officer who is also the licence manager: the rights add up.
+Each role names menu folders, so it follows them when a version adds screens to a folder. A folder's entry gives the functions its pages work with: in read, those that only read; in read and change, all of them. So the auditor and the security officer read the questionnaires of the licence pages — hosts, servers, answers, contracts — where the licence manager and the administrator answer them. A person may hold several — a security officer who is also the licence manager: the rights add up.
 
-Add them one at a time under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined)).
+Add them one at a time under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined)). Liberty's own predefined role **Liberty developer**, of no application, reads Nomasx-1 through its menu, as the auditor does, without running its reports.
 
 A typical deployment keeps the auditors apart from the administrators: the person who configures the analysis is not the one who reviews its findings. See [Jobs](./jobs.md#access).

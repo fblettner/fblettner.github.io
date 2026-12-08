@@ -120,13 +120,14 @@ Le connecteur se connecte sur la route de connexion de NomaUBL (*OAuth2 / JWT*, 
 
 ### Le rôle du compte de Liberty dans NomaUBL \{#nomaubl-role\}
 
-Le compte de Liberty se connecte, puis désigne l'utilisateur pour qui chaque appel est fait : NomaUBL applique les droits de cet utilisateur, pas ceux du compte. Le compte lui-même a besoin de trois choses, que son rôle dans les [Rôles](../configuration/security/roles.md) de NomaUBL doit accorder :
+Le compte de Liberty se connecte, puis désigne l'utilisateur pour qui chaque appel est fait : NomaUBL applique les droits de cet utilisateur, pas ceux du compte. Le compte lui-même a besoin de quatre choses, que son rôle dans les [Rôles](../configuration/security/roles.md) de NomaUBL doit accorder :
 
 - **Agir pour un utilisateur** — la fonctionnalité qui lui permet de désigner l'utilisateur connecté ;
 - **Accès aux paramètres** — la [synchronisation des utilisateurs](#users-sync) crée par ce compte les comptes et les rôles de NomaUBL ;
-- **toutes les actions** (aucune liste d'actions) — une tâche planifiée agit avec le compte de Liberty : import plateforme, récupération des statuts, tâches propres à NomaUBL.
+- **toutes les actions** (aucune liste d'actions) — une tâche planifiée agit avec le compte de Liberty : import plateforme, récupération des statuts, tâches propres à NomaUBL ;
+- **l'administration de NomaUBL** — les appels des administrateurs et des super-utilisateurs, ainsi que la gestion des utilisateurs et des rôles de NomaUBL, de sa base et de ses mises à jour, sont faits au nom du compte de Liberty — voir [Les appels faits au nom du compte de Liberty](#as-liberty).
 
-Une copie du rôle `admin` de NomaUBL, avec *Agir pour un utilisateur* coché, réunit ces trois points.
+Une copie du rôle `admin` de NomaUBL, avec *Agir pour un utilisateur* coché, réunit ces quatre points.
 
 :::info[Auteur des actions]
 Un appel fait pour un utilisateur est le sien dans NomaUBL : son rôle en décide, et le journal de NomaUBL cite à la fois son nom et le compte de Liberty par lequel il est passé. Quand une action porte un texte — motif d'un statut, note —, Liberty y ajoute en plus le nom de l'utilisateur Liberty qui l'a faite : `[JSMITH via Liberty]`.
@@ -142,10 +143,19 @@ Liberty transmet à NomaUBL l'utilisateur connecté **sur chaque appel**, dans u
 2. **Dans Liberty, sur le pool** — le même secret dans **Clé de signature**. La section *Utilisateur représenté* du connecteur indique déjà l'en-tête de NomaUBL, `X-Acting-User`.
 3. **Pour chaque utilisateur** — sous **Liberty Next → Administrer → Accès → Utilisateurs**, *Comptes sur les applications* : son nom d'utilisateur NomaUBL, s'il diffère de son nom Liberty (vide : son nom d'utilisateur Liberty). Voir [Utilisateurs](../../liberty/framework/build/secure/users.md).
 
-Chaque utilisateur Liberty doit alors disposer d'un **compte actif dans NomaUBL**, sans quoi NomaUBL refuse ses appels : la tâche [Utilisateurs Liberty vers NomaUBL](#users-sync) en crée un pour chaque utilisateur qui a l'application.
+Chaque utilisateur Liberty doit alors disposer d'un **compte actif dans NomaUBL**, sans quoi NomaUBL refuse ses appels — sauf ceux dont les appels passent par le compte de Liberty ([ci-dessous](#as-liberty)) : la tâche [Utilisateurs Liberty vers NomaUBL](#users-sync) en crée un pour chaque utilisateur qui a l'application.
 
 - Une tâche lancée à la main agit au nom de l'utilisateur qui l'a lancée ; une exécution planifiée, au nom du compte de Liberty. La synchronisation des utilisateurs et le corpus de démonstration agissent toujours au nom du compte de Liberty.
 - Sans secret, chaque appel est fait au nom du compte de Liberty, et tous les utilisateurs lisent la boîte de ce compte.
+
+### Les appels faits au nom du compte de Liberty \{#as-liberty\}
+
+NomaUBL refuse d'agir au nom d'un compte dont le rôle donne accès à ses paramètres. Liberty ne lui désigne donc jamais :
+
+- **le titulaire du rôle *Administrateur de la facturation électronique*, ni un super-utilisateur Liberty** : chacun de leurs appels est fait au nom du compte de Liberty. Ils n'ont pas besoin de compte NomaUBL ; le journal de NomaUBL cite le compte de Liberty, et celui de Liberty cite l'auteur de l'action ;
+- pour **tout utilisateur**, les appels qui gèrent les utilisateurs et les rôles de NomaUBL (*Paramétrage → Sécurité*), l'**initialisation** de sa base et l'**historique de ses mises à jour** : ils sont faits au nom du compte de Liberty, et ce sont les permissions de Liberty qui décident qui y accède.
+
+L'appel qui indique à Liberty qui est l'utilisateur connecté dans NomaUBL reste fait au nom de celui-ci.
 
 ### Les actions suivent le rôle NomaUBL de l'utilisateur \{#nomaubl-rights\}
 
@@ -165,7 +175,7 @@ La tâche **Utilisateurs Liberty vers NomaUBL** aligne les comptes de NomaUBL su
 | **Nom du compte** | Son nom NomaUBL sous *Comptes sur les applications*, sinon son nom d'utilisateur Liberty — le nom sous lequel chaque appel est fait. |
 | **Rôle NomaUBL** | Celui que la correspondance des rôles donne pour ses rôles Liberty ; s'il en a plusieurs, le plus élevé. Un rôle absent de l'environnement est d'abord créé ([rôles standard](#standard-roles)) ; à défaut, l'utilisateur est ignoré et le journal de l'exécution l'indique. |
 | **Mot de passe** | Aucun : l'utilisateur passe par Liberty. |
-| **Super-utilisateur** | Un super-utilisateur Liberty reçoit lui aussi un compte, avec au moins le rôle indiqué par `superuser_role` — `admin` à la livraison : il voit tout NomaUBL dans Liberty. |
+| **Administrateurs et super-utilisateurs** | Le titulaire du rôle *Administrateur de la facturation électronique* et un super-utilisateur Liberty agissent au nom du [compte de Liberty](#as-liberty) et n'ont pas besoin de compte NomaUBL : aucun n'est créé ni modifié pour eux, celui qu'ils ont déjà reste tel quel — jamais désactivé comme un départ —, et le journal de l'exécution l'indique (*acts as Liberty's account*). |
 | **Départs** | Un compte créé par la tâche dont l'utilisateur n'a plus NomaUBL — désactivé, supprimé, rôle retiré — est désactivé, jamais supprimé. |
 | **Autres comptes** | Un compte que la tâche n'a pas créé — l'admin de NomaUBL, un compte d'API, le compte de Liberty — n'est jamais modifié. |
 
@@ -182,7 +192,7 @@ La correspondance des rôles et ses règles sont des paramètres de la tâche, m
 | `role_map` | `nomaubl_viewer = viewer, nomaubl_operator = operator, nomaubl_developer = developer, nomaubl_admin = admin` | Chaque rôle Liberty et le rôle NomaUBL qu'il donne : lecteur → `viewer`, opérateur → `operator`, développeur → `developer`, administrateur → `admin`. |
 | `role_order` | `viewer, operator, developer, admin` | Du plus bas au plus élevé : le plus élevé des rôles d'un utilisateur l'emporte. |
 | `default_role` | `viewer` | Le rôle NomaUBL d'un rôle Liberty qui ouvre le menu sans figurer dans la correspondance. |
-| `superuser_role` | `admin` | Le minimum accordé à un super-utilisateur Liberty. Vide : seulement ce que donnent ses rôles. |
+| `superuser_role` | vide | Le rôle NomaUBL minimum d'un super-utilisateur Liberty. Vide : un super-utilisateur ne compte que par ses rôles. |
 | `create_roles` | `yes` | Crée les rôles standard qui manquent dans un environnement ; `no` n'en crée jamais. |
 
 ### Pousser un utilisateur Liberty \{#push-user\}
@@ -196,9 +206,9 @@ NomaUBL est livré avec deux rôles, `admin` et `viewer`. La correspondance des 
 | Rôle NomaUBL | Reprend | Donne |
 |---|---|---|
 | `operator` | *Opérateur de la facturation électronique* | Les tableaux de bord, les factures, les e-documents, l'e-reporting, la déclaration de TVA, l'e-annuaire, les notifications, le rapport d'audit, le diagnostic et la documentation de la facturation électronique ; toutes les actions sur les factures, sauf la suppression d'une facture, la suppression d'un événement du cycle de vie et la modification brute de l'UBL. Aucun paramétrage. |
-| `developer` | *Développeur de la facturation électronique* | Les documents, l'éditeur XSL, les valeurs UBL par défaut, les modèles PDF, le traitement et l'extraction, les e-documents, le diagnostic et la documentation. Aucune action sur les factures, aucun paramétrage. |
+| `developer` | *Développeur de la facturation électronique* | Les documents, l'éditeur XSL, les valeurs UBL par défaut, les modèles PDF, le traitement et l'extraction, les e-documents, le diagnostic et la documentation, avec l'action `integration.run` que NomaUBL demande sur ses routes de traitement (traitement, validation, extraction BI Publisher…). Aucune action sur les factures, aucun paramétrage. |
 
-Les deux couvrent toutes les sociétés. **Paramétrage → Sécurité → Rôles** propose **Créer les rôles standard** : ceux qui manquent sont créés dans l'environnement choisi, avec une simulation si besoin — réservé au rôle *Administrateur de la facturation électronique*.
+Les deux couvrent toutes les sociétés. Un rôle `developer` déjà créé dans un environnement garde ce qu'il avait : y ajouter `integration.run` à la main, dans les [Rôles](../configuration/security/roles.md) de NomaUBL. **Paramétrage → Sécurité → Rôles** propose **Créer les rôles standard** : ceux qui manquent sont créés dans l'environnement choisi, avec une simulation si besoin — réservé au rôle *Administrateur de la facturation électronique*.
 
 ---
 

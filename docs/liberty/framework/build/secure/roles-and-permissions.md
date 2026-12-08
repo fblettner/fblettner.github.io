@@ -1,24 +1,24 @@
 ---
 title: Roles and permissions
-description: "Liberty Next roles: what a role grants, edited on the application's own menu tree (follows its folder / read / read and change / hidden per folder or entry, the server working out what the screens need), the predefined roles the applications ship, the rules beyond the menus, and the data scope that restricts which rows a role sees — by company, by any dictionary item, from a user attribute."
-keywords: [Liberty Next, roles, permissions, Settings Access, menu tree, read, read and change, hidden, predefined roles, duplicate role, data scope, row-level security, dd_prefix, user attributes, "#USER", auth.toml]
+description: "Liberty Next roles in Access → Roles: the roles grouped by application, each in four tabs — Menus (Hidden / Read / Read and change per folder or entry, a ticked page working with its functions), Other access, Data scope, People —, Duplicate and Delete, the predefined roles that follow the delivery, and the data scope that restricts which rows a role sees — by company, by any dictionary item, from a user attribute."
+keywords: [Liberty Next, roles, permissions, Access, menu tree, read, read and change, hidden, other access, predefined roles, follow the delivery, duplicate role, delete role, liberty:develop, data scope, row-level security, dd_prefix, user attributes, "#USER", auth.toml]
 ---
 
 # Roles and permissions
 
-A role answers two questions: **what** its holders may open (menus, queries, dashboards, the assistant) and **which rows** they see. Users receive roles; a user with several roles gets the sum of them. A role is mostly a few ticks on the application's menu — a folder in read, another in read and change —, and the applications ship ready-made ones.
+A role answers two questions: **what** its holders may open (menus, pages, queries, dashboards, the assistant) and **which rows** they see. Users receive roles; a user with several roles gets the sum of them. A role is mostly a few ticks on an application's menu — a folder in read, another in read and change —, and the applications ship ready-made ones.
 
-Roles are edited in **Liberty Next → Administer → Access → Roles**. The role list is on the left, under **Add role** and **Add a predefined role…**; the selected role opens in a panel with two tabs: **Access** and **Data scope**.
+Access: **Liberty Next → Administer → Access → Roles**. The roles are listed on the left, grouped by the application that ships them; the role picked opens beside it, in four tabs: **Menus**, **Other access**, **Data scope** and **People**. What one person can actually use is shown by the third view of the page, [Check a user](./check-a-user.md).
 
 :::info[JD Edwards roles]
-This page is about the roles of Liberty Next itself. JD Edwards EnterpriseOne roles and their security are managed in Nomajde.
+This page is about the roles of Liberty Next itself. JD Edwards EnterpriseOne roles and their security are managed in NomaJDE.
 :::
 
 ---
 
 ## At a glance
 
-<svg viewBox="0 0 1320 760" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1320 676" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
     <marker id="accr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
     <linearGradient id="accr-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
@@ -26,300 +26,337 @@ This page is about the roles of Liberty Next itself. JD Edwards EnterpriseOne ro
     <marker id="accr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="880" height="724" rx="14" fill="url(#accr-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="880" height="640" rx="14" fill="url(#accr-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Access</text>
-  <rect x="828" y="32" width="70" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="863.0" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↶ Discard</text>
-  <rect x="906" y="32" width="60" height="22" rx="5" fill="url(#accr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="936.0" y="46.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
   <rect x="974" y="32" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="1027.0" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⟳ Reload config</text>
-  <rect x="240" y="66" width="415.0" height="40" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="84" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Users</text>
-  <text x="254" y="98" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Accounts, their roles and attributes</text>
-  <rect x="665.0" y="66" width="415.0" height="40" rx="8" fill="rgba(168,85,247,0.10)" stroke="#a855f7" strokeWidth="1.2"/>
-  <text x="679.0" y="84" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
-  <text x="679.0" y="98" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">What each role may open and the data it sees</text>
-  <rect x="334" y="120" width="96" height="22" rx="5" fill="url(#accr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="382.0" y="134.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add role</text>
-  <rect x="240" y="150" width="190" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="164.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Add a predefined role…  ▾</text>
-  <rect x="240" y="184" width="190" height="50" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="202" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">admin</text>
-  <text x="252" y="216" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Full access (wildcard).</text>
-  <rect x="369.48" y="207" width="64" height="13" rx="6.5" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="401.48" y="216.7" fill="#4ade80" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Full access</text>
-  <text x="252" y="228" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">3 rule(s)</text>
-  <rect x="240" y="242" width="190" height="50" rx="7" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="252" y="260" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">sales_manager</text>
-  <text x="252" y="274" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Sales team</text>
-  <text x="252" y="286" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">5 rule(s)</text>
-  <rect x="240" y="300" width="190" height="50" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="318" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">reader</text>
-  <text x="252" y="332" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Read-only users</text>
-  <text x="252" y="344" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">2 rule(s)</text>
-  <rect x="444" y="120" width="636" height="614" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="460" y="144" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="ui-monospace, monospace">sales_manager</text>
-  <rect x="984" y="130" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1024.0" y="144.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉ Duplicate</text>
-  <line x1="444" y1="156" x2="1080" y2="156" stroke="#1f2937" strokeWidth="1"/>
-  <text x="460" y="173" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Access</text>
-  <line x1="456" y1="181" x2="495.92" y2="181" stroke="#4a9eff" strokeWidth="2"/>
-  <text x="524" y="173" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Data scope</text>
-  <line x1="444" y1="182" x2="1080" y2="182" stroke="#1f2937" strokeWidth="1"/>
-  <text x="460" y="200" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROLE NAME</text>
-  <text x="624" y="200" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
-  <rect x="460" y="205" width="154" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="470" y="219.5" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">sales_manager</text>
-  <rect x="624" y="205" width="440" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="634" y="219.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Orders and customers: read and change. The rest: read.</text>
-  <text x="460" y="250" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Baseline</text>
-  <rect x="510" y="237" width="168" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="511" y="238" width="77" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="549.5" y="250.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘ No access</text>
-  <line x1="589" y1="242" x2="589" y2="252" stroke="#334155" strokeWidth="1"/>
-  <text x="633.5" y="250.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ Full access</text>
-  <text x="688" y="250" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">nothing, plus what you allow below</text>
-  <text x="460" y="280" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Menus</text>
-  <text x="460" y="295" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Tick a folder or an entry. The role is given what its screens need: their lists, the tabs of their record form and —</text>
-  <text x="460" y="306" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">with “Read and change” — what they save and run. A folder ticked once also covers the screens an upgrade adds to it.</text>
-  <text x="460" y="324" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">– Follows its folder</text>
-  <text x="585.2" y="324" fill="#4ade80" fontSize="8.5" fontFamily="system-ui, sans-serif">Read</text>
-  <path d="M561.2,317 L565.2,318.2 L569.2,317 L569.2,324 L565.2,325.2 L561.2,324 Z M565.2,318.2 L565.2,325.2" fill="none" stroke="#4ade80" strokeWidth="1"/>
-  <text x="622.24" y="324" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">✎ Read and change</text>
-  <text x="721.16" y="324" fill="#f87171" fontSize="8.5" fontFamily="system-ui, sans-serif">⊘ Hidden</text>
-  <rect x="460" y="334" width="604" height="284" rx="7" fill="#0a0e1a" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="460" y="334" width="604" height="28" rx="7" fill="#1e293b" stroke="#1f2937" strokeWidth="1"/>
-  <text x="470" y="352" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">crm</text>
-  <text x="494" y="352" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">· 6 of 7 shown</text>
-  <text x="958" y="352" fill="#94a3b8" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">the whole application</text>
-  <rect x="966" y="339" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="977.0" y="351.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <rect x="989" y="340" width="20" height="16" rx="3" fill="rgba(50,215,75,0.18)"/>
-  <line x1="988" y1="342" x2="988" y2="354" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,344 L999,345.5 L1004,344 L1004,352 L999,353.5 L994,352 Z M999,345.5 L999,353.5" fill="none" stroke="#4ade80" strokeWidth="1"/>
-  <line x1="1010" y1="342" x2="1010" y2="354" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="351.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="342" x2="1032" y2="354" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="351.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="364" width="602" height="28" fill="rgba(74,158,255,0.07)"/>
-  <line x1="460" y1="392" x2="1064" y2="392" stroke="#1f2937" strokeWidth="1"/>
-  <text x="472" y="382" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">▾ Sales</text>
-  <rect x="966" y="369" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="977.0" y="381.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="372" x2="988" y2="384" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,374 L999,375.5 L1004,374 L1004,382 L999,383.5 L994,382 Z M999,375.5 L999,383.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <rect x="1011" y="370" width="20" height="16" rx="3" fill="rgba(74,158,255,0.20)"/>
-  <line x1="1010" y1="372" x2="1010" y2="384" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="381.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="372" x2="1032" y2="384" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="381.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="392" width="602" height="28" fill="rgba(74,158,255,0.07)"/>
-  <line x1="460" y1="420" x2="1064" y2="420" stroke="#1f2937" strokeWidth="1"/>
-  <text x="490" y="410" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Customers</text>
-  <text x="602" y="410" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">3 to read · 4 to change</text>
-  <text x="938" y="410" fill="#64748b" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">follows its folder: read and change</text>
-  <text x="952" y="410" fill="#4ade80" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">◉</text>
-  <rect x="966" y="397" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <rect x="967" y="398" width="20" height="16" rx="3" fill="rgba(255,255,255,0.06)"/>
-  <text x="977.0" y="409.5" fill="#cbd5e1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="400" x2="988" y2="412" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,402 L999,403.5 L1004,402 L1004,410 L999,411.5 L994,410 Z M999,403.5 L999,411.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="400" x2="1010" y2="412" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="409.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="400" x2="1032" y2="412" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="409.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="420" width="602" height="28" fill="rgba(74,158,255,0.07)"/>
-  <line x1="460" y1="448" x2="1064" y2="448" stroke="#1f2937" strokeWidth="1"/>
-  <text x="490" y="438" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Orders</text>
-  <text x="602" y="438" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">4 to read · 22 to change</text>
-  <text x="938" y="438" fill="#64748b" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">follows its folder: read and change</text>
-  <text x="952" y="438" fill="#4ade80" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">◉</text>
-  <rect x="966" y="425" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <rect x="967" y="426" width="20" height="16" rx="3" fill="rgba(255,255,255,0.06)"/>
-  <text x="977.0" y="437.5" fill="#cbd5e1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="428" x2="988" y2="440" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,430 L999,431.5 L1004,430 L1004,438 L999,439.5 L994,438 Z M999,431.5 L999,439.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="428" x2="1010" y2="440" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="437.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="428" x2="1032" y2="440" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="437.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="448" width="602" height="28" fill="rgba(74,158,255,0.07)"/>
-  <line x1="460" y1="476" x2="1064" y2="476" stroke="#1f2937" strokeWidth="1"/>
-  <text x="490" y="466" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Sales overview</text>
-  <text x="602" y="466" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">2 to read · 0 to change</text>
-  <text x="938" y="466" fill="#64748b" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">follows its folder: read and change</text>
-  <text x="952" y="466" fill="#4ade80" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">◉</text>
-  <rect x="966" y="453" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <rect x="967" y="454" width="20" height="16" rx="3" fill="rgba(255,255,255,0.06)"/>
-  <text x="977.0" y="465.5" fill="#cbd5e1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="456" x2="988" y2="468" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,458 L999,459.5 L1004,458 L1004,466 L999,467.5 L994,466 Z M999,459.5 L999,467.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="456" x2="1010" y2="468" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="465.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="456" x2="1032" y2="468" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="465.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="476" width="602" height="28" fill="rgba(50,215,75,0.06)"/>
-  <line x1="460" y1="504" x2="1064" y2="504" stroke="#1f2937" strokeWidth="1"/>
-  <text x="472" y="494" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">▾ Settings</text>
-  <text x="938" y="494" fill="#64748b" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">follows its folder: read</text>
-  <rect x="966" y="481" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <rect x="967" y="482" width="20" height="16" rx="3" fill="rgba(255,255,255,0.06)"/>
-  <text x="977.0" y="493.5" fill="#cbd5e1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="484" x2="988" y2="496" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,486 L999,487.5 L1004,486 L1004,494 L999,495.5 L994,494 Z M999,487.5 L999,495.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="484" x2="1010" y2="496" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="493.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="484" x2="1032" y2="496" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="493.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="504" width="602" height="28" fill="rgba(50,215,75,0.06)"/>
-  <line x1="460" y1="532" x2="1064" y2="532" stroke="#1f2937" strokeWidth="1"/>
-  <text x="490" y="522" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Sales reps</text>
-  <text x="602" y="522" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">2 to read · 3 to change</text>
-  <text x="938" y="522" fill="#64748b" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">follows its folder: read</text>
-  <text x="952" y="522" fill="#4ade80" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">◉</text>
-  <rect x="966" y="509" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <rect x="967" y="510" width="20" height="16" rx="3" fill="rgba(255,255,255,0.06)"/>
-  <text x="977.0" y="521.5" fill="#cbd5e1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="512" x2="988" y2="524" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,514 L999,515.5 L1004,514 L1004,522 L999,523.5 L994,522 Z M999,515.5 L999,523.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="512" x2="1010" y2="524" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="521.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="512" x2="1032" y2="524" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="521.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="532" width="602" height="28" fill="rgba(255,69,58,0.08)"/>
-  <line x1="460" y1="560" x2="1064" y2="560" stroke="#1f2937" strokeWidth="1"/>
-  <text x="490" y="550" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Price lists</text>
-  <text x="602" y="550" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">2 to read · 3 to change</text>
-  <text x="952" y="550" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">◌</text>
-  <rect x="966" y="537" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="977.0" y="549.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="540" x2="988" y2="552" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,542 L999,543.5 L1004,542 L1004,550 L999,551.5 L994,550 Z M999,543.5 L999,551.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="540" x2="1010" y2="552" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="549.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <rect x="1033" y="538" width="20" height="16" rx="3" fill="rgba(255,69,58,0.18)"/>
-  <line x1="1032" y1="540" x2="1032" y2="552" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="549.5" fill="#f87171" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="560" width="602" height="28" fill="rgba(50,215,75,0.06)"/>
-  <line x1="460" y1="588" x2="1064" y2="588" stroke="#1f2937" strokeWidth="1"/>
-  <text x="472" y="578" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">▾ Jobs</text>
-  <text x="938" y="578" fill="#64748b" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">follows its folder: read</text>
-  <rect x="966" y="565" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <rect x="967" y="566" width="20" height="16" rx="3" fill="rgba(255,255,255,0.06)"/>
-  <text x="977.0" y="577.5" fill="#cbd5e1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="568" x2="988" y2="580" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,570 L999,571.5 L1004,570 L1004,578 L999,579.5 L994,578 Z M999,571.5 L999,579.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="568" x2="1010" y2="580" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="577.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="568" x2="1032" y2="580" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="577.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <rect x="461" y="588" width="602" height="28" fill="rgba(50,215,75,0.06)"/>
-  <line x1="460" y1="616" x2="1064" y2="616" stroke="#1f2937" strokeWidth="1"/>
-  <text x="490" y="606" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Monthly close</text>
-  <text x="602" y="606" fill="#64748b" fontSize="7.5" fontFamily="ui-monospace, monospace">0 to read · 1 to change</text>
-  <text x="938" y="606" fill="#64748b" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">follows its folder: read</text>
-  <text x="952" y="606" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">◌</text>
-  <rect x="966" y="593" width="88" height="18" rx="4" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <rect x="967" y="594" width="20" height="16" rx="3" fill="rgba(255,255,255,0.06)"/>
-  <text x="977.0" y="605.5" fill="#cbd5e1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">–</text>
-  <line x1="988" y1="596" x2="988" y2="608" stroke="#334155" strokeWidth="1"/>
-  <path d="M994,598 L999,599.5 L1004,598 L1004,606 L999,607.5 L994,606 Z M999,599.5 L999,607.5" fill="none" stroke="#64748b" strokeWidth="1"/>
-  <line x1="1010" y1="596" x2="1010" y2="608" stroke="#334155" strokeWidth="1"/>
-  <text x="1021.0" y="605.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎</text>
-  <line x1="1032" y1="596" x2="1032" y2="608" stroke="#334155" strokeWidth="1"/>
-  <text x="1043.0" y="605.5" fill="#64748b" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘</text>
-  <text x="460" y="620" fill="#cbd5e1" fontSize="1" fontFamily="system-ui, sans-serif"></text>
-  <text x="460" y="640" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Beyond the menus</text>
-  <rect x="460" y="648" width="65" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="492.5" y="660.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">ai:chat  ×</text>
-  <rect x="460" y="674" width="90" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="461" y="675" width="45" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="483.5" y="687.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Allow</text>
-  <line x1="507" y1="679" x2="507" y2="689" stroke="#334155" strokeWidth="1"/>
-  <text x="528.5" y="687.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Deny</text>
-  <rect x="558" y="674" width="141" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="568" y="687.5" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Connector (all queries) ▾</text>
-  <rect x="707" y="674" width="120" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="717" y="687.5" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Pick…</text>
-  <rect x="835" y="674" width="36" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="853.0" y="687.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Add</text>
-  <rect x="20" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Predefined roles</text>
-  <text x="30" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">shipped by the applications</text>
-  <line x1="200" y1="157.0" x2="240" y2="161" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
-  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">description, Full access, rule count</text>
-  <line x1="200" y1="247.0" x2="240" y2="260" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="20" y="430" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="445" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What a tick gives</text>
-  <text x="30" y="458" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">counts; the names on hover</text>
-  <line x1="200" y1="447.0" x2="655.475" y2="414" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="20" y="540" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="555" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Nearest choice decides</text>
-  <text x="30" y="568" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a hidden entry in a read folder</text>
-  <line x1="200" y1="557.0" x2="490" y2="546" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="20" y="640" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="655" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Beyond the menus</text>
-  <text x="30" y="668" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">query, endpoint, plugin, AI…</text>
-  <line x1="200" y1="657.0" x2="460" y2="657" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="1120" y="120" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="135" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Duplicate</text>
-  <text x="1130" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">same rights, same data scope</text>
-  <line x1="1120" y1="137.0" x2="1064" y2="141" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="1120" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Whole application</text>
-  <text x="1130" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">what every folder follows</text>
-  <line x1="1120" y1="247.0" x2="1054" y2="348" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="1120" y="310" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="325" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Four levels per node</text>
-  <text x="1130" y="338" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">follows · read · change · hidden</text>
-  <line x1="1120" y1="327.0" x2="1054" y2="384" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
-  <rect x="1120" y="410" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="425" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A folder in Read and change</text>
-  <text x="1130" y="438" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its entries follow it</text>
-  <line x1="1120" y1="427.0" x2="1024" y2="434" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="922" y="32" width="44" height="22" rx="5" fill="url(#accr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="944.0" y="46.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="853" y="32" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="883.5" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <rect x="240.0" y="66" width="273.3333333333333" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250.0" y="75" width="20" height="20" rx="5" fill="rgba(255,255,255,0.05)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="278.0" y="83" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Users</text>
+  <text x="278.0" y="96" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Accounts, their roles and attributes</text>
+  <rect x="523.3333333333333" y="66" width="273.3333333333333" height="38" rx="8" fill="rgba(168,85,247,0.10)" stroke="#a855f7" strokeWidth="1.2"/>
+  <rect x="533.3333333333333" y="75" width="20" height="20" rx="5" fill="rgba(255,255,255,0.05)" stroke="#a855f7" strokeWidth="1"/>
+  <text x="561.3333333333333" y="83" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
+  <text x="561.3333333333333" y="96" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">What each role may open and the data it sees</text>
+  <rect x="806.6666666666666" y="66" width="273.3333333333333" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="816.6666666666666" y="75" width="20" height="20" rx="5" fill="rgba(255,255,255,0.05)" stroke="#4ade80" strokeWidth="1"/>
+  <text x="844.6666666666666" y="83" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Check a user</text>
+  <text x="844.6666666666666" y="96" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">What a person can use, entry by entry</text>
+  <rect x="240" y="116" width="140" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="130.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">⌕ Search a role…</text>
+  <rect x="388" y="116" width="82" height="22" rx="5" fill="url(#accr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="429.0" y="130.5" fill="#e2e8f0" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add role</text>
+  <rect x="240" y="146" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="160.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Add a predefined role…  ▾</text>
+  <rect x="240" y="176" width="230" height="340" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="196" fill="#64748b" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">LIBERTY NEXT</text>
+  <text x="460" y="196" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="248" y="204" width="214" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="219" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Liberty developer</text>
+  <text x="256" y="233" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">Builds the applications in Liber…</text>
+  <text x="456" y="227" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">1 person</text>
+  <text x="250" y="260" fill="#64748b" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">NOMASX1</text>
+  <text x="460" y="260" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="248" y="268" width="214" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="283" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Auditor</text>
+  <text x="256" y="297" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">Reads the reviews and the licenc…</text>
+  <text x="456" y="291" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">3 people</text>
+  <rect x="248" y="312" width="214" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="327" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Security officer</text>
+  <text x="256" y="341" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">Reviews the security</text>
+  <text x="456" y="335" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">1 person</text>
+  <text x="250" y="368" fill="#64748b" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">YOUR OWN ROLES</text>
+  <text x="460" y="368" fill="#64748b" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="248" y="376" width="214" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="391" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">admin</text>
+  <text x="256" y="405" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">Full access · Full access (wildc…</text>
+  <text x="456" y="399" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">2 people</text>
+  <rect x="248" y="420" width="214" height="38" rx="7" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="256" y="435" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">sales_manager</text>
+  <text x="256" y="449" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">Orders and customers: read and c…</text>
+  <text x="456" y="443" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">4 people</text>
+  <rect x="248" y="464" width="214" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="479" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">reader</text>
+  <text x="256" y="493" fill="#94a3b8" fontSize="7.5" fontFamily="system-ui, sans-serif">Read-only users</text>
+  <text x="456" y="487" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="484" y="116" width="596" height="530" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="500" y="140" fill="#4a9eff" fontSize="12" fontFamily="system-ui, sans-serif">◈</text>
+  <text x="516" y="140" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="ui-monospace, monospace">sales_manager</text>
+  <rect x="1012" y="126" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1038.0" y="140.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Delete</text>
+  <rect x="927" y="126" width="77" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="965.5" y="140.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⧉ Duplicate</text>
+  <text x="500" y="166" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
+  <rect x="500" y="172" width="564" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="510" y="186.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Orders and customers: read and change</text>
+  <line x1="484" y1="206" x2="1080" y2="206" stroke="#1f2937" strokeWidth="1"/>
+  <text x="500" y="224" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Menus</text>
+  <line x1="500" y1="232" x2="525.2" y2="232" stroke="#4a9eff" strokeWidth="2"/>
+  <text x="541.2" y="224" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Other access · 2</text>
+  <text x="637.84" y="224" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Data scope · 1</text>
+  <text x="724.4000000000001" y="224" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">People · 4</text>
+  <text x="1064" y="224" fill="#94a3b8" fontSize="8" textAnchor="end" fontFamily="system-ui, sans-serif">Tick an entry: it works. more</text>
+  <line x1="484" y1="233" x2="1080" y2="233" stroke="#1f2937" strokeWidth="1"/>
+  <text x="500" y="258" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Baseline</text>
+  <rect x="548" y="246" width="141" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="549" y="247" width="64" height="18" rx="4" fill="rgba(255,69,58,0.18)" stroke="#f87171" strokeWidth="1"/>
+  <text x="581.0" y="259.0" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⊘ No access</text>
+  <line x1="614" y1="250" x2="614" y2="262" stroke="#334155" strokeWidth="1"/>
+  <text x="651.5" y="259.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ Full access</text>
+  <text x="699" y="259" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">nothing, plus what you allow below</text>
+  <rect x="500" y="276" width="564" height="302" rx="7" fill="#0a0e1a" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="500" y="276" width="564" height="28" rx="7" fill="#1e293b" stroke="#1f2937" strokeWidth="1"/>
+  <text x="510" y="294" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="522" y="294" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">crm</text>
+  <text x="546" y="294" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">· the whole application · 5 of 7 shown</text>
+  <rect x="863" y="281" width="193" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="886.5" y="293.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">By entry</text>
+  <line x1="910" y1="285" x2="910" y2="295" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="293.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <rect x="950" y="282" width="28" height="16" rx="4" fill="rgba(50,215,75,0.18)" stroke="#4ade80" strokeWidth="1"/>
+  <text x="964.0" y="293.0" fill="#4ade80" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="285" x2="979" y2="295" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="293.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="306" width="562" height="30" fill="rgba(74,158,255,0.07)"/>
+  <line x1="500" y1="336" x2="1064" y2="336" stroke="#1f2937" strokeWidth="1"/>
+  <text x="510" y="325" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="524" y="325" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Sales</text>
+  <text x="853" y="325" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">3 of 3 shown</text>
+  <rect x="863" y="312" width="193" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="886.5" y="324.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">By entry</text>
+  <line x1="910" y1="316" x2="910" y2="326" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="324.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="316" x2="949" y2="326" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="324.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <rect x="980" y="313" width="75" height="16" rx="4" fill="rgba(74,158,255,0.20)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="1017.5" y="324.0" fill="#4a9eff" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="336" width="562" height="30" fill="rgba(74,158,255,0.07)"/>
+  <line x1="500" y1="366" x2="1064" y2="366" stroke="#1f2937" strokeWidth="1"/>
+  <text x="542" y="355" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Customers</text>
+  <rect x="778" y="343" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="806.0" y="354.2" fill="#4ade80" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ works</text>
+  <rect x="842" y="342" width="214" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="843" y="343" width="66" height="16" rx="4" fill="rgba(255,255,255,0.08)" stroke="#64748b" strokeWidth="1"/>
+  <text x="876.0" y="354.0" fill="#e2e8f0" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">As its folder</text>
+  <line x1="910" y1="346" x2="910" y2="356" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="354.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="346" x2="949" y2="356" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="354.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="346" x2="979" y2="356" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="354.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="366" width="562" height="30" fill="rgba(74,158,255,0.07)"/>
+  <line x1="500" y1="396" x2="1064" y2="396" stroke="#1f2937" strokeWidth="1"/>
+  <text x="542" y="385" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Orders</text>
+  <rect x="778" y="373" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="806.0" y="384.2" fill="#4ade80" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ works</text>
+  <rect x="842" y="372" width="214" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="843" y="373" width="66" height="16" rx="4" fill="rgba(255,255,255,0.08)" stroke="#64748b" strokeWidth="1"/>
+  <text x="876.0" y="384.0" fill="#e2e8f0" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">As its folder</text>
+  <line x1="910" y1="376" x2="910" y2="386" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="384.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="376" x2="949" y2="386" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="384.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="376" x2="979" y2="386" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="384.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="396" width="562" height="30" fill="rgba(74,158,255,0.07)"/>
+  <line x1="500" y1="426" x2="1064" y2="426" stroke="#1f2937" strokeWidth="1"/>
+  <text x="542" y="415" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Sales overview</text>
+  <rect x="778" y="403" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="806.0" y="414.2" fill="#4ade80" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ works</text>
+  <rect x="842" y="402" width="214" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="843" y="403" width="66" height="16" rx="4" fill="rgba(255,255,255,0.08)" stroke="#64748b" strokeWidth="1"/>
+  <text x="876.0" y="414.0" fill="#e2e8f0" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">As its folder</text>
+  <line x1="910" y1="406" x2="910" y2="416" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="414.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="406" x2="949" y2="416" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="414.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="406" x2="979" y2="416" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="414.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="426" width="562" height="30" fill="rgba(50,215,75,0.06)"/>
+  <line x1="500" y1="456" x2="1064" y2="456" stroke="#1f2937" strokeWidth="1"/>
+  <text x="510" y="445" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="524" y="445" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Settings</text>
+  <text x="853" y="445" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">1 of 2 shown</text>
+  <rect x="863" y="432" width="193" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="864" y="433" width="45" height="16" rx="4" fill="rgba(255,255,255,0.08)" stroke="#64748b" strokeWidth="1"/>
+  <text x="886.5" y="444.0" fill="#e2e8f0" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">By entry</text>
+  <line x1="910" y1="436" x2="910" y2="446" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="444.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="436" x2="949" y2="446" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="444.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="436" x2="979" y2="446" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="444.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="456" width="562" height="30" fill="rgba(50,215,75,0.06)"/>
+  <line x1="500" y1="486" x2="1064" y2="486" stroke="#1f2937" strokeWidth="1"/>
+  <text x="542" y="475" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Sales reps</text>
+  <rect x="778" y="463" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="806.0" y="474.2" fill="#4ade80" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ works</text>
+  <rect x="842" y="462" width="214" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="843" y="463" width="66" height="16" rx="4" fill="rgba(255,255,255,0.08)" stroke="#64748b" strokeWidth="1"/>
+  <text x="876.0" y="474.0" fill="#e2e8f0" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">As its folder</text>
+  <line x1="910" y1="466" x2="910" y2="476" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="474.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="466" x2="949" y2="476" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="474.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="466" x2="979" y2="476" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="474.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="486" width="562" height="30" fill="rgba(255,69,58,0.08)"/>
+  <line x1="500" y1="516" x2="1064" y2="516" stroke="#1f2937" strokeWidth="1"/>
+  <text x="542" y="505" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Price lists</text>
+  <rect x="842" y="492" width="214" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="876.0" y="504.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">As its folder</text>
+  <rect x="911" y="493" width="37" height="16" rx="4" fill="rgba(255,69,58,0.18)" stroke="#f87171" strokeWidth="1"/>
+  <text x="929.5" y="504.0" fill="#f87171" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="496" x2="949" y2="506" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="504.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="496" x2="979" y2="506" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="504.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="516" width="562" height="30" fill="rgba(50,215,75,0.06)"/>
+  <line x1="500" y1="546" x2="1064" y2="546" stroke="#1f2937" strokeWidth="1"/>
+  <text x="510" y="535" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="524" y="535" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Jobs</text>
+  <text x="853" y="535" fill="#94a3b8" fontSize="7.5" textAnchor="end" fontFamily="system-ui, sans-serif">0 of 2 shown</text>
+  <rect x="863" y="522" width="193" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="864" y="523" width="45" height="16" rx="4" fill="rgba(255,255,255,0.08)" stroke="#64748b" strokeWidth="1"/>
+  <text x="886.5" y="534.0" fill="#e2e8f0" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">By entry</text>
+  <line x1="910" y1="526" x2="910" y2="536" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="534.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="526" x2="949" y2="536" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="534.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="526" x2="979" y2="536" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="534.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <rect x="501" y="546" width="562" height="30" fill="rgba(50,215,75,0.06)"/>
+  <line x1="500" y1="576" x2="1064" y2="576" stroke="#1f2937" strokeWidth="1"/>
+  <text x="542" y="565" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Monthly close</text>
+  <rect x="842" y="552" width="214" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="843" y="553" width="66" height="16" rx="4" fill="rgba(255,255,255,0.08)" stroke="#64748b" strokeWidth="1"/>
+  <text x="876.0" y="564.0" fill="#e2e8f0" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">As its folder</text>
+  <line x1="910" y1="556" x2="910" y2="566" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="564.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
+  <line x1="949" y1="556" x2="949" y2="566" stroke="#334155" strokeWidth="1"/>
+  <text x="964.0" y="564.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read</text>
+  <line x1="979" y1="556" x2="979" y2="566" stroke="#334155" strokeWidth="1"/>
+  <text x="1017.5" y="564.0" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read and change</text>
+  <text x="500" y="602" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Show the 7 permission(s) it writes</text>
+  <line x1="500" y1="604" x2="661.84" y2="604" stroke="#64748b" strokeWidth="0.8"/>
+  <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Predefined roles</text>
+  <text x="30" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">not yet added, by application</text>
+  <line x1="200" y1="127.0" x2="240" y2="157" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Grouped by application</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Liberty Next first, yours last</text>
+  <line x1="200" y1="217.0" x2="250" y2="196" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="20" y="380" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">How many hold it</text>
+  <text x="30" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">open it: the People tab</text>
+  <line x1="200" y1="397.0" x2="456" y2="443" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="1120" y="470" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="485" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Works</text>
+  <text x="1130" y="498" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">what it gives, on hover</text>
+  <line x1="1120" y1="487.0" x2="808" y2="479" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="20" y="530" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="545" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Hidden</text>
+  <text x="30" y="558" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">taken out of an allowed folder</text>
+  <line x1="200" y1="547.0" x2="560" y2="501" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="20" y="600" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="615" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Running a job</text>
+  <text x="30" y="628" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">needs Read and change</text>
+  <line x1="200" y1="617.0" x2="580" y2="561" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="1120" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Save · Discard</text>
+  <text x="1130" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">in the page header</text>
+  <line x1="1120" y1="77.0" x2="883" y2="54" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="1120" y="130" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="145" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Duplicate · Delete</text>
+  <text x="1130" y="158" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">delete refused while held</text>
+  <line x1="1120" y1="147.0" x2="1064" y2="137" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="1120" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Four tabs</text>
+  <text x="1130" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">menus, other, scope, people</text>
+  <line x1="1120" y1="217.0" x2="677.84" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="1120" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Whole application</text>
+  <text x="1130" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">what every folder follows</text>
+  <line x1="1120" y1="307.0" x2="1050" y2="290" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <rect x="1120" y="380" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1130" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A folder in Read and change</text>
+  <text x="1130" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its entries follow it</text>
+  <line x1="1120" y1="397.0" x2="1050" y2="321" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
   <rect x="1120" y="560" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="575" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Running a job</text>
-  <text x="1130" y="588" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">needs Read and change</text>
-  <line x1="1120" y1="577.0" x2="952" y2="602" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
+  <text x="1130" y="575" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">As its folder</text>
+  <text x="1130" y="588" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nothing of its own</text>
+  <line x1="1120" y1="577.0" x2="902" y2="567" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#accr-arrow)"/>
 </svg>
 
 ---
 
-## The Access tab \{#access\}
+## The roles list \{#list\}
+
+| Element | What it does |
+|---|---|
+| **Search a role…** | Keeps the roles whose name, label, description or application hold every word typed. |
+| **Add role** | Opens an empty role: its **Role name** is asked once and cannot change afterwards. |
+| **Add a predefined role…** | The roles the installed applications ship and that are not added yet, by application — see [Predefined roles](#predefined). Not shown once all of them are added. |
+| The groups | Liberty Next's own roles first, then each application's (`nomasx1`, `nomafile · Files`…), then **Your own roles**, each with how many roles it holds. |
+| A role | Its label — a predefined role's, in the reader's language —, its description, preceded by *Full access* for a role that allows everything, and how many people hold it (*2 people*, or *—*). |
+
+Opening another role, adding one or switching to another view with changes not saved asks first: *This role holds changes that are not saved. Leave it and lose them?*
+
+---
+
+## A role \{#role\}
+
+The panel shows the role's label (and its name beside it for a predefined role), the mark *From the delivery · follows each upgrade* on a predefined role that follows the delivery, then the **Description**, the only field that changes once the role exists. **Save** and **Discard** are in the page header, as in every editor; *unsaved changes* shows beside them while the role holds edits.
+
+| Button | Effect |
+|---|---|
+| **Duplicate** | A new role with the same rights and the same data scope, titled *Copy of …*, its role name left to fill in. Inactive while the role has unsaved changes. |
+| **Delete** | Removes the role once confirmed (*The role … is removed.*). Refused while someone holds it, naming them: *Held by …: give them another role first.* |
+
+| Tab | Holds |
+|---|---|
+| **Menus** | The baseline and the applications' menus — [below](#access). |
+| **Other access** · n | What the menus do not say — [below](#other). |
+| **Data scope** · n | The rules that restrict the rows — [Data scope](#data-scope). |
+| **People** · n | Who holds the role. It is given or taken in **Users**. |
+
+---
+
+## The Menus tab \{#access\}
 
 ### Baseline
 
 | Choice | Meaning |
 |---|---|
-| **No access** | Nothing, plus what you allow below. |
-| **Full access** | Everything, minus what you deny below. The role card shows a **Full access** tag. |
+| **No access** | Nothing, plus what the menus and the other access allow. |
+| **Full access** | Everything: *With full access everything is already allowed: here, only "Hidden" changes something.* The role shows *Full access* in the list. |
 
 ### The menu tree
 
-The **Menus** block shows the sidebar of every application, one block per application (`crm · 6 of 7 shown`). A role says, per menu folder or entry, how far its holders go; **the server works out what the screens under it need**. Each folder and each entry has a four-level control:
+One block per application — `crm · the whole application · 5 of 7 shown` —, with the same folders and entries as its sidebar. Applications and folders start folded; the application a predefined role is made for comes first. Each line carries its choice in words:
 
-| Level | Effect |
-|---|---|
-| **Follows its folder** (–) | The node takes the choice of its folder, else of its application, else the baseline. The row says *follows its folder: read* / *read and change* / *hidden* / *no access*. |
-| **Read** (book) | The screens under the node open, with what they read: their read query, the lists behind their dropdowns, the tabs of their record form, their dashboards' queries. |
-| **Read and change** (pencil) | Read, plus what writes or acts: the screen's update / insert / delete, the queries and endpoints marked as changing data that its actions run, the functions they call — and **running a job**. |
-| **Hidden** (⊘) | The node and everything under it are taken away, even from a role with full access. |
+| Choice | On an entry | On a folder, or the whole application |
+|---|---|---|
+| **As its folder** / **By entry** | **As its folder**: nothing of its own, the entry takes its folder's choice (its tooltip says which). | **By entry**: nothing of its own, each entry inside decides. |
+| **Hidden** | The entry is taken away, even from a role with full access. | The folder and everything in it. |
+| **Read** | The screen opens with what it reads: its read query, the lists behind its dropdowns, the tabs of its record form, its dashboards' queries. A page opens with the functions its application marks as reading only. | Every entry inside that has no choice of its own. |
+| **Read and change** | Read, plus what writes or acts: the screen's update, insert and delete, the queries and endpoints that change data run by its actions, the functions they call, every function of a page — and **running a job**. | Every entry inside that has no choice of its own. |
+
+**works.** An entry the role's holders will see carries a green *works* tag; hovering it lists what the tick gives — *Read gives:* …, *Read and change adds:* …. A folder says how many of its entries are shown (`3 of 3 shown`).
+
+The tab's line *Tick an entry: it works.* opens the rest of the help with **more**. Under the tree, **Show the N permission(s) it writes** lists what the role is saved with.
 
 That is all the role stores: the node in read, or in read and change — so a role is a few lines whatever the size of the application, and **it follows its folder**: a screen an upgrade adds to a folder the role allows is covered without touching the role.
-
-**The whole application.** Above its menu, each application block has its own choice — nothing, **Read**, **Read and change** or **Hidden** — that every folder follows unless it says otherwise: *the application in read, this folder in read and change* is two ticks.
-
-**What a tick gives.** Each entry says, in grey, what its screens need at each level — `4 to read · 22 to change` —, and hovering the figures lists the names. An entry that opens a page shows *page*: a page of the framework asks its own permission — the Explorer on a model `explorer:<app>:<model>`, the jobs' pages `nomaflow:view`, the tests' pages `tests:view` —, and a page an application ships asks `page:<app>:<page>`: allowing the entry grants it.
-
-**The eye** on each entry previews the result: green, the entry appears in the holder's sidebar; crossed out, it does not.
 
 How the choices combine:
 
 - **The nearest choice decides.** An entry set to **Read** inside a folder in **Read and change** stays read-only; a **Hidden** entry is taken out of an allowed folder.
-- **A deny by name wins over everything**: a rule *Deny* on a query under *Beyond the menus* refuses that query whatever the menus give.
+- **A deny by name wins over everything**: a *Deny* rule on a query, under **Other access**, refuses that query whatever the menus give.
 - **Following a row click to another screen gives that screen in read only**: changing it needs its own entry in **Read and change**.
 - **Running a job is part of Read and change**: reading never starts anything. A job entry is shown to who may run it.
 
@@ -331,9 +368,15 @@ Typical roles:
 
 A role written with one permission per entry and per query — by hand, with the CLI — is read as the same choices; saved from the editor, it is written in the short form.
 
-### Beyond the menus
+### A page an application ships \{#pages\}
 
-Some rights are not tied to a menu entry. The **Beyond the menus** block adds them as green (allow) or red (deny) chips: pick **Allow** or **Deny**, the type, the item, then **Add**.
+Ticking a page is enough for it to work. A page reads and acts through its application's functions, and its menu entry gives them, read from the page itself: in **Read**, the functions the application marks as reading only; in **Read and change**, all of them. A function the application does not mark as reading only needs **Read and change**: a page in **Read** never acts. A framework page asks its own permission, which the entry gives the same way — the Explorer on a model `explorer:<app>:<model>`, the jobs' pages `nomaflow:view`, the tests' pages `tests:view`.
+
+---
+
+## Other access \{#other\}
+
+*What the menus do not say: a whole connector, a query, an endpoint, the assistant, the jobs, building the applications.* Pick **Allow** or **Deny**, the type, the item, then **Add**: each rule shows as a green (allow) or red (deny) chip, removed by its cross.
 
 | Type | Grants |
 |---|---|
@@ -342,25 +385,28 @@ Some rights are not tied to a menu entry. The **Beyond the menus** block adds th
 | API endpoint | One endpoint of an API connector. First in its list, **Call the /api routes from another system — create an API token** (`token:api`): see [A token for another system](./sign-in.md#api-token). |
 | Dashboard | One dashboard. |
 | Data Explorer | One explorer model, or every model of an app — see [Data Explorer](../../explorer/overview.md#access). |
-| nomaflow | **Follow the jobs** (`nomaflow:view`) — the Jobs, Schedule and Job Runs pages, the runs and their logs; **Create and edit jobs** (`nomaflow:edit`) — create, change, pause and resume jobs; it runs SQL and Python without row scope. See [Nomaflow administration](../../../nomaflow/administration.md#permissions). |
 | Job | One Nomaflow job, or **Every job (run)** (`job:*`), for a job no menu entry in **Read and change** covers: its menu item and its page — files, parameters, run, cancel, logs of every run. See [Run a job from an application's menu](../../../nomaflow/jobs/run-from-menu.md#access). |
-| AI assistant | **AI assistant** (`ai:chat`): the assistant's drawer, and the *Ask the assistant* buttons — on a screen's rows, a dashboard card, a failed job run. **AI tools from an external client (MCP) — create a personal access token** (`mcp:use`): see [Connect Claude (MCP)](../../mcp.md). **AI assistant — add, change or delete a record through its screen, run one of its actions, run a job (with the screen's or the job's own permissions)** (`ai:write`): see [Write through a screen](../../ai-assistant.md#write). What the assistant then reaches depends on the role's other rules — see [AI assistant](../../ai-assistant.md#access). |
+| nomaflow | **Follow the jobs** (`nomaflow:view`) — the Jobs, Schedule and Job Runs pages, the runs and their logs; **Create and edit jobs** (`nomaflow:edit`) — create, change, pause and resume jobs; it runs SQL and Python without row scope. See [Nomaflow administration](../../../nomaflow/administration.md#permissions). |
 | Tests | **See the test suites and their results** (`tests:view`), **Play the tests (and see them)** (`tests:run`), **Write the tests: suites, cases, steps (and play them)** (`tests:edit`) — each includes the one before. See [Tests](../tests.md#access). |
+| AI assistant | **AI assistant** (`ai:chat`): the assistant, and the *Ask the assistant* buttons — on a screen's rows, a dashboard card, a failed job run. **AI tools from an external client (MCP) — create a personal access token** (`mcp:use`): see [Connect Claude (MCP)](../../mcp.md). **AI assistant — add, change or delete a record through its screen, run one of its actions, run a job (with the screen's or the job's own permissions)** (`ai:write`): see [Write through a screen](../../ai-assistant.md#write). What the assistant then reaches depends on the role's other rules — see [AI assistant](../../ai-assistant.md#access). |
+| Liberty Next | **Build the applications in Liberty Next (connectors, screens, menus, actions, Studio, packages) — not Administer** (`liberty:develop`): see [Developers](./developers.md). |
 | Pattern (expert) | A permission written by hand, such as `sql:sales:report_*`. |
 
-A page an application ships gives the page, not the functions it calls: to let a role use them, add a **Pattern (expert)** rule `plugin:<module>:*` here.
+---
 
-**Save** and **Discard**, in the page header as in every editor, write the role or drop its changes; *unsaved changes* shows beside them while the role holds edits. Opening another role, adding one or switching to **Users** with changes not saved asks first: *This role holds changes that are not saved. Leave it and lose them?* The role name cannot be changed after creation.
+## Predefined roles \{#predefined\}
 
-### Predefined roles \{#predefined\}
+The applications ship ready-made roles — NomaSX1 an *Auditor*, a *Security officer*, a *Licence manager*, an *Administrator*; NomaJDE a *Master data steward*, a *Security administrator*, a *Developer*, a *Platform operator*, a *Cutover lead*, an *Administrator*; NomaUBL, NomaHub and Files theirs — and Liberty Next one of its own, the *Liberty developer* (see [Developers](./developers.md#role)). **Add a predefined role…** lists those not added yet, by application; picking one opens it as a new role, its name, description and rights filled in, ready to **Save**. The list follows the applications installed and covered by the licence: an install or an upgrade brings their new predefined roles.
 
-The applications ship ready-made roles — Nomasx-1 an *Auditor*, a *Security officer*, a *Licence manager*, an *Administrator*; Nomajde a *Master data steward*, a *Security administrator*, a *Developer*, a *Platform operator*, an *Administrator*. **Add a predefined role…**, under **Add role**, lists them by application; picking one opens it as a new role, its name, description and rights filled in, ready to **Save**. Once saved it is a role like any other, to change as needed. One already added shows *— already added* and opens as it is. The list follows the applications installed: an install or an upgrade brings their new predefined roles.
+A predefined role names menu folders in **Read** or in **Read and change** — which give what their screens and pages need —, plus the few rights no menu entry gives, such as the notification bell or a report's files. It never takes anything away: a person may hold several roles — a security officer who is also the licence manager — and **their rights add up**.
 
-A predefined role names menu folders in **Read** or in **Read and change**, plus the few rules beyond the menus it needs; it follows its folders when a version adds screens to them. It never takes anything away: a person may hold several roles — a security officer who is also the licence manager — and **their rights add up**.
+### A predefined role follows the delivery \{#follow\}
 
-### Duplicate a role \{#duplicate\}
+Saved from the list, a predefined role carries the mark *From the delivery · follows each upgrade*: what a later upgrade adds to it or withdraws reaches the people who hold it, and what was changed here — a folder added, an entry hidden — is kept.
 
-**Duplicate**, at the top of an open role, opens a new role with the same rights and the same data scope, titled *Copy of …*, its role name left to fill in. The button stays inactive while the role has unsaved changes.
+A predefined role that does not follow the delivery shows instead what following it would add and take away — **more** lists the permissions — and the button **Follow the delivery**. Once confirmed, the role becomes what the delivery ships today and follows each upgrade; what had been added to it is taken away.
+
+An application removed from the installation leaves its predefined roles, and the roles of other applications that name it, as delivered: their rights on it give nothing while it is away and work again when it comes back.
 
 ---
 
@@ -380,7 +426,7 @@ The **Data scope** tab restricts the rows a role sees, on every screen, export, 
   <rect x="236" y="34" width="12" height="14" rx="3" fill="none" stroke="#4a9eff" strokeWidth="1.3"/>
   <text x="256" y="46" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="ui-monospace, monospace">sales</text>
   <line x1="220" y1="60" x2="980" y2="60" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="78" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Access</text>
+  <text x="250" y="78" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Menus</text>
   <text x="320" y="78" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Data scope · 2</text>
   <line x1="306" y1="86" x2="460" y2="86" stroke="#4a9eff" strokeWidth="2"/>
   <line x1="220" y1="87" x2="980" y2="87" stroke="#1f2937" strokeWidth="1"/>
@@ -506,10 +552,10 @@ Every permission is a colon-separated string — `menu:sales:orders`, `sql:sales
 1. a superuser is always allowed;
 2. a matching **deny** refuses — a deny in one role wins over an allow in another;
 3. a matching **allow** grants;
-4. otherwise, a menu choice grants it when the permission is one the screens under an allowed folder or entry need — at the level chosen on the nearest node that has a choice; a choice on the whole application counts only when no node on the way has one;
+4. otherwise, a menu choice grants it when the permission is one the screens or pages under an allowed folder or entry need — at the level chosen on the nearest node that has a choice; a choice on the whole application counts only when no node on the way has one;
 5. otherwise, refused.
 
-`*` matches one segment, or everything when it ends the string (`sql:sales:*`).
+`*` matches one segment, or everything when it ends the string (`sql:sales:*`). `liberty:develop` is the exception: it is held by name only, never through `*` — see [Developers](./developers.md).
 
 ---
 
@@ -521,8 +567,9 @@ Every permission is a colon-separated string — `menu:sales:orders`, `sql:sales
 | A deny meant for one role blocks another | Denies apply across all the user's roles. Prefer *No access* plus allows for narrow roles. |
 | A user opens a screen but cannot save in it | The screen's entry or folder is in **Read**: set it, or its folder, to **Read and change**. |
 | A screen reached by a row click is read-only | A row click gives the next screen in read only. Set that screen's own entry to **Read and change**. |
-| A job entry is missing from a user's menu | The entry is in **Read**: running a job needs **Read and change** on the entry or its folder, or a **Job** rule under *Beyond the menus*. |
-| A page of an application opens but its actions are refused | The page is given, not the functions it calls: add `plugin:<module>:*` under *Beyond the menus*. |
+| A job entry is missing from a user's menu | The entry is in **Read**: running a job needs **Read and change** on the entry or its folder, or a **Job** rule under **Other access**. |
+| A page of an application opens but one of its actions is refused | The page's entry is in **Read**, which gives only the functions marked as reading: set the entry, or its folder, to **Read and change**. |
+| Not sure what a person can use | [Check a user](./check-a-user.md) shows their menu entry by entry, what is missing and which role gives what. |
 | A query of the role returns nothing | A rule in *returns nothing* mode, and the query has no column carrying the item. Use *is unrestricted* or add the column. |
 | A user with an attribute rule sees nothing | The user has no value for the attribute — see [Users](./users.md#attributes). |
-| Roles cannot be deleted from the editor | Remove the role from its users; an unused role grants nothing. |
+| **Delete** refuses a role | Someone holds it: the refusal names them. Take the role from them in **Users** first. |

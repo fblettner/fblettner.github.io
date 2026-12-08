@@ -231,6 +231,7 @@ Certains serveurs répondent par une erreur quand une liste est vide. Le point d
 - **ce que le serveur refuse est l'erreur de l'enregistrement**, dans les termes du serveur ; ses avertissements reviennent avec l'enregistrement ;
 - une valeur retournée par le point d'accès — un numéro attribué par le serveur — revient dans la fiche ;
 - une colonne que l'écran n'envoie pas est laissée intacte par le serveur ; une colonne vidée par l'utilisateur est envoyée vide ;
+- une date destinée à une variable marquée **Date** est envoyée au format de date du connecteur — celui renseigné sur le connecteur ou détecté sur son serveur (voir [Les dates envoyées au serveur](../../connectors.md#api-dates)) ; un serveur qui lit son propre format, comme un écran JD Edwards, refuse une date envoyée telle quelle ;
 - pour une modification, seul ce que l'utilisateur a changé est transmis à un point d'accès servi par une fonction.
 
 Les règles de notification se déclenchent, et les outils d'écriture de l'assistant passent par le même enregistrement.

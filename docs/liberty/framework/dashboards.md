@@ -131,7 +131,7 @@ Widgets sit on a 12-column grid, in the order they are declared. Each one takes 
 | **Table** | The rows of a query. | Connector, query, the columns to show (all when empty), a row limit. |
 | **Text** | A block of Markdown: what the page is for, how to read it. Headings, lists and links are allowed. | **Text (Markdown)**. |
 | **Jobs** | The Nomaflow jobs with their next run, their schedule in words and their last state, and **Run now** / **Pause** / **Resume**. Superusers only. | **Jobs (ids, in order)** — empty = every scheduled job —, **Only these tags**, **Max rows** (12 when blank). |
-| **Links** | A card of entry points: menu items of the dashboard's application, or web addresses. | **Links per row** (1 to 4); per link a **Menu item** or a **URL**, an **Icon**, a **Label** (blank: the menu item's) and a **Description**. |
+| **Links** | A card of entry points: menu items of the dashboard's application, pages of Liberty, web addresses, and the links a function gives the reader. | **Links per row** (1 to 4), **Links from a function**; per link a **Menu item**, a **Page of Liberty** or a **URL**, an **Icon**, a **Label** (blank: the menu item's) and a **Description** — see [Text and Links](#text-links). |
 
 A widget whose query the user may not run is hidden; the rest of the dashboard still shows. Every card carries its title and subtitle inside it, and the page grows with its widgets: it scrolls to the last one.
 
@@ -500,6 +500,8 @@ These two widgets turn a dashboard into the **home page of an application**: a f
 
 - A **Text** or **Links** widget the full width of the grid (12 columns) takes the height of its content, with no scroll bar; a narrower one scrolls within its tile.
 - A **Links** widget only shows the menu items the user may open: an entry their roles do not grant disappears from the card. A URL opens in a new browser tab. A URL link needs a label.
+- A **Page of Liberty** opens a page inside Liberty in a tab, as a menu entry does, on what its address says — `/app/nomafile/files?space=3&path=invoices` opens a file space on a folder, `/screen/<app>/<screen>?STATUS=OPEN` a screen filtered. Only a path from Liberty's root is accepted — never `//host`, a scheme or a backslash — and it needs a label.
+- **Links from a function** names an application's function: when the dashboard is opened, the function is asked for the reader and answers the links — the folders this user may open, the places of their own —, added after the card's own links, which are then optional. The links are read by who may open the dashboard (what its menu entry gives) or run the function; anyone else sees the card's own links only. A link the function gives in a wrong shape is left out; a function that fails says so on its card (*These links could not be read: …*) and the rest of the dashboard loads; a card the function gives no link — and that holds none of its own — is left out.
 - In an export, a text keeps its Markdown and a links card becomes a table (*Link*, *Description*).
 
 ---
@@ -1001,6 +1003,23 @@ l = { fr = "Recalculer" }
 ```
 
 The function named by a `follow` step answers the job's state: `state` (`queued`, `running`, `succeeded`, `failed` or `cancelled`) and, as far as it knows them, `total`, `processed`, `succeeded`, `failed`, a `summary` line and an `error`. Its last answer is kept under the step's id for the steps after it.
+
+A links card fed by an application's function, beside a page of Liberty written in the card:
+
+```toml title="dashboards.toml — a links card"
+[[dashboards.files.home.widgets]]
+type = "links"
+label = "My folders"
+callable = "files.home:j_folder_links"   # answers {links: [...]} for the reader
+col_span = 6
+
+  [[dashboards.files.home.widgets.links]]
+  route = "/app/nomafile/files?space=3&path=invoices"
+  label = "Invoices"
+  icon = "folder"
+```
+
+The function answers `{links: [...]}`, each link in the card's own shape: `menu`, `route` or `url`, with `label`, `description`, `icon` and the labels in other languages (`l`).
 
 ---
 

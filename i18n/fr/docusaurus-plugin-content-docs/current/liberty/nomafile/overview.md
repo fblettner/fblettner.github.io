@@ -1,16 +1,16 @@
 ---
 title: Fichiers
-description: "Fichiers (nomafile) propose dans Liberty des dossiers du serveur — un disque ou un partage monté pour les fichiers — aux personnes qui s'en servent : glisser-déposer, aperçu, téléchargement, e-mail, signalement, envoi vers un autre système par un point d'accès API, commentaires, versions, activité ; dossiers choisis par leur nom, accès par rôle ou utilisateur, dépôt par API pour un autre système."
-keywords: [Fichiers, nomafile, partage de fichiers, dossiers du serveur, glisser-déposer, aperçu, versions, commentaires, droits d'accès, Envoyer vers, point d'accès API, dépôt par API, entrée NomaUBL, Liberty]
+description: "Fichiers (NomaFile) propose dans Liberty des dossiers du serveur — un disque ou un partage monté pour les fichiers — aux personnes qui s'en servent : une vue d'ensemble de liens, un dossier personnel pour chaque utilisateur, glisser-déposer, aperçu, téléchargement, e-mail, signalement, partage, envoi vers un autre système par un point d'accès API, commentaires, versions, activité ; dossiers choisis par leur nom, accès par rôle ou utilisateur, dépôt par API pour un autre système."
+keywords: [Fichiers, NomaFile, nomafile, partage de fichiers, dossiers du serveur, dossier personnel, Partager, vue d'ensemble, glisser-déposer, aperçu, versions, commentaires, droits d'accès, Envoyer vers, point d'accès API, dépôt par API, entrée NomaUBL, Liberty]
 ---
 
 # Fichiers
 
-**Fichiers** met des dossiers du serveur — un disque ou un partage monté pour les fichiers, un volume Docker — à la disposition des personnes qui s'en servent, dans Liberty. Les utilisateurs ouvrent les dossiers auxquels ils ont accès, y déposent des fichiers ou des dossiers entiers, ouvrent sur place un PDF, une image ou un XML, téléchargent, envoient par e-mail, signalent un fichier à des collègues ou l'envoient vers un autre système. Chaque fichier conserve ses commentaires, ses versions et son activité ; un fichier supprimé peut être restauré.
+**Fichiers** met des dossiers du serveur — un disque ou un partage monté pour les fichiers, un volume Docker — à la disposition des personnes qui s'en servent, dans Liberty. Les utilisateurs ouvrent les dossiers auxquels ils ont accès et, quand les dossiers personnels sont activés, un dossier à eux ; ils y déposent des fichiers ou des dossiers entiers, ouvrent sur place un PDF, une image ou un XML, téléchargent, envoient par e-mail, signalent un fichier à des collègues ou l'envoient vers un autre système. Chaque fichier conserve ses commentaires, ses versions et son activité ; un fichier supprimé peut être restauré.
 
 Les fichiers restent sur le disque tels quels : un programme qui lit le dossier — l'entrée de NomaUBL, une interface — voit ce que les utilisateurs et les autres systèmes y déposent, et jamais un fichier à moitié écrit.
 
-Fichiers est une application soumise à licence. Elle s'ouvre depuis le sélecteur d'applications, sous **Fichiers**. Un superutilisateur l'installe depuis **Liberty Next → Vue d'ensemble** : sa carte, sous *Applications disponibles*, ouvre sa page — ce qu'elle apporte, ce qu'il lui faut — et **Installer** l'ajoute, avec sa base (voir [La page d'une application](../framework/studio.md#app-page)).
+Fichiers est une application soumise à licence. Elle s'ouvre depuis le sélecteur d'applications, sous **Fichiers**. Un superutilisateur l'installe depuis **Liberty Next → Vue d'ensemble** : sa carte, **NomaFile**, sous *Applications disponibles*, ouvre sa page — ce qu'elle apporte, ce qu'il lui faut — et **Installer** l'ajoute, avec sa base (voir [La page d'une application](../framework/studio.md#app-page)).
 
 ---
 
@@ -60,12 +60,13 @@ Fichiers est une application soumise à licence. Elle s'ouvre depuis le sélecte
 
 ---
 
-## Les deux pages \{#pages\}
+## Les trois pages \{#pages\}
 
 | Page | Pour | Rôle |
 |---|---|---|
-| **[Fichiers](./files.md)** | Chaque utilisateur de Fichiers | Les dossiers accessibles, en cartes, puis l'arborescence et le contenu d'un dossier : dépôt, aperçu, téléchargement, e-mail, signalement, envoi, déplacement, renommage, suppression ; commentaires, versions, activité ; *Me prévenir*. |
-| **[Dossiers et accès](./folders-and-access.md)** | Les administrateurs | Les dossiers du serveur en arborescence, chacun proposé ou non ; qui peut faire quoi dans un dossier proposé et ses sous-dossiers ; qui est prévenu à l'arrivée d'un fichier ; l'activité de tous ; les paramètres (ceux d'un superutilisateur) : les dossiers du serveur par leur nom, l'emplacement des versions, la taille maximale d'un e-mail, les destinations d'*Envoyer vers…*, le dépôt par API. |
+| **[Vue d'ensemble](./home.md)** | Chaque utilisateur de Fichiers | La première entrée du menu : les adresses web à connaître, puis les dossiers de l'utilisateur — **Fichiers**, son propre dossier, les dossiers qu'un administrateur signale. |
+| **[Fichiers](./files.md)** | Chaque utilisateur de Fichiers | Les dossiers accessibles, en cartes — son propre dossier en premier —, puis l'arborescence et le contenu d'un dossier : dépôt, aperçu, téléchargement, e-mail, signalement, envoi, déplacement, renommage, suppression ; commentaires, versions, activité ; *Me prévenir* ; **Partager** sur un dossier qu'il gère. |
+| **[Dossiers et accès](./folders-and-access.md)** | Les administrateurs | Les dossiers du serveur en arborescence, chacun proposé ou non ; qui peut faire quoi dans un dossier proposé et ses sous-dossiers ; qui est prévenu à l'arrivée d'un fichier ; l'activité de tous ; les paramètres : les liens de la vue d'ensemble (ceux d'un administrateur), puis ceux d'un superutilisateur — les dossiers du serveur par leur nom, l'emplacement des versions, la taille maximale d'un e-mail, les dossiers personnels, les destinations d'*Envoyer vers…*, le dépôt par API. |
 
 ---
 
@@ -75,6 +76,7 @@ Fichiers est une application soumise à licence. Elle s'ouvre depuis le sélecte
 2. **Autoriser le dossier du serveur** — **Dossiers et accès → Paramètres → Le serveur** : une ligne par disque, un **Nom** et son emplacement (**Où sur le serveur**, `/files`). Son état indique *trouvé · modifiable*, *trouvé · lecture seule* ou *introuvable*.
 3. **Proposer un dossier** — **Dossiers et accès → Dossiers** : choisir le dossier du serveur, ou un dossier en dessous, par son nom, puis **Proposer ce dossier**.
 4. **Donner accès** aux rôles ou utilisateurs qui doivent le voir, et désigner qui est prévenu à l'arrivée d'un fichier.
+5. Au besoin, **activer les dossiers personnels** — **Dossiers et accès → Paramètres → Dossiers personnels** — et **définir les liens de la vue d'ensemble** — **Liens de la vue d'ensemble**, dans le même onglet.
 
 Les utilisateurs trouvent alors le dossier parmi leurs cartes dans **Fichiers**. Tant qu'aucun dossier n'est proposé, la page Fichiers le signale et propose **Proposer un dossier** à un administrateur.
 
@@ -93,6 +95,16 @@ Dans un dossier proposé, un rôle ou un utilisateur reçoit un niveau, à n'imp
 
 Le réglage le plus proche au-dessus d'un endroit s'applique ; les droits s'additionnent entre les rôles d'un utilisateur. Un utilisateur qui n'a accès qu'à un sous-dossier traverse les dossiers supérieurs pour l'atteindre, sans en voir le contenu. Chaque droit est contrôlé côté serveur, et un chemin ne sort jamais de son dossier.
 
+Dans **son dossier personnel**, un utilisateur a le niveau **Gestion** : il y fait tout et décide, avec **Partager**, qui d'autre peut s'en servir — voir [Dossiers personnels](./files.md#personal).
+
+### Des dossiers toujours dans les dossiers du serveur \{#safety\}
+
+Chaque dossier de Fichiers se trouve dans un dossier du serveur autorisé dans les paramètres, et ce contrôle a lieu **à chaque utilisation d'un dossier**, pas seulement quand il est proposé :
+
+- un chemin qui contient `..` est refusé à la proposition d'un dossier ;
+- un utilisateur dont le nom pourrait mener ailleurs — vide, `..`, un séparateur, un caractère de contrôle, un compte nommé ainsi par un annuaire ou une authentification unique — n'a pas de dossier à lui ;
+- un dossier proposé auparavant qui ne se trouve plus dans un dossier du serveur autorisé — les paramètres ont changé depuis — est refusé, et le message dit qu'il se trouve hors des dossiers du serveur autorisés. Un administrateur le replace à l'intérieur, ou autorise de nouveau son dossier du serveur.
+
 ---
 
 ## Sa base \{#database\}
@@ -105,12 +117,14 @@ Ce que Fichiers enregistre — dossiers proposés, droits, index des versions, c
 
 | Rôle prédéfini | Ce qu'il donne |
 |---|---|
-| **Fichiers — utilisateur** | La page **Fichiers** : les dossiers auxquels l'utilisateur a accès — les droits de chaque dossier décident de ce qu'il peut y faire —, et *Envoyer vers…* là où il peut appeler le point d'accès de la destination. |
-| **Fichiers — administrateur** | Les deux pages : tous les dossiers, la proposition des dossiers, les accès, les avis, toute l'activité. |
+| **Fichiers — utilisateur** | Les pages **Vue d'ensemble** et **Fichiers** : les dossiers auxquels l'utilisateur a accès — les droits de chaque dossier décident de ce qu'il peut y faire —, son dossier personnel et **Partager** sur les dossiers qu'il gère, et *Envoyer vers…* là où il peut appeler le point d'accès de la destination. |
+| **Fichiers — administrateur** | Toutes les pages : tous les dossiers, la proposition des dossiers, les accès, les avis, toute l'activité, les liens de la vue d'ensemble. Il garde l'accès à chaque dossier personnel. |
 | **Fichiers — gestionnaire de dossier** | Donné avec **Fichiers — utilisateur** aux personnes qu'un administrateur nomme gestionnaires d'un dossier, avec le niveau **Gestion** sur ce dossier : **Dossiers et accès** ne leur présente que ces dossiers, où elles règlent qui y a accès et qui est prévenu à l'arrivée d'un fichier. La proposition d'un dossier, ses réglages, l'activité et les paramètres restent réservés aux administrateurs. |
 | **Fichiers — dépôt par API** | Pour un autre système : un jeton d'API pour déposer des fichiers dans les dossiers où il a **Lecture et écriture**, et les lister. Voir [Dépôt par API](./folders-and-access.md#api). |
 
-L'onglet **Paramètres** de Dossiers et accès est réservé à un superutilisateur.
+Dans l'onglet **Paramètres** de Dossiers et accès, les liens de la vue d'ensemble sont réservés à un administrateur, tout le reste à un superutilisateur.
+
+Un rôle construit à la main ouvre une page par son entrée de menu : en **Lecture**, la page **Fichiers** présente les dossiers et les fichiers, leurs commentaires, leurs versions et leur activité, mais **n'ouvre aucun fichier** — un aperçu, un téléchargement, une version précédente écrivent chacun une ligne du journal d'activité ; en **Lecture et modification**, elle permet tout ce que les droits du dossier autorisent. Les rôles prédéfinis détiennent toutes les fonctions de la page.
 
 ---
 
@@ -118,12 +132,13 @@ L'onglet **Paramètres** de Dossiers et accès est réservé à un superutilisat
 
 - **Proposer le dossier le plus restreint** qui convient à une équipe, et donner l'accès à des rôles plutôt qu'à des utilisateurs : les personnes changent, les rôles restent.
 - **Placer le stockage des versions hors d'un dossier lu par un autre programme** (l'entrée de NomaUBL, le dossier de dépôt d'une interface) : le régler ailleurs dans les paramètres.
-- **Utiliser un dossier par utilisateur** pour les dépôts personnels : chacun a le sien, personne d'autre ne le voit.
+- **Activer les dossiers personnels** pour les dépôts personnels : chacun a le sien, personne d'autre ne le voit tant qu'il ne le partage pas.
 - **Inviter les utilisateurs à cliquer sur Me prévenir** pour les dossiers qu'ils surveillent, plutôt que de les consulter régulièrement.
 
 ---
 
 ## Voir aussi
 
+- [La page Vue d'ensemble](./home.md)
 - [La page Fichiers](./files.md)
 - [Dossiers et accès](./folders-and-access.md)

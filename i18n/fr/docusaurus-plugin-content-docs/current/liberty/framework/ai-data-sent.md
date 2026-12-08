@@ -176,7 +176,7 @@ Le [rapport d'usage de la licence](./build/secure/license-key.md#usage-report) p
 | **Fichier joint à une question** | Même section | `0` : aucune pièce jointe. |
 | **Point d'accès MCP (/mcp)** | Même section | Désactivé par défaut : aucun client Claude ne peut se connecter. |
 | **Autoriser les modifications en MCP** | Même section | Désactivé par défaut : un client Claude se limite à la lecture — voir [Modifications en MCP](./mcp.md#changes). |
-| `ai:chat`, `ai:write`, `mcp:use` | Administrer → Accès → un rôle → Au-delà des menus | Qui utilise l'assistant, qui écrit par son intermédiaire, qui connecte Claude. |
+| `ai:chat`, `ai:write`, `mcp:use` | Administrer → Accès → un rôle → Autres accès | Qui utilise l'assistant, qui écrit par son intermédiaire, qui connecte Claude. |
 | Permissions `sql:`, `explorer:`, `api:` et périmètre de données | Le rôle | Ce que l'assistant lit pour cet utilisateur. |
 
 ---

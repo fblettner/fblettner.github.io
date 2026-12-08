@@ -53,6 +53,13 @@ Les étapes SQL, HTTP, de chargement de fichier et les fonctions Python `async` 
 | Le jour est faux | Le planificateur numérote les jours de la semaine à partir de 0 = lundi. Écrire `mon-fri`, pas `1-5` — voir [Planifications](../jobs/schedules.md#cron). |
 | L'aperçu **Prochaines exécutions** n'est pas celui attendu | Corriger le cron ou le fuseau horaire. |
 | Le serveur était arrêté à ce moment-là | L'exécution est enregistrée **MISSED** ; la lancer à la main. |
+| L'exécution est enregistrée **CANCELED**, *not run (the schedule …)* | La tâche attend l'approbation d'un superutilisateur — voir ci-dessous. |
+
+---
+
+## La tâche ne s'exécute pas : en attente d'approbation \{#awaiting\}
+
+La ligne de la tâche affiche *En attente d'approbation* et **Exécuter** est désactivé : l'une de ses étapes qui atteignent le serveur — une fonction, un fichier ou un dossier du serveur, l'un des pools propres à Liberty — a été modifiée par un utilisateur qui n'est pas superutilisateur. Un lancement à la main reçoit une réponse 409 qui nomme les étapes ; un déclenchement planifié est consigné **CANCELED** avec la raison. Un superutilisateur ouvre la tâche, examine les étapes et clique sur **Approuver** — voir [Créer une tâche](../jobs/create.md#approval).
 
 ---
 
@@ -70,4 +77,4 @@ Le niveau de journal de l'exécution est `WARNING`, ou un plugin Python écrit d
 
 ## 403 sur la page des Tâches \{#forbidden\}
 
-Les pages Tâches, Planning et Exécutions demandent *Suivre les tâches* (`nomaflow:view`) ; créer ou modifier une tâche demande *Créer et modifier les tâches* (`nomaflow:edit`) ; les politiques de rétention et de planifications manquées restent aux superutilisateurs. Voir [Administration](../administration.md#permissions).
+Les pages Tâches, Planning et Exécutions demandent *Suivre les tâches* (`nomaflow:view`) ; créer ou modifier une tâche demande *Créer et modifier les tâches* (`nomaflow:edit`) ; les politiques de rétention et de planifications manquées restent aux superutilisateurs. **Exécuter avec des paramètres** reçoit une réponse 403 pour qui ne détient que `job:<id>` dès qu'il change la façon dont la tâche s'exécute — les arguments d'une étape, les étapes exécutées, le niveau de journal : seuls les paramètres que la tâche déclare pour l'utilisateur, et ses fichiers, lui reviennent. Voir [Administration](../administration.md#permissions).

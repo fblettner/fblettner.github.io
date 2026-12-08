@@ -498,7 +498,7 @@ Nomasx-1 fait l'objet d'une licence propre, avec ou sans Nomajde ; Nomaflow et l
 
 ## Installation \{#install\}
 
-Un superutilisateur installe Nomasx-1 depuis **Liberty Next → Vue d'ensemble** : sa carte, sous *Applications disponibles*, ouvre sa page — ce qu'elle apporte, ce qu'il lui faut, ses chiffres — et **Installer** l'ajoute, crée sa base et charge ses données de référence, les règles de séparation des tâches et le paramétrage des licences. Quand la licence ne la couvre pas, la page propose **Demander à Nomana** à la place. Voir [La page d'une application](../framework/studio.md#app-page).
+Un superutilisateur installe Nomasx-1 depuis **Liberty Next → Vue d'ensemble** : sa carte, **NomaSX1**, sous *Applications disponibles*, ouvre sa page — ce qu'elle apporte, ce qu'il lui faut, ses chiffres — et **Installer** l'ajoute, crée sa base et charge ses données de référence, les règles de séparation des tâches et le paramétrage des licences. Quand la licence ne la couvre pas, la page propose **Demander à Nomana** à la place. Voir [La page d'une application](../framework/studio.md#app-page).
 
 ---
 
@@ -513,8 +513,8 @@ Nomasx-1 livre quatre rôles prédéfinis :
 | **Gestionnaire des licences** (`nomasx1_licence_manager`) | Licences et base de données en lecture et modification, avec les réglages des licences, la collecte des licences et son rapport. Le reste en lecture. |
 | **Administrateur** (`nomasx1_admin`) | Tout dans l'application : lecture et modification, y compris les réglages et les tâches de son menu. |
 
-Chaque rôle désigne des dossiers du menu : il suit donc ces dossiers quand une version y ajoute des écrans. Une même personne peut en cumuler plusieurs — un responsable sécurité également gestionnaire des licences : les droits s'additionnent.
+Chaque rôle désigne des dossiers du menu : il suit donc ces dossiers quand une version y ajoute des écrans. L'entrée d'un dossier donne les fonctions avec lesquelles ses pages travaillent : en lecture, celles qui ne font que lire ; en lecture et modification, toutes. L'auditeur et le responsable sécurité consultent ainsi les questionnaires des pages de licences — machines, serveurs, réponses, contrats — que le gestionnaire des licences et l'administrateur renseignent. Une même personne peut en cumuler plusieurs — un responsable sécurité également gestionnaire des licences : les droits s'additionnent.
 
-Ils s'ajoutent un par un dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)).
+Ils s'ajoutent un par un dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)). Le rôle prédéfini de Liberty **Développeur Liberty**, rattaché à aucune application, consulte Nomasx-1 par son menu, comme l'auditeur, sans lancer ses rapports.
 
 Un déploiement typique sépare les auditeurs des administrateurs : la personne qui configure l'analyse n'est pas celle qui en examine les constats. Voir [Tâches](./jobs.md#access).

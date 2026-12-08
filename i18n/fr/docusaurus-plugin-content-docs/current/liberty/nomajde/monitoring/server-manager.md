@@ -264,7 +264,7 @@ L'écran **Instances** (*Instances JDE*) propose trois actions dans le menu de c
 | **Arrêter cette instance** | Transmise telle quelle à Server Manager. Ses utilisateurs sont déconnectés et leur travail en cours est perdu. |
 | **Redémarrer cette instance** | Liberty arrête l'instance, attend que Server Manager la déclare arrêtée, la démarre et attend qu'elle soit en marche — quelques minutes. Une instance qui ne s'arrête pas n'est **pas** redémarrée ; une instance qui ne revient pas est signalée. Dans les deux cas, le message indique l'état dans lequel elle est restée, à examiner dans Server Manager. Une instance déjà arrêtée est simplement démarrée. |
 
-Tout passe par l'API REST de Server Manager : rien n'est installé sur les serveurs JD Edwards.
+Tout passe par l'API REST de Server Manager : rien n'est installé sur les serveurs JD Edwards. Les trois actions sont réservées à l'**Administrateur** — voir [Accès](#access).
 
 La tâche **Surveiller les instances** interroge chaque serveur d'entreprise, HTML et AIS sur son état et sur les contrôles de santé de la console, conserve ce qui ne va pas et déclenche une alerte ; elle peut aussi redémarrer une instance dont les contrôles échouent, dans certaines limites. Elle est décrite dans [Tâches](../jobs.md).
 
@@ -327,7 +327,7 @@ Le provisionnement (créer, enregistrer ou supprimer une instance), les mots de 
 
 ## Accès \{#access\}
 
-Chaque écran est visible des rôles qui détiennent son entrée de menu. **Démarrer cette instance** et **Arrêter cette instance** appellent les services `sm_startinstance` et `stopinstance` et demandent leur permission de point d'accès ; **Redémarrer cette instance** s'exécute avec `plugin:nomajde.instances:*`, que détiennent les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur**. Un service brut du catalogue demande la permission `api:jde_server_manager:<service>`, accordée dans les règles *Au-delà des menus* d'un rôle : les services de lecture peuvent être largement accordés, ceux qui modifient la plateforme — vidage des caches depuis les menus de ligne compris — sont à réserver à l'équipe d'exploitation.
+Chaque écran est visible des rôles qui détiennent son entrée de menu. Démarrer, arrêter et redémarrer une instance sont réservés à l'**Administrateur** : les trois actions du menu de ligne ne sont pas présentées à l'**Exploitant de la plateforme**, qui consulte les écrans. **Démarrer cette instance** et **Arrêter cette instance** appellent les services `sm_startinstance` et `stopinstance` et demandent leur permission de point d'accès. Un service brut du catalogue demande la permission `api:jde_server_manager:<service>`, accordée dans l'onglet [**Autres accès**](../../framework/build/secure/roles-and-permissions.md#other) d'un rôle : les services de lecture peuvent être largement accordés, ceux qui modifient la plateforme — vidage des caches depuis les menus de ligne compris — sont à réserver à l'équipe d'exploitation.
 
 ---
 

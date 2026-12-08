@@ -62,7 +62,9 @@ url = "postgresql+asyncpg://report@${REPORTING_HOST:-db}:5432/reporting"
 password = "${REPORTING_PASSWORD}"
 ```
 
-Les pages Liberty Next affichent une telle référence telle qu'elle est écrite. Pour un champ secret (un mot de passe, une clé), enregistrer une nouvelle valeur depuis ces pages remplace la référence par une valeur chiffrée `ENC:`.
+Les pages Liberty Next affichent une telle référence telle qu'elle est écrite — les pages des tâches aussi : une référence placée dans la description d'une tâche ou dans l'argument d'une étape n'est jamais affichée avec sa valeur, et l'exécuteur la résout au moment de l'exécution. Pour un champ secret (un mot de passe, une clé), enregistrer une nouvelle valeur depuis ces pages remplace la référence par une valeur chiffrée `ENC:`.
+
+Écrire une nouvelle référence est réservé à un superutilisateur. Un développeur (`liberty:develop`), un utilisateur qui modifie les tâches (`nomaflow:edit`) ou qui écrit les tests (`tests:edit`) conserve les références déjà écrites au même endroit, mais une nouvelle référence est refusée (403) : la configuration est lue avec ses références résolues, et une nouvelle référence ferait apparaître l'environnement du serveur — son secret de signature, sa clé maîtresse — là où elle peut être relue.
 
 ---
 

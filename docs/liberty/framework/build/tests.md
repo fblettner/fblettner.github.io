@@ -254,7 +254,7 @@ A suite is a file of the configuration (`tests/<suite>.toml`): it is packaged, v
 
 ## Access \{#access\}
 
-The tests have their own permissions, in a role's *Beyond the menus* rules, type **Tests** — each includes the one before, and a superuser holds them all:
+The tests have their own permissions, in a role's [**Other access**](secure/roles-and-permissions.md#other) tab, type **Tests** — each includes the one before, and a superuser holds them all:
 
 | Permission | Label in the role editor | Allows |
 |---|---|---|
@@ -263,6 +263,10 @@ The tests have their own permissions, in a role's *Beyond the menus* rules, type
 | `tests:edit` | **Write the tests: suites, cases, steps (and play them)** | Create, change and delete suites, cases and steps. |
 
 A functional team can therefore own its tests without being administrators. The page only shows the buttons the user may use: without `tests:edit`, no **Save**, no new or delete buttons, and a line says *You may play these tests, not change them*; without `tests:run` either, no **Run** nor **Record** nor **Fill from the answer** — *You may read these tests, not play or change them*.
+
+**The tests call only what the tester may call.** `tests:run` plays the tests; it does not give the endpoints they call. Each call a case makes — a run, **Fill from the answer**, **Case from an endpoint** — needs that endpoint's permission, `api:<connector>:<endpoint>`: a case calling an endpoint the tester may not call is refused (403, *Missing permission: api:…*) before anything is sent. A superuser holds them all.
+
+A developer (`liberty:develop`) writes and plays the tests as `tests:edit` does. A suite saved by someone who is not a superuser may not bring a new `${VARIABLE}` reference — see [Environment variables](../configuration/environment-variables.md#references).
 
 ---
 

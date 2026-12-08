@@ -314,7 +314,7 @@ A `job` leaf opens the page of a Nomaflow job for users who do not administer No
 | **`connector`** | Must NOT be set. |
 | **`params`** (**Fixed values**) | Optional: `{ preset = "Licences" }` runs the job with one of its presets — one job, several menu entries. |
 
-The item is shown to who may run the job: the entry or its folder in **Read and change** in the role, or the permission `job:<id>` (rule type **Job** in a role's *Beyond the menus*); `!job:<id>` hides it. See [Run a job from an application's menu](../../../nomaflow/jobs/run-from-menu.md).
+The item is shown to who may run the job: the entry or its folder in **Read and change** in the role, or the permission `job:<id>` (rule type **Job** in a role's [**Other access**](../secure/roles-and-permissions.md#other)); `!job:<id>` hides it. See [Run a job from an application's menu](../../../nomaflow/jobs/run-from-menu.md).
 
 ### Example
 

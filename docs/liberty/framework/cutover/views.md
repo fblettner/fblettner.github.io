@@ -1,12 +1,12 @@
 ---
 title: Plan views
-description: "The four views of a Liberty Next cutover plan: Overview (figures, phases, teams, what needs attention, what comes next), Tasks (searched, filtered, changed beside the list), Timeline (bars, dependencies, milestones, now, the end to reach, the critical path highlighted, Narrower / Fit / Wider) and the Excel runbook."
-keywords: [Liberty Next, cutover plan, timeline, Gantt, critical path, milestone, runbook, Excel, go-live, tasks, overview]
+description: "The views of a Liberty Next cutover plan: Overview (figures, phases, teams, what needs attention, what comes next), Tasks (searched, filtered by phase, team, application, entity and status, changed beside the list), Timeline (bars, dependencies, milestones, now, the end to reach, the critical path highlighted, Narrower / Fit / Wider), Resources (the project's people and who is told), and the Excel runbook downloaded, filled in Excel and imported back."
+keywords: [Liberty Next, cutover plan, timeline, Gantt, critical path, milestone, runbook, Excel, import the runbook, go-live, tasks, overview, resources, referent, contributors]
 ---
 
 # Plan views
 
-An open [cutover plan](./overview.md) shows four views, picked from the cards under its header: **Overview**, **Tasks**, **Timeline** and **Runs**. The page remembers the last view used. This page covers the first three and the **Excel runbook**; the runs are described in [Rehearsals and go-live](./runs.md).
+An open [cutover plan](./overview.md) shows five views, picked from the cards under its header: **Overview**, **Tasks**, **Timeline**, **Runs** and **Resources**. The page remembers the last view used. This page covers all of them but the runs — described in [Rehearsals and go-live](./runs.md) —, and the **Excel runbook**, downloaded then imported back.
 
 ---
 
@@ -255,20 +255,28 @@ Durations read `2 h 05`, and in days from two days (`3.5 d`); moments in the win
 
 ### The list
 
-The list groups the tasks by phase and section. Its columns: **#** (the code, with a red mark when the task is on the critical path), **Task**, **Team** with the owner, **Kind**, **Minutes**, **After (codes)**, **Planned** — the start time in the window, else the due date, in red when overdue — and **Status**.
+The list groups the tasks by phase and section. Its columns: **#** (the code, with a red mark when the task is on the critical path), **Task** — with its application and entity as tags and its file under the title —, **Team** with the owner, **Kind**, **Minutes**, **After (codes)** — a long list on one line, its first codes then *+n*, all of them in the tooltip —, **Planned** — the start time in the window, else the due date, in red when overdue — and **Status**. While a task is open beside it, the list keeps the code, the title, the minutes and the status.
 
 Above it:
 
 - **Find a task…** searches the codes, the titles in both languages, the teams, the owners and the comments;
-- **All phases**, **All teams** and **All statuses** filter the list — the status filter also offers **Not done**;
+- **All phases**, **All teams**, **All applications**, **All entities** and **All statuses** filter the list — the application and entity filters show once a task holds one, the status filter also offers **Not done**;
 - the number of tasks shown;
 - **Add a task** opens an empty task in the phase filtered, or in the first window phase.
 
 ### Changing a task \{#task-panel\}
 
-A click on a row opens the task beside the list, with its code, its phase and *critical path* when it is on it. The fields are those of [What a task holds](./overview.md#task-fields): the title in the session's language and, under **In French** (or **In English**), the other one; **Phase**, **Section** (pick one of the phase's sections or type a new one), **Status**, **Kind**, **Team**, **Owner**, **Minutes**, then **After (codes)** for a window task or **Due** for the others. Under them, **Planned** gives the task's place in the window (`T+0:15 → T+1:15` and the times), and **Started** / **Finished** when the task has them.
+A click on a row opens the task beside the list, with its code, its phase and *critical path* when it is on it; **Remove**, **Discard**, **Save** and **Close** are in the panel's heading. The fields of [What a task holds](./overview.md#task-fields) are grouped:
 
-**Save** needs a title in at least one language. A code in **After (codes)** that is not in the plan is refused. **Remove** asks for confirmation; the tasks that waited for the removed task then wait for what it waited for, so the chain stays whole.
+| Group | Fields |
+|---|---|
+| **Task** | The title in the session's language and, under **In French** (or **In English**), the other one. |
+| **Planning** | **Phase**, **Section** (pick one of the phase's sections or type a new one), **Kind**, **Minutes**, **Status**, **Due** outside the window, **After (codes)**; then **Planned** — the task's place in the window (`T+0:15 → T+1:15` and the times) — and **Started** / **Finished** when the task has them. |
+| **People** | **Team**, **Owner**, **Referent** and **Contributors** — one chip per person, **Add a contributor…** to add one. People are picked among the plan's [resources](#resources), each with how they are told (a coloured dot, their organisation and role); a plan without resources yet offers the Liberty users. |
+| **Context** | **Application** and **Entity** (picked among the values of the plan or typed), **File** — a link shows under it. |
+| **Comments** | **Comments, evidence**. |
+
+**Save** needs a title in at least one language. On a plan that has resources, a name typed that is none yet becomes a resource on **Save**. A code in **After (codes)** that is not in the plan is refused. **Remove** asks for confirmation; the tasks that waited for the removed task then wait for what it waited for, so the chain stays whole. A task with unsaved changes asks before its tab is closed.
 
 ---
 
@@ -298,15 +306,182 @@ When no task is in the window yet, the view says so. Tasks left out because they
 
 ---
 
+## Resources \{#resources\}
+
+*The project's people, who is told.* The **Resources** view lists the people of the project — those of the integrator, of the business, of a supplier, whether they have a Liberty account or not — and how each one is told when a task of theirs may start.
+
+<svg viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="cor-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="cor-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="cor-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="cor-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="420" rx="14" fill="url(#cor-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="40" width="420" height="380" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="252" y="52" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="262" y="66.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">Find a person…</text>
+  <rect x="428" y="52" width="130" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="438" y="66.5" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">All organisations  ▾</text>
+  <text x="568" y="67" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">4</text>
+  <rect x="252" y="82" width="88" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="296.0" y="96.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Add a resource</text>
+  <rect x="346" y="82" width="198" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="445.0" y="96.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Take the names from the tasks (2 new)</text>
+  <rect x="240" y="118" width="420" height="24" fill="rgba(255,255,255,0.03)"/>
+  <text x="252" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NAME</text>
+  <text x="352" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBERTY USER</text>
+  <text x="470" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TASKS</text>
+  <text x="540" y="134" fill="#cbd5e1" fontSize="7.6" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TOLD</text>
+  <text x="252" y="162" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Jane Smith</text>
+  <rect x="352" y="151" width="44" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="374.0" y="162.2" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">JSMITH</text>
+  <text x="470" y="162" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">6 · 2 · 1</text>
+  <circle cx="544" cy="159" r="4" fill="#4ade80"/>
+  <text x="552" y="162" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Liberty + e-mail</text>
+  <rect x="241" y="178" width="418" height="30" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="252" y="196" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Marc Jones</text>
+  <text x="352" y="196" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">not linked</text>
+  <text x="470" y="196" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">3 · 0 · 2</text>
+  <circle cx="544" cy="193" r="4" fill="#fb923c"/>
+  <text x="552" y="196" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">e-mail only</text>
+  <text x="252" y="230" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Paul Martin</text>
+  <text x="352" y="230" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">not linked</text>
+  <text x="470" y="230" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">0 · 4 · 0</text>
+  <circle cx="544" cy="227" r="4" fill="#64748b"/>
+  <text x="552" y="230" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">not told</text>
+  <text x="252" y="264" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Anna Lee</text>
+  <rect x="352" y="253" width="35" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="369.5" y="264.2" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">ALEE</text>
+  <text x="470" y="264" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">2 · 0 · 3</text>
+  <circle cx="544" cy="261" r="4" fill="#4ade80"/>
+  <text x="552" y="264" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Liberty + e-mail</text>
+  <rect x="672" y="40" width="288" height="380" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="684" y="60" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Marc Jones</text>
+  <rect x="684" y="68" width="36" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="702.0" y="80.5" fill="#94a3b8" fontSize="7.2" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="724" y="68" width="40" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="744.0" y="80.5" fill="#94a3b8" fontSize="7.2" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <rect x="768" y="68" width="28" height="18" rx="5" fill="url(#cor-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="782.0" y="80.5" fill="#e2e8f0" fontSize="7.2" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="800" y="68" width="32" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="816.0" y="80.5" fill="#94a3b8" fontSize="7.2" textAnchor="middle" fontFamily="system-ui, sans-serif">Close</text>
+  <rect x="684" y="96" width="264" height="128" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <circle cx="694" cy="108" r="3.5" fill="#c084fc"/>
+  <text x="702" y="111" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Person</text>
+  <text x="694" y="126" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NAME</text>
+  <rect x="694" y="130" width="244" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="142.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Marc Jones</text>
+  <text x="694" y="160" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ORGANISATION</text>
+  <rect x="694" y="164" width="116" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="176.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">ACME</text>
+  <text x="822" y="160" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROLE</text>
+  <rect x="822" y="164" width="116" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="832" y="176.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">DBA</text>
+  <text x="694" y="194" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">E-MAIL</text>
+  <rect x="694" y="198" width="244" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="210.5" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">m.jones@acme.example</text>
+  <rect x="684" y="232" width="264" height="86" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <circle cx="694" cy="244" r="3.5" fill="#4a9eff"/>
+  <text x="702" y="247" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Liberty user</text>
+  <rect x="694" y="254" width="244" height="18" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="704" y="266.5" fill="#475569" fontSize="8" fontFamily="system-ui, sans-serif">not linked  ▾</text>
+  <text x="694" y="288" fill="#cbd5e1" fontSize="7.3" fontFamily="system-ui, sans-serif">Same person in Liberty: Marc Jones (MJONES)</text>
+  <rect x="906" y="277" width="34" height="16" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="923.0" y="288.5" fill="#94a3b8" fontSize="7.8" textAnchor="middle" fontFamily="system-ui, sans-serif">Link</text>
+  <circle cx="698" cy="305" r="4" fill="#fb923c"/>
+  <text x="706" y="308" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Told by e-mail to m.jones@acme.example</text>
+  <rect x="684" y="326" width="264" height="80" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <circle cx="694" cy="338" r="3.5" fill="#4ade80"/>
+  <text x="702" y="341" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">Tasks</text>
+  <rect x="694" y="352" width="46" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="717.0" y="364.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="ui-monospace, monospace">2.1.06</text>
+  <text x="746" y="364.5" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">Backup of the databases</text>
+  <rect x="874" y="353" width="68" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="908.0" y="364.2" fill="#94a3b8" fontSize="7" textAnchor="middle" fontFamily="system-ui, sans-serif">owner</text>
+  <rect x="694" y="376" width="46" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="717.0" y="388.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="ui-monospace, monospace">2.1.07</text>
+  <text x="746" y="388.5" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">Snapshot the databases</text>
+  <rect x="874" y="377" width="68" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="908.0" y="388.2" fill="#94a3b8" fontSize="7" textAnchor="middle" fontFamily="system-ui, sans-serif">contributor</text>
+  <rect x="20" y="94" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="109" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Take the names</text>
+  <text x="30" y="122" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a resource per name the tasks hold</text>
+  <line x1="200" y1="111.0" x2="386" y2="105" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Told</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Liberty + e-mail · e-mail only · not told</text>
+  <line x1="200" y1="217.0" x2="538" y2="227" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tasks</text>
+  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">owner · referent · contributor</text>
+  <line x1="200" y1="347.0" x2="466" y2="263" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="1000" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rename</text>
+  <text x="1010" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">reaches every task of the plan</text>
+  <line x1="1000" y1="127.0" x2="938" y2="139" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="1000" y="262" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="277" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Same person in Liberty</text>
+  <text x="1010" y="290" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">linked in one click</text>
+  <line x1="1000" y1="279.0" x2="940" y2="285" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+  <rect x="1000" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Its tasks</text>
+  <text x="1010" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a code opens the task</text>
+  <line x1="1000" y1="337.0" x2="760" y2="337" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cor-arrow)"/>
+</svg>
+
+| Column | Content |
+|---|---|
+| **Name** | The person's name — unique in the plan, whatever its case. |
+| **Organisation · role** | Where they come from and what they do. |
+| **E-mail** | Their own address. |
+| **Liberty user** | The account they are, or *not linked*. |
+| **Tasks** | How many tasks name them as owner · referent · contributor. |
+| **Told** | *Liberty + e-mail* — linked to a user, or their name is a user name: the inbox and a mail —, *e-mail only* — an address and no user —, or *not told*. |
+
+**Find a person…** searches the list, **All organisations** filters it. **Take the names from the tasks (n new)** makes a resource of every name the tasks hold as owner, referent or contributor that is none yet, each linked to the Liberty user it is — by user name, display name or e-mail; the page says how many were made and linked.
+
+A click on a person opens them beside the list, in three groups:
+
+- **Person** — **Name**, **Organisation**, **Role**, **E-mail**, **Phone**. Renaming a person renames them in every task of the plan; the page says in how many.
+- **Liberty user** — the account picked, or *not linked*. An unlinked person shows the user with the same e-mail or name (*Same person in Liberty: …*), linked with **Link**. Under it, how the person is told, in words.
+- **Tasks** — the tasks that name them, each with its role (owner, referent, contributor); a code opens the task in the **Tasks** view.
+
+**Add a resource** opens an empty person. **Remove** asks first; when tasks name the person, it says how many, and their texts stay as they are.
+
+---
+
 ## Excel runbook \{#excel\}
 
-**Excel runbook**, in the plan's header, downloads `cutover-<plan>.xlsx`: one sheet, one row per task, in the session's language — **#**, **Phase**, **Section**, **Task**, **Team**, **Owner**, **Kind**, **Minutes**, **After (codes)**, **Planned** (times when T0 is set, else `T+…`), **Due**, **Status**, **Started**, **Finished** and **Comments, evidence**. It is the document to print or send to the teams before the go-live.
+**Excel runbook**, in the plan's header, downloads `<plan name>.runbook.xlsx`, written in the session's language with the times in the browser's time zone — for those who follow the cutover in Excel.
+
+| Sheet | Content |
+|---|---|
+| **Runbook** | Every task under its phase and its section — banner rows, grouped: Excel's **1 2 3** buttons fold the plan to its phases or its sections —, with its code (in red on the critical path), kind, team, owner, contributors, referent, application, entity, what it waits for, its duration, its planned start and end — dates from T0, or `T0+h:mm` while T0 is not set; a task before or after the window shows its due date —, its **Status** picked from a list, **Started** and **Finished** to type, **Took** (a formula, in red when over the plan), its comments and its file as a link. The header and the first columns stay in view, every column has a filter, the done, in progress and failed rows are coloured; it prints on A3 landscape, one page wide. |
+| **Summary** | The plan's facts — T0, the end, the window, the margin, the critical tasks, the notes — and its progress by phase, by team and by owner: formulas on the Runbook, so what is typed there counts at once. |
+| **Resources** | The plan's people: organisation, role, e-mail, phone, Liberty user, and the tasks they own, validate or work on. |
+
+A hidden **Lists** sheet holds the statuses and what the workbook is: keep it, the import reads it.
+
+### Import the runbook \{#runbook-import\}
+
+**Import the runbook**, in the plan's header, brings the runbook back once filled in Excel. The workbook is read first and the dialog shows what it would change — task by task, each field *before → after* — with how many tasks were read; nothing is written until **Apply**, which writes everything at once.
+
+| What | How |
+|---|---|
+| **Taken** | Status (picked from the list), **Started**, **Finished**, duration, owner, contributors, referent, application, entity, comments. A blank cell clears the value; a column removed from the workbook changes nothing. |
+| **Not taken** | The code, the title, the phase and section, the kind, what it waits for, the planned dates, the critical path, **Took** and the file. |
+| **Matched** | Tasks by their code. The plan's tasks the workbook does not list stay as they are; a row without a code is ignored and counted; a code that is not in the plan is named and left out. |
+| **Times** | Read in the time zone the runbook was written in. A duration may be `[h]:mm`, a fraction of a day, or typed — `1:30`, `1 h 30`, minutes. |
+
+A status that is not in the list, a date or a duration that cannot be read, a task listed twice: the import is refused, each cell named by its row (*Row 12 (2.1.03): “…” is not a status of the list*), until the workbook is fixed. A header reworded or a column inserted does not lose a column. A file that is not a runbook, or a runbook of another application, is refused; a runbook downloaded from another plan of the application is matched by code and applied only once **Apply it to this plan all the same** is ticked. Workbooks up to 10 MB are read.
 
 ---
 
 ## Access
 
-The views and the runbook need `cutover:<app>`; changing a task needs `cutover:<app>:change` — see [Access](./overview.md#access).
+The views, the resources, the runbook download and the export need `cutover:<app>`; changing a task or a resource, importing the runbook and importing a plan need `cutover:<app>:change` — see [Access](./overview.md#access).
 
 ---
 

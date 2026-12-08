@@ -8,7 +8,7 @@ keywords: [Liberty Next, new application, scaffold, PostgreSQL, create database,
 
 **New application** makes an application from nothing in one page: its name, the database it keeps its data in, its tables, a screen for each table and its menu. Each stage only describes; nothing is written until **Create**, which runs the work step by step and shows each step as it goes. The application then opens in the [Studio](./studio.md#studio), where everything it holds is edited like any other application.
 
-Access: **Liberty Next → Build → New application**, or **A new application** on [Overview](./studio.md#overview). Superusers only.
+Access: **Liberty Next → Build → New application**, or **A new application** on [Overview](./studio.md#overview). Superusers and developers (`liberty:develop` — see [Developers](build/secure/developers.md)).
 
 ---
 
@@ -327,7 +327,7 @@ When every step is done — *Orders is ready.* — **Open in the Studio** opens 
 
 ## Access \{#access\}
 
-The page is a superuser's, like the rest of the **Liberty Next** workspace. The new application then appears in the application list for the users whose roles give its menu entries.
+The page is for superusers and developers, like the rest of the **Liberty Next** workspace; a developer does not make an application on one of Liberty's own pools — see [Developers](build/secure/developers.md). The new application then appears in the application list for the users whose roles give its menu entries.
 
 ---
 

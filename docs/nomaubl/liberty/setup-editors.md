@@ -858,7 +858,7 @@ The **Rule set** picked says *Required m / n mapped* and filters the fields (*Al
 
 ### Sample and Processed as \{#xsl-sample\}
 
-**Load a sample** offers four sources: **An XML file of this computer**, **A file on NomaUBL's server**, **A PDF, read with its document's rules** (a text PDF, or a JD Edwards PDF read by NomaUBL's converter with the manifest of the folder the document watches and its invoice key) and **A connector's answer** (the source call of a document, with its parameters — nothing processed or stored).
+**Load a sample** offers four sources: **An XML file of this computer**, **A file on NomaUBL's server** (in NomaUBL's own folders — see [NomaUBL's server files](#server-files)), **A PDF, read with its document's rules** (a text PDF, or a JD Edwards PDF read by NomaUBL's converter with the manifest of the folder the document watches and its invoice key) and **A connector's answer** (the source call of a document, with its parameters — nothing processed or stored).
 
 One mapping may serve several documents, each with its own pre-transform or none. **Processed as** names the document whose processing the check reproduces: its pre-transform is applied to the sample before the mapping, and its own rules validate the UBL; *— the mapping alone —* checks without. With a pre-transform, the paths picked and the values shown come from the sample after it (*XML read*).
 
@@ -1784,6 +1784,16 @@ The **Processing** folder runs NomaUBL's processing by hand, each task drawn as 
 *The JD Edwards server*, *BI Publisher* and the JD Edwards PDF read JD Edwards' outputs and tables. A BI Publisher job processed through an XML template is marked as taken in JD Edwards, as NomaUBL's settings say; the Extraction pages change nothing in JD Edwards.
 :::
 
+### NomaUBL's server files \{#server-files\}
+
+What Liberty reads or writes on NomaUBL's servers stays in **NomaUBL's own folders**, for every user — a superuser too: the rule protects the servers.
+
+- The server browser — on the **Processing** and **Extraction** pages and in **PDF to XML** — and a sample read from the server in the [XSL editor](#xsl-sample) see only the folders of NomaUBL's environment: its own folder and every folder its settings name, placeholders resolved as NomaUBL resolves them (`%APP_HOME%`, `%ENV%`, `%PROCESS_HOME%`). Never the folder above the environment, nor the other environments'.
+- What a download or an extraction writes goes to one of NomaUBL's **input folders** — the global one, or a document's own. Without an input folder in NomaUBL's settings, the page says so.
+- The **JD Edwards server** pages, over SFTP, read only the folder the SFTP connection of NomaUBL's settings names; a relative path is read inside it.
+
+A path outside these folders — or holding `..` — is refused with its reason: *outside the folders of NomaUBL's environment*.
+
 ---
 
 ## Access
@@ -1791,7 +1801,7 @@ The **Processing** folder runs NomaUBL's processing by hand, each task drawn as 
 - The *E-invoicing developer* role gives the five Setup editors that make a document an invoice — Document editor, XSL editor, UBL defaults, PDF to XML, PDF templates — and the Processing pages; not Actions, File versions, Promotion, Security nor Settings.
 - The *E-invoicing administrator* role gives everything, Actions, File versions, Promotion, Security and Settings included.
 
-Each call is made as the signed-in user: NomaUBL applies his own rights too. Every save and every run is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through.
+Each call is made as the signed-in user: NomaUBL applies his own rights too — an administrator's calls go as Liberty's account (see [Calls made as Liberty's account](./setup.md#as-liberty)). Every save and every run is written to Liberty's log with who made it; NomaUBL's log names the user and Liberty's account he came through.
 
 ---
 

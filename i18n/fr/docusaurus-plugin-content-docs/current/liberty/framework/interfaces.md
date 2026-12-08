@@ -8,7 +8,7 @@ keywords: [Liberty Next, interfaces, ETL, intégration de données, source, cibl
 
 Une **interface** fait entrer des données dans une table d'une base, depuis une autre base ou depuis une API. Elle lit une **source** — une table et ses jointures, une requête libre ou un point d'accès d'API —, toutes ses lignes ou seulement celles modifiées depuis sa dernière exécution, **transforme** chaque colonne par une règle ou la reprend telle quelle, puis écrit les lignes dans une table **cible**, sur le même pool ou sur un autre. Elle se construit sur une seule page, sous la forme de son flux ; un aperçu la vérifie sans rien écrire, elle s'exécute depuis la page ou dans une tâche Nomaflow planifiée.
 
-Accès : **Liberty Next → Construire → Interfaces**, réservé aux superutilisateurs.
+Accès : **Liberty Next → Construire → Interfaces**, réservé aux superutilisateurs et aux développeurs (`liberty:develop` — voir [Développeurs](build/secure/developers.md)).
 
 ---
 
@@ -428,7 +428,7 @@ Une application peut livrer des interfaces avec leurs tâches — par exemple le
 
 ## Accès \{#access\}
 
-La page, l'aperçu et l'exécution sont réservés aux superutilisateurs. L'ajout d'une interface dans une tâche est ouvert à quiconque modifie les tâches (*Créer et modifier les tâches*, `nomaflow:edit`) : la liste des interfaces de l'étape passe par les accès propres aux tâches. En planification, l'interface s'exécute comme étape de cette tâche — voir [Administration](../nomaflow/administration.md#permissions).
+La page, l'aperçu et l'exécution sont réservés aux superutilisateurs et aux développeurs (`liberty:develop`). Les pools propres à Liberty — les bases qui contiennent les comptes et les rôles, les exécutions de tâches, les lots de modifications, la boîte de réception… — restent l'affaire d'un superutilisateur : un développeur ne les voit pas parmi les pools de la source et de la cible, et une interface qui lit ou écrit l'un d'eux lui est refusée (403) — son aperçu, son exécution, et son enregistrement sauf s'il l'a laissée inchangée. L'ajout d'une interface dans une tâche est ouvert à quiconque modifie les tâches (*Créer et modifier les tâches*, `nomaflow:edit`) : la liste des interfaces de l'étape passe par les accès propres aux tâches. En planification, l'interface s'exécute comme étape de cette tâche — voir [Administration](../nomaflow/administration.md#permissions) ; une étape dont l'interface atteint l'un des pools propres à Liberty attend l'[approbation](../nomaflow/jobs/create.md#approval) d'un superutilisateur.
 
 ---
 

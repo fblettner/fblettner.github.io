@@ -1,12 +1,12 @@
 ---
 title: Folders & access
-description: "Files → Folders & access: the server's folders as a tree, picked by name; a folder offered in one click, its label, kind (shared or a folder per user) and versions; who may do what per role or user down the sub-folders; who is told when a file arrives; everyone's activity; the settings — server folders by name, versions store, largest e-mail, destinations of Send to…, deposit by API."
-keywords: [Files, nomafile, folders, access rights, Read, Read & write, Manage, No access, offer a folder, versions, watchers, activity, destinations, API endpoint, deposit by API, Docker volume]
+description: "Files → Folders & access: the server's folders as a tree, picked by name; a folder offered in one click, its label, kind (shared or a folder per user) and versions; who may do what per role or user down the sub-folders; who is told when a file arrives; everyone's activity; the settings — overview links, server folders by name, versions store, largest e-mail, personal folders, destinations of Send to…, deposit by API."
+keywords: [Files, NomaFile, nomafile, folders, personal folders, overview links, access rights, Read, Read & write, Manage, No access, offer a folder, versions, watchers, activity, destinations, API endpoint, deposit by API, Docker volume]
 ---
 
 # Folders & access
 
-**Files → Folders & access** decides which folders of the server people see in Files and what they may do there. Nobody types a path: the server's folders are picked by their name, in a tree. The page has three tabs — **Folders**, **Activity** and, for a superuser, **Settings**. Nothing opens by itself: a folder is picked.
+**Files → Folders & access** decides which folders of the server people see in Files and what they may do there. Nobody types a path: the server's folders are picked by their name, in a tree. The page has three tabs — **Folders**, **Activity** and **Settings**, the last two for administrators. Nothing opens by itself: a folder is picked.
 
 ---
 
@@ -129,7 +129,7 @@ keywords: [Files, nomafile, folders, access rights, Read, Read & write, Manage, 
 
 ## Folders \{#folders\}
 
-**The server's folders** on the left shows each server folder allowed in the [settings](#settings) by its name, the folders under it read as they are unfolded. An offered folder is marked with its access (*offered · 3 access*, *offered · a folder per user*). A folder offered outside the server folders is listed apart, flagged *not on the server*.
+**The server's folders** on the left shows each server folder allowed in the [settings](#settings) by its name, the folders under it read as they are unfolded. An offered folder is marked with its access (*offered · 3 access*, *offered · a folder per user*, *personal folders*). A folder offered outside the server folders is listed apart, flagged *not on the server*.
 
 What the right part shows depends on the folder picked:
 
@@ -145,7 +145,7 @@ What the right part shows depends on the folder picked:
 |---|---|
 | **Label** | What people see in Files. |
 | **Description** | Shown under the label on the user's card. |
-| **Kind** | **Shared** — everyone given access sees the same files —, or **A folder per user** — each user gets a folder of his own under it, nobody else sees it (an administrator excepted). |
+| **Kind** | **Shared** — everyone given access sees the same files —, or **A folder per user** — each user gets a folder of his own under it, manages it and shares it as he wishes (**Share**, in Files); nobody else sees it otherwise (an administrator excepted). |
 | **Versions** | How many earlier contents are kept when a file is replaced or deleted, and for how many days (10 and 90 by default). |
 
 **Stop offering it**, **Discard** and **Save** sit above the form. Stopping asks first: the folder's access and notices are removed, its files stay on the server, untouched. A folder offered but missing on the disk is flagged: create it, or check the volume.
@@ -170,7 +170,107 @@ The roles, users or e-mail addresses told when a file arrives at that place or b
 
 ## Settings \{#settings\}
 
-The **Settings** tab is a superuser's.
+The **Settings** tab shows an administrator the **Overview links**; a superuser sees every section: the server, the personal folders, the overview links, the destinations and the deposit by API.
+
+<svg viewBox="0 0 1200 544" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="nfst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nfst-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nfst-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nfst-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="494" rx="14" fill="url(#nfst-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="34" width="199" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="271.5" y="49.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Folders</text>
+  <line x1="303" y1="39" x2="303" y2="53" stroke="#334155" strokeWidth="1"/>
+  <text x="337.0" y="49.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Activity</text>
+  <rect x="372" y="35" width="66" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="405.0" y="49.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Settings</text>
+  <text x="240" y="80" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PERSONAL FOLDERS</text>
+  <rect x="916" y="65" width="44" height="22" rx="5" fill="url(#nfst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="938.0" y="79.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="847" y="65" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="877.5" y="79.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <text x="240" y="100" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">A folder of his own for each user, one sub-folder named after him under the place picked, made when he first opens it.</text>
+  <text x="240" y="130" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Personal folders</text>
+  <rect x="440" y="116" width="73" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="459.5" y="130.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Off</text>
+  <rect x="480" y="117" width="32" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="496.0" y="130.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">On</text>
+  <text x="240" y="162" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Server folder</text>
+  <rect x="440" y="148" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="450" y="162.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Documents ▾</text>
+  <text x="240" y="194" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Place in it</text>
+  <rect x="440" y="180" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="450" y="194.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">personal</text>
+  <text x="440" y="218" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">Each user's folder: /files/personal/&lt;user name&gt;</text>
+  <line x1="240" y1="232" x2="960" y2="232" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="250" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">OVERVIEW LINKS</text>
+  <rect x="916" y="235" width="44" height="22" rx="5" fill="url(#nfst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="938.0" y="249.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="847" y="235" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="877.5" y="249.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <text x="240" y="270" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">In this order, after the user's own folder: a folder offered or an address.</text>
+  <rect x="240" y="284" width="720" height="176" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="306" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Supplier portal</text>
+  <rect x="891" y="292" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="918.5" y="306.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="853" y="292" width="30" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="868.0" y="306.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↓</text>
+  <rect x="815" y="292" width="30" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="830.0" y="306.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↑</text>
+  <text x="254" y="338" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Label</text>
+  <rect x="400" y="324" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410" y="338.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Supplier portal</text>
+  <rect x="650" y="324" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="660" y="338.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Portail fournisseurs</text>
+  <text x="254" y="368" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Description</text>
+  <rect x="400" y="354" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410" y="368.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">In English</text>
+  <rect x="650" y="354" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="660" y="368.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">In French</text>
+  <text x="254" y="398" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Icon</text>
+  <rect x="400" y="384" width="160" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410" y="398.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">globe ▾</text>
+  <text x="254" y="428" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Opens</text>
+  <rect x="400" y="414" width="143" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="433.0" y="428.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">A folder</text>
+  <rect x="467" y="415" width="75" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="504.5" y="428.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">An address</text>
+  <rect x="555" y="414" width="250" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="565" y="428.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">https://portal.example.com</text>
+  <rect x="240" y="474" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="284.5" y="488.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add a link</text>
+  <rect x="20" y="106" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="121" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">On or off</text>
+  <text x="30" y="134" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a superuser's choice</text>
+  <line x1="200" y1="123.0" x2="236" y2="127" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="20" y="176" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="191" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Where they lie</text>
+  <text x="30" y="204" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a server folder, a place in it</text>
+  <line x1="200" y1="193.0" x2="236" y2="176" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Label and its French</text>
+  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">then a description</text>
+  <line x1="200" y1="347.0" x2="250" y2="335" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="20" y="430" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="445" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A folder or an address</text>
+  <text x="30" y="458" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">folder: offered, a place in it</text>
+  <line x1="200" y1="447.0" x2="250" y2="425" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="1000" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Each user's folder</text>
+  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a sub-folder named after him</text>
+  <line x1="1000" y1="167.0" x2="682.88" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="1000" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Order</text>
+  <text x="1010" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the overview shows them so</text>
+  <line x1="1000" y1="317.0" x2="883" y2="312" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+  <rect x="1000" y="420" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="435" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Address</text>
+  <text x="1010" y="448" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">https:// or mailto:</text>
+  <line x1="1000" y1="437.0" x2="805" y2="425" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nfst-arrow)"/>
+</svg>
 
 ### The server \{#server\}
 
@@ -181,6 +281,33 @@ The **Settings** tab is a superuser's.
 | **Largest e-mail (MB)** | The files attached to one e-mail, together (20 by default). |
 
 With Docker, mount the drive as a volume of the Liberty container (for example `- /srv/files:/files`) and allow `/files` here; the container writes as uid 1000. **Save** / **Discard** below. Saved with nothing offered yet, the page points to the next step, **Offer a folder**.
+
+A folder is offered only inside a server folder listed here, by a path without `..`; a folder whose server folder is taken off this list is refused at its next use — see [Folders kept inside the server folders](./overview.md#safety).
+
+### Personal folders \{#personal\}
+
+A folder of his own for each user, his alone unless he shares it — off until a superuser turns it on:
+
+| Setting | Content |
+|---|---|
+| **Personal folders** | **Off** or **On**. |
+| **Server folder** | One of the server folders above, picked by its name. |
+| **Place in it** | The folder that holds them (`personal` by default), made when missing. Below, the page says where each user's folder will be: *Each user's folder:* `/files/personal/<user name>`. |
+
+Each user's folder is a sub-folder named after him, made the first time he opens it; a user whose name could lead elsewhere gets none. Turned **On**, each user finds **My folder** in Files — see [Personal folders and sharing](./files.md#personal). Turned **Off**, the personal folders are hidden, their files kept on the server; turned on again, they come back as they were. In the tree of **Folders**, their folder is tagged *personal folders*.
+
+### Overview links \{#links\}
+
+The links of the [Overview](./home.md), in their order — an administrator's. **+ Add a link** adds one; each link has **↑** / **↓** to move it and **Remove**:
+
+| Field | Content |
+|---|---|
+| **Label** | In English, and in French beside it. |
+| **Description** | Under the label, in English and in French. |
+| **Icon** | One of a short list (folder, globe, book, mail…); blank, its kind's. |
+| **Opens** | **A folder** — a folder offered, picked by its name, and a place in it (blank: its top) — or **An address** — `https://…` or `mailto:…`. |
+
+A folder link shows in the **Folders** card to who may open that folder, and opens Files on it; an address shows in the **Links** card to everyone who sees the overview. **Save** / **Discard** above the list.
 
 ### Destinations \{#destinations\}
 
@@ -213,7 +340,7 @@ curl -X POST https://liberty.example.com/api/plugins/upload \
 
 ## Access \{#access\}
 
-The page is given by the **Files — administrator** role, which sees every folder and the whole activity. The **Files — folder manager** role, given with **Files — user**, opens it on the folders its holder has the **Manage** level on, and on those only: their access and who is told when a file arrives — not the folder's own settings, nor the **Activity** tab. The **Settings** tab needs a superuser.
+The page is given by the **Files — administrator** role, which sees every folder and the whole activity. The **Files — folder manager** role, given with **Files — user**, opens it on the folders its holder has the **Manage** level on, and on those only: their access and who is told when a file arrives — not the folder's own settings, nor where the folders lie on the server, nor the **Activity** and **Settings** tabs. Where folders lie, the server folders' paths and the versions store are an administrator's; in **Settings**, the overview links are an administrator's, everything else a superuser's.
 
 ---
 

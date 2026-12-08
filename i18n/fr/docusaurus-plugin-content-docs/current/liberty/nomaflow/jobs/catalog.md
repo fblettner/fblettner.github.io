@@ -146,7 +146,7 @@ La page **Tâches** présente chaque tâche de `jobs.toml`, une ligne par tâche
 | Élément | Usage |
 |---|---|
 | **Rechercher** | Trouve une tâche par son identifiant, son nom, sa description ou une étiquette. |
-| **Toutes les applications**, **Tout statut**, **Toute étiquette** | Restreignent la liste. Statut : *Planifiées (une planification active)*, *Lancées à la main seulement*, *En cours*, *Dernière exécution en échec*. |
+| **Toutes les applications**, **Tout statut**, **Toute étiquette** | Restreignent la liste. Statut : *Planifiées (une planification active)*, *Lancées à la main seulement*, *En cours*, *Dernière exécution en échec*, *En attente d'approbation*. |
 | **Effacer** | Remet à zéro la recherche et les filtres. |
 | *N sur M tâches* | Le nombre de tâches retenues par les filtres. |
 | **Nouvelle tâche** | Ouvre l'éditeur de tâche — voir [Créer une tâche](./create.md). |
@@ -185,7 +185,7 @@ Un clic sur le titre d'un groupe ou d'une catégorie replie ou déplie son conte
 
 | Élément | Signification |
 |---|---|
-| Nom, identifiant | Le nom de la tâche dans la langue du lecteur, son identifiant dessous — une tâche sans nom n'affiche que son identifiant. Un clic ouvre l'éditeur de la tâche. |
+| Nom, identifiant | Le nom de la tâche dans la langue du lecteur, son identifiant dessous — une tâche sans nom n'affiche que son identifiant. Un clic ouvre l'éditeur de la tâche. *En attente d'approbation* suit le nom quand les étapes de la tâche qui atteignent le serveur attendent un superutilisateur — voir [Créer une tâche](./create.md#approval). |
 | Description | La description de la tâche, coupée à la largeur de la ligne. |
 | Dernière exécution | L'état de la dernière exécution ; un clic en ouvre le détail. |
 | Quand elle se lance | *Lancée à la main seulement*, sa planification unique dite en clair (*chaque jour à 02:30*), ou *N planifications* ; avec la prochaine exécution (*prochaine dans 9 h*) quand l'une d'elles est active. Barré quand la tâche a des planifications mais qu'aucune n'est active. Un clic ouvre [Planifier une tâche](./schedules.md#schedule-a-job) sur les planifications de la tâche. |
@@ -194,14 +194,15 @@ Les icônes en fin de ligne :
 
 | Icône | Effet |
 |---|---|
-| **Exécuter** | Lance la tâche. Quand il y a quelque chose à choisir — paramètres, arguments d'étape, plusieurs étapes, une étape `file_load` —, la fenêtre **Exécuter avec des paramètres** s'ouvre d'abord. Pendant l'exécution, l'icône devient **Annuler**. |
+| **Exécuter** | Lance la tâche. Quand il y a quelque chose à choisir — paramètres, arguments d'étape, plusieurs étapes, une étape `file_load` —, la fenêtre **Exécuter avec des paramètres** s'ouvre d'abord. Pendant l'exécution, l'icône devient **Annuler**. Désactivée tant que la tâche attend une approbation. |
+| **Approuver** (bouclier) | Pour un superutilisateur, sur une tâche en attente d'approbation : liste les étapes à approuver, puis les approuve — voir [Créer une tâche](./create.md#approval). |
 | **Planifier une tâche** | Ouvre [Planifier une tâche](./schedules.md#schedule-a-job) sur une nouvelle planification, la tâche déjà choisie. |
 | **Modifier** | Ouvre l'éditeur de la tâche. |
 | **Cloner** | Demande un nouvel identifiant, crée la copie et l'ouvre dans l'éditeur. La copie n'a aucune planification : elle ne s'exécute pas en même temps que l'original tant qu'elle n'a pas reçu la sienne. |
 | **Exporter** | Télécharge un ZIP contenant l'entrée `jobs.toml` de la tâche et un `MANIFEST.md`. Les connecteurs et requêtes utilisés ne sont pas inclus. |
 | **Supprimer** | Retire la tâche de `jobs.toml` après confirmation — avec ses planifications. Son historique d'exécutions est conservé. |
 
-**Exécuter** s'affiche pour qui peut lancer la tâche ; **Planifier une tâche**, **Modifier**, **Cloner** et **Supprimer** pour les rôles qui créent et modifient les tâches ; **Exporter** pour les superutilisateurs — voir [Administration](../administration.md#permissions).
+**Exécuter** s'affiche pour qui peut lancer la tâche ; **Planifier une tâche**, **Modifier**, **Cloner** et **Supprimer** pour les rôles qui créent et modifient les tâches ; **Approuver** pour les superutilisateurs ; **Exporter** pour un développeur (`liberty:develop`) ou un superutilisateur — voir [Administration](../administration.md#permissions).
 
 ---
 
@@ -218,6 +219,8 @@ La fenêtre ne vaut que pour cette exécution — `jobs.toml` n'est pas modifié
 | **Exécuter** | Envoie les fichiers choisis, puis démarre l'exécution. |
 
 **Plusieurs valeurs, plusieurs exécutions.** Une tâche prévue pour s'exécuter *par valeur* — par application, par société — s'exécute une fois pour chaque valeur cochée, l'une après l'autre, chacune avec une seule valeur ; une valeur en échec n'empêche pas les suivantes. **Tout** reprend toutes les valeurs proposées. Dans les [exécutions](../runs/history.md), chaque exécution indique la valeur traitée.
+
+Qui peut seulement lancer la tâche (`job:<id>`) renseigne les paramètres qu'elle déclare pour l'utilisateur et les fichiers que prennent ses étapes ; changer les arguments d'une étape, les étapes exécutées ou le niveau de journal est refusé (403) — c'est l'affaire de qui modifie les tâches.
 
 Usages courants : relancer seulement l'étape en échec, recharger un mois, exécuter en `DEBUG` pour voir le SQL, lancer un préréglage à la main, collecter trois applications d'un coup.
 

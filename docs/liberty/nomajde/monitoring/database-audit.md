@@ -190,7 +190,7 @@ The account needs to read the `QSYS2` services; the statement a job runs and the
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry and the permission `plugin:nomajde.dbaudit:j_db_audit`. It reads the database through the JD Edwards database connection; what the account needs is said for each database under [Per database](#databases).
+The page shows to the roles that hold its menu entry, which gives the function it reads with. It reads the database through the JD Edwards database connection; what the account needs is said for each database under [Per database](#databases).
 
 ---
 

@@ -295,7 +295,7 @@ Ce décompte est une lecture des règles d'Oracle, une hypothèse à discuter �
 
 ## Accès \{#access\}
 
-L'écran s'affiche pour les rôles qui détiennent son entrée de menu ; enregistrer une ligne demande le droit de la modifier (`edit:nomajde:server_sizes`), et **Lister les serveurs** les fonctions `plugin:nomajde.sizing:*`. Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** les détiennent (voir [Rôles prédéfinis](../overview.md#roles)).
+L'écran s'affiche pour les rôles qui détiennent son entrée de menu ; enregistrer une ligne et **Lister les serveurs** demandent l'entrée en **Lecture et modification** (`edit:nomajde:server_sizes`). Les rôles prédéfinis **Exploitant de la plateforme** et **Administrateur** les détiennent (voir [Rôles prédéfinis](../overview.md#roles)).
 
 ---
 

@@ -385,7 +385,7 @@ The structure is saved with the table in `connectors.toml`, under the table's `s
 
 ## Access \{#access\}
 
-The Connectors page belongs to the Liberty Next workspace: superusers only. The server checks it on each call — preview, apply, read, load.
+The Connectors page belongs to the Liberty Next workspace: superusers and developers (`liberty:develop`); a developer never reaches the tables of Liberty's own pools — see [Developers](build/secure/developers.md). The server checks it on each call — preview, apply, read, load.
 
 ---
 

@@ -231,6 +231,7 @@ Some servers answer an error when a list is empty. The endpoint can name the ref
 - **what the server refuses is the save's error**, in the server's words; its warnings come back with the save;
 - a value the endpoint returns — a number the server assigned — comes back to the form;
 - a column the screen does not send is left alone by the server; a column the user cleared is sent blank;
+- a date goes to a variable marked **Date** in the connector's date format — the one written on the connector or detected on its server (see [Dates sent to the server](../../connectors.md#api-dates)); a server that reads its own format, a JD Edwards form, refuses a date sent as given;
 - on a change, only what the user changed is sent to an endpoint served by a function.
 
 The notification rules fire, and the assistant's write tools go through the same save.

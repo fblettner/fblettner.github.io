@@ -1,12 +1,12 @@
 ---
 title: Référence développeur
-description: "La Référence développeur de Liberty Next (Liberty Next → Documenter) : le modèle de données du framework et de chaque connecteur, chaque réglage avec la page qui le modifie et le code qui le lit, chaque route de l'API avec l'accès qu'elle exige et sa réponse, chaque ligne de commande avec ses arguments, et l'impact d'une modification sur la configuration — avec recherche, pour les superutilisateurs."
+description: "La Référence développeur de Liberty Next (Liberty Next → Documenter) : le modèle de données du framework et de chaque connecteur, chaque réglage avec la page qui le modifie et le code qui le lit, chaque route de l'API avec l'accès qu'elle exige et sa réponse, chaque ligne de commande avec ses arguments, et l'impact d'une modification sur la configuration — avec recherche, pour les développeurs et les superutilisateurs."
 keywords: [Liberty Next, référence développeur, modèle de données, référence de configuration, réglages, routes de l'API, permissions, ligne de commande, CLI, analyse d'impact, dépendances, entités inutilisées, superutilisateur, documentation]
 ---
 
 # Référence développeur
 
-**Liberty Next → Documenter → Référence développeur** décrit l'installation en service de l'intérieur : ses tables, ses réglages, ses routes d'API, ses lignes de commande et les liens entre les éléments de sa configuration, lus dans le code et la configuration en vigueur. Elle s'adresse à ceux qui assurent le support de l'installation — superutilisateurs uniquement — et ne modifie rien.
+**Liberty Next → Documenter → Référence développeur** décrit l'installation en service de l'intérieur : ses tables, ses réglages, ses routes d'API, ses lignes de commande et les liens entre les éléments de sa configuration, lus dans le code et la configuration en vigueur. Elle s'adresse à ceux qui construisent l'installation et en assurent le support — un développeur (`liberty:develop`) ou un superutilisateur — et ne modifie rien.
 
 La page compte cinq onglets, dans son en-tête — **Modèle de données**, **Configuration**, **API**, **Ligne de commande**, **Impact** ; elle s'ouvre sur **Configuration**, puis sur le dernier onglet utilisé.
 
@@ -190,7 +190,7 @@ L'en-tête dénombre les réglages modifiés dans un écran, ceux fixés seuleme
 
 ## API \{#api\}
 
-Chaque route du serveur, par module : **Méthode**, **Chemin**, **Résumé**, **Module** et **Accès** — *public*, *tout utilisateur connecté*, *superutilisateur*, une *permission* ou un *rôle*, lu dans le code. Un clic sur une route en ouvre les paramètres, la requête et la réponse, ainsi que l'emplacement de son traitement. Pour les principales routes de lecture — connecteurs, menus, écrans, adresses externes, explorateur de données, tâches et exécutions Nomaflow —, la section **Réponse** donne la structure du JSON renvoyé, avec un exemple. Les boutons de l'en-tête ouvrent la documentation interactive de l'API du serveur.
+Chaque route du serveur, par module : **Méthode**, **Chemin**, **Résumé**, **Module** et **Accès** — *public*, *tout utilisateur connecté*, *superutilisateur*, une *permission* — `liberty:develop` sur les routes qu'utilise un développeur — ou un *rôle*, lu dans le code. Un clic sur une route en ouvre les paramètres, la requête et la réponse, ainsi que l'emplacement de son traitement. Pour les principales routes de lecture — connecteurs, menus, écrans, adresses externes, explorateur de données, tâches et exécutions Nomaflow —, la section **Réponse** donne la structure du JSON renvoyé, avec un exemple. Les boutons de l'en-tête ouvrent la documentation interactive de l'API du serveur.
 
 La recherche porte sur tous les modules et indique, par groupe, le nombre de résultats.
 

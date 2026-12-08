@@ -183,7 +183,7 @@ L'application NomaUBL livre des tâches Nomaflow qui pilotent NomaUBL depuis Lib
 | **Utilisateurs Liberty vers NomaUBL** (`nomaubl-users-sync`) | Donne aux utilisateurs de Liberty leur compte NomaUBL, avec le rôle qui correspond à leurs rôles Liberty — voir [Les comptes NomaUBL des utilisateurs de Liberty](./setup.md#users-sync) |
 | **Corpus de démonstration NomaUBL** (`nomaubl-demo-data`) | Remplit une instance de démonstration de factures fictives, ou la réinitialise — voir [Corpus de démonstration](#demo-corpus) |
 
-Les entrées **Synchronisation → Import plateforme**, **Synchronisation → Récupération des statuts**, **Paramétrage → Utilisateurs Liberty vers NomaUBL** et **Paramétrage → Corpus de démonstration** ouvrent la page de la tâche : lancement, planifications et dernières exécutions. Une exécution lancée à la main agit dans NomaUBL au nom de l'utilisateur qui l'a lancée ; une exécution planifiée, au nom du compte de Liberty.
+Les entrées **Synchronisation → Import plateforme**, **Synchronisation → Récupération des statuts**, **Paramétrage → Utilisateurs Liberty vers NomaUBL** et **Paramétrage → Corpus de démonstration** ouvrent la page de la tâche : lancement, planifications et dernières exécutions. Une exécution lancée à la main agit dans NomaUBL au nom de l'utilisateur qui l'a lancée — celle d'un administrateur ou d'un super-utilisateur, au nom du compte de Liberty (voir [Les appels faits au nom du compte de Liberty](./setup.md#as-liberty)) ; une exécution planifiée, au nom du compte de Liberty.
 
 ### Ce que garde une exécution \{#run-outcome\}
 
@@ -273,7 +273,7 @@ Le résultat donne une ligne par dossier — **Trouvés**, **Nouveaux**, **Déj�
 
 ## Accès
 
-Le dossier **Synchronisation** est réservé au rôle *Administrateur de la facturation électronique*. Chaque appel est fait au nom de l'utilisateur connecté : NomaUBL applique en plus ses propres droits — les actions des *Tâches planifiées* demandent `integration.run` dans son rôle NomaUBL. Chaque exécution et chaque modification sont inscrites au journal de Liberty avec leur auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé.
+Le dossier **Synchronisation** est réservé au rôle *Administrateur de la facturation électronique*. Chaque appel est fait au nom de l'utilisateur connecté : NomaUBL applique en plus ses propres droits — les actions des *Tâches planifiées* demandent `integration.run` dans son rôle NomaUBL ; les appels d'un administrateur passent par le compte de Liberty. Chaque exécution et chaque modification sont inscrites au journal de Liberty avec leur auteur ; le journal de NomaUBL cite l'utilisateur et le compte de Liberty par lequel il est passé.
 
 ---
 
