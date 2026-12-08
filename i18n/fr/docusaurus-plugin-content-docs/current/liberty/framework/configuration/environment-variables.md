@@ -115,6 +115,7 @@ Lues par `liberty-admin init-db` (lancée par le conteneur à chaque démarrage)
 | Variable | Usage |
 |---|---|
 | `LIBERTY_IMAGE_TAG` | `latest` ou une version. Modifiée par `./liberty upgrade --tag`. |
+| `LIBERTY_STOP_GRACE` | Le temps que `docker stop` laisse au serveur avant de le tuer (`45s`). À garder au-dessus de `[jobs] shutdown_wait` (30 s), le temps laissé aux traitements en cours pour finir. |
 | `COMPOSE_FILE` | Les fichiers compose utilisés — modifiée uniquement par `./liberty ssl` et `./liberty apps`. |
 | `LIBERTY_PORT` | Le port de l'installation légère (`8000`). |
 | `TRAEFIK_HTTP_PORT`, `TRAEFIK_HTTPS_PORT` | Les ports de l'installation complète (`80`, `443`). |

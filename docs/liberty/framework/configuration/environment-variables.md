@@ -115,6 +115,7 @@ Read by `liberty-admin init-db` (run by the container at each start) to write th
 | Variable | Use |
 |---|---|
 | `LIBERTY_IMAGE_TAG` | `latest` or a version. Changed by `./liberty upgrade --tag`. |
+| `LIBERTY_STOP_GRACE` | How long `docker stop` gives the server before killing it (`45s`). Keep it above `[jobs] shutdown_wait` (30 s), the time the jobs still running get to finish. |
 | `COMPOSE_FILE` | The compose files in use — changed only by `./liberty ssl` and `./liberty apps`. |
 | `LIBERTY_PORT` | Port of the light layout (`8000`). |
 | `TRAEFIK_HTTP_PORT`, `TRAEFIK_HTTPS_PORT` | Ports of the full layout (`80`, `443`). |

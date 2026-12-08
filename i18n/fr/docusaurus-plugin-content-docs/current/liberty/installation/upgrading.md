@@ -79,6 +79,14 @@ Ce que fait la commande, dans l'ordre :
 
 L'interruption de service dure le temps de redémarrer le conteneur, en général bien moins d'une minute.
 
+**Les traitements en cours pendant l'arrêt.** Quand le serveur s'arrête, aucune exécution planifiée ne démarre plus, et
+les traitements encore en cours ont 30 secondes pour finir (*Paramètres → App → nomaflow → À l'arrêt, attendre les
+traitements en cours*, `[jobs] shutdown_wait`). Les autres sont annulés et enregistrés *Annulé — stopped: server
+shutdown* ; relancez-les après la mise à jour. Docker donne 45 secondes au conteneur pour s'arrêter
+(`stop_grace_period`, `LIBERTY_STOP_GRACE` dans `release/.env`) : si vous augmentez l'attente, augmentez aussi ce délai,
+au-dessus de l'attente. Une installation Python s'arrête par systemd, dont le délai d'arrêt par défaut
+(`TimeoutStopSec`, 90 s) est au-dessus des 30 s d'attente.
+
 ### Mettre à jour les applications sous licence \{#apps\}
 
 ```bash

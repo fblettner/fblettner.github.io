@@ -79,6 +79,13 @@ What the command does, in order:
 
 Downtime is the time the container takes to restart, usually well under a minute.
 
+**Jobs running during the stop.** When the server stops, no new scheduled run starts, and the jobs still running get
+30 seconds to finish (*Settings → App → nomaflow → At shutdown, wait for running jobs*, `[jobs] shutdown_wait`). The
+others are cancelled and recorded *Canceled — stopped: server shutdown*; run them again after the upgrade. Docker gives
+the container 45 seconds to stop (`stop_grace_period`, `LIBERTY_STOP_GRACE` in `release/.env`): if you raise the wait,
+raise that grace period too, above the wait. A Python install stops through systemd, whose default stop timeout
+(`TimeoutStopSec`, 90 s) is above the 30 s wait.
+
 ### Upgrading the licensed apps \{#apps\}
 
 ```bash
