@@ -207,13 +207,14 @@ L'objet que reçoit la page est un contrat : un champ s'y ajoute, il n'est jamai
 | `PdfView`, `parseRegions` | Un PDF dessiné avec les zones tracées par un serveur ; avec `ui.DocDesigner` et `ui.BlockTree`, un concepteur de documents — voir [Composants des pages](./page-kit.md#designer). | 19 |
 | `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Des fichiers envoyés à une fonction et un fichier qu'elle renvoie ; avec `ui.DropZone`, `ui.pickFiles` et `ui.FileViewer` — voir [Fichiers reçus et renvoyés par une fonction](#files). | 20 |
 
-#### Versions 21 à 23 \{#page-contract-latest\}
+#### Versions 21 à 24 \{#page-contract-latest\}
 
 | Champ | Fournit | Version |
 |---|---|---|
 | `rights(screen)` | Les droits de l'utilisateur connecté dans l'application, tels qu'un de ses écrans les lit — voir [plus bas](#page-rights). | 21 |
 | `Kpi` avec `small` | Une carte chiffrée compacte, pour une rangée de cartes — voir les [Composants des pages](./page-kit.md#figures). | 22 |
 | `askAssistant(question, { send })` | Une question posée à l'assistant depuis la page — voir [plus bas](#page-assistant). | 23 |
+| `useOpen()` avec `{ replace: true }` | Une route ouverte à la place de la page, son onglet fermé — voir [plus bas](#page-tab). | 24 |
 
 Les composants partagés de `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) s'ajoutent sans version propre : une page vérifie la présence d'un composant récent (`ui.TickCards`) avant de s'en servir.
 
@@ -246,6 +247,7 @@ Une installation peut reformuler ces textes, ou ajouter une langue, dans son pro
 | `usePeriod(own?, basis?)` | La période de la page telle que l'utilisateur l'a laissée, conservée par utilisateur sur le serveur — elle le suit sur un autre navigateur. Sans choix de sa part : le réglage **S'ouvre sur** de l'entrée de menu de la page, à défaut la **Période par défaut (tableaux de bord)** de l'application, à défaut `own`. Renvoie `{ ready, preset, range, basis, set, setBasis }` : attendre `ready` avant de lire les chiffres. |
 | `useDirtyGuard(dirty)` | La page contient des modifications non enregistrées : fermer son onglet, changer de langue ou d'environnement, ou recharger le navigateur demande d'abord confirmation, et l'onglet est signalé. |
 | `useOpen()` avec `{ inline: true }` | Ouvre une page d'application **par-dessus** celle-ci, dans le même onglet, comme la navigation sur place d'un écran : la page d'origine reste telle qu'elle a été laissée, le fil d'Ariane permet d'y revenir. Sans `inline`, c'est le réglage **Les navigations s'ouvrent dans l'onglet courant** des [réglages de l'application](../build/settings-app.md#display) qui décide. |
+| `useOpen()` avec `{ replace: true }` | Ouvre la route **à la place** de cette page, comme le bouton **Retour** : l'onglet de la page est fermé — pour une page ouverte par-dessus une autre, c'est cette navigation qui est refermée — puis la route s'ouvre. Une page de saisie enregistrée affiche ainsi ce qu'elle a créé (la page du nouvel enregistrement) au lieu de rester ouverte dans un onglet à part. |
 | `useBack()` | Ferme une page ouverte par-dessus une autre et réaffiche celle-ci (après une suppression) ; `null` sur la page propre de l'onglet. |
 
 #### L'assistant sur une page \{#page-assistant\}

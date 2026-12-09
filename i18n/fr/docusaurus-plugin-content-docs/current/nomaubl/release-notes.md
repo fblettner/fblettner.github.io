@@ -17,17 +17,19 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
 <div style={{padding: '14px 18px', margin: '24px 0', borderRadius: '12px', border: '1px solid rgba(148,163,184,0.25)', background: 'rgba(148,163,184,0.04)'}}>
   <div style={{display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center'}}>
     <span style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 700, opacity: 0.65, marginRight: '6px'}}>Versions</span>
-    <a href="#v2026-12-07-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.07.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-07</span></a>
+    <a href="#v2026-12-09-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.09.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-09</span></a>
+    <a href="#v2026-12-08-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.08.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-08</span></a>
+    <a href="#v2026-12-07-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.07.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-07</span></a>
     <a href="#v2026-12-02-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.02.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-02</span></a>
     <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
     <a href="#v2026-11-30-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.30.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-30</span></a>
-    <a href="#v2026-11-27-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.27.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-27</span></a>
-    <a href="#v2026-11-26-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.26.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-26</span></a>
   </div>
   <details style={{marginTop: '12px'}}>
-    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>Toutes les versions (143)</summary>
+    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>Toutes les versions (145)</summary>
     <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '10px'}}>
       <span style={{fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, opacity: 0.55, minWidth: '64px'}}>2026-11</span>
+      <a href="#v2026-11-27-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.27.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-27</span></a>
+      <a href="#v2026-11-26-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.26.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-26</span></a>
       <a href="#v2026-11-25-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.25.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-25</span></a>
       <a href="#v2026-11-23-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.23.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-23</span></a>
       <a href="#v2026-11-21-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.21.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-21</span></a>
@@ -190,6 +192,33 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
   </details>
 </div>
 {/* versions:end */}
+
+---
+
+## 2026.12.09.1 — 2026-12-09 \{#v2026-12-09-1\}
+
+### Corrections
+
+- **PDF JD Edwards : une facture qui se termine par une page ne portant que l'en-tête n'absorbe plus la suivante.** Quand JD Edwards imprimait, après les totaux d'une facture, une dernière page réduite à l'en-tête, la facture suivante était lue sous le numéro précédent : ses lignes et ses totaux étaient traités comme ceux de cette facture, et elle-même n'était jamais créée. Chaque facture est désormais isolée ; les fichiers concernés peuvent être reconvertis et retraités.
+
+### Améliorations
+
+- **Factures fournisseurs saisies par l'API.** La route de création de facture accepte un sens : une facture fournisseur qui n'est pas passée par la plateforme (une facture papier) est enregistrée comme reçue, avec le fournisseur comme tiers, et figure dans les listes de factures reçues, l'e-reporting des achats et les statistiques comme une facture importée. Elle n'est jamais envoyée à la plateforme. Un nouvel enregistrement de la facture conserve son sens. Un utilisateur dont le périmètre de données exclut ce sens est refusé.
+- **Dossiers surveillés : remplacement pour un seul lancement.** « Lancer maintenant » propose un choix Remplacement (réglage du dossier, Remplacer, Ne pas remplacer) qui ne vaut que pour ce lancement et prime sur le réglage de chaque dossier. Avec un nom de fichier, il permet de retraiter un PDF mal converti alors qu'il a déjà été traité ; les factures protégées par leur statut suivent leurs règles habituelles. Ligne de commande : `--replace` / `--no-replace`.
+- **Activité et type d'une facture créée par l'API.** La route de création de facture accepte une activité et un type facultatifs : une application qui crée des factures (à partir de modèles de facture, par exemple) enregistre chacune sous son activité et son type, sans dépendre d'une valeur par défaut unique pour toute l'installation. Une valeur transmise remplace celle enregistrée quand la facture est de nouveau enregistrée ; sans valeur, rien ne change. Une valeur trop longue pour sa colonne est refusée avant tout enregistrement.
+
+---
+
+## 2026.12.08.1 — 2026-12-08 \{#v2026-12-08-1\}
+
+### Corrections
+
+- **Les fichiers XML et PDF sont de nouveau traités (régression de la 2026.12.02.1).** Toutes les factures échouaient sur « Fin prématurée du fichier » : la facture était écrite vide avant la génération UBL. Le même défaut vidait la source archivée, le PDF lisible ajouté à l'UBL, l'enrichissement, les notes modifiées dans la fenêtre facture et le fichier e-reporting. Les factures en échec depuis la mise à jour peuvent être retraitées.
+- **Les lignes reprises en frais de document conservent leur signe sur les documents en montants négatifs.** Sur un avoir émis en montants négatifs (sans inversion de signe), un port repris en frais de document était écrit en frais positif : le total des lignes ne correspondait plus à leur somme. Le frais reprend désormais le signe des lignes qu'il remplace ; factures et avoirs inversés ne changent pas. Lancer la mise à jour pour que les feuilles de style des documents intègrent la correction.
+
+### Améliorations
+
+- **Dossiers surveillés : rattrapage d'une journée ou d'un fichier.** « Lancer maintenant » accepte un dossier, une date de début et de fin (même date = une journée) et un nom ou un motif de fichier, pour reprendre un PDF manquant sans attendre le prochain passage. Ce lancement ne déplace pas la marque du dernier passage et ignore toujours les fichiers déjà traités. En ligne de commande : `--until` et `--file`.
 
 ---
 

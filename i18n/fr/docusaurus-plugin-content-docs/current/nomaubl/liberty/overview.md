@@ -1,14 +1,14 @@
 ---
 title: NomaUBL dans Liberty
-description: "L'application NomaUBL de Liberty : ce qu'elle est, ce que Liberty ajoute à NomaUBL (éditeurs de paramétrage refondus — éditeur de documents, éditeur XSL, PDF vers XML, modèles PDF —, Explorateur de données croisant les factures avec les données de l'application source, en standard pour JD Edwards, tableaux de bord, fenêtre de facture, assistant qui connaît la facturation électronique, chaque appel fait au nom de l'utilisateur connecté, comptes NomaUBL des utilisateurs de Liberty, tâches nomaflow), la version de NomaUBL requise et la correspondance entre chaque entrée du menu Liberty et la page NomaUBL qui documente la fonction."
-keywords: [NomaUBL, Liberty, Liberty Next, facturation électronique, e-invoicing, application NomaUBL, menu, tableaux de bord, Explorateur de données, nomaflow, JD Edwards, SAP, NetSuite, ERP spécifique]
+description: "L'application NomaUBL de Liberty : ce qu'elle est, ce que Liberty ajoute à NomaUBL (facturation vers l'ERP, propre à Liberty — données de référence synchronisées depuis JD Edwards, modèles de facture, factures clients et fournisseurs saisies dans JD Edwards ou un autre ERP —, éditeurs de paramétrage refondus — éditeur de documents, éditeur XSL, PDF vers XML, modèles PDF —, Explorateur de données croisant les factures avec les données de l'application source, en standard pour JD Edwards, tableaux de bord, fenêtre de facture, assistant qui connaît la facturation électronique, chaque appel fait au nom de l'utilisateur connecté, comptes NomaUBL des utilisateurs de Liberty, tâches nomaflow), la version de NomaUBL requise et la correspondance entre chaque entrée du menu Liberty et la page NomaUBL qui documente la fonction."
+keywords: [NomaUBL, Liberty, Liberty Next, facturation électronique, facturation vers l'ERP, intégration ERP, e-invoicing, application NomaUBL, menu, tableaux de bord, Explorateur de données, nomaflow, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # NomaUBL dans Liberty
 
 **NomaUBL** existe aussi sous la forme d'une application **Liberty** : la même facturation électronique, ouverte depuis le sélecteur d'applications de Liberty (groupe *Facturation électronique*), à côté des autres applications de l'installation. Liberty dessine les écrans ; **NomaUBL conserve son API, ses données, son paramétrage et sa logique de traitement**. Chaque lecture de facture, chaque renvoi, chaque réglage enregistré passe par l'API de NomaUBL, au nom de l'utilisateur connecté et avec ses droits NomaUBL : validation, échanges avec la plateforme, numérotation et notifications se déroulent exactement comme sur ses propres écrans, quel que soit le système source (JD Edwards, SAP, NetSuite ou un ERP spécifique).
 
-Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Pour les fonctions elles-mêmes, chaque page renvoie à la page NomaUBL qui les documente. Les deux apports majeurs — [des éditeurs de paramétrage refondus](#editors) et [les factures croisées avec les données de l'application source](#source-data) — ouvrent la liste de [ce qu'apporte Liberty](#what-liberty-brings).
+Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Pour les fonctions elles-mêmes, chaque page renvoie à la page NomaUBL qui les documente. Les apports majeurs ouvrent la liste de [ce qu'apporte Liberty](#what-liberty-brings) : [la facturation vers l'ERP](#erp-invoicing) — que seul Liberty propose —, [des éditeurs de paramétrage refondus](#editors) et [les factures croisées avec les données de l'application source](#source-data).
 
 ---
 
@@ -25,26 +25,28 @@ Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Po
   <rect x="220" y="20" width="760" height="372" rx="14" fill="url(#nlo-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">NomaUBL dans Liberty</text>
   <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Liberty dessine les écrans ; NomaUBL garde les données, le paramétrage et les traitements.</text>
-  <rect x="240" y="84" width="170" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
-  <text x="325.0" y="103.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Au quotidien</text>
-  <rect x="240" y="122" width="170" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
-  <text x="325.0" y="141.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Synchronisation</text>
-  <rect x="240" y="160" width="170" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
-  <text x="325.0" y="179.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Traitement</text>
-  <rect x="240" y="198" width="170" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
-  <text x="325.0" y="217.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">IT</text>
-  <rect x="240" y="236" width="170" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
-  <text x="325.0" y="255.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Rapports</text>
-  <rect x="240" y="274" width="170" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
-  <text x="325.0" y="293.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Documentation</text>
-  <rect x="240" y="312" width="170" height="30" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
-  <text x="325.0" y="331.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Paramétrage</text>
+  <rect x="240" y="84" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="101" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Au quotidien</text>
+  <rect x="240" y="117" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="134" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Données de référence</text>
+  <rect x="240" y="150" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="167" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Synchronisation</text>
+  <rect x="240" y="183" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="200" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Traitement</text>
+  <rect x="240" y="216" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="233" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">IT</text>
+  <rect x="240" y="249" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="266" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Rapports</text>
+  <rect x="240" y="282" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="299" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Documentation</text>
+  <rect x="240" y="315" width="170" height="26" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="332" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Paramétrage</text>
   <rect x="480" y="140" width="190" height="52" rx="8" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1.2"/>
   <text x="575.0" y="163.0" fill="#4a9eff" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">connecteur nomaubl</text>
   <text x="575.0" y="178.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">son compte · nomme l'utilisateur</text>
   <rect x="480" y="262" width="190" height="52" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
   <text x="575.0" y="285.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">pool nomaubl_db</text>
-  <text x="575.0" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">lecture seule · Explorateur</text>
+  <text x="575.0" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Explorateur · tables de facturation</text>
   <rect x="740" y="104" width="220" height="46" rx="8" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1.2"/>
   <text x="850.0" y="124.0" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL · prod</text>
   <text x="850.0" y="139.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">API · paramétrage · traitements</text>
@@ -54,9 +56,9 @@ Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Po
   <rect x="740" y="262" width="220" height="52" rx="8" fill="rgba(255,159,10,0.10)" stroke="rgba(255,159,10,0.50)" strokeWidth="1.2"/>
   <text x="850.0" y="285.0" fill="#fb923c" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tables de NomaUBL</text>
   <text x="850.0" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ JD Edwards F0101 · F03B11 · F0411</text>
-  <line x1="410" y1="175" x2="478" y2="166" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nlo-flow)"/>
-  <line x1="410" y1="99" x2="478" y2="160" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nlo-flow)"/>
-  <line x1="410" y1="99" x2="478" y2="284" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" markerEnd="url(#nlo-flow)"/>
+  <line x1="410" y1="196" x2="478" y2="166" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nlo-flow)"/>
+  <line x1="410" y1="97" x2="478" y2="160" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nlo-flow)"/>
+  <line x1="410" y1="97" x2="478" y2="284" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" markerEnd="url(#nlo-flow)"/>
   <line x1="670" y1="160" x2="738" y2="128" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nlo-flow)"/>
   <line x1="670" y1="172" x2="738" y2="186" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nlo-flow)"/>
   <line x1="670" y1="288" x2="738" y2="288" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#nlo-flow)"/>
@@ -74,9 +76,11 @@ Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Po
   <text x="711.0" y="369.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">assistant</text>
   <rect x="747" y="357" width="117" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
   <text x="805.5" y="369.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">choix d'environnement</text>
+  <rect x="870" y="357" width="89" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="914.5" y="369.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">facturation ERP</text>
   <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Le menu de l'application</text>
-  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sept groupes, comme NomaUBL</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ceux de NomaUBL, données de référence</text>
   <line x1="200" y1="101.0" x2="240" y2="99" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlo-arrow)"/>
   <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ce qu'ajoute Liberty</text>
@@ -104,7 +108,79 @@ Cette section décrit **uniquement ce que Liberty ajoute ou fait autrement**. Po
 
 ## Ce qu'apporte Liberty \{#what-liberty-brings\}
 
-Deux apports se détachent : des **éditeurs de paramétrage refondus** pour ceux qui configurent NomaUBL, et un **Explorateur de données qui croise les factures avec les données de l'application source**. Le reste est présenté par usage : travailler sur les factures, interroger l'assistant, être prévenu, exploiter plusieurs NomaUBL, automatiser, adapter et contrôler.
+Trois apports se détachent : la **facturation vers l'ERP**, que seul Liberty propose, des **éditeurs de paramétrage refondus** pour ceux qui configurent NomaUBL, et un **Explorateur de données qui croise les factures avec les données de l'application source**. Le reste est présenté par usage : travailler sur les factures, interroger l'assistant, être prévenu, exploiter plusieurs NomaUBL, automatiser, adapter et contrôler.
+
+### La facturation vers l'ERP, propre à Liberty \{#erp-invoicing\}
+
+Avec Liberty, les factures sont **établies et saisies dans l'ERP**, et pas seulement transmises à la plateforme : la facture client en comptabilité clients, la facture fournisseur sous forme de pièce en comptabilité fournisseurs, sous le même numéro dans NomaUBL et dans l'ERP. **Cette facturation n'existe que dans Liberty** : les écrans de NomaUBL lui-même ne la proposent pas, et NomaUBL conserve l'UBL, son contrôle et la plateforme, comme pour toute facture.
+
+<svg viewBox="0 0 1200 268" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="loinv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="loinv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="loinv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="loinv-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="234" rx="14" fill="url(#loinv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">La facturation vers l'ERP</text>
+  <rect x="852" y="34" width="108" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="906.0" y="46.2" fill="#c084fc" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Liberty seulement</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Une facture saisie dans Liberty, transmise par NomaUBL et saisie dans l'ERP</text>
+  <rect x="240" y="88" width="150" height="52" rx="8" fill="rgba(255,159,10,0.10)" stroke="rgba(255,159,10,0.50)" strokeWidth="1.2"/>
+  <text x="315.0" y="111.0" fill="#fb923c" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Données de référence</text>
+  <text x="315.0" y="126.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">articles · carnet</text>
+  <rect x="240" y="158" width="150" height="52" rx="8" fill="rgba(255,159,10,0.10)" stroke="rgba(255,159,10,0.50)" strokeWidth="1.2"/>
+  <text x="315.0" y="181.0" fill="#fb923c" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Modèles de facture</text>
+  <text x="315.0" y="196.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">client · fournisseur</text>
+  <rect x="450" y="122" width="160" height="56" rx="8" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="530.0" y="147.0" fill="#4a9eff" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Éditeur de facture</text>
+  <text x="530.0" y="162.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">lignes, comptes, codes fiscaux</text>
+  <rect x="670" y="88" width="150" height="52" rx="8" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1.2"/>
+  <text x="745.0" y="111.0" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL</text>
+  <text x="745.0" y="126.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL · plateforme</text>
+  <rect x="670" y="158" width="150" height="52" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
+  <text x="745.0" y="181.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Intégrations ERP</text>
+  <text x="745.0" y="196.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">services · contrôles</text>
+  <rect x="860" y="158" width="100" height="52" rx="8" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1.2"/>
+  <text x="910.0" y="181.0" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">L'ERP</text>
+  <text x="910.0" y="196.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">JD Edwards…</text>
+  <rect x="860" y="88" width="100" height="52" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="910.0" y="111.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">La plateforme</text>
+  <text x="910.0" y="126.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">PA</text>
+  <line x1="390" y1="114" x2="448" y2="140" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#loinv-flow)"/>
+  <line x1="390" y1="184" x2="448" y2="160" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#loinv-flow)"/>
+  <line x1="610" y1="140" x2="668" y2="114" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#loinv-flow)"/>
+  <line x1="610" y1="160" x2="668" y2="184" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#loinv-flow)"/>
+  <line x1="820" y1="114" x2="858" y2="114" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#loinv-flow)"/>
+  <line x1="820" y1="184" x2="858" y2="184" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#loinv-flow)"/>
+  <text x="240" y="238" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Chaque envoi dans IT → Diagnostic → Journal des intégrations · une facture refusée renvoyée, jamais en double</text>
+  <rect x="20" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Synchronisées depuis JDE</text>
+  <text x="30" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ou saisies à la main</text>
+  <line x1="200" y1="113.0" x2="240" y2="114" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#loinv-arrow)"/>
+  <rect x="20" y="172" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="187" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Partie d'un modèle</text>
+  <text x="30" y="200" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">facture client ou fournisseur</text>
+  <line x1="200" y1="189.0" x2="240" y2="184" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#loinv-arrow)"/>
+  <rect x="1000" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">NomaUBL comme toujours</text>
+  <text x="1010" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">contrôle · plateforme · statuts</text>
+  <line x1="1000" y1="113.0" x2="960" y2="114" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#loinv-arrow)"/>
+  <rect x="1000" y="172" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="187" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Saisie dans l'ERP</text>
+  <text x="1010" y="200" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">son numéro donné par l'ERP</text>
+  <line x1="1000" y1="189.0" x2="960" y2="184" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#loinv-arrow)"/>
+</svg>
+
+| Quoi | Dans Liberty |
+|---|---|
+| **[Données de référence](./reference-data.md)** | Un menu à part entière : articles, carnet d'adresses (clients et fournisseurs), centres de coûts, comptes et codes TVA — copiés depuis JD Edwards par une tâche nomaflow, ou saisis à la main. |
+| **[Factures issues d'un modèle](./invoicing.md#templates)** | *Nouvelle facture* part d'une page vierge ou d'un modèle — *Facture client*, *Facture fournisseur*, ou un modèle personnel — ; une ligne commence par son article, le client vient du carnet d'adresses, la société et le type de document de listes. |
+| **[Factures ERP](./invoicing.md#erp-lines)** | Chaque ligne porte le code fiscal et le compte de l'ERP, la facture son centre de coûts et son compte de produit : l'UBL et l'ERP concordent toujours. |
+| **[Factures fournisseurs à la main](./invoicing.md#supplier-invoices)** | Une facture fournisseur reçue sur papier ou par courriel, saisie dans l'éditeur, conservée comme reçue dans NomaUBL et saisie comme pièce dans l'ERP. |
+| **[Un seul numéro dans les deux systèmes](./invoicing.md#erp-number)** | Le numéro suivant de l'ERP, pris à l'enregistrement de la facture et jamais avant : aucun trou dans la série. |
+| **[Intégrations ERP](./erp-integrations.md)** | La facture saisie dans l'ERP par un service — comptabilités clients et fournisseurs de JD Edwards livrées, un autre ERP sans code —, contrôlée avant l'appel à l'ERP, renvoyée une fois corrigée mais jamais en double, chaque envoi dans le [journal des intégrations](./erp-integrations.md#log). |
 
 ### Des éditeurs de paramétrage refondus \{#editors\}
 
@@ -1692,7 +1768,7 @@ L'[Explorateur de données](./dashboards.md#data-explorer) lit les tables de Nom
 L'[assistant](../../liberty/framework/ai-assistant.md) de Liberty connaît la facturation électronique et l'application :
 
 - **Des questions de départ**, par thème — reste à traiter, période, statuts et erreurs, TVA et e-reporting, technique, paramétrage — et sur les principaux écrans : factures, e-documents, e-reporting, tâches planifiées, diagnostic, journal du serveur, intégrité des statuts, déclaration de TVA, e-annuaire, documents à traiter.
-- **Des procédures suivies pas à pas**, qui citent les menus et les boutons de l'application : corriger et renvoyer une facture en erreur, répondre à un refus, un litige ou une suspension, débloquer une facture arrêtée dans un statut, traiter un destinataire introuvable, voir ce qui attend une action, préparer la déclaration de TVA, mener le cycle du e-reporting, corriger un document qui ne se convertit pas, retrouver une facture jamais arrivée dans NomaUBL, suivre les tâches planifiées de NomaUBL, donner un accès à un utilisateur, ajouter un environnement.
+- **Des procédures suivies pas à pas**, qui citent les menus et les boutons de l'application : corriger et renvoyer une facture en erreur, répondre à un refus, un litige ou une suspension, débloquer une facture arrêtée dans un statut, traiter un destinataire introuvable, voir ce qui attend une action, préparer la déclaration de TVA, mener le cycle du e-reporting, corriger un document qui ne se convertit pas, retrouver une facture jamais arrivée dans NomaUBL, suivre une facture vers l'ERP, saisir une facture fournisseur à la main, tenir le carnet d'adresses, suivre les tâches planifiées de NomaUBL, donner un accès à un utilisateur, ajouter un environnement.
 - **Les chiffres de NomaUBL** : une facture complète (statut, motif, cycle de vie, constats, parties, totaux, et ce que NomaUBL accepterait d'en faire maintenant), les chiffres de la page Statistiques, ceux de la déclaration de TVA, un destinataire recherché dans l'e-annuaire — en lecture seule, au nom de l'utilisateur connecté, dans l'environnement choisi, chacun soumis au droit de la page dont il provient.
 - **La facture ouverte** : son numéro et ses clés JD Edwards, son statut et son motif, l'action attendue, le client, les dates, les montants et les constats sont transmis à l'assistant ; une question sur « cette facture » n'a donc pas besoin de numéro.
 - **Demander à l'assistant** termine le menu de ligne des quatre écrans du diagnostic : la question reprend les valeurs de la ligne, dans la langue de l'utilisateur.
@@ -1712,6 +1788,7 @@ L'assistant est proposé aux utilisateurs dont le rôle autorise la conversation
 ### Automatiser \{#automate\}
 
 - **Planification** : les tâches de NomaUBL lancées par le planificateur de Liberty, avec reprises, alertes en cas d'échec, détection des exécutions manquées, et un historique avec ses journaux et ses fichiers — voir [Synchronisation et tâches](./sync-and-jobs.md#nomaflow-jobs).
+- **Données de référence depuis JD Edwards** : articles, carnet d'adresses, centres de coûts, comptes et codes TVA copiés par la tâche *Articles et carnet d'adresses depuis JD Edwards* — voir [Données de référence](./reference-data.md#sync).
 - **Interfaces** : les données de JD Edwards (ou d'un autre système) copiées dans la base de NomaUBL, en complet ou en delta, sous forme de flux dessiné — voir [Interfaces](../../liberty/framework/interfaces.md).
 
 ### Adapter et contrôler \{#control\}
@@ -1726,13 +1803,13 @@ L'assistant est proposé aux utilisateurs dont le rôle autorise la conversation
 
 ## Version de NomaUBL requise \{#release\}
 
-L'application est construite sur **NomaUBL 2026.12.02.1** : utiliser cette version ou une version ultérieure. C'est elle qui exécute chaque appel avec les droits de l'utilisateur connecté et qui indique ces droits à Liberty. Avec un NomaUBL plus ancien, les actions qui suivent le rôle NomaUBL de l'utilisateur sont masquées, les autres fonctions qui demandent une version plus récente l'indiquent à l'écran (par exemple l'éditeur de facture ou le résultat de l'éditeur XSL), et le reste fonctionne normalement. La version de NomaUBL de chaque environnement est affichée dans **NomaHub** — voir [Environnements NomaUBL](../../liberty/nomahub/nomaubl-environments.md).
+L'application est construite sur **NomaUBL 2026.12.02.1** : utiliser cette version ou une version ultérieure. C'est elle qui exécute chaque appel avec les droits de l'utilisateur connecté et qui indique ces droits à Liberty. Avec un NomaUBL plus ancien, les actions qui suivent le rôle NomaUBL de l'utilisateur sont masquées, les autres fonctions qui demandent une version plus récente l'indiquent à l'écran (par exemple l'éditeur de facture ou le résultat de l'éditeur XSL), et le reste fonctionne normalement. La facturation depuis Liberty demande **NomaUBL 2026.12.09.1** : cette version enregistre comme reçue une facture fournisseur saisie à la main, et classe chaque facture sous l'activité et le type de son modèle. La version de NomaUBL de chaque environnement est affichée dans **NomaHub** — voir [Environnements NomaUBL](../../liberty/nomahub/nomaubl-environments.md).
 
 ---
 
 ## Correspondance du menu \{#menu-map\}
 
-Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau donne la page NomaUBL qui documente la fonction et la page de cette section qui décrit les différences dans Liberty.
+Le menu Liberty reprend les groupes de NomaUBL, auxquels s'ajoutent les *Données de référence*. Pour chaque entrée, le tableau donne la page NomaUBL qui documente la fonction et la page de cette section qui décrit les différences dans Liberty.
 
 ### Au quotidien \{#menu-daily\}
 
@@ -1748,6 +1825,16 @@ Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau 
 | **Déclaration de TVA** | [Déclaration de TVA](../application/vat-declaration.md) | [Déclaration de TVA](./diagnostics-and-reports.md#vat-declaration) |
 | **E-reporting** | [E-Reporting](../application/ereporting.md) | [E-reporting](./diagnostics-and-reports.md#e-reporting) |
 | **Notifications** | [Notifications](../application/notifications.md) | [Boîte de notifications](./notifications.md#inbox), [La cloche de Liberty](./notifications.md#bell) |
+
+### Données de référence \{#menu-reference\}
+
+| Entrée du menu Liberty | Documentation NomaUBL | Différences dans Liberty |
+|---|---|---|
+| **Articles** | — (propre à Liberty) | [Données de référence](./reference-data.md#items) |
+| **Carnet d'adresses** | — (propre à Liberty) | [Données de référence](./reference-data.md#address-book) |
+| **Centres de coûts** | — (propre à Liberty) | [Données de référence](./reference-data.md#business-units) |
+| **Comptes** | — (propre à Liberty) | [Données de référence](./reference-data.md#accounts) |
+| **Codes TVA** | — (propre à Liberty) | [Données de référence](./reference-data.md#tax-codes) |
 
 ### Synchronisation \{#menu-sync\}
 
@@ -1776,6 +1863,7 @@ Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau 
 | **Diagnostic → Règles en échec**, **Événements d'intégration** | [Erreurs d'intégration](../application/diagnostics/integration-errors.md) | [Diagnostic](./diagnostics-and-reports.md#diagnostics) |
 | **Diagnostic → Échecs** | [Échecs](../application/diagnostics/failures.md) | [Diagnostic](./diagnostics-and-reports.md#diagnostics) |
 | **Diagnostic → Journal de traitement** | [Journal de traitement](../application/diagnostics/processing-log.md) | [Diagnostic](./diagnostics-and-reports.md#diagnostics) |
+| **Diagnostic → Journal des intégrations** | — (propre à Liberty) | [Intégrations ERP](./erp-integrations.md#log) |
 | **Journal du serveur** | [Journal du serveur](../application/diagnostics/server-log.md) | [Diagnostic](./diagnostics-and-reports.md#server-log) |
 | **Règles de notification** | [Règles de notification](../management/notification-rules.md) | [Règles de notification](./notifications.md#rules) |
 
@@ -1792,20 +1880,24 @@ Le menu Liberty reprend les groupes de NomaUBL. Pour chaque entrée, le tableau 
 
 ### Paramétrage \{#menu-setup\}
 
+Le *Paramétrage* est regroupé par usage : *Documents*, *Intégrations*, *Utilisateurs et sécurité*, *Administration*.
+
 | Entrée du menu Liberty | Documentation NomaUBL | Différences dans Liberty |
 |---|---|---|
-| **Éditeur de documents** | [Documents](../management/documents.md) | [Éditeurs de paramétrage](./setup-editors.md#document-editor) |
-| **Éditeur XSL** | [Éditeur XSL](../ubl-tools/xsl-editor.md) | [Éditeurs de paramétrage](./setup-editors.md#xsl-editor) |
-| **Valeurs UBL par défaut** | [Valeurs UBL par défaut](../ubl-tools/ubl-defaults/overview.md) | [Éditeurs de paramétrage](./setup-editors.md#ubl-defaults) |
-| **PDF vers XML** | [PDF vers XML](../processing/pdf-to-xml.md) | [Éditeurs de paramétrage](./setup-editors.md#pdf-to-xml) |
-| **Modèles PDF** | [Modèles PDF](../management/pdf-templates.md) | [Éditeurs de paramétrage](./setup-editors.md#pdf-templates) |
-| **Actions** | [Liaisons d'actions](../management/actions.md) | [Éditeurs de paramétrage](./setup-editors.md#actions) |
-| **Versions des fichiers** | [Versions des fichiers](../management/file-versions.md) | [Éditeurs de paramétrage](./setup-editors.md#file-versions) |
-| **Promotion** | [Promotion](../management/promotion.md) | [Éditeurs de paramétrage](./setup-editors.md#promotion) |
-| **Sécurité** | [Utilisateurs](../configuration/security/users.md), [Rôles](../configuration/security/roles.md) | [Paramètres et sécurité](./settings-and-security.md#security) |
-| **Utilisateurs Liberty vers NomaUBL** | [Utilisateurs](../configuration/security/users.md) | [Les comptes NomaUBL des utilisateurs de Liberty](./setup.md#users-sync) |
-| **Corpus de démonstration** | [Corpus de démonstration](../installation/demo-corpus.md) | [Synchronisation et tâches](./sync-and-jobs.md#demo-corpus) |
-| **Paramètres** | [Vue d'ensemble des paramètres](../configuration/settings-overview.md) | [Paramètres et sécurité](./settings-and-security.md#settings-home) |
+| **Documents → Éditeur de documents** | [Documents](../management/documents.md) | [Éditeurs de paramétrage](./setup-editors.md#document-editor) |
+| **Documents → Éditeur XSL** | [Éditeur XSL](../ubl-tools/xsl-editor.md) | [Éditeurs de paramétrage](./setup-editors.md#xsl-editor) |
+| **Documents → Valeurs UBL par défaut** | [Valeurs UBL par défaut](../ubl-tools/ubl-defaults/overview.md) | [Éditeurs de paramétrage](./setup-editors.md#ubl-defaults) |
+| **Documents → Modèles PDF** | [Modèles PDF](../management/pdf-templates.md) | [Éditeurs de paramétrage](./setup-editors.md#pdf-templates) |
+| **Documents → PDF vers XML** | [PDF vers XML](../processing/pdf-to-xml.md) | [Éditeurs de paramétrage](./setup-editors.md#pdf-to-xml) |
+| **Intégrations → Intégrations ERP** | — (propre à Liberty) | [Intégrations ERP](./erp-integrations.md) |
+| **Intégrations → Modèles de facture** | — (propre à Liberty) | [Facturer depuis Liberty](./invoicing.md#templates) |
+| **Intégrations → Actions** | [Liaisons d'actions](../management/actions.md) | [Éditeurs de paramétrage](./setup-editors.md#actions) |
+| **Utilisateurs et sécurité → Sécurité** | [Utilisateurs](../configuration/security/users.md), [Rôles](../configuration/security/roles.md) | [Paramètres et sécurité](./settings-and-security.md#security) |
+| **Utilisateurs et sécurité → Utilisateurs Liberty vers NomaUBL** | [Utilisateurs](../configuration/security/users.md) | [Les comptes NomaUBL des utilisateurs de Liberty](./setup.md#users-sync) |
+| **Administration → Paramètres** | [Vue d'ensemble des paramètres](../configuration/settings-overview.md) | [Paramètres et sécurité](./settings-and-security.md#settings-home) |
+| **Administration → Promotion** | [Promotion](../management/promotion.md) | [Éditeurs de paramétrage](./setup-editors.md#promotion) |
+| **Administration → Versions des fichiers** | [Versions des fichiers](../management/file-versions.md) | [Éditeurs de paramétrage](./setup-editors.md#file-versions) |
+| **Administration → Corpus de démonstration** | [Corpus de démonstration](../installation/demo-corpus.md) | [Synchronisation et tâches](./sync-and-jobs.md#demo-corpus) |
 
 ---
 

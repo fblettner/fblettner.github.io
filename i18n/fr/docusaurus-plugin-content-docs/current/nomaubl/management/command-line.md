@@ -104,7 +104,7 @@ Au-delà du contrôle de service, le wrapper propose des **formes courtes** des 
 | `nomaubl.sh pdf2xml <input.pdf> <output.xml> [<manifest.xml>]` | `java -jar nomaubl.jar -pdf2xml <input.pdf> <output.xml> [<manifest.xml>]` |
 | `nomaubl.sh install <targetDir>` | `java -jar nomaubl.jar -install <targetDir>` |
 | `nomaubl.sh reprocess <env> [--full] [--verbose]` | `java -jar nomaubl.jar -reprocess <env>/config/config.json [--full] [--verbose]` — voir [`-reprocess`](#reprocess). |
-| `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]` | `-watch-folders` — voir [`watch-folders`](#watch-folders). |
+| `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace\|--no-replace] [--dry-run] [--no-process]` | `-watch-folders` — voir [`watch-folders`](#watch-folders). |
 | `nomaubl.sh fetch-received <env>` | `-fetch-received` — récupère les factures reçues des fournisseurs via la PA. |
 | `nomaubl.sh send-waiting <env> [--delay <ms>] [--parallel <n>]` | `-send-waiting` — envoie à la PA toutes les factures retenues pour vérification. |
 | `nomaubl.sh status-integrity <env> [--lookback <days>] [--since <ISO>] [--until <ISO>] [--company <kco>] [--apply] [--notify]` | `-status-integrity` — compare les événements de la plateforme au cycle de vie enregistré ; `--apply` ajoute ceux qui manquent. |
@@ -349,15 +349,25 @@ Le switch *Enregistrer les détails TVA* n'a **pas** besoin d'être activé pour
 Lance la récupération des [dossiers surveillés](./watched-folders.md) en ligne de commande — la même exécution que le bouton *Scan and process* de l'éditeur et que le job de lot planifié avec la source *Watched folders*.
 
 ```bash
-./nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]
+./nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace|--no-replace] [--dry-run] [--no-process]
 ```
 
 | Option | Effet |
 |---|---|
 | **`--folder <N>`** | Seulement la ligne de dossier `N` ; sans elle, tous les dossiers configurés. |
-| **`--since <date>`** | Date de rattrapage — élargit la fenêtre de chaque dossier pour cette exécution (`yyyy-MM-dd` ou ISO). |
+| **`--since <date>`** | Date de début — seule, élargit la fenêtre de chaque dossier pour cette exécution (rattrapage d'historique) (`yyyy-MM-dd` ou ISO). |
+| **`--until <date>`** | Date de fin — une date `yyyy-MM-dd` vaut jusqu'à la fin de la journée : `--since J --until J` prend donc une journée. |
+| **`--file <name>`** | Seulement ce fichier dans chaque dossier — un nom ou un motif, sans chemin, qui correspond aussi au motif du dossier ; quelle que soit sa date, sauf si `--since` / `--until` sont précisés. |
+| **`--replace`** / **`--no-replace`** | Mode remplacement pour cette exécution, à la place du réglage de chaque dossier : les fichiers déjà traités sont repris, ou écartés. `--file X --replace` retraite `X` même s'il a déjà été traité. |
 | **`--dry-run`** | Liste ce qui serait converti et traité, sans rien modifier. |
 | **`--no-process`** | Convertit et dépose les fichiers dans les répertoires d'entrée des modèles, sans lancer de lot. |
+
+`--until` ou `--file` en fait une [exécution de rattrapage](./watched-folders.md#catch-up) : la date de dernier scan reste inchangée et les fichiers déjà traités restent écartés, sauf en mode remplacement. Rien de ce qui est passé en ligne de commande n'est enregistré.
+
+```bash
+# Un PDF manquant, déposé le 25 novembre, retraité même s'il a déjà été pris
+./nomaubl.sh watch-folders prod --folder 1 --since 2026-11-25 --until 2026-11-25 --file 'R42565_00123.pdf' --replace
+```
 
 ---
 
@@ -846,7 +856,8 @@ Vue consolidée des options CLI — modes acceptés, effet.
 | Option | Modes | Effet |
 |---|---|---|
 | **`--verbose`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Affiche les messages de traitement sur stdout. |
-| **`--replace`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Écrase l'enregistrement existant (suppression puis insertion pour `ubl` ; respect de la sémantique `replaceDocument` pour `xml`). |
+| **`--replace`** | `xml`, `ubl`, `fetch-single`, `fetch-all`, `watch-folders` | Écrase l'enregistrement existant (suppression puis insertion pour `ubl` ; respect de la sémantique `replaceDocument` pour `xml`). Pour `watch-folders` : mode remplacement pour cette exécution, à la place du réglage de chaque dossier. |
+| **`--no-replace`** | `watch-folders` | Pas de mode remplacement pour cette exécution, à la place du réglage de chaque dossier. |
 | **`--validate`** | `ubl`, `fetch-single`, `fetch-all` | Validation seule — pas d'insertion DB, pas d'envoi PA. Implique `--no-send`. |
 | **`--send`** | `ubl`, `fetch-single`, `fetch-all` | Force l'envoi à la PA, en surcharge du paramètre par défaut. |
 | **`--no-send`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | N'envoie pas à la PA. |

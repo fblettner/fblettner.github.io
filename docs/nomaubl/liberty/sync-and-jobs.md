@@ -181,9 +181,11 @@ The NomaUBL application ships Nomaflow jobs that drive NomaUBL from Liberty. The
 | **Run one of NomaUBL's jobs** (`nomaubl-run-job`) | Has NomaUBL run one of its own scheduled jobs now and waits until it has finished |
 | **Copy JD Edwards' tables for the Explorer** (`nomaubl-jde-copy`, `nomaubl-jde-copy-full`) | Feeds the Data Explorer when NomaUBL's database cannot reach JD Edwards' — see [The Data Explorer's database](./setup.md#explorer-database) |
 | **Liberty users to NomaUBL** (`nomaubl-users-sync`) | Gives Liberty's users their NomaUBL accounts, with the role their Liberty roles map to — see [NomaUBL accounts for Liberty's users](./setup.md#users-sync) |
+| **Items and address book from JD Edwards** (`nomaubl-reference-sync`) | Fills the reference data of invoicing from JD Edwards — items, address book, business units, accounts, tax codes —; its *Every night* schedule (02:30) is off as delivered — see [Synced from JD Edwards](./reference-data.md#sync) |
+| **Create nomaubl's tables** (`nomaubl-init-db`) | Creates or completes the tables of invoicing and adds what is delivered — run once after each upgrade — see [The invoicing tables](./setup.md#invoicing-tables) |
 | **NomaUBL demo corpus** (`nomaubl-demo-data`) | Fills a demonstration instance with fictitious invoices, or resets it — see [Demo corpus](#demo-corpus) |
 
-The menu entries **Sync → Platform import**, **Sync → Status retrieval**, **Setup → Liberty users to NomaUBL** and **Setup → Demo corpus** open the job's page: *Run*, its schedules and its last runs. A run started by hand acts in NomaUBL as the user who started it — an administrator or a superuser as Liberty's account (see [Calls made as Liberty's account](./setup.md#as-liberty)); a scheduled run as Liberty's account.
+The menu entries **Sync → Platform import**, **Sync → Status retrieval**, **Setup → Users & security → Liberty users to NomaUBL** and **Setup → Administration → Demo corpus** open the job's page: *Run*, its schedules and its last runs. A run started by hand acts in NomaUBL as the user who started it — an administrator or a superuser as Liberty's account (see [Calls made as Liberty's account](./setup.md#as-liberty)); a scheduled run as Liberty's account.
 
 ### What a run keeps \{#run-outcome\}
 
@@ -201,7 +203,7 @@ A NomaUBL job planned from Nomaflow should have no trigger of its own in NomaUBL
 
 ### Demo corpus \{#demo-corpus\}
 
-**Setup → Demo corpus** runs the job **NomaUBL demo corpus** on a NomaUBL **demonstration** instance, as NomaUBL's *Settings › Global* does — see [Demo corpus](../installation/demo-corpus.md). **Run** asks:
+**Setup → Administration → Demo corpus** runs the job **NomaUBL demo corpus** on a NomaUBL **demonstration** instance, as NomaUBL's *Settings › Global* does — see [Demo corpus](../installation/demo-corpus.md). **Run** asks:
 
 | Parameter | As delivered | What it does |
 |---|---|---|
@@ -265,9 +267,12 @@ With **Watched folders** as source, the **Scan** stage scans the folders as save
 
 - **Folder**: *Every folder* or one of them (`#1 – /data/in/invoices → invoices`);
 - **Since (optional)**: a date (`yyyy-MM-dd`) that widens every folder's window for this run; blank keeps each folder's own window;
+- **Until (optional)**: a date (`yyyy-MM-dd`): only the files up to that day — a catch-up run; the folder's last-scan date is left as it was;
+- **One file (optional)**: a file name or a pattern (`INV_2026*.pdf`) within the folder's own: only that file — taken again when replace applies;
+- **Replace**: *As each folder is set*, *Replace* or *No replace* — the invoices already processed are replaced, or not, over each folder's setting, for this run only: it is never saved;
 - **Dry run** lists what would be taken and processes nothing; **Scan and process** asks first, then processes what is new.
 
-The result gives one line per folder — **Found**, **New**, **Already taken**, **Processed**, **Failed**, **Error** — and NomaUBL's log of the run. **Set up the folders** opens [Settings → Watched folders](./settings-and-security.md#watched-folders).
+*Until*, *One file* and *Replace* need NomaUBL 2026.12.09.1; an older NomaUBL ignores them. The result gives one line per folder — **Found**, **New**, **Already taken**, **Processed**, **Failed**, **Error** — and NomaUBL's log of the run. **Set up the folders** opens [Settings → Watched folders](./settings-and-security.md#watched-folders).
 
 ---
 
@@ -282,4 +287,5 @@ The **Sync** folder belongs to the *E-invoicing administrator* role. Each call i
 - **Plan in one place.** Either NomaUBL's scheduler or Nomaflow triggers a job, never both.
 - **Use the Nomaflow jobs for alerts.** A Nomaflow run fails when NomaUBL ends with errors, so its alert reaches the team without anyone watching the Scheduled jobs screen.
 - **Dry run first.** On the watched folders, a dry run shows what a scan would take before anything is processed.
+- **Catch up without moving the mark.** *Until* and *One file* take back a period or a file without changing the folders' last-scan date or their settings.
 - **Record after a check.** On Status integrity, record only the *Missing* events once the period checked looks right; tick *Send the notifications* when the notification rules must fire for them.

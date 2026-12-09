@@ -758,7 +758,7 @@ Les éditeurs s'ouvrent **par-dessus la carte** et y reviennent ; la carte est a
 | **Concevoir** (ou un double-clic sur un écran) | Le [Concepteur d'écran](./build/screens/overview.md), en pleine fenêtre, sur cet écran : ses étapes *Ce qu'il est*, *Données*, *Grille*, *Fiche*, *Actions*, *Sortie* ; **Annuler** ramène à la carte. |
 | **Modifier la requête** | L'éditeur de requête (*Modifier la requête*), sur cette requête. |
 | **Modifier le point d'accès** | L'[éditeur de point d'accès](./build/api-endpoints.md). |
-| **Concevoir le flux** (ou un double-clic sur un service) | Le [concepteur de service](./build/services.md) : le flux de **Début** à **Réponse**, avec à droite le libellé, la description et les entrées du service. |
+| **Concevoir le flux** (ou un double-clic sur un service) | Le [concepteur de service](./build/services.md) : ses étapes dessinées de haut en bas, de **Début** à **Réponse**, chacune avec ses contrôles en clair et dépliée d'un clic ; à droite, le libellé, la description, les étiquettes et les entrées du service. |
 | **Exécuter** | Exécute le service tel qu'il est enregistré, avec les entrées saisies, et affiche sa réponse ; ses étapes s'exécutent réellement. |
 | **Modifier le menu**, un tableau de bord | L'éditeur des menus, ouvert sur l'application affichée, ou celui des tableaux de bord, dans une fenêtre fermée par **Fermer**. |
 

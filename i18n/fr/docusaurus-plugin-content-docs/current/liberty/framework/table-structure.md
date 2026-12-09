@@ -305,7 +305,7 @@ La réponse est un bandeau, suivi des instructions :
 - *2 instruction(s) amènent customers à ce qui est déclaré.*
 - *customers : 2 instruction(s) appliquée(s).*
 
-Les instructions sont écrites dans le dialecte de la base du connecteur — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… Sous SQLite, qui n'impose pas la taille d'une colonne, rien n'est élargi.
+Les instructions sont écrites dans le dialecte de la base du connecteur — PostgreSQL, Oracle, SQL Server, Db2, MySQL, MariaDB… La structure est lue, comparée et appliquée de la même façon sur chacune d'elles, Oracle en mode thick compris. Sous SQLite, qui n'impose pas la taille d'une colonne, rien n'est élargi.
 
 ### Plusieurs bases \{#database\}
 

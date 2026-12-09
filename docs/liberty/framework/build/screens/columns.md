@@ -1,7 +1,7 @@
 ---
 title: Columns
 description: "The columns of a Liberty Next screen, in the Screen Designer (Grid → Columns) — set each column's label, format, dictionary item, kind of field, default and filtering once; a list read from a table made in one step; several codes, tags and colours; what sits above the list — the period, choices at the top, counted groups, a list beside the rows; both the grid and the dialog use them."
-keywords: [Liberty Framework, columns, dictionary item, kind of field, format, lookup, list from a table, filter, filter operators, period at the top, choices at the top, counted groups, several codes, help, hidden, key, default]
+keywords: [Liberty Framework, columns, dictionary item, kind of field, format, lookup, list from a table, filter, filter operators, period at the top, choices at the top, counted groups, several codes, help, hidden, key, default, in the form only, parameters of a call, Insert a value]
 ---
 
 # Columns
@@ -181,7 +181,7 @@ The list shows one line per column with its marks — key, filter, its kind of f
 | Tab | Holds |
 |---|---|
 | **General** | **Column**, **Dictionary item**, **Key**, **Sensitive data**, **Related table** (the related one-to-one table the column is written to). |
-| **Display** | **Label**, **Hidden**, **Format**, **Alignment**, **Width**, **Wrap long text**, **Parameters of the service in**, **On a phone**, **Width in the form**, **Link that runs**. |
+| **Display** | **Label**, **Hidden**, **In the form only**, **Format**, **Alignment**, **Width**, **Wrap long text**, **Parameters of the service in**, **On a phone**, **Width in the form**, **Link that runs**. |
 | **Filter** | **Filter**, **Period shown at first**, **Narrowed by**, **Shown only when**. |
 | **Rules** | **Kind of field**, the field that kind needs, **Another kind when** — and, for a list read from a table, **Code only**, **Values given to the list**, **Fills other fields**. |
 | **Edit** | **Required**, **Required only when**, **Read only**, **Read only when**, **Read only when adding**, **Read only when changing**, **Align when saving**, **Align as the item in**. |
@@ -210,12 +210,13 @@ The dictionary is Liberty's shared vocabulary — one entry defines a field's la
 | Field | Notes |
 |---|---|
 | **Label** | The title of the grid header and the label of the form field. Falls back to the dictionary's label, then to the column name. |
-| **Hidden** | The column is hidden at first. The operator can show it from the grid's *Columns* menu. |
+| **Hidden** | The column is hidden at first, in the grid and in the record form. The operator can show it from the grid's *Columns* menu. |
+| **In the form only** | The column stays out of the grid at first but is shown, and edited, in its tab of the record form — for a detail that would crowd the list (an address line, the parameters of a call). The grid's *Columns* menu still offers it. |
 | **Wrap long text** | Long text wraps over several lines in the grid instead of being cut. |
-| **Width** | Fixed column width in pixels. Blank fits the content. |
+| **Width** | Fixed column width in pixels. Blank fits the content. The user may still resize the column by hand — see [Column widths](../../saved-views.md#widths). |
 | **Alignment** | Left, right or centred. Blank follows the kind of value (numbers right, text left). |
 | **Format** | How to render the value — date, number, yes / no, currency… Overrides the dictionary format. Drives both the grid cell and the form field. |
-| **Long Text**, **Name = value list** | Two formats worth knowing. *Long Text* is typed in a multi-line box, in the record form and in the grid's edit mode, and keeps its line breaks. *Name = value list* shows a text of `name = value` lines as rows of fields in the record form (add, remove, **As text** / **As fields**); with **Parameters of the service in** — the column of the screen that names an endpoint — it becomes that endpoint's own form, one labelled field per parameter. |
+| **Long Text**, **Name = value list** | Two formats worth knowing. *Long Text* is typed in a multi-line box, in the record form and in the grid's edit mode, and keeps its line breaks. *Name = value list* shows a text of `name = value` lines as rows of fields in the record form (add, remove, **As text** / **As fields**); with **Parameters of the service in**, it becomes the form of the call another column names — see [The parameters of a call](#params-of). |
 | **XML text**, **Code or log text** | The formats `xml` and `code`, for a long text read as code — a UBL document, a log. The record form shows it in the code editor, with line numbers and, for XML, its colours; read only, an XML is laid out one element per line. **Copy** and **Download** sit above it — the file is named after the record's key and the column (`8001_RM_00001_ubl.xml`); what is copied, downloaded and saved is the stored text, not the laid-out one. The field stays editable when the screen saves it. |
 | **Help** | A short line said under the field in the record form — what to type, what it changes. It takes one line, cut short: the whole text shows on hover and unfolds on a click. Blank uses the dictionary item's help; the **In the other languages** block under the tab's fields gives the line in the other languages. |
 | **Said under it** | Another column of the row, said under the value in the grid in smaller, muted text — a label with its help under it, a name with its code. |
@@ -284,9 +285,77 @@ A list column may hold several codes in one value (`errorTech,terminal`) — the
 
 **Separator** and **As cards to tick** are offered once **Several codes** is ticked; **Cards grouped by** and **Card hint** once **As cards to tick** is.
 
+### The parameters of a call \{#params-of\}
+
+A column of format *Name = value list* may hold the values of a call that another column of the record names. **Parameters of the service in** (Display tab) names that other column; its value decides the fields the record form shows:
+
+<svg viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="pof-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="pof-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="pof-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="pof-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="280" rx="14" fill="url(#pof-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="44" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Integration</text>
+  <line x1="220" y1="56" x2="980" y2="56" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="78" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SERVICE</text>
+  <rect x="240" y="86" width="260" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="101.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">invoice_entry  ▾</text>
+  <text x="520" y="78" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALUES SENT</text>
+  <rect x="520" y="86" width="440" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="530" y="101.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Insert a value into « Customer »…  ▾</text>
+  <rect x="510" y="114" width="450" height="150" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="520" y="134" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Customer ∗</text>
+  <rect x="520" y="140" width="200" height="24" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="620.0" y="155.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">&#123;customer&#125;</text>
+  <text x="740" y="134" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Company ∗</text>
+  <rect x="740" y="140" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="155.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">&#123;company&#125;</text>
+  <text x="520" y="196" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Remark</text>
+  <rect x="520" y="202" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="530" y="217.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">Invoice &#123;number&#125;</text>
+  <text x="740" y="196" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Lines · AG</text>
+  <rect x="740" y="202" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="217.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">&#123;line_amount&#125;</text>
+  <text x="520" y="256" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">Purpose of the input under each field · As text</text>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Parameters of the service in</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the column naming the call</text>
+  <line x1="200" y1="99.0" x2="240" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One field per input</text>
+  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">required ones marked</text>
+  <line x1="200" y1="187.0" x2="520" y2="140" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+  <rect x="1000" y="120" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="135" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Insert a value</text>
+  <text x="1010" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">into the field last typed in</text>
+  <line x1="1000" y1="137.0" x2="960" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A list input</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one field per row field</text>
+  <line x1="1000" y1="217.0" x2="920" y2="196" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+</svg>
+
+| The other column holds | The record form shows |
+|---|---|
+| An endpoint of the screen's connector (`invoice_entry`) | One labelled field per parameter of that endpoint — its help, a list for its choices. |
+| An endpoint of another API connector, written `connector.endpoint` (`ais_connection.jde_invoice_entry`) | The same, for that connector's endpoint: an application's record naming the call another connector makes. |
+| A [Service](../services.md) (its identifier) | One field per input of the Service, its purpose under it, the required ones marked `*`. A list input gives one field per field of its rows, written `NAME.FIELD`. |
+
+While the other column is empty, the field says *Pick the endpoint first: its parameters are listed here.*; a name that is neither an endpoint nor a Service gives free `name = value` lines. **As text** shows the lines themselves.
+
 ### Names inserted in a text \{#insert-names\}
 
-**Names to insert** (Rules tab) suits a text written now and filled in later — a message with `{doc}` and `{status}` in it. It names a list of the dictionary: a chooser *Insert a name…* sits under the field, and the name picked is put in braces where the cursor is.
+**Names to insert** (Rules tab) suits a text written now and filled in later — a message with `{doc}` and `{status}` in it. It names a list of the dictionary:
+
+- **an enum** — its values offered in words, in the user's language, the name beside each one;
+- **a lookup** — the rows of its query.
+
+A chooser *Insert a name…* sits under the field, and the name picked is put in braces where the cursor is.
+
+On a *Name = value list* column showing the parameters of a call, one chooser serves every field: *Click a field, then insert a value…*, then *Insert a value into « Customer »…* once a field has been typed in — the name picked goes in braces at that field's cursor. An application fills such fields with the values of its own records, each said in words instead of a placeholder to remember.
 
 ### Edit
 
@@ -608,6 +677,7 @@ To reorder:
 |---|---|
 | Move a column up / down. | Drag its row in the list (the drag handle is the left edge of the row). |
 | Hide a column entirely. | Tick **Hidden**. The operator can still un-hide it from the grid's *Columns* menu. |
+| Keep a column out of the grid, edited in the form. | Tick **In the form only**. |
 | Drop a column from both grid and dialog. | Remove it from the list (✕) AND make sure it's not on any dialog tab's fields. (Or alter the read query to not return it.) |
 
 ---

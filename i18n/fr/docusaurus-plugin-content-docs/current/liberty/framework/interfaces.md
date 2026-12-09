@@ -1,7 +1,7 @@
 ---
 title: Interfaces
 description: "Liberty Next → Construire → Interfaces, le petit ETL du framework : lire une source — une table et ses jointures avec les colonnes cochées, une requête libre ou un point d'accès d'API —, toutes les lignes ou seulement les lignes modifiées, transformer chaque colonne par une règle ou la reprendre telle quelle, puis l'écrire dans une table d'une autre base, en ajout, en remplacement, en fusion sur des clés (les lignes disparues de la source gardées, supprimées ou marquées) ou en recréation ; aperçu sans écriture, exécution immédiate ou planifiée dans une tâche Nomaflow."
-keywords: [Liberty Next, interfaces, ETL, intégration de données, source, cible, correspondance, règles, jointures, colonnes lues, jetons de schéma, "#SCHEMA#", lien de base de données, point d'accès d'API, delta, repère, chargement complet, lignes supprimées, JD Edwards, date JD Edwards, décimales implicites, fusion, ajout, remplacement, recréation, aperçu, Nomaflow, étape interface]
+keywords: [Liberty Next, interfaces, ETL, intégration de données, source, cible, correspondance, règles, jointures, colonnes lues, jetons de schéma, "#SCHEMA#", lien de base de données, point d'accès d'API, delta, repère, chargement complet, lignes supprimées, JD Edwards, date JD Edwards, décimales implicites, fusion, ajout, remplacement, recréation, aperçu, Nomaflow, étape interface, fusion qui garde les colonnes non écrites, seulement les lignes où, marque en date julienne]
 ---
 
 # Interfaces
@@ -344,7 +344,7 @@ Sous les lignes : **Correspondance automatique**, **Ajouter une colonne** et **R
 | *En majuscules*, *En minuscules* | — | Le texte en majuscules ou en minuscules. |
 | *Une valeur fixe* | valeur | La même valeur sur chaque ligne, quelle que soit la source. |
 | *Une valeur si vide* | valeur | La valeur lue, ou celle-ci quand elle est vide ou blanche. |
-| *Colonnes jointes* | colonnes, séparées par des virgules ; séparateur | Les valeurs de ces colonnes source, chacune sans ses espaces, mises bout à bout avec le séparateur : `ABALPH, ALCTY1` avec ` - `. |
+| *Colonnes jointes* | colonnes, séparées par des virgules ; séparateur ; sauter une partie vide (oui) | Les valeurs de ces colonnes source, chacune sans ses espaces, mises bout à bout avec le séparateur : `ABALPH, ALCTY1` avec ` - `. Avec `oui` dans la troisième case, une valeur vide est omise avec son séparateur : `GMMCU, GMOBJ, GMSUB` joints par `.` donnent `61100.5200` quand le sous-compte est vide, et non `61100.5200.` — l'écriture d'un compte dans JD Edwards. |
 | *Une partie du texte* | à partir du caractère (1…) ; longueur | Le texte à partir de ce caractère — `1` pour le premier —, sur cette longueur (vide : jusqu'à la fin). |
 | *Remplacer un texte* | texte remplacé ; remplacé par | Chaque occurrence remplacée. |
 | *Valeurs transposées* | `C=client; V=fournisseur` ; sinon | La valeur lue, sans ses espaces, recherchée dans la liste ; absente : la valeur *sinon*, ou la valeur telle quelle si *sinon* est vide. |
@@ -379,10 +379,12 @@ Sous les champs, une ligne rappelle les colonnes de la table — ou indique *Cet
 |---|---|
 | *Ajout à la table* | Ajoute les lignes lues à celles déjà présentes. |
 | *Remplacement de ses lignes* | Vide la table, puis la remplit. |
-| *Fusion sur des clés* | Remplace les lignes qui ont les mêmes clés qu'une ligne lue, et ajoute les autres. |
+| *Fusion sur des clés* | Réécrit les lignes qui ont les mêmes clés qu'une ligne lue — les colonnes écrites par l'interface sont remplacées, les autres gardent leur valeur — et ajoute les autres. |
 | *Suppression et recréation* | Supprime la table, la recrée à partir de la correspondance — ou des types des lignes lues —, puis la remplit. |
 
 Une interface lue en delta ne propose que *Fusion sur des clés* et *Ajout à la table*.
+
+Une fusion n'écrit que les colonnes de sa correspondance (ou, pour une simple copie, les colonnes communes à la source et à la cible). Une valeur saisie à la main sur une ligne synchronisée — la catégorie d'un client, à côté des colonnes fournies par la source — est conservée d'une exécution à l'autre. Une nouvelle ligne reçoit, pour les colonnes que l'interface n'écrit pas, les valeurs par défaut de la table.
 
 L'écriture se fait en **une seule transaction** : toutes les lignes sont écrites, ou aucune. *Suppression et recréation* fait exception : la suppression vient en premier, si bien qu'une exécution qui échoue ensuite laisse la table vide — un bandeau jaune le signale à la place de la case de création. Ce mode convient à une table propre à l'interface : une table de Liberty, ou une table qu'une application déclare dans ses modèles — Nomasx-1, Nomajde —, n'est jamais supprimée : le mode est refusé, avec le nom du propriétaire, à l'enregistrement, à l'aperçu et à l'exécution.
 
@@ -390,15 +392,90 @@ L'écriture se fait en **une seule transaction** : toutes les lignes sont écrit
 
 Une fusion intègre les lignes lues ; le sort des lignes de la cible que la source ne contient plus se règle dans **Lignes absentes de la source** :
 
+<svg viewBox="0 0 1200 385" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="ifm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ifm-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ifm-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ifm-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="350" rx="14" fill="url(#ifm-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="44" fill="#4ade80" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">CIBLE</text>
+  <text x="240" y="60" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="ui-monospace, monospace">dwh.accounts</text>
+  <text x="240" y="74" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">dwh · Fusion sur des clés · marquées si absentes</text>
+  <line x1="220" y1="86" x2="980" y2="86" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="108" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MODE D'ÉCRITURE</text>
+  <rect x="240" y="116" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="131.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Fusion sur des clés  ▾</text>
+  <text x="490" y="108" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CLÉS (FUSION)</text>
+  <rect x="490" y="116" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="500" y="131.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif"></text>
+  <rect x="496" y="119" width="68" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="530.0" y="131.2" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">account_id</text>
+  <text x="740" y="108" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIGNES PAR LOT</text>
+  <rect x="740" y="116" width="220" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="131.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">1000</text>
+  <rect x="240" y="157" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="257" y="166" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Créer la table d'après la correspondance si elle manque</text>
+  <text x="240" y="190" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIGNES ABSENTES DE LA SOURCE</text>
+  <rect x="240" y="198" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="213.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Les marquer supprimées  ▾</text>
+  <text x="490" y="190" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LA COLONNE MARQUÉE</text>
+  <rect x="490" y="198" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="500" y="213.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">gone_on  ▾</text>
+  <text x="740" y="190" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CE QUE CONTIENT LA MARQUE</text>
+  <rect x="740" y="198" width="220" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="213.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Le jour, en date julienne JD Edwards</text>
+  <text x="240" y="244" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEULEMENT LES LIGNES OÙ</text>
+  <rect x="240" y="252" width="710" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="267.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">origin = 'jde'</text>
+  <text x="240" y="298" fill="#94a3b8" fontSize="8.8" fontFamily="system-ui, sans-serif">Après la fusion, les lignes de la cible dont les clés n'ont pas été lues reçoivent dans cette colonne le moment où elles ont disparu.</text>
+  <text x="240" y="312" fill="#94a3b8" fontSize="8.8" fontFamily="system-ui, sans-serif">Toutes les lignes de la table sont comparées, sauf si « Seulement les lignes où » désigne celles de l'interface.</text>
+  <text x="240" y="332" fill="#94a3b8" fontSize="8.8" fontFamily="system-ui, sans-serif">Ses colonnes : account_id, bu, object, subsidiary, description, origin, gone_on, note.</text>
+  <rect x="20" y="112" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="127" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Fusion sur des clés</text>
+  <text x="30" y="140" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">colonnes non écrites gardées</text>
+  <line x1="200" y1="129.0" x2="240" y2="128" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lignes absentes</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">gardées, supprimées, marquées</text>
+  <line x1="200" y1="213.0" x2="240" y2="212" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Seulement les lignes où</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les lignes de l'interface</text>
+  <line x1="200" y1="267.0" x2="240" y2="266" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="1000" y="92" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="107" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">La colonne marquée</text>
+  <text x="1010" y="120" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">deleted_at si vide</text>
+  <line x1="1000" y1="109.0" x2="680" y2="192" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ce que contient la marque</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">date-heure ou date julienne</text>
+  <line x1="1000" y1="247.0" x2="940" y2="212" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="1000" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">note : saisie à la main</text>
+  <text x="1010" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">hors correspondance, gardée</text>
+  <line x1="1000" y1="337.0" x2="710" y2="336" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+</svg>
+
 | Choix | Effet |
 |---|---|
 | *Les garder* (par défaut) | Une ligne purgée à la source reste dans la cible telle quelle ; les autres sont fusionnées. Pour une source qui purge son historique quand la cible doit le conserver. |
 | *Les supprimer* | Après la fusion, les lignes de la cible dont les clés n'ont pas été lues sont supprimées — dans la même transaction. |
-| *Les marquer supprimées* | Après la fusion, les lignes de la cible dont les clés n'ont pas été lues reçoivent, dans **La colonne marquée**, l'instant de leur disparition (une date et heure). Une ligne qui revient est fusionnée, cette colonne vidée. |
+| *Les marquer supprimées* | Après la fusion, les lignes de la cible dont les clés n'ont pas été lues reçoivent une marque dans **La colonne marquée**. Une ligne qui revient est fusionnée, cette colonne vidée. |
 
-**La colonne marquée** vaut `deleted_at` si elle reste vide ; elle est ajoutée à la table cible quand la table ne l'a pas et que l'interface peut la créer (case de création cochée). Le cadre de la cible indique *supprimées si absentes* ou *marquées si absentes*.
+La suppression et le marquage ajoutent deux champs, et le marquage un troisième :
 
-Les clés lues sont comparées à **toutes les lignes** de la table cible : une table cible par interface. Rien n'est retiré quand la source ne donne aucune ligne. Un delta ne lit pas les lignes restées inchangées : il ne vérifie les absentes qu'à ses exécutions complètes — la première, **Tout relire maintenant**, une étape de tâche marquée complète. Le bilan les compte : *12 lignes supprimées à la source retirées.*, *3 lignes absentes de la source marquées.*
+| Champ | Contenu |
+|---|---|
+| **La colonne marquée** | La colonne qui reçoit la marque — `deleted_at` si elle reste vide. Elle est ajoutée à la table cible quand la table ne l'a pas et que l'interface peut la créer (case de création cochée). |
+| **Ce que contient la marque** | *Le moment où elles ont disparu (une date-heure)* (par défaut), ou *Le jour, en date julienne JD Edwards* — `126342` pour le 08/12/2026 —, pour une table qui suit les règles de JD Edwards et n'a pas de colonne date-heure. Une colonne ajoutée par l'interface prend le type correspondant : date-heure ou nombre. |
+| **Seulement les lignes où** | Une condition sur les colonnes de la cible qui désigne les lignes apportées par cette interface — `origin = 'jde'`. Vide : toutes les lignes de la table. |
+
+Le cadre de la cible indique *supprimées si absentes* ou *marquées si absentes*.
+
+Les clés lues sont comparées à **toutes les lignes** de la table cible, sauf si **Seulement les lignes où** en restreint la liste : une table qui contient aussi des lignes saisies à la main, ou venues d'une autre source ou d'un autre environnement, les conserve, quoi que lise cette interface. La condition est une seule condition sur les colonnes de la cible, ses valeurs écrites en clair : un `;`, un commentaire, un paramètre (`:nom`) ou une instruction (`SELECT`, `DELETE`…) est refusé — un bandeau jaune le signale sous le flux, et l'enregistrement est refusé. Rien n'est retiré quand la source ne donne aucune ligne. Un delta ne lit pas les lignes restées inchangées : il ne vérifie les absentes qu'à ses exécutions complètes — la première, **Tout relire maintenant**, une étape de tâche marquée complète. Le bilan les compte : *12 lignes supprimées à la source retirées.*, *3 lignes absentes de la source marquées.*
 
 ### Table créée par l'interface \{#created\}
 
@@ -436,6 +513,7 @@ La page, l'aperçu et l'exécution sont réservés aux superutilisateurs et aux 
 
 - Lancer un aperçu avant la première exécution : le SQL envoyé et les lignes transformées révèlent une jointure ou une règle erronée avant toute écriture.
 - Sur JD Edwards, choisir le schéma sous la forme d'un jeton `#SCHEMA.<CLÉ>#` : la même interface lit alors la production ou le test, selon son pool.
+- Pour une table partagée entre une interface et des lignes saisies à la main : choisir *Fusion sur des clés*, donner aux lignes apportées par l'interface une marque propre (une colonne `origin` remplie par la règle *Une valeur fixe*) et les désigner dans **Seulement les lignes où**.
 - Préférer *Fusion sur des clés* pour une table que d'autres alimentent aussi, *Remplacement de ses lignes* pour une copie que l'interface est seule à remplir, et réserver *Suppression et recréation* à une table de travail dont les colonnes suivent la correspondance.
 - Pour une grosse table relue chaque nuit, passer en delta sur sa date de modification (`UPMJ` + `UPMT` sur JD Edwards) avec quelques minutes de recouvrement, et prévoir dans la même tâche une exécution complète hebdomadaire pour reprendre les suppressions.
 - Ne cocher que les colonnes utiles à la cible : la source lit moins, et la correspondance reste courte.

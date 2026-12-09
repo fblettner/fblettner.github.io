@@ -62,10 +62,22 @@ In the screen's **What it is** stage, set **audit_table** to `AUD_CUSTOMERS`. Fr
 
 | Column | Content |
 |---|---|
-| The table's columns | The values sent with the write. |
-| `AUD_ACTION` | `INSERT`, `UPDATE` or `DELETE`. |
+| The table's columns | The row, as the write leaves it — see below. |
+| `AUD_ACTION` | `INSERT`, `UPDATE` or `DELETE`: what the screen did, whatever the SQL of its query. |
 | `AUD_USER` | The user's name. |
 | `AUD_DATE` | The server's date and time. |
+
+What the table's columns hold depends on the write:
+
+| Write | The row recorded |
+|---|---|
+| **Insert** | The values sent with the write. |
+| **Update** | The whole row as it is **after** the write: the columns the statement did not touch, and those it set by an expression (`UPDATED_AT = {{SYSTIMESTAMP}}`, `now()`), included. |
+| **Delete** | The whole row as it was before. |
+
+The screen's delete query is recorded as a deletion even when it only marks the row — a soft delete such as `UPDATE customers SET deleted_at = {{SYSTIMESTAMP}} WHERE ID = :ID_ORIGINAL` reads `DELETE`, with the row as it is after being marked.
+
+An update records only the values the statement wrote when the table has no primary key, when it changes a key column, or when it matches more than 500 rows.
 
 The table is created on the first write from the structure of the source table. Several screens can share one audit table.
 
@@ -82,6 +94,7 @@ The table is created on the first write from the structure of the source table. 
 | Need | How |
 |---|---|
 | **A version number** | `SET VERSION = VERSION + 1` in the update query. |
+| **Rows kept when deleted** | A delete query that marks the row (`SET deleted_at = …`) instead of removing it; the audit still records a `DELETE`. |
 | **History of a whole application** | One shared audit table for its screens (`AUD_SECURITY`). |
 | **Changes shipped from one environment to another** | Change tracking on the screen — see [Change packages](../../nomaflow/change-packages.md). |
 

@@ -77,6 +77,7 @@ Le contenu des deux installations est décrit sur [Architecture](./architecture.
 | `git` et `curl` | Pour récupérer `release/` et, si besoin, un wheel par URL. |
 | Ports libres | Installation complète : `80` (et `443` pour le HTTPS). Installation légère : `8000`. |
 | Disque | Environ 2 Go libres pour les images ; `./liberty doctor` alerte en dessous de 2 Go. |
+| Navigateurs des utilisateurs | Chrome ou Edge 125, Safari 18 ou plus récent — voir [Navigateurs des utilisateurs](./overview.md#browsers). |
 | Mémoire | Le PostgreSQL fourni est réglé avec `shared_buffers = 2GB` : prévoir pour l'installation complète un hôte de plusieurs Go de mémoire. |
 
 Récupérer le dossier `release/` :

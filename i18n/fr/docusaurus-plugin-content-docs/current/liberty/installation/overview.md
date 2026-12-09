@@ -68,6 +68,10 @@ Liberty Next est un serveur unique — l'application web, son API et son planifi
 
 Les applications sous licence (Nomasx-1, Nomajde) et les tâches Nomaflow livrées ont besoin de PostgreSQL : choisir l'installation complète, ou une installation Python avec un PostgreSQL existant.
 
+### Navigateurs des utilisateurs \{#browsers\}
+
+Liberty Next s'utilise dans le navigateur : rien n'est installé sur les postes des utilisateurs. La visionneuse PDF — un PDF ouvert dans la visionneuse de fichiers ou sur une page d'application (une facture, un concepteur de document) — demande **Chrome ou Edge 125** ou plus récent, ou **Safari 18** ou plus récent ; un navigateur plus ancien affiche le PDF comme illisible. Les navigateurs des utilisateurs doivent donc être tenus à jour.
+
 ---
 
 ## Installer en trois commandes \{#quickstart\}

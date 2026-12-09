@@ -341,7 +341,7 @@ Switch **Let PostgreSQL compile queries** on to leave the database's own setting
 
 #### SQL Server, Db2 and IBM i \{#pool-sql-server-db2\}
 
-A pool reaches these databases like any other: the screens, the queries, the jobs and the applications read it the same way. Their drivers do not ship with the base package:
+A pool reaches these databases like any other: the screens, the queries, the jobs and the applications read it the same way, and an application's tables, an interface's target and work tables and a table's [structure](./table-structure.md) are created and read there as on PostgreSQL. Their drivers do not ship with the base package:
 
 | Database type | Driver (URL) | Usual port | Database field | Driver to install |
 |---|---|---|---|---|
@@ -689,7 +689,7 @@ An API connector calls a web API. Its server — address, account, secrets, TLS 
 | Stage | Content |
 |---|---|
 | **Connection** | Section *App*: **Show in switcher**, **Home page**, **Home page per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases, then **Date format** and **Date format detected by** — see [Dates sent to the server](#api-dates). Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
-| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). |
+| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). Section *Session*: for a server that keeps something between calls — see [A session on the server](#api-session). |
 | **Environments** | One server per environment, for a connector used with several JDE environments — see [One server per environment](#api-environments). |
 | **Endpoints** | The named endpoints — see [API endpoints](./build/api-endpoints.md). |
 | **Webhooks** | Not available yet: external systems cannot push events into Liberty Next. |
@@ -946,6 +946,74 @@ On an endpoint, a variable is a date when **Date** is ticked among its fields (s
 When the server refuses a call and its error speaks of a date, the error says, in the user's language, how each date was sent — as given, or in which format, written or detected — and which setting of which connector decides it. The assistant reads the same text, and explains instead of trying again.
 
 A function for **Date format detected by** is a function of an application's plugin (`j_` name): it receives `connectors`, `connector` (the connector's name), `pool` (the environment) and `settings` when it declares them, and answers the pattern — `"MM/dd/yyyy"` or `{"date_format": "MM/dd/yyyy"}`. Anything else is not a format: the dates are then sent as given, and the editor and the server log say why.
+
+### A session on the server \{#api-session\}
+
+<svg viewBox="0 0 1200 290" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="aps-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="aps-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="aps-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="aps-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="248" rx="14" fill="url(#aps-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SESSION</text>
+  <text x="240" y="64" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">For a server that keeps something between calls (JD Edwards AIS: the form a button opened, the next call</text>
+  <text x="240" y="77" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">acting on it). An endpoint that writes &#123;&#123;session&#125;&#125; in its path, body, query or headers is made in a session.</text>
+  <text x="240" y="110" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Started by</text>
+  <rect x="420" y="96" width="300" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="109.5" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">ais_session_start ▾</text>
+  <text x="732" y="110" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">called with the connector's account</text>
+  <text x="240" y="142" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Session in its answer</text>
+  <rect x="420" y="128" width="300" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="141.5" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">userInfo.token</text>
+  <text x="240" y="174" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Kept from each answer</text>
+  <rect x="420" y="160" width="300" height="56" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="175" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">stackId = stackId</text>
+  <text x="430" y="190" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">stateId = stateId</text>
+  <text x="430" y="205" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">rid = rid</text>
+  <text x="732" y="174" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">sent back as &#123;&#123;session.name&#125;&#125;</text>
+  <text x="240" y="242" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Ended by</text>
+  <rect x="420" y="228" width="300" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="241.5" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">ais_session_end ▾</text>
+  <text x="732" y="242" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">None: the server's own timeout</text>
+  <rect x="20" y="89" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="104" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Started by</text>
+  <text x="30" y="117" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the sign-in endpoint</text>
+  <line x1="200" y1="106.0" x2="236" y2="106" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+  <rect x="20" y="171" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="186" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Kept from each answer</text>
+  <text x="30" y="199" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">name = where the answer gives it</text>
+  <line x1="200" y1="188.0" x2="236" y2="174" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+  <rect x="20" y="221" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="236" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ended by</text>
+  <text x="30" y="249" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">when the run ends, whatever happened</text>
+  <line x1="200" y1="238.0" x2="236" y2="238" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+  <rect x="1000" y="121" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="136" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Session in its answer</text>
+  <text x="1010" y="149" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">where the token is read</text>
+  <line x1="1000" y1="138.0" x2="720" y2="138" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+</svg>
+
+Some servers keep something between calls: JD Edwards' AIS keeps the form a button opened, and the next call acts on it. The calls then name a **session** of the server. The *Session* section of the **Authentication** card says how the connector starts and ends one:
+
+| Field | Meaning |
+|---|---|
+| **Started by** | The endpoint of this connector that signs in and answers a session — for AIS, the token request —, called with the connector's account (`{{username}}` / `{{password}}`). *No session*: the connector works without one. |
+| **Session in its answer** | Where that answer gives the session, a dot path (`userInfo.token`). Needed with **Started by**. |
+| **Kept from each answer** | One line per value, `name = where the answer gives it`: what the next call must send back, read by an endpoint as `{{session.name}}` — for AIS, `stackId`, `stateId` and `rid`, the place in the form stack, which every call moves on. Blank until an answer gives it. |
+| **Ended by** | The endpoint that ends it, its `{{session}}` filled — for AIS, the logout. None: the server ends the session at its own timeout. |
+
+An endpoint that writes `{{session}}` — or `{{session.<name>}}` — in its path, its body, its query parameters or its headers is **made in a session**: the connector fills them, never the caller.
+
+- **In a service**, one session per connector and server lasts the whole run and is ended when the run ends — finished, refused or failed, a cancellation included; a service it calls shares it. See [Where a service runs](./build/services.md#where).
+- **Called on its own** — from a screen, a test, the connector's **Test** tab —, such an endpoint gets a session for that call, opened before it and ended after it.
+- A session the server refuses to open fails the call that needed it, with the server's answer.
+
+Saving the connector checks the section: an endpoint that names `{{session}}` needs **Started by** and **Session in its answer**; **Started by** and **Ended by** name endpoints of this connector; the starting endpoint cannot itself name `{{session}}`. An endpoint served by a function or a service is never made in a session: it makes its own calls.
+
+Nomajde's AIS connector is delivered with its session set — see [An entry through several forms, one session](../nomajde/ais/services.md#service-session).
 
 ### One server per environment \{#api-environments\}
 

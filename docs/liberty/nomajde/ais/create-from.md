@@ -199,8 +199,11 @@ The complete generator, for a form the easy way does not cover. AIS describes th
 |---|---|
 | **What to create** | *One endpoint (as set below)*, or *A screen on this form: its rows in a Liberty grid, and the endpoints it needs*. |
 | **A screen: the columns that identify a row (its key)** | Needed for the screen to save. None chosen = a screen that only reads. |
+| **How the form is reached** | *On its own: one call opens it, fills it, presses the button* (the default); *First form of a service: opened in the service's session*; *A form an earlier step of the service brought on top: acted on in the same session*. See [A form as a step of a service](#form-step). |
+| **A form of a service: the row of its grid changed or deleted** | Only for a form an earlier step brought on top: the row as the form shows it, `0` for the first. Nothing is looked for: the form is as that step left it. |
 | **Values passed by the calling form** | For a form opened from another one with greyed fields: the numbers of those values and a name for each — `1=Product_Code, 2=UDC_Type`. Without them such a form saves wrong data. |
 | **Fields and grid filters to fill** | Each one becomes a field. A grid filter left blank does not filter, and accepts `A*`, `>`… |
+| **Hidden fields to set** | A control AIS does not describe, which the form's own code fills for a user when a field is left — an event AIS does not run: its number and a name, `40=AN8` (P03B11: the customer's address number behind the **Customer** field). Read in the form's event rules, through the cross reference. Each one becomes a field, set after the visible ones. |
 | **What is done to a row of the grid** | *Add a row*, *Change the row the grid filters find*, *Delete the row the grid filters find*. |
 | **Find the row with a leading \*** | For codes stored right-justified, like a UDC code: `002` is found as `*002`. |
 | **A record is edited in** | *This form's grid*, or another form of the application — Work With Addresses lists, Address Book Revision edits. |
@@ -219,6 +222,16 @@ A change or a delete through a form is several actions in **one JD Edwards sessi
 - A field the screen does not send is **not typed** in the form; a field the user cleared is.
 - When the form refuses — a required field left blank, a value it does not accept — the save fails with the form's own message.
 - The forms and the session are always closed, an error included: no JD Edwards session and no record lock are left behind.
+
+### A form as a step of a service \{#form-step\}
+
+An entry that goes through several forms the way a user does — a list, its **Add**, the entry form, its G/L distribution — is built as **one endpoint per form**, each a step of one [service](../../framework/build/services.md). The AIS connector keeps one AIS session for the service's whole run, and the place in the form stack from call to call: see [An entry through several forms, one session](./services.md#service-session).
+
+- *First form of a service* builds an endpoint that opens the form in the service's session, with the values passed by the calling form when there are some.
+- *A form an earlier step of the service brought on top* builds an endpoint that acts on the form as that step left it: no **Find**, its grid row by number. **Values passed by the calling form** are refused here: they are given when a form is opened.
+- Each endpoint is named `stack_…` — `stack_P03B11_W03B11A_add_row_mnuOK` — and listed under its application. It answers the form then on top under the name **form on top**, which the service's checks read: *Expect: form on top contains W03B11C*. The errors of its own form fail the call; its warnings are reported and the call stands.
+
+A form opened on its own may lack what its calling form gives it: P03B11 opened directly leaves its distribution without an explanation. Following the forms a user goes through avoids it.
 
 ---
 
@@ -251,6 +264,7 @@ An endpoint remembers what it was created from. When the report, the table, the 
 - Start with **A JDE application**; go to **A JDE form** only for a header-detail form, a form opened with greyed values, or a specific button.
 - Try the read endpoint in the **Test** tab before creating the screen: an empty list there is an empty screen later.
 - For a UDC-like form, name the **values passed by the calling form**: typed in the fields instead, the form saves a blank code.
+- For an entry spread over several forms, build one step per form in a service rather than one endpoint that opens the entry form directly: JD Edwards then fills what each form passes to the next.
 - Give the endpoints that change JD Edwards to the roles that may do the same thing in JD Edwards — no more.
 - Add a [non-regression case](../tests.md) on each generated endpoint the business depends on.
 - The AI assistant knows the procedure: ask it to *create a Liberty screen on a JDE application*. It proposes the endpoints, the screen and its menu entry on one card.

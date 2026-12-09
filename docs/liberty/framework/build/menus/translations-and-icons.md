@@ -124,25 +124,25 @@ Translate folders too: their label is what the user sees first. The screens' tit
 
 | Name | Name | Name | Name |
 |---|---|---|---|
-| `activity` | `externallink` | `link` | `shieldalert` |
-| `alert` | `eye` | `lock` | `shieldcheck` |
-| `arrowdown` | `file` | `mail` | `sparkles` |
-| `arrowup` | `filebarchart` | `mailopen` | `table` |
-| `barchart` | `filetext` | `messagesquare` | `tag` |
-| `bell` | `filter` | `network` | `trash` |
-| `belloff` | `filterx` | `package` | `trendingup` |
-| `bellring` | `folder` | `palette` | `upload` |
-| `book` | `folderplus` | `pause` | `user` |
-| `briefcase` | `folderup` | `play` | `usercheck` |
-| `building` | `gitcompare` | `plus` | `users` |
-| `calendar` | `globe` | `receipt` | `wand` |
-| `check` | `grid` | `refreshcw` | `workflow` |
-| `clock` | `harddrive` | `rocket` | `wrench` |
-| `code` | `history` | `search` | `zap` |
-| `compass` | `key` | `send` |  |
-| `database` | `layers` | `settings` |  |
-| `download` | `layoutdashboard` | `shield` |  |
+| `activity` | `externallink` | `link` | `shield` |
+| `alert` | `eye` | `lock` | `shieldalert` |
+| `arrowdown` | `file` | `mail` | `shieldcheck` |
+| `arrowup` | `filebarchart` | `mailopen` | `sparkles` |
+| `barchart` | `filetext` | `messagesquare` | `table` |
+| `bell` | `filter` | `network` | `tag` |
+| `belloff` | `filterx` | `package` | `trash` |
+| `bellring` | `folder` | `palette` | `trendingup` |
+| `book` | `folderplus` | `pause` | `upload` |
+| `briefcase` | `folderup` | `percent` | `user` |
+| `building` | `gitcompare` | `play` | `usercheck` |
+| `calendar` | `globe` | `plus` | `users` |
+| `check` | `grid` | `receipt` | `wand` |
+| `clock` | `harddrive` | `refreshcw` | `workflow` |
+| `code` | `history` | `rocket` | `wrench` |
+| `compass` | `key` | `search` | `zap` |
+| `database` | `layers` | `send` |   |
+| `download` | `layoutdashboard` | `settings` |   |
 
 Any other name draws no icon, without error. The **Icon** field of the **General** tab is typed as text: type one of these names.
 
-Common choices: `shield` for security, `users` / `user` for people, `key` for roles, `database` / `table` for data, `barchart` / `trendingup` for reports, `settings` for administration, `folder` for plain folders.
+Common choices: `shield` for security, `users` / `user` for people, `key` for roles, `database` / `table` for data, `barchart` / `trendingup` for reports, `percent` for rates and taxes, `settings` for administration, `folder` for plain folders.

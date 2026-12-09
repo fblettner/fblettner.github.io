@@ -146,6 +146,91 @@ Un seul appel à un formulaire suffit pour le lire, ou pour le remplir et appuye
 
 Les points d'accès que [Créer à partir de…](./create-from.md#guarantees) construit pour une modification ou une suppression par un formulaire fonctionnent de la même façon.
 
+### Une saisie sur plusieurs formulaires, une session \{#service-session\}
+
+<svg viewBox="0 0 1200 432" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="ajs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ajs-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ajs-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ajs-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="402" rx="14" fill="url(#ajs-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Un service, une session AIS</text>
+  <text x="240" y="64" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Les écrans qu'un utilisateur parcourt, chacun une étape ; la session ouverte au premier appel, fermée à la fin.</text>
+  <rect x="250" y="84" width="30" height="330" rx="8" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1" strokeDasharray="4 3"/>
+  <text x="269" y="250" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" transform="rotate(-90 269 250)" fontFamily="system-ui, sans-serif">Session AIS</text>
+  <rect x="300" y="88" width="640" height="34" rx="7" fill="#111827" stroke="#4a9eff" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="103" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Session AIS : connexion</text>
+  <text x="312" y="116" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">ais_session_start</text>
+  <rect x="766.64" y="96" width="161" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="847.14" y="107.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">au premier appel qui en a besoin</text>
+  <line x1="320" y1="122" x2="320" y2="134" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="136" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="151" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Customer Ledger Inquiry : Add</text>
+  <text x="312" y="164" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">stack_P03B2002_W03B2002A_open_mnuAdd</text>
+  <rect x="833.84" y="144" width="94" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="880.84" y="155.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">ouvert en premier</text>
+  <text x="312" y="176" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Attendu : form on top contient W03B11A</text>
+  <line x1="320" y1="180" x2="320" y2="192" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="194" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="209" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">La facture et ses échéances, OK</text>
+  <text x="312" y="222" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">stack_P03B11_W03B11A_add_row_mnuOK</text>
+  <rect x="829.36" y="202" width="98" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="878.36" y="213.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">écran déjà affiché</text>
+  <text x="312" y="234" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Rappel : W03B11A encore affiché → stack_press · Attendu : W03B11C</text>
+  <line x1="320" y1="238" x2="320" y2="250" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="252" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="267" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">G/L Distribution, OK</text>
+  <text x="312" y="280" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">stack_P03B11_W03B11C_change_row_mnuOK</text>
+  <rect x="829.36" y="260" width="98" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="878.36" y="271.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">écran déjà affiché</text>
+  <text x="312" y="292" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Rappel : W03B11C encore affiché → stack_press · Attendu : W03B11A</text>
+  <line x1="320" y1="296" x2="320" y2="308" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="310" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="325" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">La facture relue</text>
+  <text x="312" y="338" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">data_F03B11_…</text>
+  <rect x="838.3199999999999" y="318" width="89" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="882.8199999999999" y="329.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">lecture de table</text>
+  <text x="312" y="350" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Attendu : a des lignes</text>
+  <line x1="320" y1="354" x2="320" y2="366" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="368" width="640" height="34" rx="7" fill="#111827" stroke="#4a9eff" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="383" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Session AIS : déconnexion</text>
+  <text x="312" y="396" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">ais_session_end</text>
+  <rect x="789.04" y="376" width="138" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="858.04" y="387.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">terminé, refusé ou en échec</text>
+  <rect x="20" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Réglages de session</text>
+  <text x="30" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sur le connecteur AIS</text>
+  <line x1="200" y1="107.0" x2="250" y2="105" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">How the form is reached</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ouvert en premier / déjà affiché</text>
+  <line x1="200" y1="217.0" x2="300" y2="216.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">stack_press</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">OK de nouveau après un avertissement</text>
+  <line x1="1000" y1="217.0" x2="940" y2="230.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+  <rect x="1000" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Toujours fermée</text>
+  <text x="1010" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">aucune session laissée ouverte</text>
+  <line x1="1000" y1="377.0" x2="940" y2="385.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+</svg>
+
+Une saisie qu'un utilisateur fait sur plusieurs formulaires — une liste, son **Add**, le formulaire de saisie, sa ventilation comptable — peut aussi être un [service](../../framework/build/services.md) construit dans **Liberty Next → Logique → Services**, à raison d'une étape par formulaire. Le connecteur AIS garde **une seule session AIS pour toute l'exécution du service** : ses étapes de formulaire la partagent, la position dans la pile de formulaires est reprise de chaque réponse, et la session se ferme à la fin du service — terminé, refusé ou en échec. Le connecteur est livré avec ce réglage (*Authentification → Session*) : session ouverte par **AIS session: sign in**, fermée par **AIS session: sign out**, avec `stackId`, `stateId` et `rid` gardés d'une réponse à l'autre — voir [Une session sur le serveur](../../framework/connectors.md#api-session).
+
+1. **Un point d'accès par formulaire**, avec [Créer à partir de… → A JDE form](./create-from.md#form-step) : **How the form is reached** réglé sur *First form of a service* pour le premier formulaire, sur *A form an earlier step of the service brought on top* pour les suivants.
+2. **Une étape par point d'accès** dans le service, dans l'ordre où un utilisateur parcourt les formulaires.
+3. **Sur chaque étape qui valide par OK** : **Rappelé quand** *form on top contient* le même formulaire → **Press a button of the form on top (a step)** (`stack_press`, avec le formulaire, `W03B11A`, et le bouton, `4` pour OK sur la plupart des formulaires) — OK de nouveau quand un avertissement a retenu le formulaire ; **Attendu** *form on top contient* le formulaire suivant, sinon arrêt avec les avertissements du formulaire (`{this.warnings}`).
+4. **Enfin**, l'enregistrement relu — une lecture de table avec un **Attendu** *a des lignes* — et son numéro renvoyé.
+
+Lancé depuis le bouton d'un écran, un tel service est confié au serveur d'un seul tenant ; chaque étape reste contrôlée selon les permissions de l'utilisateur (voir [Où un service s'exécute](../../framework/build/services.md#where)).
+
+:::info[Un exemple livré]
+Le service `jde_invoice_entry` (Logique → Services) saisit ainsi une facture client : Customer Ledger Inquiry → **Add**, la facture avec ses échéances (P03B11, W03B11A), sa ventilation comptable (W03B11C), puis la facture relue dans F03B11 par sa référence. Il sert aux [intégrations ERP](../../../nomaubl/liberty/erp-integrations.md) de NomaUBL et se consulte dans le concepteur de services.
+:::
+
 ---
 
 ## Où un service s'utilise \{#use\}
@@ -185,6 +270,7 @@ Chaque service a sa permission, `api:ais_connection:<service>`, accordée dans l
 - Accorder les services de lecture aux équipes qui construisent les écrans et les tests.
 - Accorder avec parcimonie les cinq services qui modifient JD Edwards — ou, mieux, accorder les points d'accès dédiés créés avec **Créer à partir de…**.
 - Le connecteur contient aussi un service générique, **AIS service (generic, used by nomajde.ais)**, réservé au code de Nomajde : il atteint tous les services AIS et n'est donc accordé à aucun rôle.
+- **AIS session: sign in** et **AIS session: sign out** ouvrent et ferment la session de l'exécution d'un service : le connecteur les appelle lui-même, ils ne sont donc accordés à aucun rôle non plus. Un service de formulaires lancé depuis le bouton d'un écran contrôle chacune de ses étapes — les points d'accès `stack_…`, **Press a button of the form on top (a step)** — selon les permissions de l'utilisateur ; appelé comme point d'accès, c'est la permission du point d'accès qui couvre ses étapes.
 
 Pour l'assistant IA, un service qui modifie JD Edwards demande en plus que l'utilisateur soit autorisé à modifier des données par l'assistant, et n'est jamais appelé sans carte validée.
 

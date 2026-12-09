@@ -1,7 +1,7 @@
 ---
 title: Colonnes
 description: "Les colonnes d'un écran Liberty Next, dans le Concepteur d'écran (Grille → Colonnes) — définir une fois le libellé, le format, l'élément du dictionnaire, la nature du champ, la valeur par défaut et le filtrage de chaque colonne ; une liste lue dans une table créée d'un seul geste ; plusieurs codes, étiquettes et couleurs ; ce qui se place au-dessus de la liste — la période, les choix en haut, les groupes comptés, une liste à côté des lignes ; la grille et la fiche les utilisent toutes deux."
-keywords: [Liberty Framework, colonnes, élément du dictionnaire, nature du champ, format, lookup, liste depuis une table, filtre, opérateurs de filtre, période en haut, choix en haut, groupes comptés, plusieurs codes, aide, masqué, clé, valeur par défaut]
+keywords: [Liberty Framework, colonnes, élément du dictionnaire, nature du champ, format, lookup, liste depuis une table, filtre, opérateurs de filtre, période en haut, choix en haut, groupes comptés, plusieurs codes, aide, masqué, clé, valeur par défaut, dans la fiche seulement, paramètres d'un appel, Insérer une valeur]
 ---
 
 # Colonnes
@@ -181,7 +181,7 @@ La liste affiche une ligne par colonne avec ses repères — clé, filtre, natur
 | Onglet | Contenu |
 |---|---|
 | **General** | **Colonne**, **Élément du dictionnaire**, **Clé**, **Donnée sensible**, **Table liée** (la table liée un à un dans laquelle la colonne s'écrit). |
-| **Display** | **Libellé**, **Masquée**, **Format**, **Alignement**, **Largeur**, **Retour à la ligne**, **Paramètres du service dans**, **Sur un téléphone**, **Largeur dans le formulaire**, **Lien qui exécute**. |
+| **Display** | **Libellé**, **Masquée**, **Dans la fiche seulement**, **Format**, **Alignement**, **Largeur**, **Retour à la ligne**, **Paramètres du service dans**, **Sur un téléphone**, **Largeur dans le formulaire**, **Lien qui exécute**. |
 | **Filter** | **Filtre**, **Période affichée au départ**, **Restreint par**, **Affichée seulement si**. |
 | **Rules** | **Type de champ**, le champ propre à cette nature, **Autre type si** — et, pour une liste lue dans une table, **Code seul**, **Valeurs passées à la liste**, **Remplit d’autres champs**. |
 | **Edit** | **Obligatoire**, **Obligatoire seulement si**, **Lecture seule**, **Lecture seule si**, **Lecture seule à l’ajout**, **Lecture seule à la modification**, **Cadrer à l’enregistrement**, **Cadrer comme l’élément de**. |
@@ -210,12 +210,13 @@ Le dictionnaire est le vocabulaire partagé de Liberty — une entrée définit 
 | Champ | Notes |
 |---|---|
 | **Libellé** | Le titre de l'en-tête de grille et le libellé du champ dans la fiche. À défaut, le libellé du dictionnaire, puis le nom de la colonne. |
-| **Masquée** | La colonne est masquée à l'ouverture. L'opérateur peut l'afficher depuis le menu *Colonnes* de la grille. |
+| **Masquée** | La colonne est masquée à l'ouverture, dans la grille comme dans la fiche. L'opérateur peut l'afficher depuis le menu *Colonnes* de la grille. |
+| **Dans la fiche seulement** | La colonne est absente de la grille à l'ouverture, mais affichée et modifiable dans son onglet de la fiche — pour un détail qui encombrerait la liste (une ligne d'adresse, les paramètres d'un appel). Le menu *Colonnes* de la grille la propose toujours. |
 | **Retour à la ligne** | Un texte long passe à la ligne dans la grille au lieu d'être tronqué. |
-| **Largeur** | Largeur fixe de la colonne en pixels. Vide : ajustée au contenu. |
+| **Largeur** | Largeur fixe de la colonne en pixels. Vide : ajustée au contenu. L'utilisateur peut toujours la redimensionner à la main — voir [Largeur des colonnes](../../saved-views.md#widths). |
 | **Alignement** | À gauche, à droite ou centré. Vide : selon le type de valeur (nombres à droite, texte à gauche). |
 | **Format** | La façon d'afficher la valeur — date, nombre, oui / non, devise… Remplace le format du dictionnaire. Vaut pour la cellule de grille comme pour le champ de la fiche. |
-| **Long Text**, **Name = value list** | Deux formats à connaître. *Long Text* se saisit dans une zone multiligne, dans la fiche comme dans le mode édition de la grille, et conserve ses retours à la ligne. *Name = value list* présente un texte de lignes `nom = valeur` sous forme de champs dans la fiche (ajout, retrait, **En texte** / **En champs**) ; avec **Paramètres du service dans** — la colonne de l'écran qui désigne un point d'accès —, il devient le formulaire de ce point d'accès, un champ libellé par paramètre. |
+| **Long Text**, **Name = value list** | Deux formats à connaître. *Long Text* se saisit dans une zone multiligne, dans la fiche comme dans le mode édition de la grille, et conserve ses retours à la ligne. *Name = value list* présente un texte de lignes `nom = valeur` sous forme de champs dans la fiche (ajout, retrait, **En texte** / **En champs**) ; avec **Paramètres du service dans**, il devient le formulaire de l'appel désigné par une autre colonne — voir [Les paramètres d'un appel](#params-of). |
 | **XML text**, **Code or log text** | Les formats `xml` et `code`, pour un texte long qui se lit comme du code — un document UBL, un journal. La fiche l'affiche dans l'éditeur de code, avec les numéros de ligne et, pour le XML, sa coloration ; en lecture seule, un XML est mis en forme à raison d'un élément par ligne. **Copier** et **Télécharger** se trouvent au-dessus — le fichier porte la clé de l'enregistrement et le nom de la colonne (`8001_RM_00001_ubl.xml`) ; c'est le texte stocké, et non sa mise en forme, qui est copié, téléchargé et enregistré. Le champ reste modifiable quand l'écran l'enregistre. |
 | **Aide** | Une ligne courte affichée sous le champ dans la fiche : ce qu'il faut saisir, ce que la valeur change. Elle tient sur une ligne, tronquée : le texte entier apparaît au survol et se déplie d'un clic. Vide : l'aide de l'élément du dictionnaire. le bloc **Dans les autres langues**, sous les champs de l'onglet, la donne dans les autres langues. |
 | **Affiché dessous** | Une autre colonne de la ligne, affichée sous la valeur dans la grille, en plus petit et en gris — un libellé et son aide, un nom et son code. |
@@ -284,9 +285,77 @@ Une colonne de liste peut contenir plusieurs codes dans une même valeur (`error
 
 **Séparateur** et **En cartes à cocher** apparaissent une fois **Plusieurs codes** coché ; **Cartes groupées par** et **Aide de la carte** une fois **En cartes à cocher** coché.
 
+### Les paramètres d'un appel \{#params-of\}
+
+Une colonne au format *Name = value list* peut contenir les valeurs d'un appel désigné par une autre colonne de l'enregistrement. **Paramètres du service dans** (onglet Display) indique cette autre colonne ; sa valeur détermine les champs présentés par la fiche :
+
+<svg viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="pof-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="pof-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="pof-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="pof-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="280" rx="14" fill="url(#pof-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="44" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Intégration</text>
+  <line x1="220" y1="56" x2="980" y2="56" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="78" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SERVICE</text>
+  <rect x="240" y="86" width="260" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="101.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">invoice_entry  ▾</text>
+  <text x="520" y="78" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">VALEURS ENVOYÉES</text>
+  <rect x="520" y="86" width="440" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="530" y="101.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Insérer une valeur dans « Client »…  ▾</text>
+  <rect x="510" y="114" width="450" height="150" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="520" y="134" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Client ∗</text>
+  <rect x="520" y="140" width="200" height="24" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="620.0" y="155.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">&#123;customer&#125;</text>
+  <text x="740" y="134" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Société ∗</text>
+  <rect x="740" y="140" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="155.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">&#123;company&#125;</text>
+  <text x="520" y="196" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Remarque</text>
+  <rect x="520" y="202" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="530" y="217.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">Facture &#123;number&#125;</text>
+  <text x="740" y="196" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Lignes · AG</text>
+  <rect x="740" y="202" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="217.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">&#123;line_amount&#125;</text>
+  <text x="520" y="256" fill="#94a3b8" fontSize="8.6" fontFamily="system-ui, sans-serif">Rôle de l'entrée sous chaque champ · En texte</text>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Paramètres du service dans</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la colonne qui nomme l'appel</text>
+  <line x1="200" y1="99.0" x2="240" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un champ par entrée</text>
+  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">obligatoires marquées</text>
+  <line x1="200" y1="187.0" x2="520" y2="140" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+  <rect x="1000" y="120" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="135" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Insérer une valeur</text>
+  <text x="1010" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans le dernier champ saisi</text>
+  <line x1="1000" y1="137.0" x2="960" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une entrée liste</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un champ par champ de ligne</text>
+  <line x1="1000" y1="217.0" x2="920" y2="196" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pof-arrow)"/>
+</svg>
+
+| L'autre colonne contient | La fiche présente |
+|---|---|
+| Un point d'accès du connecteur de l'écran (`invoice_entry`) | Un champ libellé par paramètre de ce point d'accès, avec son aide et une liste pour ses choix. |
+| Un point d'accès d'un autre connecteur API, écrit `connecteur.point_d_acces` (`ais_connection.jde_invoice_entry`) | La même chose pour le point d'accès de cet autre connecteur : l'enregistrement d'une application désigne alors l'appel effectué par un autre connecteur. |
+| Un [service](../services.md) (son identifiant) | Un champ par entrée du service, son rôle indiqué dessous, les entrées obligatoires marquées `*`. Une entrée liste donne un champ par champ de ses lignes, écrit `NOM.CHAMP`. |
+
+Tant que l'autre colonne est vide, le champ affiche *Choisissez d'abord le point d'accès : ses paramètres s'affichent ici.* ; un nom qui ne correspond ni à un point d'accès ni à un service donne des lignes `nom = valeur` libres. **En texte** affiche les lignes elles-mêmes.
+
 ### Des noms à insérer dans un texte \{#insert-names\}
 
-**Noms à insérer** (onglet Rules) sert à un texte rédigé maintenant et complété plus tard — un message qui contient `{doc}` et `{status}`. Le réglage désigne une liste du dictionnaire : un sélecteur *Insérer un nom…* s'affiche sous le champ, et le nom choisi est inséré entre accolades à la position du curseur.
+**Noms à insérer** (onglet Rules) sert à un texte rédigé maintenant et complété plus tard — un message qui contient `{doc}` et `{status}`. Le réglage désigne une liste du dictionnaire :
+
+- **une énumération** — ses valeurs proposées en clair, dans la langue de l'utilisateur, le nom à côté de chacune ;
+- **un lookup** (une liste lue dans une table) — les lignes de sa requête.
+
+Un sélecteur *Insérer un nom…* s'affiche sous le champ, et le nom choisi est inséré entre accolades à la position du curseur.
+
+Sur une colonne *Name = value list* qui présente les paramètres d'un appel, un seul sélecteur sert tous les champs : *Cliquez un champ, puis insérez une valeur…*, puis *Insérer une valeur dans « Client »…* dès qu'un champ a été saisi — le nom choisi est inséré entre accolades à la position du curseur de ce champ. Une application renseigne ainsi ces champs avec les valeurs de ses propres enregistrements, chacune désignée en clair plutôt que par une variable à retenir.
 
 ### Saisie
 
@@ -608,6 +677,7 @@ Pour réorganiser :
 |---|---|
 | Monter / descendre une colonne. | Glisser sa ligne dans la liste (la poignée de glissement est sur le bord gauche de la ligne). |
 | Masquer une colonne entièrement. | Cocher **Masquée**. L'opérateur peut quand même la rendre visible depuis le menu *Colonnes* de la grille. |
+| Garder une colonne hors de la grille, modifiable dans la fiche. | Cocher **Dans la fiche seulement**. |
 | Retirer une colonne de la grille et du dialogue. | La retirer de la liste (✕) ET s'assurer qu'elle n'est sur les champs d'aucun onglet du dialogue. (Ou modifier la requête de lecture pour ne pas la retourner.) |
 
 ---

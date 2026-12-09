@@ -1,7 +1,7 @@
 ---
 title: Diagnostic, rapports et références dans Liberty
-description: "Le diagnostic de NomaUBL dans Liberty (règles en échec, événements d'intégration par événement ou par facture avec le détail de l'erreur, échecs, journal de traitement par exécution ou à plat, menu de chaque ligne pour suivre l'erreur et interroger l'assistant, pagination de NomaUBL, journal du serveur), les rapports (contrôles d'intégrité, audit, implémentation, technique), les écrans de documentation, l'e-reporting, la déclaration de TVA et l'e-annuaire — ce qui diffère des pages de NomaUBL."
-keywords: [NomaUBL, Liberty, diagnostic, événements d'intégration, règles en échec, échecs, journal de traitement, journal du serveur, contrôles d'intégrité, rapport d'audit, e-reporting, déclaration de TVA, CA3, Excel du comptable, e-annuaire, annuaire PPF, assistant, référence des statuts, JD Edwards, SAP, NetSuite, ERP spécifique]
+description: "Le diagnostic de NomaUBL dans Liberty (règles en échec, événements d'intégration par événement ou par facture avec le détail de l'erreur, échecs, journal de traitement par exécution ou à plat, menu de chaque ligne pour suivre l'erreur et interroger l'assistant, pagination de NomaUBL, journal des envois vers l'ERP, journal du serveur), les rapports (contrôles d'intégrité, audit, implémentation, technique), les écrans de documentation, l'e-reporting, la déclaration de TVA et l'e-annuaire — ce qui diffère des pages de NomaUBL."
+keywords: [NomaUBL, Liberty, diagnostic, événements d'intégration, journal des intégrations, ERP, règles en échec, échecs, journal de traitement, journal du serveur, contrôles d'intégrité, rapport d'audit, e-reporting, déclaration de TVA, CA3, Excel du comptable, e-annuaire, annuaire PPF, assistant, référence des statuts, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # Diagnostic, rapports et références dans Liberty
@@ -128,7 +128,7 @@ Cette page rassemble les fonctions de NomaUBL que Liberty présente sous forme d
 
 ## Diagnostic \{#diagnostics\}
 
-**IT → Diagnostic** regroupe quatre écrans qui suivent une erreur comme le fait NomaUBL. Chacun s'ouvre sur sa propre période (les 30 derniers jours, les 7 derniers pour le journal de traitement) et dispose des outils de la grille — recherche, filtres, regroupement, colonnes, export. Documentation NomaUBL : [Diagnostic](../application/diagnostics/overview.md).
+**IT → Diagnostic** regroupe quatre écrans qui suivent une erreur comme le fait NomaUBL, ainsi que le **Journal des intégrations** des factures envoyées à l'ERP. Chacun s'ouvre sur sa propre période (les 30 derniers jours, les 7 derniers pour le journal de traitement) et dispose des outils de la grille — recherche, filtres, regroupement, colonnes, export. Documentation NomaUBL : [Diagnostic](../application/diagnostics/overview.md).
 
 | Écran | Dans Liberty |
 |---|---|
@@ -136,6 +136,7 @@ Cette page rassemble les fonctions de NomaUBL que Liberty présente sous forme d
 | **Événements d'intégration** | Les constats de validation et d'intégration, les plus récents d'abord ; *Non rapprochés seulement* ne garde que les événements sans facture. Deux vues : **Événements**, une ligne par événement, et **Par facture** — la vue détaillée de NomaUBL : tous les événements des factures que la période retrouve, rassemblés sous leur facture. Un clic ouvre la [fenêtre de facture](./invoices.md#invoice) de l'événement, ou son **Détail de l'erreur** quand il n'en désigne aucune. |
 | **Échecs** | Tous les échecs dans une seule liste, quelle que soit leur origine — *Validation*, *Rejet*, *Échec*, *Traitement*, *Tâche* —, présentés en liste de lecture regroupée par jour ; *Non résolus seulement* écarte ceux qui sont résolus. Un clic ouvre son **Détail de l'erreur**. Voir [Échecs](../application/diagnostics/failures.md). |
 | **Journal de traitement** | Deux vues : **Étapes** — chaque exécution avec son fichier, son mode, son modèle, son flux, sa durée, son statut et son nombre d'étapes — et **À plat**, chaque événement sur sa ligne avec son étape. *Exécutions* affiche les *Traitements*, les *Tâches planifiées* ou *Toutes*. Voir [Journal de traitement](../application/diagnostics/processing-log.md). |
+| **Journal des intégrations** | Propre à Liberty : chaque facture envoyée à un ERP et sa réponse — *Intégrée*, *Refusée* avec le motif, *Test (non envoyée)*, *Numéro pris* —, les refus d'abord, le dernier envoi de chaque facture sauf si **Tous les envois** vaut *Y* ; **Renvoyer** sur un envoi refusé. Voir [Journal des intégrations](./erp-integrations.md#log). |
 
 Sur *Règles en échec* et *Événements d'intégration*, la catégorie de NomaUBL figure en haut : **Tous**, **UBL** (les règles de validation) ou **Intégration** (les erreurs de traitement).
 
@@ -226,7 +227,7 @@ Le PDF CA3 envoyé par NomaUBL est accepté jusqu'à la *Réponse la plus grosse
 
 ## Accès
 
-Les rôles lecteur, opérateur et administrateur voient le diagnostic, le rapport d'audit, l'e-reporting, la déclaration de TVA, l'e-annuaire, les notes de version et la documentation de la facturation électronique. La génération, le renvoi et la régénération d'un e-reporting, les contrôles d'intégrité, les autres rapports, le journal du serveur, les mises à jour et la documentation développeur sont réservés à l'administrateur. Le rôle développeur voit le diagnostic et la documentation — voir [Rôles](./setup.md#roles). *Demander à l'assistant* est proposé aux utilisateurs dont le rôle autorise la conversation.
+Les rôles lecteur, opérateur et administrateur voient le diagnostic, le rapport d'audit, l'e-reporting, la déclaration de TVA, l'e-annuaire, les notes de version et la documentation de la facturation électronique. La génération, le renvoi et la régénération d'un e-reporting, les contrôles d'intégrité, les autres rapports, le journal du serveur, les mises à jour et la documentation développeur sont réservés à l'administrateur. Le rôle développeur voit le diagnostic et la documentation — voir [Rôles](./setup.md#roles). *Renvoyer*, dans le journal des intégrations, est réservé à l'opérateur et à l'administrateur. *Demander à l'assistant* est proposé aux utilisateurs dont le rôle autorise la conversation.
 
 ---
 

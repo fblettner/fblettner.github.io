@@ -322,6 +322,8 @@ The sections are NomaUBL's: the keys (document number, type and company — for 
 
 **Save the invoice** stores it through NomaUBL, which refuses an invoice the platform already processed. The editor is given to the operator and administrator roles.
 
+What Liberty adds to the editor — a new invoice started blank or from a template, lines started from the items, the customer or supplier from the address book, the *Integration* section, the ERP's tax codes and accounts on the lines, the sending to the ERP when saved, the ERP's number and supplier invoices entered by hand — is described in [Invoicing from Liberty](./invoicing.md).
+
 ---
 
 ## E-Documents \{#e-documents\}

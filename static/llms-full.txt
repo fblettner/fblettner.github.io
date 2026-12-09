@@ -3386,6 +3386,10 @@ Liberty Next is one server — a web application, its API and its job scheduler 
 
 The licensed applications (Nomasx-1, Nomajde) and the bundled Nomaflow jobs need PostgreSQL: choose the full layout or a Python install with your own PostgreSQL.
 
+### The users' browsers \{#browsers\}
+
+Liberty Next runs in the browser: nothing is installed on the users' computers. The PDF viewer — a PDF opened in the file viewer or on an application's page (an invoice, a document designer) — needs **Chrome or Edge 125** or later, or **Safari 18** or later; an older browser shows the PDF as unreadable. Keep the users' browsers up to date.
+
 ---
 
 ## Install in three commands \{#quickstart\}
@@ -3582,6 +3586,7 @@ For what the two layouts contain, see [Architecture](./architecture.md#layouts).
 | `git` and `curl` | To fetch `release/` and, if needed, a wheel by URL. |
 | Free ports | Full layout: `80` (and `443` for HTTPS). Light layout: `8000`. |
 | Disk | About 2 GB free for the images; `./liberty doctor` warns below 2 GB. |
+| Users' browsers | Chrome or Edge 125, Safari 18 or later — see [The users' browsers](./overview.md#browsers). |
 | Memory | The bundled PostgreSQL is tuned with `shared_buffers = 2GB`: give the full layout a host with several GB of memory. |
 
 Fetch the release folder:
@@ -3859,6 +3864,7 @@ For hosts where Docker is not an option, Liberty Next installs from PyPI as a Py
 | PostgreSQL 13 or later | Needed for the licensed apps and the Nomaflow jobs. A local server, a managed service or an existing server — with a role allowed to create roles and databases. Without licensed apps, SQLite is enough for a trial. |
 | The apps wheel *(licensed only)* | `liberty_apps-<version>-py3-none-any.whl`, same version as the framework. |
 | systemd *(recommended)* | To run the server unattended; `liberty-ops start / stop / logs` drive it. |
+| Users' browsers | Chrome or Edge 125, Safari 18 or later — see [The users' browsers](./overview.md#browsers). |
 
 The steps go in this order: the service user comes first, because the package is installed as that user; the server runs under systemd before the licensed apps are added, because their pools are set in the browser.
 
@@ -4767,6 +4773,13 @@ What the command does, in order:
 | 6. Report | The report is recorded and `status` is printed. |
 
 Downtime is the time the container takes to restart, usually well under a minute.
+
+**Jobs running during the stop.** When the server stops, no new scheduled run starts, and the jobs still running get
+30 seconds to finish (*Settings → App → nomaflow → At shutdown, wait for running jobs*, `[jobs] shutdown_wait`). The
+others are cancelled and recorded *Canceled — stopped: server shutdown*; run them again after the upgrade. Docker gives
+the container 45 seconds to stop (`stop_grace_period`, `LIBERTY_STOP_GRACE` in `release/.env`): if you raise the wait,
+raise that grace period too, above the wait. A Python install stops through systemd, whose default stop timeout
+(`TimeoutStopSec`, 90 s) is above the 30 s wait.
 
 ### Upgrading the licensed apps \{#apps\}
 
@@ -5811,7 +5824,7 @@ The editors open **over the map** and come back to it, reloaded, with the select
 | **Design** (or a double click on a screen) | The [Screen Designer](./build/screens/overview.md), full window, on that screen: its stages *What it is*, *Data*, *Grid*, *Record form*, *Actions*, *Output*; **Cancel** comes back to the map. |
 | **Edit the query** | The query editor (*Edit query*), on that query. |
 | **Edit the endpoint** | The [endpoint editor](./build/api-endpoints.md). |
-| **Design the flow** (or a double click on a service) | The [service designer](./build/services.md): the flow from **Start** to **Answer**, the service's label, description and inputs on the right. |
+| **Design the flow** (or a double click on a service) | The [service designer](./build/services.md): its steps drawn top to bottom from **Start** to **Answer**, each with its checks in words and unfolded on a click; the service's label, description, tags and inputs on the right. |
 | **Run** | Runs the service as it is saved, with the inputs typed, and shows its answer; its steps really run. |
 | **Edit the menu**, a dashboard | The menus editor, opened on the application shown, or the dashboards editor, in a window with **Close**. |
 
@@ -6173,7 +6186,7 @@ Under the lines: **Auto map**, **Add a column** and **Back to a plain copy**, wh
 | *Upper case*, *Lower case* | — | The text in upper or lower case. |
 | *A fixed value* | value | The same value on every row, whatever the source. |
 | *A value when empty* | value | The value read, or this one when it is empty or blank. |
-| *Columns joined* | columns, separated by commas; separator | The values of these source columns, each trimmed, joined by the separator: `ABALPH, ALCTY1` with ` - `. |
+| *Columns joined* | columns, separated by commas; separator; skip a blank part (yes) | The values of these source columns, each trimmed, joined by the separator: `ABALPH, ALCTY1` with ` - `. With `yes` in the third box, a blank value is left out with its separator — `GMMCU, GMOBJ, GMSUB` joined by `.` give `61100.5200` when the subsidiary is blank, not `61100.5200.`, as JD Edwards writes an account. |
 | *Part of the text* | from character (1…); length | The text from that character — `1` is the first —, over that length (empty: to the end). |
 | *Replace a text* | text replaced; replaced by | Every occurrence replaced. |
 | *Values mapped* | `C=customer; V=supplier`; otherwise | The value read, trimmed, looked up in the list; not found: the *otherwise* value, or the value as it is when *otherwise* is empty. |
@@ -6208,10 +6221,12 @@ Under the fields, a line gives the columns of the table — or says *This table 
 |---|---|
 | *Add to the table* | Adds the rows read to those already there. |
 | *Replace its rows* | Empties the table, then fills it. |
-| *Merge on keys* | Replaces the rows that have the same keys as a row read, and adds the others. |
+| *Merge on keys* | Rewrites the rows that have the same keys as a row read — the columns the interface writes are replaced, the others keep their values — and adds the others. |
 | *Drop and create anew* | Drops the table, creates it from the mapping — or from the types of the rows read —, then fills it. |
 
 An interface read in delta offers *Merge on keys* and *Add to the table* only.
+
+A merge writes only the columns of its mapping (or, for a plain copy, the columns the source and the target share). A value set by hand on a synced row — a customer's category next to the columns the source gives — stays through every run. A new row gets the table's own defaults for the columns the interface does not write.
 
 The writing is **one transaction**: every row is written, or none. *Drop and create anew* is the exception: the drop comes first, so a run that fails after it leaves the table empty — a yellow band says so in place of the creation box. It is meant for a table the interface owns: one of Liberty's own tables, or a table an application declares in its models — Nomasx-1, Nomajde —, is never dropped: the mode is refused, naming the owner, at **Save**, at **Preview** and at the run.
 
@@ -6223,11 +6238,19 @@ A merge brings in the rows read; what it does with the target's rows that the so
 |---|---|
 | *Keep them* (default) | A row purged at the source stays in the target as it was; the others are merged. For a source that purges its history while the target keeps it. |
 | *Delete them* | After the merge, the target's rows whose keys were not read are deleted — in the same transaction. |
-| *Flag them as deleted* | After the merge, the target's rows whose keys were not read get, in **The column flagged**, the moment they went (a date and time). A row that comes back is merged with that column emptied. |
+| *Flag them as deleted* | After the merge, the target's rows whose keys were not read get a mark in **The column flagged**. A row that comes back is merged with that column emptied. |
 
-**The column flagged** is `deleted_at` when left blank; it is added to the target table when the table lacks it and the interface may create it (the creation box ticked). The flow's target box says *deleted when gone* or *flagged when gone*.
+Deleting or flagging adds two fields, and flagging a third:
 
-The keys read are compared with **every row** of the target table: one target table per interface. Nothing is removed when the source gives no row. A delta does not read the rows that did not change: it checks the missing ones on its full runs only — the first, **Run full now**, a job step marked full. The outcome counts them: *12 rows deleted at the source removed.*, *3 rows no longer in the source flagged.*
+| Field | What it holds |
+|---|---|
+| **The column flagged** | The column that receives the mark — `deleted_at` when left blank. It is added to the target table when the table lacks it and the interface may create it (the creation box ticked). |
+| **What the flag holds** | *The moment they went (a date-time)* (default), or *The day, as a JD Edwards Julian date* — `126342` for 08/12/2026 —, for a table that follows JD Edwards' rules and has no date-time column. A column added by the interface takes the matching type: a date-time, or a number. |
+| **Only the rows where** | A condition on the target's columns naming the rows this interface brings in — `origin = 'jde'`. Blank: every row of the table. |
+
+The flow's target box says *deleted when gone* or *flagged when gone*.
+
+The keys read are compared with **every row** of the target table, unless **Only the rows where** narrows them: a table that also holds rows typed by hand, another source's or another environment's keeps them, whatever this interface reads. The condition is one condition on the target's columns, its values written in it: a `;`, a comment, a parameter (`:name`) or a statement (`SELECT`, `DELETE`…) is refused — a yellow band says so under the flow, and **Save** refuses it. Nothing is removed when the source gives no row. A delta does not read the rows that did not change: it checks the missing ones on its full runs only — the first, **Run full now**, a job step marked full. The outcome counts them: *12 rows deleted at the source removed.*, *3 rows no longer in the source flagged.*
 
 ### A table created by the interface \{#created\}
 
@@ -6265,6 +6288,7 @@ The page, its preview and its run are for superusers and developers (`liberty:de
 
 - Preview before the first run: the SQL sent and the rows transformed show a wrong join or a wrong rule before anything is written.
 - On JD Edwards, pick the schema as a `#SCHEMA.<KEY>#` token: the same interface then reads production or test, following its pool.
+- A table shared between an interface and hand-typed rows: tick *Merge on keys*, give the rows the interface brings in a mark of their own (an `origin` column filled by the rule *A fixed value*) and name them in **Only the rows where**.
 - Prefer *Merge on keys* for a table others also write to, *Replace its rows* for a copy the interface alone fills, and keep *Drop and create anew* for a work table whose columns change with the mapping.
 - For a large table read every night, use a delta on its change date (`UPMJ` + `UPMT` on JD Edwards) with a few minutes of overlap, and a weekly full run in the same job to catch the deletions.
 - Tick only the columns the target needs: the source reads less, and the mapping stays short.
@@ -6487,7 +6511,7 @@ Switch **Let PostgreSQL compile queries** on to leave the database's own setting
 
 #### SQL Server, Db2 and IBM i \{#pool-sql-server-db2\}
 
-A pool reaches these databases like any other: the screens, the queries, the jobs and the applications read it the same way. Their drivers do not ship with the base package:
+A pool reaches these databases like any other: the screens, the queries, the jobs and the applications read it the same way, and an application's tables, an interface's target and work tables and a table's [structure](./table-structure.md) are created and read there as on PostgreSQL. Their drivers do not ship with the base package:
 
 | Database type | Driver (URL) | Usual port | Database field | Driver to install |
 |---|---|---|---|---|
@@ -6664,7 +6688,7 @@ An API connector calls a web API. Its server — address, account, secrets, TLS 
 | Stage | Content |
 |---|---|
 | **Connection** | Section *App*: **Show in switcher**, **Home page**, **Home page per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases, then **Date format** and **Date format detected by** — see [Dates sent to the server](#api-dates). Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
-| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). |
+| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). Section *Session*: for a server that keeps something between calls — see [A session on the server](#api-session). |
 | **Environments** | One server per environment, for a connector used with several JDE environments — see [One server per environment](#api-environments). |
 | **Endpoints** | The named endpoints — see [API endpoints](./build/api-endpoints.md). |
 | **Webhooks** | Not available yet: external systems cannot push events into Liberty Next. |
@@ -6754,6 +6778,27 @@ On an endpoint, a variable is a date when **Date** is ticked among its fields (s
 When the server refuses a call and its error speaks of a date, the error says, in the user's language, how each date was sent — as given, or in which format, written or detected — and which setting of which connector decides it. The assistant reads the same text, and explains instead of trying again.
 
 A function for **Date format detected by** is a function of an application's plugin (`j_` name): it receives `connectors`, `connector` (the connector's name), `pool` (the environment) and `settings` when it declares them, and answers the pattern — `"MM/dd/yyyy"` or `{"date_format": "MM/dd/yyyy"}`. Anything else is not a format: the dates are then sent as given, and the editor and the server log say why.
+
+### A session on the server \{#api-session\}
+
+Some servers keep something between calls: JD Edwards' AIS keeps the form a button opened, and the next call acts on it. The calls then name a **session** of the server. The *Session* section of the **Authentication** card says how the connector starts and ends one:
+
+| Field | Meaning |
+|---|---|
+| **Started by** | The endpoint of this connector that signs in and answers a session — for AIS, the token request —, called with the connector's account (`{{username}}` / `{{password}}`). *No session*: the connector works without one. |
+| **Session in its answer** | Where that answer gives the session, a dot path (`userInfo.token`). Needed with **Started by**. |
+| **Kept from each answer** | One line per value, `name = where the answer gives it`: what the next call must send back, read by an endpoint as `{{session.name}}` — for AIS, `stackId`, `stateId` and `rid`, the place in the form stack, which every call moves on. Blank until an answer gives it. |
+| **Ended by** | The endpoint that ends it, its `{{session}}` filled — for AIS, the logout. None: the server ends the session at its own timeout. |
+
+An endpoint that writes `{{session}}` — or `{{session.<name>}}` — in its path, its body, its query parameters or its headers is **made in a session**: the connector fills them, never the caller.
+
+- **In a service**, one session per connector and server lasts the whole run and is ended when the run ends — finished, refused or failed, a cancellation included; a service it calls shares it. See [Where a service runs](./build/services.md#where).
+- **Called on its own** — from a screen, a test, the connector's **Test** tab —, such an endpoint gets a session for that call, opened before it and ended after it.
+- A session the server refuses to open fails the call that needed it, with the server's answer.
+
+Saving the connector checks the section: an endpoint that names `{{session}}` needs **Started by** and **Session in its answer**; **Started by** and **Ended by** name endpoints of this connector; the starting endpoint cannot itself name `{{session}}`. An endpoint served by a function or a service is never made in a session: it makes its own calls.
+
+Nomajde's AIS connector is delivered with its session set — see [An entry through several forms, one session](../nomajde/ais/services.md#service-session).
 
 ### One server per environment \{#api-environments\}
 
@@ -6936,7 +6981,7 @@ The answer is a banner, with the statements beneath it:
 - *2 statement(s) bring customers to what is declared.*
 - *customers: 2 statement(s) applied.*
 
-The statements are written in the dialect of the connector's database — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… On SQLite, which does not enforce a column's size, nothing is widened.
+The statements are written in the dialect of the connector's database — PostgreSQL, Oracle, SQL Server, Db2, MySQL, MariaDB… The structure is read, compared and applied the same way on each of them, Oracle in thick mode included. On SQLite, which does not enforce a column's size, nothing is widened.
 
 ### Several databases \{#database\}
 
@@ -8224,6 +8269,7 @@ Each **parameter** is a line — its name, its label, its default, *Required* �
 | **Allowed values** | A closed list: the field becomes a dropdown, another value is refused before anything is sent, and the letter case is corrected. |
 | **Required** | A call without it is refused before anything is sent. |
 | **Date** | The variable is a date: a value given as `2026-12-07` — Liberty's date fields, the assistant — is sent in the connector's date format. See [Dates sent to the server](../connectors.md#api-dates). |
+| **A list of rows** | The parameter receives rows — a service's list input, or their JSON — that the body repeats: see [A list of rows in the body](#rows). |
 | **List to pick in (a dictionary lookup)**, **Connector of the lookup**, **What narrows the list** | The parameter's value is picked in a lookup of the dictionary wherever the endpoint is filled — the call page an endpoint menu entry opens, a test step, a screen. Give the connector of the lookup: an API connector has no dictionary scope of its own. See [A parameter picked in a list](./queries/parameter-binding.md#param-lookup). |
 
 When the connector neither writes nor detects a date format, an endpoint with date variables says so above them: *The dates of … are sent as given (2026-12-07)… Set it under Connection → Date format.*
@@ -8243,7 +8289,21 @@ A body that is one placeholder whose value is a file — the bytes an applicatio
 | **Timeout (seconds)** | *the connector's* | How long this endpoint's call may take, in place of the connector's **Timeout (ms)** — for a server that answers only when its work is done, a processing run of several minutes. |
 | **Largest answer (MB)** | *no limit* | The largest answer this endpoint takes: a larger one fails the call, its size said, and its body is not kept — for an answer handed on whole, such as a file a page shows inside the reply. |
 
+An endpoint that writes `{{session}}` in its path, body, query parameters or headers is made in a session of its server, which the connector opens and ends — see [A session on the server](../connectors.md#api-session).
+
 Instead of an HTTP call, the endpoint can be **Served by a function** or **Served by a service** — see below.
+
+#### A list of rows in the body \{#rows\}
+
+A parameter ticked **A list of rows** carries several rows — the lines of an order, the rows of a form's grid. In the JSON body, a block `{{#LINES}} … {{/LINES}}` is written once per row: inside it, each field of the row is a placeholder (`{{ITEM}}`, `{{QTY}}`), the other parameters too; the copies are separated by commas, as the items of a JSON array.
+
+```json
+{"order": "{{ORDER}}", "lines": [ {{#LINES}}{"item": "{{ITEM}}", "qty": "{{QTY}}"}{{/LINES}} ]}
+```
+
+- A field a row does not give is blank, never the placeholder's text; no row writes nothing.
+- `{{#LINES:first}} … {{/LINES:first}}` is written for the first row only, `{{#LINES:rest}} … {{/LINES:rest}}` for the others — for a grid that opens with one row already there: the first row changes it, the others are added.
+- The value is a list of rows — a service's list input passed as it is (see [Inputs and questions](./services.md#inputs)) — or its JSON text; anything else is refused before the call.
 
 ### The answer \{#answer\}
 
@@ -8261,7 +8321,7 @@ Instead of an HTTP call, the endpoint can be **Served by a function** or **Serve
 | **Refusals that mean “no rows”** | For a server that refuses when there is nothing to list: part of its error text, or its HTTP status (`404`), separated by commas — `404, no active users`. A screen then shows an empty list instead of an error; any other refusal stays an error. |
 | **Error fields** | Where the server puts its errors when it answers 200 all the same: something there makes the call a failure, with that content as its error. |
 | **Message field** | Where the server says, in words, what it did: after a screen's save through this endpoint, the sentence is shown to the user with the warnings; above a screen's list, it is shown in a banner. |
-| **Warning fields** | Where the server puts its warnings: reported with the answer, the call stands. |
+| **Warning fields** | Where the server puts its warnings: reported with the answer, the call stands. A service step keeps them as `<step>.warnings`. |
 | **Response field**, **Response mappings** | The part of the answer returned, and logical names mapped to paths of the answer. |
 
 A path may end with a filter on the items of a list — `result.errors[errorLevel=1]` — for a server that puts its errors and its warnings in the same list.
@@ -8335,6 +8395,8 @@ One HTTP call cannot do everything: changing a record a server only offers throu
 ## Served by a service \{#service\}
 
 **Served by a service** names a [service](./services.md): its steps — queries, other endpoints, functions, conditions, loops — run on the server and answer as one endpoint. The endpoint's parameters are the service's inputs; what the service returns is the answer. It runs with the endpoint's permission: who may call the endpoint runs its steps. **Expose**, on the Services page, creates such an endpoint in one click.
+
+The service's **required** inputs are required parameters of the endpoint: a call without one of them is refused before any step runs, naming it. A service whose steps work in a [session of their server](../connectors.md#api-session) keeps one session per connector for the whole call.
 
 An API connector with an endpoint served by a function or a service is there to be called from outside — a client, the tests: **Deploy → Integrity** counts it as used even when nothing of the configuration names it. So does a connector a [test suite](./tests.md) calls. So does a connector whose **Serves the applications** ([What a key covers](./secure/license-key.md#connector-applications)) names an application that has a menu: that application reads it through its own functions — a page that reads a licence server, for example.
 
@@ -8845,7 +8907,7 @@ The designer opens on its first stage, **What it is**: identity, the connector o
 | **auto_load** | When on, the grid runs the read query as soon as the screen opens. When off, the user clicks *Run* to fetch. Turn off only for screens with required filter parameters or genuinely expensive queries. |
 | **editable** | When on, the grid supports inline cell editing — click a cell, type, press Enter; *Save* commits via `update_query`. When off, the user edits only through the dialog. |
 | **uploadable** | When on, an Excel / CSV *Import* button appears in the grid toolbar. Requires `key_columns` to know which rows are updates vs inserts. |
-| **audit_table** | Set to a table name (convention: `AUD_<TABLE>`) to mirror every successful write into it. Each row gets `AUD_ACTION` (INSERT/UPDATE/DELETE), `AUD_USER` (the caller's username), `AUD_DATE` (server timestamp). Blank = no audit. |
+| **audit_table** | Set to a table name (convention: `AUD_<TABLE>`) to mirror every successful write into it. Each row holds the row written — whole after an update, whole before a delete — with `AUD_ACTION` (INSERT/UPDATE/DELETE, what the screen did: its delete query reads DELETE even when it marks the row), `AUD_USER` (the caller's username), `AUD_DATE` (server timestamp). Blank = no audit. See [Audit trail](../../cookbook/audit-trail.md). |
 | **max_rows** | Cap on the read query's result. Blank uses the connector's / pool's default (typically 1000). |
 | **key_columns** | Columns that uniquely identify a row — drives the Excel-import update-vs-insert match and the dialog's edit-mode lock. Leave blank to derive from columns whose `key` flag is on (the recommended path — see [Columns](./columns.md)). |
 | **initial_group_by** | One or more column names — the grid groups by these on first open. The user can ungroup / regroup from the *Group* control. |
@@ -9085,7 +9147,7 @@ The list shows one line per column with its marks — key, filter, its kind of f
 | Tab | Holds |
 |---|---|
 | **General** | **Column**, **Dictionary item**, **Key**, **Sensitive data**, **Related table** (the related one-to-one table the column is written to). |
-| **Display** | **Label**, **Hidden**, **Format**, **Alignment**, **Width**, **Wrap long text**, **Parameters of the service in**, **On a phone**, **Width in the form**, **Link that runs**. |
+| **Display** | **Label**, **Hidden**, **In the form only**, **Format**, **Alignment**, **Width**, **Wrap long text**, **Parameters of the service in**, **On a phone**, **Width in the form**, **Link that runs**. |
 | **Filter** | **Filter**, **Period shown at first**, **Narrowed by**, **Shown only when**. |
 | **Rules** | **Kind of field**, the field that kind needs, **Another kind when** — and, for a list read from a table, **Code only**, **Values given to the list**, **Fills other fields**. |
 | **Edit** | **Required**, **Required only when**, **Read only**, **Read only when**, **Read only when adding**, **Read only when changing**, **Align when saving**, **Align as the item in**. |
@@ -9114,12 +9176,13 @@ The dictionary is Liberty's shared vocabulary — one entry defines a field's la
 | Field | Notes |
 |---|---|
 | **Label** | The title of the grid header and the label of the form field. Falls back to the dictionary's label, then to the column name. |
-| **Hidden** | The column is hidden at first. The operator can show it from the grid's *Columns* menu. |
+| **Hidden** | The column is hidden at first, in the grid and in the record form. The operator can show it from the grid's *Columns* menu. |
+| **In the form only** | The column stays out of the grid at first but is shown, and edited, in its tab of the record form — for a detail that would crowd the list (an address line, the parameters of a call). The grid's *Columns* menu still offers it. |
 | **Wrap long text** | Long text wraps over several lines in the grid instead of being cut. |
-| **Width** | Fixed column width in pixels. Blank fits the content. |
+| **Width** | Fixed column width in pixels. Blank fits the content. The user may still resize the column by hand — see [Column widths](../../saved-views.md#widths). |
 | **Alignment** | Left, right or centred. Blank follows the kind of value (numbers right, text left). |
 | **Format** | How to render the value — date, number, yes / no, currency… Overrides the dictionary format. Drives both the grid cell and the form field. |
-| **Long Text**, **Name = value list** | Two formats worth knowing. *Long Text* is typed in a multi-line box, in the record form and in the grid's edit mode, and keeps its line breaks. *Name = value list* shows a text of `name = value` lines as rows of fields in the record form (add, remove, **As text** / **As fields**); with **Parameters of the service in** — the column of the screen that names an endpoint — it becomes that endpoint's own form, one labelled field per parameter. |
+| **Long Text**, **Name = value list** | Two formats worth knowing. *Long Text* is typed in a multi-line box, in the record form and in the grid's edit mode, and keeps its line breaks. *Name = value list* shows a text of `name = value` lines as rows of fields in the record form (add, remove, **As text** / **As fields**); with **Parameters of the service in**, it becomes the form of the call another column names — see [The parameters of a call](#params-of). |
 | **XML text**, **Code or log text** | The formats `xml` and `code`, for a long text read as code — a UBL document, a log. The record form shows it in the code editor, with line numbers and, for XML, its colours; read only, an XML is laid out one element per line. **Copy** and **Download** sit above it — the file is named after the record's key and the column (`8001_RM_00001_ubl.xml`); what is copied, downloaded and saved is the stored text, not the laid-out one. The field stays editable when the screen saves it. |
 | **Help** | A short line said under the field in the record form — what to type, what it changes. It takes one line, cut short: the whole text shows on hover and unfolds on a click. Blank uses the dictionary item's help; the **In the other languages** block under the tab's fields gives the line in the other languages. |
 | **Said under it** | Another column of the row, said under the value in the grid in smaller, muted text — a label with its help under it, a name with its code. |
@@ -9188,9 +9251,28 @@ A list column may hold several codes in one value (`errorTech,terminal`) — the
 
 **Separator** and **As cards to tick** are offered once **Several codes** is ticked; **Cards grouped by** and **Card hint** once **As cards to tick** is.
 
+### The parameters of a call \{#params-of\}
+
+A column of format *Name = value list* may hold the values of a call that another column of the record names. **Parameters of the service in** (Display tab) names that other column; its value decides the fields the record form shows:
+
+| The other column holds | The record form shows |
+|---|---|
+| An endpoint of the screen's connector (`invoice_entry`) | One labelled field per parameter of that endpoint — its help, a list for its choices. |
+| An endpoint of another API connector, written `connector.endpoint` (`ais_connection.jde_invoice_entry`) | The same, for that connector's endpoint: an application's record naming the call another connector makes. |
+| A [Service](../services.md) (its identifier) | One field per input of the Service, its purpose under it, the required ones marked `*`. A list input gives one field per field of its rows, written `NAME.FIELD`. |
+
+While the other column is empty, the field says *Pick the endpoint first: its parameters are listed here.*; a name that is neither an endpoint nor a Service gives free `name = value` lines. **As text** shows the lines themselves.
+
 ### Names inserted in a text \{#insert-names\}
 
-**Names to insert** (Rules tab) suits a text written now and filled in later — a message with `{doc}` and `{status}` in it. It names a list of the dictionary: a chooser *Insert a name…* sits under the field, and the name picked is put in braces where the cursor is.
+**Names to insert** (Rules tab) suits a text written now and filled in later — a message with `{doc}` and `{status}` in it. It names a list of the dictionary:
+
+- **an enum** — its values offered in words, in the user's language, the name beside each one;
+- **a lookup** — the rows of its query.
+
+A chooser *Insert a name…* sits under the field, and the name picked is put in braces where the cursor is.
+
+On a *Name = value list* column showing the parameters of a call, one chooser serves every field: *Click a field, then insert a value…*, then *Insert a value into « Customer »…* once a field has been typed in — the name picked goes in braces at that field's cursor. An application fills such fields with the values of its own records, each said in words instead of a placeholder to remember.
 
 ### Edit
 
@@ -9368,6 +9450,7 @@ To reorder:
 |---|---|
 | Move a column up / down. | Drag its row in the list (the drag handle is the left edge of the row). |
 | Hide a column entirely. | Tick **Hidden**. The operator can still un-hide it from the grid's *Columns* menu. |
+| Keep a column out of the grid, edited in the form. | Tick **In the form only**. |
 | Drop a column from both grid and dialog. | Remove it from the list (✕) AND make sure it's not on any dialog tab's fields. (Or alter the read query to not return it.) |
 
 ---
@@ -10501,7 +10584,7 @@ Save a data grid's columns, sort, filters and grouping as a named view — your 
 
 Any data grid — a screen's table or an ad-hoc Table View — can remember how you set it up. A **view** captures the grid's full presentation and lets you switch back to it in one click:
 
-- which **columns** are visible, and their **order**;
+- which **columns** are visible, their **order** and the **widths** set by hand;
 - the **sort**;
 - the per-column **filters**;
 - the **grouping**;
@@ -10537,6 +10620,15 @@ A regular user reads shared views and manages their own; publishing a view for e
 | **Reset** | Reverts to the screen's default shared view, or to its base column layout if there is none. Handy when an older saved state conflicts with a column that is now conditionally hidden. *Reset* lives in the Columns menu. |
 
 The grid also remembers, **per device**, the last view you opened on each table — so you land back where you left off — while the views themselves live on the server.
+
+### Column widths \{#widths\}
+
+The columns fit their content at first. To widen or narrow one, drag the **right border** of its header: a dashed line shows where the border will land, and the width applies when the mouse is released (60 pixels at the narrowest).
+
+- The first resize keeps every other column at the width it had on screen: widening one column does not squeeze the others. When the columns are wider than the page, the grid scrolls sideways.
+- A click on the header still sorts and a drag of the header still moves the column; the border does neither.
+- A view saved after a resize keeps the widths, and opening it brings them back.
+- **Columns → Auto widths**, offered once a column has been resized, gives the columns back to their content. **Reset** brings back the screen's default view with its own widths, or the base layout fitted to the content.
 
 ### What a screen remembers \{#screen-choices\}
 
@@ -12139,28 +12231,28 @@ Translate folders too: their label is what the user sees first. The screens' tit
 
 | Name | Name | Name | Name |
 |---|---|---|---|
-| `activity` | `externallink` | `link` | `shieldalert` |
-| `alert` | `eye` | `lock` | `shieldcheck` |
-| `arrowdown` | `file` | `mail` | `sparkles` |
-| `arrowup` | `filebarchart` | `mailopen` | `table` |
-| `barchart` | `filetext` | `messagesquare` | `tag` |
-| `bell` | `filter` | `network` | `trash` |
-| `belloff` | `filterx` | `package` | `trendingup` |
-| `bellring` | `folder` | `palette` | `upload` |
-| `book` | `folderplus` | `pause` | `user` |
-| `briefcase` | `folderup` | `play` | `usercheck` |
-| `building` | `gitcompare` | `plus` | `users` |
-| `calendar` | `globe` | `receipt` | `wand` |
-| `check` | `grid` | `refreshcw` | `workflow` |
-| `clock` | `harddrive` | `rocket` | `wrench` |
-| `code` | `history` | `search` | `zap` |
-| `compass` | `key` | `send` |  |
-| `database` | `layers` | `settings` |  |
-| `download` | `layoutdashboard` | `shield` |  |
+| `activity` | `externallink` | `link` | `shield` |
+| `alert` | `eye` | `lock` | `shieldalert` |
+| `arrowdown` | `file` | `mail` | `shieldcheck` |
+| `arrowup` | `filebarchart` | `mailopen` | `sparkles` |
+| `barchart` | `filetext` | `messagesquare` | `table` |
+| `bell` | `filter` | `network` | `tag` |
+| `belloff` | `filterx` | `package` | `trash` |
+| `bellring` | `folder` | `palette` | `trendingup` |
+| `book` | `folderplus` | `pause` | `upload` |
+| `briefcase` | `folderup` | `percent` | `user` |
+| `building` | `gitcompare` | `play` | `usercheck` |
+| `calendar` | `globe` | `plus` | `users` |
+| `check` | `grid` | `receipt` | `wand` |
+| `clock` | `harddrive` | `refreshcw` | `workflow` |
+| `code` | `history` | `rocket` | `wrench` |
+| `compass` | `key` | `search` | `zap` |
+| `database` | `layers` | `send` |   |
+| `download` | `layoutdashboard` | `settings` |   |
 
 Any other name draws no icon, without error. The **Icon** field of the **General** tab is typed as text: type one of these names.
 
-Common choices: `shield` for security, `users` / `user` for people, `key` for roles, `database` / `table` for data, `barchart` / `trendingup` for reports, `settings` for administration, `folder` for plain folders.
+Common choices: `shield` for security, `users` / `user` for people, `key` for roles, `database` / `table` for data, `barchart` / `trendingup` for reports, `percent` for rates and taxes, `settings` for administration, `folder` for plain folders.
 
 ---
 
@@ -12290,9 +12382,9 @@ Column headers come from the dictionary: a column without its own label takes th
 ## Liberty Next — Services
 Source: https://docs.nomana-it.fr/liberty/framework/build/services/
 
-Logic → Services in Liberty Next: a service is a sequence of steps — queries, endpoint calls, plugin functions, conditions, loops — drawn as a flow and edited beside it; Run tries it with inputs and shows the answer and the steps that ran, Expose turns it into an API endpoint that a screen, a job, the assistant or an outside caller uses like any other.
+Logic → Services in Liberty Next: a service is a sequence of steps — queries, endpoint calls, plugin functions, conditions, loops, a stop with an error — drawn top to bottom and edited beside it; each call says what follows it (called again when, expect), inputs can be required or lists of rows, tags let an application run a service by its name; Run tries it, Expose turns it into an API endpoint, and a service whose endpoints work in a session runs on the server with one session per connector.
 
-A **service** composes several steps into one call: read a row, check it, call an endpoint, branch on the answer, write, answer. It is built by drawing — no code — and used two ways: a screen calls it from a button, or it is **exposed as an API endpoint** that a job, the assistant or an outside system calls like any other.
+A **service** composes several steps into one call: read a row, check it, call an endpoint, branch on the answer, write, answer. It is built by drawing — no code — and used three ways: a screen calls it from a button, it is **exposed as an API endpoint** that a job, the assistant or an outside system calls like any other, or an application runs it by its name — the ERP integrations of NomaUBL in Liberty run the services tagged `erp`.
 
 Access: **Liberty Next → Logic → Services**, for superusers and developers (`liberty:develop` — see [Developers](secure/developers.md)). A screen calls a service with `call_action`; see [Actions and lifecycle](./screens/actions-and-lifecycle.md) for the actions of a screen.
 
@@ -12316,11 +12408,12 @@ Each line gives the service's identifier, its label, its number of steps and inp
 
 The designer opens over the whole window, titled *Service ·* with the service's label, then its identifier in small, on the **Flow** view; **List** gives the same service as a form — label, description, inputs, then the steps one per line, with **Add action**. **Save** writes the service and reloads the configuration; **Cancel** with unsaved changes asks whether to save them, discard them or keep editing.
 
-The flow reads left to right: **Start**, which shows the inputs; one card per step; **Answer**, which shows what the service returns. A **condition** forks into its **True** and **False** lanes; a **loop** or a **group** frames its own steps. The layout follows the structure of the service: nothing is placed by hand. A long flow continues on the next row, and the zoom (− / % / +) is kept on the device.
+The flow reads **top to bottom**: **Start**, which shows the inputs; the service's own steps, numbered one under the other; **Answer**, which shows what the service returns. Each step is a card — its number, its label, its kind and what it calls (`Endpoint · erp.entry_ok`). Under the card, what the step checks is written in words, one line each: *Again: form on top contains ENTRY → called again press_ok*, *Expect: form on top contains TOTALS — else stop …*, or, for a condition, its test and the number of steps on each side. Nothing is unfolded at first. The layout follows the structure of the service: nothing is placed by hand, and the zoom (− / % / +) is kept on the device.
 
-- **A click on a card** edits that step in the side panel, under the path *service › step*: its **Type**, its target — **Connector** and **Query** for a query (the pencil opens the query), the endpoint, the function or the service otherwise —, its **Id** and **Label**, **Stop on error**, **Keep the result**, and its **Values passed** — see [Values passed](#values). The bin of the card deletes the step.
-- **The + on a link** opens the list of step kinds and adds the chosen one at that place.
-- **With nothing picked**, the panel edits *The service*: **Label**, **Description**, **Inputs** and **Questions asked first** — see [Inputs and questions](#inputs).
+- **A click on a card** edits that step in the side panel, under the path *service › step*: its **Type**, its target — **Connector** and **Query** for a query (the pencil opens the query), the endpoint, the function or the service otherwise —, its **Id** and **Label**, **Stop on error**, **Keep the result**, its **Values passed** — see [Values passed](#values) — and, for a query, an endpoint or a function, what follows its call — see [What follows a call](#after-call). The bin of the card deletes the step.
+- **Unfold**, at the right of a card, draws the step in full under it — see [A step unfolded](#unfolded); **Fold** brings back the lines in words. A condition, a loop or a group says how many steps it holds (*Unfold · 4 steps*).
+- **The + between two steps**, and on each link of an unfolded flow, opens the list of step kinds — **Query**, **Endpoint**, **Function**, **Service**, **Condition**, **For each**, **Message**, **Notification**, **Answer**, **Stop with an error** — and adds the chosen one at that place.
+- **With nothing picked** — a click on **Start** —, the panel edits *The service*: **Label**, **Description**, **Tags**, **Inputs** and **Questions asked first** — see [Inputs and questions](#inputs) and [Tags](#tags).
 
 | Step | Does |
 |---|---|
@@ -12332,6 +12425,38 @@ The flow reads left to right: **Start**, which shows the inputs; one card per st
 | **For each** | Repeats its steps for each row. |
 | **Message**, **Notification** | Tells the user, or sends a notification rule — see [below](#notification). |
 | **Answer** | Says what the service returns. |
+| **Stop with an error** | The run stops there and fails, with the step's message as its error — `{INPUT.x}` and `{<step>.first_row.<col>}` filled: `The form did not go on: {list.first_row.FORM}`. Placed after a condition, it is the check that refuses; an endpoint served by the service answers it as its refusal. It stops the run whatever **Stop on error** says. |
+
+### A step unfolded \{#unfolded\}
+
+An endpoint step unfolded is drawn as **what follows its call**, left to right: the **Call**; then the *called again* test, with its **Yes** lane — the call again — and its **No** lane; then the *expect* test, with the next step on **Yes** and the **Stop** on **No**. A check not set yet is a button instead — **+ Called again when…**, **+ Expect…** — that adds it.
+
+Clicking a box opens a small panel beside it with just its fields: the **Field of the answer**, the test and the **Value** for a test; the **Endpoint called again** and its values for the call again; the words of the stop. **Remove this check** takes the check off; **Done** closes the panel.
+
+A **condition**, a **loop** or a **group** unfolds into its flow, left to right: a condition forks into its **True** and **False** lanes, each step a card with a **+** on every link. Its test is set in the same small panel, and so is the message of a **Stop with an error** inside it.
+
+A step that calls **another service** unfolds into that service's steps, read-only — *Service check_stock — read only* — with **Open this service**, which opens its own designer above this one.
+
+### What follows a call \{#after-call\}
+
+A server does not always do what was asked at the first call: a form can stop its OK on a warning and stay on screen until OK is pressed again, or go on to the next form. A step says, on itself, what follows its call — in the side panel or in the small panels of the unfolded step:
+
+| Section | Meaning |
+|---|---|
+| **Called again when** | A test made once after the call: when it holds, the step is called again — **Endpoint called again** (an endpoint of the same connector, with its values: `press_ok`, a button pressed with nothing typed) or, left blank, *This one, with its values*. The answer of the call again becomes the step's answer. Blank: never. |
+| **Expect** | What must hold after the call (and the call again). When it does not hold, the run stops and fails with **Else stop with** — `{this.warnings}` and `{INPUT.x}` filled; blank, the error says what did not hold. The run stops whatever **Stop on error** says. Blank: nothing is checked. |
+
+`this.` in their source is the step's own answer: `this.first_row.<COLUMN>`, `this.rows`, `this.warnings` (*What the server warned of*), and `this.mapped.<name>` for each name the endpoint gives its answer under **Response mappings** — offered by name in the list: *form on top*.
+
+| Step | Called again when | Expect |
+|---|---|---|
+| **Endpoint** | yes — this endpoint or another one of its connector | yes |
+| **Function** | yes — the same function with the same values | yes |
+| **Query** | — | yes (`this.rows`, `this.first_row.<COLUMN>`) |
+
+The tests are those of a condition: **is**, **is not**, **contains** (letter case ignored — `W03B11A` is found in `P03B11_W03B11A_ZJDE0001`), **is set**, **is not set**, **has rows**, **has no rows**, **is more than**, **is less than**. They run the same way in the browser and on the server.
+
+**Warnings.** An endpoint step keeps what the server warned of — the content of the endpoint's **Warning fields** — as `<step>.warnings`, the call standing. A condition, a later step or the words of a stop read it.
 
 ### Inputs and questions \{#inputs\}
 
@@ -12343,8 +12468,23 @@ The flow reads left to right: **Start**, which shows the inputs; one card per st
 | **Label** | The name shown where the service is called (*Company*). |
 | **Default value** | Used when the caller gives none: a value, or a built-in — the signed-in user, today… (`#LOGIN_USER#`, `#SYSDATE#`, `#NOW#`, `#CURRENT_TIME#`, `#LANGUAGE#`). |
 | **What it is for** | A sentence on the input (*The company whose period is closed*). |
+| **Fields of each row** | For a **list input**: the fields each of its rows has, separated by commas (`ITEM, QTY, PRICE`). Empty: one value. |
+| **Required — the service refuses to run without it** | A run that gives no value for it — and finds no default — is refused before any step, naming the input: *Enter an order: missing Order lines*. |
+
+**A list input** receives rows — the lines of an order, the pay items of an invoice. A step passes it to an endpoint as it is: an endpoint parameter of type **A list of rows** writes its body once per row (see [API endpoints](./api-endpoints.md#rows)). A record form that shows the inputs of a service as labelled fields shows a list input as one field per row field: `LINES.ITEM`, `LINES.QTY`…
+
+The required check applies wherever the server runs the service: **Run**, an endpoint the service serves, an application that runs it by its name, a screen's button that hands it to the server. An endpoint created by **Expose** declares the same inputs required.
 
 **Questions asked first** — **add** — are the fields the user fills in before the service runs, the same list of fields as the questions of a screen's button: a **Name** the steps read the answer by, a **Dictionary item** or a **Label**, a **Format**, **Required**, a **Default value**…
+
+### Tags and a run by name \{#tags\}
+
+**Tags** say what the service is for, as an application looks for it: lower-case words separated by commas. `erp` offers the service to the [ERP integrations](../../../nomaubl/liberty/erp-integrations.md) of NomaUBL in Liberty, which pick the service that enters an invoice and the one that gives its number among the services tagged `erp`.
+
+For application builders, an application's own code — a function of its plugin — finds and runs services without knowing them in advance:
+
+- `services_tagged(registry, tag)` (module `liberty.screens.actions`) lists the services of a tag, sorted by label, each with its inputs — label, purpose, default, required, fields of each row — for a dropdown or a form;
+- `run_service(registry, ref, inputs)` runs one by its identifier. The user's right to ask for the run is the gate, as for an endpoint the service serves: the steps are not checked one by one, the user's row-level data scope still applies; run by a job, the steps are unrestricted. A missing required input or an unknown service comes back as a failed result whose error says it.
 
 ### Values passed \{#values\}
 
@@ -12391,6 +12531,19 @@ The service's inputs become the endpoint's parameters — the dialog lists them,
 
 **The service runs with the endpoint's permission**: who may call the endpoint runs all its steps, which are not checked again one by one — a composed service is granted as a whole. The caller's row-level data scope still applies to every query. What the service returns is the answer; its messages come with it; a step that fails is the endpoint's error.
 
+The service's required inputs are required parameters of the endpoint: a call without them is refused before anything runs.
+
+---
+
+## Where a service runs \{#where\}
+
+| Called from | Runs |
+|---|---|
+| **Run**, an endpoint the service serves, the assistant, an application's code | On the server, as a whole. |
+| **A screen's button** | In the browser, step by step, each step checked against the user's own permissions — unless the service calls an endpoint that works in a **session** of its server (see below): the browser then hands the whole run to the server. Each step is still checked against the user's own permissions, and what the steps kept and returned goes on in the screen's chain, as if the browser had run them. |
+
+**One session per connector for the whole run.** Some servers keep something between calls — JD Edwards' AIS keeps the form a button opened, and the next call acts on it. Such a server's API connector says how a session starts and ends (see [A session on the server](../connectors.md#api-session)). A service keeps **one** session per connector and server for its whole run: every step that calls an endpoint of that connector works in it, a service it calls shares it, and it is ended when the run ends — finished, refused or failed. What the server hands back from call to call (the place of the form stack, for AIS) is kept by the session: the steps do not pass it from one to the next.
+
 ---
 
 ## Where a service is used \{#usage\}
@@ -12403,6 +12556,8 @@ The service's inputs become the endpoint's parameters — the dialog lists them,
 
 - Give each step a name that says what it holds (`customer`, `open_orders`): the next steps read it by that name.
 - Put the checks first and the writes last: a condition that stops early leaves nothing half done.
+- Give every call that can go wrong an **Expect** with words a user understands: the run then stops on the step that failed, saying why, instead of going on with a wrong answer.
+- Mark **Required** every input without which the service makes no sense: the refusal comes before the first call, naming the input.
 - Expose a service when the same sequence is needed by a screen **and** by a job or an outside system: one definition, one permission.
 - Cover an exposed service with a [test](./tests.md) case.
 
@@ -12410,7 +12565,7 @@ The service's inputs become the endpoint's parameters — the dialog lists them,
 
 ## Related
 
-- [Overview and Studio](../studio.md) · [API endpoints](./api-endpoints.md) · [Tests](./tests.md)
+- [Overview and Studio](../studio.md) · [API endpoints](./api-endpoints.md) · [Tests](./tests.md) · [A session on the server](../connectors.md#api-session)
 - [Actions and lifecycle](./screens/actions-and-lifecycle.md) — the actions of a screen.
 
 ---
@@ -12950,13 +13105,14 @@ The object the page receives is a contract: a field is added, never renamed or r
 | `PdfView`, `parseRegions` | A PDF drawn with the regions a server drew; with `ui.DocDesigner` and `ui.BlockTree`, a document designer — see the [Page kit](./page-kit.md#designer). | 19 |
 | `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Files sent to a function and a file it answers; with `ui.DropZone`, `ui.pickFiles` and `ui.FileViewer` — see [Files in and out of a function](#files). | 20 |
 
-#### Versions 21 to 23 \{#page-contract-latest\}
+#### Versions 21 to 24 \{#page-contract-latest\}
 
 | Field | Gives | Version |
 |---|---|---|
 | `rights(screen)` | The rights the signed-in user holds in the application, as one of its screens reads them — see [below](#page-rights). | 21 |
 | `Kpi` with `small` | A compact figure card, for a strip of them — see the [Page kit](./page-kit.md#figures). | 22 |
 | `askAssistant(question, { send })` | The assistant asked a question from the page — see [below](#page-assistant). | 23 |
+| `useOpen()` with `{ replace: true }` | A route opened in place of the page, its tab closed — see [below](#page-tab). | 24 |
 
 The shared components of `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) are added without a version of their own: a page checks that a recent one is there (`ui.TickCards`) before relying on it.
 
@@ -12989,6 +13145,7 @@ An installation may reword these texts, or add a language, in its own `locales` 
 | `usePeriod(own?, basis?)` | The page's period as the user left it, kept per user on the server — it follows the user to another browser. Without a pick of their own: the page's menu entry's **Opens on**, else the application's **Default period (dashboards)**, else `own`. Gives `{ ready, preset, range, basis, set, setBasis }`: wait for `ready` before reading the figures. |
 | `useDirtyGuard(dirty)` | The page holds unsaved changes: closing its tab, switching the language or the environment, or reloading the browser asks first, and the tab is marked. |
 | `useOpen()` with `{ inline: true }` | Opens an application's page **over** this one in the same tab, as a screen's in-place drill: the opener stays as it was left, the crumbs above lead back. Without `inline`, **Drill-downs open inside the current tab** in [App settings](../build/settings-app.md#display) decides. |
+| `useOpen()` with `{ replace: true }` | Opens the route **in place of** this page, as the **Back** button does: the page's tab is closed — for a page opened over another, that drill is closed — and the route opens. A form page saved shows what it made (the new record's page) instead of staying open in a tab of its own. |
 | `useBack()` | Closes a page opened over another one and shows that one again (after a delete); `null` on the tab's own page. |
 
 #### The assistant on a page \{#page-assistant\}
@@ -17280,6 +17437,7 @@ Read by `liberty-admin init-db` (run by the container at each start) to write th
 | Variable | Use |
 |---|---|
 | `LIBERTY_IMAGE_TAG` | `latest` or a version. Changed by `./liberty upgrade --tag`. |
+| `LIBERTY_STOP_GRACE` | How long `docker stop` gives the server before killing it (`45s`). Keep it above `[jobs] shutdown_wait` (30 s), the time the jobs still running get to finish. |
 | `COMPOSE_FILE` | The compose files in use — changed only by `./liberty ssl` and `./liberty apps`. |
 | `LIBERTY_PORT` | Port of the light layout (`8000`). |
 | `TRAEFIK_HTTP_PORT`, `TRAEFIK_HTTPS_PORT` | Ports of the full layout (`80`, `443`). |
@@ -18956,10 +19114,22 @@ In the screen's **What it is** stage, set **audit_table** to `AUD_CUSTOMERS`. Fr
 
 | Column | Content |
 |---|---|
-| The table's columns | The values sent with the write. |
-| `AUD_ACTION` | `INSERT`, `UPDATE` or `DELETE`. |
+| The table's columns | The row, as the write leaves it — see below. |
+| `AUD_ACTION` | `INSERT`, `UPDATE` or `DELETE`: what the screen did, whatever the SQL of its query. |
 | `AUD_USER` | The user's name. |
 | `AUD_DATE` | The server's date and time. |
+
+What the table's columns hold depends on the write:
+
+| Write | The row recorded |
+|---|---|
+| **Insert** | The values sent with the write. |
+| **Update** | The whole row as it is **after** the write: the columns the statement did not touch, and those it set by an expression (`UPDATED_AT = {{SYSTIMESTAMP}}`, `now()`), included. |
+| **Delete** | The whole row as it was before. |
+
+The screen's delete query is recorded as a deletion even when it only marks the row — a soft delete such as `UPDATE customers SET deleted_at = {{SYSTIMESTAMP}} WHERE ID = :ID_ORIGINAL` reads `DELETE`, with the row as it is after being marked.
+
+An update records only the values the statement wrote when the table has no primary key, when it changes a key column, or when it matches more than 500 rows.
 
 The table is created on the first write from the structure of the source table. Several screens can share one audit table.
 
@@ -18976,6 +19146,7 @@ The table is created on the first write from the structure of the source table. 
 | Need | How |
 |---|---|
 | **A version number** | `SET VERSION = VERSION + 1` in the update query. |
+| **Rows kept when deleted** | A delete query that marks the row (`SET deleted_at = …`) instead of removing it; the audit still records a `DELETE`. |
 | **History of a whole application** | One shared audit table for its screens (`AUD_SECURITY`). |
 | **Changes shipped from one environment to another** | Change tracking on the screen — see [Change packages](../../nomaflow/change-packages.md). |
 
@@ -32490,6 +32661,21 @@ One call of a form is enough to read it, or to fill it and press a button. It is
 
 The endpoints [Create from…](./create-from.md#guarantees) builds for a change or a delete through a form work the same way.
 
+### An entry through several forms, one session \{#service-session\}
+
+An entry a user makes through several forms — a list, its **Add**, the entry form, its G/L distribution — can also be a [service](../../framework/build/services.md) built in **Liberty Next → Logic → Services**, one step per form. The AIS connector keeps **one AIS session for the service's run**: its form steps share it, the place in the form stack is kept from each answer, and the session is ended when the service ends — finished, refused or failed. The connector is delivered with it set (*Authentication → Session*): opened by **AIS session: sign in**, ended by **AIS session: sign out**, keeping `stackId`, `stateId` and `rid` — see [A session on the server](../../framework/connectors.md#api-session).
+
+1. **One endpoint per form**, with [Create from… → A JDE form](./create-from.md#form-step): **How the form is reached** set to *First form of a service* for the first form, to *A form an earlier step of the service brought on top* for the next ones.
+2. **One step per endpoint** in the service, in the order a user goes through the forms.
+3. **On each step that presses OK**: **Called again when** *form on top contains* the same form → **Press a button of the form on top (a step)** (`stack_press`, with the form, `W03B11A`, and the button, `4` for OK on most forms) — OK pressed again when a warning held the form; **Expect** *form on top contains* the next form, else stop with the form's warnings (`{this.warnings}`).
+4. **Last**, the record read back — a table read with an **Expect** *has rows* — and its number answered.
+
+Run from a screen's button, such a service is handed to the server as a whole; each step is still checked against the user's own permissions (see [Where a service runs](../../framework/build/services.md#where)).
+
+:::info[A delivered example]
+The service `jde_invoice_entry` (Logic → Services) enters a customer invoice this way: Customer Ledger Inquiry → **Add**, the invoice with its pay items (P03B11, W03B11A), its G/L distribution (W03B11C), then the invoice read back in F03B11 by its reference. It is used by NomaUBL's [ERP integrations](../../../nomaubl/liberty/erp-integrations.md), and readable in the service designer.
+:::
+
 ---
 
 ## Where a service is used \{#use\}
@@ -32529,6 +32715,7 @@ Each service has its permission, `api:ais_connection:<service>`, granted in a ro
 - Grant the reading services to the teams that build screens and tests.
 - Grant the five services that change JD Edwards sparingly — or better, grant the specific endpoints made with **Create from…**.
 - The connector also holds a generic service, **AIS service (generic, used by nomajde.ais)**, kept for Nomajde's own code: it reaches every AIS service, so it is granted to no role.
+- **AIS session: sign in** and **AIS session: sign out** open and end the session of a service's run: the connector calls them itself, so they are granted to no role either. A service of forms run from a screen's button checks each of its steps — `stack_…` endpoints, **Press a button of the form on top (a step)** — against the user's own permissions; called as an endpoint, the endpoint's permission covers its steps.
 
 For the AI assistant, a service that changes JD Edwards also requires the user to be allowed to change data through the assistant, and is never called without an approved card.
 
@@ -32651,8 +32838,11 @@ The complete generator, for a form the easy way does not cover. AIS describes th
 |---|---|
 | **What to create** | *One endpoint (as set below)*, or *A screen on this form: its rows in a Liberty grid, and the endpoints it needs*. |
 | **A screen: the columns that identify a row (its key)** | Needed for the screen to save. None chosen = a screen that only reads. |
+| **How the form is reached** | *On its own: one call opens it, fills it, presses the button* (the default); *First form of a service: opened in the service's session*; *A form an earlier step of the service brought on top: acted on in the same session*. See [A form as a step of a service](#form-step). |
+| **A form of a service: the row of its grid changed or deleted** | Only for a form an earlier step brought on top: the row as the form shows it, `0` for the first. Nothing is looked for: the form is as that step left it. |
 | **Values passed by the calling form** | For a form opened from another one with greyed fields: the numbers of those values and a name for each — `1=Product_Code, 2=UDC_Type`. Without them such a form saves wrong data. |
 | **Fields and grid filters to fill** | Each one becomes a field. A grid filter left blank does not filter, and accepts `A*`, `>`… |
+| **Hidden fields to set** | A control AIS does not describe, which the form's own code fills for a user when a field is left — an event AIS does not run: its number and a name, `40=AN8` (P03B11: the customer's address number behind the **Customer** field). Read in the form's event rules, through the cross reference. Each one becomes a field, set after the visible ones. |
 | **What is done to a row of the grid** | *Add a row*, *Change the row the grid filters find*, *Delete the row the grid filters find*. |
 | **Find the row with a leading \*** | For codes stored right-justified, like a UDC code: `002` is found as `*002`. |
 | **A record is edited in** | *This form's grid*, or another form of the application — Work With Addresses lists, Address Book Revision edits. |
@@ -32671,6 +32861,16 @@ A change or a delete through a form is several actions in **one JD Edwards sessi
 - A field the screen does not send is **not typed** in the form; a field the user cleared is.
 - When the form refuses — a required field left blank, a value it does not accept — the save fails with the form's own message.
 - The forms and the session are always closed, an error included: no JD Edwards session and no record lock are left behind.
+
+### A form as a step of a service \{#form-step\}
+
+An entry that goes through several forms the way a user does — a list, its **Add**, the entry form, its G/L distribution — is built as **one endpoint per form**, each a step of one [service](../../framework/build/services.md). The AIS connector keeps one AIS session for the service's whole run, and the place in the form stack from call to call: see [An entry through several forms, one session](./services.md#service-session).
+
+- *First form of a service* builds an endpoint that opens the form in the service's session, with the values passed by the calling form when there are some.
+- *A form an earlier step of the service brought on top* builds an endpoint that acts on the form as that step left it: no **Find**, its grid row by number. **Values passed by the calling form** are refused here: they are given when a form is opened.
+- Each endpoint is named `stack_…` — `stack_P03B11_W03B11A_add_row_mnuOK` — and listed under its application. It answers the form then on top under the name **form on top**, which the service's checks read: *Expect: form on top contains W03B11C*. The errors of its own form fail the call; its warnings are reported and the call stands.
+
+A form opened on its own may lack what its calling form gives it: P03B11 opened directly leaves its distribution without an explanation. Following the forms a user goes through avoids it.
 
 ---
 
@@ -32703,6 +32903,7 @@ An endpoint remembers what it was created from. When the report, the table, the 
 - Start with **A JDE application**; go to **A JDE form** only for a header-detail form, a form opened with greyed values, or a specific button.
 - Try the read endpoint in the **Test** tab before creating the screen: an empty list there is an empty screen later.
 - For a UDC-like form, name the **values passed by the calling form**: typed in the fields instead, the form saves a blank code.
+- For an entry spread over several forms, build one step per form in a service rather than one endpoint that opens the entry form directly: JD Edwards then fills what each form passes to the next.
 - Give the endpoints that change JD Edwards to the roles that may do the same thing in JD Edwards — no more.
 - Add a [non-regression case](../tests.md) on each generated endpoint the business depends on.
 - The AI assistant knows the procedure: ask it to *create a Liberty screen on a JDE application*. It proposes the endpoints, the screen and its menu entry on one card.
@@ -42717,7 +42918,7 @@ The page reads and writes via the standard template endpoints; the dispatcher ex
 ## NomaUBL — Watched Folders
 Source: https://docs.nomana-it.fr/nomaubl/management/watched-folders/
 
-Watched folders pick up JD Edwards PDF / XML outputs from mounted directories, convert PDFs to XML in parallel, and run one batch per document — scheduled as a batch job on the Scheduled jobs page, on demand from the page, or from the command line.
+Watched folders pick up JD Edwards PDF / XML outputs from mounted directories, convert PDFs to XML in parallel, and run one batch per document. Scheduled as a batch job on the Scheduled jobs page, run on demand from the page (including a catch-up for one day or one file) or from the command line.
 
 The **Watched folders** page lets NomaUBL fetch source documents straight from directories — typically the network share where JD Edwards drops its report outputs — instead of waiting for files to be pushed into the input folder. Each run lists the configured folders, keeps the new files, **converts PDFs to XML in parallel** (XML and UBL files are copied as is) into the document's input folder, then runs **one batch per template** — the single-JVM batch for an XML or PDF template, the per-file loop for a UBL template.
 
@@ -42753,7 +42954,7 @@ Each watched folder is a **collapsible card**: its header shows the number, the 
 |---|---|
 | **Window** | **Since last scan** *(default)*: files newer than the last scan minus the overlap. **All files**: every matching file whatever its date, with no watermark — the check against already processed files alone prevents a second run. |
 | **Overlap (hours)** | *Since last scan* only — rescan window below the last scan (default `2`); a failed file is retried while it stays inside it. |
-| **Last scan** | *Since last scan* only — the watermark written by every run (UTC instant). Clear it or type a date (`yyyy-MM-dd`, `yyyy-MM-ddTHH:mm:ss` in server time, or an ISO instant) to rescan from that point; a first scan without one takes only the overlap. |
+| **Last scan** | *Since last scan* only — the watermark written by every run except a [catch-up run](#catch-up) (UTC instant). Clear it or type a date (`yyyy-MM-dd`, `yyyy-MM-ddTHH:mm:ss` in server time, or an ISO instant) to rescan from that point; a first scan without one takes only the overlap. |
 | **Require mount** | When ticked, the directory must be a mounted share — an unmounted mount point is reported instead of being read as empty. |
 
 ### Batch
@@ -42762,7 +42963,7 @@ The options of the template's batch, as on a scheduled *Directory* job:
 
 | Field | Description |
 |---|---|
-| **Replace** | Replace mode: a file already processed is taken again. Avoid it with *All files* unless the files are removed after processing. |
+| **Replace** | Replace mode: a file already processed is taken again. Avoid it with *All files* unless the files are removed after processing. [Run now](#run-now) can set it otherwise for one run. |
 | **Send to PA** | **Template settings** *(default)*, **Y – Force (UBL templates)** or **N – Skip**. |
 | **Mode** | Processing mode of an XML batch: `AUTO` *(default, resolved per document)*, `SINGLE`, `BURST` or `UBL`. |
 
@@ -42773,11 +42974,11 @@ Folders feeding the **same template** must carry the same batch options: the fir
 ## How a run works
 
 1. **List** — every folder is listed for files matching its pattern — newer than *last scan − overlap*, or all of them with *All files*. A folder scanned for the first time, without a date, only takes the overlap window — use a backfill date for history.
-2. **Filter** — files already processed (source file name found in the archive) or already waiting as XML in the template's input folder are dropped, unless the folder is in replace mode.
+2. **Filter** — files already processed (source file name found in the archive) or already waiting as XML in the template's input folder are dropped, unless replace applies — the folder's setting, or the **Replace** choice of the run.
 3. **Convert** — PDFs are converted to XML in parallel into the template's input folder; XML and UBL files are copied as is. For a [PDF-source template](./documents.md#pdf-extraction), any text PDF goes through the template's PDF extraction settings instead of the JD Edwards converter.
 4. **Process** — once every conversion is done, one batch runs per template: the single-JVM batch for an XML or PDF template, with the batch's own parallelism; the per-file loop for a UBL template, failed files being moved to the errors folder.
 
-The last-scan date advances on every run. A file that fails is **retried** while it stays inside the overlap window and reported **by name** — it never blocks the others: inside a batch, a file that fails is marked failed and moved to the errors folder while the other files finish.
+The last-scan date advances on every run, except a [catch-up run](#catch-up). A file that fails is **retried** while it stays inside the overlap window and reported **by name** — it never blocks the others: inside a batch, a file that fails is marked failed and moved to the errors folder while the other files finish.
 
 **One batch at a time.** A template's batch locks its input folder for its whole duration, so a second batch cannot start on the same files. A manual or scheduled scan that finds the folder locked still converts the new files, leaves the batch to the running one and says so in its log.
 
@@ -42787,20 +42988,36 @@ A folder whose **Directory is the template's own input folder** is a plain batch
 
 ---
 
-## Run now
+## Run now \{#run-now\}
 
-The **Run now** group runs the saved configuration on demand:
+The **Run now** group runs the saved configuration on demand. Its fields apply to that run only and are never saved:
+
+| Field | Description |
+|---|---|
+| **Folder** | **All folders** *(default)* or one folder, listed as `#N` with its pattern (or its directory). |
+| **From** | Lower date of the window. Alone, it sets where each folder's window starts for this run (backfill) and the last-scan date still advances. |
+| **To** | Upper date, included through the end of that day. The same date in **From** and **To** takes one day. A **To** date makes the run a [catch-up run](#catch-up). |
+| **File** | A file name or a glob (*file name or glob, optional*), without a path; it must also match the folder's pattern. Only that file is taken, whatever its date unless **From** / **To** are set. A file makes the run a [catch-up run](#catch-up). |
+| **Replace** | **Replace: folder setting** *(default)* keeps each folder's own **Replace** setting. **Replace** or **No replace** applies to every folder of this run, for the check against processed files and for the batch alike. |
 
 - **Dry run** — only lists what would be converted and processed.
-- **Scan and process** — runs the full pickup **in the background**: the run's log shows live under the buttons, so the page never waits on a request that outlives the proxy timeout.
-- An optional **backfill date** widens every folder's window for this run only.
+- **Scan and process** — runs the pickup **in the background**: the run's log shows live under the buttons, so the page never waits on a request that outlives the proxy timeout. The log says when the run's **Replace** differs from a folder's setting.
+
+### Catch-up run \{#catch-up\}
+
+A run with a **To** date or a **File** picks up what the regular scan missed — one day, a missing PDF — without waiting for the next scan and without moving the schedule:
+
+- **The last-scan date is left unchanged**, so the next scheduled scan starts from where it was.
+- **Files already processed are still skipped**, unless **Replace** applies. With a file name and **Replace**, a PDF converted wrongly is processed again even though it was already processed. An invoice already sent to the platform or processed by it keeps its usual protection — see [A new run of the source](../application/invoices.md#source-rerun).
+- Dates and file apply to *All files* folders too. A folder in [input folder mode](#input-folder-mode) ignores them: its batch takes the whole folder.
+- A **To** date earlier than **From**, or a file name with a path, is refused.
 
 ---
 
 ## Scheduling and command line
 
 - **Scheduled** — on the [Scheduled jobs](../sync/scheduled-jobs/overview.md) page, **New job → Batch** with the source **Watched folders**, run every *N* minutes or **daily at** a fixed time. The job can target a single folder (picked from the configured directories) or all of them. The *Directory* and *BIP* sources remain available.
-- **Command line** — `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]`.
+- **Command line** — `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace|--no-replace] [--dry-run] [--no-process]` — see [`watch-folders`](./command-line.md#watch-folders). The scheduled job always runs with each folder's own settings.
 - **API** — `POST /api/watch-folders/run`.
 
 ---
@@ -42810,6 +43027,7 @@ The **Run now** group runs the saved configuration on demand:
 - **Keep the overlap larger than the copy time.** A file still being written when the scan passes is picked up on the next run as long as it stays inside the window.
 - **Tick *Require mount* on network shares.** An unmounted share otherwise looks like an empty folder and nothing is processed, silently.
 - **Start with a dry run.** It shows exactly which files a new folder would pick up before anything is converted.
+- **Pick up a missing PDF by its name.** A **File** with the same **From** / **To** date as its drop day targets it without touching the schedule; add **Replace** to reprocess a PDF converted wrongly.
 - **Give one template one set of batch options.** Two folders feeding the same template with different options are processed with the first row's options.
 
 ---
@@ -43258,7 +43476,7 @@ Beyond service control, the wrapper exposes **short forms** of the JAR's process
 | `nomaubl.sh pdf2xml <input.pdf> <output.xml> [<manifest.xml>]` | `java -jar nomaubl.jar -pdf2xml <input.pdf> <output.xml> [<manifest.xml>]` |
 | `nomaubl.sh install <targetDir>` | `java -jar nomaubl.jar -install <targetDir>` |
 | `nomaubl.sh reprocess <env> [--full] [--verbose]` | `java -jar nomaubl.jar -reprocess <env>/config/config.json [--full] [--verbose]` — see [`-reprocess`](#reprocess). |
-| `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]` | `-watch-folders` — see [`watch-folders`](#watch-folders). |
+| `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace\|--no-replace] [--dry-run] [--no-process]` | `-watch-folders` — see [`watch-folders`](#watch-folders). |
 | `nomaubl.sh fetch-received <env>` | `-fetch-received` — pull the invoices received from suppliers through the PA. |
 | `nomaubl.sh send-waiting <env> [--delay <ms>] [--parallel <n>]` | `-send-waiting` — send to the PA every invoice held for review. |
 | `nomaubl.sh status-integrity <env> [--lookback <days>] [--since <ISO>] [--until <ISO>] [--company <kco>] [--apply] [--notify]` | `-status-integrity` — compare the platform's events with the recorded lifecycle; `--apply` adds the missing ones. |
@@ -43455,15 +43673,25 @@ backfill-vat — issue date 2026-04-01 → 2026-04-30
 Runs the [Watched folders](./watched-folders.md) pickup from the command line — the same run as the editor's *Scan and process* button and the scheduled batch job with the *Watched folders* source.
 
 ```bash
-./nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]
+./nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace|--no-replace] [--dry-run] [--no-process]
 ```
 
 | Flag | Effect |
 |---|---|
 | **`--folder <N>`** | Only the folder row `N`; omit to run every configured folder. |
-| **`--since <date>`** | Backfill date — widens every folder's window for this run (`yyyy-MM-dd` or ISO). |
+| **`--since <date>`** | Lower date — alone, widens every folder's window for this run (backfill) (`yyyy-MM-dd` or ISO). |
+| **`--until <date>`** | Upper date — a `yyyy-MM-dd` date counts through the end of that day, so `--since D --until D` takes one day. |
+| **`--file <name>`** | Only that file of each folder — a name or a glob, without a path, that also matches the folder's pattern; whatever its date unless `--since` / `--until` are given. |
+| **`--replace`** / **`--no-replace`** | Replace mode for this run, over each folder's own setting: files already processed are taken again, or skipped. `--file X --replace` reprocesses `X` although it was already processed. |
 | **`--dry-run`** | Lists what would be converted and processed, without touching anything. |
 | **`--no-process`** | Converts and drops the files into the template input folders, but runs no batch. |
+
+`--until` or `--file` makes a [catch-up run](./watched-folders.md#catch-up): the last-scan date is left unchanged and the files already processed are still skipped unless replace applies. Nothing given on the command line is saved.
+
+```bash
+# One missing PDF dropped on 25 November, processed again even if already taken
+./nomaubl.sh watch-folders prod --folder 1 --since 2026-11-25 --until 2026-11-25 --file 'R42565_00123.pdf' --replace
+```
 
 ---
 
@@ -43952,7 +44180,8 @@ A consolidated view of every CLI flag — which modes accept it, what it does.
 | Flag | Modes | Effect |
 |---|---|---|
 | **`--verbose`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Print processing messages on stdout. |
-| **`--replace`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Overwrite the existing record (delete-then-insert for `ubl`; respects `replaceDocument` semantics for `xml`). |
+| **`--replace`** | `xml`, `ubl`, `fetch-single`, `fetch-all`, `watch-folders` | Overwrite the existing record (delete-then-insert for `ubl`; respects `replaceDocument` semantics for `xml`). For `watch-folders`: replace mode for this run, over each folder's setting. |
+| **`--no-replace`** | `watch-folders` | No replace mode for this run, over each folder's setting. |
 | **`--validate`** | `ubl`, `fetch-single`, `fetch-all` | Validate only — no DB insert, no PA send. Implies `--no-send`. |
 | **`--send`** | `ubl`, `fetch-single`, `fetch-all` | Force PA submission, overriding the configured default. |
 | **`--no-send`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Skip PA submission. |
@@ -47956,11 +48185,11 @@ Grant **Developer** in the Documentation group on the [Roles](../configuration/s
 ## NomaUBL in Liberty
 Source: https://docs.nomana-it.fr/nomaubl/liberty/overview/
 
-The NomaUBL application of Liberty: what it is, what Liberty adds to NomaUBL (setup editors rebuilt — Document editor, XSL editor, PDF to XML, PDF templates —, a Data Explorer crossing the invoices with the source application's data, standard for JD Edwards, dashboards, an invoice window, an assistant that knows e-invoicing, every call made as the signed-in user, Liberty's users given their NomaUBL accounts, nomaflow jobs), the NomaUBL release it needs, and the map from each Liberty menu entry to the NomaUBL page that documents the function.
+The NomaUBL application of Liberty: what it is, what Liberty adds to NomaUBL (invoicing into the ERP, which only Liberty offers — reference data synced from JD Edwards, invoice templates, customer and supplier invoices entered in JD Edwards or another ERP —, setup editors rebuilt — Document editor, XSL editor, PDF to XML, PDF templates —, a Data Explorer crossing the invoices with the source application's data, standard for JD Edwards, dashboards, an invoice window, an assistant that knows e-invoicing, every call made as the signed-in user, Liberty's users given their NomaUBL accounts, nomaflow jobs), the NomaUBL release it needs, and the map from each Liberty menu entry to the NomaUBL page that documents the function.
 
 **NomaUBL** also runs as an application of **Liberty**: the same e-invoicing, opened from the Liberty application switcher (group *E-invoicing*), next to the other applications of the installation. Liberty draws the screens; **NomaUBL keeps its API, its data, its settings and its processing logic**. Every invoice read, every resend, every setting saved goes through NomaUBL's own API, as the signed-in user and with his NomaUBL rights, so what NomaUBL does — validation, platform exchanges, numbering, notifications — is exactly what it does on its own screens, whatever the source system (JD Edwards, SAP, NetSuite or a custom ERP).
 
-This section describes **only what Liberty adds or does differently**. For the functions themselves, each page links to the NomaUBL page that documents them. The two biggest gains — [setup editors rebuilt](#editors) and [the invoices crossed with the source application's data](#source-data) — open the list of [what Liberty brings](#what-liberty-brings).
+This section describes **only what Liberty adds or does differently**. For the functions themselves, each page links to the NomaUBL page that documents them. The biggest gains open the list of [what Liberty brings](#what-liberty-brings): [invoicing into the ERP](#erp-invoicing) — which only Liberty offers —, [setup editors rebuilt](#editors) and [the invoices crossed with the source application's data](#source-data).
 
 ---
 
@@ -47970,7 +48199,20 @@ This section describes **only what Liberty adds or does differently**. For the f
 
 ## What Liberty brings \{#what-liberty-brings\}
 
-Two gains stand out: **setup editors rebuilt** for the people who configure NomaUBL, and a **Data Explorer that crosses the invoices with the data of the source application**. The rest follows by what it serves: working on invoices, asking the assistant, being told, running several NomaUBL, automating, adapting and controlling.
+Three gains stand out: **invoicing into the ERP**, which only Liberty offers, **setup editors rebuilt** for the people who configure NomaUBL, and a **Data Explorer that crosses the invoices with the data of the source application**. The rest follows by what it serves: working on invoices, asking the assistant, being told, running several NomaUBL, automating, adapting and controlling.
+
+### Invoicing into the ERP — Liberty only \{#erp-invoicing\}
+
+With Liberty, invoices are **made and entered in the ERP**, not only sent to the platform: a customer invoice goes into the receivables, a supplier invoice into the payables as a voucher, under the same number in NomaUBL and in the ERP. **This exists only in Liberty**: NomaUBL's own screens do not have it, and NomaUBL keeps the UBL, its validation and the platform, as for any invoice.
+
+| What | In Liberty |
+|---|---|
+| **[Reference data](./reference-data.md)** | A menu of its own: items, the address book (customers and suppliers), business units, accounts and tax codes — copied from JD Edwards by a nomaflow job, or typed by hand. |
+| **[Invoices started from a template](./invoicing.md#templates)** | *New invoice* starts blank or from a template — *Customer invoice*, *Supplier invoice*, or one's own —; a line starts with its item, the customer comes from the address book, the company and the document type from lists. |
+| **[ERP invoices](./invoicing.md#erp-lines)** | Each line carries the ERP's tax code and G/L account, the invoice its business unit and revenue account: the UBL and the ERP always agree. |
+| **[Supplier invoices by hand](./invoicing.md#supplier-invoices)** | A paper or e-mailed supplier invoice entered in the editor, kept as received in NomaUBL and entered as a voucher in the ERP. |
+| **[One number in both systems](./invoicing.md#erp-number)** | The ERP's next number taken when the invoice is saved, never before: no hole in the series. |
+| **[ERP integrations](./erp-integrations.md)** | The invoice entered in the ERP by a Service — JD Edwards' receivables and payables delivered, another ERP without code —, checked before the ERP is called, sent again once corrected but never twice, every send in the [Integration log](./erp-integrations.md#log). |
 
 ### Setup editors rebuilt \{#editors\}
 
@@ -48032,7 +48274,7 @@ The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in p
 Liberty's [assistant](../../liberty/framework/ai-assistant.md) knows e-invoicing and the application:
 
 - **Questions to start from**, by theme — backlog, period, statuses and errors, VAT and e-reporting, technical, setup — and on the main screens: the invoices, the e-documents, e-reporting, the scheduled jobs, the diagnostics, the server log, status integrity, the VAT declaration, the e-directory, the documents to process.
-- **Procedures it follows step by step**, naming the application's menus and buttons: an invoice in error to fix and send again, a refusal, dispute or suspension to answer, an invoice stuck in a status, a buyer not found, what awaits an action, the VAT declaration, the e-reporting cycle, a document that does not convert, an invoice that never reached NomaUBL, NomaUBL's scheduled jobs, giving a user access, adding an environment.
+- **Procedures it follows step by step**, naming the application's menus and buttons: an invoice in error to fix and send again, a refusal, dispute or suspension to answer, an invoice stuck in a status, a buyer not found, what awaits an action, the VAT declaration, the e-reporting cycle, a document that does not convert, an invoice that never reached NomaUBL, an invoice and the ERP, a supplier invoice entered by hand, the address book, NomaUBL's scheduled jobs, giving a user access, adding an environment.
 - **NomaUBL's own figures**: one invoice whole (status, reason, lifecycle, findings, parties, totals, and what NomaUBL would accept to do with it now), the Statistics page's figures, the VAT declaration's, a buyer looked up in the e-directory — read only, as the signed-in user, in the environment picked, each under the right of the page it comes from.
 - **The invoice opened**: its number and JD Edwards keys, its status and why, the expected action, the customer, the dates, the amounts and the findings are told to the assistant, so a question about "this invoice" needs no number.
 - **Ask the assistant** ends the row menu of the four Diagnostics screens: the question names the row's values, in the user's language.
@@ -48052,6 +48294,7 @@ The assistant is offered to the users whose role allows the chat.
 ### Automate \{#automate\}
 
 - **Scheduling**: NomaUBL's jobs started from Liberty's scheduler, with retries, alerts on failure, missed-run detection, and a history with its logs and files — see [Sync and jobs](./sync-and-jobs.md#nomaflow-jobs).
+- **Reference data from JD Edwards**: the items, the address book, the business units, the accounts and the tax codes copied by the job *Items and address book from JD Edwards* — see [Reference data](./reference-data.md#sync).
 - **Interfaces**: JD Edwards' (or another system's) data copied into NomaUBL's database, in full or in delta, as a drawn flow — see [Interfaces](../../liberty/framework/interfaces.md).
 
 ### Adapt and control \{#control\}
@@ -48066,13 +48309,13 @@ The assistant is offered to the users whose role allows the chat.
 
 ## The NomaUBL release it needs \{#release\}
 
-The application is built against **NomaUBL 2026.12.02.1**: use this release or a later one. It is the one that runs each call with the signed-in user's rights and tells Liberty what those rights are: with an older NomaUBL, the actions that follow the user's NomaUBL role are hidden, the other functions that need a newer one say so on screen (for example the invoice editor, or the result of the XSL editor), and the rest works as usual. The NomaUBL release of each environment is shown under **NomaHub** — see [NomaUBL environments](../../liberty/nomahub/nomaubl-environments.md).
+The application is built against **NomaUBL 2026.12.02.1**: use this release or a later one. It is the one that runs each call with the signed-in user's rights and tells Liberty what those rights are: with an older NomaUBL, the actions that follow the user's NomaUBL role are hidden, the other functions that need a newer one say so on screen (for example the invoice editor, or the result of the XSL editor), and the rest works as usual. Invoicing from Liberty needs **NomaUBL 2026.12.09.1**: it stores a supplier invoice entered by hand as received, and records each invoice under its template's activity and type. The NomaUBL release of each environment is shown under **NomaHub** — see [NomaUBL environments](../../liberty/nomahub/nomaubl-environments.md).
 
 ---
 
 ## Menu map \{#menu-map\}
 
-The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUBL page that documents the function and the page of this section that says what differs in Liberty.
+The Liberty menu follows NomaUBL's own groups, with *Reference data* added. Each entry below names the NomaUBL page that documents the function and the page of this section that says what differs in Liberty.
 
 ### Daily \{#menu-daily\}
 
@@ -48088,6 +48331,16 @@ The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUB
 | **VAT declaration** | [VAT Declaration](../application/vat-declaration.md) | [VAT declaration](./diagnostics-and-reports.md#vat-declaration) |
 | **E-reporting** | [E-Reporting](../application/ereporting.md) | [E-reporting](./diagnostics-and-reports.md#e-reporting) |
 | **Notifications** | [Notifications](../application/notifications.md) | [Inbox](./notifications.md#inbox), [Liberty's bell](./notifications.md#bell) |
+
+### Reference data \{#menu-reference\}
+
+| Liberty menu entry | Documented in NomaUBL | Differences in Liberty |
+|---|---|---|
+| **Items** | — (Liberty only) | [Reference data](./reference-data.md#items) |
+| **Address book** | — (Liberty only) | [Reference data](./reference-data.md#address-book) |
+| **Business units** | — (Liberty only) | [Reference data](./reference-data.md#business-units) |
+| **Accounts** | — (Liberty only) | [Reference data](./reference-data.md#accounts) |
+| **Tax codes** | — (Liberty only) | [Reference data](./reference-data.md#tax-codes) |
 
 ### Sync \{#menu-sync\}
 
@@ -48116,6 +48369,7 @@ The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUB
 | **Diagnostics → Failing rules**, **Integration events** | [Integration Errors](../application/diagnostics/integration-errors.md) | [Diagnostics](./diagnostics-and-reports.md#diagnostics) |
 | **Diagnostics → Failures** | [Failures](../application/diagnostics/failures.md) | [Diagnostics](./diagnostics-and-reports.md#diagnostics) |
 | **Diagnostics → Processing log** | [Processing Log](../application/diagnostics/processing-log.md) | [Diagnostics](./diagnostics-and-reports.md#diagnostics) |
+| **Diagnostics → Integration log** | — (Liberty only) | [ERP integrations](./erp-integrations.md#log) |
 | **Server log** | [Server Log](../application/diagnostics/server-log.md) | [Diagnostics](./diagnostics-and-reports.md#server-log) |
 | **Notification rules** | [Notification Rules](../management/notification-rules.md) | [Notification rules](./notifications.md#rules) |
 
@@ -48132,20 +48386,24 @@ The Liberty menu follows NomaUBL's own groups. Each entry below names the NomaUB
 
 ### Setup \{#menu-setup\}
 
+*Setup* is grouped by use: *Documents*, *Integrations*, *Users & security*, *Administration*.
+
 | Liberty menu entry | Documented in NomaUBL | Differences in Liberty |
 |---|---|---|
-| **Document editor** | [Documents](../management/documents.md) | [Setup editors](./setup-editors.md#document-editor) |
-| **XSL editor** | [XSL Editor](../ubl-tools/xsl-editor.md) | [Setup editors](./setup-editors.md#xsl-editor) |
-| **UBL defaults** | [UBL defaults](../ubl-tools/ubl-defaults/overview.md) | [Setup editors](./setup-editors.md#ubl-defaults) |
-| **PDF to XML** | [PDF to XML](../processing/pdf-to-xml.md) | [Setup editors](./setup-editors.md#pdf-to-xml) |
-| **PDF templates** | [PDF Templates](../management/pdf-templates.md) | [Setup editors](./setup-editors.md#pdf-templates) |
-| **Actions** | [Action Bindings](../management/actions.md) | [Setup editors](./setup-editors.md#actions) |
-| **File versions** | [File Versions](../management/file-versions.md) | [Setup editors](./setup-editors.md#file-versions) |
-| **Promotion** | [Promotion](../management/promotion.md) | [Setup editors](./setup-editors.md#promotion) |
-| **Security** | [Users](../configuration/security/users.md), [Roles](../configuration/security/roles.md) | [Settings and security](./settings-and-security.md#security) |
-| **Liberty users to NomaUBL** | [Users](../configuration/security/users.md) | [NomaUBL accounts for Liberty's users](./setup.md#users-sync) |
-| **Demo corpus** | [Demo corpus](../installation/demo-corpus.md) | [Sync and jobs](./sync-and-jobs.md#demo-corpus) |
-| **Settings** | [Settings Overview](../configuration/settings-overview.md) | [Settings and security](./settings-and-security.md#settings-home) |
+| **Documents → Document editor** | [Documents](../management/documents.md) | [Setup editors](./setup-editors.md#document-editor) |
+| **Documents → XSL editor** | [XSL Editor](../ubl-tools/xsl-editor.md) | [Setup editors](./setup-editors.md#xsl-editor) |
+| **Documents → UBL defaults** | [UBL defaults](../ubl-tools/ubl-defaults/overview.md) | [Setup editors](./setup-editors.md#ubl-defaults) |
+| **Documents → PDF templates** | [PDF Templates](../management/pdf-templates.md) | [Setup editors](./setup-editors.md#pdf-templates) |
+| **Documents → PDF to XML** | [PDF to XML](../processing/pdf-to-xml.md) | [Setup editors](./setup-editors.md#pdf-to-xml) |
+| **Integrations → ERP integrations** | — (Liberty only) | [ERP integrations](./erp-integrations.md) |
+| **Integrations → Invoice templates** | — (Liberty only) | [Invoicing from Liberty](./invoicing.md#templates) |
+| **Integrations → Actions** | [Action Bindings](../management/actions.md) | [Setup editors](./setup-editors.md#actions) |
+| **Users & security → Security** | [Users](../configuration/security/users.md), [Roles](../configuration/security/roles.md) | [Settings and security](./settings-and-security.md#security) |
+| **Users & security → Liberty users to NomaUBL** | [Users](../configuration/security/users.md) | [NomaUBL accounts for Liberty's users](./setup.md#users-sync) |
+| **Administration → Settings** | [Settings Overview](../configuration/settings-overview.md) | [Settings and security](./settings-and-security.md#settings-home) |
+| **Administration → Promotion** | [Promotion](../management/promotion.md) | [Setup editors](./setup-editors.md#promotion) |
+| **Administration → File versions** | [File Versions](../management/file-versions.md) | [Setup editors](./setup-editors.md#file-versions) |
+| **Administration → Demo corpus** | [Demo corpus](../installation/demo-corpus.md) | [Sync and jobs](./sync-and-jobs.md#demo-corpus) |
 
 ---
 
@@ -48166,9 +48424,9 @@ The application appears in the switcher once the Liberty licence covers NomaUBL 
 ## Connecting Liberty to NomaUBL
 Source: https://docs.nomana-it.fr/nomaubl/liberty/setup/
 
-Set up the NomaUBL application of Liberty: the server pool and the NomaUBL account Liberty signs in with, every call made as the signed-in user (acting user) with his NomaUBL rights, the job that gives Liberty's users their NomaUBL accounts and the standard roles, several NomaUBL environments attached from NomaHub, the read-only database pool of the Data Explorer, and the four predefined roles.
+Set up the NomaUBL application of Liberty: the server pool and the NomaUBL account Liberty signs in with, every call made as the signed-in user (acting user) with his NomaUBL rights, the job that gives Liberty's users their NomaUBL accounts and the standard roles, several NomaUBL environments attached from NomaHub, the database pool of the Data Explorer and of the invoicing tables (run Create nomaubl's tables once after an upgrade, then the reference sync), and the four predefined roles.
 
-Liberty calls NomaUBL through its HTTP API, with an account of its own, and makes each call as the signed-in user. This page is for the administrator who sets the link up: where NomaUBL's address and Liberty's account go, how each call carries the user's rights, how Liberty's users get their NomaUBL accounts, how several NomaUBL environments are offered, how the Data Explorer reaches NomaUBL's tables, and which roles to give.
+Liberty calls NomaUBL through its HTTP API, with an account of its own, and makes each call as the signed-in user. This page is for the administrator who sets the link up: where NomaUBL's address and Liberty's account go, how each call carries the user's rights, how Liberty's users get their NomaUBL accounts, how several NomaUBL environments are offered, how the Data Explorer reaches NomaUBL's tables, where invoicing keeps its own, and which roles to give.
 
 The connector **nomaubl** is delivered set up: what an installation fills in is the **pool** that names each NomaUBL server, and the account Liberty uses in it.
 
@@ -48227,7 +48485,7 @@ Each Liberty user then needs an **enabled account in NomaUBL**, or NomaUBL refus
 NomaUBL refuses to be acted as an account whose role holds its Settings. So Liberty never names to NomaUBL:
 
 - **a holder of the *E-invoicing administrator* role, nor a Liberty superuser**: every call of theirs goes as Liberty's account. They need no NomaUBL account; NomaUBL's log names Liberty's account, and Liberty's log names who did it;
-- for **every user**, the calls that manage NomaUBL's users and roles (*Setup → Security*), the **initialization** of its database and its **upgrade history**: they go as Liberty's account, and Liberty's own permissions decide who reaches them.
+- for **every user**, the calls that manage NomaUBL's users and roles (*Setup → Users & security → Security*), the **initialization** of its database and its **upgrade history**: they go as Liberty's account, and Liberty's own permissions decide who reaches them.
 
 The call that tells Liberty who the signed-in user is in NomaUBL is still made as him.
 
@@ -48241,7 +48499,7 @@ A read-only NomaUBL role grants no action; a NomaUBL without sign-in grants them
 
 ## NomaUBL accounts for Liberty's users \{#users-sync\}
 
-The job **Liberty users to NomaUBL** keeps NomaUBL's accounts in step with Liberty's users. **Setup → Liberty users to NomaUBL** opens its page — *Run*, its schedule, its last runs —; its schedule *Every night* (01:30) is off as delivered. It is given to the *E-invoicing administrator* role.
+The job **Liberty users to NomaUBL** keeps NomaUBL's accounts in step with Liberty's users. **Setup → Users & security → Liberty users to NomaUBL** opens its page — *Run*, its schedule, its last runs —; its schedule *Every night* (01:30) is off as delivered. It is given to the *E-invoicing administrator* role.
 
 | What | How the job handles it |
 |---|---|
@@ -48271,7 +48529,7 @@ The role map and its rules are parameters of the job, changed in **Nomaflow → 
 
 ### Push a Liberty user \{#push-user\}
 
-To give one user his account at once, **Setup → Security → Accounts** has **Push a Liberty user**: pick the **Liberty user** and, if needed, tick **Only say what it would do**. His NomaUBL account is created or brought in line in the environment picked, by the job's rules and role map; a user whose roles give no NomaUBL is refused, and the answer says why in the user's language. Reserved to the *E-invoicing administrator* role.
+To give one user his account at once, **Setup → Users & security → Security → Accounts** has **Push a Liberty user**: pick the **Liberty user** and, if needed, tick **Only say what it would do**. His NomaUBL account is created or brought in line in the environment picked, by the job's rules and role map; a user whose roles give no NomaUBL is refused, and the answer says why in the user's language. Reserved to the *E-invoicing administrator* role.
 
 ### The standard roles \{#standard-roles\}
 
@@ -48282,7 +48540,7 @@ NomaUBL ships two roles, `admin` and `viewer`. The role map also names `operator
 | `operator` | *E-invoicing operator* | The dashboards, the invoices, the e-documents, e-reporting, the VAT declaration, the e-directory, the notifications, the audit report, the diagnostics and the e-invoicing documentation; every invoice action but deleting an invoice, deleting a lifecycle event and editing the raw UBL. No settings. |
 | `developer` | *E-invoicing developer* | The documents, the XSL editor, the UBL defaults, the PDF templates, processing and extraction, the e-documents, the diagnostics and the documentation, with the action `integration.run` that NomaUBL asks on its processing routes (process, validate, BI Publisher extraction…). No invoice action, no settings. |
 
-Both cover every company. A `developer` role already created in an environment keeps what it had: add `integration.run` to it there by hand, in NomaUBL's [Roles](../configuration/security/roles.md). **Setup → Security → Roles** offers **Create the standard roles**: the missing ones are created in the environment picked, with a dry run if wanted — reserved to the *E-invoicing administrator* role.
+Both cover every company. A `developer` role already created in an environment keeps what it had: add `integration.run` to it there by hand, in NomaUBL's [Roles](../configuration/security/roles.md). **Setup → Users & security → Security → Roles** offers **Create the standard roles**: the missing ones are created in the environment picked, with a dry run if wanted — reserved to the *E-invoicing administrator* role.
 
 ---
 
@@ -48300,7 +48558,7 @@ The users sync works on the main environment unless others are picked when it ru
 
 ## The Data Explorer's database \{#explorer-database\}
 
-The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in place**, read only, through a second pool: `nomaubl_db`. Point it, under *Pools*, at the database where NomaUBL keeps its tables — usually JD Edwards' own — with an account that may only read (`SELECT`).
+The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in place**, read only, through a second pool: `nomaubl_db`. Point it, under *Pools*, at the database where NomaUBL keeps its tables — usually JD Edwards' own. Its account reads NomaUBL's tables (`SELECT`) and also creates and writes the [invoicing tables](#invoicing-tables) beside them.
 
 | Stage of the pool | What to enter |
 |---|---|
@@ -48318,15 +48576,28 @@ Run the job once, then switch on its *Every night* schedule (02:00, off as deliv
 
 ---
 
+## The invoicing tables \{#invoicing-tables\}
+
+Invoicing from Liberty — the [reference data](./reference-data.md), the [invoice templates](./invoicing.md#templates), the [ERP integrations](./erp-integrations.md) and their log — keeps its rows in tables of its own, **F564270 to F564278**, named the JD Edwards way and created beside NomaUBL's in the schema `NOMAUBL` of the pool `nomaubl_db`, one set of rows per NomaUBL environment. The pool's account must also **create these tables and write to them**.
+
+After installing or upgrading the application:
+
+1. run the job **Create nomaubl's tables** (`nomaubl-init-db`) once, under **Nomaflow → Jobs**: it creates the tables or adds the columns they lack, then adds in each environment what is delivered where it is missing — the templates *Customer invoice* and *Supplier invoice*, the integrations *JD Edwards receivables* and *JD Edwards payables*, off and in test mode. It can be run again at no risk: what exists is left as it is;
+2. then run **Items and address book from JD Edwards** (`nomaubl-reference-sync`), which fills the reference data from JD Edwards — see [Synced from JD Edwards](./reference-data.md#sync). Its *Every night* schedule (02:30) is off as delivered.
+
+Until the tables exist, no ERP integration is offered.
+
+---
+
 ## Roles \{#roles\}
 
 Four predefined roles come with the application. Add them under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../../liberty/framework/build/secure/roles-and-permissions.md#predefined)), then give them to the users.
 
 | Role | What it gives | NomaUBL role (role map) |
 |---|---|---|
-| **E-invoicing reader** | The overviews, the invoices and the documents, an invoice whole, the e-directory, the Data Explorer, the notifications (read and marked read, in the bell too), the release notes and the e-invoicing references. Changes nothing; not the IT dashboard. | `viewer` |
-| **E-invoicing operator** | What the reader reads, and the actions on an invoice or a selection: resend, reprocess, review, status, fix the buyer, e-mail, NomaUBL's actions. | `operator` |
-| **E-invoicing administrator** | Everything the application offers on NomaUBL: the IT dashboard and its recoveries, the jobs, the setup editors, the settings, the security and the users sync, deleting an invoice. | `admin` |
+| **E-invoicing reader** | The overviews, the invoices and the documents, an invoice whole, the e-directory, the Data Explorer, the notifications (read and marked read, in the bell too), the release notes and the e-invoicing references; the reference data, the invoice templates and the integration log, read only. Changes nothing; not the IT dashboard. | `viewer` |
+| **E-invoicing operator** | What the reader reads, and the actions on an invoice or a selection: resend, reprocess, review, status, fix the buyer, e-mail, NomaUBL's actions; invoices made from the reference data, his own invoice templates, invoices sent to the ERP. | `operator` |
+| **E-invoicing administrator** | Everything the application offers on NomaUBL: the IT dashboard and its recoveries, the jobs, the setup editors, the settings, the security and the users sync, deleting an invoice; the invoice editor, the reference data, the invoice templates and the ERP integrations, changed. | `admin` |
 | **E-invoicing developer** | How documents become invoices: the five editors of *Setup* that do it — Document editor, XSL editor, UBL defaults, PDF to XML, PDF templates —, the *Processing* pages to try them, the e-documents, the diagnostics and the documentation. Not *Actions*, *File versions*, *Promotion*, *Security* nor *Settings*. | `developer` |
 
 A user sees a menu entry when his Liberty role opens it; an action is offered when his NomaUBL role grants it too — see [Actions follow the user's NomaUBL role](#nomaubl-rights). The [users sync](#users-sync) gives each user the NomaUBL role that matches his Liberty roles.
@@ -48339,7 +48610,8 @@ A user sees a menu entry when his Liberty role opens it; an action is offered wh
 - **Set the acting user up from the start, then run the users sync.** A dry run first says which accounts would be created and with which role; switch the nightly schedule on once it reads right.
 - **Keep the role map close to the predefined roles.** A user's NomaUBL role then follows the Liberty role given to him, and the actions offered match the menu he sees.
 - **Attach environments from NomaHub** rather than by hand: the pool, its secret and the connector stay consistent.
-- **Keep the Data Explorer's account read only.** Only the copy of JD Edwards' tables needs more, and only on its own schema.
+- **Give the `nomaubl_db` account no more than it needs.** Reading NomaUBL's tables, creating and writing the invoicing tables, and — for the copy of JD Edwards' tables only — its own schema.
+- **Run Create nomaubl's tables after each upgrade.** It adds what a new release needs, leaves the rest untouched, and brings back a delivered template or integration that was deleted.
 
 ---
 
@@ -48579,6 +48851,8 @@ The sections are NomaUBL's: the keys (document number, type and company — for 
 
 **Save the invoice** stores it through NomaUBL, which refuses an invoice the platform already processed. The editor is given to the operator and administrator roles.
 
+What Liberty adds to the editor — a new invoice started blank or from a template, lines started from the items, the customer or supplier from the address book, the *Integration* section, the ERP's tax codes and accounts on the lines, the sending to the ERP when saved, the ERP's number and supplier invoices entered by hand — is described in [Invoicing from Liberty](./invoicing.md).
+
 ---
 
 ## E-Documents \{#e-documents\}
@@ -48613,6 +48887,536 @@ See [Roles](./setup.md#roles). Each action is offered only when the user's NomaU
 - **Filter with the stages, then tick.** A stage click narrows the list to what needs the same action; *Resend* or *Mark reviewed* then takes the whole selection.
 - **Step through the rows** instead of going back to the list: the arrow keys move from one invoice to the next in the list's order.
 - **Leave the PDF beside the invoice** while checking a series: the choice is kept for the next invoice.
+
+---
+
+## NomaUBL — Invoicing from Liberty
+Source: https://docs.nomana-it.fr/nomaubl/liberty/invoicing/
+
+NomaUBL in Liberty — invoicing from Liberty: a new invoice started blank or from a template, its lines from the items, its customer from the address book, its company and document type picked in lists, the Integration section (transaction type, business unit, revenue account), ERP invoices with the ERP's tax code and account on each line, Send to the ERP when saved, the number given by the ERP at save, supplier invoices entered by hand, and invoice templates. Liberty only.
+
+Liberty's invoice editor makes the invoices that come from no other system: **customer invoices** created in Liberty and **supplier invoices** entered by hand. A line starts with an **item**, the customer or the supplier comes from the **address book**, a **template** fills what repeats, and an invoice an ERP integration takes is **sent to the ERP when it is saved** — with the ERP's tax code and account on each line and, when the ERP numbers its invoices, the ERP's number. Start: **Daily → E-Invoicing → New invoice**; templates: **Setup → Integrations → Invoice templates**.
+
+:::info[Liberty only]
+Items, the address book, invoice templates and the sending to an ERP belong to NomaUBL's Liberty application. NomaUBL's own editor ([Create / Edit invoice](../application/invoice-actions.md#create-invoice)) has none of them: NomaUBL stores the invoice, Liberty adds what it is made from and where it goes next.
+:::
+
+The editor itself — its sections, its entry forms, NomaUBL's own code behind it — is described in [The invoice editor](./invoices.md#editor). What the lists are made of: [Reference data](./reference-data.md). The ERP side — what an integration sends, its checks, its log: [ERP integrations](./erp-integrations.md).
+
+---
+
+## At a glance
+
+---
+
+## A new invoice \{#new-invoice\}
+
+**New invoice** on **Daily → E-Invoicing** — offered when the user's NomaUBL role grants `invoice.create` — first asks **what to start from**:
+
+| Tile | What it gives |
+|---|---|
+| **Blank invoice** | The entry form's defaults only. |
+| **A template** | The user's own templates and the shared ones, the most used first: each says its customer (or *No customer*), its description, whose it is (*Mine*, *Mine, shared*, *By JSMITH*) and *Used N×*. The two [delivered templates](#delivered) are named in the user's language. |
+
+*Search a template…* narrows the tiles; **Manage templates** opens [the templates' list](#template-list). One click opens the editor. Without any template, the editor opens blank at once.
+
+Started from a template, the invoice takes the template's header, customer, lines, terms and discount, in the template's own entry form; its number and its dates are its own — the due date is the template's number of days after the issue date. It also takes the template's company and document type, what NomaUBL records it under, its transaction type, its business unit and revenue account, and whether it is [sent to the ERP](#send).
+
+### Company and document type \{#header\}
+
+**Company** and **Document type** are lists: NomaUBL's companies and document types — without a company list, the companies of the sellers set in the [UBL defaults](../ubl-tools/ubl-defaults/suppliers-companies.md). A code the list does not hold may still be typed. Picking the company also fills the seller with that company's seller from the UBL defaults (on a [supplier invoice](#supplier-invoices): the buyer). Both name the invoice in NomaUBL and cannot be changed once it is saved.
+
+### Lines start with the item \{#items\}
+
+A line's first column is the **item**, picked in the shared dropdown — a code or a few words typed, or *Open as a table* — among the active items of [Reference data → Items](./reference-data.md#items), all of them. The item fills the description, the item description, the unit, the price, the VAT and its exemption reason, the GTIN and the classification; each stays changeable. A code that is no item stays as typed.
+
+The VAT a line takes:
+
+1. the item's own **VAT code**, turned into the AFNOR VAT category and rate through the UBL defaults' [VAT rate by source code](../ubl-tools/ubl-defaults/vat-categories.md#vat-rate-by-source) — exact codes before wildcards; a code they do not map keeps its own rate;
+2. else the **customer's tax code**, the same way;
+3. else the item's own rate.
+
+### The customer from the address book \{#customer\}
+
+The *Customer* section offers first **A customer of the address book…** — the active entries of [Reference data → Address book](./reference-data.md#address-book) flagged *Customer*, listed with their SIREN and city. The one picked fills the buyer (name, SIREN, SIRET, VAT number, electronic address, address, contact) and the invoice's currency, payment means, payment terms, buyer reference and due date — its payment days after the issue date. Its tax code goes on the lines of items without a VAT code of their own.
+
+The search of a company by name, SIREN or SIRET and the directory's electronic addresses stay below. The address book entry picked is kept with the invoice: it is the customer the ERP receives, never another entry of the same name.
+
+### The whole-invoice discount \{#discount\}
+
+In *Allowances / Charges*, **Discount on the whole document** takes a percentage: *Apply* adds one discount per VAT rate, computed on the lines of that rate and following them when they change. Each discount carries its reason — code `95` of UNCL 5189, *Discount* — as EN 16931 requires (BR-33), so the platform accepts it.
+
+---
+
+## The Integration section \{#integration\}
+
+The last section of the editor says what NomaUBL takes the invoice as and what the ERP posts it to. Its line in the section list sums it up (`B2B · 100 · 100.7010`).
+
+| Field | Shown | What it holds |
+|---|---|---|
+| **Transaction type** (*Taken by NomaUBL as*) | Customer invoices | B2B, B2G, B2C, B2BINT… — NomaUBL's document types. Written into the invoice as its routing note (BT-22: `#BAR#B2B`, `#ADN#B2G`) when it is saved: NomaUBL reads it to know what it sends to the platform and which checks it runs. Blank: the customer's, from the address book (the field says which), else NomaUBL's default (said too) — see [Document type (BAR routing)](../ubl-tools/ubl-defaults/document-type-bar-routing.md). |
+| **Business unit** (*Posted in the ERP*) | When an integration sends this kind of invoice | Among the business units of the invoice's company. Blank: the customer's own, from the address book (on a supplier invoice: the supplier's). |
+| **Revenue account** — **Expense account** on a supplier invoice | Same | Among the accounts of the invoice's company, written *business unit.object.subsidiary*. What a line without an account of its own is posted to. |
+
+The values come from the invoice's template and stay changeable; they are kept with the invoice and sent each time it goes to the ERP. A value the lists do not hold — typed, or not synced yet — stays as it is. The section is marked *to fill* when the invoice is to be sent without a revenue account.
+
+### The accounts of the invoice's company \{#company-accounts\}
+
+The lists offer only what belongs to the invoice's company — on a template without a company, the company of its business unit; without either, the account field asks for the company first. When the company changes, or a value comes from elsewhere (the template, an item):
+
+- an account of another company becomes the same object account under the invoice's business unit when the company has it (`200.7010` → `100.7010`), else it is cleared to be picked again;
+- a business unit of another company is cleared: the customer's applies.
+
+An invoice sent with an account of another company is refused before the ERP is called, naming the line — see [Checks before any Service](./erp-integrations.md#checks).
+
+---
+
+## ERP invoices: the lines' tax code and account \{#erp-lines\}
+
+An **ERP invoice** — started from a template with *ERP invoices* ticked, a new invoice with *Send to the ERP when saved* ticked, or an invoice saved with ERP values and opened again — carries the ERP's values on each line, once the ERP's tax codes are known ([Reference data → Tax codes](./reference-data.md#tax-codes)):
+
+| Column | What it holds |
+|---|---|
+| **Tax code (ERP)** | In place of the AFNOR *Tax* column: one of the ERP's tax codes in force (*A tax code…*). At first the item's own VAT code, else the customer's — picking the customer sets it on the lines; another is picked by hand. |
+| **VAT** | The category and rate that code gives through the UBL defaults, read-only: the UBL and the ERP always agree. |
+| **Account (ERP)** | The line's G/L account, among the accounts of the invoice's company. At first the item's *Revenue account (ERP)*; blank: the invoice's (shown in the empty field). |
+
+Both are kept with the invoice and sent with it: one pay item and one G/L distribution line per invoice line — see [JD Edwards](./erp-integrations.md#jde). The lines scroll sideways in a narrow window. An invoice made for NomaUBL only keeps the AFNOR *Tax* column.
+
+---
+
+## Sent to the ERP when saved \{#send\}
+
+**Send to the ERP when saved**, beside the editor's buttons, appears when an integration is switched on for this kind of invoice — issued for a customer invoice, received for a supplier invoice. It is ticked at first when the invoice's template says *ERP invoices*, unticked otherwise (a blank invoice, an invoice edited or copied).
+
+- **Ticked**: NomaUBL stores the invoice, then it is sent to each integration switched on. A refusal shows at once — *Saved in NomaUBL, but the ERP refused it — … Correct the invoice and save again: it is sent again.* — and the editor stays open. An integration that has already integrated the invoice never sends it twice.
+- **Unticked**: the invoice is saved in NomaUBL only. It goes to the ERP later from its page — see [Sending an invoice](./erp-integrations.md#sending).
+
+Every send is in the [Integration log](./erp-integrations.md#log); what is checked before the ERP is called: [Checks before any Service](./erp-integrations.md#checks).
+
+---
+
+## The number given by the ERP \{#erp-number\}
+
+When an integration switched on for the kind of invoice gives the number, a new invoice's *Document number* reads **Given by the ERP when saved** and cannot be typed. The number is taken at the save, **never before**: a number taken and not used would leave a hole in the series, which French invoicing forbids.
+
+1. The form's own checks run first (required fields, a supplier invoice's number…).
+2. Then what would refuse the invoice once numbered: the activity and type NomaUBL records it under — the template's, else NomaUBL's e-invoicing defaults; neither: refused — and, when it is sent on its save, every check of the integrations (address book, business unit, accounts, the Service's inputs, a tax code without its explanation). A refusal reads *Not saved, and no number taken from the ERP:* followed by what to correct.
+3. Then the ERP's next number is taken, written into the invoice, and the invoice is stored.
+
+If NomaUBL refuses the invoice at that point, the number stays in the form and the next save uses it; closing the editor first warns that the number would be left unused. In test mode the integration takes no number: the editor says so, the inputs are in the integration log, and the invoice is not saved. How JD Edwards numbers (by system, or by company and fiscal year): [JD Edwards](./erp-integrations.md#jde).
+
+---
+
+## Supplier invoices entered by hand \{#supplier-invoices\}
+
+A supplier's invoice that did not come through the platform — on paper, as a PDF by e-mail — is entered in the same editor, started from a template whose *Integration* section says **Supplier invoices** (delivered: **Supplier invoice**, type 380, document type `PV`, due in 30 days).
+
+| Section | On a supplier invoice |
+|---|---|
+| **Supplier** | *A supplier of the address book…* — the entries flagged *Supplier* (Gamma SAS): the seller, its terms and its tax code. |
+| **Customer** | **Our company** — the company that received the invoice, as the UBL defaults describe it; picking the company in the header sets it too. |
+| **Invoice Header** | **Supplier's invoice number** (BT-1), as the supplier wrote it — required; the ERP keeps it with the voucher. The document number is the ERP's when an integration numbers the received invoices. |
+| **Invoice Lines** | The tax code is the supplier's at first; each line takes its own expense account (not the item's revenue account). |
+| **Integration** | The business unit (blank: the supplier's) and the **Expense account**. |
+
+The invoice is saved in NomaUBL **as received**, never sent to the platform, and appears in the received lists like an imported one. This needs a NomaUBL whose invoice creation takes the direction — see [The NomaUBL release it needs](./overview.md#release); an older one keeps it as issued, and the editor says so and does not send it. With *Send to the ERP when saved*, it goes to the integrations of received invoices (JD Edwards: a voucher).
+
+A supplier invoice received from the platform goes to the ERP from its page: [A received invoice](./erp-integrations.md#send-received).
+
+---
+
+## Saving \{#saving\}
+
+**Save the invoice** runs the checks, takes the ERP's number when there is one, stores the invoice through NomaUBL, then sends it when asked. The invoice is recorded in NomaUBL under its template's activity and type — a NomaUBL whose invoice creation takes them, see [The NomaUBL release it needs](./overview.md#release); a blank invoice leaves NomaUBL its own defaults.
+
+Saving closes the editor: a new invoice shows the invoice in place of the editor's tab (*Cancel* goes back to the list the same way); an invoice edited is read again on its page; a copy opens on its own page.
+
+---
+
+## Invoice templates \{#templates\}
+
+A template is an invoice without what makes one invoice: what repeats from one invoice to the next — the customer, the lines, the terms — kept to start the next one.
+
+### Save as template \{#save-as-template\}
+
+**Save as template**, in the footer of a new or edited invoice, asks the template's name (the customer's name proposed), then *Share this template with every user of this environment? Otherwise only you will see it.* — **Share it** or **Keep it to me**. The invoice itself is not saved by it.
+
+### The templates' list \{#template-list\}
+
+**Setup → Integrations → Invoice templates** lists the environment's templates: *Name*, *Description*, *Account*, *Active* (shared), *Owner*, *Times used*, *Last used*. A row opens the template in the invoice editor; **New template** opens an empty one. Each environment keeps its own templates.
+
+### The template editor \{#template-editor\}
+
+The invoice editor, told it fills a template: a banner says so, a card above holds the template's **name**, **description** and **sharing**, and **Save the template** replaces *Save the invoice* — nothing is sent to NomaUBL, and the editor goes back to the list. The header asks only the company and the document type. The template's *Integration* section holds:
+
+| Field | What it sets |
+|---|---|
+| **Its invoices** | *Customer invoices* (issued by our company) or *Supplier invoices* (received, entered by hand: the seller from the address book, the buyer our company). Switching moves our company to the other side. |
+| **Activity (NomaUBL)** | What NomaUBL records its invoices under — NomaUBL's list of activities, or typed (10 characters at most); blank: NomaUBL's default. |
+| **Type (NomaUBL)** | `FACTURE`, `AVOIR`… (20 characters at most); blank: NomaUBL's default. |
+| **ERP** — *ERP invoices* | Its invoices are [ERP invoices](#erp-lines), and *Send to the ERP when saved* is ticked at first on them (unticked on one invoice to keep it). |
+| **Transaction type** | What its invoices start with, changeable on each; blank: each customer's. Customer invoices only. |
+| **Business unit**, **Revenue account** | What its invoices start with, each changeable on the invoice. |
+
+### What a template keeps \{#template-content\}
+
+| Kept | Never kept |
+|---|---|
+| The company and the document type, the seller or supplier, the customer and its address book entry, payment, delivery, notes, discounts and surcharges | The document number and the invoice number |
+| The lines with their items, quantities, prices, VAT, ERP tax codes and accounts | The issue date (the due date is kept as a number of days after it), the invoicing period, the despatch date |
+| The entry form it was filled in (else the installation's default) | The preceding invoices, the order reference, the seller's order number, the despatch reference |
+| Its Integration section | Each line's own dates, order and document references, preceding invoices |
+
+### Delivered templates \{#delivered\}
+
+Two shared templates come with NomaUBL's Liberty application, in each environment: **Customer invoice** (type 380, due 30 days after its date) and **Supplier invoice** (type 380, document type `PV`, received, due in 30 days). They keep their name and stay shared; what they fill may be changed. The job `nomaubl-init-db` adds them where they are missing — one deleted comes back at its next run.
+
+### Who may change a template
+
+A template is offered to its owner and, once shared, to everyone. Only its owner renames it, shares it or deletes it; a delivered one's content may be changed by whoever may edit templates. **New template** and the editor need `invoice.create` in the user's NomaUBL role.
+
+---
+
+## Access
+
+| Role | What it may do here |
+|---|---|
+| E-invoicing reader | The templates' list, read only. |
+| E-invoicing operator | New invoices from the reference data, his own templates, sending invoices to the ERP. |
+| E-invoicing administrator | Everything, the reference data included. |
+
+The editor, *New invoice* and *New template* also need `invoice.create` in the user's NomaUBL role — see [Roles](./setup.md#roles) and [Actions follow the user's NomaUBL role](./setup.md#nomaubl-rights).
+
+---
+
+## Tips & best practices
+
+- **Make a template per recurring invoice**: the customer, the lines and the Integration section set once; a new invoice is then a click and a few quantities.
+- **Set the activity and type on the templates** when NomaUBL's e-invoicing template has no default activity: otherwise NomaUBL refuses the invoice, and no ERP number is taken.
+- **Keep an invoice out of the ERP** by unticking *Send to the ERP when saved*; it can be sent later from its page.
+- **Sync the reference data before the first invoice**: the business units, accounts and tax codes come from the ERP — see [Filled from JD Edwards](./reference-data.md#sync).
+
+---
+
+## NomaUBL — Reference data in Liberty
+Source: https://docs.nomana-it.fr/nomaubl/liberty/reference-data/
+
+NomaUBL in Liberty — the Reference data menu: Items, Address book (as a customer, as a supplier, transaction type), Business units, Accounts and Tax codes — what the invoice editor picks from and what an invoice is posted to in the ERP; typed by hand or synced from JD Edwards by the job nomaubl-reference-sync and its interfaces, a row typed by hand kept, a row gone from the ERP flagged; who may read and change them. Liberty only.
+
+The **Reference data** menu holds what Liberty's [invoice editor](./invoicing.md) picks from and what an invoice is posted to in the ERP: **Items**, **Address book**, **Business units**, **Accounts** and **Tax codes**. Each environment keeps its own rows — test and production apart. The rows are typed by hand, or copied from JD Edwards by the job `nomaubl-reference-sync`.
+
+:::info[Liberty only]
+The reference data belong to NomaUBL's Liberty application, beside NomaUBL's own tables in NomaUBL's database. NomaUBL itself neither reads nor needs them: they serve [invoicing from Liberty](./invoicing.md) and the [ERP integrations](./erp-integrations.md).
+:::
+
+Each screen is a Liberty grid — filters, views, columns, export; a row opens its record form, its fields grouped in tabs. The record forms end with the tab **Origin and changes**: *Origin* (`jde` for a synced row, `manual` for a row typed here), *Gone from the ERP* (the day the ERP stopped giving it), and who changed it last, when and from where.
+
+---
+
+## At a glance
+
+---
+
+## Items \{#items\}
+
+**Reference data → Items**: what an invoice line is picked from. A line picked with an item takes its description, unit, price, VAT and identifiers — see [Lines start with the item](./invoicing.md#items).
+
+| Tab | Fields |
+|---|---|
+| **Item** | *Item* (the code, the key), *Description*, *Family*, *Active*, *Long description*. |
+| **Price and VAT** | *Unit price*, *Currency*, *Unit*, *VAT code*, *VAT rate (%)*, *Exemption reason*, **Revenue account (ERP)** — the G/L account an ERP invoice's line takes at first. |
+| **Identifiers** | *GTIN*, *Classification*, *Classification list*. |
+| **Origin and changes** | *Origin*, *JD Edwards item number*, *Gone from the ERP*, the audit fields. |
+
+The **VAT code** is picked among the ERP's tax codes in force ([Tax codes](#tax-codes)) — or, without an ERP, NomaUBL's AFNOR VAT categories. An item with a VAT code of its own keeps it on its lines (a reduced rate, an exempt item); an item without one takes its customer's. JD Edwards has no VAT code on the item: the sync never writes one, nor the revenue account, and keeps what is set here.
+
+---
+
+## Address book \{#address-book\}
+
+**Reference data → Address book**: the customers an invoice is addressed to and the suppliers a received one comes from. One entry per JD Edwards address number (*Account*), flagged **Customer**, **Supplier** or both. The invoice editor offers the active customers on a customer invoice and the active suppliers on a [supplier invoice](./invoicing.md#supplier-invoices); a received invoice sent to the ERP finds its supplier here.
+
+| Tab | Fields |
+|---|---|
+| **Address** | *Account*, *Name*, *Trading name*, *Active*, *Customer*, *Supplier*, *SIREN*, *SIRET*, *VAT number*, *Electronic address*, *Its scheme*. |
+| **Address and contact** | *Street*, *Address line 2*, *Postal code*, *City*, *Country*, *Contact*, *E-mail*, *Phone*. |
+| **Usual terms** | *Currency*, *Payment means*, *Payment days* (the due date, in days after the issue date), *Buyer reference*, *Business unit*, *Payment terms*. |
+| **As a customer** | *Transaction type*, *VAT code*, *Tax explanation*. |
+| **As a supplier** | *VAT code*, *Tax explanation*. |
+
+### As a customer, as a supplier \{#as-customer\}
+
+- **Transaction type** — B2B, B2G, B2C, B2BINT…, NomaUBL's document types as the installation describes them: what this customer's invoices are taken as by NomaUBL, unless the template or the invoice says another — see [The Integration section](./invoicing.md#integration). The sync never writes it: set it here.
+- **VAT code** and **Tax explanation** — what JD Edwards posts the invoice with: the customer's (from its receivables setup) on an issued invoice, the supplier's (from its payables setup) on a received one, unless a line has its own code. A tax code without its explanation is refused before the ERP is called — see [Checks before any Service](./erp-integrations.md#checks).
+- **Business unit** (*Usual terms*) — where the ERP records the invoice when the invoice sets none.
+
+---
+
+## Business units \{#business-units\}
+
+**Reference data → Business units**: the business units an invoice is posted under — branch, plant, cost centre. Fields: *Business unit* (the key), *Name*, *Company*, *Business unit type*, *Active*. The invoice editor offers those of the invoice's company — see [The accounts of the invoice's company](./invoicing.md#company-accounts).
+
+---
+
+## Accounts \{#accounts\}
+
+**Reference data → Accounts**: the G/L accounts an invoice's amount is distributed to — the posting accounts only. Fields: *Account* (*business unit.object.subsidiary*, the key), *Name*, *Company*, *Business unit*, *Object account*, *Detail*, *Posting edit code*, *Active*. The invoice editor reads the accounts of the invoice's company only; the screen shows up to 10,000 rows — filter on *Company* to see one company's.
+
+---
+
+## Tax codes \{#tax-codes\}
+
+**Reference data → Tax codes**: the ERP's tax codes, read only — filled by the sync alone. Fields: *Tax code*, *Description*, *VAT rate (%)*, *In force from*, *In force until*, *Active*, *Gone from the ERP*, *Changed on*. One row per dated rate: the editor offers each code's row in force today.
+
+They are what an item's *VAT code* and an [ERP invoice's lines](./invoicing.md#erp-lines) are picked in. A code becomes the UBL's VAT category and rate through the UBL defaults ([VAT rate by source code](../ubl-tools/ubl-defaults/vat-categories.md#vat-rate-by-source)), as NomaUBL converts JD Edwards' invoices.
+
+---
+
+## Filled from JD Edwards \{#sync\}
+
+The job **`nomaubl-reference-sync`** — *Items and address book from JD Edwards* in **Sync → Scheduled jobs** ([Scheduled jobs](./sync-and-jobs.md#scheduled-jobs)) — fills the five screens from JD Edwards, one step per screen: *items*, *address-book*, *business-units*, *accounts*, *tax-codes*. Its schedule *Every night* (02:30) is delivered switched off. Run `nomaubl-init-db` once first: it creates the tables — see [Connecting Liberty to NomaUBL](./setup.md).
+
+Each step is an interface of **Liberty Next → Build → Interfaces** — see [Interfaces](../../liberty/framework/interfaces.md):
+
+| Step | Interface |
+|---|---|
+| items | `nomaubl_items_jde` |
+| address-book | `nomaubl_address_book_jde` |
+| business-units | `nomaubl_business_units_jde` |
+| accounts | `nomaubl_accounts_jde` |
+| tax-codes | `nomaubl_tax_codes_jde` |
+
+What the sync does:
+
+- **Merged** on the environment and the JD Edwards key: a row it brings is added or updated (*Origin* `jde`).
+- **A row typed by hand** (*Origin* `manual`) is never touched.
+- **A row JD Edwards no longer gives** is never deleted — a template may still name it: *Gone from the ERP* takes the day it went, and the row leaves the editor's lists.
+- **What the sync does not write is kept**: an item's VAT code and revenue account, a customer's transaction type.
+- **One environment per interface**: the interfaces write to NomaUBL's main environment. For another environment, copy them and change the environment they write to.
+
+:::info[JD Edwards-specific]
+The sources: the items (F4101) with their base price (F4106 — no branch, customer or group, in EUR, the price that expires last); the address book (F0101 entries flagged A/R or A/P) with the customer master (F03012) or the supplier master (F0401), the address (F0116), the payment terms (F0014) and the e-mail (F01151); the business units (F0006); the posting accounts (F0901); the tax rates / areas (F4008). JD Edwards' codes are not UBL's: the interfaces map the unit (UOM → UN/ECE rec. 20) and the payment instrument (→ UNCL 4461), and read the price in EUR — adjust them to the installation.
+:::
+
+Another ERP: the rows are typed by hand, or brought by an interface of the installation's own into the same screens.
+
+---
+
+## Who may read and change \{#rights\}
+
+| Role | Reference data |
+|---|---|
+| E-invoicing reader | Reads every screen. |
+| E-invoicing operator | Reads every screen; creates invoices from them. |
+| E-invoicing administrator | Adds, changes and deletes rows — *Tax codes* excepted, read only for everyone. |
+
+See [Roles](./setup.md#roles).
+
+---
+
+## Tips & best practices
+
+- **Run the sync before the first invoice**, then switch its nightly schedule on: the editor's lists follow JD Edwards without anyone typing them.
+- **Set what JD Edwards does not hold** — a customer's transaction type, an item's own VAT code or revenue account — here: the sync keeps it.
+- **Type a missing entry by hand** rather than waiting for the next sync: it is kept, and the sync never overwrites it.
+- **A refusal names a missing tax explanation?** Complete the customer's or supplier's tab here, or in JD Edwards' customer or supplier master before the next sync.
+
+---
+
+## NomaUBL — ERP integrations in Liberty
+Source: https://docs.nomana-it.fr/nomaubl/liberty/erp-integrations/
+
+NomaUBL in Liberty — invoices entered in the ERP: Setup → Integrations → ERP integrations (issued or received invoices, on or off per environment, test mode, the ERP Service that enters the invoice and the one that gives its number, the values sent with Insert a value), the JD Edwards receivables and payables delivered with their Services, the checks made before the ERP is called, a refused invoice sent again but never twice, the Integration log, a received invoice's Send to the ERP and the assistant's ERP tools. Liberty only.
+
+An invoice made in Liberty, or received through the platform, is also **entered in the company's ERP**: the customer invoice in the receivables, the supplier invoice as a voucher in the payables, under the same number in both systems. **Setup → Integrations → ERP integrations** says which ERP receives which invoices and what it is given; **IT → Diagnostics → Integration log** keeps every send and its answer. JD Edwards is delivered ready to set; any other ERP — SAP, NetSuite, a custom ERP — is reached through its own Services, without code.
+
+:::info[Liberty only]
+Invoicing into the ERP — the [reference data](./reference-data.md), the [invoice editor's invoicing](./invoicing.md), the invoice templates and the ERP integrations — belongs to NomaUBL's application in Liberty; NomaUBL's own screens do not have it. NomaUBL keeps what it always does with the invoice: the UBL, its validation, the platform and the statuses.
+:::
+
+How an invoice is made and what it is posted with: [Invoicing from Liberty](./invoicing.md). The customers, suppliers, business units, accounts and tax codes the ERP is sent: [Reference data](./reference-data.md).
+
+---
+
+## At a glance
+
+---
+
+## An integration \{#integration\}
+
+**Setup → Integrations → ERP integrations** lists the integrations of the NomaUBL environment picked — test and production keep their own. **Add row** creates one; a row opens its form on three tabs: **Integration**, **Sending** and **Changes** (who changed it, when).
+
+| Field (tab *Integration*) | As a new row | What it says |
+|---|---|---|
+| **Integration** | — | Its code, kept once saved. |
+| **Name** | — | What the editor, the invoice's page and the log call it. |
+| **Invoices** | *Issued (receivables)* | *Issued (receivables)*: the customer invoices. *Received (payables)*: the supplier invoices. |
+| **Service that enters the invoice** | `jde_invoice_entry` | The ERP Service that writes the invoice into the ERP: a list of the Services tagged `erp`. |
+| **Active** | *No* | Whether invoices of its kind are sent to it. |
+| **Test mode** | *Yes* | The checks are made, the Service is not run: the send is logged as *Test (not sent)* and nothing reaches the ERP. |
+
+Several integrations may be active for the same kind of invoice: an invoice is sent to each one.
+
+### When an invoice is sent \{#when-sent\}
+
+An invoice goes to the ERP **only when a user says so**:
+
+- **a customer invoice** made in the editor, when it is saved with **Send to the ERP when saved** ticked — the box shows when an integration of issued invoices is active, and starts ticked for an invoice started from a template of ERP invoices — see [Invoicing from Liberty](./invoicing.md#integration). The ERP's answer is shown at once;
+- **a supplier invoice** entered by hand, the same way, to the integrations of received invoices — see [Supplier invoices](./invoicing.md#supplier-invoices);
+- **any invoice later**, from its page: menu **Platform → Send to the ERP** (shown when an integration of its kind is active). An issued invoice is sent after a confirmation; a received one first opens [what it is posted to](#send-received);
+- from the [Integration log](#log) (**Send again**) or the [assistant](#assistant).
+
+The ERP's refusal never undoes the invoice: it stays saved in NomaUBL and is sent again once corrected.
+
+---
+
+## The Sending tab \{#sending\}
+
+| Field (tab *Sending*) | What it says |
+|---|---|
+| **Service that gives the number** | The ERP Service that numbers a new invoice, when the ERP gives the numbers (blank: NomaUBL's number). The invoice then takes the ERP's next number **when it is saved, never before** — the editor shows *Given by the ERP when saved* —, so the series has no hole; see [The number from the ERP](./invoicing.md#erp-number). The number taken is logged as *Number taken*; in test mode none is taken. |
+| **Values sent** | What the Service that enters the invoice receives — [below](#values-sent). |
+
+When several integrations of a kind are active, the first one that names a Service that gives the number numbers the new invoices.
+
+### Values sent \{#values-sent\}
+
+**Values sent** shows **one field per input of the Service** named on the *Integration* tab, with the input's label, a mark when it is required and the Service's own help line. Until a Service is picked, the field says to pick it first. Each field holds one of three things:
+
+| Written | Sent |
+|---|---|
+| A value as typed: `PV`, `100` | That value. |
+| A name in braces, alone: `{customer.an8}` | The value read in the invoice; nothing there, the input is left out (the Service's default applies). |
+| A text with names in braces: `Invoice {number}` | The text, each name replaced by its value. |
+
+**Insert a value** spares typing the names: the picker above the fields (*Click a field, then insert a value…*, then *Insert a value into « Invoice number »…*) lists every value of the invoice **in words** — *Invoice — its number*, *Customer — ERP number*, *Totals — amount payable*, *Line row — G/L account (its own, its item's, else the invoice's)*… — and puts it in braces where the cursor was, in the field last typed in.
+
+A **list input** — an input made of rows, such as JD Edwards' pay items and G/L distribution — names its list in its own field: `{lines}` gives one row per invoice line, `{vat}` one row per VAT rate. Each field of its rows has a field of its own (*Pay items · AG*), read row by row: `{row.gross}`, `{row.account}`.
+
+**As text** shows the whole as `name = value` lines, one per input, and **As fields** goes back. A value kept under a name the Service does not declare stays shown, flagged as such.
+
+### What the values read \{#what-is-read\}
+
+| Values | Names |
+|---|---|
+| **The invoice** | `{number}`, `{issue_date}`, `{due_date}`, `{currency}`, `{type_code}`, `{kind}`, `{buyer_reference}`, `{order}`, `{contract}`, `{project}`, `{accounting_cost}`, `{period_start}`, `{period_end}`, `{transaction}` (B2B, B2G…) |
+| **Totals** | `{totals.lines}`, `{totals.excl_vat}`, `{totals.vat}`, `{totals.payable}` |
+| **NomaUBL's keys** | `{keys.doc}`, `{keys.dct}`, `{keys.kco}` |
+| **Customer, supplier** (address book) | `{customer.an8}` (ERP number), `{customer.account}`, `{customer.mcu}`, `{customer.tax_code}`, `{customer.tax_explanation}`; the same under `supplier.` |
+| **Posting** | `{erp.mcu}`: the business unit — the invoice's, else its customer's or supplier's; `{erp.ani}`: the default account (revenue or expense) |
+| **Parties of the UBL, payment** | `{buyer.name}`, `{buyer.legal_id}`, `{buyer.vat}`, `{seller.name}`…; `{payment.means}`, `{payment.iban}`, `{payment.terms}` |
+| **Lines** (list `{lines}`) | `{row.number}`, `{row.description}`, `{row.item}`, `{row.quantity}`, `{row.net}`, `{row.taxable}`, `{row.tax}`, `{row.gross}`, `{row.tax_code}`, `{row.account}`, `{row.gl_amount}` |
+| **VAT rates** (list `{vat}`) | `{row.rate}`, `{row.category}`, `{row.taxable}`, `{row.tax}`, `{row.gross}`, `{row.tax_area}`, `{row.exemption_code}` |
+| **Who sends it** | `{user}` |
+
+Each line carries **its share of its VAT rate's amounts** — a whole-invoice discount is spread over the lines of its rate, so the lines add up to the invoice to the cent. Its **tax code** is the one picked on the line, else its item's, else the customer's or supplier's; its **account** the one picked on the line, else its item's revenue account (a customer invoice), else the invoice's. `{row.gl_amount}` is what the ERP distributes: excluding VAT under a VAT tax explanation, including it otherwise — a credit for a customer invoice, a debit for a supplier one.
+
+### Another ERP \{#other-erp\}
+
+An integration names Services, never code: for another ERP, its API connector and two Services built in the Studio — **Liberty Next → Logic → Services**, tagged `erp` — are enough (see [Services](../../liberty/framework/build/services.md)). The Service that enters the invoice ends by returning `DOCUMENT`, the ERP's document (and may return `MESSAGE`); stopping with an error is a refusal, its message the reason. The Service that gives the number receives `KIND`, `DCT`, `KCO` and `ISSUE_DATE` and returns `NUMBER`.
+
+---
+
+## JD Edwards, delivered \{#jde\}
+
+:::info[JDE-specific]
+The job **Create nomaubl's tables** (`nomaubl-init-db`) adds, in each environment where they are missing, two integrations **switched off and in test mode**, their values sent filled in:
+
+- **JD Edwards receivables** — *Issued (receivables)*, the Service `jde_invoice_entry`, its numbers from `jde_next_number`;
+- **JD Edwards payables** — *Received (payables)*, the Service `jde_voucher_entry`, its numbers from `jde_next_number`.
+
+An integration of an earlier version is brought up to date by the same job; one deleted comes back the next time it runs. The three Services are read and changed in **Liberty Next → Logic → Services**; their calls come with the AIS connector, available with NomaUBL too.
+
+| Service | What it goes through in JD Edwards |
+|---|---|
+| **Invoice entered in JD Edwards (P03B11)** — `jde_invoice_entry` | In **one AIS session**, as a user would: *Customer Ledger Inquiry* → *Add*; the invoice header and **a pay item per invoice line**, *OK*; the **G/L distribution**, a line per invoice line, *OK*; then the invoice is **read back** in F03B11 by company, document type, customer and *Reference* (VR01: the invoice's own number). It answers JD Edwards' document number — the one JD Edwards gave when none was sent — and proves the invoice is written. |
+| **Voucher entered in JD Edwards (P0411)** — `jde_voucher_entry` | *Supplier Ledger Inquiry* → *Add* → the voucher, a pay item per invoice line (its remark the line's description) → the G/L distribution, a line per invoice line, a debit → the voucher read back in F0411 by the supplier's invoice number (VINV). Document type *PV* by default. |
+| **Next number from JD Edwards (X0010)** — `jde_next_number` | Reads the company's fiscal year (F0010), then calls X0010GetNextNumber: by system — 03B for an invoice, 04 for a voucher — or, for a document type set up that way, by company and fiscal year. |
+
+A pay item carries AG (gross), ATXA (taxable), STAM (tax), TXA1 (tax area, blank: the customer's or supplier's), EXR1 (tax explanation) and RMK (remark); a G/L line ANI (*business unit.object.subsidiary*, a posting account), AA (amount) and EXR (remark). A warning that holds a form is accepted by pressing *OK* again; a form that does not go on stops the Service with what JD Edwards shows, and JD Edwards' own refusal — an unknown customer, a missing AAI — comes back as the integration's message. How a service goes through several forms: [Several forms in one session](../../liberty/nomajde/ais/services.md#flow).
+:::
+
+---
+
+## Checked before the ERP \{#checks\}
+
+Before any Service runs, whatever the ERP, the invoice is checked; a check that fails is a **refusal that says what is missing and where to set it**, and nothing reaches the ERP:
+
+| Check | Refused when |
+|---|---|
+| **One customer or supplier** | No entry of the address book is the invoice's customer (issued) or supplier (received), or several are. The one picked on the invoice wins; else the entry whose SIREN, VAT number or name is the buyer's or seller's. |
+| **The business unit's company** | The business unit — the invoice's, else the customer's or supplier's — belongs to another company than the invoice's. |
+| **The Service** | The integration names no Service that exists. |
+| **The required inputs** | An input the Service requires has neither a value nor a default. |
+| **The lines' accounts** | When the values sent read `{row.account}`: a line has no account (on the line, its item or the invoice), or an account of another company. |
+| **The tax explanation** | A tax code is sent without its tax explanation — JD Edwards' *Tax Explanation Code Invalid*: the customer or supplier is given one in the address book, or the values sent set it. |
+
+A new invoice whose number the ERP gives goes through the same checks **before the number is taken**, with NomaUBL's activity and type: a refusal is said and no number is used — see [The number from the ERP](./invoicing.md#erp-number).
+
+---
+
+## Sent again, never twice \{#resend\}
+
+A refused invoice is **sent again once the cause is fixed**: saved again from the editor, **Platform → Send to the ERP** on its page, or **Send again** in the [Integration log](#log). Each integration answers in one sentence — *JD Edwards receivables: integrated as 1044.*, *refused — …*.
+
+An integration that **has integrated an invoice never sends it again**: it answers *already integrated as … — not sent again.*, and nothing is written to the ERP. A send in test mode does not count.
+
+---
+
+## Integration log \{#log\}
+
+**IT → Diagnostics → Integration log** lists the sends to the ERPs, **refused first**, then the newest: **Changed on**, **Changed at**, **Integration**, **Invoices**, **Doc**, **Dct**, **Company**, **Result**, **ERP document**, **Message**, **Changed by**, **Last send**.
+
+| Result | Meaning |
+|---|---|
+| **Integrated** | The ERP wrote it: *ERP document* holds its number. |
+| **Refused** | A check or the ERP refused it: *Message* says why. |
+| **Test (not sent)** | Sent by an integration in test mode: nothing reached the ERP. |
+| **Number taken** | The ERP gave a new invoice its number. |
+
+**Every send** above the grid is set to *N*: the list shows each invoice's **last send** by each integration; *Y* shows every send. The row menu of a refused last send offers **Send again** (*Send invoice … to the ERP again?*): the invoice goes again through the integrations of its kind, as its page's *Send to the ERP* does — a received invoice with the posting kept with it.
+
+---
+
+## Send a received invoice to the ERP \{#send-received\}
+
+On a received invoice, **Platform → Send to the ERP** first opens **what it is posted to**, in a dialog named after the integrations of received invoices:
+
+| Part | What it holds |
+|---|---|
+| **Supplier (address book)** | The supplier picked on the invoice, else the one whose SIREN, VAT number or name is the seller's — the line below says how it was found, or that several name the seller, or none: then it is picked here. |
+| **Business unit** | One of the invoice's company; blank: the supplier's. |
+| **Expense account (default)** | The account of a line that has none of its own. |
+| **Lines** | Each line with its description, net and VAT, its **Tax code (ERP)** — blank: the supplier's — and its **Account (ERP)** — blank: the invoice's. |
+
+**Save** keeps the posting with the invoice — *Send again* in the log uses it too; **Save and send** sends it at once. A refusal is shown in the dialog, which stays open with what was set.
+
+---
+
+## Ask the assistant \{#assistant\}
+
+Liberty's [assistant](../../liberty/framework/ai-assistant.md) — in the chat and over [MCP](../../liberty/framework/mcp.md) — has two ERP tools:
+
+- **`nomaubl_erp_status`** reads one invoice and the ERP: issued or received, each active integration and where the invoice stands — *already integrated* (the ERP's document), *ready*, or *refused* before the ERP and why —, what it would be posted with, and its latest sends. It sends nothing.
+- **`nomaubl_erp_send`** sends it, as *Send to the ERP* does: it proposes a card saying what each integration will do, and nothing goes until the user applies it — offered when the assistant's write tools are on.
+
+Three guides lead the assistant step by step: *An invoice and the ERP: sent, refused, sent again*, *Enter a supplier invoice by hand and send it to the ERP*, and *The address book: customers and suppliers*.
+
+---
+
+## Access
+
+**Setup → Integrations → ERP integrations** belongs to the *E-invoicing administrator* role. The operator sends invoices to the ERP — from the editor, an invoice's page, *Send again* and the assistant —; the reader and the operator read the **Integration log** — see [Roles](./setup.md#roles). The tables behind them are created by **Create nomaubl's tables** — see [Invoicing tables](./setup.md#invoicing-tables).
+
+---
+
+## Tips & best practices
+
+- **Leave test mode on until the log reads right.** A test runs every check on real invoices and sends nothing; switch it off, then switch the integration on.
+- **Set the reference data first.** Most refusals come from the address book — a customer missing, a tax explanation blank —, the business units or the accounts: sync them from JD Edwards before the first send.
+- **Correct, then send again.** A refusal says what to fix and where; the invoice stays saved and goes once corrected — never twice.
+- **Use Insert a value.** The picker names every value of the invoice in words: no name to remember, no typing mistake in the braces.
 
 ---
 
@@ -48774,9 +49578,11 @@ The NomaUBL application ships Nomaflow jobs that drive NomaUBL from Liberty. The
 | **Run one of NomaUBL's jobs** (`nomaubl-run-job`) | Has NomaUBL run one of its own scheduled jobs now and waits until it has finished |
 | **Copy JD Edwards' tables for the Explorer** (`nomaubl-jde-copy`, `nomaubl-jde-copy-full`) | Feeds the Data Explorer when NomaUBL's database cannot reach JD Edwards' — see [The Data Explorer's database](./setup.md#explorer-database) |
 | **Liberty users to NomaUBL** (`nomaubl-users-sync`) | Gives Liberty's users their NomaUBL accounts, with the role their Liberty roles map to — see [NomaUBL accounts for Liberty's users](./setup.md#users-sync) |
+| **Items and address book from JD Edwards** (`nomaubl-reference-sync`) | Fills the reference data of invoicing from JD Edwards — items, address book, business units, accounts, tax codes —; its *Every night* schedule (02:30) is off as delivered — see [Synced from JD Edwards](./reference-data.md#sync) |
+| **Create nomaubl's tables** (`nomaubl-init-db`) | Creates or completes the tables of invoicing and adds what is delivered — run once after each upgrade — see [The invoicing tables](./setup.md#invoicing-tables) |
 | **NomaUBL demo corpus** (`nomaubl-demo-data`) | Fills a demonstration instance with fictitious invoices, or resets it — see [Demo corpus](#demo-corpus) |
 
-The menu entries **Sync → Platform import**, **Sync → Status retrieval**, **Setup → Liberty users to NomaUBL** and **Setup → Demo corpus** open the job's page: *Run*, its schedules and its last runs. A run started by hand acts in NomaUBL as the user who started it — an administrator or a superuser as Liberty's account (see [Calls made as Liberty's account](./setup.md#as-liberty)); a scheduled run as Liberty's account.
+The menu entries **Sync → Platform import**, **Sync → Status retrieval**, **Setup → Users & security → Liberty users to NomaUBL** and **Setup → Administration → Demo corpus** open the job's page: *Run*, its schedules and its last runs. A run started by hand acts in NomaUBL as the user who started it — an administrator or a superuser as Liberty's account (see [Calls made as Liberty's account](./setup.md#as-liberty)); a scheduled run as Liberty's account.
 
 ### What a run keeps \{#run-outcome\}
 
@@ -48794,7 +49600,7 @@ A NomaUBL job planned from Nomaflow should have no trigger of its own in NomaUBL
 
 ### Demo corpus \{#demo-corpus\}
 
-**Setup → Demo corpus** runs the job **NomaUBL demo corpus** on a NomaUBL **demonstration** instance, as NomaUBL's *Settings › Global* does — see [Demo corpus](../installation/demo-corpus.md). **Run** asks:
+**Setup → Administration → Demo corpus** runs the job **NomaUBL demo corpus** on a NomaUBL **demonstration** instance, as NomaUBL's *Settings › Global* does — see [Demo corpus](../installation/demo-corpus.md). **Run** asks:
 
 | Parameter | As delivered | What it does |
 |---|---|---|
@@ -48858,9 +49664,12 @@ With **Watched folders** as source, the **Scan** stage scans the folders as save
 
 - **Folder**: *Every folder* or one of them (`#1 – /data/in/invoices → invoices`);
 - **Since (optional)**: a date (`yyyy-MM-dd`) that widens every folder's window for this run; blank keeps each folder's own window;
+- **Until (optional)**: a date (`yyyy-MM-dd`): only the files up to that day — a catch-up run; the folder's last-scan date is left as it was;
+- **One file (optional)**: a file name or a pattern (`INV_2026*.pdf`) within the folder's own: only that file — taken again when replace applies;
+- **Replace**: *As each folder is set*, *Replace* or *No replace* — the invoices already processed are replaced, or not, over each folder's setting, for this run only: it is never saved;
 - **Dry run** lists what would be taken and processes nothing; **Scan and process** asks first, then processes what is new.
 
-The result gives one line per folder — **Found**, **New**, **Already taken**, **Processed**, **Failed**, **Error** — and NomaUBL's log of the run. **Set up the folders** opens [Settings → Watched folders](./settings-and-security.md#watched-folders).
+*Until*, *One file* and *Replace* need NomaUBL 2026.12.09.1; an older NomaUBL ignores them. The result gives one line per folder — **Found**, **New**, **Already taken**, **Processed**, **Failed**, **Error** — and NomaUBL's log of the run. **Set up the folders** opens [Settings → Watched folders](./settings-and-security.md#watched-folders).
 
 ---
 
@@ -48875,6 +49684,7 @@ The **Sync** folder belongs to the *E-invoicing administrator* role. Each call i
 - **Plan in one place.** Either NomaUBL's scheduler or Nomaflow triggers a job, never both.
 - **Use the Nomaflow jobs for alerts.** A Nomaflow run fails when NomaUBL ends with errors, so its alert reaches the team without anyone watching the Scheduled jobs screen.
 - **Dry run first.** On the watched folders, a dry run shows what a scan would take before anything is processed.
+- **Catch up without moving the mark.** *Until* and *One file* take back a period or a file without changing the folders' last-scan date or their settings.
 - **Record after a check.** On Status integrity, record only the *Missing* events once the period checked looks right; tick *Send the notifications* when the notification rules must fire for them.
 
 ---
@@ -48882,7 +49692,7 @@ The **Sync** folder belongs to the *E-invoicing administrator* role. Each call i
 ## NomaUBL — Diagnostics, reports and references in Liberty
 Source: https://docs.nomana-it.fr/nomaubl/liberty/diagnostics-and-reports/
 
-NomaUBL's diagnostics in Liberty (failing rules, integration events by event or by invoice with their error detail, failures, processing log by run or flat, each row's menu to follow the error and ask the assistant, NomaUBL's paging, server log), the reports (integrity checks, audit, implementation, technical), the documentation screens, e-reporting, the VAT declaration and the e-directory — what differs from NomaUBL's own pages.
+NomaUBL's diagnostics in Liberty (failing rules, integration events by event or by invoice with their error detail, failures, processing log by run or flat, each row's menu to follow the error and ask the assistant, NomaUBL's paging, the integration log of the ERP sends, server log), the reports (integrity checks, audit, implementation, technical), the documentation screens, e-reporting, the VAT declaration and the e-directory — what differs from NomaUBL's own pages.
 
 This page gathers the NomaUBL functions that Liberty shows as lists to read and reports to make: the **diagnostics** and the **server log** (menu *IT*), the **reports** (menu *Reports*), the **documentation** (menu *Documentation*), and three pages of *Daily* — **E-reporting**, **VAT declaration** and **E-directory**. NomaUBL produces every figure, report and answer; Liberty draws them and links each line to where it leads.
 
@@ -48894,7 +49704,7 @@ This page gathers the NomaUBL functions that Liberty shows as lists to read and 
 
 ## Diagnostics \{#diagnostics\}
 
-**IT → Diagnostics** holds four screens that follow an error as NomaUBL does. Each opens on its own period (the last 30 days, the last 7 days for the processing log) and has the grid's tools — search, filters, group, columns, export. Documented in NomaUBL: [Diagnostics](../application/diagnostics/overview.md).
+**IT → Diagnostics** holds four screens that follow an error as NomaUBL does, and the **Integration log** of the invoices sent to the ERP. Each opens on its own period (the last 30 days, the last 7 days for the processing log) and has the grid's tools — search, filters, group, columns, export. Documented in NomaUBL: [Diagnostics](../application/diagnostics/overview.md).
 
 | Screen | In Liberty |
 |---|---|
@@ -48902,6 +49712,7 @@ This page gathers the NomaUBL functions that Liberty shows as lists to read and 
 | **Integration events** | The validation and integration findings, newest first; *Unmatched only* keeps the events of no invoice. Two views: **Events**, one line per event, and **By invoice** — NomaUBL's detailed view: every event of the invoices the period finds, gathered under their invoice. A click opens the event's [invoice window](./invoices.md#invoice), or its **Error detail** when it names none. |
 | **Failures** | Every failure in one list, whatever its source — *Validation*, *Rejection*, *Failure*, *Processing*, *Job* — read as a list grouped by day; *Unresolved only* leaves out the resolved ones. A click opens its **Error detail**. See [Failures](../application/diagnostics/failures.md). |
 | **Processing log** | Two views: **Steps** — every run with its file, mode, template, flow, duration, status and number of steps — and **Flat**, each event on its own line with its step. *Runs* shows the *Processing*, the *Scheduled jobs* or *All*. See [Processing Log](../application/diagnostics/processing-log.md). |
+| **Integration log** | Liberty only: each invoice sent to an ERP and its answer — *Integrated*, *Refused* with why, *Test (not sent)*, *Number taken* —, the refused first, each invoice's last send unless **Every send** is set to *Y*; **Send again** on a refused one. See [Integration log](./erp-integrations.md#log). |
 
 On *Failing rules* and *Integration events*, NomaUBL's category sits at the top: **All**, **UBL** (the validation rules) or **Integration** (the processing errors).
 
@@ -48992,7 +49803,7 @@ The CA3 PDF NomaUBL sends is taken up to the endpoint's *Largest answer (MB)* (2
 
 ## Access
 
-The reader, operator and administrator roles see the diagnostics, the audit report, e-reporting, the VAT declaration, the e-directory, the release notes and the e-invoicing documentation. Generating, resending or regenerating an e-report, the integrity checks, the other reports, the server log, the upgrades and the developer documentation belong to the administrator. The developer role sees the diagnostics and the documentation — see [Roles](./setup.md#roles). *Ask the assistant* is offered to the users whose role allows the chat.
+The reader, operator and administrator roles see the diagnostics, the audit report, e-reporting, the VAT declaration, the e-directory, the release notes and the e-invoicing documentation. Generating, resending or regenerating an e-report, the integrity checks, the other reports, the server log, the upgrades and the developer documentation belong to the administrator. The developer role sees the diagnostics and the documentation — see [Roles](./setup.md#roles). *Send again* in the integration log belongs to the operator and the administrator. *Ask the assistant* is offered to the users whose role allows the chat.
 
 ---
 
@@ -49010,7 +49821,7 @@ Source: https://docs.nomana-it.fr/nomaubl/liberty/setup-editors/
 
 NomaUBL in Liberty — the Setup editors (Document editor with its Rules as decision tables and its Identification as one table, XSL editor with Edit / Validate / Result, PDF to XML, UBL defaults, PDF templates, Actions, File versions, Promotion) and the Processing pages (Process, Extract and process, Validate only, Extraction): what Liberty adds to NomaUBL's own editors.
 
-The **Setup** folder of the NomaUBL application in Liberty holds the editors that decide how a document becomes an invoice — the Document editor, the XSL editor, the UBL defaults, PDF to XML, the PDF templates, the Actions —, the tools that move a configuration (File versions, Promotion) and the Security and Settings pages ([Settings and security](./settings-and-security.md)). The **Processing** folder runs a document through all that by hand.
+The **Setup** folder of the NomaUBL application in Liberty holds, under *Documents*, the editors that decide how a document becomes an invoice — the Document editor, the XSL editor, the UBL defaults, the PDF templates, PDF to XML —, under *Integrations* the Actions beside the [ERP integrations](./erp-integrations.md), under *Administration* the tools that move a configuration (File versions, Promotion) and the Settings, and under *Users & security* the Security page ([Settings and security](./settings-and-security.md)). The **Processing** folder runs a document through all that by hand.
 
 Each editor reads and writes through NomaUBL: what a setting means, how a stylesheet or a layout is written back, is NomaUBL's own code, so a document set up in Liberty holds exactly what NomaUBL's own page would write. NomaUBL's pages describe every field; this page describes what Liberty draws differently or adds — summed up, editor by editor, in [Setup editors rebuilt](./overview.md#editors).
 
@@ -49024,7 +49835,7 @@ Every editor of this page shares the same conventions: **Discard** and **Save** 
 
 ## Document editor \{#document-editor\}
 
-**Setup → Document editor** — NomaUBL's [Documents](../management/documents.md) editor — opens on the **documents as a list**, one row each: its name and description, what it **Reads** (*XML spool*, *Text PDF*, *UBL*, *Connector*), its **Direction** (*↑ Issued*, *↓ Received*), its **Mapping**, what it is **Cut by** (the burst key) and what it **Adds** (pre-transform, RTF layout, readable PDF, attachment, PDF template, rules, processing, enrichment). A few letters find a document, a mapping or a burst key; chips filter on what it reads and its direction. **+ New document** and **Import** sit above the list.
+**Setup → Documents → Document editor** — NomaUBL's [Documents](../management/documents.md) editor — opens on the **documents as a list**, one row each: its name and description, what it **Reads** (*XML spool*, *Text PDF*, *UBL*, *Connector*), its **Direction** (*↑ Issued*, *↓ Received*), its **Mapping**, what it is **Cut by** (the burst key) and what it **Adds** (pre-transform, RTF layout, readable PDF, attachment, PDF template, rules, processing, enrichment). A few letters find a document, a mapping or a burst key; chips filter on what it reads and its direction. **+ New document** and **Import** sit above the list.
 
 A document opens with a bar — **← Settings**, *Document templates › name*, **Export**, **Copy**, **Remove** —, its **Description** (shown under its name in the list, editable at any time) and **NomaUBL's steps** as a strip: *Source*, *Identification*, *Enrichment*, *Rules*, *UBL*, *Output*, *Advanced*, each saying what it holds (*10 of 12 set*, *3 rule(s) · 1 processing*…). Every form reads top to bottom, one field per row: its label, hint and key on the left, its control on the right. Only the keys that changed are saved.
 
@@ -49063,7 +49874,7 @@ Each line shows its name, its conditions as chips and its result. Opened, it edi
 
 ## XSL editor \{#xsl-editor\}
 
-**Setup → XSL editor** — NomaUBL's [XSL Editor](../ubl-tools/xsl-editor.md) — edits a document's mapping. The bar holds **Mapping** (a stylesheet of NomaUBL's folder), **+ New transform** (a new mapping started from NomaUBL's template), **Sample** and, once a sample is loaded, a second row with **Processed as**, the **Rule set** and its *Required m / n mapped*, and **Map with AI**. The editor works in three stages: **Edit**, **Validate**, **Result**.
+**Setup → Documents → XSL editor** — NomaUBL's [XSL Editor](../ubl-tools/xsl-editor.md) — edits a document's mapping. The bar holds **Mapping** (a stylesheet of NomaUBL's folder), **+ New transform** (a new mapping started from NomaUBL's template), **Sample** and, once a sample is loaded, a second row with **Processed as**, the **Rule set** and its *Required m / n mapped*, and **Map with AI**. The editor works in three stages: **Edit**, **Validate**, **Result**.
 
 ### Edit \{#xsl-edit\}
 
@@ -49094,7 +49905,7 @@ A sample holding **several invoices** is cut as a run cuts it — by the documen
 
 ## PDF to XML \{#pdf-to-xml\}
 
-**Setup → PDF to XML** — NomaUBL's [PDF to XML](../processing/pdf-to-xml.md) — sets up how a PDF becomes the XML its mapping reads. The bar above picks the PDF, its kind — *Text PDF* or *JD Edwards PDF* — and the document whose settings apply; the work follows in stages: **Invoice and key**, **Identification**, **Lines**, **VAT summary** and **Result** (each invoice's lines checked against its total). A JD Edwards PDF has no *Lines* nor *VAT summary* stage: the bar adds its **Manifest** and a **Starter manifest** button.
+**Setup → Documents → PDF to XML** — NomaUBL's [PDF to XML](../processing/pdf-to-xml.md) — sets up how a PDF becomes the XML its mapping reads. The bar above picks the PDF, its kind — *Text PDF* or *JD Edwards PDF* — and the document whose settings apply; the work follows in stages: **Invoice and key**, **Identification**, **Lines**, **VAT summary** and **Result** (each invoice's lines checked against its total). A JD Edwards PDF has no *Lines* nor *VAT summary* stage: the bar adds its **Manifest** and a **Starter manifest** button.
 
 The table of lines is set one setting at a time: a card is picked — **Table header**, **End of the lines**, **Rows to ignore**, the VAT summary's header, columns and rates — and the rows answer for it alone (a drag over the header's rows, a click on the row after the lines). Every row shows what the settings make of it, in its colour (*Header*, *Line*, *Ignored*, *End*…), and each pick is tried on the PDF at once. The settings written from the clicks stay readable and editable under *What the settings say*. A text PDF is read as **Rows**, **The PDF** or **XML**; a JD Edwards PDF as **Elements**, **The PDF** or **XML**. **Save…** keeps the settings in an existing document or in a new one.
 
@@ -49102,7 +49913,7 @@ The table of lines is set one setting at a time: a card is picked — **Table he
 
 ## UBL defaults \{#ubl-defaults\}
 
-**Setup → UBL defaults** — NomaUBL's [UBL defaults](../ubl-tools/ubl-defaults/overview.md) — edits the values every UBL transform falls back on (`ubl-defaults.xsl`) and a document's own values. **Editing** picks the shared defaults or a document. The thirteen sections are listed on the left with what each holds — *Header*, *Scheme IDs*, *Invoice type*, *Profile ID*, *Payment*, *Units*, *Currency*, *Document type*, *VAT*, *Allowances / charges*, *Item line*, *Suppliers*, *Notes* —, the picked one beside: one field per row, the mappings as tables, the rules as a decision table in their order with what applies *otherwise*, the seller companies as cards to order (the first gives every value another lacks), the legal notes general or a company's own.
+**Setup → Documents → UBL defaults** — NomaUBL's [UBL defaults](../ubl-tools/ubl-defaults/overview.md) — edits the values every UBL transform falls back on (`ubl-defaults.xsl`) and a document's own values. **Editing** picks the shared defaults or a document. The thirteen sections are listed on the left with what each holds — *Header*, *Scheme IDs*, *Invoice type*, *Profile ID*, *Payment*, *Units*, *Currency*, *Document type*, *VAT*, *Allowances / charges*, *Item line*, *Suppliers*, *Notes* —, the picked one beside: one field per row, the mappings as tables, the rules as a decision table in their order with what applies *otherwise*, the seller companies as cards to order (the first gives every value another lacks), the legal notes general or a company's own.
 
 On a document, a section **Follows the shared defaults** (shown greyed) or is overridden (**Override for this file**, **Remove the override**); the shared value is said beside each field, marked when it differs.
 
@@ -49112,7 +49923,7 @@ Before the save, Liberty lists what NomaUBL would drop or refuse — a mapping o
 
 ## PDF templates \{#pdf-templates\}
 
-**Setup → PDF templates** — NomaUBL's [PDF templates](../management/pdf-templates.md) — edits the layouts of the readable PDF on Liberty's document designer, one template at a time, in two tabs:
+**Setup → Documents → PDF templates** — NomaUBL's [PDF templates](../management/pdf-templates.md) — edits the layouts of the readable PDF on Liberty's document designer, one template at a time, in two tabs:
 
 - **Layout**: the whole page's settings in a strip (**Style** classic or modern, **Accent**, **Logo**, **Dates**, **Decimals** of amounts, prices and quantities, trailing zeros); the sections in print order, each saying what it shows, dragged, added, removed; **the real PDF in the middle** — the *Sample invoice*, *An invoice* or *My UBL…*, in French or English —, a section picked by a click on it, its options beside. A block is edited as it prints, with the invoice's values: parts added in plain words (a label and a value, a text with values, a list, a legal mention, an image, a line, some space) or NomaUBL's ready-made blocks (bank details, payment terms, delivery, item attributes), dragged onto a *+ add here*; *Advanced* keeps the tree of parts and paths. The block editor opens from **Edit the block** on a custom block, or on a section's block option, and returns with **Apply to the template**. *Add a section* offers the section types the template does not use yet, and *+ Custom block*.
 - **Printed texts**: the PDF stays beside the texts; every text the PDF prints, by part, in English and French, the default shown, a change marked and reset, another template's texts copied.
@@ -49123,7 +49934,7 @@ NomaUBL's own templates are read only: **Copy** them to change them. **Make it t
 
 ## Actions \{#actions\}
 
-**Setup → Actions** — NomaUBL's [Action Bindings](../management/actions.md) — edits the buttons an invoice offers, each a chain of calls. **Scope** picks the default (every company) or a company's own, which replaces it for that company's invoices. On the left, the **Platform actions** (NomaUBL's seven, bound or not, the statuses each is offered on) and the **Custom actions** (**+ Custom action**); nothing is picked on arrival.
+**Setup → Integrations → Actions** — NomaUBL's [Action Bindings](../management/actions.md) — edits the buttons an invoice offers, each a chain of calls. **Scope** picks the default (every company) or a company's own, which replaces it for that company's invoices. On the left, the **Platform actions** (NomaUBL's seven, bound or not, the statuses each is offered on) and the **Custom actions** (**+ Custom action**); nothing is picked on arrival.
 
 The picked action is drawn **as its chain** — the user's click, then each call in order —, the picked call edited below it: **Connector** (one of NomaUBL's API or SQL connectors), **Endpoint** or **Query**, **Parameters** filled from the target's own with their defaults (the `{ }` button puts an invoice field where the cursor is; a call reads an earlier one's answer as `{call.N.field}`), **When it fails** (*Stop the chain* or *Go on with the next call*). An incomplete call is marked and refused at Save. **Unbind** removes every call of a platform action.
 
@@ -49131,7 +49942,7 @@ The picked action is drawn **as its chain** — the user's click, then each call
 
 ## File versions \{#file-versions\}
 
-**Setup → File versions** — NomaUBL's [File Versions](../management/file-versions.md) — shows the files NomaUBL keeps versions of as a **folder tree**, found by a few letters, every folder folded. The picked file's history is beside it: the **live** file, the **framework** version an upgrade left (to review and merge), then each version with where it came from, who and why.
+**Setup → Administration → File versions** — NomaUBL's [File Versions](../management/file-versions.md) — shows the files NomaUBL keeps versions of as a **folder tree**, found by a few letters, every folder folded. The picked file's history is beside it: the **live** file, the **framework** version an upgrade left (to review and merge), then each version with where it came from, who and why.
 
 Two lines ticked are **compared** side by side; a version is **restored** (asked first, the current file kept as a version) or downloaded; a text file is edited live (**Edit the live file**, **Save as a new version**) or **Upload a new version**. The comment says who did it in Liberty. The **Package** mode ticks files or whole folders to **Export** as a ZIP, or **Import a ZIP…** after a confirmation.
 
@@ -49139,7 +49950,7 @@ Two lines ticked are **compared** side by side; a version is **restored** (asked
 
 ## Promotion \{#promotion\}
 
-**Setup → Promotion** — NomaUBL's [Promotion](../management/promotion.md) — moves templates, lists, jobs, connectors and settings to another NomaUBL instance, in three modes:
+**Setup → Administration → Promotion** — NomaUBL's [Promotion](../management/promotion.md) — moves templates, lists, jobs, connectors and settings to another NomaUBL instance, in three modes:
 
 - **Build and promote**: the items by kind, found by a few letters, a kind ticked whole; what each takes along (the items it names, its files) is ticked with it and said. Beside, the selection, the **Target instance** (from [Promotion targets](./settings-and-security.md#lists-of-entries)), what to do with what the target already has (*Replace with mine*, *Keep theirs, add new only*) and a **Comment**. **Check on …** gives the target's plan first — *new*, *changed*, *identical*, *skipped*, *only there*, a changed item's differences key by key —, nothing written; **Promote** then writes, after a confirmation. **Download as a package** saves the selection.
 - **Import a package**: a package exported by another instance, read first (its plan), applied after a confirmation.
@@ -49199,9 +50010,9 @@ Each call is made as the signed-in user: NomaUBL applies his own rights too — 
 ## NomaUBL — Settings and security in Liberty
 Source: https://docs.nomana-it.fr/nomaubl/liberty/settings-and-security/
 
-NomaUBL in Liberty — the Settings page (a home of areas, each setting as a form in NomaUBL's stages, lists of entries, list views, value lists, status catalogues, document types, print queue, watermarks, watched folders, promotion targets, entry forms, licence, company settings) and Setup → Security with its Accounts (Push a Liberty user) and Roles (Copy, Create the standard roles).
+NomaUBL in Liberty — the Settings page (a home of areas, each setting as a form in NomaUBL's stages, lists of entries, list views, value lists, status catalogues, document types, print queue, watermarks, watched folders, promotion targets, entry forms, licence, company settings) and Setup → Users & security → Security with its Accounts (Push a Liberty user) and Roles (Copy, Create the standard roles).
 
-**Setup → Settings** shows every NomaUBL setting, grouped as NomaUBL's own [Settings](../configuration/settings-overview.md) page groups them, and changes them where NomaUBL keeps them. **Setup → Security** manages NomaUBL's accounts and roles. NomaUBL's pages describe what each setting does; this page describes how Liberty draws and edits them.
+**Setup → Administration → Settings** shows every NomaUBL setting, grouped as NomaUBL's own [Settings](../configuration/settings-overview.md) page groups them, and changes them where NomaUBL keeps them. **Setup → Users & security → Security** manages NomaUBL's accounts and roles. NomaUBL's pages describe what each setting does; this page describes how Liberty draws and edits them.
 
 Each form is drawn from NomaUBL's **settings reference** — the description NomaUBL generates from its own editors —, so a setting NomaUBL adds or changes arrives with its next release, labelled, grouped and conditioned as NomaUBL's editor shows it.
 
@@ -49213,7 +50024,7 @@ Each form is drawn from NomaUBL's **settings reference** — the description Nom
 
 ## The home \{#settings-home\}
 
-The page opens on a **home**: the areas as tiles in NomaUBL's order — *Platform*, *Security*, *E-invoicing*, *E-reporting*, *Jobs & inbound*, *Views & UI*, *API connectors*, *SQL connectors*, *FTP connectors*, *Reference data*, *Custom data* —, each listing its settings by name with what it holds (a long area folded past six, *+ n more*). The search above them finds a setting or a field it holds. The document templates have a page of their own, the [Document editor](./setup-editors.md#document-editor); the accounts and roles are under [Setup → Security](#security).
+The page opens on a **home**: the areas as tiles in NomaUBL's order — *Platform*, *Security*, *E-invoicing*, *E-reporting*, *Jobs & inbound*, *Views & UI*, *API connectors*, *SQL connectors*, *FTP connectors*, *Reference data*, *Custom data* —, each listing its settings by name with what it holds (a long area folded past six, *+ n more*). The search above them finds a setting or a field it holds. The document templates have a page of their own, the [Document editor](./setup-editors.md#document-editor); the accounts and roles are under [Setup → Users & security → Security](#security).
 
 A setting picked takes the whole page. A bar above it says where it is (*area › setting*) with **← Settings** back to the home, **Copy** and **Remove**:
 
@@ -49306,7 +50117,7 @@ The print queue and the BI Publisher watermarks only concern a JD Edwards source
 | **Scan** | **Files taken** (since the last scan, or every file), **Overlap (hours)** and **Last scan** when the scan takes the files since the last one, **Must be mounted** |
 | **Batch** | **Mode**, **Platform**, **Replace what exists** |
 
-Each field carries its help line. The save goes through NomaUBL's own checks (a directory and a template on each folder). **Scan now** opens [Sync → Documents to process](./sync-and-jobs.md#watched-folders) on the watched folders.
+Each field carries its help line. The save goes through NomaUBL's own checks (a directory and a template on each folder). **Scan now** opens [Sync → Documents to process](./sync-and-jobs.md#watched-folders) on the watched folders, where one run can be narrowed — *Until* a date, *One file*, *Replace* or not — without changing what is set here.
 
 ---
 
@@ -49320,9 +50131,9 @@ Each field carries its help line. The save goes through NomaUBL's own checks (a 
 
 ---
 
-## Setup → Security \{#security\}
+## Setup → Users & security → Security \{#security\}
 
-**Setup → Security** is one page with two tabs, **Accounts** and **Roles** — NomaUBL's [Users](../configuration/security/users.md) and [Roles](../configuration/security/roles.md).
+**Setup → Users & security → Security** is one page with two tabs, **Accounts** and **Roles** — NomaUBL's [Users](../configuration/security/users.md) and [Roles](../configuration/security/roles.md).
 
 ### Accounts \{#accounts\}
 
@@ -49379,17 +50190,18 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
 
   
     Versions
+    2026.12.07.1 · 2026-12-07
     2026.12.02.1 · 2026-12-02
     2026.12.01.1 · 2026-12-01
     2026.11.30.1 · 2026-11-30
     2026.11.27.1 · 2026-11-27
     2026.11.26.1 · 2026-11-26
-    2026.11.25.1 · 2026-11-25
   
   
-    All versions (142)
+    All versions (143)
     
       2026-11
+      2026.11.25.1 · 2026-11-25
       2026.11.23.1 · 2026-11-23
       2026.11.21.1 · 2026-11-21
       2026.11.20.1 · 2026-11-20
@@ -49551,6 +50363,33 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
   
 
 {/* versions:end */}
+
+---
+
+## 2026.12.09.1 — 2026-12-09 \{#v2026-12-09-1\}
+
+### Fixes
+
+- **JD Edwards PDFs: an invoice ending on a page that shows only its header no longer swallows the next one.** When JD Edwards printed a last page holding only the page header after an invoice's totals, the following invoice was read under the previous number: its lines and totals were processed as that invoice and it was never created itself. Each invoice now stands on its own; the files concerned can be converted and processed again.
+
+### Improvements
+
+- **Supplier invoices entered by hand through the API.** The invoice creation route accepts a direction: a supplier invoice that did not come through the platform (a paper invoice) is stored as received, with the supplier as counterparty, and appears in the received lists, the purchase e-reporting and the statistics like an imported one. It is never sent to the platform. Saving such an invoice again keeps its direction. A user whose data scope leaves out that direction is refused.
+- **Watched folders: replace for one run.** "Run now" takes a Replace choice (folder setting, Replace, No replace) that applies to that run only, over each folder's own setting. With a file name, it reprocesses a PDF that was converted wrongly although it was already processed; invoices protected by their status keep their usual rules. Command line: `--replace` / `--no-replace`.
+- **Activity and type of an invoice created through the API.** The invoice creation route accepts an optional activity and type, so an application creating invoices (for example from invoice templates) records each one under its own activity and type without relying on a single installation default. A value given replaces the stored one when the invoice is saved again; without it, nothing changes. A value too long for its column is refused before anything is saved.
+
+---
+
+## 2026.12.08.1 — 2026-12-08 \{#v2026-12-08-1\}
+
+### Fixes
+
+- **XML and PDF spools are processed again (regression of 2026.12.02.1).** Every invoice failed with "Fin prématurée du fichier" (premature end of file): the invoice was written out empty before the UBL step. The same fault emptied the archived source, the readable PDF added to the UBL, spool enrichment, notes edited in the invoice window and the e-reporting file. Invoices that failed since the upgrade can be processed again.
+- **Lines turned into a document charge keep their sign on documents with negative amounts.** On a credit note issued with negative amounts (no sign inversion), freight carried as a document charge was written as a positive charge, so the lines total no longer matched the sum of the lines. The charge now keeps the sign of the lines it replaces; invoices and inverted credit notes are unchanged. Run the upgrade so document stylesheets take the fix.
+
+### Improvements
+
+- **Watched folders: catch-up for one day or one file.** "Run now" takes a folder, a From and a To date (same date = one day) and a file name or pattern, to pick up a missing PDF without waiting for the next scan. Such a run leaves the last-scan mark unchanged and still skips files already processed. Command line: `--until` and `--file`.
 
 ---
 

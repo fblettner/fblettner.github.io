@@ -207,13 +207,14 @@ The object the page receives is a contract: a field is added, never renamed or r
 | `PdfView`, `parseRegions` | A PDF drawn with the regions a server drew; with `ui.DocDesigner` and `ui.BlockTree`, a document designer — see the [Page kit](./page-kit.md#designer). | 19 |
 | `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Files sent to a function and a file it answers; with `ui.DropZone`, `ui.pickFiles` and `ui.FileViewer` — see [Files in and out of a function](#files). | 20 |
 
-#### Versions 21 to 23 \{#page-contract-latest\}
+#### Versions 21 to 24 \{#page-contract-latest\}
 
 | Field | Gives | Version |
 |---|---|---|
 | `rights(screen)` | The rights the signed-in user holds in the application, as one of its screens reads them — see [below](#page-rights). | 21 |
 | `Kpi` with `small` | A compact figure card, for a strip of them — see the [Page kit](./page-kit.md#figures). | 22 |
 | `askAssistant(question, { send })` | The assistant asked a question from the page — see [below](#page-assistant). | 23 |
+| `useOpen()` with `{ replace: true }` | A route opened in place of the page, its tab closed — see [below](#page-tab). | 24 |
 
 The shared components of `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) are added without a version of their own: a page checks that a recent one is there (`ui.TickCards`) before relying on it.
 
@@ -246,6 +247,7 @@ An installation may reword these texts, or add a language, in its own `locales` 
 | `usePeriod(own?, basis?)` | The page's period as the user left it, kept per user on the server — it follows the user to another browser. Without a pick of their own: the page's menu entry's **Opens on**, else the application's **Default period (dashboards)**, else `own`. Gives `{ ready, preset, range, basis, set, setBasis }`: wait for `ready` before reading the figures. |
 | `useDirtyGuard(dirty)` | The page holds unsaved changes: closing its tab, switching the language or the environment, or reloading the browser asks first, and the tab is marked. |
 | `useOpen()` with `{ inline: true }` | Opens an application's page **over** this one in the same tab, as a screen's in-place drill: the opener stays as it was left, the crumbs above lead back. Without `inline`, **Drill-downs open inside the current tab** in [App settings](../build/settings-app.md#display) decides. |
+| `useOpen()` with `{ replace: true }` | Opens the route **in place of** this page, as the **Back** button does: the page's tab is closed — for a page opened over another, that drill is closed — and the route opens. A form page saved shows what it made (the new record's page) instead of staying open in a tab of its own. |
 | `useBack()` | Closes a page opened over another one and shows that one again (after a delete); `null` on the tab's own page. |
 
 #### The assistant on a page \{#page-assistant\}

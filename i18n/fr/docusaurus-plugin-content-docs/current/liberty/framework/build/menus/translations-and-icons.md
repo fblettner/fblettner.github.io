@@ -124,25 +124,25 @@ Traduire aussi les dossiers : leur libellé est ce que l'utilisateur voit en pre
 
 | Nom | Nom | Nom | Nom |
 |---|---|---|---|
-| `activity` | `externallink` | `link` | `shieldalert` |
-| `alert` | `eye` | `lock` | `shieldcheck` |
-| `arrowdown` | `file` | `mail` | `sparkles` |
-| `arrowup` | `filebarchart` | `mailopen` | `table` |
-| `barchart` | `filetext` | `messagesquare` | `tag` |
-| `bell` | `filter` | `network` | `trash` |
-| `belloff` | `filterx` | `package` | `trendingup` |
-| `bellring` | `folder` | `palette` | `upload` |
-| `book` | `folderplus` | `pause` | `user` |
-| `briefcase` | `folderup` | `play` | `usercheck` |
-| `building` | `gitcompare` | `plus` | `users` |
-| `calendar` | `globe` | `receipt` | `wand` |
-| `check` | `grid` | `refreshcw` | `workflow` |
-| `clock` | `harddrive` | `rocket` | `wrench` |
-| `code` | `history` | `search` | `zap` |
-| `compass` | `key` | `send` |  |
-| `database` | `layers` | `settings` |  |
-| `download` | `layoutdashboard` | `shield` |  |
+| `activity` | `externallink` | `link` | `shield` |
+| `alert` | `eye` | `lock` | `shieldalert` |
+| `arrowdown` | `file` | `mail` | `shieldcheck` |
+| `arrowup` | `filebarchart` | `mailopen` | `sparkles` |
+| `barchart` | `filetext` | `messagesquare` | `table` |
+| `bell` | `filter` | `network` | `tag` |
+| `belloff` | `filterx` | `package` | `trash` |
+| `bellring` | `folder` | `palette` | `trendingup` |
+| `book` | `folderplus` | `pause` | `upload` |
+| `briefcase` | `folderup` | `percent` | `user` |
+| `building` | `gitcompare` | `play` | `usercheck` |
+| `calendar` | `globe` | `plus` | `users` |
+| `check` | `grid` | `receipt` | `wand` |
+| `clock` | `harddrive` | `refreshcw` | `workflow` |
+| `code` | `history` | `rocket` | `wrench` |
+| `compass` | `key` | `search` | `zap` |
+| `database` | `layers` | `send` |   |
+| `download` | `layoutdashboard` | `settings` |   |
 
 Tout autre nom n'affiche aucune icône, sans erreur. Le champ **Icône** de l'onglet **General** se saisit en texte : y taper l'un de ces noms.
 
-Choix courants : `shield` pour la sécurité, `users` / `user` pour les personnes, `key` pour les rôles, `database` / `table` pour les données, `barchart` / `trendingup` pour les rapports, `settings` pour l'administration, `folder` pour les dossiers simples.
+Choix courants : `shield` pour la sécurité, `users` / `user` pour les personnes, `key` pour les rôles, `database` / `table` pour les données, `barchart` / `trendingup` pour les rapports, `percent` pour les taux et les taxes, `settings` pour l'administration, `folder` pour les dossiers simples.

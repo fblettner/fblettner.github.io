@@ -1,7 +1,7 @@
 ---
 title: Interfaces
 description: "Liberty Next → Build → Interfaces, the framework's small ETL: read a source — a table with its joins and the columns ticked, a query of one's own, or an API endpoint —, every row or only the rows changed, transform each column by a rule or copy it as it is, and write it to a table of another database, added, replacing its rows, merged on keys (the rows gone from the source kept, deleted or flagged) or created anew; preview without writing, run now, or schedule it in a Nomaflow job."
-keywords: [Liberty Next, interfaces, ETL, data integration, source, target, mapping, rules, joins, columns read, schema tokens, "#SCHEMA#", database link, API endpoint, delta, watermark, full load, deleted rows, JD Edwards, JD Edwards date, implied decimals, merge, append, replace, recreate, preview, Nomaflow, interface step]
+keywords: [Liberty Next, interfaces, ETL, data integration, source, target, mapping, rules, joins, columns read, schema tokens, "#SCHEMA#", database link, API endpoint, delta, watermark, full load, deleted rows, JD Edwards, JD Edwards date, implied decimals, merge, append, replace, recreate, preview, Nomaflow, interface step, merge keeps unwritten columns, only the rows where, flag as a Julian date]
 ---
 
 # Interfaces
@@ -344,7 +344,7 @@ Under the lines: **Auto map**, **Add a column** and **Back to a plain copy**, wh
 | *Upper case*, *Lower case* | — | The text in upper or lower case. |
 | *A fixed value* | value | The same value on every row, whatever the source. |
 | *A value when empty* | value | The value read, or this one when it is empty or blank. |
-| *Columns joined* | columns, separated by commas; separator | The values of these source columns, each trimmed, joined by the separator: `ABALPH, ALCTY1` with ` - `. |
+| *Columns joined* | columns, separated by commas; separator; skip a blank part (yes) | The values of these source columns, each trimmed, joined by the separator: `ABALPH, ALCTY1` with ` - `. With `yes` in the third box, a blank value is left out with its separator — `GMMCU, GMOBJ, GMSUB` joined by `.` give `61100.5200` when the subsidiary is blank, not `61100.5200.`, as JD Edwards writes an account. |
 | *Part of the text* | from character (1…); length | The text from that character — `1` is the first —, over that length (empty: to the end). |
 | *Replace a text* | text replaced; replaced by | Every occurrence replaced. |
 | *Values mapped* | `C=customer; V=supplier`; otherwise | The value read, trimmed, looked up in the list; not found: the *otherwise* value, or the value as it is when *otherwise* is empty. |
@@ -379,10 +379,12 @@ Under the fields, a line gives the columns of the table — or says *This table 
 |---|---|
 | *Add to the table* | Adds the rows read to those already there. |
 | *Replace its rows* | Empties the table, then fills it. |
-| *Merge on keys* | Replaces the rows that have the same keys as a row read, and adds the others. |
+| *Merge on keys* | Rewrites the rows that have the same keys as a row read — the columns the interface writes are replaced, the others keep their values — and adds the others. |
 | *Drop and create anew* | Drops the table, creates it from the mapping — or from the types of the rows read —, then fills it. |
 
 An interface read in delta offers *Merge on keys* and *Add to the table* only.
+
+A merge writes only the columns of its mapping (or, for a plain copy, the columns the source and the target share). A value set by hand on a synced row — a customer's category next to the columns the source gives — stays through every run. A new row gets the table's own defaults for the columns the interface does not write.
 
 The writing is **one transaction**: every row is written, or none. *Drop and create anew* is the exception: the drop comes first, so a run that fails after it leaves the table empty — a yellow band says so in place of the creation box. It is meant for a table the interface owns: one of Liberty's own tables, or a table an application declares in its models — Nomasx-1, Nomajde —, is never dropped: the mode is refused, naming the owner, at **Save**, at **Preview** and at the run.
 
@@ -390,15 +392,90 @@ The writing is **one transaction**: every row is written, or none. *Drop and cre
 
 A merge brings in the rows read; what it does with the target's rows that the source no longer holds is set by **Rows no longer in the source**:
 
+<svg viewBox="0 0 1200 385" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="ifm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ifm-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ifm-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ifm-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="350" rx="14" fill="url(#ifm-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="44" fill="#4ade80" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">TARGET</text>
+  <text x="240" y="60" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="ui-monospace, monospace">dwh.accounts</text>
+  <text x="240" y="74" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">dwh · Merge on keys · flagged when gone</text>
+  <line x1="220" y1="86" x2="980" y2="86" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="108" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WRITE MODE</text>
+  <rect x="240" y="116" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="131.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Merge on keys  ▾</text>
+  <text x="490" y="108" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">KEYS (MERGE)</text>
+  <rect x="490" y="116" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="500" y="131.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif"></text>
+  <rect x="496" y="119" width="68" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="530.0" y="131.2" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">account_id</text>
+  <text x="740" y="108" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROWS PER BATCH</text>
+  <rect x="740" y="116" width="220" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="131.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">1000</text>
+  <rect x="240" y="157" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="257" y="166" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Create the table from the mapping when it is missing</text>
+  <text x="240" y="190" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROWS NO LONGER IN THE SOURCE</text>
+  <rect x="240" y="198" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="213.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Flag them as deleted  ▾</text>
+  <text x="490" y="190" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">THE COLUMN FLAGGED</text>
+  <rect x="490" y="198" width="230" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="500" y="213.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">gone_on  ▾</text>
+  <text x="740" y="190" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT THE FLAG HOLDS</text>
+  <rect x="740" y="198" width="220" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="750" y="213.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">The day, as a JD Edwards Julian date</text>
+  <text x="240" y="244" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ONLY THE ROWS WHERE</text>
+  <rect x="240" y="252" width="710" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="267.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">origin = 'jde'</text>
+  <text x="240" y="298" fill="#94a3b8" fontSize="8.8" fontFamily="system-ui, sans-serif">After the merge, the target's rows whose keys were not read get the moment they went in this column.</text>
+  <text x="240" y="312" fill="#94a3b8" fontSize="8.8" fontFamily="system-ui, sans-serif">Every row of the table is compared, unless “Only the rows where” names the interface's own.</text>
+  <text x="240" y="332" fill="#94a3b8" fontSize="8.8" fontFamily="system-ui, sans-serif">Its columns: account_id, bu, object, subsidiary, description, origin, gone_on, note.</text>
+  <rect x="20" y="112" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="127" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Merge on keys</text>
+  <text x="30" y="140" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">columns not written are kept</text>
+  <line x1="200" y1="129.0" x2="240" y2="128" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rows no longer in source</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">kept, deleted or flagged</text>
+  <line x1="200" y1="213.0" x2="240" y2="212" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Only the rows where</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the interface's own rows</text>
+  <line x1="200" y1="267.0" x2="240" y2="266" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="1000" y="92" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="107" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The column flagged</text>
+  <text x="1010" y="120" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">deleted_at when blank</text>
+  <line x1="1000" y1="109.0" x2="680" y2="192" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What the flag holds</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a date-time, or a Julian date</text>
+  <line x1="1000" y1="247.0" x2="940" y2="212" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+  <rect x="1000" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">note: typed by hand</text>
+  <text x="1010" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">not in the mapping, kept</text>
+  <line x1="1000" y1="337.0" x2="710" y2="336" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ifm-arrow)"/>
+</svg>
+
 | Choice | Effect |
 |---|---|
 | *Keep them* (default) | A row purged at the source stays in the target as it was; the others are merged. For a source that purges its history while the target keeps it. |
 | *Delete them* | After the merge, the target's rows whose keys were not read are deleted — in the same transaction. |
-| *Flag them as deleted* | After the merge, the target's rows whose keys were not read get, in **The column flagged**, the moment they went (a date and time). A row that comes back is merged with that column emptied. |
+| *Flag them as deleted* | After the merge, the target's rows whose keys were not read get a mark in **The column flagged**. A row that comes back is merged with that column emptied. |
 
-**The column flagged** is `deleted_at` when left blank; it is added to the target table when the table lacks it and the interface may create it (the creation box ticked). The flow's target box says *deleted when gone* or *flagged when gone*.
+Deleting or flagging adds two fields, and flagging a third:
 
-The keys read are compared with **every row** of the target table: one target table per interface. Nothing is removed when the source gives no row. A delta does not read the rows that did not change: it checks the missing ones on its full runs only — the first, **Run full now**, a job step marked full. The outcome counts them: *12 rows deleted at the source removed.*, *3 rows no longer in the source flagged.*
+| Field | What it holds |
+|---|---|
+| **The column flagged** | The column that receives the mark — `deleted_at` when left blank. It is added to the target table when the table lacks it and the interface may create it (the creation box ticked). |
+| **What the flag holds** | *The moment they went (a date-time)* (default), or *The day, as a JD Edwards Julian date* — `126342` for 08/12/2026 —, for a table that follows JD Edwards' rules and has no date-time column. A column added by the interface takes the matching type: a date-time, or a number. |
+| **Only the rows where** | A condition on the target's columns naming the rows this interface brings in — `origin = 'jde'`. Blank: every row of the table. |
+
+The flow's target box says *deleted when gone* or *flagged when gone*.
+
+The keys read are compared with **every row** of the target table, unless **Only the rows where** narrows them: a table that also holds rows typed by hand, another source's or another environment's keeps them, whatever this interface reads. The condition is one condition on the target's columns, its values written in it: a `;`, a comment, a parameter (`:name`) or a statement (`SELECT`, `DELETE`…) is refused — a yellow band says so under the flow, and **Save** refuses it. Nothing is removed when the source gives no row. A delta does not read the rows that did not change: it checks the missing ones on its full runs only — the first, **Run full now**, a job step marked full. The outcome counts them: *12 rows deleted at the source removed.*, *3 rows no longer in the source flagged.*
 
 ### A table created by the interface \{#created\}
 
@@ -436,6 +513,7 @@ The page, its preview and its run are for superusers and developers (`liberty:de
 
 - Preview before the first run: the SQL sent and the rows transformed show a wrong join or a wrong rule before anything is written.
 - On JD Edwards, pick the schema as a `#SCHEMA.<KEY>#` token: the same interface then reads production or test, following its pool.
+- A table shared between an interface and hand-typed rows: tick *Merge on keys*, give the rows the interface brings in a mark of their own (an `origin` column filled by the rule *A fixed value*) and name them in **Only the rows where**.
 - Prefer *Merge on keys* for a table others also write to, *Replace its rows* for a copy the interface alone fills, and keep *Drop and create anew* for a work table whose columns change with the mapping.
 - For a large table read every night, use a delta on its change date (`UPMJ` + `UPMT` on JD Edwards) with a few minutes of overlap, and a weekly full run in the same job to catch the deletions.
 - Tick only the columns the target needs: the source reads less, and the mapping stays short.

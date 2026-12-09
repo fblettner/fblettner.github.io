@@ -1,12 +1,12 @@
 ---
 title: Connecting Liberty to NomaUBL
-description: "Set up the NomaUBL application of Liberty: the server pool and the NomaUBL account Liberty signs in with, every call made as the signed-in user (acting user) with his NomaUBL rights, the job that gives Liberty's users their NomaUBL accounts and the standard roles, several NomaUBL environments attached from NomaHub, the read-only database pool of the Data Explorer, and the four predefined roles."
+description: "Set up the NomaUBL application of Liberty: the server pool and the NomaUBL account Liberty signs in with, every call made as the signed-in user (acting user) with his NomaUBL rights, the job that gives Liberty's users their NomaUBL accounts and the standard roles, several NomaUBL environments attached from NomaHub, the database pool of the Data Explorer and of the invoicing tables (run Create nomaubl's tables once after an upgrade, then the reference sync), and the four predefined roles."
 keywords: [NomaUBL, Liberty, setup, server pool, connector, acting user, X-Acting-User, Acting user secret, users sync, role map, push a Liberty user, standard roles, environments, NomaHub, Data Explorer, nomaubl_db, roles, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Connecting Liberty to NomaUBL
 
-Liberty calls NomaUBL through its HTTP API, with an account of its own, and makes each call as the signed-in user. This page is for the administrator who sets the link up: where NomaUBL's address and Liberty's account go, how each call carries the user's rights, how Liberty's users get their NomaUBL accounts, how several NomaUBL environments are offered, how the Data Explorer reaches NomaUBL's tables, and which roles to give.
+Liberty calls NomaUBL through its HTTP API, with an account of its own, and makes each call as the signed-in user. This page is for the administrator who sets the link up: where NomaUBL's address and Liberty's account go, how each call carries the user's rights, how Liberty's users get their NomaUBL accounts, how several NomaUBL environments are offered, how the Data Explorer reaches NomaUBL's tables, where invoicing keeps its own, and which roles to give.
 
 The connector **nomaubl** is delivered set up: what an installation fills in is the **pool** that names each NomaUBL server, and the account Liberty uses in it.
 
@@ -153,7 +153,7 @@ Each Liberty user then needs an **enabled account in NomaUBL**, or NomaUBL refus
 NomaUBL refuses to be acted as an account whose role holds its Settings. So Liberty never names to NomaUBL:
 
 - **a holder of the *E-invoicing administrator* role, nor a Liberty superuser**: every call of theirs goes as Liberty's account. They need no NomaUBL account; NomaUBL's log names Liberty's account, and Liberty's log names who did it;
-- for **every user**, the calls that manage NomaUBL's users and roles (*Setup → Security*), the **initialization** of its database and its **upgrade history**: they go as Liberty's account, and Liberty's own permissions decide who reaches them.
+- for **every user**, the calls that manage NomaUBL's users and roles (*Setup → Users & security → Security*), the **initialization** of its database and its **upgrade history**: they go as Liberty's account, and Liberty's own permissions decide who reaches them.
 
 The call that tells Liberty who the signed-in user is in NomaUBL is still made as him.
 
@@ -167,7 +167,7 @@ A read-only NomaUBL role grants no action; a NomaUBL without sign-in grants them
 
 ## NomaUBL accounts for Liberty's users \{#users-sync\}
 
-The job **Liberty users to NomaUBL** keeps NomaUBL's accounts in step with Liberty's users. **Setup → Liberty users to NomaUBL** opens its page — *Run*, its schedule, its last runs —; its schedule *Every night* (01:30) is off as delivered. It is given to the *E-invoicing administrator* role.
+The job **Liberty users to NomaUBL** keeps NomaUBL's accounts in step with Liberty's users. **Setup → Users & security → Liberty users to NomaUBL** opens its page — *Run*, its schedule, its last runs —; its schedule *Every night* (01:30) is off as delivered. It is given to the *E-invoicing administrator* role.
 
 | What | How the job handles it |
 |---|---|
@@ -197,7 +197,7 @@ The role map and its rules are parameters of the job, changed in **Nomaflow → 
 
 ### Push a Liberty user \{#push-user\}
 
-To give one user his account at once, **Setup → Security → Accounts** has **Push a Liberty user**: pick the **Liberty user** and, if needed, tick **Only say what it would do**. His NomaUBL account is created or brought in line in the environment picked, by the job's rules and role map; a user whose roles give no NomaUBL is refused, and the answer says why in the user's language. Reserved to the *E-invoicing administrator* role.
+To give one user his account at once, **Setup → Users & security → Security → Accounts** has **Push a Liberty user**: pick the **Liberty user** and, if needed, tick **Only say what it would do**. His NomaUBL account is created or brought in line in the environment picked, by the job's rules and role map; a user whose roles give no NomaUBL is refused, and the answer says why in the user's language. Reserved to the *E-invoicing administrator* role.
 
 ### The standard roles \{#standard-roles\}
 
@@ -208,7 +208,7 @@ NomaUBL ships two roles, `admin` and `viewer`. The role map also names `operator
 | `operator` | *E-invoicing operator* | The dashboards, the invoices, the e-documents, e-reporting, the VAT declaration, the e-directory, the notifications, the audit report, the diagnostics and the e-invoicing documentation; every invoice action but deleting an invoice, deleting a lifecycle event and editing the raw UBL. No settings. |
 | `developer` | *E-invoicing developer* | The documents, the XSL editor, the UBL defaults, the PDF templates, processing and extraction, the e-documents, the diagnostics and the documentation, with the action `integration.run` that NomaUBL asks on its processing routes (process, validate, BI Publisher extraction…). No invoice action, no settings. |
 
-Both cover every company. A `developer` role already created in an environment keeps what it had: add `integration.run` to it there by hand, in NomaUBL's [Roles](../configuration/security/roles.md). **Setup → Security → Roles** offers **Create the standard roles**: the missing ones are created in the environment picked, with a dry run if wanted — reserved to the *E-invoicing administrator* role.
+Both cover every company. A `developer` role already created in an environment keeps what it had: add `integration.run` to it there by hand, in NomaUBL's [Roles](../configuration/security/roles.md). **Setup → Users & security → Security → Roles** offers **Create the standard roles**: the missing ones are created in the environment picked, with a dry run if wanted — reserved to the *E-invoicing administrator* role.
 
 ---
 
@@ -226,7 +226,7 @@ The users sync works on the main environment unless others are picked when it ru
 
 ## The Data Explorer's database \{#explorer-database\}
 
-The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in place**, read only, through a second pool: `nomaubl_db`. Point it, under *Pools*, at the database where NomaUBL keeps its tables — usually JD Edwards' own — with an account that may only read (`SELECT`).
+The [Data Explorer](./dashboards.md#data-explorer) reads NomaUBL's tables **in place**, read only, through a second pool: `nomaubl_db`. Point it, under *Pools*, at the database where NomaUBL keeps its tables — usually JD Edwards' own. Its account reads NomaUBL's tables (`SELECT`) and also creates and writes the [invoicing tables](#invoicing-tables) beside them.
 
 | Stage of the pool | What to enter |
 |---|---|
@@ -244,15 +244,28 @@ Run the job once, then switch on its *Every night* schedule (02:00, off as deliv
 
 ---
 
+## The invoicing tables \{#invoicing-tables\}
+
+Invoicing from Liberty — the [reference data](./reference-data.md), the [invoice templates](./invoicing.md#templates), the [ERP integrations](./erp-integrations.md) and their log — keeps its rows in tables of its own, **F564270 to F564278**, named the JD Edwards way and created beside NomaUBL's in the schema `NOMAUBL` of the pool `nomaubl_db`, one set of rows per NomaUBL environment. The pool's account must also **create these tables and write to them**.
+
+After installing or upgrading the application:
+
+1. run the job **Create nomaubl's tables** (`nomaubl-init-db`) once, under **Nomaflow → Jobs**: it creates the tables or adds the columns they lack, then adds in each environment what is delivered where it is missing — the templates *Customer invoice* and *Supplier invoice*, the integrations *JD Edwards receivables* and *JD Edwards payables*, off and in test mode. It can be run again at no risk: what exists is left as it is;
+2. then run **Items and address book from JD Edwards** (`nomaubl-reference-sync`), which fills the reference data from JD Edwards — see [Synced from JD Edwards](./reference-data.md#sync). Its *Every night* schedule (02:30) is off as delivered.
+
+Until the tables exist, no ERP integration is offered.
+
+---
+
 ## Roles \{#roles\}
 
 Four predefined roles come with the application. Add them under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../../liberty/framework/build/secure/roles-and-permissions.md#predefined)), then give them to the users.
 
 | Role | What it gives | NomaUBL role (role map) |
 |---|---|---|
-| **E-invoicing reader** | The overviews, the invoices and the documents, an invoice whole, the e-directory, the Data Explorer, the notifications (read and marked read, in the bell too), the release notes and the e-invoicing references. Changes nothing; not the IT dashboard. | `viewer` |
-| **E-invoicing operator** | What the reader reads, and the actions on an invoice or a selection: resend, reprocess, review, status, fix the buyer, e-mail, NomaUBL's actions. | `operator` |
-| **E-invoicing administrator** | Everything the application offers on NomaUBL: the IT dashboard and its recoveries, the jobs, the setup editors, the settings, the security and the users sync, deleting an invoice. | `admin` |
+| **E-invoicing reader** | The overviews, the invoices and the documents, an invoice whole, the e-directory, the Data Explorer, the notifications (read and marked read, in the bell too), the release notes and the e-invoicing references; the reference data, the invoice templates and the integration log, read only. Changes nothing; not the IT dashboard. | `viewer` |
+| **E-invoicing operator** | What the reader reads, and the actions on an invoice or a selection: resend, reprocess, review, status, fix the buyer, e-mail, NomaUBL's actions; invoices made from the reference data, his own invoice templates, invoices sent to the ERP. | `operator` |
+| **E-invoicing administrator** | Everything the application offers on NomaUBL: the IT dashboard and its recoveries, the jobs, the setup editors, the settings, the security and the users sync, deleting an invoice; the invoice editor, the reference data, the invoice templates and the ERP integrations, changed. | `admin` |
 | **E-invoicing developer** | How documents become invoices: the five editors of *Setup* that do it — Document editor, XSL editor, UBL defaults, PDF to XML, PDF templates —, the *Processing* pages to try them, the e-documents, the diagnostics and the documentation. Not *Actions*, *File versions*, *Promotion*, *Security* nor *Settings*. | `developer` |
 
 A user sees a menu entry when his Liberty role opens it; an action is offered when his NomaUBL role grants it too — see [Actions follow the user's NomaUBL role](#nomaubl-rights). The [users sync](#users-sync) gives each user the NomaUBL role that matches his Liberty roles.
@@ -265,4 +278,5 @@ A user sees a menu entry when his Liberty role opens it; an action is offered wh
 - **Set the acting user up from the start, then run the users sync.** A dry run first says which accounts would be created and with which role; switch the nightly schedule on once it reads right.
 - **Keep the role map close to the predefined roles.** A user's NomaUBL role then follows the Liberty role given to him, and the actions offered match the menu he sees.
 - **Attach environments from NomaHub** rather than by hand: the pool, its secret and the connector stay consistent.
-- **Keep the Data Explorer's account read only.** Only the copy of JD Edwards' tables needs more, and only on its own schema.
+- **Give the `nomaubl_db` account no more than it needs.** Reading NomaUBL's tables, creating and writing the invoicing tables, and — for the copy of JD Edwards' tables only — its own schema.
+- **Run Create nomaubl's tables after each upgrade.** It adds what a new release needs, leaves the rest untouched, and brings back a delivered template or integration that was deleted.

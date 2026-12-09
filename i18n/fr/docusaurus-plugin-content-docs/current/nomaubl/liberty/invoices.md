@@ -322,6 +322,8 @@ Les sections sont celles de NomaUBL : les clés (numéro, type et société du d
 
 **Enregistrer la facture** l'enregistre par NomaUBL, qui refuse une facture déjà traitée par la plateforme. L'éditeur est réservé aux rôles opérateur et administrateur.
 
+Ce que Liberty ajoute à l'éditeur — une nouvelle facture créée vierge ou à partir d'un modèle, des lignes qui partent des articles, le client ou le fournisseur pris dans le carnet d'adresses, la section *Intégration*, les codes fiscaux et comptes de l'ERP sur les lignes, l'envoi à l'ERP à l'enregistrement, le numéro de l'ERP et la saisie des factures fournisseurs — est décrit dans [Facturer depuis Liberty](./invoicing.md).
+
 ---
 
 ## E-Documents \{#e-documents\}

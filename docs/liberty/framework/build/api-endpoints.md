@@ -230,6 +230,7 @@ Each **parameter** is a line — its name, its label, its default, *Required* �
 | **Allowed values** | A closed list: the field becomes a dropdown, another value is refused before anything is sent, and the letter case is corrected. |
 | **Required** | A call without it is refused before anything is sent. |
 | **Date** | The variable is a date: a value given as `2026-12-07` — Liberty's date fields, the assistant — is sent in the connector's date format. See [Dates sent to the server](../connectors.md#api-dates). |
+| **A list of rows** | The parameter receives rows — a service's list input, or their JSON — that the body repeats: see [A list of rows in the body](#rows). |
 | **List to pick in (a dictionary lookup)**, **Connector of the lookup**, **What narrows the list** | The parameter's value is picked in a lookup of the dictionary wherever the endpoint is filled — the call page an endpoint menu entry opens, a test step, a screen. Give the connector of the lookup: an API connector has no dictionary scope of its own. See [A parameter picked in a list](./queries/parameter-binding.md#param-lookup). |
 
 When the connector neither writes nor detects a date format, an endpoint with date variables says so above them: *The dates of … are sent as given (2026-12-07)… Set it under Connection → Date format.*
@@ -249,7 +250,21 @@ A body that is one placeholder whose value is a file — the bytes an applicatio
 | **Timeout (seconds)** | *the connector's* | How long this endpoint's call may take, in place of the connector's **Timeout (ms)** — for a server that answers only when its work is done, a processing run of several minutes. |
 | **Largest answer (MB)** | *no limit* | The largest answer this endpoint takes: a larger one fails the call, its size said, and its body is not kept — for an answer handed on whole, such as a file a page shows inside the reply. |
 
+An endpoint that writes `{{session}}` in its path, body, query parameters or headers is made in a session of its server, which the connector opens and ends — see [A session on the server](../connectors.md#api-session).
+
 Instead of an HTTP call, the endpoint can be **Served by a function** or **Served by a service** — see below.
+
+#### A list of rows in the body \{#rows\}
+
+A parameter ticked **A list of rows** carries several rows — the lines of an order, the rows of a form's grid. In the JSON body, a block `{{#LINES}} … {{/LINES}}` is written once per row: inside it, each field of the row is a placeholder (`{{ITEM}}`, `{{QTY}}`), the other parameters too; the copies are separated by commas, as the items of a JSON array.
+
+```json
+{"order": "{{ORDER}}", "lines": [ {{#LINES}}{"item": "{{ITEM}}", "qty": "{{QTY}}"}{{/LINES}} ]}
+```
+
+- A field a row does not give is blank, never the placeholder's text; no row writes nothing.
+- `{{#LINES:first}} … {{/LINES:first}}` is written for the first row only, `{{#LINES:rest}} … {{/LINES:rest}}` for the others — for a grid that opens with one row already there: the first row changes it, the others are added.
+- The value is a list of rows — a service's list input passed as it is (see [Inputs and questions](./services.md#inputs)) — or its JSON text; anything else is refused before the call.
 
 ### The answer \{#answer\}
 
@@ -267,7 +282,7 @@ Instead of an HTTP call, the endpoint can be **Served by a function** or **Serve
 | **Refusals that mean “no rows”** | For a server that refuses when there is nothing to list: part of its error text, or its HTTP status (`404`), separated by commas — `404, no active users`. A screen then shows an empty list instead of an error; any other refusal stays an error. |
 | **Error fields** | Where the server puts its errors when it answers 200 all the same: something there makes the call a failure, with that content as its error. |
 | **Message field** | Where the server says, in words, what it did: after a screen's save through this endpoint, the sentence is shown to the user with the warnings; above a screen's list, it is shown in a banner. |
-| **Warning fields** | Where the server puts its warnings: reported with the answer, the call stands. |
+| **Warning fields** | Where the server puts its warnings: reported with the answer, the call stands. A service step keeps them as `<step>.warnings`. |
 | **Response field**, **Response mappings** | The part of the answer returned, and logical names mapped to paths of the answer. |
 
 A path may end with a filter on the items of a list — `result.errors[errorLevel=1]` — for a server that puts its errors and its warnings in the same list.
@@ -461,6 +476,8 @@ One HTTP call cannot do everything: changing a record a server only offers throu
 ## Served by a service \{#service\}
 
 **Served by a service** names a [service](./services.md): its steps — queries, other endpoints, functions, conditions, loops — run on the server and answer as one endpoint. The endpoint's parameters are the service's inputs; what the service returns is the answer. It runs with the endpoint's permission: who may call the endpoint runs its steps. **Expose**, on the Services page, creates such an endpoint in one click.
+
+The service's **required** inputs are required parameters of the endpoint: a call without one of them is refused before any step runs, naming it. A service whose steps work in a [session of their server](../connectors.md#api-session) keeps one session per connector for the whole call.
 
 An API connector with an endpoint served by a function or a service is there to be called from outside — a client, the tests: **Deploy → Integrity** counts it as used even when nothing of the configuration names it. So does a connector a [test suite](./tests.md) calls. So does a connector whose **Serves the applications** ([What a key covers](./secure/license-key.md#connector-applications)) names an application that has a menu: that application reads it through its own functions — a page that reads a licence server, for example.
 

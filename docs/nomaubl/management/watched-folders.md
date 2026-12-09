@@ -1,7 +1,7 @@
 ---
 title: Watched Folders
-description: "Watched folders pick up JD Edwards PDF / XML outputs from mounted directories, convert PDFs to XML in parallel, and run one batch per document — scheduled as a batch job on the Scheduled jobs page, on demand from the page, or from the command line."
-keywords: [NomaUBL, watched folders, watch-folders, PDF pickup, pdf2xml, batch, scheduler, mounted share, overlap window, JD Edwards, SAP, NetSuite, custom ERP]
+description: "Watched folders pick up JD Edwards PDF / XML outputs from mounted directories, convert PDFs to XML in parallel, and run one batch per document. Scheduled as a batch job on the Scheduled jobs page, run on demand from the page (including a catch-up for one day or one file) or from the command line."
+keywords: [NomaUBL, watched folders, watch-folders, PDF pickup, pdf2xml, batch, scheduler, mounted share, overlap window, catch-up, missing PDF, reprocess, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Watched Folders
@@ -160,7 +160,7 @@ Each watched folder is a **collapsible card**: its header shows the number, the 
 |---|---|
 | **Window** | **Since last scan** *(default)*: files newer than the last scan minus the overlap. **All files**: every matching file whatever its date, with no watermark — the check against already processed files alone prevents a second run. |
 | **Overlap (hours)** | *Since last scan* only — rescan window below the last scan (default `2`); a failed file is retried while it stays inside it. |
-| **Last scan** | *Since last scan* only — the watermark written by every run (UTC instant). Clear it or type a date (`yyyy-MM-dd`, `yyyy-MM-ddTHH:mm:ss` in server time, or an ISO instant) to rescan from that point; a first scan without one takes only the overlap. |
+| **Last scan** | *Since last scan* only — the watermark written by every run except a [catch-up run](#catch-up) (UTC instant). Clear it or type a date (`yyyy-MM-dd`, `yyyy-MM-ddTHH:mm:ss` in server time, or an ISO instant) to rescan from that point; a first scan without one takes only the overlap. |
 | **Require mount** | When ticked, the directory must be a mounted share — an unmounted mount point is reported instead of being read as empty. |
 
 ### Batch
@@ -169,7 +169,7 @@ The options of the template's batch, as on a scheduled *Directory* job:
 
 | Field | Description |
 |---|---|
-| **Replace** | Replace mode: a file already processed is taken again. Avoid it with *All files* unless the files are removed after processing. |
+| **Replace** | Replace mode: a file already processed is taken again. Avoid it with *All files* unless the files are removed after processing. [Run now](#run-now) can set it otherwise for one run. |
 | **Send to PA** | **Template settings** *(default)*, **Y – Force (UBL templates)** or **N – Skip**. |
 | **Mode** | Processing mode of an XML batch: `AUTO` *(default, resolved per document)*, `SINGLE`, `BURST` or `UBL`. |
 
@@ -180,11 +180,11 @@ Folders feeding the **same template** must carry the same batch options: the fir
 ## How a run works
 
 1. **List** — every folder is listed for files matching its pattern — newer than *last scan − overlap*, or all of them with *All files*. A folder scanned for the first time, without a date, only takes the overlap window — use a backfill date for history.
-2. **Filter** — files already processed (source file name found in the archive) or already waiting as XML in the template's input folder are dropped, unless the folder is in replace mode.
+2. **Filter** — files already processed (source file name found in the archive) or already waiting as XML in the template's input folder are dropped, unless replace applies — the folder's setting, or the **Replace** choice of the run.
 3. **Convert** — PDFs are converted to XML in parallel into the template's input folder; XML and UBL files are copied as is. For a [PDF-source template](./documents.md#pdf-extraction), any text PDF goes through the template's PDF extraction settings instead of the JD Edwards converter.
 4. **Process** — once every conversion is done, one batch runs per template: the single-JVM batch for an XML or PDF template, with the batch's own parallelism; the per-file loop for a UBL template, failed files being moved to the errors folder.
 
-The last-scan date advances on every run. A file that fails is **retried** while it stays inside the overlap window and reported **by name** — it never blocks the others: inside a batch, a file that fails is marked failed and moved to the errors folder while the other files finish.
+The last-scan date advances on every run, except a [catch-up run](#catch-up). A file that fails is **retried** while it stays inside the overlap window and reported **by name** — it never blocks the others: inside a batch, a file that fails is marked failed and moved to the errors folder while the other files finish.
 
 **One batch at a time.** A template's batch locks its input folder for its whole duration, so a second batch cannot start on the same files. A manual or scheduled scan that finds the folder locked still converts the new files, leaves the batch to the running one and says so in its log.
 
@@ -194,20 +194,99 @@ A folder whose **Directory is the template's own input folder** is a plain batch
 
 ---
 
-## Run now
+## Run now \{#run-now\}
 
-The **Run now** group runs the saved configuration on demand:
+The **Run now** group runs the saved configuration on demand. Its fields apply to that run only and are never saved:
+
+<svg viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="wfrunen-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="wfrunen-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="wfrunen-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="wfrunen-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="300" rx="14" fill="url(#wfrunen-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Run now</text>
+  <text x="240" y="70" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Dry run only lists. Same From and To = one day. A To date or a file leaves the last scan unchanged.</text>
+  <text x="240" y="84" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Replace applies to this run only; with a file, it takes that file again.</text>
+  <rect x="240" y="100" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="114.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">#1 R42565_∗</text>
+  <text x="428" y="115" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="452" y="115" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">From</text>
+  <rect x="484" y="100" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="494" y="114.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">2026-11-25</text>
+  <text x="646" y="115" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">To</text>
+  <rect x="666" y="100" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="676" y="114.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">2026-11-25</text>
+  <rect x="240" y="132" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="146.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">R42565_00123.pdf</text>
+  <rect x="488" y="132" width="190" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="498" y="146.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Replace</text>
+  <text x="666" y="147" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
+  <rect x="686" y="132" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="716.5" y="146.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Dry run</text>
+  <rect x="755" y="132" width="111" height="22" rx="5" fill="url(#wfrunen-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="810.5" y="146.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Scan and process</text>
+  <rect x="240" y="186" width="720" height="112" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="204" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LOG</text>
+  <text x="252" y="222" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">folder 1: replace on for this run (folder setting: off)</text>
+  <text x="252" y="238" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">folder 1 /data/mnt/jde_outputs: 1 matching name(s), 1 from 2026-11-24T23:00:00Z</text>
+  <text x="252" y="254" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">   before 2026-11-25T23:00:00Z (file R42565_00123.pdf) — catch-up run, last scan unchanged</text>
+  <text x="252" y="270" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">folder 1: 0 already processed, 0 pending in input, 1 to convert — replace mode, processed ...</text>
+  <text x="252" y="286" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">batch invoices (mode=AUTO replace)</text>
+  <rect x="20" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Folder</text>
+  <text x="30" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one folder or all</text>
+  <line x1="200" y1="97.0" x2="240" y2="111" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#wfrunen-arrow)"/>
+  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">File name or glob</text>
+  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one missing PDF</text>
+  <line x1="200" y1="177.0" x2="240" y2="143" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#wfrunen-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Run log</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">shown live</text>
+  <line x1="200" y1="267.0" x2="240" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#wfrunen-arrow)"/>
+  <rect x="1000" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">From / To</text>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">same date = one day</text>
+  <line x1="1000" y1="77.0" x2="790" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#wfrunen-arrow)"/>
+  <rect x="1000" y="165" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="180" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Replace</text>
+  <text x="1010" y="193" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">this run only, never saved</text>
+  <line x1="1000" y1="182.0" x2="640" y2="154" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#wfrunen-arrow)"/>
+  <rect x="1000" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Last scan unchanged</text>
+  <text x="1010" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a To date or a file</text>
+  <line x1="1000" y1="267.0" x2="960" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#wfrunen-arrow)"/>
+</svg>
+
+| Field | Description |
+|---|---|
+| **Folder** | **All folders** *(default)* or one folder, listed as `#N` with its pattern (or its directory). |
+| **From** | Lower date of the window. Alone, it sets where each folder's window starts for this run (backfill) and the last-scan date still advances. |
+| **To** | Upper date, included through the end of that day. The same date in **From** and **To** takes one day. A **To** date makes the run a [catch-up run](#catch-up). |
+| **File** | A file name or a glob (*file name or glob, optional*), without a path; it must also match the folder's pattern. Only that file is taken, whatever its date unless **From** / **To** are set. A file makes the run a [catch-up run](#catch-up). |
+| **Replace** | **Replace: folder setting** *(default)* keeps each folder's own **Replace** setting. **Replace** or **No replace** applies to every folder of this run, for the check against processed files and for the batch alike. |
 
 - **Dry run** — only lists what would be converted and processed.
-- **Scan and process** — runs the full pickup **in the background**: the run's log shows live under the buttons, so the page never waits on a request that outlives the proxy timeout.
-- An optional **backfill date** widens every folder's window for this run only.
+- **Scan and process** — runs the pickup **in the background**: the run's log shows live under the buttons, so the page never waits on a request that outlives the proxy timeout. The log says when the run's **Replace** differs from a folder's setting.
+
+### Catch-up run \{#catch-up\}
+
+A run with a **To** date or a **File** picks up what the regular scan missed — one day, a missing PDF — without waiting for the next scan and without moving the schedule:
+
+- **The last-scan date is left unchanged**, so the next scheduled scan starts from where it was.
+- **Files already processed are still skipped**, unless **Replace** applies. With a file name and **Replace**, a PDF converted wrongly is processed again even though it was already processed. An invoice already sent to the platform or processed by it keeps its usual protection — see [A new run of the source](../application/invoices.md#source-rerun).
+- Dates and file apply to *All files* folders too. A folder in [input folder mode](#input-folder-mode) ignores them: its batch takes the whole folder.
+- A **To** date earlier than **From**, or a file name with a path, is refused.
 
 ---
 
 ## Scheduling and command line
 
 - **Scheduled** — on the [Scheduled jobs](../sync/scheduled-jobs/overview.md) page, **New job → Batch** with the source **Watched folders**, run every *N* minutes or **daily at** a fixed time. The job can target a single folder (picked from the configured directories) or all of them. The *Directory* and *BIP* sources remain available.
-- **Command line** — `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]`.
+- **Command line** — `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace|--no-replace] [--dry-run] [--no-process]` — see [`watch-folders`](./command-line.md#watch-folders). The scheduled job always runs with each folder's own settings.
 - **API** — `POST /api/watch-folders/run`.
 
 ---
@@ -217,4 +296,5 @@ The **Run now** group runs the saved configuration on demand:
 - **Keep the overlap larger than the copy time.** A file still being written when the scan passes is picked up on the next run as long as it stays inside the window.
 - **Tick *Require mount* on network shares.** An unmounted share otherwise looks like an empty folder and nothing is processed, silently.
 - **Start with a dry run.** It shows exactly which files a new folder would pick up before anything is converted.
+- **Pick up a missing PDF by its name.** A **File** with the same **From** / **To** date as its drop day targets it without touching the schedule; add **Replace** to reprocess a PDF converted wrongly.
 - **Give one template one set of batch options.** Two folders feeding the same template with different options are processed with the first row's options.

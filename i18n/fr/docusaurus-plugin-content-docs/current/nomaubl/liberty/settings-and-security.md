@@ -1,12 +1,12 @@
 ---
 title: Paramètres et sécurité dans Liberty
-description: "NomaUBL dans Liberty — la page Paramètres (un accueil par domaine, chaque paramètre en formulaire selon les étapes de NomaUBL, listes d'entrées, vues de liste, listes de valeurs, catalogues de statuts, types de document, file d'impression, repères, dossiers surveillés, cibles de promotion, formulaires de saisie, licence, paramètres propres à une société) et Paramétrage → Sécurité avec ses comptes (Pousser un utilisateur Liberty) et ses rôles (Copier, Créer les rôles standard)."
+description: "NomaUBL dans Liberty — la page Paramètres (un accueil par domaine, chaque paramètre en formulaire selon les étapes de NomaUBL, listes d'entrées, vues de liste, listes de valeurs, catalogues de statuts, types de document, file d'impression, repères, dossiers surveillés, cibles de promotion, formulaires de saisie, licence, paramètres propres à une société) et Paramétrage → Utilisateurs et sécurité → Sécurité avec ses comptes (Pousser un utilisateur Liberty) et ses rôles (Copier, Créer les rôles standard)."
 keywords: [NomaUBL, Liberty, paramètres, paramètres NomaUBL, vues de liste, listes de valeurs, catalogue des statuts, types de document, file d'impression BI Publisher, repères, dossiers surveillés, cibles de promotion, formulaires de saisie, licence, utilisateurs, comptes, rôles, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # Paramètres et sécurité dans Liberty
 
-**Paramétrage → Paramètres** présente tous les paramètres de NomaUBL, groupés comme dans la page [Paramètres](../configuration/settings-overview.md) de NomaUBL, et les modifie là où NomaUBL les conserve. **Paramétrage → Sécurité** gère les comptes et les rôles de NomaUBL. Les pages de NomaUBL décrivent le rôle de chaque paramètre ; cette page décrit comment Liberty les présente et les modifie.
+**Paramétrage → Administration → Paramètres** présente tous les paramètres de NomaUBL, groupés comme dans la page [Paramètres](../configuration/settings-overview.md) de NomaUBL, et les modifie là où NomaUBL les conserve. **Paramétrage → Utilisateurs et sécurité → Sécurité** gère les comptes et les rôles de NomaUBL. Les pages de NomaUBL décrivent le rôle de chaque paramètre ; cette page décrit comment Liberty les présente et les modifie.
 
 Chaque formulaire est construit à partir de la **référence des paramètres** de NomaUBL — la description que NomaUBL produit à partir de ses propres éditeurs. Un paramètre ajouté ou modifié par NomaUBL arrive donc avec sa version suivante, avec les libellés, les groupes et les conditions de l'éditeur de NomaUBL.
 
@@ -78,7 +78,7 @@ Chaque formulaire est construit à partir de la **référence des paramètres** 
   <line x1="1000" y1="99.0" x2="960" y2="93" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlset-arrow)"/>
   <rect x="1000" y="212" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="227" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Comptes et rôles</text>
-  <text x="1010" y="240" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans Paramétrage → Sécurité</text>
+  <text x="1010" y="240" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans Utilisateurs et sécurité</text>
   <line x1="1000" y1="229.0" x2="695.3333333333333" y2="222" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlset-arrow)"/>
   <rect x="1000" y="292" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="307" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Dossiers surveillés</text>
@@ -90,7 +90,7 @@ Chaque formulaire est construit à partir de la **référence des paramètres** 
 
 ## L'accueil \{#settings-home\}
 
-La page s'ouvre sur un **accueil** : les domaines en tuiles, dans l'ordre de NomaUBL — *Plateforme*, *Sécurité*, *Facturation électronique*, *E-reporting*, *Tâches et entrées*, *Vues et affichage*, *Connecteurs API*, *Connecteurs SQL*, *Connecteurs FTP*, *Données de référence*, *Données propres* —, chacun présentant ses paramètres par nom avec leur contenu (un domaine long est replié au-delà de six, *+ n de plus*). La recherche placée au-dessus trouve un paramètre ou un champ qu'il contient. Les modèles de document ont leur propre page, l'[éditeur de documents](./setup-editors.md#document-editor) ; les comptes et les rôles se trouvent sous [Paramétrage → Sécurité](#security).
+La page s'ouvre sur un **accueil** : les domaines en tuiles, dans l'ordre de NomaUBL — *Plateforme*, *Sécurité*, *Facturation électronique*, *E-reporting*, *Tâches et entrées*, *Vues et affichage*, *Connecteurs API*, *Connecteurs SQL*, *Connecteurs FTP*, *Données de référence*, *Données propres* —, chacun présentant ses paramètres par nom avec leur contenu (un domaine long est replié au-delà de six, *+ n de plus*). La recherche placée au-dessus trouve un paramètre ou un champ qu'il contient. Les modèles de document ont leur propre page, l'[éditeur de documents](./setup-editors.md#document-editor) ; les comptes et les rôles se trouvent sous [Paramétrage → Utilisateurs et sécurité → Sécurité](#security).
 
 Un paramètre choisi occupe toute la page. Une barre indique où il se trouve (*domaine › paramètre*), avec **← Paramètres** pour revenir à l'accueil, **Copier** et **Retirer** :
 
@@ -183,7 +183,7 @@ La file d'impression et les repères BI Publisher ne concernent qu'une source JD
 | **Passage** | **Fichiers pris** (depuis le dernier passage, ou tous), **Recouvrement (heures)** et **Dernier passage** quand le passage prend les fichiers depuis le précédent, **Doit être monté** |
 | **Lot** | **Mode**, **Plateforme**, **Remplacer l'existant** |
 
-Chaque champ porte sa ligne d'aide. L'enregistrement passe par les contrôles de NomaUBL (un dossier et un modèle sur chaque dossier). **Parcourir maintenant** ouvre [Synchronisation → Documents à traiter](./sync-and-jobs.md#watched-folders) sur les dossiers surveillés.
+Chaque champ porte sa ligne d'aide. L'enregistrement passe par les contrôles de NomaUBL (un dossier et un modèle sur chaque dossier). **Parcourir maintenant** ouvre [Synchronisation → Documents à traiter](./sync-and-jobs.md#watched-folders) sur les dossiers surveillés, où un passage se restreint — *Jusqu'au* une date, *Un fichier*, *Remplacement* ou non — sans rien changer à ce qui est réglé ici.
 
 ---
 
@@ -197,9 +197,9 @@ Chaque champ porte sa ligne d'aide. L'enregistrement passe par les contrôles de
 
 ---
 
-## Paramétrage → Sécurité \{#security\}
+## Paramétrage → Utilisateurs et sécurité → Sécurité \{#security\}
 
-**Paramétrage → Sécurité** est une page à deux onglets, **Comptes** et **Rôles** — les [utilisateurs](../configuration/security/users.md) et les [rôles](../configuration/security/roles.md) de NomaUBL.
+**Paramétrage → Utilisateurs et sécurité → Sécurité** est une page à deux onglets, **Comptes** et **Rôles** — les [utilisateurs](../configuration/security/users.md) et les [rôles](../configuration/security/roles.md) de NomaUBL.
 
 ### Comptes \{#accounts\}
 

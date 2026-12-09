@@ -6,7 +6,7 @@ keywords: [NomaUBL, Liberty, éditeur de documents, modèles de document, édite
 
 # Éditeurs de paramétrage et traitement dans Liberty
 
-Le dossier **Paramétrage** de l'application NomaUBL dans Liberty regroupe les éditeurs qui décident comment un document devient une facture — éditeur de documents, éditeur XSL, valeurs UBL par défaut, PDF vers XML, modèles PDF, actions —, les outils qui transfèrent une configuration (versions des fichiers, promotion) et les pages Sécurité et Paramètres ([Paramètres et sécurité](./settings-and-security.md)). Le dossier **Traitement** fait passer un document par tout cela à la main.
+Le dossier **Paramétrage** de l'application NomaUBL dans Liberty regroupe, sous *Documents*, les éditeurs qui décident comment un document devient une facture — éditeur de documents, éditeur XSL, valeurs UBL par défaut, modèles PDF, PDF vers XML —, sous *Intégrations* les actions à côté des [intégrations ERP](./erp-integrations.md), sous *Administration* les outils qui transfèrent une configuration (versions des fichiers, promotion) et les paramètres, et sous *Utilisateurs et sécurité* la page Sécurité ([Paramètres et sécurité](./settings-and-security.md)). Le dossier **Traitement** fait passer un document par tout cela à la main.
 
 Chaque éditeur lit et écrit par l'intermédiaire de NomaUBL : le sens d'un paramètre, la façon d'écrire une feuille de style ou une mise en page sont déterminés par le code de NomaUBL. Un document paramétré dans Liberty contient donc exactement ce qu'écrirait la page de NomaUBL. Les pages de NomaUBL décrivent chaque champ ; cette page décrit ce que Liberty présente autrement ou ajoute — résumé éditeur par éditeur dans [Des éditeurs de paramétrage refondus](./overview.md#editors).
 
@@ -119,7 +119,7 @@ Tous les éditeurs de cette page suivent les mêmes conventions : **Annuler** et
 
 ## Éditeur de documents \{#document-editor\}
 
-**Paramétrage → Éditeur de documents** — l'éditeur [Documents](../management/documents.md) de NomaUBL — s'ouvre sur **la liste des documents**, une ligne chacun : son nom et sa description, ce qu'il **Lit** (*Spool XML*, *PDF texte*, *UBL*, *Connecteur*), son **Sens** (*↑ Émis*, *↓ Reçu*), son **Mapping**, ce par quoi il est **Découpé** (la clé d'éclatement) et ce qu'il **Ajoute** (pré-transformation, mise en page RTF, PDF lisible, pièce jointe, modèle PDF, règles, traitement, enrichissement). Quelques lettres retrouvent un document, un mapping ou une clé d'éclatement ; des pastilles filtrent sur ce qu'il lit et sur son sens. **+ Nouveau document** et **Importer** se trouvent au-dessus de la liste.
+**Paramétrage → Documents → Éditeur de documents** — l'éditeur [Documents](../management/documents.md) de NomaUBL — s'ouvre sur **la liste des documents**, une ligne chacun : son nom et sa description, ce qu'il **Lit** (*Spool XML*, *PDF texte*, *UBL*, *Connecteur*), son **Sens** (*↑ Émis*, *↓ Reçu*), son **Mapping**, ce par quoi il est **Découpé** (la clé d'éclatement) et ce qu'il **Ajoute** (pré-transformation, mise en page RTF, PDF lisible, pièce jointe, modèle PDF, règles, traitement, enrichissement). Quelques lettres retrouvent un document, un mapping ou une clé d'éclatement ; des pastilles filtrent sur ce qu'il lit et sur son sens. **+ Nouveau document** et **Importer** se trouvent au-dessus de la liste.
 
 Un document s'ouvre avec une barre — **← Paramètres**, *Modèles de document › nom*, **Exporter**, **Copier**, **Retirer** —, sa **Description** (affichée sous son nom dans la liste, modifiable à tout moment) et **les étapes de NomaUBL** en bandeau : *Source*, *Identification*, *Enrichissement*, *Règles*, *UBL*, *Sortie*, *Avancé*, chacune résumant son contenu (*10 sur 12 renseignés*, *3 règle(s) · 1 traitement*…). Chaque formulaire se lit de haut en bas, un champ par ligne : libellé, aide et clé à gauche, contrôle à droite. Seules les clés modifiées sont enregistrées.
 
@@ -585,7 +585,7 @@ Chaque ligne affiche son nom, ses conditions sous forme de pastilles et son rés
 
 ## Éditeur XSL \{#xsl-editor\}
 
-**Paramétrage → Éditeur XSL** — l'[Éditeur XSL](../ubl-tools/xsl-editor.md) de NomaUBL — modifie le mapping d'un document. La barre propose **Mapping** (une feuille de style du dossier de NomaUBL), **+ Nouvelle transformation** (un mapping créé à partir du modèle de NomaUBL), **Exemple** et, une fois l'exemple chargé, une seconde ligne avec **Traité comme**, le **Jeu de règles** et son nombre de champs obligatoires mappés, et **Mapper avec l’IA**. L'éditeur fonctionne en trois étapes : **Modifier**, **Valider**, **Résultat**.
+**Paramétrage → Documents → Éditeur XSL** — l'[Éditeur XSL](../ubl-tools/xsl-editor.md) de NomaUBL — modifie le mapping d'un document. La barre propose **Mapping** (une feuille de style du dossier de NomaUBL), **+ Nouvelle transformation** (un mapping créé à partir du modèle de NomaUBL), **Exemple** et, une fois l'exemple chargé, une seconde ligne avec **Traité comme**, le **Jeu de règles** et son nombre de champs obligatoires mappés, et **Mapper avec l’IA**. L'éditeur fonctionne en trois étapes : **Modifier**, **Valider**, **Résultat**.
 
 ### Modifier \{#xsl-edit\}
 
@@ -1069,7 +1069,7 @@ Un exemple qui contient **plusieurs factures** est découpé comme le ferait un 
 
 ## PDF vers XML \{#pdf-to-xml\}
 
-**Paramétrage → PDF vers XML** — la page [PDF vers XML](../processing/pdf-to-xml.md) de NomaUBL — règle la façon dont un PDF devient le XML lu par son mapping. La barre du haut choisit le PDF, sa nature — *PDF texte* ou *PDF JD Edwards* — et le document dont les réglages s'appliquent ; le travail se fait ensuite par étapes : **Facture et clé**, **Identification**, **Lignes**, **Récap. TVA** et **Résultat** (les lignes de chaque facture rapprochées de son total). Un PDF JD Edwards n'a pas d'étapes *Lignes* ni *Récap. TVA* : la barre ajoute son **Manifeste** et un bouton **Manifeste de départ**.
+**Paramétrage → Documents → PDF vers XML** — la page [PDF vers XML](../processing/pdf-to-xml.md) de NomaUBL — règle la façon dont un PDF devient le XML lu par son mapping. La barre du haut choisit le PDF, sa nature — *PDF texte* ou *PDF JD Edwards* — et le document dont les réglages s'appliquent ; le travail se fait ensuite par étapes : **Facture et clé**, **Identification**, **Lignes**, **Récap. TVA** et **Résultat** (les lignes de chaque facture rapprochées de son total). Un PDF JD Edwards n'a pas d'étapes *Lignes* ni *Récap. TVA* : la barre ajoute son **Manifeste** et un bouton **Manifeste de départ**.
 
 <svg viewBox="0 0 1320 626" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -1321,7 +1321,7 @@ Le tableau des lignes se règle un réglage à la fois : on choisit une carte �
 
 ## Valeurs UBL par défaut \{#ubl-defaults\}
 
-**Paramétrage → Valeurs UBL par défaut** — les [valeurs UBL par défaut](../ubl-tools/ubl-defaults/overview.md) de NomaUBL — modifie les valeurs sur lesquelles se replie toute transformation UBL (`ubl-defaults.xsl`) et les valeurs propres d'un document. **Édition** choisit les valeurs partagées ou un document. Les treize sections sont listées à gauche avec leur contenu — *En-tête*, *Schémas d'identifiants*, *Type de facture*, *Profil*, *Paiement*, *Unités*, *Devise*, *Type de document*, *TVA*, *Remises / frais*, *Ligne d'article*, *Fournisseurs*, *Mentions* —, la section choisie à côté : un champ par ligne, les correspondances en tableaux, les règles en table de décision dans leur ordre avec ce qui vaut *sinon*, les sociétés vendeuses en cartes à ordonner (la première fournit toute valeur absente chez une autre), les mentions légales générales ou propres à une société.
+**Paramétrage → Documents → Valeurs UBL par défaut** — les [valeurs UBL par défaut](../ubl-tools/ubl-defaults/overview.md) de NomaUBL — modifie les valeurs sur lesquelles se replie toute transformation UBL (`ubl-defaults.xsl`) et les valeurs propres d'un document. **Édition** choisit les valeurs partagées ou un document. Les treize sections sont listées à gauche avec leur contenu — *En-tête*, *Schémas d'identifiants*, *Type de facture*, *Profil*, *Paiement*, *Unités*, *Devise*, *Type de document*, *TVA*, *Remises / frais*, *Ligne d'article*, *Fournisseurs*, *Mentions* —, la section choisie à côté : un champ par ligne, les correspondances en tableaux, les règles en table de décision dans leur ordre avec ce qui vaut *sinon*, les sociétés vendeuses en cartes à ordonner (la première fournit toute valeur absente chez une autre), les mentions légales générales ou propres à une société.
 
 Sur un document, une section **Suit les valeurs partagées** (affichées en grisé) ou est surchargée (**Surcharger pour ce fichier**, **Retirer la surcharge**) ; la valeur partagée est rappelée à côté de chaque champ, signalée quand elle diffère.
 
@@ -1331,7 +1331,7 @@ Avant l'enregistrement, Liberty liste ce que NomaUBL ignorerait ou refuserait �
 
 ## Modèles PDF \{#pdf-templates\}
 
-**Paramétrage → Modèles PDF** — les [modèles PDF](../management/pdf-templates.md) de NomaUBL — modifie les mises en page du PDF lisible dans le concepteur de documents de Liberty, un modèle à la fois, en deux onglets :
+**Paramétrage → Documents → Modèles PDF** — les [modèles PDF](../management/pdf-templates.md) de NomaUBL — modifie les mises en page du PDF lisible dans le concepteur de documents de Liberty, un modèle à la fois, en deux onglets :
 
 <svg viewBox="0 0 1320 924" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -1744,7 +1744,7 @@ Les modèles propres à NomaUBL sont en lecture seule : les **Copier** pour les 
 
 ## Actions \{#actions\}
 
-**Paramétrage → Actions** — les [liaisons d'actions](../management/actions.md) de NomaUBL — modifie les boutons proposés sur une facture, chacun étant une suite d'appels. **Portée** choisit la portée par défaut (toutes les sociétés) ou celle d'une société, qui la remplace pour les factures de cette société. À gauche, les **Actions de la plateforme** (les sept de NomaUBL, liées ou non, avec les statuts où chacune est proposée) et les **Actions personnalisées** (**+ Action personnalisée**) ; rien n'est sélectionné à l'ouverture.
+**Paramétrage → Intégrations → Actions** — les [liaisons d'actions](../management/actions.md) de NomaUBL — modifie les boutons proposés sur une facture, chacun étant une suite d'appels. **Portée** choisit la portée par défaut (toutes les sociétés) ou celle d'une société, qui la remplace pour les factures de cette société. À gauche, les **Actions de la plateforme** (les sept de NomaUBL, liées ou non, avec les statuts où chacune est proposée) et les **Actions personnalisées** (**+ Action personnalisée**) ; rien n'est sélectionné à l'ouverture.
 
 L'action choisie est dessinée **sous forme de suite** — le clic de l'utilisateur, puis chaque appel dans l'ordre —, l'appel choisi se modifiant en dessous : **Connecteur** (un connecteur API ou SQL de NomaUBL), **Point d'accès** ou **Requête**, **Paramètres** pré-remplis avec ceux de la cible et leurs valeurs par défaut (le bouton `{ }` insère un champ de la facture à la position du curseur ; un appel lit la réponse d'un appel précédent sous la forme `{call.N.field}`), **En cas d'échec** (*Arrêter la suite* ou *Continuer avec l'appel suivant*). Un appel incomplet est signalé et refusé à l'enregistrement. **Délier** retire tous les appels d'une action de la plateforme.
 
@@ -1752,7 +1752,7 @@ L'action choisie est dessinée **sous forme de suite** — le clic de l'utilisat
 
 ## Versions des fichiers \{#file-versions\}
 
-**Paramétrage → Versions des fichiers** — les [versions de fichiers](../management/file-versions.md) de NomaUBL — présente les fichiers dont NomaUBL garde les versions sous forme d'**arborescence**, consultable par recherche, tous les dossiers repliés. L'historique du fichier choisi s'affiche à côté : le fichier **en service**, la version **framework** laissée par une mise à jour (à examiner et à fusionner), puis chaque version avec son origine, son auteur et son motif.
+**Paramétrage → Administration → Versions des fichiers** — les [versions de fichiers](../management/file-versions.md) de NomaUBL — présente les fichiers dont NomaUBL garde les versions sous forme d'**arborescence**, consultable par recherche, tous les dossiers repliés. L'historique du fichier choisi s'affiche à côté : le fichier **en service**, la version **framework** laissée par une mise à jour (à examiner et à fusionner), puis chaque version avec son origine, son auteur et son motif.
 
 Deux lignes cochées se **comparent** côte à côte ; une version se **restaure** (après confirmation, le fichier courant étant gardé comme version) ou se télécharge ; un fichier texte se modifie directement (**Modifier le fichier en service**, **Enregistrer comme nouvelle version**) ou se remplace par **Envoyer une nouvelle version**. Le commentaire indique l'auteur dans Liberty. Le mode **Paquet** permet de cocher des fichiers ou des dossiers entiers pour les **Exporter** en ZIP, ou d'**Importer un ZIP…** après confirmation.
 
@@ -1760,7 +1760,7 @@ Deux lignes cochées se **comparent** côte à côte ; une version se **restaure
 
 ## Promotion \{#promotion\}
 
-**Paramétrage → Promotion** — la [promotion](../management/promotion.md) de NomaUBL — transfère modèles, listes, tâches, connecteurs et paramètres vers une autre instance NomaUBL, selon trois modes :
+**Paramétrage → Administration → Promotion** — la [promotion](../management/promotion.md) de NomaUBL — transfère modèles, listes, tâches, connecteurs et paramètres vers une autre instance NomaUBL, selon trois modes :
 
 - **Préparer et promouvoir** : les éléments par nature, retrouvés par quelques lettres, une nature cochée en entier ; ce que chaque élément emporte (les éléments qu'il cite, ses fichiers) est coché avec lui et signalé. À côté, la sélection, l'**Instance cible** (parmi les [cibles de promotion](./settings-and-security.md#lists-of-entries)), le traitement de ce que la cible possède déjà (*Remplacer par les miens*, *Garder les leurs, ajouter les nouveaux*) et un **Commentaire**. **Vérifier sur …** donne d'abord le plan de la cible — *nouveau*, *modifié*, *identique*, *ignoré*, *là-bas seulement*, les différences d'un élément modifié clé par clé —, sans rien écrire ; **Promouvoir** écrit ensuite, après confirmation. **Télécharger en paquet** enregistre la sélection.
 - **Importer un paquet** : un paquet exporté par une autre instance, lu d'abord (son plan), appliqué après confirmation.

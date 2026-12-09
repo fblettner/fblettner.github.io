@@ -75,6 +75,7 @@ For hosts where Docker is not an option, Liberty Next installs from PyPI as a Py
 | PostgreSQL 13 or later | Needed for the licensed apps and the Nomaflow jobs. A local server, a managed service or an existing server — with a role allowed to create roles and databases. Without licensed apps, SQLite is enough for a trial. |
 | The apps wheel *(licensed only)* | `liberty_apps-<version>-py3-none-any.whl`, same version as the framework. |
 | systemd *(recommended)* | To run the server unattended; `liberty-ops start / stop / logs` drive it. |
+| Users' browsers | Chrome or Edge 125, Safari 18 or later — see [The users' browsers](./overview.md#browsers). |
 
 The steps go in this order: the service user comes first, because the package is installed as that user; the server runs under systemd before the licensed apps are added, because their pools are set in the browser.
 

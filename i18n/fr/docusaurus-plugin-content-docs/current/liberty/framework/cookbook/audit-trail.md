@@ -62,10 +62,22 @@ Dans l'étape **Ce qu'il est** de l'écran, renseigner **audit_table** avec `AUD
 
 | Colonne | Contenu |
 |---|---|
-| Les colonnes de la table | Les valeurs envoyées avec l'écriture. |
-| `AUD_ACTION` | `INSERT`, `UPDATE` ou `DELETE`. |
+| Les colonnes de la table | La ligne, telle que l'écriture la laisse — voir ci-dessous. |
+| `AUD_ACTION` | `INSERT`, `UPDATE` ou `DELETE` : l'opération faite par l'écran, quel que soit le SQL de sa requête. |
 | `AUD_USER` | Le nom de l'utilisateur. |
 | `AUD_DATE` | La date et l'heure du serveur. |
+
+Le contenu des colonnes de la table dépend de l'écriture :
+
+| Écriture | Ligne enregistrée |
+|---|---|
+| **Insertion** | Les valeurs envoyées avec l'écriture. |
+| **Mise à jour** | La ligne entière, telle qu'elle est **après** l'écriture : y compris les colonnes que l'instruction ne modifie pas et celles qu'elle renseigne par une expression (`UPDATED_AT = {{SYSTIMESTAMP}}`, `now()`). |
+| **Suppression** | La ligne entière, telle qu'elle était avant. |
+
+La requête de suppression de l'écran est enregistrée comme une suppression, même quand elle marque seulement la ligne : une suppression logique comme `UPDATE customers SET deleted_at = {{SYSTIMESTAMP}} WHERE ID = :ID_ORIGINAL` apparaît en `DELETE`, avec la ligne telle qu'elle est une fois marquée.
+
+Une mise à jour n'enregistre que les valeurs écrites par l'instruction quand la table n'a pas de clé primaire, quand elle modifie une colonne de la clé ou quand elle porte sur plus de 500 lignes.
 
 La table est créée à la première écriture, à partir de la structure de la table source. Plusieurs écrans peuvent partager la même table d'audit.
 
@@ -82,6 +94,7 @@ La table est créée à la première écriture, à partir de la structure de la 
 | Besoin | Moyen |
 |---|---|
 | **Un numéro de version** | `SET VERSION = VERSION + 1` dans la requête de mise à jour. |
+| **Lignes conservées à la suppression** | Une requête de suppression qui marque la ligne (`SET deleted_at = …`) au lieu de la retirer ; l'audit enregistre toujours un `DELETE`. |
 | **L'historique de toute une application** | Une table d'audit commune à ses écrans (`AUD_SECURITY`). |
 | **Des modifications livrées d'un environnement à l'autre** | Le suivi des modifications sur l'écran — voir [Paquets de modifications](../../nomaflow/change-packages.md). |
 

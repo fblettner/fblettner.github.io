@@ -6,7 +6,7 @@ keywords: [NomaUBL, Liberty, document editor, document templates, XSL editor, ma
 
 # Setup editors and processing in Liberty
 
-The **Setup** folder of the NomaUBL application in Liberty holds the editors that decide how a document becomes an invoice — the Document editor, the XSL editor, the UBL defaults, PDF to XML, the PDF templates, the Actions —, the tools that move a configuration (File versions, Promotion) and the Security and Settings pages ([Settings and security](./settings-and-security.md)). The **Processing** folder runs a document through all that by hand.
+The **Setup** folder of the NomaUBL application in Liberty holds, under *Documents*, the editors that decide how a document becomes an invoice — the Document editor, the XSL editor, the UBL defaults, the PDF templates, PDF to XML —, under *Integrations* the Actions beside the [ERP integrations](./erp-integrations.md), under *Administration* the tools that move a configuration (File versions, Promotion) and the Settings, and under *Users & security* the Security page ([Settings and security](./settings-and-security.md)). The **Processing** folder runs a document through all that by hand.
 
 Each editor reads and writes through NomaUBL: what a setting means, how a stylesheet or a layout is written back, is NomaUBL's own code, so a document set up in Liberty holds exactly what NomaUBL's own page would write. NomaUBL's pages describe every field; this page describes what Liberty draws differently or adds — summed up, editor by editor, in [Setup editors rebuilt](./overview.md#editors).
 
@@ -119,7 +119,7 @@ Every editor of this page shares the same conventions: **Discard** and **Save** 
 
 ## Document editor \{#document-editor\}
 
-**Setup → Document editor** — NomaUBL's [Documents](../management/documents.md) editor — opens on the **documents as a list**, one row each: its name and description, what it **Reads** (*XML spool*, *Text PDF*, *UBL*, *Connector*), its **Direction** (*↑ Issued*, *↓ Received*), its **Mapping**, what it is **Cut by** (the burst key) and what it **Adds** (pre-transform, RTF layout, readable PDF, attachment, PDF template, rules, processing, enrichment). A few letters find a document, a mapping or a burst key; chips filter on what it reads and its direction. **+ New document** and **Import** sit above the list.
+**Setup → Documents → Document editor** — NomaUBL's [Documents](../management/documents.md) editor — opens on the **documents as a list**, one row each: its name and description, what it **Reads** (*XML spool*, *Text PDF*, *UBL*, *Connector*), its **Direction** (*↑ Issued*, *↓ Received*), its **Mapping**, what it is **Cut by** (the burst key) and what it **Adds** (pre-transform, RTF layout, readable PDF, attachment, PDF template, rules, processing, enrichment). A few letters find a document, a mapping or a burst key; chips filter on what it reads and its direction. **+ New document** and **Import** sit above the list.
 
 A document opens with a bar — **← Settings**, *Document templates › name*, **Export**, **Copy**, **Remove** —, its **Description** (shown under its name in the list, editable at any time) and **NomaUBL's steps** as a strip: *Source*, *Identification*, *Enrichment*, *Rules*, *UBL*, *Output*, *Advanced*, each saying what it holds (*10 of 12 set*, *3 rule(s) · 1 processing*…). Every form reads top to bottom, one field per row: its label, hint and key on the left, its control on the right. Only the keys that changed are saved.
 
@@ -585,7 +585,7 @@ Each line shows its name, its conditions as chips and its result. Opened, it edi
 
 ## XSL editor \{#xsl-editor\}
 
-**Setup → XSL editor** — NomaUBL's [XSL Editor](../ubl-tools/xsl-editor.md) — edits a document's mapping. The bar holds **Mapping** (a stylesheet of NomaUBL's folder), **+ New transform** (a new mapping started from NomaUBL's template), **Sample** and, once a sample is loaded, a second row with **Processed as**, the **Rule set** and its *Required m / n mapped*, and **Map with AI**. The editor works in three stages: **Edit**, **Validate**, **Result**.
+**Setup → Documents → XSL editor** — NomaUBL's [XSL Editor](../ubl-tools/xsl-editor.md) — edits a document's mapping. The bar holds **Mapping** (a stylesheet of NomaUBL's folder), **+ New transform** (a new mapping started from NomaUBL's template), **Sample** and, once a sample is loaded, a second row with **Processed as**, the **Rule set** and its *Required m / n mapped*, and **Map with AI**. The editor works in three stages: **Edit**, **Validate**, **Result**.
 
 ### Edit \{#xsl-edit\}
 
@@ -1069,7 +1069,7 @@ A sample holding **several invoices** is cut as a run cuts it — by the documen
 
 ## PDF to XML \{#pdf-to-xml\}
 
-**Setup → PDF to XML** — NomaUBL's [PDF to XML](../processing/pdf-to-xml.md) — sets up how a PDF becomes the XML its mapping reads. The bar above picks the PDF, its kind — *Text PDF* or *JD Edwards PDF* — and the document whose settings apply; the work follows in stages: **Invoice and key**, **Identification**, **Lines**, **VAT summary** and **Result** (each invoice's lines checked against its total). A JD Edwards PDF has no *Lines* nor *VAT summary* stage: the bar adds its **Manifest** and a **Starter manifest** button.
+**Setup → Documents → PDF to XML** — NomaUBL's [PDF to XML](../processing/pdf-to-xml.md) — sets up how a PDF becomes the XML its mapping reads. The bar above picks the PDF, its kind — *Text PDF* or *JD Edwards PDF* — and the document whose settings apply; the work follows in stages: **Invoice and key**, **Identification**, **Lines**, **VAT summary** and **Result** (each invoice's lines checked against its total). A JD Edwards PDF has no *Lines* nor *VAT summary* stage: the bar adds its **Manifest** and a **Starter manifest** button.
 
 <svg viewBox="0 0 1320 626" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -1319,7 +1319,7 @@ The table of lines is set one setting at a time: a card is picked — **Table he
 
 ## UBL defaults \{#ubl-defaults\}
 
-**Setup → UBL defaults** — NomaUBL's [UBL defaults](../ubl-tools/ubl-defaults/overview.md) — edits the values every UBL transform falls back on (`ubl-defaults.xsl`) and a document's own values. **Editing** picks the shared defaults or a document. The thirteen sections are listed on the left with what each holds — *Header*, *Scheme IDs*, *Invoice type*, *Profile ID*, *Payment*, *Units*, *Currency*, *Document type*, *VAT*, *Allowances / charges*, *Item line*, *Suppliers*, *Notes* —, the picked one beside: one field per row, the mappings as tables, the rules as a decision table in their order with what applies *otherwise*, the seller companies as cards to order (the first gives every value another lacks), the legal notes general or a company's own.
+**Setup → Documents → UBL defaults** — NomaUBL's [UBL defaults](../ubl-tools/ubl-defaults/overview.md) — edits the values every UBL transform falls back on (`ubl-defaults.xsl`) and a document's own values. **Editing** picks the shared defaults or a document. The thirteen sections are listed on the left with what each holds — *Header*, *Scheme IDs*, *Invoice type*, *Profile ID*, *Payment*, *Units*, *Currency*, *Document type*, *VAT*, *Allowances / charges*, *Item line*, *Suppliers*, *Notes* —, the picked one beside: one field per row, the mappings as tables, the rules as a decision table in their order with what applies *otherwise*, the seller companies as cards to order (the first gives every value another lacks), the legal notes general or a company's own.
 
 On a document, a section **Follows the shared defaults** (shown greyed) or is overridden (**Override for this file**, **Remove the override**); the shared value is said beside each field, marked when it differs.
 
@@ -1329,7 +1329,7 @@ Before the save, Liberty lists what NomaUBL would drop or refuse — a mapping o
 
 ## PDF templates \{#pdf-templates\}
 
-**Setup → PDF templates** — NomaUBL's [PDF templates](../management/pdf-templates.md) — edits the layouts of the readable PDF on Liberty's document designer, one template at a time, in two tabs:
+**Setup → Documents → PDF templates** — NomaUBL's [PDF templates](../management/pdf-templates.md) — edits the layouts of the readable PDF on Liberty's document designer, one template at a time, in two tabs:
 
 <svg viewBox="0 0 1320 924" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -1741,7 +1741,7 @@ NomaUBL's own templates are read only: **Copy** them to change them. **Make it t
 
 ## Actions \{#actions\}
 
-**Setup → Actions** — NomaUBL's [Action Bindings](../management/actions.md) — edits the buttons an invoice offers, each a chain of calls. **Scope** picks the default (every company) or a company's own, which replaces it for that company's invoices. On the left, the **Platform actions** (NomaUBL's seven, bound or not, the statuses each is offered on) and the **Custom actions** (**+ Custom action**); nothing is picked on arrival.
+**Setup → Integrations → Actions** — NomaUBL's [Action Bindings](../management/actions.md) — edits the buttons an invoice offers, each a chain of calls. **Scope** picks the default (every company) or a company's own, which replaces it for that company's invoices. On the left, the **Platform actions** (NomaUBL's seven, bound or not, the statuses each is offered on) and the **Custom actions** (**+ Custom action**); nothing is picked on arrival.
 
 The picked action is drawn **as its chain** — the user's click, then each call in order —, the picked call edited below it: **Connector** (one of NomaUBL's API or SQL connectors), **Endpoint** or **Query**, **Parameters** filled from the target's own with their defaults (the `{ }` button puts an invoice field where the cursor is; a call reads an earlier one's answer as `{call.N.field}`), **When it fails** (*Stop the chain* or *Go on with the next call*). An incomplete call is marked and refused at Save. **Unbind** removes every call of a platform action.
 
@@ -1749,7 +1749,7 @@ The picked action is drawn **as its chain** — the user's click, then each call
 
 ## File versions \{#file-versions\}
 
-**Setup → File versions** — NomaUBL's [File Versions](../management/file-versions.md) — shows the files NomaUBL keeps versions of as a **folder tree**, found by a few letters, every folder folded. The picked file's history is beside it: the **live** file, the **framework** version an upgrade left (to review and merge), then each version with where it came from, who and why.
+**Setup → Administration → File versions** — NomaUBL's [File Versions](../management/file-versions.md) — shows the files NomaUBL keeps versions of as a **folder tree**, found by a few letters, every folder folded. The picked file's history is beside it: the **live** file, the **framework** version an upgrade left (to review and merge), then each version with where it came from, who and why.
 
 Two lines ticked are **compared** side by side; a version is **restored** (asked first, the current file kept as a version) or downloaded; a text file is edited live (**Edit the live file**, **Save as a new version**) or **Upload a new version**. The comment says who did it in Liberty. The **Package** mode ticks files or whole folders to **Export** as a ZIP, or **Import a ZIP…** after a confirmation.
 
@@ -1757,7 +1757,7 @@ Two lines ticked are **compared** side by side; a version is **restored** (asked
 
 ## Promotion \{#promotion\}
 
-**Setup → Promotion** — NomaUBL's [Promotion](../management/promotion.md) — moves templates, lists, jobs, connectors and settings to another NomaUBL instance, in three modes:
+**Setup → Administration → Promotion** — NomaUBL's [Promotion](../management/promotion.md) — moves templates, lists, jobs, connectors and settings to another NomaUBL instance, in three modes:
 
 - **Build and promote**: the items by kind, found by a few letters, a kind ticked whole; what each takes along (the items it names, its files) is ticked with it and said. Beside, the selection, the **Target instance** (from [Promotion targets](./settings-and-security.md#lists-of-entries)), what to do with what the target already has (*Replace with mine*, *Keep theirs, add new only*) and a **Comment**. **Check on …** gives the target's plan first — *new*, *changed*, *identical*, *skipped*, *only there*, a changed item's differences key by key —, nothing written; **Promote** then writes, after a confirmation. **Download as a package** saves the selection.
 - **Import a package**: a package exported by another instance, read first (its plan), applied after a confirmation.

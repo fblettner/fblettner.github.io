@@ -181,9 +181,11 @@ L'application NomaUBL livre des tâches Nomaflow qui pilotent NomaUBL depuis Lib
 | **Lancer une tâche de NomaUBL** (`nomaubl-run-job`) | Fait exécuter tout de suite une tâche planifiée de NomaUBL et attend sa fin |
 | **Copier les tables JD Edwards pour l'Explorateur** (`nomaubl-jde-copy`, `nomaubl-jde-copy-full`) | Alimente l'explorateur de données quand la base de NomaUBL n'accède pas à celle de JD Edwards — voir [La base de l'Explorateur de données](./setup.md#explorer-database) |
 | **Utilisateurs Liberty vers NomaUBL** (`nomaubl-users-sync`) | Donne aux utilisateurs de Liberty leur compte NomaUBL, avec le rôle qui correspond à leurs rôles Liberty — voir [Les comptes NomaUBL des utilisateurs de Liberty](./setup.md#users-sync) |
+| **Articles et carnet d'adresses depuis JD Edwards** (`nomaubl-reference-sync`) | Alimente les données de référence de la facturation depuis JD Edwards — articles, carnet d'adresses, centres de coûts, comptes, codes TVA — ; sa planification *Every night* (02:30) est désactivée à la livraison — voir [Synchronisées depuis JD Edwards](./reference-data.md#sync) |
+| **Créer les tables de nomaubl** (`nomaubl-init-db`) | Crée ou complète les tables de la facturation et ajoute ce qui est livré — à lancer une fois après chaque mise à jour — voir [Les tables de la facturation](./setup.md#invoicing-tables) |
 | **Corpus de démonstration NomaUBL** (`nomaubl-demo-data`) | Remplit une instance de démonstration de factures fictives, ou la réinitialise — voir [Corpus de démonstration](#demo-corpus) |
 
-Les entrées **Synchronisation → Import plateforme**, **Synchronisation → Récupération des statuts**, **Paramétrage → Utilisateurs Liberty vers NomaUBL** et **Paramétrage → Corpus de démonstration** ouvrent la page de la tâche : lancement, planifications et dernières exécutions. Une exécution lancée à la main agit dans NomaUBL au nom de l'utilisateur qui l'a lancée — celle d'un administrateur ou d'un super-utilisateur, au nom du compte de Liberty (voir [Les appels faits au nom du compte de Liberty](./setup.md#as-liberty)) ; une exécution planifiée, au nom du compte de Liberty.
+Les entrées **Synchronisation → Import plateforme**, **Synchronisation → Récupération des statuts**, **Paramétrage → Utilisateurs et sécurité → Utilisateurs Liberty vers NomaUBL** et **Paramétrage → Administration → Corpus de démonstration** ouvrent la page de la tâche : lancement, planifications et dernières exécutions. Une exécution lancée à la main agit dans NomaUBL au nom de l'utilisateur qui l'a lancée — celle d'un administrateur ou d'un super-utilisateur, au nom du compte de Liberty (voir [Les appels faits au nom du compte de Liberty](./setup.md#as-liberty)) ; une exécution planifiée, au nom du compte de Liberty.
 
 ### Ce que garde une exécution \{#run-outcome\}
 
@@ -201,7 +203,7 @@ Une tâche de NomaUBL planifiée depuis Nomaflow ne doit pas avoir de déclenche
 
 ### Corpus de démonstration \{#demo-corpus\}
 
-**Paramétrage → Corpus de démonstration** lance la tâche **Corpus de démonstration NomaUBL** sur une instance NomaUBL de **démonstration**, comme le fait *Paramètres › Global* dans NomaUBL — voir [Corpus de démonstration](../installation/demo-corpus.md). **Lancer** demande :
+**Paramétrage → Administration → Corpus de démonstration** lance la tâche **Corpus de démonstration NomaUBL** sur une instance NomaUBL de **démonstration**, comme le fait *Paramètres › Global* dans NomaUBL — voir [Corpus de démonstration](../installation/demo-corpus.md). **Lancer** demande :
 
 | Paramètre | À la livraison | Effet |
 |---|---|---|
@@ -265,9 +267,12 @@ Avec la source **Dossiers surveillés**, l'étape **Passage** parcourt les dossi
 
 - **Dossier** : *Tous les dossiers* ou l'un d'eux (`#1 – /data/in/invoices → invoices`) ;
 - **Depuis (facultatif)** : une date (`aaaa-MM-jj`) qui élargit la fenêtre de chaque dossier pour ce passage ; vide, chaque dossier garde sa propre fenêtre ;
+- **Jusqu'au (facultatif)** : une date (`aaaa-MM-jj`) : seuls les fichiers jusqu'à ce jour sont pris — un rattrapage ; la date du dernier passage du dossier ne change pas ;
+- **Un fichier (facultatif)** : un nom de fichier ou un motif (`INV_2026*.pdf`) conforme à celui du dossier : seul ce fichier est pris — de nouveau si le remplacement s'applique ;
+- **Remplacement** : *Selon chaque dossier*, *Remplacer* ou *Ne pas remplacer* — les factures déjà traitées sont remplacées ou non, au-dessus du réglage de chaque dossier, pour ce seul passage : le choix n'est jamais enregistré ;
 - **Essai à blanc** liste ce qui serait pris sans rien traiter ; **Parcourir et traiter** demande confirmation, puis traite ce qui est nouveau.
 
-Le résultat donne une ligne par dossier — **Trouvés**, **Nouveaux**, **Déjà pris**, **Traités**, **En échec**, **Erreur** — et le journal NomaUBL du passage. **Définir les dossiers** ouvre [Paramètres → Dossiers surveillés](./settings-and-security.md#watched-folders).
+*Jusqu'au*, *Un fichier* et *Remplacement* demandent NomaUBL 2026.12.09.1 ; un NomaUBL plus ancien les ignore. Le résultat donne une ligne par dossier — **Trouvés**, **Nouveaux**, **Déjà pris**, **Traités**, **En échec**, **Erreur** — et le journal NomaUBL du passage. **Définir les dossiers** ouvre [Paramètres → Dossiers surveillés](./settings-and-security.md#watched-folders).
 
 ---
 
@@ -282,4 +287,5 @@ Le dossier **Synchronisation** est réservé au rôle *Administrateur de la fact
 - **Planifier à un seul endroit.** Une tâche est déclenchée soit par le planificateur de NomaUBL, soit par Nomaflow, jamais par les deux.
 - **Passer par Nomaflow pour les alertes.** Une exécution Nomaflow échoue quand NomaUBL termine en erreur : l'alerte parvient à l'équipe sans surveillance de l'écran des tâches planifiées.
 - **Commencer par un essai à blanc.** Sur les dossiers surveillés, l'essai à blanc montre ce qu'un passage prendrait avant tout traitement.
+- **Rattraper sans déplacer le repère.** *Jusqu'au* et *Un fichier* reprennent une période ou un fichier sans toucher à la date du dernier passage des dossiers ni à leur réglage.
 - **Enregistrer après contrôle.** Sur Intégrité des statuts, n'enregistrer les événements *Manquant* qu'une fois la période contrôlée validée ; cocher *Envoyer les notifications* quand les règles de notification doivent se déclencher pour eux.

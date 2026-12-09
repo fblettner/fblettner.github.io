@@ -199,8 +199,11 @@ Le générateur complet, pour un formulaire que le chemin simple ne couvre pas. 
 |---|---|
 | **What to create** | *One endpoint (as set below)*, ou *A screen on this form: its rows in a Liberty grid, and the endpoints it needs*. |
 | **A screen: the columns that identify a row (its key)** | Nécessaire pour que l'écran enregistre. Aucune colonne choisie = un écran en lecture seule. |
+| **How the form is reached** | *On its own: one call opens it, fills it, presses the button* (par défaut) ; *First form of a service: opened in the service's session* ; *A form an earlier step of the service brought on top: acted on in the same session*. Voir [Un formulaire, étape d'un service](#form-step). |
+| **A form of a service: the row of its grid changed or deleted** | Seulement pour un formulaire qu'une étape précédente a laissé au premier plan : la ligne telle que le formulaire l'affiche, `0` pour la première. Rien n'est recherché : le formulaire est dans l'état où l'étape précédente l'a laissé. |
 | **Values passed by the calling form** | Pour un formulaire ouvert depuis un autre avec des champs grisés : le numéro de ces valeurs et un nom pour chacune — `1=Product_Code, 2=UDC_Type`. Sans elles, un tel formulaire enregistre des données fausses. |
 | **Fields and grid filters to fill** | Chacun devient un champ. Un filtre de grille laissé vide ne filtre pas ; il accepte `A*`, `>`… |
+| **Hidden fields to set** | Un contrôle qu'AIS ne décrit pas et que le code du formulaire renseigne pour l'utilisateur à la sortie d'un champ — un événement qu'AIS n'exécute pas : son numéro et un nom, `40=AN8` (P03B11 : le numéro du client dans le carnet d'adresses, derrière le champ **Customer**). Il se lit dans les règles d'événement du formulaire, par les références croisées. Chacun devient un champ, renseigné après les champs visibles. |
 | **What is done to a row of the grid** | *Add a row*, *Change the row the grid filters find*, *Delete the row the grid filters find*. |
 | **Find the row with a leading \*** | Pour les codes cadrés à droite, comme un code UDC : `002` se retrouve avec `*002`. |
 | **A record is edited in** | *This form's grid*, ou un autre formulaire de l'application — Work With Addresses liste, Address Book Revision modifie. |
@@ -219,6 +222,16 @@ Une modification ou une suppression par un formulaire, ce sont plusieurs actions
 - Un champ que l'écran n'envoie pas n'est **pas saisi** dans le formulaire ; un champ vidé par l'utilisateur l'est.
 - Quand le formulaire refuse — champ obligatoire vide, valeur non acceptée —, l'enregistrement échoue avec le message du formulaire.
 - Les formulaires et la session sont toujours fermés, même en cas d'erreur : aucune session JD Edwards ni aucun verrou d'enregistrement ne subsiste.
+
+### Un formulaire, étape d'un service \{#form-step\}
+
+Une saisie qui passe par plusieurs formulaires comme le fait un utilisateur — une liste, son **Add**, le formulaire de saisie, sa ventilation comptable — se construit avec **un point d'accès par formulaire**, chacun étant une étape d'un même [service](../../framework/build/services.md). Le connecteur AIS garde une seule session AIS pendant toute l'exécution du service, ainsi que la position dans la pile de formulaires d'un appel à l'autre : voir [Une saisie sur plusieurs formulaires, une session](./services.md#service-session).
+
+- *First form of a service* construit un point d'accès qui ouvre le formulaire dans la session du service, avec les valeurs transmises par le formulaire appelant s'il y en a.
+- *A form an earlier step of the service brought on top* construit un point d'accès qui agit sur le formulaire tel que l'étape précédente l'a laissé : pas de **Find**, la ligne de grille désignée par son numéro. Les **Values passed by the calling form** sont refusées dans ce cas : elles se donnent à l'ouverture d'un formulaire.
+- Chaque point d'accès est nommé `stack_…` — `stack_P03B11_W03B11A_add_row_mnuOK` — et rangé sous son application. Il renvoie le formulaire alors au premier plan sous le nom **form on top**, que lisent les contrôles du service : *Attendu : form on top contient W03B11C*. Les erreurs de son propre formulaire font échouer l'appel ; ses avertissements sont signalés et l'appel reste valide.
+
+Un formulaire ouvert seul peut manquer de ce que lui transmet son formulaire appelant : P03B11 ouvert directement laisse vide le champ **Explanation** de sa ventilation. Suivre les formulaires que parcourt un utilisateur évite ce défaut.
 
 ---
 
@@ -250,6 +263,7 @@ Un point d'accès garde la trace de son origine. Quand l'état, la table, le for
 
 - Commencer par **A JDE application** ; réserver **A JDE form** à un formulaire en-tête et détail, à un formulaire ouvert avec des valeurs grisées ou à un bouton particulier.
 - Essayer le point d'accès de lecture dans l'onglet **Test** avant de créer l'écran : une liste vide à cet endroit sera un écran vide.
+- Pour une saisie répartie sur plusieurs formulaires, construire un service avec une étape par formulaire plutôt qu'un point d'accès qui ouvre directement le formulaire de saisie : JD Edwards renseigne alors ce que chaque formulaire transmet au suivant.
 - Pour un formulaire de type UDC, nommer les **valeurs transmises par le formulaire appelant** : saisies dans les champs à la place, le formulaire enregistre un code vide.
 - Accorder les points d'accès qui modifient JD Edwards aux rôles qui peuvent faire la même chose dans JD Edwards — pas davantage.
 - Ajouter un [cas de non-régression](../tests.md) sur chaque point d'accès généré dont dépend le métier.

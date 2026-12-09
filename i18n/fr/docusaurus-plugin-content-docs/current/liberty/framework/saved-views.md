@@ -1,14 +1,14 @@
 ---
 title: Vues de grille enregistrées
 description: "Enregistrer les colonnes, le tri, les filtres et le regroupement d'une grille sous forme de vue nommée — les vues personnelles suivent l'utilisateur sur tous ses appareils, et un administrateur peut publier des vues partagées dont une par défaut, des vues qui changent la lecture de la liste (proposées en boutons au-dessus de la grille), et la vue par défaut qu'un écran reçoit de son application. Couvre aussi la vue Résumé de l'écran — lignes parents comptées par la base, lignes de détail chargées à la demande — et le filtre à la journée sur les colonnes horodatées."
-keywords: [Liberty Framework, vues de grille, vues enregistrées, vues en boutons, views_switch, paramètres d'une vue, view_from, vue de l'application, table view, vue Résumé, colonnes, filtres, tri, regroupement, vue par défaut, vues partagées, filtre à la journée, filtre horodatage, chargement paresseux]
+keywords: [Liberty Framework, vues de grille, vues enregistrées, vues en boutons, views_switch, paramètres d'une vue, view_from, vue de l'application, table view, vue Résumé, colonnes, filtres, tri, regroupement, vue par défaut, vues partagées, filtre à la journée, filtre horodatage, chargement paresseux, largeur des colonnes, redimensionner une colonne, Largeurs auto]
 ---
 
 # Vues de grille enregistrées
 
 Toute grille de données — la table d'un écran ou une Table View ad hoc — peut mémoriser sa mise en page. Une **vue** enregistre toute la présentation de la grille et la rétablit en un clic :
 
-- quelles **colonnes** sont visibles, et leur **ordre** ;
+- quelles **colonnes** sont visibles, leur **ordre** et les **largeurs** réglées à la main ;
 - le **tri** ;
 - les **filtres** par colonne ;
 - le **regroupement** ;
@@ -159,6 +159,109 @@ Un utilisateur lit les vues partagées et gère les siennes ; publier une vue po
 | **Réinit.** | Revient à la vue partagée par défaut de l'écran, ou à sa disposition de colonnes de base s'il n'y en a pas. Pratique quand un état enregistré plus ancien entre en conflit avec une colonne désormais masquée sous condition. *Réinit.* se trouve dans le menu Colonnes. |
 
 La grille mémorise aussi, **par appareil**, la dernière vue ouverte sur chaque table — l'utilisateur retrouve donc la grille dans l'état où il l'avait laissée — tandis que les vues elles-mêmes restent sur le serveur.
+
+### Largeur des colonnes \{#widths\}
+
+À l'ouverture, les colonnes s'ajustent à leur contenu. Pour élargir ou rétrécir une colonne, faire glisser le **bord droit** de son en-tête : une ligne pointillée indique où le bord arrivera, et la largeur s'applique au relâchement de la souris (60 pixels au minimum).
+
+<svg viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="grz-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="grz-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="grz-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="grz-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="290" rx="14" fill="url(#grz-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="12.5" fontWeight="700" fontFamily="system-ui, sans-serif">Clients</text>
+  <line x1="220" y1="60" x2="980" y2="60" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="70" width="180" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="84.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">⌕ Rechercher…</text>
+  <rect x="428" y="70" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="455.5" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦ Vues</text>
+  <rect x="489" y="70" width="72" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="525.0" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⏷ Filtres</text>
+  <rect x="567" y="70" width="83" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="608.5" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊞ Regrouper</text>
+  <rect x="656" y="70" width="78" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="695.0" y="84.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▥ Colonnes</text>
+  <rect x="740" y="70" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="784.5" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Exporter ▾</text>
+  <rect x="240" y="104" width="490" height="26" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CLIENT</text>
+  <line x1="330" y1="109" x2="330" y2="125" stroke="#334155" strokeWidth="1"/>
+  <text x="340" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM DU CLIENT</text>
+  <line x1="540" y1="109" x2="540" y2="125" stroke="#334155" strokeWidth="1"/>
+  <text x="550" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PAYS</text>
+  <line x1="630" y1="109" x2="630" y2="125" stroke="#334155" strokeWidth="1"/>
+  <text x="640" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUT</text>
+  <line x1="730" y1="109" x2="730" y2="125" stroke="#334155" strokeWidth="1"/>
+  <line x1="540" y1="107" x2="540" y2="127" stroke="#4a9eff" strokeWidth="2.4"/>
+  <line x1="610" y1="100" x2="610" y2="256" stroke="#4a9eff" strokeWidth="1.2" strokeDasharray="4 3"/>
+  <text x="575" y="97" fill="#4a9eff" fontSize="12" textAnchor="middle" fontFamily="system-ui, sans-serif">⟷</text>
+  <rect x="240" y="134" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="340" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">ACME</text>
+  <text x="550" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">FR</text>
+  <text x="640" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Actif</text>
+  <rect x="240" y="164" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00002</text>
+  <text x="340" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Beta SARL</text>
+  <text x="550" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">FR</text>
+  <text x="640" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Actif</text>
+  <rect x="240" y="194" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00003</text>
+  <text x="340" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Gamma SAS</text>
+  <text x="550" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">BE</text>
+  <text x="640" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Prospect</text>
+  <rect x="240" y="224" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00004</text>
+  <text x="340" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Delta GmbH</text>
+  <text x="550" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">DE</text>
+  <text x="640" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Actif</text>
+  <rect x="750" y="100" width="210" height="176" rx="8" fill="#111827" stroke="#475569" strokeWidth="1"/>
+  <text x="762" y="118" fill="#cbd5e1" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">COLONNES</text>
+  <line x1="758" y1="128" x2="952" y2="128" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="764" y="137" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,142.5 L768.8,144.8 L772.8,140" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="146" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Client</text>
+  <rect x="764" y="157" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,162.5 L768.8,164.8 L772.8,160" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="166" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Nom du client</text>
+  <rect x="764" y="177" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,182.5 L768.8,184.8 L772.8,180" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="186" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Pays</text>
+  <rect x="764" y="197" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,202.5 L768.8,204.8 L772.8,200" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="206" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Statut</text>
+  <rect x="764" y="217" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="781" y="226" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">E-mail</text>
+  <line x1="758" y1="240" x2="952" y2="240" stroke="#1f2937" strokeWidth="1"/>
+  <text x="762" y="256" fill="#4a9eff" fontSize="8.2" fontFamily="system-ui, sans-serif">Tout sélectionner</text>
+  <text x="850.064" y="256" fill="#4a9eff" fontSize="8.2" fontFamily="system-ui, sans-serif">Réinit.</text>
+  <text x="762" y="272" fill="#4a9eff" fontSize="8.6" fontWeight="700" fontFamily="system-ui, sans-serif">Largeurs auto</text>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Glisser le bord droit</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">d'un en-tête</text>
+  <line x1="200" y1="99.0" x2="538" y2="108" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+  <rect x="20" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ligne pointillée</text>
+  <text x="30" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">où le bord arrivera</text>
+  <line x1="200" y1="227.0" x2="610" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+  <rect x="1000" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Menu Colonnes</text>
+  <text x="1010" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">colonnes affichées, masquées</text>
+  <line x1="1000" y1="57.0" x2="696" y2="69" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+  <rect x="1000" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Largeurs auto</text>
+  <text x="1010" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ajustées au contenu</text>
+  <line x1="1000" y1="267.0" x2="830" y2="268" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+</svg>
+
+- Le premier redimensionnement fige les autres colonnes à la largeur qu'elles avaient à l'écran : élargir une colonne ne réduit pas les autres. Quand les colonnes dépassent la largeur de la page, la grille défile horizontalement.
+- Un clic sur l'en-tête trie toujours la colonne, et un glisser de l'en-tête la déplace toujours ; le bord ne fait ni l'un ni l'autre.
+- Une vue enregistrée après un redimensionnement conserve les largeurs, que son ouverture rétablit.
+- **Colonnes → Largeurs auto**, proposé dès qu'une colonne a été redimensionnée, rend aux colonnes la largeur de leur contenu. **Réinit.** rétablit la vue par défaut de l'écran avec ses propres largeurs, ou la disposition de base ajustée au contenu.
 
 ### Ce qu'un écran retient \{#screen-choices\}
 

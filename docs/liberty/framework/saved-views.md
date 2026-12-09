@@ -1,14 +1,14 @@
 ---
 title: Saved grid views
 description: "Save a data grid's columns, sort, filters and grouping as a named view — your own views follow you across devices, and an admin can publish shared views with one set as the default, views that change how the list is read (offered as a switch above the grid), and the default view a screen takes from its application. Also covers the screen's Summary view — parent rows counted by the database, detail rows loaded on demand — and day-grain filtering on timestamp columns."
-keywords: [Liberty Framework, grid views, saved views, views switch, views_switch, view parameters, view_from, application view, table view, summary view, columns, filters, sort, grouping, default view, shared views, day-grain filter, timestamp filter, lazy load]
+keywords: [Liberty Framework, grid views, saved views, views switch, views_switch, view parameters, view_from, application view, table view, summary view, columns, filters, sort, grouping, default view, shared views, day-grain filter, timestamp filter, lazy load, column widths, resize a column, Auto widths]
 ---
 
 # Saved grid views
 
 Any data grid — a screen's table or an ad-hoc Table View — can remember how you set it up. A **view** captures the grid's full presentation and lets you switch back to it in one click:
 
-- which **columns** are visible, and their **order**;
+- which **columns** are visible, their **order** and the **widths** set by hand;
 - the **sort**;
 - the per-column **filters**;
 - the **grouping**;
@@ -159,6 +159,109 @@ A regular user reads shared views and manages their own; publishing a view for e
 | **Reset** | Reverts to the screen's default shared view, or to its base column layout if there is none. Handy when an older saved state conflicts with a column that is now conditionally hidden. *Reset* lives in the Columns menu. |
 
 The grid also remembers, **per device**, the last view you opened on each table — so you land back where you left off — while the views themselves live on the server.
+
+### Column widths \{#widths\}
+
+The columns fit their content at first. To widen or narrow one, drag the **right border** of its header: a dashed line shows where the border will land, and the width applies when the mouse is released (60 pixels at the narrowest).
+
+<svg viewBox="0 0 1200 330" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="grz-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="grz-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="grz-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="grz-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="290" rx="14" fill="url(#grz-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="12.5" fontWeight="700" fontFamily="system-ui, sans-serif">Customers</text>
+  <line x1="220" y1="60" x2="980" y2="60" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="70" width="180" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="84.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">⌕ Search…</text>
+  <rect x="428" y="70" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="458.5" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▦ Views</text>
+  <rect x="495" y="70" width="72" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="531.0" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⏷ Filters</text>
+  <rect x="573" y="70" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="603.5" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊞ Group</text>
+  <rect x="640" y="70" width="72" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="676.0" y="84.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▥ Columns</text>
+  <rect x="718" y="70" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="757.0" y="84.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Export ▾</text>
+  <rect x="240" y="104" width="490" height="26" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CUSTOMER</text>
+  <line x1="330" y1="109" x2="330" y2="125" stroke="#334155" strokeWidth="1"/>
+  <text x="340" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CUSTOMER NAME</text>
+  <line x1="540" y1="109" x2="540" y2="125" stroke="#334155" strokeWidth="1"/>
+  <text x="550" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">COUNTRY</text>
+  <line x1="630" y1="109" x2="630" y2="125" stroke="#334155" strokeWidth="1"/>
+  <text x="640" y="121" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUS</text>
+  <line x1="730" y1="109" x2="730" y2="125" stroke="#334155" strokeWidth="1"/>
+  <line x1="540" y1="107" x2="540" y2="127" stroke="#4a9eff" strokeWidth="2.4"/>
+  <line x1="610" y1="100" x2="610" y2="256" stroke="#4a9eff" strokeWidth="1.2" strokeDasharray="4 3"/>
+  <text x="575" y="97" fill="#4a9eff" fontSize="12" textAnchor="middle" fontFamily="system-ui, sans-serif">⟷</text>
+  <rect x="240" y="134" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="340" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">ACME</text>
+  <text x="550" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">FR</text>
+  <text x="640" y="151" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Active</text>
+  <rect x="240" y="164" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00002</text>
+  <text x="340" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Beta SARL</text>
+  <text x="550" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">FR</text>
+  <text x="640" y="181" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Active</text>
+  <rect x="240" y="194" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00003</text>
+  <text x="340" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Gamma SAS</text>
+  <text x="550" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">BE</text>
+  <text x="640" y="211" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Prospect</text>
+  <rect x="240" y="224" width="490" height="26" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">00004</text>
+  <text x="340" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Delta GmbH</text>
+  <text x="550" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">DE</text>
+  <text x="640" y="241" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Active</text>
+  <rect x="750" y="100" width="210" height="176" rx="8" fill="#111827" stroke="#475569" strokeWidth="1"/>
+  <text x="762" y="118" fill="#cbd5e1" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">COLUMNS</text>
+  <line x1="758" y1="128" x2="952" y2="128" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="764" y="137" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,142.5 L768.8,144.8 L772.8,140" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="146" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Customer</text>
+  <rect x="764" y="157" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,162.5 L768.8,164.8 L772.8,160" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="166" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Customer name</text>
+  <rect x="764" y="177" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,182.5 L768.8,184.8 L772.8,180" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="186" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Country</text>
+  <rect x="764" y="197" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M766.5,202.5 L768.8,204.8 L772.8,200" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="781" y="206" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Status</text>
+  <rect x="764" y="217" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="781" y="226" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">E-mail</text>
+  <line x1="758" y1="240" x2="952" y2="240" stroke="#1f2937" strokeWidth="1"/>
+  <text x="762" y="256" fill="#4a9eff" fontSize="8.2" fontFamily="system-ui, sans-serif">Select all</text>
+  <text x="817.92" y="256" fill="#4a9eff" fontSize="8.2" fontFamily="system-ui, sans-serif">Reset</text>
+  <text x="762" y="272" fill="#4a9eff" fontSize="8.6" fontWeight="700" fontFamily="system-ui, sans-serif">Auto widths</text>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Drag the right border</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">of a header to resize</text>
+  <line x1="200" y1="99.0" x2="538" y2="108" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+  <rect x="20" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Dashed line</text>
+  <text x="30" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">where the border will land</text>
+  <line x1="200" y1="227.0" x2="610" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+  <rect x="1000" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Columns menu</text>
+  <text x="1010" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">shown and hidden columns</text>
+  <line x1="1000" y1="57.0" x2="680" y2="69" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+  <rect x="1000" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Auto widths</text>
+  <text x="1010" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">back to fit the content</text>
+  <line x1="1000" y1="267.0" x2="830" y2="268" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#grz-arrow)"/>
+</svg>
+
+- The first resize keeps every other column at the width it had on screen: widening one column does not squeeze the others. When the columns are wider than the page, the grid scrolls sideways.
+- A click on the header still sorts and a drag of the header still moves the column; the border does neither.
+- A view saved after a resize keeps the widths, and opening it brings them back.
+- **Columns → Auto widths**, offered once a column has been resized, gives the columns back to their content. **Reset** brings back the screen's default view with its own widths, or the base layout fitted to the content.
 
 ### What a screen remembers \{#screen-choices\}
 

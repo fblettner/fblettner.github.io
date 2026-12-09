@@ -758,7 +758,7 @@ The editors open **over the map** and come back to it, reloaded, with the select
 | **Design** (or a double click on a screen) | The [Screen Designer](./build/screens/overview.md), full window, on that screen: its stages *What it is*, *Data*, *Grid*, *Record form*, *Actions*, *Output*; **Cancel** comes back to the map. |
 | **Edit the query** | The query editor (*Edit query*), on that query. |
 | **Edit the endpoint** | The [endpoint editor](./build/api-endpoints.md). |
-| **Design the flow** (or a double click on a service) | The [service designer](./build/services.md): the flow from **Start** to **Answer**, the service's label, description and inputs on the right. |
+| **Design the flow** (or a double click on a service) | The [service designer](./build/services.md): its steps drawn top to bottom from **Start** to **Answer**, each with its checks in words and unfolded on a click; the service's label, description, tags and inputs on the right. |
 | **Run** | Runs the service as it is saved, with the inputs typed, and shows its answer; its steps really run. |
 | **Edit the menu**, a dashboard | The menus editor, opened on the application shown, or the dashboards editor, in a window with **Close**. |
 

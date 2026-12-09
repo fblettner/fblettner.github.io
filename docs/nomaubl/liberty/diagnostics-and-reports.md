@@ -1,7 +1,7 @@
 ---
 title: Diagnostics, reports and references in Liberty
-description: "NomaUBL's diagnostics in Liberty (failing rules, integration events by event or by invoice with their error detail, failures, processing log by run or flat, each row's menu to follow the error and ask the assistant, NomaUBL's paging, server log), the reports (integrity checks, audit, implementation, technical), the documentation screens, e-reporting, the VAT declaration and the e-directory — what differs from NomaUBL's own pages."
-keywords: [NomaUBL, Liberty, diagnostics, integration events, failing rules, failures, processing log, server log, integrity checks, audit report, e-reporting, VAT declaration, CA3, accountant's Excel, e-directory, PPF directory, ask the assistant, status reference, JD Edwards, SAP, NetSuite, custom ERP]
+description: "NomaUBL's diagnostics in Liberty (failing rules, integration events by event or by invoice with their error detail, failures, processing log by run or flat, each row's menu to follow the error and ask the assistant, NomaUBL's paging, the integration log of the ERP sends, server log), the reports (integrity checks, audit, implementation, technical), the documentation screens, e-reporting, the VAT declaration and the e-directory — what differs from NomaUBL's own pages."
+keywords: [NomaUBL, Liberty, diagnostics, integration events, integration log, ERP, failing rules, failures, processing log, server log, integrity checks, audit report, e-reporting, VAT declaration, CA3, accountant's Excel, e-directory, PPF directory, ask the assistant, status reference, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Diagnostics, reports and references in Liberty
@@ -128,7 +128,7 @@ This page gathers the NomaUBL functions that Liberty shows as lists to read and 
 
 ## Diagnostics \{#diagnostics\}
 
-**IT → Diagnostics** holds four screens that follow an error as NomaUBL does. Each opens on its own period (the last 30 days, the last 7 days for the processing log) and has the grid's tools — search, filters, group, columns, export. Documented in NomaUBL: [Diagnostics](../application/diagnostics/overview.md).
+**IT → Diagnostics** holds four screens that follow an error as NomaUBL does, and the **Integration log** of the invoices sent to the ERP. Each opens on its own period (the last 30 days, the last 7 days for the processing log) and has the grid's tools — search, filters, group, columns, export. Documented in NomaUBL: [Diagnostics](../application/diagnostics/overview.md).
 
 | Screen | In Liberty |
 |---|---|
@@ -136,6 +136,7 @@ This page gathers the NomaUBL functions that Liberty shows as lists to read and 
 | **Integration events** | The validation and integration findings, newest first; *Unmatched only* keeps the events of no invoice. Two views: **Events**, one line per event, and **By invoice** — NomaUBL's detailed view: every event of the invoices the period finds, gathered under their invoice. A click opens the event's [invoice window](./invoices.md#invoice), or its **Error detail** when it names none. |
 | **Failures** | Every failure in one list, whatever its source — *Validation*, *Rejection*, *Failure*, *Processing*, *Job* — read as a list grouped by day; *Unresolved only* leaves out the resolved ones. A click opens its **Error detail**. See [Failures](../application/diagnostics/failures.md). |
 | **Processing log** | Two views: **Steps** — every run with its file, mode, template, flow, duration, status and number of steps — and **Flat**, each event on its own line with its step. *Runs* shows the *Processing*, the *Scheduled jobs* or *All*. See [Processing Log](../application/diagnostics/processing-log.md). |
+| **Integration log** | Liberty only: each invoice sent to an ERP and its answer — *Integrated*, *Refused* with why, *Test (not sent)*, *Number taken* —, the refused first, each invoice's last send unless **Every send** is set to *Y*; **Send again** on a refused one. See [Integration log](./erp-integrations.md#log). |
 
 On *Failing rules* and *Integration events*, NomaUBL's category sits at the top: **All**, **UBL** (the validation rules) or **Integration** (the processing errors).
 
@@ -226,7 +227,7 @@ The CA3 PDF NomaUBL sends is taken up to the endpoint's *Largest answer (MB)* (2
 
 ## Access
 
-The reader, operator and administrator roles see the diagnostics, the audit report, e-reporting, the VAT declaration, the e-directory, the release notes and the e-invoicing documentation. Generating, resending or regenerating an e-report, the integrity checks, the other reports, the server log, the upgrades and the developer documentation belong to the administrator. The developer role sees the diagnostics and the documentation — see [Roles](./setup.md#roles). *Ask the assistant* is offered to the users whose role allows the chat.
+The reader, operator and administrator roles see the diagnostics, the audit report, e-reporting, the VAT declaration, the e-directory, the release notes and the e-invoicing documentation. Generating, resending or regenerating an e-report, the integrity checks, the other reports, the server log, the upgrades and the developer documentation belong to the administrator. The developer role sees the diagnostics and the documentation — see [Roles](./setup.md#roles). *Send again* in the integration log belongs to the operator and the administrator. *Ask the assistant* is offered to the users whose role allows the chat.
 
 ---
 

@@ -1,12 +1,12 @@
 ---
 title: Settings and security in Liberty
-description: "NomaUBL in Liberty — the Settings page (a home of areas, each setting as a form in NomaUBL's stages, lists of entries, list views, value lists, status catalogues, document types, print queue, watermarks, watched folders, promotion targets, entry forms, licence, company settings) and Setup → Security with its Accounts (Push a Liberty user) and Roles (Copy, Create the standard roles)."
+description: "NomaUBL in Liberty — the Settings page (a home of areas, each setting as a form in NomaUBL's stages, lists of entries, list views, value lists, status catalogues, document types, print queue, watermarks, watched folders, promotion targets, entry forms, licence, company settings) and Setup → Users & security → Security with its Accounts (Push a Liberty user) and Roles (Copy, Create the standard roles)."
 keywords: [NomaUBL, Liberty, settings, NomaUBL settings, list views, value lists, status catalogue, document types, BI Publisher print queue, watermarks, watched folders, promotion targets, entry forms, licence, users, accounts, roles, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Settings and security in Liberty
 
-**Setup → Settings** shows every NomaUBL setting, grouped as NomaUBL's own [Settings](../configuration/settings-overview.md) page groups them, and changes them where NomaUBL keeps them. **Setup → Security** manages NomaUBL's accounts and roles. NomaUBL's pages describe what each setting does; this page describes how Liberty draws and edits them.
+**Setup → Administration → Settings** shows every NomaUBL setting, grouped as NomaUBL's own [Settings](../configuration/settings-overview.md) page groups them, and changes them where NomaUBL keeps them. **Setup → Users & security → Security** manages NomaUBL's accounts and roles. NomaUBL's pages describe what each setting does; this page describes how Liberty draws and edits them.
 
 Each form is drawn from NomaUBL's **settings reference** — the description NomaUBL generates from its own editors —, so a setting NomaUBL adds or changes arrives with its next release, labelled, grouped and conditioned as NomaUBL's editor shows it.
 
@@ -78,7 +78,7 @@ Each form is drawn from NomaUBL's **settings reference** — the description Nom
   <line x1="1000" y1="99.0" x2="960" y2="93" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlset-arrow)"/>
   <rect x="1000" y="212" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="227" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Accounts and roles</text>
-  <text x="1010" y="240" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">in Setup → Security</text>
+  <text x="1010" y="240" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">in Setup → Users &amp; security</text>
   <line x1="1000" y1="229.0" x2="695.3333333333333" y2="222" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlset-arrow)"/>
   <rect x="1000" y="292" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="307" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Watched folders</text>
@@ -90,7 +90,7 @@ Each form is drawn from NomaUBL's **settings reference** — the description Nom
 
 ## The home \{#settings-home\}
 
-The page opens on a **home**: the areas as tiles in NomaUBL's order — *Platform*, *Security*, *E-invoicing*, *E-reporting*, *Jobs & inbound*, *Views & UI*, *API connectors*, *SQL connectors*, *FTP connectors*, *Reference data*, *Custom data* —, each listing its settings by name with what it holds (a long area folded past six, *+ n more*). The search above them finds a setting or a field it holds. The document templates have a page of their own, the [Document editor](./setup-editors.md#document-editor); the accounts and roles are under [Setup → Security](#security).
+The page opens on a **home**: the areas as tiles in NomaUBL's order — *Platform*, *Security*, *E-invoicing*, *E-reporting*, *Jobs & inbound*, *Views & UI*, *API connectors*, *SQL connectors*, *FTP connectors*, *Reference data*, *Custom data* —, each listing its settings by name with what it holds (a long area folded past six, *+ n more*). The search above them finds a setting or a field it holds. The document templates have a page of their own, the [Document editor](./setup-editors.md#document-editor); the accounts and roles are under [Setup → Users & security → Security](#security).
 
 A setting picked takes the whole page. A bar above it says where it is (*area › setting*) with **← Settings** back to the home, **Copy** and **Remove**:
 
@@ -183,7 +183,7 @@ The print queue and the BI Publisher watermarks only concern a JD Edwards source
 | **Scan** | **Files taken** (since the last scan, or every file), **Overlap (hours)** and **Last scan** when the scan takes the files since the last one, **Must be mounted** |
 | **Batch** | **Mode**, **Platform**, **Replace what exists** |
 
-Each field carries its help line. The save goes through NomaUBL's own checks (a directory and a template on each folder). **Scan now** opens [Sync → Documents to process](./sync-and-jobs.md#watched-folders) on the watched folders.
+Each field carries its help line. The save goes through NomaUBL's own checks (a directory and a template on each folder). **Scan now** opens [Sync → Documents to process](./sync-and-jobs.md#watched-folders) on the watched folders, where one run can be narrowed — *Until* a date, *One file*, *Replace* or not — without changing what is set here.
 
 ---
 
@@ -197,9 +197,9 @@ Each field carries its help line. The save goes through NomaUBL's own checks (a 
 
 ---
 
-## Setup → Security \{#security\}
+## Setup → Users & security → Security \{#security\}
 
-**Setup → Security** is one page with two tabs, **Accounts** and **Roles** — NomaUBL's [Users](../configuration/security/users.md) and [Roles](../configuration/security/roles.md).
+**Setup → Users & security → Security** is one page with two tabs, **Accounts** and **Roles** — NomaUBL's [Users](../configuration/security/users.md) and [Roles](../configuration/security/roles.md).
 
 ### Accounts \{#accounts\}
 

@@ -305,7 +305,7 @@ The answer is a banner, with the statements beneath it:
 - *2 statement(s) bring customers to what is declared.*
 - *customers: 2 statement(s) applied.*
 
-The statements are written in the dialect of the connector's database — PostgreSQL, Oracle, SQL Server, MySQL, MariaDB… On SQLite, which does not enforce a column's size, nothing is widened.
+The statements are written in the dialect of the connector's database — PostgreSQL, Oracle, SQL Server, Db2, MySQL, MariaDB… The structure is read, compared and applied the same way on each of them, Oracle in thick mode included. On SQLite, which does not enforce a column's size, nothing is widened.
 
 ### Several databases \{#database\}
 

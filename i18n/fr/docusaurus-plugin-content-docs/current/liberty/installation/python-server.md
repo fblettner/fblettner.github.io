@@ -75,6 +75,7 @@ Pour les hôtes où Docker n'est pas possible, Liberty Next s'installe depuis Py
 | PostgreSQL 13 ou plus récent | Nécessaire aux applications sous licence et aux tâches Nomaflow. Un serveur local, un service managé ou un serveur existant — avec un rôle autorisé à créer des rôles et des bases. Sans applications sous licence, SQLite suffit pour un essai. |
 | Le wheel des applications *(sous licence)* | `liberty_apps-<version>-py3-none-any.whl`, même version que le framework. |
 | systemd *(recommandé)* | Pour exécuter le serveur sans surveillance ; `liberty-ops start / stop / logs` le pilotent. |
+| Navigateurs des utilisateurs | Chrome ou Edge 125, Safari 18 ou plus récent — voir [Navigateurs des utilisateurs](./overview.md#browsers). |
 
 L'ordre des étapes compte : l'utilisateur de service vient en premier, puisque le paquet s'installe sous son compte ; le serveur s'exécute sous systemd avant l'ajout des applications sous licence, dont les pools se règlent dans le navigateur.
 

@@ -341,7 +341,7 @@ Activer **Laisser PostgreSQL compiler** rend aux sessions du pool le réglage pr
 
 #### SQL Server, Db2 et IBM i \{#pool-sql-server-db2\}
 
-Un pool atteint ces bases comme n'importe quelle autre : les écrans, les requêtes, les tâches et les applications les lisent de la même façon. Leurs pilotes ne sont pas fournis avec le paquet de base :
+Un pool atteint ces bases comme n'importe quelle autre : les écrans, les requêtes, les tâches et les applications les lisent de la même façon, et les tables d'une application, les tables cible et de travail d'une interface et la [structure](./table-structure.md) d'une table y sont créées et lues comme sous PostgreSQL. Leurs pilotes ne sont pas fournis avec le paquet de base :
 
 | Type de base | Pilote (URL) | Port habituel | Champ de la base | Pilote à installer |
 |---|---|---|---|---|
@@ -689,7 +689,7 @@ Un connecteur API appelle une API web. Son serveur — adresse, compte, secrets,
 | Étape | Contenu |
 |---|---|
 | **Connexion** | Section *Application* : **Afficher dans le sélecteur**, **Page d'accueil**, **Page d'accueil par rôle** — une page d'accueil différente pour les utilisateurs d'un rôle : le rôle et l'entrée de menu se choisissent tous deux, une ligne par rôle —, et **Sert les applications** — les applications sous licence dont le connecteur fait partie, choisies parmi les autres connecteurs : il est chargé si la licence couvre l'une d'elles (voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications)). Section *Connexion* : **Serveur** — un pool de type serveur HTTP, ou *Réglé sur ce connecteur* ; avec un pool, l'adresse, le compte, le mot de passe ou le jeton et le contrôle TLS sont lus dans ce pool. Sans pool, **URL de base** (`https://api.example.com`, `${VARIABLE}` accepté) et **Vérification SSL** (*true*, *false*, ou une variable comme `${API_VERIFY_SSL:-true}`, conservée telle quelle) se règlent ici. **Délai (ms)** dans les deux cas, puis **Format de date** et **Format de date détecté par** — voir [Les dates envoyées au serveur](#api-dates). Section *En-têtes par défaut* : **En-têtes**, des paires `Clé:Valeur` séparées par des points-virgules, envoyées avec chaque requête. |
-| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur, et les utilisateurs qu'il ne nomme jamais — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). |
+| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur, et les utilisateurs qu'il ne nomme jamais — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). Section *Session* : pour un serveur qui garde quelque chose d'un appel à l'autre — voir [Une session sur le serveur](#api-session). |
 | **Environnements** | Un serveur par environnement, pour un connecteur utilisé avec plusieurs environnements JDE — voir [Un serveur par environnement](#api-environments). |
 | **Points d'accès** | Les points d'accès nommés — voir [Points d'accès d'API](./build/api-endpoints.md). |
 | **Webhooks** | Pas encore disponible : un système externe ne peut pas pousser d'événements vers Liberty Next. |
@@ -948,6 +948,74 @@ Sur un point d'accès, une variable est une date quand la case **Date** est coch
 Quand le serveur refuse un appel et que son erreur parle d'une date, l'erreur précise, dans la langue de l'utilisateur, comment chaque date a été envoyée — telle quelle, ou dans quel format, renseigné ou détecté — et quel réglage de quel connecteur en décide. L'assistant lit le même texte : il explique au lieu de réessayer.
 
 La fonction de **Format de date détecté par** est une fonction du plugin d'une application (nom en `j_`) : elle reçoit `connectors`, `connector` (le nom du connecteur), `pool` (l'environnement) et `settings` quand elle les déclare, et répond le motif — `"MM/dd/yyyy"` ou `{"date_format": "MM/dd/yyyy"}`. Toute autre réponse n'est pas un format : les dates sont alors envoyées telles quelles, et l'éditeur comme le journal du serveur en donnent la raison.
+
+### Une session sur le serveur \{#api-session\}
+
+<svg viewBox="0 0 1200 290" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="aps-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="aps-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="aps-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="aps-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="248" rx="14" fill="url(#aps-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SESSION</text>
+  <text x="240" y="64" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Pour un serveur qui garde quelque chose d'un appel à l'autre (JD Edwards AIS : l'écran qu'un bouton a ouvert,</text>
+  <text x="240" y="77" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">l'appel suivant agissant dessus). Un point d'accès qui écrit &#123;&#123;session&#125;&#125; est fait dans une session.</text>
+  <text x="240" y="110" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Ouverte par</text>
+  <rect x="420" y="96" width="300" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="109.5" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">ais_session_start ▾</text>
+  <text x="732" y="110" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">appelé avec le compte du connecteur</text>
+  <text x="240" y="142" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Session dans sa réponse</text>
+  <rect x="420" y="128" width="300" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="141.5" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">userInfo.token</text>
+  <text x="240" y="174" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Gardé de chaque réponse</text>
+  <rect x="420" y="160" width="300" height="56" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="175" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">stackId = stackId</text>
+  <text x="430" y="190" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">stateId = stateId</text>
+  <text x="430" y="205" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">rid = rid</text>
+  <text x="732" y="174" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">renvoyé comme &#123;&#123;session.nom&#125;&#125;</text>
+  <text x="240" y="242" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Fermée par</text>
+  <rect x="420" y="228" width="300" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="241.5" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">ais_session_end ▾</text>
+  <text x="732" y="242" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Aucun : le délai du serveur</text>
+  <rect x="20" y="89" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="104" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ouverte par</text>
+  <text x="30" y="117" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le point d'accès de connexion</text>
+  <line x1="200" y1="106.0" x2="236" y2="106" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+  <rect x="20" y="171" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="186" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Gardé de chaque réponse</text>
+  <text x="30" y="199" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nom = où la réponse le donne</text>
+  <line x1="200" y1="188.0" x2="236" y2="174" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+  <rect x="20" y="221" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="236" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Fermée par</text>
+  <text x="30" y="249" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à la fin de l'exécution, quoi qu'il arrive</text>
+  <line x1="200" y1="238.0" x2="236" y2="238" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+  <rect x="1000" y="121" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="136" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Session dans sa réponse</text>
+  <text x="1010" y="149" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">où le jeton est lu</text>
+  <line x1="1000" y1="138.0" x2="720" y2="138" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#aps-arrow)"/>
+</svg>
+
+Certains serveurs gardent quelque chose d'un appel à l'autre : l'AIS de JD Edwards garde le formulaire qu'un bouton a ouvert, et l'appel suivant agit dessus. Les appels désignent alors une **session** du serveur. La section *Session* de la carte **Authentification** indique comment le connecteur en ouvre et en ferme une :
+
+| Champ | Signification |
+|---|---|
+| **Ouverte par** | Le point d'accès de ce connecteur qui se connecte et renvoie une session — pour AIS, la demande de jeton —, appelé avec le compte du connecteur (`{{username}}` / `{{password}}`). *Pas de session* : le connecteur travaille sans session. |
+| **Session dans sa réponse** | L'endroit où cette réponse donne la session, sous forme de chemin pointé (`userInfo.token`). Nécessaire avec **Ouverte par**. |
+| **Gardé de chaque réponse** | Une ligne par valeur, `nom = où la réponse la donne` : ce que l'appel suivant doit renvoyer, lu par un point d'accès sous la forme `{{session.nom}}` — pour AIS, `stackId`, `stateId` et `rid`, la position dans la pile de formulaires, que chaque appel fait avancer. Vide tant qu'aucune réponse ne l'a donné. |
+| **Fermée par** | Le point d'accès qui la ferme, son `{{session}}` renseigné — pour AIS, la déconnexion. Aucun : le serveur ferme la session à l'expiration de son propre délai. |
+
+Un point d'accès qui écrit `{{session}}` — ou `{{session.<nom>}}` — dans son chemin, son corps, ses paramètres de requête ou ses en-têtes **travaille dans une session** : c'est le connecteur qui les renseigne, jamais l'appelant.
+
+- **Dans un service**, une seule session par connecteur et par serveur dure toute l'exécution et se ferme à sa fin — terminée, refusée ou en échec, annulation comprise ; un service appelé par celui-ci la partage. Voir [Où un service s'exécute](./build/services.md#where).
+- **Appelé seul** — depuis un écran, un test, l'onglet **Test** du connecteur —, un tel point d'accès reçoit une session pour cet appel, ouverte avant lui et fermée après.
+- Une session que le serveur refuse d'ouvrir fait échouer l'appel qui en avait besoin, avec la réponse du serveur.
+
+L'enregistrement du connecteur contrôle la section : un point d'accès qui désigne `{{session}}` exige **Ouverte par** et **Session dans sa réponse** ; **Ouverte par** et **Fermée par** désignent des points d'accès de ce connecteur ; le point d'accès d'ouverture ne peut pas lui-même désigner `{{session}}`. Un point d'accès servi par une fonction ou par un service ne travaille jamais dans une session : il fait ses propres appels.
+
+Le connecteur AIS de Nomajde est livré avec sa session réglée — voir [Une saisie sur plusieurs écrans, une session](../nomajde/ais/services.md#service-session).
 
 ### Un serveur par environnement \{#api-environments\}
 

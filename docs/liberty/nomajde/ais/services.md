@@ -146,6 +146,91 @@ One call of a form is enough to read it, or to fill it and press a button. It is
 
 The endpoints [Create from…](./create-from.md#guarantees) builds for a change or a delete through a form work the same way.
 
+### An entry through several forms, one session \{#service-session\}
+
+<svg viewBox="0 0 1200 432" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="ajs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ajs-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ajs-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ajs-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="402" rx="14" fill="url(#ajs-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">One service, one AIS session</text>
+  <text x="240" y="64" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">The forms a user goes through, each a step; the session opened at the first call, ended at the end.</text>
+  <rect x="250" y="84" width="30" height="330" rx="8" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1" strokeDasharray="4 3"/>
+  <text x="269" y="250" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" transform="rotate(-90 269 250)" fontFamily="system-ui, sans-serif">AIS session</text>
+  <rect x="300" y="88" width="640" height="34" rx="7" fill="#111827" stroke="#4a9eff" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="103" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">AIS session: sign in</text>
+  <text x="312" y="116" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">ais_session_start</text>
+  <rect x="784.56" y="96" width="143" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="856.06" y="107.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">the first step that needs it</text>
+  <line x1="320" y1="122" x2="320" y2="134" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="136" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="151" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Customer Ledger Inquiry: Add</text>
+  <text x="312" y="164" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">stack_P03B2002_W03B2002A_open_mnuAdd</text>
+  <rect x="856.24" y="144" width="71" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="891.74" y="155.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">opened first</text>
+  <text x="312" y="176" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Expect: form on top contains W03B11A</text>
+  <line x1="320" y1="180" x2="320" y2="192" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="194" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="209" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">The invoice and its pay items, OK</text>
+  <text x="312" y="222" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">stack_P03B11_W03B11A_add_row_mnuOK</text>
+  <rect x="874.16" y="202" width="53" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="900.66" y="213.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">acted on</text>
+  <text x="312" y="234" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Again: W03B11A still on top → stack_press · Expect: W03B11C</text>
+  <line x1="320" y1="238" x2="320" y2="250" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="252" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="267" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">G/L Distribution, OK</text>
+  <text x="312" y="280" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">stack_P03B11_W03B11C_change_row_mnuOK</text>
+  <rect x="874.16" y="260" width="53" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="900.66" y="271.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">acted on</text>
+  <text x="312" y="292" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Again: W03B11C still on top → stack_press · Expect: W03B11A</text>
+  <line x1="320" y1="296" x2="320" y2="308" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="310" width="640" height="44" rx="7" fill="#111827" stroke="#4ade80" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="325" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">The invoice read back</text>
+  <text x="312" y="338" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">data_F03B11_…</text>
+  <rect x="856.24" y="318" width="71" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="891.74" y="329.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">a table read</text>
+  <text x="312" y="350" fill="#fb923c" fontSize="8" fontFamily="system-ui, sans-serif">Expect: has rows</text>
+  <line x1="320" y1="354" x2="320" y2="366" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ajs-flow)"/>
+  <rect x="300" y="368" width="640" height="34" rx="7" fill="#111827" stroke="#4a9eff" strokeOpacity="0.6" strokeWidth="1"/>
+  <text x="312" y="383" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">AIS session: sign out</text>
+  <text x="312" y="396" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">ais_session_end</text>
+  <rect x="789.04" y="376" width="138" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="858.04" y="387.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">finished, refused or failed</text>
+  <rect x="20" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Session settings</text>
+  <text x="30" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">on the AIS connector</text>
+  <line x1="200" y1="107.0" x2="250" y2="105" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">How the form is reached</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">opened first / acted on</text>
+  <line x1="200" y1="217.0" x2="300" y2="216.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">stack_press</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">OK pressed again after a warning</text>
+  <line x1="1000" y1="217.0" x2="940" y2="230.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+  <rect x="1000" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Always ended</text>
+  <text x="1010" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">no session left open</text>
+  <line x1="1000" y1="377.0" x2="940" y2="385.0" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ajs-arrow)"/>
+</svg>
+
+An entry a user makes through several forms — a list, its **Add**, the entry form, its G/L distribution — can also be a [service](../../framework/build/services.md) built in **Liberty Next → Logic → Services**, one step per form. The AIS connector keeps **one AIS session for the service's run**: its form steps share it, the place in the form stack is kept from each answer, and the session is ended when the service ends — finished, refused or failed. The connector is delivered with it set (*Authentication → Session*): opened by **AIS session: sign in**, ended by **AIS session: sign out**, keeping `stackId`, `stateId` and `rid` — see [A session on the server](../../framework/connectors.md#api-session).
+
+1. **One endpoint per form**, with [Create from… → A JDE form](./create-from.md#form-step): **How the form is reached** set to *First form of a service* for the first form, to *A form an earlier step of the service brought on top* for the next ones.
+2. **One step per endpoint** in the service, in the order a user goes through the forms.
+3. **On each step that presses OK**: **Called again when** *form on top contains* the same form → **Press a button of the form on top (a step)** (`stack_press`, with the form, `W03B11A`, and the button, `4` for OK on most forms) — OK pressed again when a warning held the form; **Expect** *form on top contains* the next form, else stop with the form's warnings (`{this.warnings}`).
+4. **Last**, the record read back — a table read with an **Expect** *has rows* — and its number answered.
+
+Run from a screen's button, such a service is handed to the server as a whole; each step is still checked against the user's own permissions (see [Where a service runs](../../framework/build/services.md#where)).
+
+:::info[A delivered example]
+The service `jde_invoice_entry` (Logic → Services) enters a customer invoice this way: Customer Ledger Inquiry → **Add**, the invoice with its pay items (P03B11, W03B11A), its G/L distribution (W03B11C), then the invoice read back in F03B11 by its reference. It is used by NomaUBL's [ERP integrations](../../../nomaubl/liberty/erp-integrations.md), and readable in the service designer.
+:::
+
 ---
 
 ## Where a service is used \{#use\}
@@ -185,6 +270,7 @@ Each service has its permission, `api:ais_connection:<service>`, granted in a ro
 - Grant the reading services to the teams that build screens and tests.
 - Grant the five services that change JD Edwards sparingly — or better, grant the specific endpoints made with **Create from…**.
 - The connector also holds a generic service, **AIS service (generic, used by nomajde.ais)**, kept for Nomajde's own code: it reaches every AIS service, so it is granted to no role.
+- **AIS session: sign in** and **AIS session: sign out** open and end the session of a service's run: the connector calls them itself, so they are granted to no role either. A service of forms run from a screen's button checks each of its steps — `stack_…` endpoints, **Press a button of the form on top (a step)** — against the user's own permissions; called as an endpoint, the endpoint's permission covers its steps.
 
 For the AI assistant, a service that changes JD Edwards also requires the user to be allowed to change data through the assistant, and is never called without an approved card.
 

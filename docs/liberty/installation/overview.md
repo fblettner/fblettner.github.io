@@ -68,6 +68,10 @@ Liberty Next is one server — a web application, its API and its job scheduler 
 
 The licensed applications (Nomasx-1, Nomajde) and the bundled Nomaflow jobs need PostgreSQL: choose the full layout or a Python install with your own PostgreSQL.
 
+### The users' browsers \{#browsers\}
+
+Liberty Next runs in the browser: nothing is installed on the users' computers. The PDF viewer — a PDF opened in the file viewer or on an application's page (an invoice, a document designer) — needs **Chrome or Edge 125** or later, or **Safari 18** or later; an older browser shows the PDF as unreadable. Keep the users' browsers up to date.
+
 ---
 
 ## Install in three commands \{#quickstart\}

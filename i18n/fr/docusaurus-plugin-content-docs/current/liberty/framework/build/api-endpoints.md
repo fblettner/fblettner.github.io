@@ -230,6 +230,7 @@ Chaque **paramètre** est une ligne — son nom, son libellé, sa valeur par dé
 | **Valeurs autorisées** | Une liste fermée : le champ devient une liste déroulante, toute autre valeur est refusée avant tout envoi, et la casse est corrigée. |
 | **Obligatoire** | Un appel sans ce paramètre est refusé avant tout envoi. |
 | **Date** | La variable est une date : une valeur donnée sous la forme `2026-12-07` — les champs date de Liberty, l'assistant — est envoyée au format de date du connecteur. Voir [Les dates envoyées au serveur](../connectors.md#api-dates). |
+| **Une liste de lignes** | Le paramètre reçoit des lignes — l'entrée liste d'un service, ou son JSON — que le corps répète : voir [Une liste de lignes dans le corps](#rows). |
 | **Liste où choisir (un lookup du dictionnaire)**, **Connecteur du lookup**, **Ce qui restreint la liste** | La valeur du paramètre se choisit dans un lookup du dictionnaire partout où le point d'accès se renseigne — la page d'appel qu'ouvre une entrée de menu de type point d'accès, une étape de test, un écran. Indiquer le connecteur du lookup : un connecteur API n'a pas de périmètre de dictionnaire propre. Voir [Un paramètre choisi dans une liste](./queries/parameter-binding.md#param-lookup). |
 
 Quand le connecteur n'écrit ni ne détecte de format de date, un point d'accès doté de variables date le signale au-dessus d'elles : *Les dates de … sont envoyées telles quelles (2026-12-07)… Renseignez-le sous Connexion → Format de date.*
@@ -249,7 +250,21 @@ Un corps réduit à un seul paramètre dont la valeur est un fichier — les oct
 | **Délai (secondes)** | *celui du connecteur* | Le temps que l'appel de ce point d'accès peut prendre, à la place du **Délai (ms)** du connecteur — pour un serveur qui ne répond qu'une fois son travail terminé, un traitement de plusieurs minutes. |
 | **Réponse la plus grosse (Mo)** | *sans limite* | La plus grosse réponse que ce point d'accès accepte : au-delà, l'appel échoue en indiquant sa taille, et le contenu n'est pas conservé — pour une réponse transmise entière, comme un fichier qu'une page affiche dans la réponse. |
 
+Un point d'accès qui écrit `{{session}}` dans son chemin, son corps, ses paramètres de requête ou ses en-têtes travaille dans une session de son serveur, que le connecteur ouvre et ferme — voir [Une session sur le serveur](../connectors.md#api-session).
+
 À la place d'un appel HTTP, le point d'accès peut être **Servi par une fonction** ou **Servi par un service** — voir plus bas.
+
+#### Une liste de lignes dans le corps \{#rows\}
+
+Un paramètre coché **Une liste de lignes** porte plusieurs lignes : les lignes d'une commande, les lignes de la grille d'un formulaire. Dans le corps JSON, un bloc `{{#LINES}} … {{/LINES}}` est écrit une fois par ligne : à l'intérieur, chaque champ de la ligne est une variable (`{{ITEM}}`, `{{QTY}}`), au même titre que les autres paramètres ; les copies sont séparées par des virgules, comme les éléments d'un tableau JSON.
+
+```json
+{"order": "{{ORDER}}", "lines": [ {{#LINES}}{"item": "{{ITEM}}", "qty": "{{QTY}}"}{{/LINES}} ]}
+```
+
+- Un champ absent d'une ligne est vide, jamais le texte de la variable ; sans ligne, rien n'est écrit.
+- `{{#LINES:first}} … {{/LINES:first}}` n'est écrit que pour la première ligne, `{{#LINES:rest}} … {{/LINES:rest}}` pour les suivantes — pour une grille qui s'ouvre avec une ligne déjà présente : la première ligne la modifie, les autres s'ajoutent.
+- La valeur est une liste de lignes — l'entrée liste d'un service transmise telle quelle (voir [Entrées et questions](./services.md#inputs)) — ou son texte JSON ; toute autre valeur est refusée avant l'appel.
 
 ### La réponse \{#answer\}
 
@@ -267,7 +282,7 @@ Un corps réduit à un seul paramètre dont la valeur est un fichier — les oct
 | **Refus qui signifient « aucune ligne »** | Pour un serveur qui refuse quand il n'y a rien à lister : une partie de son message d'erreur, ou son statut HTTP (`404`), séparés par des virgules — `404, no active users`. Un écran affiche alors une liste vide au lieu d'une erreur ; tout autre refus reste une erreur. |
 | **Champs d'erreur** | L'endroit où le serveur place ses erreurs quand il répond 200 malgré tout : un contenu à cet endroit fait de l'appel un échec, avec ce contenu comme erreur. |
 | **Champ du message** | L'endroit où le serveur dit, en toutes lettres, ce qu'il a fait : après l'enregistrement d'un écran par ce point d'accès, la phrase s'affiche pour l'utilisateur avec les avertissements ; au-dessus de la liste d'un écran, elle s'affiche dans un bandeau. |
-| **Champs d'avertissement** | L'endroit où le serveur place ses avertissements : signalés avec la réponse, l'appel reste valide. |
+| **Champs d'avertissement** | L'endroit où le serveur place ses avertissements : signalés avec la réponse, l'appel reste valide. Une étape de service les garde sous `<étape>.warnings`. |
 | **Champ de réponse**, **Correspondances de réponse** | La partie de la réponse retournée, et des noms logiques associés à des chemins de la réponse. |
 
 Un chemin peut se terminer par un filtre sur les éléments d'une liste — `result.errors[errorLevel=1]` — pour un serveur qui range ses erreurs et ses avertissements dans la même liste.
@@ -461,6 +476,8 @@ Un seul appel HTTP ne peut pas tout faire : modifier un enregistrement qu'un ser
 ## Servi par un service \{#service\}
 
 **Servi par un service** désigne un [service](./services.md) : ses étapes — requêtes, autres points d'accès, fonctions, conditions, boucles — s'exécutent sur le serveur et répondent comme un seul point d'accès. Les paramètres du point d'accès sont les entrées du service ; ce que le service retourne est la réponse. Il s'exécute avec la permission du point d'accès : qui peut appeler le point d'accès exécute ses étapes. **Exposer**, dans la page Services, crée un tel point d'accès en un clic.
+
+Les entrées **obligatoires** du service sont des paramètres obligatoires du point d'accès : un appel qui omet l'une d'elles est refusé avant toute étape, avec son nom. Un service dont les étapes travaillent dans une [session de leur serveur](../connectors.md#api-session) garde une seule session par connecteur pendant tout l'appel.
 
 Un connecteur API dont un point d'accès est servi par une fonction ou un service est destiné à être appelé de l'extérieur — un client, les tests : **Déployer → Intégrité** le compte comme utilisé même si rien dans la configuration ne le désigne. Il en va de même d'un connecteur appelé par une [suite de tests](./tests.md), et d'un connecteur dont le réglage **Sert les applications** ([Ce que couvre une clé](./secure/license-key.md#connector-applications)) désigne une application dotée d'un menu : cette application le lit par ses propres fonctions — une page qui interroge un serveur de licences, par exemple.
 

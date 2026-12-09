@@ -77,6 +77,7 @@ For what the two layouts contain, see [Architecture](./architecture.md#layouts).
 | `git` and `curl` | To fetch `release/` and, if needed, a wheel by URL. |
 | Free ports | Full layout: `80` (and `443` for HTTPS). Light layout: `8000`. |
 | Disk | About 2 GB free for the images; `./liberty doctor` warns below 2 GB. |
+| Users' browsers | Chrome or Edge 125, Safari 18 or later — see [The users' browsers](./overview.md#browsers). |
 | Memory | The bundled PostgreSQL is tuned with `shared_buffers = 2GB`: give the full layout a host with several GB of memory. |
 
 Fetch the release folder:

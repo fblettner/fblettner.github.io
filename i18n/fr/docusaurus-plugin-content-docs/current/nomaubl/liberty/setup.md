@@ -1,6 +1,6 @@
 ---
 title: Connecter Liberty à NomaUBL
-description: "Mettre en place l'application NomaUBL de Liberty : le pool serveur et le compte NomaUBL de Liberty, chaque appel fait au nom de l'utilisateur connecté (utilisateur représenté) avec ses droits NomaUBL, la tâche qui donne leurs comptes NomaUBL aux utilisateurs de Liberty et les rôles standard, plusieurs environnements NomaUBL attachés depuis NomaHub, le pool en lecture seule de l'Explorateur de données et les quatre rôles prédéfinis."
+description: "Mettre en place l'application NomaUBL de Liberty : le pool serveur et le compte NomaUBL de Liberty, chaque appel fait au nom de l'utilisateur connecté (utilisateur représenté) avec ses droits NomaUBL, la tâche qui donne leurs comptes NomaUBL aux utilisateurs de Liberty et les rôles standard, plusieurs environnements NomaUBL attachés depuis NomaHub, le pool de l'Explorateur de données et les quatre rôles prédéfinis."
 keywords: [NomaUBL, Liberty, mise en place, pool serveur, connecteur, utilisateur représenté, X-Acting-User, Acting user secret, synchronisation des utilisateurs, correspondance des rôles, pousser un utilisateur Liberty, rôles standard, environnements, NomaHub, Explorateur de données, nomaubl_db, rôles, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
@@ -153,7 +153,7 @@ Chaque utilisateur Liberty doit alors disposer d'un **compte actif dans NomaUBL*
 NomaUBL refuse d'agir au nom d'un compte dont le rôle donne accès à ses paramètres. Liberty ne lui désigne donc jamais :
 
 - **le titulaire du rôle *Administrateur de la facturation électronique*, ni un super-utilisateur Liberty** : chacun de leurs appels est fait au nom du compte de Liberty. Ils n'ont pas besoin de compte NomaUBL ; le journal de NomaUBL cite le compte de Liberty, et celui de Liberty cite l'auteur de l'action ;
-- pour **tout utilisateur**, les appels qui gèrent les utilisateurs et les rôles de NomaUBL (*Paramétrage → Sécurité*), l'**initialisation** de sa base et l'**historique de ses mises à jour** : ils sont faits au nom du compte de Liberty, et ce sont les permissions de Liberty qui décident qui y accède.
+- pour **tout utilisateur**, les appels qui gèrent les utilisateurs et les rôles de NomaUBL (*Paramétrage → Utilisateurs et sécurité → Sécurité*), l'**initialisation** de sa base et l'**historique de ses mises à jour** : ils sont faits au nom du compte de Liberty, et ce sont les permissions de Liberty qui décident qui y accède.
 
 L'appel qui indique à Liberty qui est l'utilisateur connecté dans NomaUBL reste fait au nom de celui-ci.
 
@@ -167,7 +167,7 @@ Un rôle NomaUBL en lecture seule n'accorde aucune action ; un NomaUBL sans auth
 
 ## Les comptes NomaUBL des utilisateurs de Liberty \{#users-sync\}
 
-La tâche **Utilisateurs Liberty vers NomaUBL** aligne les comptes de NomaUBL sur les utilisateurs de Liberty. **Paramétrage → Utilisateurs Liberty vers NomaUBL** ouvre sa page — *Lancer*, sa planification, ses dernières exécutions — ; sa planification *Every night* (01:30) est désactivée à la livraison. Elle est réservée au rôle *Administrateur de la facturation électronique*.
+La tâche **Utilisateurs Liberty vers NomaUBL** aligne les comptes de NomaUBL sur les utilisateurs de Liberty. **Paramétrage → Utilisateurs et sécurité → Utilisateurs Liberty vers NomaUBL** ouvre sa page — *Lancer*, sa planification, ses dernières exécutions — ; sa planification *Every night* (01:30) est désactivée à la livraison. Elle est réservée au rôle *Administrateur de la facturation électronique*.
 
 | Point | Traitement par la tâche |
 |---|---|
@@ -197,7 +197,7 @@ La correspondance des rôles et ses règles sont des paramètres de la tâche, m
 
 ### Pousser un utilisateur Liberty \{#push-user\}
 
-Pour donner sans attendre son compte à un utilisateur, **Paramétrage → Sécurité → Comptes** propose **Pousser un utilisateur Liberty** : choisir l'**Utilisateur Liberty** et, au besoin, cocher **Dire seulement ce qui serait fait**. Son compte NomaUBL est créé ou mis à jour dans l'environnement choisi, selon les règles et la correspondance des rôles de la tâche ; un utilisateur dont les rôles ne donnent pas accès à NomaUBL est refusé, et la réponse en donne la raison dans la langue de l'utilisateur. Réservé au rôle *Administrateur de la facturation électronique*.
+Pour donner sans attendre son compte à un utilisateur, **Paramétrage → Utilisateurs et sécurité → Sécurité → Comptes** propose **Pousser un utilisateur Liberty** : choisir l'**Utilisateur Liberty** et, au besoin, cocher **Dire seulement ce qui serait fait**. Son compte NomaUBL est créé ou mis à jour dans l'environnement choisi, selon les règles et la correspondance des rôles de la tâche ; un utilisateur dont les rôles ne donnent pas accès à NomaUBL est refusé, et la réponse en donne la raison dans la langue de l'utilisateur. Réservé au rôle *Administrateur de la facturation électronique*.
 
 ### Les rôles standard \{#standard-roles\}
 
@@ -208,7 +208,7 @@ NomaUBL est livré avec deux rôles, `admin` et `viewer`. La correspondance des 
 | `operator` | *Opérateur de la facturation électronique* | Les tableaux de bord, les factures, les e-documents, l'e-reporting, la déclaration de TVA, l'e-annuaire, les notifications, le rapport d'audit, le diagnostic et la documentation de la facturation électronique ; toutes les actions sur les factures, sauf la suppression d'une facture, la suppression d'un événement du cycle de vie et la modification brute de l'UBL. Aucun paramétrage. |
 | `developer` | *Développeur de la facturation électronique* | Les documents, l'éditeur XSL, les valeurs UBL par défaut, les modèles PDF, le traitement et l'extraction, les e-documents, le diagnostic et la documentation, avec l'action `integration.run` que NomaUBL demande sur ses routes de traitement (traitement, validation, extraction BI Publisher…). Aucune action sur les factures, aucun paramétrage. |
 
-Les deux couvrent toutes les sociétés. Un rôle `developer` déjà créé dans un environnement garde ce qu'il avait : y ajouter `integration.run` à la main, dans les [Rôles](../configuration/security/roles.md) de NomaUBL. **Paramétrage → Sécurité → Rôles** propose **Créer les rôles standard** : ceux qui manquent sont créés dans l'environnement choisi, avec une simulation si besoin — réservé au rôle *Administrateur de la facturation électronique*.
+Les deux couvrent toutes les sociétés. Un rôle `developer` déjà créé dans un environnement garde ce qu'il avait : y ajouter `integration.run` à la main, dans les [Rôles](../configuration/security/roles.md) de NomaUBL. **Paramétrage → Utilisateurs et sécurité → Sécurité → Rôles** propose **Créer les rôles standard** : ceux qui manquent sont créés dans l'environnement choisi, avec une simulation si besoin — réservé au rôle *Administrateur de la facturation électronique*.
 
 ---
 
@@ -226,7 +226,7 @@ La synchronisation des utilisateurs travaille sur l'environnement principal, sau
 
 ## La base de l'Explorateur de données \{#explorer-database\}
 
-L'[Explorateur de données](./dashboards.md#data-explorer) lit les tables de NomaUBL **sur place**, en lecture seule, par un second pool : `nomaubl_db`. Dans *Pools*, le faire pointer sur la base qui contient les tables de NomaUBL — le plus souvent celle de JD Edwards — avec un compte limité à la lecture (`SELECT`).
+L'[Explorateur de données](./dashboards.md#data-explorer) lit les tables de NomaUBL **sur place**, en lecture seule, par un second pool : `nomaubl_db`. Dans *Pools*, le faire pointer sur la base qui contient les tables de NomaUBL — le plus souvent celle de JD Edwards. Son compte lit les tables de NomaUBL (`SELECT`), et crée et alimente aussi, à côté d'elles, les [tables de la facturation](#invoicing-tables).
 
 | Étape du pool | Valeur à saisir |
 |---|---|
@@ -244,15 +244,28 @@ Lancer la tâche une première fois, puis activer sa planification *Every night*
 
 ---
 
+## Les tables de la facturation \{#invoicing-tables\}
+
+La facturation depuis Liberty — les [données de référence](./reference-data.md), les [modèles de facture](./invoicing.md#templates), les [intégrations ERP](./erp-integrations.md) et leur journal — conserve ses lignes dans des tables propres, **F564270 à F564278**, nommées à la manière de JD Edwards et créées à côté de celles de NomaUBL dans le schéma `NOMAUBL` du pool `nomaubl_db`, avec un jeu de lignes par environnement NomaUBL. Le compte du pool doit donc aussi pouvoir **créer ces tables et y écrire**.
+
+Après l'installation ou la mise à jour de l'application :
+
+1. lancer une fois la tâche **Créer les tables de nomaubl** (`nomaubl-init-db`), sous **Nomaflow → Tâches** : elle crée les tables ou ajoute les colonnes qui leur manquent, puis ajoute dans chaque environnement ce qui est livré et absent — les modèles *Facture client* et *Facture fournisseur*, les intégrations *JD Edwards receivables* et *JD Edwards payables*, inactives et en mode test. Une nouvelle exécution est sans effet sur l'existant, qui reste tel quel ;
+2. lancer ensuite **Articles et carnet d'adresses depuis JD Edwards** (`nomaubl-reference-sync`), qui alimente les données de référence depuis JD Edwards — voir [Synchronisées depuis JD Edwards](./reference-data.md#sync). Sa planification *Every night* (02:30) est désactivée à la livraison.
+
+Tant que les tables n'existent pas, aucune intégration ERP n'est proposée.
+
+---
+
 ## Rôles \{#roles\}
 
 L'application est livrée avec quatre rôles prédéfinis. Les ajouter sous **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../../liberty/framework/build/secure/roles-and-permissions.md#predefined)), puis les attribuer aux utilisateurs.
 
 | Rôle | Ce qu'il donne | Rôle NomaUBL (correspondance) |
 |---|---|---|
-| **Lecteur de la facturation électronique** | Les tableaux de bord, les factures et les documents, une facture en entier, l'e-annuaire, l'Explorateur de données, les notifications (lues et marquées lues, dans la cloche aussi), les notes de version et les références de la facturation électronique. Ne modifie rien ; pas le tableau de bord IT. | `viewer` |
-| **Opérateur de la facturation électronique** | Ce que lit le lecteur, et les actions sur une facture ou une sélection : renvoi, retraitement, revue, statut, correction du destinataire, e-mail, actions de NomaUBL. | `operator` |
-| **Administrateur de la facturation électronique** | Tout ce que l'application propose sur NomaUBL : le tableau de bord IT et ses reprises, les tâches, les éditeurs de paramétrage, les paramètres, la sécurité et la synchronisation des utilisateurs, la suppression d'une facture. | `admin` |
+| **Lecteur de la facturation électronique** | Les tableaux de bord, les factures et les documents, une facture en entier, l'e-annuaire, l'Explorateur de données, les notifications (lues et marquées lues, dans la cloche aussi), les notes de version et les références de la facturation électronique ; les données de référence, les modèles de facture et le journal des intégrations, en lecture. Ne modifie rien ; pas le tableau de bord IT. | `viewer` |
+| **Opérateur de la facturation électronique** | Ce que lit le lecteur, et les actions sur une facture ou une sélection : renvoi, retraitement, revue, statut, correction du destinataire, e-mail, actions de NomaUBL ; les factures établies à partir des données de référence, ses propres modèles de facture, l'envoi des factures à l'ERP. | `operator` |
+| **Administrateur de la facturation électronique** | Tout ce que l'application propose sur NomaUBL : le tableau de bord IT et ses reprises, les tâches, les éditeurs de paramétrage, les paramètres, la sécurité et la synchronisation des utilisateurs, la suppression d'une facture ; l'éditeur de facture, les données de référence, les modèles de facture et les intégrations ERP, en modification. | `admin` |
 | **Développeur de la facturation électronique** | La façon dont les documents deviennent des factures : les cinq éditeurs du *Paramétrage* qui s'en chargent — éditeur de documents, éditeur XSL, valeurs UBL par défaut, PDF vers XML, modèles PDF —, les pages du *Traitement* pour les essayer, les e-documents, le diagnostic et la documentation. Ni *Actions*, ni *Versions des fichiers*, ni *Promotion*, ni *Sécurité*, ni *Paramètres*. | `developer` |
 
 Un utilisateur voit une entrée de menu quand son rôle Liberty l'ouvre ; une action lui est proposée quand son rôle NomaUBL l'accorde aussi — voir [Les actions suivent le rôle NomaUBL de l'utilisateur](#nomaubl-rights). La [synchronisation des utilisateurs](#users-sync) donne à chacun le rôle NomaUBL qui correspond à ses rôles Liberty.
@@ -265,4 +278,5 @@ Un utilisateur voit une entrée de menu quand son rôle Liberty l'ouvre ; une ac
 - **Mettre en place l'utilisateur représenté dès le départ, puis lancer la synchronisation des utilisateurs.** Une simulation indique d'abord quels comptes seraient créés et avec quel rôle ; activer la planification de nuit une fois le résultat vérifié.
 - **Garder une correspondance des rôles proche des rôles prédéfinis.** Le rôle NomaUBL d'un utilisateur suit alors le rôle Liberty qui lui est donné, et les actions proposées correspondent au menu qu'il voit.
 - **Attacher les environnements depuis NomaHub** plutôt qu'à la main : le pool, son secret et le connecteur restent cohérents.
-- **Garder le compte de l'Explorateur en lecture seule.** Seule la copie des tables JD Edwards demande davantage, et uniquement sur son propre schéma.
+- **Limiter le compte de `nomaubl_db` au nécessaire.** Lecture des tables de NomaUBL, création et alimentation des tables de la facturation et — pour la seule copie des tables JD Edwards — son propre schéma.
+- **Lancer Créer les tables de nomaubl après chaque mise à jour.** La tâche ajoute ce qu'une nouvelle version demande, laisse le reste intact et rétablit un modèle ou une intégration livrés qui auraient été supprimés.

@@ -104,7 +104,7 @@ Beyond service control, the wrapper exposes **short forms** of the JAR's process
 | `nomaubl.sh pdf2xml <input.pdf> <output.xml> [<manifest.xml>]` | `java -jar nomaubl.jar -pdf2xml <input.pdf> <output.xml> [<manifest.xml>]` |
 | `nomaubl.sh install <targetDir>` | `java -jar nomaubl.jar -install <targetDir>` |
 | `nomaubl.sh reprocess <env> [--full] [--verbose]` | `java -jar nomaubl.jar -reprocess <env>/config/config.json [--full] [--verbose]` — see [`-reprocess`](#reprocess). |
-| `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]` | `-watch-folders` — see [`watch-folders`](#watch-folders). |
+| `nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace\|--no-replace] [--dry-run] [--no-process]` | `-watch-folders` — see [`watch-folders`](#watch-folders). |
 | `nomaubl.sh fetch-received <env>` | `-fetch-received` — pull the invoices received from suppliers through the PA. |
 | `nomaubl.sh send-waiting <env> [--delay <ms>] [--parallel <n>]` | `-send-waiting` — send to the PA every invoice held for review. |
 | `nomaubl.sh status-integrity <env> [--lookback <days>] [--since <ISO>] [--until <ISO>] [--company <kco>] [--apply] [--notify]` | `-status-integrity` — compare the platform's events with the recorded lifecycle; `--apply` adds the missing ones. |
@@ -349,15 +349,25 @@ backfill-vat — issue date 2026-04-01 → 2026-04-30
 Runs the [Watched folders](./watched-folders.md) pickup from the command line — the same run as the editor's *Scan and process* button and the scheduled batch job with the *Watched folders* source.
 
 ```bash
-./nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--dry-run] [--no-process]
+./nomaubl.sh watch-folders <env> [--folder N] [--since <date>] [--until <date>] [--file <name>] [--replace|--no-replace] [--dry-run] [--no-process]
 ```
 
 | Flag | Effect |
 |---|---|
 | **`--folder <N>`** | Only the folder row `N`; omit to run every configured folder. |
-| **`--since <date>`** | Backfill date — widens every folder's window for this run (`yyyy-MM-dd` or ISO). |
+| **`--since <date>`** | Lower date — alone, widens every folder's window for this run (backfill) (`yyyy-MM-dd` or ISO). |
+| **`--until <date>`** | Upper date — a `yyyy-MM-dd` date counts through the end of that day, so `--since D --until D` takes one day. |
+| **`--file <name>`** | Only that file of each folder — a name or a glob, without a path, that also matches the folder's pattern; whatever its date unless `--since` / `--until` are given. |
+| **`--replace`** / **`--no-replace`** | Replace mode for this run, over each folder's own setting: files already processed are taken again, or skipped. `--file X --replace` reprocesses `X` although it was already processed. |
 | **`--dry-run`** | Lists what would be converted and processed, without touching anything. |
 | **`--no-process`** | Converts and drops the files into the template input folders, but runs no batch. |
+
+`--until` or `--file` makes a [catch-up run](./watched-folders.md#catch-up): the last-scan date is left unchanged and the files already processed are still skipped unless replace applies. Nothing given on the command line is saved.
+
+```bash
+# One missing PDF dropped on 25 November, processed again even if already taken
+./nomaubl.sh watch-folders prod --folder 1 --since 2026-11-25 --until 2026-11-25 --file 'R42565_00123.pdf' --replace
+```
 
 ---
 
@@ -846,7 +856,8 @@ A consolidated view of every CLI flag — which modes accept it, what it does.
 | Flag | Modes | Effect |
 |---|---|---|
 | **`--verbose`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Print processing messages on stdout. |
-| **`--replace`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Overwrite the existing record (delete-then-insert for `ubl`; respects `replaceDocument` semantics for `xml`). |
+| **`--replace`** | `xml`, `ubl`, `fetch-single`, `fetch-all`, `watch-folders` | Overwrite the existing record (delete-then-insert for `ubl`; respects `replaceDocument` semantics for `xml`). For `watch-folders`: replace mode for this run, over each folder's setting. |
+| **`--no-replace`** | `watch-folders` | No replace mode for this run, over each folder's setting. |
 | **`--validate`** | `ubl`, `fetch-single`, `fetch-all` | Validate only — no DB insert, no PA send. Implies `--no-send`. |
 | **`--send`** | `ubl`, `fetch-single`, `fetch-all` | Force PA submission, overriding the configured default. |
 | **`--no-send`** | `xml`, `ubl`, `fetch-single`, `fetch-all` | Skip PA submission. |
