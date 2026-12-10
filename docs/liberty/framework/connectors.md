@@ -689,7 +689,7 @@ An API connector calls a web API. Its server — address, account, secrets, TLS 
 | Stage | Content |
 |---|---|
 | **Connection** | Section *App*: **Show in switcher**, **Home page**, **Home page per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases, then **Date format** and **Date format detected by** — see [Dates sent to the server](#api-dates). Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
-| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). Section *Session*: for a server that keeps something between calls — see [A session on the server](#api-session). |
+| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime, the header the token is sent in, the answers that mean it has ended — see [A sign-in that gives a token](#api-token-signin)), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). Section *Session*: for a server that keeps something between calls — see [A session on the server](#api-session). |
 | **Environments** | One server per environment, for a connector used with several JDE environments — see [One server per environment](#api-environments). |
 | **Endpoints** | The named endpoints — see [API endpoints](./build/api-endpoints.md). |
 | **Webhooks** | Not available yet: external systems cannot push events into Liberty Next. |
@@ -717,6 +717,26 @@ auth_type = "basic"         # how it authenticates: the connector's
 ```
 
 Endpoints are called by screens (an endpoint with rows is read like a query), screen actions (`call_api`), [services](./build/services.md), menu entries (type `endpoint`), notification rules (`action` channel), plugins (`connectors.api(…).call(…)`), [tests](./build/tests.md) and — when allowed — the AI assistant. A Nomaflow `http` step calls a URL directly, without a connector.
+
+### A sign-in that gives a token \{#api-token-signin\}
+
+With **OAuth2 / JWT**, the connector signs in once at a token endpoint and sends the token it gets with every call. Its fields:
+
+| Field | Meaning |
+|---|---|
+| **Endpoint path** | Where it signs in — a path under the connector's address (`/tokenrequest`) or a full URL. |
+| **Body template** and **Body Content-Type** | What it posts there. `{{username}}` and `{{password}}` are the connector's account (the server pool's when it names one); in a JSON body a value stays inside its string, a quote in a password included. Empty JSON body: `{"username", "password"}`; empty form body: `grant_type=client_credentials`. |
+| **Token request headers** | Extra headers of the sign-in only. |
+| **Token field** | Where the answer gives the token, a dot path (`userInfo.token`). Empty: `access_token`, then `token`, then `id_token`. |
+| **Token TTL** | How long a token is kept before a new sign-in (55 minutes). |
+| **Token sent in** | The header the token goes in, the token alone in it — JD Edwards AIS: `jde-AIS-Auth`. Empty: `Authorization: Bearer <token>`. |
+| **Sign in again on** | The answers that mean the token has ended: the connector signs in again and makes the call once more. Default `401`; JD Edwards AIS answers an ended session with `444`. |
+
+One sign-in serves every call: calls that start together wait for it, calls refused together cause one new sign-in. When the sign-in is refused, the call is **not sent** and fails with what the server answered (its status and message); the **Test** tab signs in first, says the same, then calls the endpoint picked.
+
+A connector that keeps [a session on the server](#api-session) starts and ends that session **without** its token: a server sent a token with a sign-in gives that same session back (JD Edwards AIS does), and the run's sign-out would end it for every other call. Its starting endpoint signs in with `{{username}}` / `{{password}}` in its body.
+
+For JD Edwards AIS whose WebLogic refuses HTTP Basic, the whole setting is in [AIS when WebLogic refuses Basic](../nomajde/ais/sign-in.md).
 
 ### Each call as the signed-in user \{#api-user-jwt\}
 
@@ -1009,6 +1029,7 @@ An endpoint that writes `{{session}}` — or `{{session.<name>}}` — in its pat
 
 - **In a service**, one session per connector and server lasts the whole run and is ended when the run ends — finished, refused or failed, a cancellation included; a service it calls shares it. See [Where a service runs](./build/services.md#where).
 - **Called on its own** — from a screen, a test, the connector's **Test** tab —, such an endpoint gets a session for that call, opened before it and ended after it.
+- **With OAuth2**, the session is opened and ended without the connector's token, and its starting endpoint signs in with `{{username}}` / `{{password}}` in its body — see [A sign-in that gives a token](#api-token-signin).
 - A session the server refuses to open fails the call that needed it, with the server's answer.
 
 Saving the connector checks the section: an endpoint that names `{{session}}` needs **Started by** and **Session in its answer**; **Started by** and **Ended by** name endpoints of this connector; the starting endpoint cannot itself name `{{session}}`. An endpoint served by a function or a service is never made in a session: it makes its own calls.

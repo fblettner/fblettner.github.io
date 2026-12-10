@@ -594,7 +594,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'JD Edwards services (AIS)',
-      items: ['liberty/nomajde/ais/services', 'liberty/nomajde/ais/create-from', 'liberty/nomajde/ais/export-orchestration'],
+      items: ['liberty/nomajde/ais/services', 'liberty/nomajde/ais/create-from', 'liberty/nomajde/ais/export-orchestration', 'liberty/nomajde/ais/sign-in'],
     },
   ],
 

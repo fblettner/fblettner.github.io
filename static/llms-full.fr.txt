@@ -6660,7 +6660,7 @@ Un connecteur API appelle une API web. Son serveur — adresse, compte, secrets,
 | Étape | Contenu |
 |---|---|
 | **Connexion** | Section *Application* : **Afficher dans le sélecteur**, **Page d'accueil**, **Page d'accueil par rôle** — une page d'accueil différente pour les utilisateurs d'un rôle : le rôle et l'entrée de menu se choisissent tous deux, une ligne par rôle —, et **Sert les applications** — les applications sous licence dont le connecteur fait partie, choisies parmi les autres connecteurs : il est chargé si la licence couvre l'une d'elles (voir [Ce que couvre une clé](./build/secure/license-key.md#connector-applications)). Section *Connexion* : **Serveur** — un pool de type serveur HTTP, ou *Réglé sur ce connecteur* ; avec un pool, l'adresse, le compte, le mot de passe ou le jeton et le contrôle TLS sont lus dans ce pool. Sans pool, **URL de base** (`https://api.example.com`, `${VARIABLE}` accepté) et **Vérification SSL** (*true*, *false*, ou une variable comme `${API_VERIFY_SSL:-true}`, conservée telle quelle) se règlent ici. **Délai (ms)** dans les deux cas, puis **Format de date** et **Format de date détecté par** — voir [Les dates envoyées au serveur](#api-dates). Section *En-têtes par défaut* : **En-têtes**, des paires `Clé:Valeur` séparées par des points-virgules, envoyées avec chaque requête. |
-| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur, et les utilisateurs qu'il ne nomme jamais — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). Section *Session* : pour un serveur qui garde quelque chose d'un appel à l'autre — voir [Une session sur le serveur](#api-session). |
+| **Authentification** | **Méthode** : *Aucune*, *Basic* (identifiant et mot de passe), *Bearer* (jeton statique), *Clé API* (nom de l'en-tête et clé), *OAuth2 / JWT* (chemin du point d'accès de jeton, corps et Content-Type de la demande, en-têtes de la demande de jeton, champ du jeton, durée de vie du jeton, l'en-tête qui porte le jeton, les réponses qui signifient qu'il a pris fin — voir [Une connexion qui donne un jeton](#api-token-signin)), *Chaque utilisateur sous son nom (jeton signé)* — chaque appel fait au nom de l'utilisateur connecté, voir [Chaque appel au nom de l'utilisateur connecté](#api-user-jwt). Quand le connecteur désigne un serveur, seule la méthode et ses propres réglages se règlent ici : le compte, le mot de passe ou le jeton, la clé de signature et son certificat sont ceux du pool. Sinon, les champs de la méthode sont ici ; les secrets sont chiffrés à l'enregistrement, et le mot de passe, le jeton et la clé de signature ont un bouton afficher / masquer. La carte nomme la méthode et ce qui lui manque : *pas encore d'utilisateur*, *ni jeton ni adresse de jeton*, *pas d'adresse de jeton*, *pas encore de clé de signature*. Section *Utilisateur représenté* : l'en-tête qui nomme l'utilisateur connecté, en plus de l'authentification propre du connecteur, et les utilisateurs qu'il ne nomme jamais — voir [L'utilisateur connecté nommé au serveur](#api-acting-user). Section *Session* : pour un serveur qui garde quelque chose d'un appel à l'autre — voir [Une session sur le serveur](#api-session). |
 | **Environnements** | Un serveur par environnement, pour un connecteur utilisé avec plusieurs environnements JDE — voir [Un serveur par environnement](#api-environments). |
 | **Points d'accès** | Les points d'accès nommés — voir [Points d'accès d'API](./build/api-endpoints.md). |
 | **Webhooks** | Pas encore disponible : un système externe ne peut pas pousser d'événements vers Liberty Next. |
@@ -6688,6 +6688,26 @@ auth_type = "basic"         # façon de s'authentifier : celle du connecteur
 ```
 
 Les points d'accès sont appelés par les écrans (un point d'accès qui renvoie des lignes se lit comme une requête), les actions d'écran (`call_api`), les [services](./build/services.md), les entrées de menu (type `endpoint`), les règles de notification (canal `action`), les plugins (`connectors.api(…).call(…)`), les [tests](./build/tests.md) et — s'il y est autorisé — l'assistant IA. Une étape Nomaflow `http` appelle directement une URL, sans connecteur.
+
+### Une connexion qui donne un jeton \{#api-token-signin\}
+
+En **OAuth2 / JWT**, le connecteur se connecte une fois à un point d'accès de jeton et envoie le jeton obtenu avec chaque appel. Ses champs :
+
+| Champ | Sens |
+|---|---|
+| **Chemin du point d'accès** | Où il se connecte — un chemin sous l'adresse du connecteur (`/tokenrequest`) ou une URL complète. |
+| **Modèle du corps** et **Content-Type du corps** | Ce qu'il y envoie. `{{username}}` et `{{password}}` sont le compte du connecteur (celui du pool serveur quand il en désigne un) ; dans un corps JSON, une valeur reste dans sa chaîne, guillemet d'un mot de passe compris. Corps JSON vide : `{"username", "password"}` ; corps de formulaire vide : `grant_type=client_credentials`. |
+| **En-têtes de la demande de jeton** | Des en-têtes en plus, pour la connexion seulement. |
+| **Champ du jeton** | Où la réponse donne le jeton, un chemin pointé (`userInfo.token`). Vide : `access_token`, puis `token`, puis `id_token`. |
+| **Durée de vie du jeton** | Combien de temps un jeton est gardé avant une nouvelle connexion (55 minutes). |
+| **Jeton envoyé dans** | L'en-tête qui porte le jeton, le jeton seul — JD Edwards AIS : `jde-AIS-Auth`. Vide : `Authorization: Bearer <jeton>`. |
+| **Se reconnecter sur** | Les réponses qui signifient que le jeton a pris fin : le connecteur se reconnecte et refait l'appel une fois. Par défaut `401` ; JD Edwards AIS répond `444` pour une session terminée. |
+
+Une connexion sert tous les appels : ceux qui partent ensemble l'attendent, ceux refusés ensemble provoquent une seule nouvelle connexion. Quand la connexion est refusée, l'appel **n'est pas envoyé** et échoue avec ce que le serveur a répondu (son statut et son message) ; l'onglet **Test** se connecte d'abord, dit la même chose, puis appelle le point d'accès choisi.
+
+Un connecteur qui garde [une session sur le serveur](#api-session) ouvre et ferme cette session **sans** son jeton : un serveur à qui l'on envoie un jeton avec une connexion rend cette même session (JD Edwards AIS le fait), et la déconnexion de l'exécution la fermerait pour tous les autres appels. Son point d'accès d'ouverture se connecte avec `{{username}}` / `{{password}}` dans son corps.
+
+Pour un JD Edwards AIS dont le WebLogic refuse l'authentification HTTP Basic, tout le réglage est dans [AIS quand WebLogic refuse Basic](../nomajde/ais/sign-in.md).
 
 ### Chaque appel au nom de l'utilisateur connecté \{#api-user-jwt\}
 
@@ -6766,6 +6786,7 @@ Un point d'accès qui écrit `{{session}}` — ou `{{session.<nom>}}` — dans s
 
 - **Dans un service**, une seule session par connecteur et par serveur dure toute l'exécution et se ferme à sa fin — terminée, refusée ou en échec, annulation comprise ; un service appelé par celui-ci la partage. Voir [Où un service s'exécute](./build/services.md#where).
 - **Appelé seul** — depuis un écran, un test, l'onglet **Test** du connecteur —, un tel point d'accès reçoit une session pour cet appel, ouverte avant lui et fermée après.
+- **En OAuth2**, la session est ouverte et fermée sans le jeton du connecteur, et son point d'accès d'ouverture se connecte avec `{{username}}` / `{{password}}` dans son corps — voir [Une connexion qui donne un jeton](#api-token-signin).
 - Une session que le serveur refuse d'ouvrir fait échouer l'appel qui en avait besoin, avec la réponse du serveur.
 
 L'enregistrement du connecteur contrôle la section : un point d'accès qui désigne `{{session}}` exige **Ouverte par** et **Session dans sa réponse** ; **Ouverte par** et **Fermée par** désignent des points d'accès de ce connecteur ; le point d'accès d'ouverture ne peut pas lui-même désigner `{{session}}`. Un point d'accès servi par une fonction ou par un service ne travaille jamais dans une session : il fait ses propres appels.
@@ -32999,6 +33020,102 @@ Sur demande des **seuls fichiers**, l'assistant propose une carte qui téléchar
 
 ---
 
+## Nomajde — AIS quand WebLogic refuse Basic
+Source: https://docs.nomana-it.fr/fr/liberty/nomajde/ais/sign-in/
+
+Quand le WebLogic d'un serveur AIS JD Edwards refuse l'authentification HTTP Basic (chaque appel reçoit la page 401 de WebLogic), le connecteur AIS de Liberty se connecte avec l'utilisateur et le mot de passe dans le corps de la demande de jeton et envoie le jeton d'AIS dans l'en-tête jde-AIS-Auth : ce qu'il faut vérifier, régler, tester.
+
+Le connecteur AIS de Liberty (`ais_connection`) est livré en **HTTP Basic** : l'utilisateur et le mot de passe dans un en-tête à chaque appel. AIS l'accepte, mais le serveur WebLogic devant lui peut le refuser. Alors chaque appel échoue — l'onglet **Test** du connecteur affiche un `401` dont le corps est la page HTML de WebLogic (*Error 401--Unauthorized*), reçue en quelques millisecondes.
+
+Le connecteur peut se connecter de l'autre façon documentée par AIS : l'utilisateur et le mot de passe **dans le corps** de la demande de jeton, puis le jeton d'AIS **dans l'en-tête `jde-AIS-Auth`** de chaque appel. Rien ne change côté AIS ni WebLogic. Il faut Liberty Next 7.0.121 et liberty-apps 0.1.62 ou plus récents.
+
+---
+
+## Pourquoi WebLogic le refuse
+
+Par défaut, WebLogic vérifie chaque en-tête `Authorization: Basic` parmi **ses propres** utilisateurs (`enforce-valid-basic-auth-credentials = true` dans le `config.xml` du domaine). Un utilisateur JD Edwards n'en fait pas partie : WebLogic répond `401` avant qu'AIS ne voie l'appel. Le passer à `false` et redémarrer le domaine est l'autre solution — côté client, et pas toujours acceptée.
+
+## Vérifier que c'est la cause
+
+Depuis le serveur Liberty, avec un utilisateur AIS (le mot de passe est saisi sans être affiché ni gardé) :
+
+```bash
+read -p "JDE user: " U; read -s -p "Password: " P; echo
+URL=https://<serveur-ais>/jderest/v2/tokenrequest
+
+# les identifiants dans le corps : WebLogic ne les regarde pas
+curl -s -o /dev/null -w "body:  %{http_code}\n" -X POST -H "Content-Type: application/json" \
+     -d "{\"deviceName\":\"test\",\"username\":\"$U\",\"password\":\"$P\"}" $URL
+
+# les identifiants en Basic, comme le connecteur livré les envoie
+curl -s -o /dev/null -w "basic: %{http_code}\n" -X POST -H "Content-Type: application/json" \
+     -u "$U:$P" -d '{"deviceName":"test"}' $URL
+unset P
+```
+
+| Résultat | Sens |
+|---|---|
+| `body: 200`, `basic: 401` | WebLogic refuse Basic : régler le connecteur comme ci-dessous. |
+| Les deux en `401` avec la page HTML de WebLogic | Quelque chose devant AIS (un répartiteur de charge, un proxy) refuse l'appel. |
+| Les deux refusés avec un message JSON | L'utilisateur, le mot de passe ou l'environnement est faux. |
+
+Le type de connexion *nom d'utilisateur et mot de passe* doit être autorisé dans Server Manager (serveur AIS → *Security settings*) ; `body: 200` montre qu'il l'est.
+
+## Régler le connecteur
+
+*Liberty → Connecteurs → `ais_connection` → Authentification* :
+
+| Champ | Valeur |
+|---|---|
+| **Méthode** | *OAuth2 / JWT* |
+| **Chemin du point d'accès** | `/tokenrequest` |
+| **Content-Type du corps** | `application/json` |
+| **Modèle du corps** | `{"deviceName":"liberty","username":"{{username}}","password":"{{password}}"}` |
+| **Champ du jeton** | `userInfo.token` |
+| **Jeton envoyé dans** | `jde-AIS-Auth` |
+| **Se reconnecter sur** | `444` |
+
+Dans les **En-têtes par défaut**, ajouter `jde-AIS-Auth-Device:liberty` à côté de `Accept-Encoding:identity` : AIS attend qu'un jeton demandé avec un nom d'appareil soit utilisé avec lui.
+
+Le compte et l'adresse ne changent pas : ce sont toujours ceux du pool du serveur AIS (`jde_ais`), et `/tokenrequest` se lit sous son adresse `…/jderest/v2`. Les points d'accès ne changent pas non plus : chaque appel porte le jeton dans son en-tête.
+
+En TOML, les mêmes réglages :
+
+```toml
+[connectors.ais_connection]
+server = "jde_ais"
+auth_type = "oauth2"
+auth_token_endpoint = "/tokenrequest"
+auth_token_body = '{"deviceName":"liberty","username":"{{username}}","password":"{{password}}"}'
+auth_token_field = "userInfo.token"
+auth_token_header = "jde-AIS-Auth"
+auth_token_refresh_on = [444]
+
+[connectors.ais_connection.default_headers]
+Accept-Encoding = "identity"
+jde-AIS-Auth-Device = "liberty"
+```
+
+Une mise à jour des applications sous licence garde ces réglages : ce sont ceux de l'installation.
+
+## Comment cela fonctionne ensuite
+
+- **Une session AIS pour le connecteur.** Le premier appel se connecte ; les autres utilisent le même jeton, y compris plusieurs à la fois. AIS ferme une session au délai réglé dans Server Manager (`rest.ini`) puis répond `444` *Invalid Token* : le connecteur se reconnecte et refait l'appel une fois.
+- **Un Service à étapes de formulaire garde sa propre session** — les saisies de factures et de pièces fournisseurs, voir [Une saisie sur plusieurs formulaires, une session](./services.md#service-session). Elle est ouverte par `ais_session_start` et fermée par `ais_session_end` **sans** le jeton du connecteur : AIS rend la session du jeton qu'on lui envoie, et la déconnexion du Service aurait fermé celle du connecteur. `ais_session_start` se connecte avec l'utilisateur et le mot de passe dans son corps (cela marche aussi en Basic). Les enchaînements de formulaires de Nomajde et la question du format de date du compte ouvrent leur session de la même façon.
+- **Une connexion qu'AIS refuse** arrête l'appel avant son envoi ; l'erreur dit ce qu'AIS a répondu.
+
+Un point d'accès qui se connecte lui-même — un appel à `/tokenrequest` — a besoin de l'utilisateur et du mot de passe dans son corps, comme `get_token_for_ais` et `ais_session_start`. Les autres n'ont besoin de rien : le jeton va dans l'en-tête. Un point d'accès écrit à la main qui appelle `/tokenrequest` avec seulement `{"deviceName": …}` est refusé par AIS avec *The list of Environments and Roles was returned unexpectedly* : ajouter `"username": "{{username}}", "password": "{{password}}"` à son corps.
+
+## Tester
+
+1. *Liberty → Connecteurs → `ais_connection` → Test*, point d'accès `get_token_for_ais` : `200` et un jeton. Le Test se connecte d'abord ; une connexion refusée affiche le statut et le message d'AIS.
+2. N'importe quel point d'accès de lecture (une table, un formulaire) : les lignes reviennent.
+3. Un Service à étapes de formulaire — les [intégrations ERP](../../../nomaubl/liberty/erp-integrations.md) en mode test, par exemple.
+
+L'onglet Test envoie le connecteur **tel que l'éditeur le tient** : après une modification du fichier (une mise à jour, un rechargement), fermer le connecteur et le rouvrir avant de tester.
+
+---
+
 ---
 
 # === NomaUBL — facturation électronique ===
@@ -50194,17 +50311,19 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
 
   
     Versions
+    2026.12.09.1 · 2026-12-09
+    2026.12.08.1 · 2026-12-08
     2026.12.07.1 · 2026-12-07
     2026.12.02.1 · 2026-12-02
     2026.12.01.1 · 2026-12-01
     2026.11.30.1 · 2026-11-30
-    2026.11.27.1 · 2026-11-27
-    2026.11.26.1 · 2026-11-26
   
   
-    Toutes les versions (143)
+    Toutes les versions (145)
     
       2026-11
+      2026.11.27.1 · 2026-11-27
+      2026.11.26.1 · 2026-11-26
       2026.11.25.1 · 2026-11-25
       2026.11.23.1 · 2026-11-23
       2026.11.21.1 · 2026-11-21

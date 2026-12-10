@@ -6688,7 +6688,7 @@ An API connector calls a web API. Its server — address, account, secrets, TLS 
 | Stage | Content |
 |---|---|
 | **Connection** | Section *App*: **Show in switcher**, **Home page**, **Home page per role** — a different home page for the users of a role: the role and the menu entry are both picked, one line per role —, and **Serves the applications** — the licensed applications the connector belongs to, picked among the other connectors: it is loaded when the licence covers one of them (see [What a key covers](./build/secure/license-key.md#connector-applications)). Section *Connection*: **Server** — an HTTP server pool, or *Set on this connector*; with a pool, the address, the account, the password or token and the TLS check are read from it. Without one, **Base URL** (`https://api.example.com`, `${VARIABLE}` accepted) and **SSL Verify** (*true*, *false*, or a variable such as `${API_VERIFY_SSL:-true}`, kept as written) are set here. **Timeout (ms)** in both cases, then **Date format** and **Date format detected by** — see [Dates sent to the server](#api-dates). Section *Default headers*: **Headers**, `Key:Value` pairs separated by semicolons, sent with every request. |
-| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). Section *Session*: for a server that keeps something between calls — see [A session on the server](#api-session). |
+| **Authentication** | **Method**: *None*, *Basic* (username and password), *Bearer* (static token), *API Key* (header name and key), *OAuth2 / JWT* (token endpoint path, body template and Content-Type, token request headers, token field, token lifetime, the header the token is sent in, the answers that mean it has ended — see [A sign-in that gives a token](#api-token-signin)), *Each user as himself (a signed token)* — each call made as the signed-in user, see [Each call as the signed-in user](#api-user-jwt). When the connector names a server, only the method and its own settings are set here: the account, the password or token, the signing key and its certificate are the pool's. Otherwise the method's fields are here; the secrets are encrypted when saved, and the password, the token and the signing key have a show / hide button. The card names the method and what it still lacks: *no user yet*, *no token, no token address*, *no token address*, *no signing key yet*. Section *Acting user*: the header that names the signed-in user beside the connector's own sign-in, and the users it never names — see [The signed-in user named to the server](#api-acting-user). Section *Session*: for a server that keeps something between calls — see [A session on the server](#api-session). |
 | **Environments** | One server per environment, for a connector used with several JDE environments — see [One server per environment](#api-environments). |
 | **Endpoints** | The named endpoints — see [API endpoints](./build/api-endpoints.md). |
 | **Webhooks** | Not available yet: external systems cannot push events into Liberty Next. |
@@ -6716,6 +6716,26 @@ auth_type = "basic"         # how it authenticates: the connector's
 ```
 
 Endpoints are called by screens (an endpoint with rows is read like a query), screen actions (`call_api`), [services](./build/services.md), menu entries (type `endpoint`), notification rules (`action` channel), plugins (`connectors.api(…).call(…)`), [tests](./build/tests.md) and — when allowed — the AI assistant. A Nomaflow `http` step calls a URL directly, without a connector.
+
+### A sign-in that gives a token \{#api-token-signin\}
+
+With **OAuth2 / JWT**, the connector signs in once at a token endpoint and sends the token it gets with every call. Its fields:
+
+| Field | Meaning |
+|---|---|
+| **Endpoint path** | Where it signs in — a path under the connector's address (`/tokenrequest`) or a full URL. |
+| **Body template** and **Body Content-Type** | What it posts there. `{{username}}` and `{{password}}` are the connector's account (the server pool's when it names one); in a JSON body a value stays inside its string, a quote in a password included. Empty JSON body: `{"username", "password"}`; empty form body: `grant_type=client_credentials`. |
+| **Token request headers** | Extra headers of the sign-in only. |
+| **Token field** | Where the answer gives the token, a dot path (`userInfo.token`). Empty: `access_token`, then `token`, then `id_token`. |
+| **Token TTL** | How long a token is kept before a new sign-in (55 minutes). |
+| **Token sent in** | The header the token goes in, the token alone in it — JD Edwards AIS: `jde-AIS-Auth`. Empty: `Authorization: Bearer <token>`. |
+| **Sign in again on** | The answers that mean the token has ended: the connector signs in again and makes the call once more. Default `401`; JD Edwards AIS answers an ended session with `444`. |
+
+One sign-in serves every call: calls that start together wait for it, calls refused together cause one new sign-in. When the sign-in is refused, the call is **not sent** and fails with what the server answered (its status and message); the **Test** tab signs in first, says the same, then calls the endpoint picked.
+
+A connector that keeps [a session on the server](#api-session) starts and ends that session **without** its token: a server sent a token with a sign-in gives that same session back (JD Edwards AIS does), and the run's sign-out would end it for every other call. Its starting endpoint signs in with `{{username}}` / `{{password}}` in its body.
+
+For JD Edwards AIS whose WebLogic refuses HTTP Basic, the whole setting is in [AIS when WebLogic refuses Basic](../nomajde/ais/sign-in.md).
 
 ### Each call as the signed-in user \{#api-user-jwt\}
 
@@ -6794,6 +6814,7 @@ An endpoint that writes `{{session}}` — or `{{session.<name>}}` — in its pat
 
 - **In a service**, one session per connector and server lasts the whole run and is ended when the run ends — finished, refused or failed, a cancellation included; a service it calls shares it. See [Where a service runs](./build/services.md#where).
 - **Called on its own** — from a screen, a test, the connector's **Test** tab —, such an endpoint gets a session for that call, opened before it and ended after it.
+- **With OAuth2**, the session is opened and ended without the connector's token, and its starting endpoint signs in with `{{username}}` / `{{password}}` in its body — see [A sign-in that gives a token](#api-token-signin).
 - A session the server refuses to open fails the call that needed it, with the server's answer.
 
 Saving the connector checks the section: an endpoint that names `{{session}}` needs **Started by** and **Session in its answer**; **Started by** and **Ended by** name endpoints of this connector; the starting endpoint cannot itself name `{{session}}`. An endpoint served by a function or a service is never made in a session: it makes its own calls.
@@ -33013,6 +33034,102 @@ Asked for **the files only**, the assistant proposes a card that downloads the t
 
 ---
 
+## Nomajde — AIS when WebLogic refuses Basic
+Source: https://docs.nomana-it.fr/liberty/nomajde/ais/sign-in/
+
+When the WebLogic of a JD Edwards AIS server refuses HTTP Basic (every call answered by WebLogic's own 401 page), Liberty's AIS connector signs in with the user and password in the body of the token request and sends AIS's token in the jde-AIS-Auth header: what to check, what to set, how to test.
+
+Liberty's AIS connector (`ais_connection`) is delivered signing in with **HTTP Basic**: the user and password in a header on every call. AIS supports it, but the WebLogic server in front of it may refuse it. Then every call fails — the connector's **Test** tab shows a `401` whose body is WebLogic's own HTML page (*Error 401--Unauthorized*), answered in a few milliseconds.
+
+The connector can sign in the other way AIS documents instead: the user and password **in the body** of the token request, then AIS's token **in the `jde-AIS-Auth` header** of every call. Nothing changes on the AIS or WebLogic side. It needs Liberty Next 7.0.121 and liberty-apps 0.1.62 or later.
+
+---
+
+## Why WebLogic refuses it
+
+By default WebLogic checks every `Authorization: Basic` header against its **own** users (`enforce-valid-basic-auth-credentials = true` in the domain's `config.xml`). A JD Edwards user is not one of them, so WebLogic answers `401` before AIS sees the call. Setting it to `false` and restarting the domain is the other fix — on the customer's side, and not always accepted.
+
+## Check that it is the cause
+
+From the Liberty server, with an AIS user (the password is typed without being shown or kept):
+
+```bash
+read -p "JDE user: " U; read -s -p "Password: " P; echo
+URL=https://<ais-server>/jderest/v2/tokenrequest
+
+# the credentials in the body: WebLogic does not look at them
+curl -s -o /dev/null -w "body:  %{http_code}\n" -X POST -H "Content-Type: application/json" \
+     -d "{\"deviceName\":\"test\",\"username\":\"$U\",\"password\":\"$P\"}" $URL
+
+# the credentials as Basic, the way the delivered connector sends them
+curl -s -o /dev/null -w "basic: %{http_code}\n" -X POST -H "Content-Type: application/json" \
+     -u "$U:$P" -d '{"deviceName":"test"}' $URL
+unset P
+```
+
+| Result | Meaning |
+|---|---|
+| `body: 200`, `basic: 401` | WebLogic refuses Basic: set the connector as below. |
+| Both `401` with WebLogic's HTML page | Something in front of AIS (a load balancer, a proxy) refuses the call. |
+| Both refused with a JSON message | The user, the password or the environment is wrong. |
+
+The *username and password* login type must be allowed in Server Manager (AIS server → *Security settings*); `body: 200` shows that it is.
+
+## Set the connector
+
+*Liberty → Connectors → `ais_connection` → Authentication*:
+
+| Field | Value |
+|---|---|
+| **Method** | *OAuth2 / JWT* |
+| **Endpoint path** | `/tokenrequest` |
+| **Body Content-Type** | `application/json` |
+| **Body template** | `{"deviceName":"liberty","username":"{{username}}","password":"{{password}}"}` |
+| **Token field** | `userInfo.token` |
+| **Token sent in** | `jde-AIS-Auth` |
+| **Sign in again on** | `444` |
+
+In **Default headers**, add `jde-AIS-Auth-Device:liberty` beside `Accept-Encoding:identity`: AIS expects a token asked with a device name to be used with it.
+
+The account and the address do not change: they are still those of the AIS server pool (`jde_ais`), and `/tokenrequest` is read under its `…/jderest/v2` address. The endpoints do not change either: every call carries the token in its header.
+
+In TOML, the same settings:
+
+```toml
+[connectors.ais_connection]
+server = "jde_ais"
+auth_type = "oauth2"
+auth_token_endpoint = "/tokenrequest"
+auth_token_body = '{"deviceName":"liberty","username":"{{username}}","password":"{{password}}"}'
+auth_token_field = "userInfo.token"
+auth_token_header = "jde-AIS-Auth"
+auth_token_refresh_on = [444]
+
+[connectors.ais_connection.default_headers]
+Accept-Encoding = "identity"
+jde-AIS-Auth-Device = "liberty"
+```
+
+An upgrade of the licensed apps keeps these settings: they are the installation's.
+
+## How it then works
+
+- **One AIS session for the connector.** The first call signs in; the others use the same token, several at once included. AIS ends a session at the timeout set in Server Manager (`rest.ini`) and then answers `444` *Invalid Token*: the connector signs in again and makes the call once more.
+- **A Service with form steps keeps its own session** — the invoice and voucher entries, see [An entry through several forms, one session](./services.md#service-session). It is opened by `ais_session_start` and closed by `ais_session_end` **without** the connector's token: AIS gives the session of a token it is sent back, and the Service's sign-out would have ended the connector's. `ais_session_start` signs in with the user and password in its body (it works with Basic too). Nomajde's form flows and the question of the account's date format open their session the same way.
+- **A sign-in AIS refuses** stops the call before it is sent; the error says what AIS answered.
+
+An endpoint that signs in by itself — a call to `/tokenrequest` — needs the user and password in its body, as `get_token_for_ais` and `ais_session_start` have them. The others need nothing: the token goes in the header. An endpoint written by hand that calls `/tokenrequest` with only `{"deviceName": …}` is refused by AIS with *The list of Environments and Roles was returned unexpectedly*: add `"username": "{{username}}", "password": "{{password}}"` to its body.
+
+## Test
+
+1. *Liberty → Connectors → `ais_connection` → Test*, endpoint `get_token_for_ais`: `200` and a token. The Test signs in first; a refused sign-in shows AIS's status and message.
+2. Any read endpoint (a table, a form): rows come back.
+3. A Service with form steps — the [ERP integrations](../../../nomaubl/liberty/erp-integrations.md) in test mode, for example.
+
+The Test tab sends the connector **as the editor holds it**: after a change of the file (an upgrade, a reload), close the connector and open it again before testing.
+
+---
+
 ---
 
 # === NomaUBL — e-invoicing ===
@@ -50190,17 +50307,19 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
 
   
     Versions
+    2026.12.09.1 · 2026-12-09
+    2026.12.08.1 · 2026-12-08
     2026.12.07.1 · 2026-12-07
     2026.12.02.1 · 2026-12-02
     2026.12.01.1 · 2026-12-01
     2026.11.30.1 · 2026-11-30
-    2026.11.27.1 · 2026-11-27
-    2026.11.26.1 · 2026-11-26
   
   
-    All versions (143)
+    All versions (145)
     
       2026-11
+      2026.11.27.1 · 2026-11-27
+      2026.11.26.1 · 2026-11-26
       2026.11.25.1 · 2026-11-25
       2026.11.23.1 · 2026-11-23
       2026.11.21.1 · 2026-11-21
