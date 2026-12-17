@@ -17,17 +17,25 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
 <div style={{padding: '14px 18px', margin: '24px 0', borderRadius: '12px', border: '1px solid rgba(148,163,184,0.25)', background: 'rgba(148,163,184,0.04)'}}>
   <div style={{display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center'}}>
     <span style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 700, opacity: 0.65, marginRight: '6px'}}>Versions</span>
-    <a href="#v2026-12-09-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.09.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-09</span></a>
-    <a href="#v2026-12-08-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.08.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-08</span></a>
-    <a href="#v2026-12-07-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.07.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-07</span></a>
-    <a href="#v2026-12-02-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.02.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-02</span></a>
-    <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
-    <a href="#v2026-11-30-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.30.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-30</span></a>
+    <a href="#v2026-12-16-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.16.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-16</span></a>
+    <a href="#v2026-12-15-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.15.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-15</span></a>
+    <a href="#v2026-12-14-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.14.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-14</span></a>
+    <a href="#v2026-12-13-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.13.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-13</span></a>
+    <a href="#v2026-12-11-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.11.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-11</span></a>
+    <a href="#v2026-12-09-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.09.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-09</span></a>
   </div>
   <details style={{marginTop: '12px'}}>
-    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>Toutes les versions (145)</summary>
+    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>Toutes les versions (150)</summary>
+    <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '10px'}}>
+      <span style={{fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, opacity: 0.55, minWidth: '64px'}}>2026-12</span>
+      <a href="#v2026-12-08-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.08.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-08</span></a>
+      <a href="#v2026-12-07-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.07.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-07</span></a>
+      <a href="#v2026-12-02-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.02.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-02</span></a>
+      <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
+    </div>
     <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '10px'}}>
       <span style={{fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, opacity: 0.55, minWidth: '64px'}}>2026-11</span>
+      <a href="#v2026-11-30-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.30.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-30</span></a>
       <a href="#v2026-11-27-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.27.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-27</span></a>
       <a href="#v2026-11-26-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.26.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-26</span></a>
       <a href="#v2026-11-25-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.25.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-25</span></a>
@@ -192,6 +200,117 @@ Tout changement visible pour l'utilisateur de NomaUBL — interface, API REST, l
   </details>
 </div>
 {/* versions:end */}
+
+---
+
+## 2026.12.16.1 — 2026-12-16 \{#v2026-12-16-1\}
+
+### Améliorations
+
+- **Éditeur de facture : champs d'extension personnalisés modifiables.** Une facture dont l'UBL porte des champs personnalisés dans son bloc d'extensions (hors EN 16931, par exemple `DeliveryMethod`) les affiche désormais dans une section Extensions, après les notes. Leur valeur se modifie et s'enregistre avec la facture ; le nom reste fixe, et aucun champ ne s'ajoute ni ne se supprime. La section n'apparaît que sur les factures qui portent de tels champs ; un formulaire de saisie peut la masquer ou la passer en lecture seule (un formulaire personnalisé l'affiche une fois cochée dans son éditeur).
+
+---
+
+## 2026.12.15.1 — 2026-12-15 \{#v2026-12-15-1\}
+
+### Corrections
+
+- **Fenêtre de la facture : factures reçues reconnues.** La fenêtre traitait toute facture comme émise tant que la liste n'affichait pas la colonne Direction : l'envoi par e-mail et les actions vendeur étaient proposés sur des factures reçues. Elle connaît désormais toujours le sens de la facture.
+- **E-reporting : le renvoi suit les paramètres e-reporting.** Le renvoi d'une déclaration prenait le connecteur d'E-invoicing et inscrivait des statuts de facture sur la déclaration. Il envoie désormais exactement comme le traitement e-reporting : paramètres E-reporting de la société, API ou SFTP, statuts e-reporting.
+- **Mise à jour : évolutions de base ignorées après une version de départ saisie avec un « V ».** Si une mise à jour avait été lancée avec `--from-version V2026.11.10`, les suivantes n'appliquaient plus aucune évolution de la base et la déclaraient à jour. La prochaine mise à jour les applique.
+- **E-reporting B2B international : l'acheteur est identifié par son numéro de TVA.** Un acheteur étranger dont l'adresse électronique est un e-mail était omis de la déclaration, que les contrôles de la plateforme refusaient alors pour toute la société. L'acheteur est désormais identifié à partir du numéro de TVA ou d'immatriculation porté par la facture, selon son pays : la France par son SIREN, un autre pays de l'UE par son numéro de TVA, tout autre pays (Monaco, Royaume-Uni, Suisse…) par son identifiant hors UE. Chaque facture restée sans acheteur est nommée dans le journal.
+- **Acheteur monégasque : plus de SIREN déduit de son numéro de TVA.** Une société monégasque a un numéro de TVA FR qui ne contient pas de SIREN. La facture ne porte plus de SIREN tiré de ce numéro ; il n'est déduit que pour un acheteur établi en France. Effectif pour chaque document après la mise à jour.
+- **E-reporting B2B international : pays du vendeur et de l'acheteur.** Chaque facture déclarée indique désormais le pays du vendeur et celui de l'acheteur. Certaines plateformes refusent une déclaration sans le pays du vendeur.
+- **Motifs de refus : la liste AFNOR de chaque statut.** Les motifs proposés pour un statut sont ceux que les plateformes acceptent pour lui : « Autre » n'est plus proposé pour un refus ; le statut Irrecevable (501) et son motif de contrôle du nom des fichiers sont ajoutés.
+- **E-reporting des achats : vendeur et acheteur à leur place.** Dans une déclaration d'achats, la société était déclarée comme vendeur et le fournisseur comme acheteur. Le fournisseur est désormais le vendeur (identifié par son numéro de TVA ou d'immatriculation, selon son pays) et la société l'acheteur.
+
+### Améliorations
+
+- **E-reporting : suivi de l'accusé de réception de la plateforme.** Une déclaration déposée passe désormais à Déposé quand la plateforme l'accepte, ou à Echec d'import par la PA, avec le motif donné par la plateforme, quand elle la refuse. Jusqu'ici, elle restait à Envoyé.
+  - Nouvelle tâche planifiée « Accusés de réception e-reporting » (page Tâches planifiées, intervalle en minutes, 0 = désactivée), commande `nomaubl.sh ereporting-status <env>` et bouton Vérifier le statut sur la page E-reporting et dans la fenêtre de la déclaration.
+  - L'identifiant du flux attribué par la plateforme est conservé avec la déclaration et affiché dans sa fenêtre.
+  - Les déclarations envoyées avant cette version n'ont pas cet identifiant et gardent leur statut.
+- **E-reporting : B2C et B2B international dans des déclarations distinctes.** Par défaut, une déclaration porte toujours les deux flux dans un seul fichier. Certaines plateformes refusent ce fichier ; pour elles :
+  - Paramètres › E-reporting › Reporting, « B2C and B2B international » : One report per flow. Chaque traitement, planifié ou manuel, produit alors deux déclarations pour la même période.
+  - La fenêtre Générer propose un choix de flux : les deux (par défaut), B2C seul ou B2B international seul. Calculer la période propose la période restant à déclarer pour le flux choisi.
+  - Les flux de chaque déclaration s'affichent dans la liste et dans sa fenêtre ; la régénération les conserve.
+
+- **Encaissements transmis à la plateforme (statut 212 Encaissée).** Une nouvelle tâche lit les encaissements saisis dans JD Edwards et transmet à la plateforme un statut « Encaissée » par règlement, sous forme de flux de statut de cycle de vie (CDAR).
+  - Paramètres › E-invoicing › Status, Payments received : la source (connecteur SQL ; `jde-sql` est livré avec une requête « Payments received » fondée sur la date de remise), les factures concernées (toutes les factures B2B, ou seulement celles dont la TVA est exigible à l'encaissement) et le nombre de jours relus (30 par défaut).
+  - Chaque statut est contrôlé selon les règles AFNOR avant l'envoi ; un règlement n'est jamais transmis deux fois. Le règlement d'une facture qui n'est pas encore à la plateforme attend qu'elle y soit.
+  - L'envoi passe par un point d'accès « Status (CDAR) » du connecteur de la plateforme ; sans lui, les statuts sont préparés et contrôlés, mais pas envoyés.
+  - Nouvelle tâche planifiée « Paiements encaissés (212) » (intervalle en minutes, 0 = désactivée) et commande `nomaubl.sh cdar-payments <env>`.
+  - Les remises annulées ne sont pas encore traitées.
+  - Un statut transmis ajoute à l'historique de la facture une ligne « Statut transmis à la PA » (9918) avec le règlement et l'identifiant du flux ; le statut de la facture ne change pas tant que la plateforme ne renvoie pas son propre 212.
+  - Encaissement saisi à la main : un bouton « Paiement encaissé » dans la fenêtre de la facture (facture émise B2B déjà à la plateforme, droit d'envoyer un statut à la plateforme) demande la date, le montant TTC et une référence facultative, puis transmet le 212 aussitôt. Choisir 212 vers la plateforme dans la fenêtre Changer le statut ouvre le même formulaire.
+  - Nouvelle page « Statuts transmis » (après E-reporting) : chaque statut préparé avec son état (prêt, envoyé, en attente, invalide, échec d'envoi) et le nombre par état, Envoyer la sélection, Reconstruire après correction d'une facture et Lire les règlements. Sa fenêtre présente la facture, le règlement, la ventilation par taux de TVA, les anomalies et le CDAR tel qu'il est construit. Accordée lors de la mise à niveau à chaque rôle qui a E-reporting.
+- **Statuts acheteur des factures reçues transmis à la plateforme.** Dans la fenêtre Changer le statut d'une facture reçue, la cible plateforme propose les statuts de l'acheteur : Prise en charge, Approuvée, Approuvée partiellement, En litige, Suspendue, Refusée et Paiement transmis. Le motif se choisit dans la liste propre au statut (obligatoire pour une approbation partielle, un litige, une suspension ou un refus), avec l'action attendue du fournisseur et un commentaire ; Paiement transmis demande la date et le montant payé. Chaque statut est contrôlé selon les règles AFNOR, figure sur la page Statuts transmis et part aussitôt.
+- **Changer le statut, cible plateforme : uniquement ce qui peut être transmis.** Une facture émise propose Encaissée, une facture reçue les statuts de l'acheteur ; chaque statut part en flux de statut de cycle de vie (CDAR). La cible Base de données propose toujours tous les statuts.
+- **Statuts transmis : l'accusé de réception de la plateforme.** Un statut transmis attend l'accusé de réception de la plateforme, puis passe à Accepté ou Refusé, avec le motif donné par la plateforme en cas de refus. Nouvelle tâche planifiée « Accusés de réception des statuts (CDAR) » (intervalle en minutes, 0 = désactivée), commande `nomaubl.sh cdar-status <env>`, et bouton « Vérifier auprès de la plateforme » sur la page Statuts transmis et dans la fenêtre du message. Un statut refusé se reconstruit après correction et repart sous un nouvel identifiant.
+- **Règlements fournisseurs transmis en Paiement transmis (211).** Le traitement des paiements lit aussi les règlements fournisseurs saisis dans JD Edwards (nouvelle requête « Supplier payments » de `jde-sql`) et transmet un statut Paiement transmis sur la facture reçue qu'ils règlent, retrouvée par le numéro de facture du fournisseur et son SIREN. À activer : Paramètres › E-invoicing › Status, « Supplier payments query ».
+- **Statuts acheteur depuis d'autres applications.** Une application de validation ou de comptabilité fournisseurs peut transmettre un statut acheteur sur une facture reçue par l'API, en désignant la facture par son numéro et par le SIREN, le SIRET ou le numéro de TVA du fournisseur.
+- **Page Schematrons : statuts de cycle de vie (CDAR).** Les règles AFNOR des statuts de cycle de vie figurent avec les autres jeux de règles.
+
+### Action requise
+
+- Accusé de réception des statuts transmis : ajouter un point d'accès `cdar-status` au connecteur de la plateforme (la même consultation de flux que `report-status`), installer le nouveau `nomaubl.sh`, puis régler l'intervalle de la tâche.
+- Encaissements : lancer la mise à niveau (nouvelle table, page Statuts transmis accordée, requête « Payments received » de `jde-sql` corrigée si elle n'a jamais été modifiée), installer le nouveau `nomaubl.sh`, choisir la source des encaissements dans Paramètres › E-invoicing › Status, ajouter un point d'accès `cdar-import` au connecteur de la plateforme, puis régler l'intervalle de la tâche.
+- Accusés de réception e-reporting : lancer la mise à niveau (nouvelle colonne sur le journal e-reporting), installer le nouveau `nomaubl.sh`, ajouter un point d'accès `report-status` au connecteur de la plateforme utilisé par E-reporting, puis régler l'intervalle de la tâche.
+- Déclarations distinctes : lancer la mise à niveau (nouvelle colonne sur le journal e-reporting). Sur une plateforme qui refuse une déclaration mixte, régler « B2C and B2B international » sur One report per flow pour les sociétés concernées.
+
+---
+
+## 2026.12.14.1 — 2026-12-14 \{#v2026-12-14-1\}
+
+### Corrections
+
+- **E-reporting B2C : livraisons de biens ou prestations de services selon le cadre de facturation.** Les ventes taxées avec une catégorie de TVA standard étaient toutes déclarées en livraisons de biens. Elles suivent désormais le cadre de facturation de la facture (BT-23) : B (biens) en livraisons de biens ; S (services), M (mixte) ou inconnu en prestations de services. Nuitées, repas ou green fees ne sont plus déclarés comme des biens. Les déclarations déjà transmises ne changent pas.
+- **PDF lisible sur les factures enregistrées depuis la fenêtre de facture.** Une facture créée, modifiée ou copiée reçoit désormais son PDF lisible quand son document le demande ou, pour une facture manuelle, quand LISIBLE est réglé sur Yes dans E-invoicing › UBL Validation › Manual / template-less invoice defaults. Jusqu'ici, seules les factures traitées le recevaient. Lors d'une modification ou d'une copie, le nouveau PDF remplace l'ancien. La correction de l'acheteur le régénère aussi : le PDF reprend les identifiants corrigés.
+- **Éditeur XSL : le contrôle du mapping voit la facture comme un traitement.** Quand un document est sélectionné, le contrôle prend la facture à la clé de découpage du document et applique son enrichissement avant le mapping. Un spool JD Edwards complet, dont la facture se trouve en profondeur, n'échoue plus au XSD alors que son traitement passe. Le résultat indique la facture contrôlée et ce que l'enrichissement a ajouté.
+
+### Améliorations
+
+- **Envoi des factures par e-mail.** Une nouvelle colonne E-mail dans Paramètres › Types de document envoie la facture validée à l'acheteur avec son PDF lisible, indépendamment de l'envoi à la plateforme. Usage type : factures B2C et B2B internationales.
+  - Destinataire : l'e-mail du contact acheteur, à défaut l'adresse électronique de l'acheteur au schéma EM. Sans l'un ni l'autre, la facture n'est pas envoyée.
+  - Objet et corps en français et en anglais, avec variables (numéro, dates, montant, émetteur, client), dans E-invoicing › E-mail ; un document peut définir les siens.
+  - Une facture non transmise à la plateforme prend le statut final « Envoyée par e-mail » (ou « Echec d'envoi par e-mail »). Une facture également transmise à la plateforme garde le statut de la plateforme ; l'envoi figure dans son historique.
+  - Un nouveau traitement ne renvoie jamais une facture déjà envoyée par e-mail. La fenêtre de la facture propose un bouton Envoyer par e-mail pour la renvoyer.
+- **Redirection des e-mails de facture pour les tests.** Paramètres › Global › SMTP, « Rediriger les e-mails de facture vers » : sur un environnement de test, tous les e-mails de facture partent vers cette adresse, celle de l'acheteur figurant dans l'objet.
+
+### Action requise
+
+- Pour envoyer des factures par e-mail, cocher E-mail sur les types de document concernés et vérifier les paramètres SMTP. Rien n'est envoyé tant qu'aucun type n'est coché.
+
+---
+
+## 2026.12.13.1 — 2026-12-13 \{#v2026-12-13-1\}
+
+### Corrections
+
+- **PDF lisible : le SIREN n'apparaît plus deux fois.** Quand l'identifiant du vendeur (ou de l'acheteur) reprend le SIREN déjà imprimé, il n'est affiché qu'une fois. Styles classique et moderne.
+- **PDF lisible : signe des frais, remises et acomptes.** Les frais étaient toujours précédés d'un « + », ce qui donnait « +-10,00 » sur une facture négative ; ils portent désormais leur propre signe. Remises et acomptes affichent le montant déduit (« -10,00 » pour 10, « 10,00 » pour -10).
+- **Schéma d'identifiant 0002 libellé SIREN.** La liste des schémas indiquait « SIRENE ». La mise à jour corrige le libellé s'il n'a jamais été modifié.
+
+---
+
+## 2026.12.11.1 — 2026-12-11 \{#v2026-12-11-1\}
+
+### Corrections
+
+- **Identifiant de spécification (BT-24) du profil EXTENDED-CTC-FR.** La liste des identifiants proposait des valeurs qu'aucune norme ne définit ; elle propose désormais `urn:cen.eu:en16931:2017` (EN 16931) et `urn:cen.eu:en16931:2017#conformant#urn.cpro.gouv.fr:1p0:extended-ctc-fr` (EXTENDED-CTC-FR). La mise à jour retire les anciennes valeurs de la liste, sauf celle qu'une feuille de style de l'installation utilise encore.
+- **Les factures au cadre de facturation étendu (B3 à B8, S3 à S8, M3 à M8) portent l'identifiant EXTENDED-CTC-FR.** Sans identifiant défini dans les Défauts UBL, elles portaient celui de Factur-X Extended. La validation ne change pas ; seul l'identifiant transmis à la plateforme change. Un identifiant défini dans les Défauts UBL reste prioritaire.
+- **Une réponse de la plateforme sans identifiant de facture n'écrase plus celui enregistré.** Quand la plateforme répondait avec un identifiant vide (par exemple pendant le traitement d'une facture d'autofacturation), le mot « null » était enregistré à sa place et la facture ne pouvait plus être traitée auprès de la plateforme. Les valeurs vides des réponses de la plateforme sont désormais considérées comme absentes.
+
+### Améliorations
+
+- **Récupération des statuts plus rapide.** Chaque événement de la plateforme est rapproché de sa facture grâce à un index sur le numéro de facture, au lieu d'une lecture complète de la table des statuts. La mise à jour crée l'index (une seule fois, quelques instants sur une table volumineuse).
+- **Contrôle des identifiants plateforme.** Sur la page Statuts (Contrôles), un nouveau contrôle liste les factures envoyées sans identifiant plateforme, interroge la plateforme pour chacune par son numéro (recherche d'autofacturation si la plateforme en propose une) et enregistre les identifiants trouvés pour les factures sélectionnées. Un identifiant existant n'est jamais remplacé.
+- **Identifiant plateforme d'un document.** Dans la fenêtre E-Documents, un bouton Modifier à côté de l'identifiant plateforme le recherche sur la plateforme ou permet de le saisir, pour corriger un identifiant absent ou erroné. Le statut et l'historique ne changent pas.
+- **Contrôle d'intégrité des statuts : un seul point d'accès, remplacement d'un statut existant.** Le contrôle peut n'interroger qu'un point d'accès du cycle de vie (par exemple l'autofacturation seule). L'option « Remplacer le statut existant » réécrit un statut déjà présent dans l'historique avec l'événement de la plateforme, par exemple un dépôt qui n'avait jamais reçu son motif « non transmise ». Les deux options ne concernent que le contrôle manuel ; le contrôle planifié ne change pas.
+
+### Action requise
+
+- Si les Défauts UBL fixent l'identifiant à `…urn.cpro.gouv.fr:CTC-CIUS-EXTENDED-FR:1.0` ou `…urn:fnfe-mpe.fr:…`, choisissez la valeur EXTENDED-CTC-FR dans la liste et enregistrez : l'ancienne valeur passe la validation mais n'est pas la valeur officielle.
 
 ---
 

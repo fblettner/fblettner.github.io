@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | **NomaUBL** | `/Users/franckblettner/Developer/nomaubl/nomaubl` (Java `src/custom`, `src/nomaubl`; React `src/web-react/src`; i18n `src/web-react/src/i18n/locales/{en,fr}.json`; list views `src/config/list-views`; plans `docs/plans`) | `RELEASE.md`, `RELEASE.fr.md` (root) | `docs/nomaubl/` | `i18n/fr/.../current/nomaubl/` |
 | **Liberty Next** (framework, Nomaflow) | `/Users/franckblettner/Developer/liberty/liberty-next` (Python `liberty/`, frontend `frontend/`, `CLAUDE.md`) | `liberty/RELEASE.md`, `liberty/RELEASE.fr.md` | `docs/liberty/` (framework, installation, monitoring, technical, references, `nomaflow/`) | same under `i18n/fr/.../current/liberty/` |
-| **Nomasx-1**, **Nomajde** (Liberty apps) | `/Users/franckblettner/Developer/liberty/liberty-apps` (TOML `config/screens.toml`, `connectors.toml`, `menus.toml`, `dictionary.toml`…; Python `liberty_apps/`, `plugins/`) | `liberty_apps/RELEASE.md`, `liberty_apps/RELEASE.fr.md` | `docs/liberty/nomasx1/`, `docs/liberty/nomajde/` | same under FR |
+| **Nomasx-1**, **Nomajde** (Liberty apps) | `/Users/franckblettner/Developer/liberty/liberty-apps` (TOML `config/screens.toml`, `connectors.toml`, `menus.toml`, `dictionary.toml`…; Python `liberty_apps/`, `plugins/`) | `liberty_apps/RELEASE.md`, `liberty_apps/RELEASE.fr.md` | `docs/liberty/nomasx1/`, `docs/liberty/nomajde/` (nomaubl plugin → `docs/nomaubl/`) | same under FR |
 | **JDE / BIP APIs** | `/Users/franckblettner/Documents/Tools/JavaProjects/nomabc`, `nomabip`, `nomajde` | — | `docs/api/` | — |
 
 If the user names a product not listed here, ask for its repo and add a row.
@@ -19,7 +19,8 @@ If the user names a product not listed here, ask for its repo and add a row.
 - **API**: `scripts/openapi_nomaubl.sh` (Redoc page `/nomaubl/api-reference/`).
 - **CLI**: `displayHelp` in `src/nomaubl/ScheduleUBL.java`; `nomaubl.sh` at the repo root is a separate wrapper — check it before documenting a `nomaubl.sh <cmd>`.
 - **Demo instance**: https://nomaubl.nomana-it.fr/ (no login) — handy to check a screen.
-- Features served only for an application built on NomaUBL (`/api/ui/…` modules, roles / entry-form catalogues, settings field index, `/api/reference`) are covered by the OpenAPI page only, until the Liberty port gets its own docs pass.
+- Features served only for an application built on NomaUBL (`/api/ui/…` modules, roles / entry-form catalogues, settings field index, `/api/reference`) are covered by the OpenAPI page only.
+- **One set of NomaUBL pages.** NomaUBL's Liberty application (liberty-apps `plugins/nomaubl`, `config/*.toml` — menus, screens, roles, FR labels in `l.fr` / plugin locales) is documented inside the regular `docs/nomaubl/**` pages with no Liberty-vs-standalone distinction: where the UIs differ, describe the Liberty application's screens, labels and menu paths (Daily, Reference data, Sync, Integrity, Processing, IT, Reports, Documentation, Setup). Never write "Liberty only", never mention that the Java web app will be dropped. NomaUBL's repo stays the source for the API, the logic, the CLI, the server and its settings. Release notes: NomaUBL's `RELEASE.md` → release-notes page (script); liberty-apps' nomaubl bullets are woven into the feature pages.
 - Source systems to weave into config pages: JD Edwards, SAP, NetSuite, custom ERP (JDE-specific parts flagged `:::info[JDE-specific]` / `:::info[Spécifique à JDE]`).
 
 ## Liberty Next / Nomaflow specifics

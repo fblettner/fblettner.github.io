@@ -6,7 +6,7 @@ keywords: [NomaUBL, statut du service, fichier journal, build-info, license, ord
 
 # Service et journaux
 
-La surface de supervision côté hôte — ce qu'un ops / SRE consulte quand l'interface web ne suffit plus ou pour raccorder une supervision externe. Couvre la commande `status` du wrapper (qui se comporte de la même manière sous Linux / macOS via `nomaubl.sh` et sous Windows via `nomaubl.cmd`), la structure du fichier journal, les deux endpoints HTTP destinés aux sondes et les approches permettant de pousser des alertes en cas de problème.
+La surface de supervision côté hôte — ce qu'un ops / SRE consulte quand les écrans ne suffisent plus ou pour raccorder une supervision externe. Couvre la commande `status` du wrapper (qui se comporte de la même manière sous Linux / macOS via `nomaubl.sh` et sous Windows via `nomaubl.cmd`), la structure du fichier journal, les deux endpoints HTTP destinés aux sondes et les approches permettant de pousser des alertes en cas de problème.
 
 ---
 
@@ -313,7 +313,7 @@ Le serveur gère lui-même la rotation de son journal : au-delà du *Log size ca
 
 | Erreur | Symptôme | Correctif |
 |---|---|---|
-| Consulter le Tableau de bord technique mais ignorer le fichier journal. | Un blocage d'ordonnanceur apparaît dans les logs des heures avant que le tableau de bord ne reflète « aucune nouvelle facture aujourd'hui ». | Raccorder l'alerting basé sur les logs (Approche A ci-dessus). |
+| Consulter le Tableau de bord IT mais ignorer le fichier journal. | Un blocage d'ordonnanceur apparaît dans les logs des heures avant que le tableau de bord ne reflète « aucune nouvelle facture aujourd'hui ». | Raccorder l'alerting basé sur les logs (Approche A ci-dessus). |
 | Interroger `/api/build-info` chaque seconde. | Charge inutile et bruit dans les access logs. | 30 s est amplement suffisant. |
 | Traiter le mode `restricted` de `/api/license` comme un échec dur. | Le service continue de servir les fonctionnalités sous licence en mode restreint pour les configurations de période de grâce ; les alarmes réveillent inutilement. | Lire le champ `reason` ; alerter sur `expired` / `revoked` ; tolérer `restricted` uniquement quand c'est attendu. |
 | Ignorer `OutOfMemoryError` dans le log. | La JVM continue de servir mais le thread d'ordonnancement est mort — aucun batch ne se déclenche. | Définir `Restart=on-failure` dans systemd ; augmenter `-Xmx`. |
@@ -324,8 +324,8 @@ Le serveur gère lui-même la rotation de son journal : au-delà du *Log size ca
 
 ## Et ensuite
 
-- [Vue d'ensemble](./overview.md) — quand regarder le Tableau de bord technique vs le log.
-- [Application → Tableau de bord technique](../application/tech-dashboard.md) — la vue en direct in-app.
-- [Diagnostic → Journal des traitements](../application/diagnostics/processing-log.md) — trace par document.
-- [Diagnostic → Journal serveur](../application/diagnostics/server-log.md) — le fichier journal dans l'application, filtré par niveau et par module.
+- [Vue d'ensemble](./overview.md) — quand regarder le Tableau de bord IT vs le log.
+- [IT → Tableau de bord IT](../application/tech-dashboard.md) — la vue en direct dans l'application.
+- [IT → Diagnostic → Journal de traitement](../application/diagnostics/processing-log.md) — trace par document.
+- [IT → Journal du serveur](../application/diagnostics/server-log.md) — le fichier journal dans l'application, filtré par niveau et par module.
 - [Installation → Service et systemd](../installation/service-and-systemd.md) — supervision + mise en place de la rotation des logs.

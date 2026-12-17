@@ -1,17 +1,127 @@
 ---
 title: Vue d'ensemble
-description: "Fonctionnement des UBL Defaults de NomaUBL — un fichier de valeurs par défaut (ubl-defaults.xsl) et une couche de surcharge optionnelle par template, résolus groupe par groupe à la génération."
+description: "Fonctionnement des valeurs UBL par défaut de NomaUBL — un fichier de valeurs par défaut (ubl-defaults.xsl) et une couche de surcharge optionnelle par template, résolus groupe par groupe à la génération."
 keywords: [NomaUBL, UBL, defaults, surcharge, ubl-defaults, XSL, EN 16931, JD Edwards, SAP, NetSuite, ERP personnalisé, paiement, TVA, scheme IDs, fournisseurs, notes]
 ---
 
-# UBL Defaults — Vue d'ensemble
+# Valeurs UBL par défaut — Vue d'ensemble
 
-L'écran **UBL Defaults** est le système *défaut + surcharge* de NomaUBL pour la génération des documents UBL. Il sépare deux niveaux :
+La page **Valeurs UBL par défaut** est le système *défaut + surcharge* de NomaUBL pour la génération des documents UBL. Elle sépare deux niveaux :
 
 - Un **fichier de valeurs par défaut** (`ubl-defaults.xsl`) contient les valeurs appliquées à tout document UBL généré — version UBL, identifiants de schéma, mapping des codes de paiement, catégories TVA, annuaire des fournisseurs, mentions légales françaises, etc.
 - Une **couche de surcharge** optionnelle permet à une transformation donnée (par ex. `invoices.xsl`, `credit_notes.xsl`) de dévier des valeurs par défaut — groupe par groupe — sans dupliquer toute la configuration.
 
-La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou un ERP personnalisé. Le fichier de defaults appartient au socle XSL partagé de NomaUBL et s'applique à toute transformation produite via l'*Éditeur XSL*.
+La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou un ERP personnalisé. Le fichier des valeurs par défaut appartient au socle XSL partagé de NomaUBL et s'applique à toute transformation produite par l'[éditeur XSL](../xsl-editor.md).
+
+Accès : **Paramétrage → Documents → Valeurs UBL par défaut**.
+
+---
+
+## Vue d'ensemble
+
+<svg viewBox="0 0 1200 486" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="ubldlf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ubldlf-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ubldlf-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ubldlf-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="446" rx="14" fill="url(#ubldlf-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Valeurs UBL par défaut</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Les valeurs sur lesquelles toute transformation UBL se replie, et les valeurs propres d'un document.</text>
+  <rect x="877" y="34" width="83" height="22" rx="5" fill="url(#ubldlf-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="918.5" y="48.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
+  <rect x="808" y="34" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="838.5" y="48.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
+  <text x="240" y="101" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Édition</text>
+  <rect x="294" y="88" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="304" y="102.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">invoices.xsl  ▾</text>
+  <text x="506" y="101" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">ses valeurs pour les sections qu'il surcharge ; les autres suivent les valeurs partagées</text>
+  <rect x="240" y="122" width="200" height="36" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="250" y="137" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">En-tête</text>
+  <text x="250" y="150" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">2.1 · FR · dd/MM/yyyy</text>
+  <rect x="240" y="164" width="200" height="36" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="250" y="179" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Schémas d'identifiants</text>
+  <text x="250" y="192" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">0002 · 0009 · 0225</text>
+  <rect x="240" y="206" width="200" height="36" rx="7" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1.1"/>
+  <text x="250" y="221" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Type de facture</text>
+  <text x="250" y="234" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">386 · 2 règle(s)</text>
+  <rect x="366" y="216" width="58" height="16" rx="8.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="395.0" y="227.2" fill="#c084fc" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">surchargé</text>
+  <rect x="240" y="248" width="200" height="36" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="250" y="263" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Profil</text>
+  <text x="250" y="276" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">M1 · 0 règle(s)</text>
+  <rect x="240" y="290" width="200" height="36" rx="7" fill="rgba(255,255,255,0.03)" stroke="#f87171" strokeWidth="1.1"/>
+  <text x="250" y="305" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Paiement</text>
+  <text x="250" y="318" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">30 · 4 correspondance(s)</text>
+  <rect x="240" y="332" width="200" height="36" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="250" y="347" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Unités</text>
+  <text x="250" y="360" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">C62 · 0 correspondance(s)</text>
+  <rect x="240" y="374" width="200" height="36" rx="7" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.1"/>
+  <text x="250" y="389" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">… TVA, Fournisseurs, Mentions</text>
+  <text x="250" y="402" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">13 sections</text>
+  <rect x="456" y="122" width="504" height="288" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="470" y="142" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Type de facture</text>
+  <text x="470" y="156" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">BT-3 — le code de type, par règles sur la source</text>
+  <rect x="810" y="132" width="136" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="878.0" y="146.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer la surcharge</text>
+  <rect x="470" y="166" width="476" height="24" rx="6" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="480" y="182" fill="#c084fc" fontSize="8.5" fontFamily="system-ui, sans-serif">Surchargé pour invoices.xsl — les valeurs partagées sont rappelées à côté de chaque champ</text>
+  <text x="470" y="212" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Type par défaut</text>
+  <rect x="576" y="200" width="190" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="586" y="214.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">386 – Facture d'acompte  ▾</text>
+  <text x="774" y="210" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">partagé : 380</text>
+  <text x="774" y="221" fill="#fb923c" fontSize="8.5" fontFamily="system-ui, sans-serif">diffère du partagé</text>
+  <rect x="470" y="228" width="476" height="24" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="480" y="243.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SI</text>
+  <text x="630" y="243.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ALORS</text>
+  <text x="730" y="243.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
+  <rect x="470" y="256" width="476" height="24" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="480" y="271.5" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">TypeJDE in RM, RX</text>
+  <text x="630" y="271.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">381</text>
+  <text x="730" y="271.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">⋮⋮</text>
+  <rect x="470" y="284" width="476" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="480" y="299.5" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Montant &lt; 0</text>
+  <text x="630" y="299.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">381</text>
+  <text x="730" y="299.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">⋮⋮</text>
+  <rect x="470" y="312" width="476" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="480" y="327.5" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">sinon</text>
+  <text x="630" y="327.5" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">la source, sinon le défaut</text>
+  <text x="730" y="327.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
+  <rect x="470" y="344" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="500.5" y="358.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ règle</text>
+  <rect x="240" y="422" width="720" height="26" rx="6" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="250" y="439" fill="#f87171" fontSize="9" fontFamily="system-ui, sans-serif">Non enregistré : 1 problème(s) à corriger d'abord — Paiement : correspondance 3, renseignez le code et la valeur</text>
+  <rect x="20" y="88" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="103" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Partagé ou un document</text>
+  <text x="30" y="116" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ubl-defaults.xsl, ou un mapping</text>
+  <line x1="200" y1="105.0" x2="294" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ubldlf-arrow)"/>
+  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Treize sections</text>
+  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">chacune résume son contenu</text>
+  <line x1="200" y1="187.0" x2="240" y2="182" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ubldlf-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Marquée en rouge</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un problème que NomaUBL refuserait</text>
+  <line x1="200" y1="317.0" x2="240" y2="302" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ubldlf-arrow)"/>
+  <rect x="1000" y="132" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="147" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Surcharger ou suivre</text>
+  <text x="1010" y="160" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les valeurs partagées, par section</text>
+  <line x1="1000" y1="149.0" x2="946" y2="144" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ubldlf-arrow)"/>
+  <rect x="1000" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Valeur partagée à côté</text>
+  <text x="1010" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">signalée quand elle diffère</text>
+  <line x1="1000" y1="213.0" x2="876" y2="216" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ubldlf-arrow)"/>
+  <rect x="1000" y="262" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="277" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Règles en table de décision</text>
+  <text x="1010" y="290" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans l'ordre, puis sinon</text>
+  <line x1="1000" y1="279.0" x2="756" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ubldlf-arrow)"/>
+  <rect x="1000" y="418" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="433" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Contrôlé avant l'enregistrement</text>
+  <text x="1010" y="446" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rien d'écrit avant correction</text>
+  <line x1="1000" y1="435.0" x2="960" y2="435" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ubldlf-arrow)"/>
+</svg>
 
 ---
 
@@ -58,71 +168,80 @@ Pour chaque groupe (en-tête, codes de paiement, catégories TVA, fournisseurs, 
 - Si la **surcharge est désactivée** sur la transformation, la valeur de `ubl-defaults.xsl` est utilisée.
 - Si la **surcharge est activée**, la valeur de la surcharge est utilisée et la valeur par défaut est ignorée pour ce groupe.
 
-La surcharge est **tout ou rien par groupe** : un onglet est soit entièrement hérité, soit entièrement surchargé. Aucune granularité partielle n'est possible à l'intérieur d'un onglet.
+La surcharge est **tout ou rien par groupe** : une section est soit entièrement héritée, soit entièrement surchargée. Aucune surcharge partielle n'est possible à l'intérieur d'une section.
 
 ---
 
 ## Modes de la page
 
-Un sélecteur de fichier en haut de la page bascule l'éditeur entre deux modes :
+**Édition**, en haut de la page, fait passer l'éditeur d'un mode à l'autre :
 
-| Sélection | Mode | Cible de l'édition |
+| Choix | Mode | Ce qui est modifié |
 |---|---|---|
-| `Defaults file` | **Mode defaults** | `ubl-defaults.xsl` lui-même. Les modifications se propagent à toute transformation qui ne surcharge pas le groupe touché. |
-| Tout autre fichier `.xsl` | **Mode document** | La couche de surcharge du template choisi. Chaque onglet peut être activé ou désactivé indépendamment. |
+| **Valeurs partagées — ubl-defaults.xsl** | **Mode valeurs partagées** | `ubl-defaults.xsl` lui-même — *les valeurs sur lesquelles tout document se replie*. Les modifications s'appliquent à toute transformation qui ne surcharge pas la section. |
+| Tout autre fichier `.xsl` | **Mode document** | Les valeurs propres au document pour les sections qu'il surcharge ; les autres suivent les valeurs partagées. |
 
-En mode document, chaque onglet présente une **bannière de surcharge** :
+En mode document, chaque section indique d'où viennent ses valeurs :
 
-| État de la bannière | Signification | Bouton d'action |
+| État | Signification | Action |
 |---|---|---|
-| `Using defaults` | Le groupe est hérité de `ubl-defaults.xsl` ; le formulaire affiche les valeurs par défaut (contexte en lecture seule). | **Override for this document** — recopie les valeurs par défaut courantes dans le fichier document comme point de départ. |
-| `Using override` | Le groupe possède ses propres valeurs dans le fichier document ; les modifications y sont enregistrées. | **Remove override** — supprime le bloc de surcharge ; le document repasse aux valeurs par défaut. |
+| **Suit les valeurs partagées** | La section est héritée de `ubl-defaults.xsl` ; ses champs affichent les valeurs partagées, en grisé. | **Surcharger pour ce fichier** — copie les valeurs partagées dans le fichier du document comme point de départ. |
+| **Surchargé pour** *fichier* | La section a ses propres valeurs dans le fichier du document ; les modifications y sont écrites. La valeur partagée est rappelée à côté de chaque champ (*partagé : …*), signalée quand elle diffère. | **Retirer la surcharge** — supprime le bloc de surcharge ; le document revient aux valeurs partagées. |
 
-La suppression d'une surcharge retire le bloc en totalité — pas de mode « désactivée mais conservée ». Le document reprend l'héritage depuis `ubl-defaults.xsl`.
+Retirer une surcharge supprime le bloc en entier — pas de mode « désactivée mais conservée ». Quelques réglages sont *réglés dans les valeurs partagées seulement : un document ne peut pas les changer*.
 
 ---
 
-## Couverture des onglets
+## Contenu des sections
 
-Chaque onglet correspond à un groupe surchargeable de manière indépendante. Les pages suivantes documentent chaque onglet en détail ; le tableau ci-dessous donne le périmètre d'un coup d'œil.
+Chaque section correspond à un groupe surchargeable de manière indépendante. Les treize sections sont listées à gauche, chacune avec son contenu — les valeurs par défaut qu'elle fixe et le nombre de ses règles, correspondances, sociétés ou mentions (par ex. *Paiement* · `30 · 4 correspondance(s)`) ; une section qu'un document surcharge porte la mention *surchargé*. La section choisie s'affiche à côté de la liste : un champ par ligne, les correspondances en tableaux, les règles en table de décision dans leur ordre avec ce qui vaut *sinon*, les sociétés vendeuses en cartes à ordonner (la première fournit toute valeur absente chez une autre), les mentions légales générales ou propres à une société. Les pages suivantes détaillent chaque section :
 
-Les sections sont listées à gauche sous forme de cartes, chacune avec son icône et ses valeurs principales — les valeurs par défaut qu'elle fixe et le nombre de règles, de correspondances, de sociétés ou de notes qu'elle contient (par ex. *Codes de paiement* · `30 · 4 correspondances`). Sur le fichier d'un document, une section surchargée par ce fichier affiche à la place **Surchargé pour ce fichier**.
-
-| Onglet | Zone UBL | Contenu configuré |
+| Section | Zone UBL | Contenu configuré |
 |---|---|---|
-| [**Header**](./ubl-header-defaults.md) | En-tête du document | Version UBL, identifiant de personnalisation, pays par défaut, format de date d'entrée. |
-| [**Scheme IDs**](./scheme-ids.md) | Schémas d'identifiants | Identifiants de schéma SIREN / SIRET / GLN / endpoint / livraison. |
-| [**Invoice Type**](./invoice-type.md) | BT-3 | Type de facture par défaut + sélection par règles. |
-| [**Business Process Type**](./business-process-type.md) | BT-23 | Cadre de facturation par défaut (nature biens / services / mixte + cycle de vie) + sélection par règles. |
-| [**Payment Code Mapping**](./payment-code-mapping.md) | BT-81 | Moyen de paiement par défaut + mapping source → code UBL. |
-| [**Unit of Measure Mapping**](./unit-of-measure-mapping.md) | BT-129 | Unité par défaut + mapping source → code UN/ECE Recommendation 20. |
-| [**Currency Code Mapping**](./currency-code-mapping.md) | BT-5 | Devise par défaut + mapping source → code ISO 4217. |
-| [**Document Type / BAR Routing**](./document-type-bar-routing.md) | BG-25 | Mapping des codes de routage B2B. |
-| [**VAT Categories**](./vat-categories.md) | BT-118 / BT-121 | Catégorie TVA par défaut, taux zéro, mappings des codes de catégorie et des codes d'exonération `VATEX-*`. |
-| [**Pays & classification**](./country-classification.md) | BT-158 / BT-159 | Format côté source du pays d'origine par ligne (code ISO, libellé français, libellé anglais) et repli sur le code de classification, le listID du schéma et sa version quand le chemin par ligne renvoie vide. |
-| [**Remises / charges**](./allowances-charges.md) | BR-42 / BR-43 | Texte et code de motif par défaut, par direction — `ChargeIndicator` choisit la paire, une seule configuration couvre remises et charges. |
-| [**Suppliers / Companies**](./suppliers-companies.md) | BG-4 | Annuaire des sociétés fournisseurs (défaut + alternatives). |
-| [**French Legal Notes**](./french-legal-notes.md) | BT-22 | Modèles de mentions réglementaires françaises (délai de paiement, indemnité de recouvrement, conditions générales…). |
+| [**En-tête**](./ubl-header-defaults.md) | En-tête du document | Version UBL, identifiant de personnalisation BT-24, pays par défaut, format des dates en entrée. |
+| [**Schémas d'identifiants**](./scheme-ids.md) | Schémas d'identifiants | Schémas SIREN / SIRET / GLN / adresse électronique / livraison ; BT-49, l'adresse électronique de l'acheteur. |
+| [**Type de facture**](./invoice-type.md) | BT-3 | Type de facture par défaut + sélection par règles. |
+| [**Profil**](./business-process-type.md) | BT-23 | Cadre de facturation par défaut (nature biens / services / mixte + cycle de vie) + sélection par règles. |
+| [**Paiement**](./payment-code-mapping.md) | BT-81 | Moyen de paiement par défaut + correspondance source → code UBL. |
+| [**Unités**](./unit-of-measure-mapping.md) | BT-130 | Unité par défaut + correspondance source → code UN/ECE Recommendation 20. |
+| [**Devise**](./currency-code-mapping.md) | BT-5 | Devise par défaut + correspondance source → code ISO 4217. |
+| [**Type de document**](./document-type-bar-routing.md) | BG-25 | Correspondance des codes d'aiguillage : B2B, B2G (Chorus Pro), B2C… |
+| [**TVA**](./vat-categories.md) | BT-118 / BT-151 / BT-152 / BT-121 | Catégorie TVA par défaut, taux zéro, correspondances des codes de catégorie et des codes d'exonération `VATEX-*`. |
+| [**Remises / frais**](./allowances-charges.md) | BG-20 / 21 / 27 / 28 | Codes motif par défaut, par sens, et lignes portées en frais ou remise au niveau du document. |
+| [**Ligne d'article**](./country-classification.md) | BT-158 / BT-159 | Format côté source du pays d'origine par ligne (code ISO, libellé français, libellé anglais) et repli sur le code de classification, le listID du schéma et sa version quand le chemin par ligne renvoie vide. |
+| [**Fournisseurs**](./suppliers-companies.md) | BG-4 | Annuaire des sociétés émettrices — la première fournit toute valeur qui manque à une autre. |
+| [**Mentions**](./french-legal-notes.md) | BT-22 | Mentions légales françaises, générales ou propres à une société (délai de paiement, indemnité de recouvrement, conditions générales…). |
 
 ---
 
 ## Comportement de l'enregistrement
 
-Un unique bouton **Enregistrer** dans l'en-tête de page écrit dans le fichier correspondant au mode courant :
+**Enregistrer**, dans l'en-tête de la page, écrit le fichier du mode courant — `ubl-defaults.xsl` en mode valeurs partagées, le `.xsl` du document en mode document (seule la couche de surcharge est réécrite ; le reste du fichier est laissé intact). **Annuler** abandonne les modifications ; un fichier *modifié, non enregistré* est signalé, et ouvrir un autre fichier ou quitter la page demande confirmation.
 
-- **Mode defaults** — écrit `ubl-defaults.xsl`.
-- **Mode document** — écrit le `.xsl` du template sélectionné (seule la couche de surcharge est réécrite ; le reste du fichier est laissé intact).
+Avant toute écriture, la page liste ce que NomaUBL ignorerait ou refuserait — *Non enregistré : n problème(s) à corriger d'abord* — dans les sections marquées en rouge :
 
-Après l'enregistrement, la confirmation énumère sous *À revoir :* les lignes que l'enregistrement a écartées et les sociétés qu'il ne peut pas écrire correctement : règle dont une condition n'a pas de champ ou sans résultat, ligne de correspondance sans cible, motif de remise ou de frais sans code source, adresse électronique de l'acheteur sans type de transaction ou sans aucune valeur, société sans code ou sans nom, ou dont le code est déjà pris par une autre société. Chacune est désignée par sa liste et son numéro de ligne (par exemple *Moyens de paiement — ligne 3 : pas de cible — non enregistrée*) ; il suffit de la corriger et d'enregistrer de nouveau. Une valeur accepte tous les caractères — `&`, `<`, guillemets, apostrophes — et se relit telle qu'elle a été saisie.
+- une correspondance avec un code mais sans valeur, ou l'inverse ; un code en double (la seconde ligne n'est jamais utilisée) ;
+- une règle sans résultat, ou dont une condition n'a pas de champ ;
+- une société sans code ou sans nom, un code société utilisé deux fois, un SIREN qui n'a pas 9 chiffres, un SIRET qui n'a pas 14 chiffres ou ne commence pas par le SIREN, un IBAN dont la clé est fausse, une société par défaut absente de la liste, une section *Fournisseurs* surchargée sans aucune société ;
+- une mention sans type, ou deux mentions du même type ;
+- un taux qui n'est pas un nombre ; une ligne BT-49 sans type de transaction ou sans schéma.
 
-Aucune sauvegarde automatique : les modifications non enregistrées sont perdues au rechargement de la page ou au changement de fichier.
+Le texte produit est ensuite relu avant l'envoi : quand NomaUBL ne relirait pas ce qu'il écrit pour une section, ou que la feuille de style ne serait pas un XML bien formé, rien n'est écrit. Tout caractère peut être saisi dans une valeur — `&`, `<`, guillemets, apostrophes — et se relit tel qu'il a été saisi. Une fois l'enregistrement fait, la page le confirme — *NomaUBL garde le texte précédent dans ses versions* (voir [Versions des fichiers](../../management/file-versions.md)).
+
+Aucun enregistrement automatique.
+
+---
+
+## Accès
+
+Les rôles prédéfinis *Développeur de la facturation électronique* et *Administrateur de la facturation électronique* donnent la page ; *Lecteur – toutes applications* l'ouvre sans rien modifier. NomaUBL applique aussi ses propres droits, chaque appel étant fait au nom de l'utilisateur connecté.
 
 ---
 
 ## Conseils & bonnes pratiques
 
-- **Travailler les defaults d'abord, les surcharges ensuite.** La plupart des installations n'ont besoin que du fichier de defaults. Les surcharges document sont réservées aux cas réellement divergents — un template avec un type de facture par défaut différent, un annuaire de fournisseurs alternatif, etc.
-- **Une surcharge est tout ou rien par onglet.** Activer la surcharge sur un onglet copie tout le groupe dans le fichier document. À anticiper : si une seule ligne d'un mapping doit changer, tout le mapping est embarqué.
-- **Les listes de référence alimentent les listes déroulantes.** De nombreux onglets (paiement, unités, pays, devises, identifiants de schéma, types de facture, profils, catégories TVA) lisent leurs options dans les listes définies dans *Configuration → Reference Lists*. Ajouter un code à la liste correspondante si la déroulante en manque.
-- **Le fichier de defaults est partagé par toutes les transformations.** Toute modification y est lue par chaque `.xsl` qui ne surcharge pas le groupe touché — y compris les transformations rédigées à la main hors de l'*Éditeur XSL*.
-- **Les fichiers document sont listés automatiquement.** Tout `.xsl` du répertoire XSL configuré (`e-invoicing.ublXslt`) apparaît dans le sélecteur, sauf les trois fichiers partagés (`ubl-defaults.xsl`, `ubl-common.xsl`, `ubl-template.xsl`) — filtrés car ils contiennent la mécanique du socle et ne se modifient pas en surcharge.
+- **Travailler les valeurs partagées d'abord, les surcharges ensuite.** La plupart des installations n'ont besoin que du fichier des valeurs partagées. Les surcharges document sont réservées aux cas réellement divergents — un template avec un type de facture par défaut différent, un annuaire de fournisseurs alternatif, etc.
+- **Une surcharge est tout ou rien par section.** **Surcharger pour ce fichier** copie tout le groupe dans le fichier du document. À anticiper : si une seule ligne d'un mapping doit changer, tout le mapping est embarqué.
+- **Les listes de référence alimentent les listes déroulantes.** De nombreuses sections (paiement, unités, pays, devises, identifiants de schéma, types de facture, profils, catégories TVA) lisent leurs options dans les listes définies dans **Paramétrage → Administration → Paramètres → Données de référence** (voir [Listes de référence](../../configuration/reference-lists.md)). Ajouter un code à la liste correspondante si la déroulante en manque.
+- **Le fichier des valeurs partagées sert à toutes les transformations.** Toute modification y est lue par chaque `.xsl` qui ne surcharge pas le groupe touché — y compris les transformations rédigées à la main hors de l'éditeur XSL.
+- **Les fichiers des documents sont listés automatiquement.** Tout `.xsl` du répertoire XSL configuré (`e-invoicing.ublXslt`) apparaît dans **Édition**, sauf `ubl-common.xsl` et `ubl-template.xsl` — ils portent la mécanique du socle et ne se modifient pas en surcharge.

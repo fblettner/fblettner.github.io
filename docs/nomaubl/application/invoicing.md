@@ -1,18 +1,14 @@
 ---
-title: Invoicing from Liberty
-description: "NomaUBL in Liberty — invoicing from Liberty: a new invoice started blank or from a template, its lines from the items, its customer from the address book, its company and document type picked in lists, the Integration section (transaction type, business unit, revenue account), ERP invoices with the ERP's tax code and account on each line, Send to the ERP when saved, the number given by the ERP at save, supplier invoices entered by hand, and invoice templates. Liberty only."
-keywords: [NomaUBL, Liberty, invoicing, invoice editor, new invoice, invoice templates, items, address book, customer, supplier invoice, voucher, transaction type, business unit, revenue account, tax code, G/L account, ERP invoice, send to the ERP, ERP number, numbering, whole-invoice discount, JD Edwards, SAP, NetSuite, custom ERP]
+title: Invoicing
+description: "Invoicing with NomaUBL: a new invoice started blank or from a template, its lines from the items, its customer from the address book, its company and document type picked in lists, the Integration section (transaction type, business unit, revenue account), ERP invoices with the ERP's tax code and account on each line, Send to the ERP when saved, the number given by the ERP at save, supplier invoices entered by hand, and invoice templates."
+keywords: [NomaUBL, invoicing, invoice editor, new invoice, invoice templates, items, address book, customer, supplier invoice, voucher, transaction type, business unit, revenue account, tax code, G/L account, ERP invoice, send to the ERP, ERP number, numbering, whole-invoice discount, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
-# Invoicing from Liberty
+# Invoicing
 
-Liberty's invoice editor makes the invoices that come from no other system: **customer invoices** created in Liberty and **supplier invoices** entered by hand. A line starts with an **item**, the customer or the supplier comes from the **address book**, a **template** fills what repeats, and an invoice an ERP integration takes is **sent to the ERP when it is saved** — with the ERP's tax code and account on each line and, when the ERP numbers its invoices, the ERP's number. Start: **Daily → E-Invoicing → New invoice**; templates: **Setup → Integrations → Invoice templates**.
+NomaUBL's invoice editor makes the invoices that come from no other system: **customer invoices** made in the editor and **supplier invoices** entered by hand. A line starts with an **item**, the customer or the supplier comes from the **address book**, a **template** fills what repeats, and an invoice an ERP integration takes is **sent to the ERP when it is saved** — with the ERP's tax code and account on each line and, when the ERP numbers its invoices, the ERP's number. Start: **Daily → E-Invoicing → New invoice**; templates: **Setup → Integrations → Invoice templates**.
 
-:::info[Liberty only]
-Items, the address book, invoice templates and the sending to an ERP belong to NomaUBL's Liberty application. NomaUBL's own editor ([Create / Edit invoice](../application/invoice-actions.md#create-invoice)) has none of them: NomaUBL stores the invoice, Liberty adds what it is made from and where it goes next.
-:::
-
-The editor itself — its sections, its entry forms, NomaUBL's own code behind it — is described in [The invoice editor](./invoices.md#editor). What the lists are made of: [Reference data](./reference-data.md). The ERP side — what an integration sends, its checks, its log: [ERP integrations](./erp-integrations.md).
+The editor itself — its sections, its entry forms, NomaUBL's invoice logic behind it — is described in [Create / Edit an invoice](./invoice-actions.md#create-invoice). What the lists are made of: [Reference data](./reference-data.md). The ERP side — what an integration sends, its checks, its log: [ERP integrations](../management/erp-integrations.md).
 
 ---
 
@@ -269,7 +265,7 @@ The lists offer only what belongs to the invoice's company — on a template wit
 - an account of another company becomes the same object account under the invoice's business unit when the company has it (`200.7010` → `100.7010`), else it is cleared to be picked again;
 - a business unit of another company is cleared: the customer's applies.
 
-An invoice sent with an account of another company is refused before the ERP is called, naming the line — see [Checks before any Service](./erp-integrations.md#checks).
+An invoice sent with an account of another company is refused before the ERP is called, naming the line — see [Checks before any Service](../management/erp-integrations.md#checks).
 
 ---
 
@@ -283,7 +279,7 @@ An **ERP invoice** — started from a template with *ERP invoices* ticked, a new
 | **VAT** | The category and rate that code gives through the UBL defaults, read-only: the UBL and the ERP always agree. |
 | **Account (ERP)** | The line's G/L account, among the accounts of the invoice's company. At first the item's *Revenue account (ERP)*; blank: the invoice's (shown in the empty field). |
 
-Both are kept with the invoice and sent with it: one pay item and one G/L distribution line per invoice line — see [JD Edwards](./erp-integrations.md#jde). The lines scroll sideways in a narrow window. An invoice made for NomaUBL only keeps the AFNOR *Tax* column.
+Both are kept with the invoice and sent with it: one pay item and one G/L distribution line per invoice line — see [JD Edwards](../management/erp-integrations.md#jde). The lines scroll sideways in a narrow window. An invoice made for NomaUBL only keeps the AFNOR *Tax* column.
 
 ---
 
@@ -292,9 +288,9 @@ Both are kept with the invoice and sent with it: one pay item and one G/L distri
 **Send to the ERP when saved**, beside the editor's buttons, appears when an integration is switched on for this kind of invoice — issued for a customer invoice, received for a supplier invoice. It is ticked at first when the invoice's template says *ERP invoices*, unticked otherwise (a blank invoice, an invoice edited or copied).
 
 - **Ticked**: NomaUBL stores the invoice, then it is sent to each integration switched on. A refusal shows at once — *Saved in NomaUBL, but the ERP refused it — … Correct the invoice and save again: it is sent again.* — and the editor stays open. An integration that has already integrated the invoice never sends it twice.
-- **Unticked**: the invoice is saved in NomaUBL only. It goes to the ERP later from its page — see [Sending an invoice](./erp-integrations.md#sending).
+- **Unticked**: the invoice is saved in NomaUBL only. It goes to the ERP later from its page — see [Sending an invoice](../management/erp-integrations.md#sending).
 
-Every send is in the [Integration log](./erp-integrations.md#log); what is checked before the ERP is called: [Checks before any Service](./erp-integrations.md#checks).
+Every send is in the [Integration log](../management/erp-integrations.md#log); what is checked before the ERP is called: [Checks before any Service](../management/erp-integrations.md#checks).
 
 ---
 
@@ -306,7 +302,7 @@ When an integration switched on for the kind of invoice gives the number, a new 
 2. Then what would refuse the invoice once numbered: the activity and type NomaUBL records it under — the template's, else NomaUBL's e-invoicing defaults; neither: refused — and, when it is sent on its save, every check of the integrations (address book, business unit, accounts, the Service's inputs, a tax code without its explanation). A refusal reads *Not saved, and no number taken from the ERP:* followed by what to correct.
 3. Then the ERP's next number is taken, written into the invoice, and the invoice is stored.
 
-If NomaUBL refuses the invoice at that point, the number stays in the form and the next save uses it; closing the editor first warns that the number would be left unused. In test mode the integration takes no number: the editor says so, the inputs are in the integration log, and the invoice is not saved. How JD Edwards numbers (by system, or by company and fiscal year): [JD Edwards](./erp-integrations.md#jde).
+If NomaUBL refuses the invoice at that point, the number stays in the form and the next save uses it; closing the editor first warns that the number would be left unused. In test mode the integration takes no number: the editor says so, the inputs are in the integration log, and the invoice is not saved. How JD Edwards numbers (by system, or by company and fiscal year): [JD Edwards](../management/erp-integrations.md#jde).
 
 ---
 
@@ -322,15 +318,15 @@ A supplier's invoice that did not come through the platform — on paper, as a P
 | **Invoice Lines** | The tax code is the supplier's at first; each line takes its own expense account (not the item's revenue account). |
 | **Integration** | The business unit (blank: the supplier's) and the **Expense account**. |
 
-The invoice is saved in NomaUBL **as received**, never sent to the platform, and appears in the received lists like an imported one. This needs a NomaUBL whose invoice creation takes the direction — see [The NomaUBL release it needs](./overview.md#release); an older one keeps it as issued, and the editor says so and does not send it. With *Send to the ERP when saved*, it goes to the integrations of received invoices (JD Edwards: a voucher).
+The invoice is saved in NomaUBL **as received**, never sent to the platform, and appears in the received lists like an imported one. With *Send to the ERP when saved*, it goes to the integrations of received invoices (JD Edwards: a voucher).
 
-A supplier invoice received from the platform goes to the ERP from its page: [A received invoice](./erp-integrations.md#send-received).
+A supplier invoice received from the platform goes to the ERP from its page: [A received invoice](../management/erp-integrations.md#send-received).
 
 ---
 
 ## Saving \{#saving\}
 
-**Save the invoice** runs the checks, takes the ERP's number when there is one, stores the invoice through NomaUBL, then sends it when asked. The invoice is recorded in NomaUBL under its template's activity and type — a NomaUBL whose invoice creation takes them, see [The NomaUBL release it needs](./overview.md#release); a blank invoice leaves NomaUBL its own defaults.
+**Save the invoice** runs the checks, takes the ERP's number when there is one, stores the invoice through NomaUBL, then sends it when asked. The invoice is recorded in NomaUBL under its template's activity and type — a blank invoice leaves NomaUBL its own defaults.
 
 Saving closes the editor: a new invoice shows the invoice in place of the editor's tab (*Cancel* goes back to the list the same way); an invoice edited is read again on its page; a copy opens on its own page.
 
@@ -477,7 +473,7 @@ The invoice editor, told it fills a template: a banner says so, a card above hol
 
 ### Delivered templates \{#delivered\}
 
-Two shared templates come with NomaUBL's Liberty application, in each environment: **Customer invoice** (type 380, due 30 days after its date) and **Supplier invoice** (type 380, document type `PV`, received, due in 30 days). They keep their name and stay shared; what they fill may be changed. The job `nomaubl-init-db` adds them where they are missing — one deleted comes back at its next run.
+Two shared templates are delivered in each environment: **Customer invoice** (type 380, due 30 days after its date) and **Supplier invoice** (type 380, document type `PV`, received, due in 30 days). They keep their name and stay shared; what they fill may be changed. The job `nomaubl-init-db` adds them where they are missing — one deleted comes back at its next run.
 
 ### Who may change a template
 
@@ -493,7 +489,7 @@ A template is offered to its owner and, once shared, to everyone. Only its owner
 | E-invoicing operator | New invoices from the reference data, his own templates, sending invoices to the ERP. |
 | E-invoicing administrator | Everything, the reference data included. |
 
-The editor, *New invoice* and *New template* also need `invoice.create` in the user's NomaUBL role — see [Roles](./setup.md#roles) and [Actions follow the user's NomaUBL role](./setup.md#nomaubl-rights).
+The editor, *New invoice* and *New template* also need `invoice.create` in the user's NomaUBL role — see [Roles](../configuration/security/roles.md).
 
 ---
 

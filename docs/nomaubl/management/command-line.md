@@ -109,6 +109,9 @@ Beyond service control, the wrapper exposes **short forms** of the JAR's process
 | `nomaubl.sh send-waiting <env> [--delay <ms>] [--parallel <n>]` | `-send-waiting` — send to the PA every invoice held for review. |
 | `nomaubl.sh status-integrity <env> [--lookback <days>] [--since <ISO>] [--until <ISO>] [--company <kco>] [--apply] [--notify]` | `-status-integrity` — compare the platform's events with the recorded lifecycle; `--apply` adds the missing ones. |
 | `nomaubl.sh status-order-check <env> [--apply]` | `-status-order-check` — detect lifecycle events out of order; `--apply` puts them back in sequence. |
+| `nomaubl.sh ereporting-status <env>` | `-ereporting-status` — ask the platform what became of the e-reports deposited — see [acknowledgements and payments](#cdar). |
+| `nomaubl.sh cdar-payments <env> [--since yyyy-MM-dd] [--dry-run] [--no-send]` | `-cdar-payments` — payments read from the ERP, sent as 212 *Encaissée* / 211 *Paiement transmis* — see [acknowledgements and payments](#cdar). |
+| `nomaubl.sh cdar-status <env>` | `-cdar-status` — ask the platform what became of the statuses sent — see [acknowledgements and payments](#cdar). |
 | `nomaubl.sh purge <env> [--dry-run]` | `-purge` — retention purge (processing log, job runs, errors, notifications). |
 | `nomaubl.sh audit <env> [--from <yyyy-MM-dd> --to <yyyy-MM-dd>] [--format md\|pdf] [--out <file>]` | `-audit` — [audit report](../application/reports/audit-report.md) of a period (default: the previous month). |
 | `nomaubl.sh report <env> [--lang fr\|en] [--format md\|pdf] [--out <file>]` | `-report` — [implementation report](../application/reports/implementation-report.md) of the instance. |
@@ -196,7 +199,7 @@ The hub uses the same `nomaubl.conf` as the other commands: `ENV_HOME` is the fo
 
 ### Several servers — `--every-server` \{#every-server\}
 
-With **Run the jobs on one server only** set ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting` and `-fetch-all` run only on the server running the jobs; elsewhere they print which server runs them and do nothing. The same cron line can therefore be set on every server. `--every-server` runs the command anyway, for folders local to each server:
+With **Run the jobs on one server only** set ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-ereporting-status`, `-cdar-payments`, `-cdar-status`, `-watch-folders`, `-send-waiting` and `-fetch-all` run only on the server running the jobs; elsewhere they print which server runs them and do nothing. The same cron line can therefore be set on every server. `--every-server` runs the command anyway, for folders local to each server:
 
 ```bash
 ./nomaubl.sh watch-folders prod --every-server
@@ -428,14 +431,7 @@ Start the embedded HTTP server (web UI + REST API) and the **background schedule
 | **`configFile`** | Absolute path to `config.json`. |
 | **`port`** | TCP port (default `8080`). |
 
-The scheduler reads the following keys from the **global** template of `config.json` to drive periodic jobs:
-
-| Key | Effect |
-|---|---|
-| **`fetchImportInterval`** | Minutes between `-fetch-import` sweeps. `0` disables the job. |
-| **`fetchStatusInterval`** | Minutes between `-fetch-status` sweeps. `0` disables the job. |
-| **`fetchAllInterval`** | Minutes between `-fetch-all` runs. `0` disables the job. |
-| **`fetchAllParams`** | JSON object holding the batch parameters — same shape as the body of `POST /api/fetch-invoices/run-batch`. Keys: `template` (its `source` property infers XML vs UBL processing), `mode` (`AUTO` \| `SINGLE` \| `BURST` \| `UBL`), `source` (`directory` \| `bip`), `extractMode` (`input` \| `output` \| `both`), `replaceMode`, `validateOnly`, `sendToPA` (`Y` \| `N`), `noSend`, `language`. |
+The scheduler runs the jobs listed on [Scheduled jobs](../sync/scheduled-jobs/overview.md) — the platform polls, the e-reporting cycle, the payments, the batches, the digests, the resends, the lifecycle checks and the retention purge — each with the interval or the daily time set in its editor.
 
 **Example**
 
@@ -520,12 +516,12 @@ The output prints the start (`REPROCESS ** START : N invoice(s), B batch(es), R 
 
 ## `-fetch-import` and `-fetch-status` — synchronisation sweeps
 
-Two read-only sweeps against the Plateforme Agréée — typically scheduled via `fetchImportInterval` / `fetchStatusInterval` rather than launched manually.
+Two read-only sweeps against the Plateforme Agréée — usually left to the *Platform import* and *Status retrieval* jobs of [Scheduled jobs](../sync/scheduled-jobs/overview.md) rather than launched by hand.
 
 | Mode | Effect |
 |---|---|
 | **`-fetch-import <configFile>`** | Re-poll the PA for invoices stuck in status `9906 — Pending PA import`. Each invoice that has now been ingested by the PA gets its lifecycle advanced. |
-| **`-fetch-status <configFile>`** | Retrieve the lifecycle of every active invoice and persist new events (status badges, rejection reasons, expected actions) — same code path as the *Sync → Retrieve Statuses* page. |
+| **`-fetch-status <configFile>`** | Retrieve the lifecycle of every active invoice and persist new events (status badges, rejection reasons, expected actions) — the same processing as the [Status retrieval](../sync/retrieve-statuses.md) job. |
 
 ```bash
 java -jar nomaubl.jar -fetch-import /opt/nomaubl/demo/config/config.json
@@ -536,7 +532,7 @@ java -jar nomaubl.jar -fetch-status /opt/nomaubl/demo/config/config.json
 
 ## `-fetch-received` — pull supplier invoices from the PA
 
-Receive-side sweep: ask the PA for the list of invoices addressed to the operator since the last successful run, download each UBL the operator has not seen yet, and feed it into the existing UBL processing pipeline. Equivalent of the *Sync → Fetch Input → PA inbound (supplier invoices)* page.
+Receive-side sweep: ask the PA for the list of invoices addressed to the operator since the last successful run, download each UBL the operator has not seen yet, and feed it into the existing UBL processing pipeline. Equivalent of the *Received from the platform* source of [Documents to process](../sync/fetch-input.md).
 
 ```text
 -fetch-received <configFile> [--since YYYY-MM-DD] [--verbose]
@@ -557,7 +553,7 @@ The handler walks two api-connector tasks on the configured PA template:
 
 Deduplication is by PA UUID against the existing F564231 rows, so re-running the sweep is safe — already-imported invoices are skipped silently. The processing pipeline runs against the document whose `direction = R` matches the inbound flow (the bundled `received-ubl` template by default).
 
-To schedule it automatically, set **`fetchReceivedInterval`** in the *global* template (minutes between sweeps, `0` = disabled) — same `-serve` background scheduler that drives `fetchImportInterval` / `fetchStatusInterval`.
+To schedule it, give the *Received invoices* job of [Scheduled jobs](../sync/scheduled-jobs/overview.md) an interval in minutes (`0` = off) — the same `-serve` scheduler that runs the platform import and the status retrieval.
 
 ```bash
 # Manual run — pick up everything since the last cursor
@@ -589,7 +585,7 @@ The exit code reflects failures, so a scheduler can detect a run that didn't ful
 
 ## `-status-integrity` and `-status-order-check` — lifecycle checks \{#status-checks\}
 
-The two lifecycle maintenance checks — the same repairs as the [Retrieve Statuses](../sync/retrieve-statuses.md#integrity-checks) buttons and the scheduled [Lifecycle Checks](../sync/scheduled-jobs/lifecycle-checks.md) page — run from the CLI for a cron outside the web server.
+The two lifecycle maintenance checks — the same repairs as the [Integrity](../sync/retrieve-statuses.md#integrity-checks) menu's checks and the scheduled [Lifecycle check](../sync/scheduled-jobs/lifecycle-checks.md) jobs — run from the CLI for a cron outside the web server.
 
 ```bash
 # Integrity check — backfill PA statuses the poll missed
@@ -612,9 +608,37 @@ Both repairs are chronologically ordered and safe to re-run — running them aga
 
 ---
 
+## `-ereporting-status`, `-cdar-payments` and `-cdar-status` — acknowledgements and payments \{#cdar\}
+
+Three polls of the platform, run by the scheduled jobs *E-reporting acknowledgements*, *Payments received (212)* and *Status acknowledgements (CDAR)* of [Scheduled jobs](../sync/scheduled-jobs/overview.md), and from the CLI for a cron outside the web server.
+
+```bash
+# E-reports deposited: accepted → Deposited, refused → PA import failed with the platform's reason
+java -jar nomaubl.jar -ereporting-status /opt/nomaubl/demo/config/config.json
+
+# Payments → one 212 Encaissée per payment received (and 211 Paiement transmis per supplier payment, when set)
+java -jar nomaubl.jar -cdar-payments /opt/nomaubl/demo/config/config.json [--since yyyy-MM-dd] [--dry-run] [--no-send]
+
+# Statuses sent: accepted or refused with the platform's reason
+java -jar nomaubl.jar -cdar-status /opt/nomaubl/demo/config/config.json
+```
+
+| Mode / flag | Effect |
+|---|---|
+| **`-ereporting-status`** | Asks the platform, through the `report-status` endpoint of the e-reporting connector, what became of every e-report deposited and not yet acknowledged — see [E-reporting](../application/ereporting.md). |
+| **`-cdar-payments`** | Reads the payments from the source set in *E-invoicing › Status* (by default the last 30 days), builds and checks one status message (CDAR) per payment, then sends the ready ones through the `cdar-import` endpoint — see [Statuses sent](../sync/statuses-sent.md). |
+| **`--since <yyyy-MM-dd>`** | Payments from that date on, instead of the days set. |
+| **`--dry-run`** | Builds and checks the messages; nothing is recorded nor sent. |
+| **`--no-send`** | Records the messages without sending them. |
+| **`-cdar-status`** | Asks the platform, through the `cdar-status` endpoint, what became of every status sent and not yet acknowledged: *Accepted*, or *Refused* with the platform's reason. |
+
+The three wait, like the other polls, for the server running the jobs when several servers share the database ([`--every-server`](#every-server)).
+
+---
+
 ## Runs recorded in the job history \{#job-runs\}
 
-The job switches — `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-status-integrity`, `-status-order-check`, `-send-waiting` and `-purge` — record their run in the runtime log, as the scheduler does in server mode: a start row, then an end or error row with the duration. A poll driven by a cron outside the web server therefore shows in the run history of [Scheduled jobs](../sync/scheduled-jobs/overview.md), under the `cli:<switch>` job, and a failed run in the [Failures](../application/diagnostics/failures.md) view of Diagnostics.
+The job switches — `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-ereporting-status`, `-cdar-payments`, `-cdar-status`, `-watch-folders`, `-status-integrity`, `-status-order-check`, `-send-waiting` and `-purge` — record their run in the runtime log, as the scheduler does in server mode: a start row, then an end or error row with the duration. A poll driven by a cron outside the web server therefore shows in the run history of [Scheduled jobs](../sync/scheduled-jobs/overview.md), under the `cli:<switch>` job, and a failed run in the [Failures](../application/diagnostics/failures.md) view of Diagnostics.
 
 ---
 
@@ -758,7 +782,7 @@ java -jar nomaubl.jar -fetch-single /opt/nomaubl/demo/config/config.json \
 
 ## `-fetch-all` — batch extract + process
 
-Equivalent of the *Application → Fetch Input* page. Extract **every** matching document from a source, then process them all. The XML / UBL choice is again inferred from the template — no `processType` argument. Returns exit code `1` if at least one document failed.
+Equivalent of [Documents to process](../sync/fetch-input.md). Extract **every** matching document from a source, then process them all. The XML / UBL choice is again inferred from the template — no `processType` argument. Returns exit code `1` if at least one document failed.
 
 ```text
 -fetch-all <configFile> <template> <source> [<type>] [flags…]
@@ -872,9 +896,9 @@ A consolidated view of every CLI flag — which modes accept it, what it does.
 
 ## Tips & best practices
 
-- **Schedule sweeps via the `-serve` background scheduler rather than cron.** Configuring `fetchImportInterval` and `fetchStatusInterval` in the *global* template gives a single point of truth and survives an environment restart; running the same sweeps via cron risks overlapping with the in-process scheduler.
+- **Schedule sweeps via the `-serve` background scheduler rather than cron.** The intervals set on [Scheduled jobs](../sync/scheduled-jobs/overview.md) give a single point of truth and survive an environment restart; running the same sweeps via cron risks overlapping with the in-process scheduler.
 - **`fetch-all` is idempotent on `directory` source, append-only on `bip`.** A `directory` rerun re-picks files that are still in `dirInput` — typically nothing once they have been processed and removed. A `bip` rerun only fetches jobs newer than `lastBipJobNumber`, so a successful previous run is never repeated.
 - **Use `--validate` when promoting UBL files between environments.** It exercises XSD + Schematron without writing to the DB or contacting the PA — a safe smoke test before flipping the real run.
-- **Place `fetchAllParams` in the *global* template once, not on every cron entry.** The scheduler builds its batch run from this single JSON object, mirroring the *Configuration → System → Fetch Invoices* page.
+- **Define a batch once, as a Batch job.** A Batch job of [Scheduled jobs](../sync/scheduled-jobs/overview.md#batch-jobs) holds its template, source and options; the scheduler runs it without a cron entry per batch.
 - **Reserve `-extract` for inspection or recovery.** `fetch-single` and `fetch-all` already extract internally; the standalone `-extract` mode is for dropping a BIP job's payload onto disk for off-line review or replay.
 - **Run `-install` on a fresh directory and edit `config/config.json` afterwards.** The installer never overwrites an existing `config.json`, so a stale config from a previous attempt will silently win — start from an empty `targetDir` to be sure.

@@ -228,7 +228,7 @@ Une saisie qu'un utilisateur fait sur plusieurs formulaires — une liste, son *
 Lancé depuis le bouton d'un écran, un tel service est confié au serveur d'un seul tenant ; chaque étape reste contrôlée selon les permissions de l'utilisateur (voir [Où un service s'exécute](../../framework/build/services.md#where)).
 
 :::info[Un exemple livré]
-Le service `jde_invoice_entry` (Logique → Services) saisit ainsi une facture client : Customer Ledger Inquiry → **Add**, la facture avec ses échéances (P03B11, W03B11A), sa ventilation comptable (W03B11C), puis la facture relue dans F03B11 par sa référence. Il sert aux [intégrations ERP](../../../nomaubl/liberty/erp-integrations.md) de NomaUBL et se consulte dans le concepteur de services.
+Le service `jde_invoice_entry` (Logique → Services) saisit ainsi une facture client : Customer Ledger Inquiry → **Add**, la facture avec ses échéances (P03B11, W03B11A), sa ventilation comptable (W03B11C), puis la facture relue dans F03B11 par sa référence. Il sert aux [intégrations ERP](../../../nomaubl/management/erp-integrations.md) de NomaUBL et se consulte dans le concepteur de services.
 :::
 
 ---

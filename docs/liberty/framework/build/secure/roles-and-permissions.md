@@ -1,7 +1,7 @@
 ---
 title: Roles and permissions
 description: "Liberty Next roles in Access → Roles: the roles grouped by application, each in four tabs — Menus (Hidden / Read / Read and change per folder or entry, a ticked page working with its functions), Other access, Data scope, People —, Duplicate and Delete, the predefined roles that follow the delivery, and the data scope that restricts which rows a role sees — by company, by any dictionary item, from a user attribute."
-keywords: [Liberty Next, roles, permissions, Access, menu tree, read, read and change, hidden, other access, predefined roles, follow the delivery, duplicate role, delete role, liberty:develop, data scope, row-level security, dd_prefix, user attributes, "#USER", auth.toml]
+keywords: [Liberty Next, roles, permissions, Access, menu tree, read, read and change, hidden, other access, predefined roles, follow the delivery, duplicate role, delete role, liberty:develop, reader, liberty_reader, data scope, row-level security, dd_prefix, user attributes, "#USER", auth.toml]
 ---
 
 # Roles and permissions
@@ -344,8 +344,8 @@ One block per application — `crm · the whole application · 5 of 7 shown` —
 |---|---|---|
 | **As its folder** / **By entry** | **As its folder**: nothing of its own, the entry takes its folder's choice (its tooltip says which). | **By entry**: nothing of its own, each entry inside decides. |
 | **Hidden** | The entry is taken away, even from a role with full access. | The folder and everything in it. |
-| **Read** | The screen opens with what it reads: its read query, the lists behind its dropdowns, the tabs of its record form, its dashboards' queries. A page opens with the functions its application marks as reading only. | Every entry inside that has no choice of its own. |
-| **Read and change** | Read, plus what writes or acts: the screen's update, insert and delete, the queries and endpoints that change data run by its actions, the functions they call, every function of a page — and **running a job**. | Every entry inside that has no choice of its own. |
+| **Read** | The screen opens with what it reads: its read query, the lists behind its dropdowns, the tabs of its record form, its dashboards' queries. A page, and the screen's actions, are given the functions their application marks as reading only — a download, a preview, a check. | Every entry inside that has no choice of its own. |
+| **Read and change** | Read, plus what writes or acts: the screen's update, insert and delete, the queries and endpoints that change data run by its actions, the other functions they call, every function of a page — and **running a job**. | Every entry inside that has no choice of its own. |
 
 **works.** An entry the role's holders will see carries a green *works* tag; hovering it lists what the tick gives — *Read gives:* …, *Read and change adds:* …. A folder says how many of its entries are shown (`3 of 3 shown`).
 
@@ -370,7 +370,7 @@ A role written with one permission per entry and per query — by hand, with the
 
 ### A page an application ships \{#pages\}
 
-Ticking a page is enough for it to work. A page reads and acts through its application's functions, and its menu entry gives them, read from the page itself: in **Read**, the functions the application marks as reading only; in **Read and change**, all of them. A function the application does not mark as reading only needs **Read and change**: a page in **Read** never acts. A framework page asks its own permission, which the entry gives the same way — the Explorer on a model `explorer:<app>:<model>`, the jobs' pages `nomaflow:view`, the tests' pages `tests:view`.
+Ticking a page is enough for it to work. A page reads and acts through its application's functions, and its menu entry gives them, read from the page itself: in **Read**, the functions the application marks as reading only; in **Read and change**, all of them. A function the application does not mark as reading only needs **Read and change**: a page in **Read** never acts. A screen's actions follow the same rule: a function one of them calls that only reads — download a file, preview a document, run a check — is given by **Read**, so a reader may download, preview or open what the screen offers; its other functions need **Read and change**. A framework page asks its own permission, which the entry gives the same way — the Explorer on a model `explorer:<app>:<model>`, the jobs' pages `nomaflow:view`, the tests' pages `tests:view`.
 
 ---
 
@@ -396,9 +396,13 @@ Ticking a page is enough for it to work. A page reads and acts through its appli
 
 ## Predefined roles \{#predefined\}
 
-The applications ship ready-made roles — NomaSX1 an *Auditor*, a *Security officer*, a *Licence manager*, an *Administrator*; NomaJDE a *Master data steward*, a *Security administrator*, a *Developer*, a *Platform operator*, a *Cutover lead*, an *Administrator*; NomaUBL, NomaHub and Files theirs — and Liberty Next one of its own, the *Liberty developer* (see [Developers](./developers.md#role)). **Add a predefined role…** lists those not added yet, by application; picking one opens it as a new role, its name, description and rights filled in, ready to **Save**. The list follows the applications installed and covered by the licence: an install or an upgrade brings their new predefined roles.
+The applications ship ready-made roles — NomaSX1 an *Auditor*, a *Security officer*, a *Licence manager*, an *Administrator*; NomaJDE a *Master data steward*, a *Security administrator*, a *Developer*, a *Platform operator*, a *Cutover lead*, a *Reader*, an *Administrator*; NomaUBL, NomaHub and Files theirs —, a reader of every application, *Reader, every application*, and Liberty Next one of its own, the *Liberty developer* (see [Developers](./developers.md#role)). **Add a predefined role…** lists those not added yet, by application; picking one opens it as a new role, its name, description and rights filled in, ready to **Save**. The list follows the applications installed and covered by the licence: an install or an upgrade brings their new predefined roles.
 
 A predefined role names menu folders in **Read** or in **Read and change** — which give what their screens and pages need —, plus the few rights no menu entry gives, such as the notification bell or a report's files. It never takes anything away: a person may hold several roles — a security officer who is also the licence manager — and **their rights add up**.
+
+### The readers \{#readers\}
+
+**Reader, every application** (`liberty_reader`) reads NomaSX1, NomaJDE, NomaUBL and the jobs: every screen, page and dashboard, the Data Explorer, the pages' readings refreshed, the reports run — from the **Reports** page and the jobs that only produce a report. It changes nothing: no JD Edwards instance restarted, no INI read, no OMW project, no security plan applied, no database sampling, no NomaUBL status asked of the platform. NomaHub and Files are left out: their rights are their own. NomaJDE's *Reader* does the same on NomaJDE alone, and NomaSX1's *Auditor* is its reader, the *Licensing review* included. To let a reader do one more thing — start the database sampling —, **Duplicate** the role and add it to the copy.
 
 ### A predefined role follows the delivery \{#follow\}
 

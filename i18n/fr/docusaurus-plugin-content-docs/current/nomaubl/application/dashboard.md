@@ -1,261 +1,173 @@
 ---
 title: Exploitation
-description: "Le tableau de bord Exploitation de NomaUBL : ce que l'équipe a à traiter sur la période, en trois files de travail (en cours, à corriger puis renvoyer pour l'informatique, nouvelle facture à émettre pour le service client), le graphique d'activité, les factures bloquées depuis le plus longtemps, les derniers événements, les règles en échec, le délai aller-retour PA et la couverture e-reporting, en ventes ou en achats."
-keywords: [NomaUBL, tableau de bord exploitation, files de travail, en cours, à corriger, rejetée, en litige, refusée, graphique d'activité, factures bloquées, derniers événements, règles en échec, aller-retour, couverture e-reporting, ventes, achats, JD Edwards, SAP, NetSuite, ERP personnalisé]
+description: "Le tableau de bord Exploitation de NomaUBL : ce que l'équipe a à traiter sur la période, sous forme de trois files de travail (en cours, à corriger puis renvoyer pour l'informatique, une nouvelle facture à émettre pour le service client), le volume de factures, les factures bloquées depuis le plus longtemps, les derniers événements, les règles en échec, le délai aller-retour de la plateforme et la couverture e-reporting — en ventes ou en achats, chaque ligne ouvrant ses factures."
+keywords: [NomaUBL, tableau de bord exploitation, files de travail, en cours, à corriger, rejetée, en litige, refusée, volume de factures, factures bloquées, derniers événements, règles en échec, aller-retour, couverture e-reporting, ventes, achats, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
 # Exploitation
 
-Le tableau de bord **Exploitation** montre **ce que l'équipe a à traiter** sur la période. Il s'articule autour de trois files de travail, chacune associée à l'équipe concernée : ce qui est en cours et ne demande rien, ce que l'informatique doit corriger puis renvoyer, et ce que le service client doit régler en émettant une nouvelle facture. Viennent ensuite l'activité de la période, les factures bloquées depuis le plus longtemps, les derniers événements et les règles les plus souvent en échec. Toutes les valeurs proviennent de la base NomaUBL, quel que soit le système source (JD Edwards, SAP, NetSuite ou un ERP personnalisé).
+Le tableau de bord **Exploitation** présente **ce que l'équipe a à traiter** sur la période. Son cœur, ce sont trois files de travail, chacune rattachée à l'équipe qui s'en charge : ce qui est en cours et ne demande rien, ce que l'informatique doit corriger puis renvoyer, et ce que le service client doit régler en émettant une nouvelle facture. Viennent ensuite le volume de factures, les factures bloquées depuis le plus longtemps, les derniers événements, les règles qui échouent le plus, les délais de la plateforme et la couverture e-reporting. NomaUBL compte chaque chiffre dans sa propre base, quel que soit le système source (JD Edwards, SAP, NetSuite ou un ERP personnalisé).
 
-Accès : **Exploitation**, dans le groupe Navigation, après la [Synthèse](./billing-overview.md). Avec une licence restreinte, ou pour un rôle sans la Synthèse, c'est la page d'ouverture de l'application. L'état technique du serveur se trouve sur le [tableau de bord IT](./tech-dashboard.md).
+Accès : **Au quotidien → Exploitation**, après la [Synthèse de la facturation](./billing-overview.md). La santé technique du serveur se lit sur le [Tableau de bord IT](./tech-dashboard.md).
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1200 598" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 446" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="ops-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="ops-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="ops-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="ops-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="nops-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nops-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nops-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nops-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="558" rx="14" fill="url(#ops-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Exploitation</text>
-  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">2 418 factures sur la période · 2 276 approuvées · 115 en cours · 27 à traiter</text>
-  <rect x="240" y="82" width="114" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="241" y="83" width="55" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="268.5" y="97.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Ventes</text>
-  <line x1="297" y1="87" x2="297" y2="101" stroke="#334155" strokeWidth="1"/>
-  <text x="325.5" y="97.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Achats</text>
-  <rect x="364" y="83" width="167" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="374" y="97.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">📅 Hier · Date d'activité ▾</text>
-  <rect x="543" y="89" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="560" y="98" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Exclure les erreurs traitées</text>
-  <rect x="728.8" y="83" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="741.8" y="97.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
-  <rect x="240.0" y="120" width="233.33333333333334" height="150" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="240.0" y="120" width="233.3" height="3" rx="1.5" fill="#4a9eff"/>
-  <text x="252.0" y="142" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">En cours</text>
-  <text x="461.33333333333337" y="160" fill="#e2e8f0" fontSize="15" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">115</text>
-  <text x="252.0" y="156" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Suivi automatique, rien à faire</text>
-  <text x="252.0" y="176" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Créées, en attente d'envoi</text>
-  <text x="461.33333333333337" y="176" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">12</text>
-  <text x="252.0" y="198" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Envoyées à la plateforme</text>
-  <text x="461.33333333333337" y="198" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">31</text>
-  <text x="252.0" y="220" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">En attente de la plateforme</text>
-  <text x="461.33333333333337" y="220" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">26</text>
-  <text x="252.0" y="242" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">En transmission au client</text>
-  <text x="461.33333333333337" y="242" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">46</text>
-  <rect x="483.33333333333337" y="120" width="233.33333333333334" height="150" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="483.33333333333337" y="120" width="233.3" height="3" rx="1.5" fill="#f87171"/>
-  <text x="495.33333333333337" y="142" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">À corriger puis renvoyer</text>
-  <text x="704.6666666666667" y="160" fill="#f87171" fontSize="15" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">8</text>
-  <text x="495.33333333333337" y="156" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">À traiter par l'informatique</text>
-  <text x="495.33333333333337" y="176" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">213 Rejetée</text>
-  <text x="704.6666666666667" y="176" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">5</text>
-  <text x="495.33333333333337" y="198" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">9905 Échec de validation</text>
-  <text x="704.6666666666667" y="198" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">2</text>
-  <text x="495.33333333333337" y="220" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">9907 Échec d'import par la PA</text>
-  <text x="704.6666666666667" y="220" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
-  <rect x="726.6666666666667" y="120" width="233.33333333333334" height="150" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="726.6666666666667" y="120" width="233.3" height="3" rx="1.5" fill="#fb923c"/>
-  <text x="738.6666666666667" y="142" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une nouvelle facture doit être émise</text>
-  <text x="948.0000000000001" y="160" fill="#fb923c" fontSize="15" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">19</text>
-  <text x="738.6666666666667" y="156" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">À traiter par le service client</text>
-  <text x="738.6666666666667" y="176" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">207 En litige</text>
-  <text x="948.0000000000001" y="176" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">12</text>
-  <text x="738.6666666666667" y="198" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">208 Suspendue</text>
-  <text x="948.0000000000001" y="198" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
-  <text x="738.6666666666667" y="220" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">210 Refusée</text>
-  <text x="948.0000000000001" y="220" fill="#cbd5e1" fontSize="9" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">7</text>
-  <rect x="240" y="284" width="720" height="120" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="304" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Activité par jour</text>
-  <rect x="259.2" y="342.0" width="18.5" height="40.0" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="259.2" y="338.6" width="18.5" height="3.4" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="259.2" y="336.9" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="259.2" y="335.7" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="288.0" y="347.1" width="18.5" height="34.9" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="288.0" y="344.3" width="18.5" height="2.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="288.0" y="344.3" width="18.5" height="0.0" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="288.0" y="343.7" width="18.5" height="0.6" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="316.9" y="337.4" width="18.5" height="44.6" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="316.9" y="335.1" width="18.5" height="2.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="316.9" y="334.6" width="18.5" height="0.6" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="316.9" y="334.6" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="345.7" y="346.6" width="18.5" height="35.4" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="345.7" y="340.9" width="18.5" height="5.7" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="345.7" y="339.1" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="345.7" y="339.1" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="374.5" y="343.7" width="18.5" height="38.3" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="374.5" y="340.9" width="18.5" height="2.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="374.5" y="339.1" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="374.5" y="339.1" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="403.4" y="332.9" width="18.5" height="49.1" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="403.4" y="330.0" width="18.5" height="2.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="403.4" y="329.4" width="18.5" height="0.6" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="403.4" y="328.3" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="432.2" y="336.3" width="18.5" height="45.7" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="432.2" y="334.0" width="18.5" height="2.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="432.2" y="332.3" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="432.2" y="332.3" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="461.0" y="343.7" width="18.5" height="38.3" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="461.0" y="341.4" width="18.5" height="2.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="461.0" y="340.9" width="18.5" height="0.6" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="461.0" y="340.3" width="18.5" height="0.6" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="489.9" y="340.3" width="18.5" height="41.7" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="489.9" y="336.9" width="18.5" height="3.4" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="489.9" y="336.9" width="18.5" height="0.0" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="489.9" y="335.7" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="518.7" y="342.6" width="18.5" height="39.4" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="518.7" y="335.7" width="18.5" height="6.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="518.7" y="335.1" width="18.5" height="0.6" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="518.7" y="335.1" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="547.5" y="337.4" width="18.5" height="44.6" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="547.5" y="333.4" width="18.5" height="4.0" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="547.5" y="332.3" width="18.5" height="1.1" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="547.5" y="332.3" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="576.4" y="338.0" width="18.5" height="44.0" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="576.4" y="335.1" width="18.5" height="2.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="576.4" y="335.1" width="18.5" height="0.0" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="576.4" y="334.0" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="605.2" y="344.3" width="18.5" height="37.7" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="605.2" y="338.0" width="18.5" height="6.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="605.2" y="336.3" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="605.2" y="335.7" width="18.5" height="0.6" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="634.0" y="339.7" width="18.5" height="42.3" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="634.0" y="333.4" width="18.5" height="6.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="634.0" y="332.3" width="18.5" height="1.1" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="634.0" y="331.7" width="18.5" height="0.6" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="662.9" y="343.7" width="18.5" height="38.3" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="662.9" y="340.3" width="18.5" height="3.4" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="662.9" y="339.7" width="18.5" height="0.6" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="662.9" y="339.7" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="691.7" y="337.4" width="18.5" height="44.6" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="691.7" y="332.9" width="18.5" height="4.6" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="691.7" y="331.1" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="691.7" y="330.6" width="18.5" height="0.6" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="720.5" y="334.6" width="18.5" height="47.4" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="720.5" y="328.3" width="18.5" height="6.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="720.5" y="327.1" width="18.5" height="1.1" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="720.5" y="326.0" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="749.4" y="346.6" width="18.5" height="35.4" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="749.4" y="343.7" width="18.5" height="2.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="749.4" y="342.0" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="749.4" y="342.0" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="778.2" y="334.0" width="18.5" height="48.0" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="778.2" y="328.9" width="18.5" height="5.1" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="778.2" y="328.3" width="18.5" height="0.6" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="778.2" y="327.7" width="18.5" height="0.6" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="807.0" y="340.3" width="18.5" height="41.7" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="807.0" y="338.0" width="18.5" height="2.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="807.0" y="338.0" width="18.5" height="0.0" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="807.0" y="336.9" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="835.9" y="337.4" width="18.5" height="44.6" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="835.9" y="332.3" width="18.5" height="5.1" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="835.9" y="331.1" width="18.5" height="1.1" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="835.9" y="330.0" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="864.7" y="341.4" width="18.5" height="40.6" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="864.7" y="335.1" width="18.5" height="6.3" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="864.7" y="333.4" width="18.5" height="1.7" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="864.7" y="333.4" width="18.5" height="0.0" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="893.5" y="332.9" width="18.5" height="49.1" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="893.5" y="330.0" width="18.5" height="2.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="893.5" y="328.9" width="18.5" height="1.1" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="893.5" y="328.3" width="18.5" height="0.6" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="922.4" y="335.1" width="18.5" height="46.9" fill="#4ade80" fillOpacity="0.85"/>
-  <rect x="922.4" y="332.3" width="18.5" height="2.9" fill="#4a9eff" fillOpacity="0.85"/>
-  <rect x="922.4" y="332.3" width="18.5" height="0.0" fill="#f87171" fillOpacity="0.85"/>
-  <rect x="922.4" y="331.1" width="18.5" height="1.1" fill="#fb923c" fillOpacity="0.85"/>
-  <rect x="254" y="388" width="9" height="9" rx="2" fill="#4ade80"/>
-  <text x="267" y="396" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Approuvées</text>
-  <rect x="326.6" y="388" width="9" height="9" rx="2" fill="#4a9eff"/>
-  <text x="339.6" y="396" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">En cours</text>
-  <rect x="389.68" y="388" width="9" height="9" rx="2" fill="#f87171"/>
-  <text x="402.68" y="396" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">À corriger</text>
-  <rect x="462.28" y="388" width="9" height="9" rx="2" fill="#fb923c"/>
-  <text x="475.28" y="396" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Nouvelle facture à émettre</text>
-  <rect x="240.0" y="418" width="355.0" height="78" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252.0" y="438" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Bloquées depuis le plus longtemps</text>
-  <text x="448.8" y="438" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">les plus anciennes d'abord</text>
-  <text x="252.0" y="460" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">INV-10412 · RI · 00001</text>
-  <text x="583.0" y="460" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">il y a 12 jours</text>
-  <text x="252.0" y="478" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">INV-10433 · RI · 00002</text>
-  <text x="583.0" y="478" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">il y a 9 jours</text>
-  <rect x="605.0" y="418" width="355.0" height="78" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="617.0" y="438" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Derniers événements</text>
-  <text x="735.4" y="438" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">les 10 derniers</text>
-  <text x="617.0" y="460" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">INV-10871 · RI · 00001</text>
-  <text x="948.0" y="460" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Approuvée</text>
-  <text x="617.0" y="478" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">INV-10870 · RI · 00001</text>
-  <text x="948.0" y="478" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Envoyée à la PA</text>
-  <rect x="240.0" y="510" width="233.33333333333334" height="48" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252.0" y="530" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Règles en échec</text>
-  <text x="252.0" y="546" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">ALL · UBL · INTEG</text>
-  <rect x="483.33333333333337" y="510" width="233.33333333333334" height="48" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="495.33333333333337" y="530" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Délai aller-retour PA</text>
-  <text x="495.33333333333337" y="546" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">moyenne en jours, envoi → statut</text>
-  <rect x="726.6666666666667" y="510" width="233.33333333333334" height="48" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="738.6666666666667" y="530" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Couverture e-Reporting</text>
-  <text x="738.6666666666667" y="546" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Ouvrir la page →</text>
-  <rect x="20" y="76" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="91" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ventes ou achats</text>
-  <text x="30" y="104" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">période · base de date</text>
-  <line x1="200" y1="93.0" x2="240" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
-  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">En cours</text>
-  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rien à faire, suivi</text>
-  <line x1="200" y1="187.0" x2="240" y2="190" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
-  <rect x="20" y="324" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="339" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Graphique d'activité</text>
-  <text x="30" y="352" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">par jour, semaine ou mois</text>
-  <line x1="200" y1="341.0" x2="254" y2="344" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
-  <rect x="20" y="440" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="455" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Bloquées le plus longtemps</text>
-  <text x="30" y="468" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les plus anciennes d'abord</text>
-  <line x1="200" y1="457.0" x2="240" y2="458" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
-  <rect x="1000" y="76" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="91" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ligne de synthèse</text>
-  <text x="1010" y="104" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">total · approuvées · à traiter</text>
-  <line x1="1000" y1="93.0" x2="940" y2="62" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
-  <rect x="1000" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pour l'informatique</text>
-  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">corriger puis renvoyer</text>
-  <line x1="1000" y1="167.0" x2="706.6666666666667" y2="156" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
-  <rect x="1000" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pour le service client</text>
-  <text x="1010" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nouvelle facture à émettre</text>
-  <line x1="1000" y1="237.0" x2="950" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
-  <rect x="1000" y="510" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="525" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rangée du bas</text>
-  <text x="1010" y="538" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">règles · aller-retour · e-reporting</text>
-  <line x1="1000" y1="527.0" x2="960" y2="534" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ops-arrow)"/>
+  <rect x="220" y="20" width="760" height="412" rx="14" fill="url(#nops-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Exploitation</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Ce que l'équipe a à traiter sur la période : les files de travail, le volume, ce qui est bloqué, les règles en échec.</text>
+  <text x="240" y="84" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PÉRIODE</text>
+  <rect x="240" y="90" width="196" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="104.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">18 nov. – 17 déc. · Update date ▾</text>
+  <text x="452" y="84" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SENS</text>
+  <rect x="452" y="90" width="110" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="453" y="91" width="53" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="479.5" y="104.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Ventes</text>
+  <line x1="507" y1="95" x2="507" y2="107" stroke="#334155" strokeWidth="1"/>
+  <text x="534.5" y="104.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Achats</text>
+  <text x="600" y="84" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ERREURS REVUES</text>
+  <rect x="600" y="90" width="127" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="601" y="91" width="59" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="630.5" y="104.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Exclues</text>
+  <line x1="661" y1="95" x2="661" y2="107" stroke="#334155" strokeWidth="1"/>
+  <text x="694.0" y="104.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Comptées</text>
+  <text x="752" y="84" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLES EN ÉCHEC</text>
+  <rect x="752" y="90" width="166" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="753" y="91" width="43" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="774.5" y="104.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tous</text>
+  <line x1="797" y1="95" x2="797" y2="107" stroke="#334155" strokeWidth="1"/>
+  <text x="816.5" y="104.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL</text>
+  <line x1="836" y1="95" x2="836" y2="107" stroke="#334155" strokeWidth="1"/>
+  <text x="877.0" y="104.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Intégration</text>
+  <rect x="640" y="122" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="663.5" y="136.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Excel</text>
+  <rect x="693" y="122" width="37" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="711.5" y="136.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF</text>
+  <rect x="736" y="122" width="27" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="749.5" y="136.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <text x="960" y="137" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">Mis à jour à 09:30</text>
+  <rect x="240" y="156" width="232" height="128" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="174" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">En cours</text>
+  <text x="250" y="187" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Suivi automatique, rien à faire</text>
+  <text x="462" y="182" fill="#4a9eff" fontSize="17" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">25</text>
+  <text x="250" y="212" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Créées, en attente d'envoi</text>
+  <text x="462" y="212" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">11</text>
+  <line x1="250" y1="220" x2="462" y2="220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="234" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Envoyées à la plateforme</text>
+  <text x="462" y="234" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
+  <line x1="250" y1="242" x2="462" y2="242" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="256" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">En transmission au client</text>
+  <text x="462" y="256" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">14</text>
+  <line x1="250" y1="264" x2="462" y2="264" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="480" y="156" width="232" height="128" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="490" y="174" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">À corriger puis renvoyer</text>
+  <text x="490" y="187" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">À traiter par l'informatique</text>
+  <text x="702" y="182" fill="#f87171" fontSize="17" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">17</text>
+  <text x="490" y="212" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Rejetée</text>
+  <rect x="532.496" y="201" width="31" height="14" rx="7.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="547.996" y="211.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">213</text>
+  <text x="702" y="212" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">3</text>
+  <line x1="490" y1="220" x2="702" y2="220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="490" y="234" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Échec de validation</text>
+  <rect x="591.6320000000001" y="223" width="35" height="14" rx="7.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="609.1320000000001" y="233.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">9905</text>
+  <text x="702" y="234" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">11</text>
+  <line x1="490" y1="242" x2="702" y2="242" stroke="#1f2937" strokeWidth="1"/>
+  <text x="490" y="256" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Échec d'envoi</text>
+  <rect x="562.064" y="245" width="35" height="14" rx="7.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="579.564" y="255.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">9904</text>
+  <text x="702" y="256" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <line x1="490" y1="264" x2="702" y2="264" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="720" y="156" width="232" height="128" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="730" y="174" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une nouvelle facture doit être émise</text>
+  <text x="730" y="187" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">À traiter par le service client</text>
+  <text x="942" y="182" fill="#fb923c" fontSize="17" fontWeight="700" textAnchor="end" fontFamily="system-ui, sans-serif">2</text>
+  <text x="730" y="212" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">En litige</text>
+  <rect x="782.352" y="201" width="31" height="14" rx="7.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="797.852" y="211.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">207</text>
+  <text x="942" y="212" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <line x1="730" y1="220" x2="942" y2="220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="730" y="234" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Suspendue</text>
+  <rect x="782.352" y="223" width="31" height="14" rx="7.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="797.852" y="233.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">208</text>
+  <text x="942" y="234" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">0</text>
+  <line x1="730" y1="242" x2="942" y2="242" stroke="#1f2937" strokeWidth="1"/>
+  <text x="730" y="256" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Refusée</text>
+  <rect x="772.496" y="245" width="31" height="14" rx="7.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="787.996" y="255.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">210</text>
+  <text x="942" y="256" fill="#e2e8f0" fontSize="8.8" textAnchor="end" fontFamily="system-ui, sans-serif">1</text>
+  <line x1="730" y1="264" x2="942" y2="264" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="296" width="352" height="100" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="314" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Bloquées depuis le plus longtemps</text>
+  <text x="250" y="327" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Les plus anciennes d'abord — une ligne ouvre la facture</text>
+  <text x="250" y="348" fill="#cbd5e1" fontSize="9.2" fontWeight="700" fontFamily="system-ui, sans-serif">ACME</text>
+  <text x="250" y="359" fill="#94a3b8" fontSize="8.3" fontFamily="system-ui, sans-serif">facture 1007 RI · Échec de validation</text>
+  <text x="582" y="352" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">il y a 12 jours</text>
+  <text x="250" y="372" fill="#cbd5e1" fontSize="9.2" fontWeight="700" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <text x="250" y="383" fill="#94a3b8" fontSize="8.3" fontFamily="system-ui, sans-serif">facture 5005 RI · Rejetée</text>
+  <text x="582" y="376" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">il y a 9 jours</text>
+  <rect x="608" y="296" width="352" height="100" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="618" y="314" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Règles en échec</text>
+  <text x="618" y="327" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Sur la période — une ligne ouvre ses diagnostics</text>
+  <text x="618" y="352" fill="#cbd5e1" fontSize="9.2" fontFamily="ui-monospace, monospace">BR-FR-10_BT-30</text>
+  <text x="950" y="352" fill="#e2e8f0" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">8</text>
+  <line x1="618" y1="360" x2="950" y2="360" stroke="#1f2937" strokeWidth="1"/>
+  <text x="618" y="374" fill="#cbd5e1" fontSize="9.2" fontFamily="ui-monospace, monospace">BR-CO-09</text>
+  <text x="950" y="374" fill="#e2e8f0" fontSize="9.5" textAnchor="end" fontFamily="system-ui, sans-serif">6</text>
+  <line x1="618" y1="382" x2="950" y2="382" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="418" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Puis : Volume de factures · Derniers événements · Délai aller-retour plateforme · Couverture e-reporting</text>
+  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Période et sa date</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">mise à jour, émission, archivage</text>
+  <line x1="200" y1="101.0" x2="240" y2="101" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nops-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Trois files de travail</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une ligne ouvre ses factures</text>
+  <line x1="200" y1="213.0" x2="250" y2="216" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nops-arrow)"/>
+  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une ligne ouvre</text>
+  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la facture elle-même</text>
+  <line x1="200" y1="347.0" x2="250" y2="348" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nops-arrow)"/>
+  <rect x="1000" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Règles en échec</text>
+  <text x="1010" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">règles UBL ou d'intégration</text>
+  <line x1="1000" y1="101.0" x2="918" y2="101" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nops-arrow)"/>
+  <rect x="1000" y="130" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="145" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exports</text>
+  <text x="1010" y="158" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Excel, PDF, relecture</text>
+  <line x1="1000" y1="147.0" x2="763" y2="133" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nops-arrow)"/>
+  <rect x="1000" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une règle ouvre</text>
+  <text x="1010" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ses événements d'intégration</text>
+  <line x1="1000" y1="347.0" x2="960" y2="338" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nops-arrow)"/>
 </svg>
-
-La description de la page résume la période : `… factures sur la période · … approuvées · … en cours · … à traiter`.
 
 ---
 
 ## Barre de filtres
 
+La barre est celle de la [Synthèse de la facturation](./billing-overview.md#header) — *Période*, *Sens*, *Erreurs revues*, **Excel**, **PDF**, **↻** — à deux différences près :
+
 | Contrôle | Par défaut | Description |
 |---|---|---|
-| **Ventes / Achats** | Ventes | Bascule tout le tableau de bord entre factures émises et factures reçues. |
-| **Période** | Ce mois-ci, ou la [période par défaut](../configuration/default-periods.md) définie pour *Operations dashboard* | Le [sélecteur de période](../configuration/default-periods.md#period-picker) commun. |
-| **Base de date** | Date d'activité | *Date d'activité* (dernière mise à jour), *Date document* (BT-2) ou *Date d'archivage*, au pied du sélecteur. Tous les blocs la suivent. |
-| **Exclure les erreurs traitées** | Activé | Voir ci-dessous. |
-| **↻** | — | Recharge tous les blocs. Les chiffres sont réutilisés pendant le délai du [cache des tableaux de bord](../configuration/default-periods.md#dashboard-cache) (60 minutes si rien n'est réglé) ; l'heure de leur chargement s'affiche à côté (*Mis à jour à 14:05*). |
+| **Période** | Les 30 derniers jours | Portée par défaut sur *Update date* (le dernier changement de la facture) ; *Issue date* ou *Archive date* au choix. |
+| **Règles en échec** | Tous | Restreint la carte *Règles en échec* aux règles *UBL* (Schematron et XSD) ou aux règles d'*Intégration* (erreurs de cycle de vie et d'exécution). |
 
-Les filtres sont conservés tant que l'application reste ouverte : en quittant le tableau de bord puis en y revenant, on les retrouve tels quels.
+### Erreurs revues \{#exclude-reviewed\}
 
-### Exclure les erreurs traitées \{#exclure-erreurs-traitees\}
+**Erreurs revues** sur *Exclues* masque les factures que le service client a déjà revues (*Revue* dans [E-Invoicing](./invoices.md)) mais qui restent dans un statut en erreur — les groupes d'erreurs techniques et métier du [modèle des statuts](../configuration/system/statuses.md). Les files ne montrent alors que ce qui reste à traiter.
 
-Le switch **Exclure les erreurs traitées** masque les factures déjà traitées par le service client (*Traité* dans la colonne **Suivi** d'[E-Invoicing](./invoices.md)) mais toujours dans un statut en erreur — les groupes `errorTech` / `errorBusiness` du [modèle des statuts](../configuration/system/statuses.md). Les files ne montrent alors que ce qu'il reste à traiter.
-
-- Les factures traitées dans les autres statuts restent comptées : les totaux restent le nombre réel de factures.
-- Un clic sur une file reporte le switch sur la liste [E-Invoicing](./invoices.md#exclure-erreurs-traitees), pour que les deux pages affichent le même nombre.
+- Les factures revues dans tout autre statut restent comptées : les totaux restent le nombre réel de factures.
+- Une ligne ouverte depuis une file transmet ce choix à la liste [E-Invoicing](./invoices.md) : les deux comptes concordent.
 
 ---
 
@@ -263,57 +175,50 @@ Le switch **Exclure les erreurs traitées** masque les factures déjà traitées
 
 | File | Pour qui | Lignes | Clic |
 |---|---|---|---|
-| **En cours** | *Suivi automatique, rien à faire* | *Créées, en attente d'envoi* · *Envoyées à la plateforme* · *En attente de la plateforme* · *En transmission au client* (groupes de statuts `created`, `sent`, `pending`, `transmission`) | Les factures du groupe. |
-| **À corriger puis renvoyer** | *À traiter par l'informatique* | `213` Rejetée, `9905` Échec de validation, `9907` Échec d'import par la PA, puis tout autre statut d'erreur technique qui a des factures. | Les factures dans ce statut. |
+| **En cours** | *Suivi automatique, rien à faire* | *Créées, en attente d'envoi* · *Envoyées à la plateforme* · *En attente de la plateforme* · *En transmission au client* | Les factures des statuts de la ligne. |
+| **À corriger puis renvoyer** | *À traiter par l'informatique* | `213` Rejetée, `9905` Échec de validation, `9907` Échec d'import par la PA, `9904` Échec d'envoi à la PA, puis tout autre statut d'erreur technique qui a des factures. | Les factures dans ce statut. |
 | **Une nouvelle facture doit être émise** | *À traiter par le service client* | `207` En litige, `208` Suspendue, `210` Refusée, puis tout autre statut d'erreur métier qui a des factures. | Les factures dans ce statut. |
 
-Chaque file affiche son total, que les lignes détaillent. Un clic sur le total ouvre toutes les factures de la file dans [E-Invoicing](./invoices.md), un clic sur une ligne celles de la ligne seulement (licence complète).
+Chaque file affiche son total dans son coin ; les lignes le détaillent. Une ligne ouvre [E-Invoicing](./invoices.md) sur la période et les statuts qu'elle compte.
 
 ---
 
-## Graphique d'activité
+## Volume de factures
 
-**Activité par jour** — ou **par semaine** au-delà de 62 jours, **par mois** au-delà de 400 jours — empile les factures de la période en *Approuvées*, *En cours*, *À corriger*, *Nouvelle facture à émettre* et *Autre*. Un jour creux ou un pic d'erreurs se repère aussitôt.
+Les factures de la période **par jour** — **par semaine** au-delà de deux mois, **par mois** au-delà d'environ treize mois — empilées selon leur devenir : *Approuvées*, *En cours*, *À corriger*, *Nouvelle facture à émettre*, *Autre*. Une journée calme apparaît comme une barre vide ; un pic d'erreurs se voit immédiatement. Une barre ouvre les factures de son jour, de sa semaine ou de son mois.
 
 ---
 
 ## Factures bloquées et derniers événements
 
-| Bloc | Contenu |
+| Carte | Contenu |
 |---|---|
-| **Bloquées depuis le plus longtemps** *(les plus anciennes d'abord)* | Les factures dont le statut n'a pas bougé depuis le plus longtemps, avec le triplet du document (`doc · dct · kco`), le statut et l'ancienneté (*il y a 12 jours*). Vide quand toutes les factures sont dans un statut final ou en transmission. |
-| **Derniers événements** *(les 10 derniers)* | Les derniers événements du cycle de vie, avec le triplet, le statut et l'heure. |
+| **Bloquées depuis le plus longtemps** *(les plus anciennes d'abord)* | Les factures dont le statut n'a pas bougé depuis le plus longtemps : le client, la facture et son statut, l'ancienneté (*il y a 12 jours*). |
+| **Derniers événements** | Les derniers événements du cycle de vie : le statut, le client et la facture, depuis combien de temps (*5 min*, *2 h*, *1 j*). |
 
-Une ligne ouvre [E-Invoicing](./invoices.md) sur son statut.
+Une ligne ouvre directement la facture.
 
 ---
 
 ## Règles, aller-retour et e-reporting
 
-| Bloc | Contenu |
+| Carte | Contenu |
 |---|---|
-| **Règles en échec** | Les règles de validation qui échouent le plus sur la période, classées, avec leur description. Onglets **TOUT** / **UBL** (Schematron et XSD) / **INTEG** (erreurs de cycle de vie et d'exécution). *Voir toutes les erreurs →* ouvre les [Erreurs d'intégration](diagnostics/integration-errors.md) regroupées par règle ; une règle ouvre ses événements. |
-| **Délai aller-retour PA** *(moyenne en jours, envoi → statut)* | Pour les factures envoyées à la plateforme, le délai moyen avant que celle-ci positionne l'un de ses propres statuts. Une hausse signale un ralentissement côté plateforme. |
-| **Couverture e-Reporting** | Le dernier rapport par société et par flux, avec le nombre de rapports et de factures. *Ouvrir la page →* ouvre [E-Reporting](./ereporting.md). |
-
----
-
-## À propos de cette version
-
-Le bloc replié **À propos de cette version**, en bas de page, indique la version, le profil AFNOR et les versions des Schematrons livrés (voir [Schematrons](../references/schematrons.md)).
+| **Règles en échec** | Les règles de validation qui échouent le plus sur la période, chacune avec sa description et son nombre. Une ligne ouvre les [événements d'intégration](./diagnostics/integration-errors.md) de cette règle sur la période. |
+| **Délai aller-retour plateforme** | Pour les factures envoyées à la plateforme, le nombre moyen de jours entre l'envoi et chaque statut posé par la plateforme (*200 · Déposée*, *204 · Prise en charge*…), pour les cinq plus fréquents. Une hausse révèle un ralentissement côté plateforme. Une barre ouvre les factures de son statut. |
+| **Couverture e-reporting** | Le dernier rapport par société et par flux : son statut, sa période, le nombre de rapports et de factures. Quand les rapports e-reporting ne peuvent pas être lus, la carte l'indique. |
 
 ---
 
 ## Accès
 
-Accorder la page **Exploitation** dans le groupe Navigation de la page [Rôles](../configuration/security/roles.md). Le rôle voit tout le tableau de bord ou rien ; la [Synthèse](./billing-overview.md) et les [Statistiques](./statistics.md) s'accordent à part. Les chiffres suivent les sociétés et les [filtres de lignes](../configuration/security/roles.md#filtres-de-lignes) du rôle. L'ouverture de la liste des factures depuis un bloc demande une licence complète.
+Le tableau de bord est attribué aux rôles prédéfinis *Lecteur de la facturation électronique*, *Opérateur de la facturation électronique* et *Administrateur de la facturation électronique*, ainsi qu'à *Lecteur – toutes applications* — voir [Rôles](../configuration/security/roles.md). Les chiffres suivent les sociétés et les filtres de lignes du rôle NomaUBL de l'utilisateur.
 
 ---
 
 ## Conseils & bonnes pratiques
 
 - **Lire les files par équipe.** *En cours* ne demande personne ; la file rouge revient à l'informatique, la file orange au service client — chaque équipe part de la sienne.
-- **Choisir *Hier* pour le contrôle du matin.** La période couvre hier et aujourd'hui et compte donc les traitements de nuit en entier ; en faire la [période par défaut](../configuration/default-periods.md) de la vue si l'équipe commence toujours ainsi.
-- **Garder *Exclure les erreurs traitées* activé en cours de journée.** Les files diminuent au fur et à mesure que le service client marque les factures comme traitées.
-- **Partir des règles en échec pour corriger.** Une règle qui cumule des centaines d'échecs révèle le plus souvent un seul changement en amont (un champ renommé, un code de taxe périmé) ; sa [règle Schematron](../references/schematrons.md) indique précisément ce qui est attendu.
-- **Analyser ailleurs.** Le tableau de bord repère le problème ; la fenêtre de détail d'[E-Invoicing](./invoices.md) et la page [Erreurs d'intégration](diagnostics/integration-errors.md) l'expliquent.
+- **Laisser *Erreurs revues* sur *Exclues* en journée.** Les files diminuent à mesure que le service client marque les factures comme revues.
+- **Les règles en échec orientent les corrections.** Une règle qui cumule des centaines d'occurrences signale le plus souvent un seul changement en amont (un champ renommé, un code TVA périmé) ; sa [règle Schematron](../references/schematrons.md) dit exactement ce qui est attendu.
+- **Analyser ailleurs.** Le tableau de bord repère le problème ; la fenêtre facture d'[E-Invoicing](./invoices.md) et le [Diagnostic](./diagnostics/overview.md) l'expliquent.

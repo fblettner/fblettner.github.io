@@ -24,7 +24,7 @@ The editor shows its **two sections as step cards** across the top. Each card gi
 
 ## Opening the editor
 
-- *Settings* → **E-invoicing** area → **Directory lookup** card (the `e-directory` system template).
+- Access: **Setup → Administration → Settings → E-invoicing → Directory lookup** (the `e-directory` setting).
 
 ---
 

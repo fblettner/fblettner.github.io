@@ -1,15 +1,18 @@
 ---
-title: Validation
-description: "Valider un document UBL face au schéma XSD et aux règles Schematron — UBL direct ou XML amont transformé en UBL via le pipeline XSL d'un template."
+title: Valider uniquement
+description: "Valider uniquement, dans NomaUBL : contrôler un UBL, un XML source ou un PDF source selon le schéma XSD et les règles métier Schematron — la source lue par son document, comme la lit un traitement —, avec les constats par facture et rien d'enregistré."
 keywords: [NomaUBL, UBL, validation, XSD, Schematron, EN 16931, BR-FR, règles métier, XSL, transformation, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
-# Validation
+# Valider uniquement
 
-L'écran **Validation** exécute les contrôles **schéma XSD** et **règles métier Schematron** sur un document UBL. Deux types de source sont pris en charge :
+La page **Valider uniquement** exécute les contrôles **schéma XSD** et **règles métier Schematron** sur un document. Trois natures sont prises en charge :
 
-- **XML (transform to UBL)** — le XML amont est d'abord transformé en UBL 2.1 via le pipeline XSL du template sélectionné, puis le résultat est validé.
-- **UBL (validate directly)** — le document est déjà au format UBL 2.1 ; la validation s'effectue directement sur le fichier.
+- **Un UBL** — une facture déjà en UBL 2.1, contrôlée telle quelle.
+- **Un XML source** — lu par son document, comme un traitement le lit : transformé en UBL 2.1 par le pipeline XSL du document, puis validé.
+- **Un PDF source** — un PDF texte ou un PDF JD Edwards, lu par son document, puis transformé et validé comme un XML.
+
+Accès : **Traitement → Valider uniquement**.
 
 La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou ERP personnalisé. La validation n'écrit rien en base, ne dépose rien sur la Plateforme Agréée et ne déclenche aucun autre effet de bord — c'est un contrôle en lecture seule.
 
@@ -17,116 +20,126 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 382" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="vlui-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="vlui-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="vlui-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="valolf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="valolf-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="valolf-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="valolf-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="360" rx="14" fill="url(#vlui-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Validation</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="92" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Source</text>
-  <rect x="320" y="82" width="180" height="24" rx="5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1.5"/>
-  <text x="410" y="98" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">XML → UBL</text>
-  <rect x="504" y="82" width="180" height="24" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="594" y="98" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL (direct)</text>
-
-  <text x="240" y="130" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TEMPLATE</text>
-  <rect x="340" y="120" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="350" y="136" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">invoices ▾</text>
-
-  <text x="240" y="162" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FICHIER D'ENTRÉE</text>
-  <rect x="340" y="152" width="290" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="350" y="168" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">invoice_2026_0143</text>
-  <rect x="634" y="152" width="40" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="654" y="168" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">📁</text>
-  <rect x="678" y="152" width="40" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="698" y="168" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⬆</text>
-
-  <rect x="240" y="186" width="200" height="28" rx="6" fill="url(#vlui-g-blue)" stroke="#4a9eff" strokeWidth="1.3"/>
-  <text x="340" y="204" fill="#e2e8f0" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">✅ Valider l'UBL</text>
-
-  <line x1="240" y1="228" x2="780" y2="228" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="250" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Résultats de validation</text>
-  <text x="400" y="250" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">✓ Validation terminée · 0 fatale · 2 avertissements</text>
-
-  <rect x="240" y="262" width="540" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="277" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEVERITY · MODULE · SUBMODULE · MESSAGE</text>
-
-  <rect x="240" y="288" width="540" height="22" rx="5" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="292" width="56" height="14" rx="3" fill="rgba(74,222,128,0.18)" stroke="rgba(74,222,128,0.40)" strokeWidth="1"/>
-  <text x="276" y="302" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">SUCCESS</text>
-  <text x="312" y="302" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">XSD · UBL 2.1 · structure OK</text>
-
-  <rect x="240" y="314" width="540" height="22" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="318" width="56" height="14" rx="3" fill="rgba(74,222,128,0.18)" stroke="rgba(74,222,128,0.40)" strokeWidth="1"/>
-  <text x="276" y="328" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">SUCCESS</text>
-  <text x="312" y="328" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Schematron · EN 16931 + BR-FR-Flux-2 · toutes règles OK</text>
-
-  <rect x="240" y="340" width="540" height="22" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="344" width="56" height="14" rx="3" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="276" y="354" fill="#fb923c" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">WARNING</text>
-  <text x="312" y="354" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">Schematron · BR-NOMAUBL-rules · BT-46 optionnel mais recommandé</text>
-
-  <rect x="20" y="82" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Bascule de source</text>
-  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">XML→UBL · UBL direct</text>
-  <line x1="220" y1="98" x2="320" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vlui-arrow)"/>
-
-  <rect x="20" y="152" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="167" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Parcourir + Téléverser</text>
-  <text x="30" y="180" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">choix serveur ou local</text>
-  <line x1="220" y1="168" x2="340" y2="164" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vlui-arrow)"/>
-
-  <rect x="20" y="186" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="201" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Contrôle en lecture</text>
-  <text x="30" y="214" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">aucune écriture · aucun envoi</text>
-  <line x1="220" y1="202" x2="240" y2="200" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vlui-arrow)"/>
-
-  <rect x="820" y="288" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="303" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Packs empilés</text>
-  <text x="830" y="316" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">XSD · EN16931 · BR-FR · …</text>
-  <line x1="820" y1="304" x2="780" y2="300" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vlui-arrow)"/>
+  <rect x="220" y="20" width="760" height="352" rx="14" fill="url(#valolf-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Valider uniquement</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Un UBL, un XML ou un PDF source contrôlé, rien n'est enregistré</text>
+  <rect x="240" y="84" width="200" height="54" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <circle cx="256" cy="101" r="7" fill="none" stroke="#4a9eff" strokeWidth="1.4"/>
+  <text x="270" y="105" fill="#4a9eff" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">QUOI</text>
+  <text x="250" y="122" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Un XML source</text>
+  <line x1="440" y1="111" x2="450" y2="111" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#valolf-flow)"/>
+  <rect x="452" y="84" width="200" height="54" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <circle cx="468" cy="101" r="7" fill="none" stroke="#c084fc" strokeWidth="1.4"/>
+  <text x="482" y="105" fill="#c084fc" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">FICHIER</text>
+  <text x="462" y="122" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">spool-0412.xml · invoices</text>
+  <line x1="652" y1="111" x2="662" y2="111" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#valolf-flow)"/>
+  <rect x="664" y="84" width="200" height="54" rx="8" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <circle cx="680" cy="101" r="7" fill="none" stroke="#4a9eff" strokeWidth="1.4"/>
+  <text x="694" y="105" fill="#4a9eff" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">RÉSULTAT</text>
+  <text x="674" y="122" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">12 factures · 2 en erreur</text>
+  <rect x="890" y="98" width="70" height="22" rx="5" fill="url(#valolf-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="925.0" y="112.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Valider</text>
+  <rect x="240" y="152" width="230" height="200" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="248" y="160" width="214" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="258" y="174.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">Chercher une facture…</text>
+  <text x="254" y="206" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Tous 12</text>
+  <rect x="246" y="221" width="218" height="22" rx="5" fill="rgba(74,158,255,0.14)"/>
+  <text x="254" y="235" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">FA-2026-00123</text>
+  <rect x="416" y="223" width="40" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="436.0" y="234.2" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">2 · 1</text>
+  <text x="254" y="264" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">FA-2026-00124</text>
+  <rect x="412" y="252" width="44" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="434.0" y="263.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">valide</text>
+  <text x="254" y="293" fill="#e2e8f0" fontSize="9.5" fontFamily="ui-monospace, monospace">FA-2026-00125</text>
+  <rect x="416" y="281" width="40" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="436.0" y="292.2" fill="#fb923c" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">0 · 3</text>
+  <text x="254" y="322" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Le traitement</text>
+  <rect x="434" y="310" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="445.0" y="321.2" fill="#94a3b8" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="482" y="152" width="478" height="200" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="496" y="172" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Facture FA-2026-00123</text>
+  <rect x="884" y="160" width="62" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="915.0" y="174.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Exporter</text>
+  <rect x="826" y="160" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="852.0" y="174.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Copier</text>
+  <rect x="496" y="188" width="450" height="24" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="506" y="203.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NIVEAU</text>
+  <text x="572" y="203.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLE</text>
+  <text x="662" y="203.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MESSAGE</text>
+  <rect x="496" y="216" width="450" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="506" y="221.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="526.5" y="232.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">FATAL</text>
+  <text x="572" y="232.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">BR-FR-12</text>
+  <text x="662" y="232.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">L'adresse électronique de l'acheteur (BT-49) manque</text>
+  <rect x="496" y="246" width="450" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="506" y="251.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="526.5" y="262.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">FATAL</text>
+  <text x="572" y="262.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">BR-CO-15</text>
+  <text x="662" y="262.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Total TTC ≠ total HT + TVA</text>
+  <rect x="496" y="276" width="450" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="506" y="281.0" width="51" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="531.5" y="292.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">WARNING</text>
+  <text x="572" y="292.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">BR-FR-05</text>
+  <text x="662" y="292.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Mention PMD absente</text>
+  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un UBL, un XML, un PDF</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lu par son document</text>
+  <line x1="200" y1="101.0" x2="240" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#valolf-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Constats par facture</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">compteurs, ou valide</text>
+  <line x1="200" y1="213.0" x2="254" y2="228" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#valolf-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lignes du traitement</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">sans lien avec une facture</text>
+  <line x1="200" y1="317.0" x2="254" y2="319" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#valolf-arrow)"/>
+  <rect x="1000" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rien n'est enregistré</text>
+  <text x="1010" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Valider lance le contrôle</text>
+  <line x1="1000" y1="101.0" x2="960" y2="110" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#valolf-arrow)"/>
+  <rect x="1000" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Copier et Exporter</text>
+  <text x="1010" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le fichier entier</text>
+  <line x1="1000" y1="177.0" x2="946" y2="171" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#valolf-arrow)"/>
+  <rect x="1000" y="260" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="275" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">La facture choisie</text>
+  <text x="1010" y="288" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ses constats, par niveau</text>
+  <line x1="1000" y1="277.0" x2="782" y2="254" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#valolf-arrow)"/>
 </svg>
 
 ---
 
-## Input Configuration
+## Choix du fichier \{#input-configuration\}
 
-| Champ | Description |
+La page se déroule en trois étapes — **Quoi**, **Fichier**, **Résultat** —, puis **Valider** lance le contrôle.
+
+| Étape | Description |
 |---|---|
-| **Source** | `XML (transform to UBL)` exécute d'abord la transformation XSL du template, puis valide l'UBL produit. `UBL (validate directly)` valide directement le fichier. |
-| **Template** | Template du document (par ex. `invoices`, `credit_notes`). Obligatoire quand *Source* vaut `XML` ; masqué quand *Source* vaut `UBL`. Le template sélectionne le pipeline XSL appliqué et le jeu de règles Schematron actif. |
-| **Input File** | Nom de base (sans extension) du fichier à valider (par ex. `invoice_001`). En source `XML`, le fichier est résolu dans le répertoire `dirInput` du template ; en source `UBL`, dans `dirInput/ubl/`. |
-
-Deux boutons accompagnent le champ **Input File** :
-
-| Bouton | Comportement |
-|---|---|
-| **Browse** (icône dossier) | Ouvre un sélecteur de fichiers côté serveur pour choisir un fichier existant. |
-| **Upload** (icône envoi) | Téléverse un fichier `.xml` local dans le répertoire serveur approprié (`dirInput` du template pour `XML`, `dirInput/ubl/` pour `UBL`) et le sélectionne comme entrée. En source `XML`, un template doit être choisi au préalable. |
-
-Cliquer sur **Valider l'UBL** pour lancer la validation.
+| **Quoi** | *Un UBL*, *Un XML source* ou *Un PDF source*. |
+| **Fichier** | Le fichier — de cet ordinateur, ou du serveur de NomaUBL (voir [Les fichiers des serveurs de NomaUBL](../processing/document.md#server-files)) — et, pour un XML ou un PDF source, le **document** par lequel il est lu : il fixe le pipeline XSL et les contrôles Schematron appliqués. Un UBL peut se contrôler *Sans modèle (règles par défaut)*. |
+| **Résultat** | Les constats, par facture — voir plus bas. Rien n'est enregistré. |
 
 ---
 
-## Validation Results
+## Résultats de la validation \{#validation-results\}
 
-Après la validation, la section **Validation Results** affiche :
+Le résultat présente les constats **par facture** : le journal de NomaUBL est découpé par facture, les factures sont listées avec leurs compteurs — ou *valide* —, les constats de la facture choisie s'affichent à côté et les lignes propres au traitement à part (*Le traitement*, sans lien avec une facture). *n factures · k en erreur* résume le fichier ; *Chercher une facture…* restreint la liste. **Copier** et **Exporter** portent sur le fichier entier.
 
-- Un message vert **Validation terminée** — ou l'erreur renvoyée par l'API en cas d'échec.
-- Une **table de logs structurée** avec une ligne par contrôle. Chaque ligne contient :
+Chaque constat porte :
 
 | Colonne | Description |
 |---|---|
-| **Severity** | `FATAL`, `ERROR`, `WARNING` ou `INFO`. `FATAL` et `ERROR` bloquent le dépôt sur la PA ; `WARNING` et `INFO` sont informatifs. |
+| **Niveau** | `FATAL`, `ERROR`, `WARNING` ou `INFO`. `FATAL` et `ERROR` bloquent le dépôt sur la PA ; `WARNING` et `INFO` sont informatifs. |
+| **Règle** | Identifiant de règle ou XPath qui a déclenché l'entrée (par ex. `BR-FR-12`, `cbc:CustomizationID`). |
 | **Module** | Moteur de validation à l'origine de l'entrée — typiquement `XSD` (contrôle schéma) ou `Schematron` (règles métier). |
-| **Submodule** | Identifiant de règle ou XPath qui a déclenché l'entrée (par ex. `BR-FR-12`, `cbc:CustomizationID`). |
 | **Message** | Description lisible de l'échec ou de l'alerte. |
 
 Les échecs XSD signalent un problème structurel (élément requis manquant, type incorrect). Les entrées Schematron correspondent à des règles métier (règles de base EN 16931, extensions françaises `BR-FR-*`, etc.) ; leur sévérité provient de l'attribut `flag` / `role` de la règle dans le fichier Schematron.
@@ -168,16 +181,21 @@ L'obligation, pour un avoir, de référencer une facture antérieure n'est **pas
 
 ### Règles client par modèle
 
-Les règles propres à un client — une classification obligatoire, un format de référence acheteur — ne vont dans aucun des packs ci-dessus. Un document liste ses propres feuilles précompilées dans **Custom Schematron** (voir [Documents → UBL](../management/documents.md)) ; elles s'exécutent **après** les packs standard, sur ce modèle uniquement, et leurs anomalies apparaissent sous une source courte tirée du nom de fichier.
+Les règles propres à un client — une classification obligatoire, un format de référence acheteur — ne vont dans aucun des packs ci-dessus. Un document liste ses propres feuilles précompilées dans **Schematron propre** (voir [Éditeur de documents → UBL](../management/documents.md#ubl-settings)) ; elles s'exécutent **après** les packs standard, sur ce modèle uniquement, et leurs anomalies apparaissent sous une source courte tirée du nom de fichier.
 
 La version du pack est accessible via `GET /api/build-info` sous la clé `schematron.nomaubl` — le pied de page du tableau de bord la lit pour le tampon de version par pack.
 
 ---
 
+## Accès
+
+Les rôles prédéfinis *Développeur de la facturation électronique* et *Administrateur de la facturation électronique* donnent les pages de traitement ; NomaUBL applique aussi ses propres droits, chaque appel étant fait au nom de l'utilisateur connecté.
+
+---
+
 ## Conseils & bonnes pratiques
 
-- **Utiliser Source = UBL quand le document est déjà au format UBL** — typiquement pour revalider un document archivé ou un fichier produit par un autre outil. Aucun template n'est requis dans ce mode.
-- **Utiliser Source = XML pour valider en une passe le flux amont et la transformation XSL** — utile pendant la mise au point d'un nouveau template avant mise en production, puisque la sortie XSL et les règles Schematron sont testées en même temps.
-- **Le sélecteur de template est aussi le sélecteur de jeu de règles.** Différents templates peuvent fixer différentes versions de Schematron (par ex. EN 16931 ou extension française `extended-ctc-fr`). Choisir le template correspondant au profil réglementaire à valider.
-- **La validation est en lecture seule.** Pour enregistrer et déposer réellement, utiliser *Traitement → UBL* pour un document unique ou *Synchronisation → Fetch Input* pour un traitement en lot.
-- **Le téléversement écrit le fichier dans le répertoire serveur approprié.** Après un téléversement réussi, le champ d'entrée se renseigne automatiquement avec le nom de base résolu, prêt pour la validation ou pour tout traitement ultérieur qui balaye ce même répertoire.
+- **Choisir Un UBL quand le document est déjà au format UBL** — typiquement pour revalider un document archivé ou un fichier produit par un autre outil.
+- **Choisir Un XML source ou Un PDF source pour valider d'un coup le flux amont et la transformation XSL** — utile pendant la mise au point d'un nouveau modèle avant la mise en production : tout le fichier est contrôlé, facture par facture.
+- **Le document choisi fixe aussi le jeu de règles.** Différents documents peuvent fixer différentes versions de Schematron (par ex. EN 16931 ou extension française `extended-ctc-fr`). Choisir le document correspondant au profil réglementaire à valider.
+- **La validation est en lecture seule.** Pour enregistrer et déposer réellement, utiliser [Traiter](../processing/document.md) pour un document unique ou [Fetch Input](../sync/fetch-input.md) pour un traitement en lot.

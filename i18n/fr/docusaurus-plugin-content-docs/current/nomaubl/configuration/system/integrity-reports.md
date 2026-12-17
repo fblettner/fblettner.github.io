@@ -8,7 +8,7 @@ keywords: [NomaUBL, rapports d'intégrité, contrôles d'intégrité, SQL, rappr
 
 Le modèle système **Integrity reports** regroupe des **contrôles SQL** qui comparent NomaUBL à un système source et listent ce qui **manque ou diverge** : travaux d'impression jamais intégrés, écritures comptables dont les montants diffèrent des factures électroniques… Chaque contrôle exécute des `SELECT` en lecture seule — une requête unique, ou une requête source et une requête cible sur deux bases différentes, comparées en mémoire — et **chaque ligne renvoyée est une anomalie**. Les résultats s'affichent dans l'onglet **Intégrité** de la page [Rapports](../../application/reports/overview.md#integrite), où un contrôle peut aussi proposer une **action** sur les lignes sélectionnées.
 
-Il s'ouvre dans **Configuration → Système → Integrity reports**. Sur une installation qui ne dispose pas encore du modèle, le bouton **Add integrity reports** le crée sans redémarrer le service. Le modèle est livré vide : rien n'apparaît dans la page Rapports tant qu'aucun contrôle n'est défini.
+Accès : **Paramétrage → Administration → Paramètres → Tâches et entrées → Contrôles d'intégrité**. Sur une installation qui ne dispose pas encore du paramètre, **+ Nouveau** sur l'accueil des Paramètres le crée sans redémarrer le service. Les contrôles se modifient sous forme de [liste d'entrées](../settings-overview.md#lists-of-entries) : une ligne par contrôle, dépliée sur ses champs ; **+ Add check** en ajoute un vide, **Ajouter depuis un point de départ…** part d'une des comparaisons connues de NomaUBL. Le modèle est livré vide : rien n'apparaît dans la page Rapports tant qu'aucun contrôle n'est défini.
 
 ---
 

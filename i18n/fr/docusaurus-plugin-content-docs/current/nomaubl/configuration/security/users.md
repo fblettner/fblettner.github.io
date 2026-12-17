@@ -1,167 +1,178 @@
 ---
 title: Utilisateurs
-description: "Gérer les comptes utilisateurs NomaUBL : création, modification, désactivation ou suppression d'utilisateur, affectation à un rôle et réinitialisation de mot de passe."
-keywords: [NomaUBL, utilisateurs, comptes, affectation de rôle, réinitialisation mot de passe, désactivation, RBAC]
+description: "Gérer les comptes de NomaUBL dans Paramétrage → Utilisateurs et sécurité → Sécurité → Comptes : créer, modifier, désactiver ou supprimer un compte, lui donner un rôle, définir ou réinitialiser son mot de passe, les comptes au regard de la licence ; donner sans attendre son compte à un utilisateur de Liberty Next (Pousser un utilisateur Liberty) ou à tous par la tâche Utilisateurs Liberty vers NomaUBL et sa correspondance des rôles."
+keywords: [NomaUBL, utilisateurs, comptes, affectation de rôle, mot de passe, désactivation, licence, connexion unique, synchronisation des utilisateurs, correspondance des rôles, pousser un utilisateur, RBAC, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # Utilisateurs
 
-Cet écran gère les comptes utilisateurs NomaUBL : création de nouveaux utilisateurs, affectation d'un **rôle** (défini dans *Configuration → Security → Roles*), édition du profil, désactivation des comptes et réinitialisation des mots de passe.
+Les **comptes** de NomaUBL : qui peut se connecter, avec quel **rôle** (voir [Rôles](./roles.md)) et quel mot de passe. Accès : **Paramétrage → Utilisateurs et sécurité → Sécurité**, onglet **Comptes**.
 
-Les comptes utilisateurs sont applicatifs et indépendants de la source — ils s'appliquent indifféremment quand NomaUBL est connecté à JD Edwards, SAP, NetSuite ou un ERP personnalisé. Le compte `admin` par défaut (avec les rôles initiaux) est provisionné par l'action **Initialize Database** de *Database Connectors → NomaUBL*.
-
-Créer, modifier et supprimer des comptes demande la fonctionnalité *Accès aux paramètres*, contrôlée par le serveur (voir [Droits contrôlés par le serveur](./roles.md#server-checks)). Sans elle, un utilisateur peut tout de même enregistrer son propre nom complet et son e-mail depuis sa fenêtre de profil, mais pas son rôle ni son statut.
+Les comptes sont propres à l'application et indépendants de la source — ils s'appliquent de la même façon quand NomaUBL est relié à JD Edwards, SAP, NetSuite ou un ERP spécifique. Le premier administrateur `admin` et les rôles par défaut sont créés par **Initialiser la base** ([Base NomaUBL](../database-connectors/nomaubl.md#initialize)). Les utilisateurs de Liberty Next reçoivent leur compte NomaUBL par la tâche [Utilisateurs Liberty vers NomaUBL](#users-sync), ou un par un avec [Pousser un utilisateur Liberty](#push-user).
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 382" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="usr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="usr-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="usr-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlacc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nlacc-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nlacc-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlacc-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="420" rx="14" fill="url(#usr-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Utilisateurs</text>
-  <rect x="664" y="30" width="116" height="22" rx="5" fill="url(#usr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="722" y="45" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">+ Nouvel utilisateur</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="240" y="84" width="540" height="34" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="105" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFIANT · NOM · E-MAIL · RÔLE · ACTIF · ACTIONS</text>
-
-  <rect x="240" y="124" width="540" height="32" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="143" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">admin · Marie Dupont · marie.dupont@acme.fr · admin</text>
-  <rect x="660" y="132" width="44" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="682" y="143" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Oui</text>
-  <text x="724" y="143" fill="#94a3b8" fontSize="11" textAnchor="middle">✏️</text>
-  <text x="752" y="143" fill="#f87171" fontSize="11" textAnchor="middle">🗑</text>
-
-  <rect x="240" y="160" width="540" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="179" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">jdoe · John Doe · john.doe@acme.fr · operator</text>
-  <rect x="660" y="168" width="44" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="682" y="179" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Oui</text>
-  <text x="724" y="179" fill="#94a3b8" fontSize="11" textAnchor="middle">✏️</text>
-  <text x="752" y="179" fill="#f87171" fontSize="11" textAnchor="middle">🗑</text>
-
-  <rect x="240" y="196" width="540" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="215" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">smartin · Sophie Martin · s.martin@acme.fr · viewer</text>
-  <rect x="660" y="204" width="44" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="682" y="215" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Oui</text>
-  <text x="724" y="215" fill="#94a3b8" fontSize="11" textAnchor="middle">✏️</text>
-  <text x="752" y="215" fill="#f87171" fontSize="11" textAnchor="middle">🗑</text>
-
-  <rect x="240" y="232" width="540" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="251" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">paudit · Paul Auditor · p.auditor@acme.fr · auditor</text>
-  <rect x="660" y="240" width="40" height="16" rx="8" fill="rgba(255,69,58,0.10)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="680" y="251" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Non</text>
-  <text x="724" y="251" fill="#94a3b8" fontSize="11" textAnchor="middle">✏️</text>
-  <text x="752" y="251" fill="#f87171" fontSize="11" textAnchor="middle">🗑</text>
-
-  <rect x="240" y="296" width="540" height="124" rx="10" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.4"/>
-  <text x="252" y="316" fill="#cbd5e1" fontSize="11" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">FORMULAIRE D'ÉDITION</text>
-
-  <text x="252" y="338" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFIANT</text>
-  <rect x="332" y="328" width="180" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="342" y="344" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">jdoe</text>
-  <text x="528" y="338" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÔLE</text>
-  <rect x="572" y="328" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="582" y="344" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">operator ▾</text>
-
-  <text x="252" y="370" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM COMPLET</text>
-  <rect x="332" y="360" width="220" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="342" y="376" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">John Doe</text>
-  <text x="568" y="370" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ACTIF</text>
-  <rect x="612" y="362" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="619" y="373" fill="white" fontSize="10" textAnchor="middle">✓</text>
-
-  <rect x="252" y="394" width="116" height="22" rx="5" fill="url(#usr-g-blue)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="310" y="409" fill="#e2e8f0" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">💾 Enregistrer</text>
-  <rect x="378" y="394" width="140" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="448" y="409" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">🔑 Réinitialiser mot de passe</text>
-
-  <rect x="20" y="118" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="133" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tableau des utilisateurs</text>
-  <text x="30" y="146" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">login · nom · e-mail · rôle · état</text>
-  <line x1="200" y1="134" x2="240" y2="138" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#usr-arrow)"/>
-
-  <rect x="820" y="232" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="247" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Bascule Actif</text>
-  <text x="830" y="260" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">désactiver sans supprimer</text>
-  <line x1="820" y1="248" x2="704" y2="248" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#usr-arrow)"/>
-
-  <rect x="20" y="340" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="355" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Formulaire d'édition</text>
-  <text x="30" y="368" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rôle + actif + réinitialisation</text>
-  <line x1="200" y1="356" x2="332" y2="340" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#usr-arrow)"/>
+  <rect x="220" y="18" width="760" height="334" rx="14" fill="url(#nlacc-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Sécurité</text>
+  <rect x="240" y="62" width="115" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="241" y="63" width="61" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="271.5" y="77.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Comptes</text>
+  <line x1="303" y1="67" x2="303" y2="81" stroke="#334155" strokeWidth="1"/>
+  <text x="329.0" y="77.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Rôles</text>
+  <rect x="240" y="98" width="720" height="26" rx="6" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="252" y="115" fill="#4a9eff" fontSize="9" fontFamily="system-ui, sans-serif">3 compte(s) · 3 / 25 actifs (licence) · authentification unique : un compte sans mot de passe se connecte par elle</text>
+  <rect x="240" y="134" width="128" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="304.0" y="148.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une ligne</text>
+  <rect x="376" y="134" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="429.0" y="148.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Modifier en lot</text>
+  <rect x="490" y="134" width="190" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="585.0" y="148.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Pousser un utilisateur Liberty</text>
+  <rect x="840" y="134" width="120" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="850" y="148.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Rechercher…</text>
+  <rect x="240" y="170" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="187.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFIANT</text>
+  <text x="370" y="187.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOM COMPLET</text>
+  <text x="530" y="187.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">E-MAIL</text>
+  <text x="750" y="187.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÔLE</text>
+  <text x="870" y="187.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ACTIF</text>
+  <rect x="240" y="202" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="218.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">admin</text>
+  <text x="370" y="218.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Administrator</text>
+  <text x="530" y="218.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">admin@example.com</text>
+  <text x="750" y="218.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">admin</text>
+  <rect x="870" y="207.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="881.0" y="218.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="240" y="232" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="248.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">JSMITH</text>
+  <text x="370" y="248.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">John Smith</text>
+  <text x="530" y="248.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">j.smith@example.com</text>
+  <text x="750" y="248.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">operator</text>
+  <rect x="870" y="237.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="881.0" y="248.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="240" y="262" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="278.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">MDURAND</text>
+  <text x="370" y="278.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Marie Durand</text>
+  <text x="530" y="278.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">m.durand@example.com</text>
+  <text x="750" y="278.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">viewer</text>
+  <rect x="870" y="267.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="881.0" y="278.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="240" y="292" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="308.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">api-erp</text>
+  <text x="370" y="308.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ERP integration</text>
+  <text x="530" y="308.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <text x="750" y="308.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">developer</text>
+  <rect x="870" y="297.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="881.0" y="308.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <text x="240" y="338" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Une ligne ouvre sa fiche : rôle, nom complet, e-mail, mot de passe (vide le garde), actif, nouveau mot de passe à la première connexion locale</text>
+  <rect x="20" y="62" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="77" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Deux onglets</text>
+  <text x="30" y="90" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">comptes et rôles</text>
+  <line x1="200" y1="79.0" x2="240" y2="74" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlacc-arrow)"/>
+  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Comptes et licence</text>
+  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">actifs au regard du permis</text>
+  <line x1="200" y1="117.0" x2="240" y2="111" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlacc-arrow)"/>
+  <rect x="20" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une ligne par compte</text>
+  <text x="30" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">son rôle NomaUBL</text>
+  <line x1="200" y1="227.0" x2="250" y2="216" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlacc-arrow)"/>
+  <rect x="1000" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pousser un utilisateur</text>
+  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">son compte tout de suite</text>
+  <line x1="1000" y1="77.0" x2="680" y2="140" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlacc-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rôle</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ce qu'il voit et peut faire</text>
+  <line x1="1000" y1="247.0" x2="820" y2="236" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlacc-arrow)"/>
+  <rect x="1000" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Compte inactif</text>
+  <text x="1010" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">conservé, sans connexion</text>
+  <line x1="1000" y1="307.0" x2="880" y2="304" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlacc-arrow)"/>
 </svg>
 
 ---
 
-## Liste des utilisateurs
+## Comptes \{#accounts\}
 
-Le tableau en bas de la page liste l'ensemble des comptes utilisateurs. Quand la licence fixe un nombre maximal d'utilisateurs, le titre de la liste affiche les comptes actifs en regard de cette limite — *3 / 10 enabled (licence)* —, en orange une fois la limite atteinte : la création d'un utilisateur ou la réactivation d'un compte est alors refusée (*User limit of the licence reached…*) tant qu'aucun compte n'est désactivé et que la licence n'est pas étendue.
+Une ligne par compte :
 
 | Colonne | Description |
 |---|---|
-| **Username** | Identifiant de connexion du compte. |
-| **Full Name** | Nom complet affiché dans l'interface. |
-| **Email** | Adresse e-mail du compte — utilisée pour les notifications et les processus de réinitialisation de mot de passe. Un compte sans mot de passe local (connexion unique seulement) ne reçoit jamais de lien de réinitialisation. |
-| **Role** | Rôle actuellement affecté à l'utilisateur (l'un des rôles définis dans *Configuration → Security → Roles*). |
-| **Active** | `Yes` (vert) quand le compte peut se connecter ; `No` (rouge) quand il est désactivé mais conservé pour la traçabilité. |
-| **Actions** | **✏️** ouvre le formulaire d'édition de l'utilisateur ; **🗑** supprime l'utilisateur après une confirmation navigateur. |
+| **Identifiant** | Nom de connexion du compte. Il ne change plus une fois le compte créé. |
+| **Nom complet** | Nom affiché dans les écrans. |
+| **E-mail** | Adresse utilisée pour les notifications et la réinitialisation du mot de passe. Un compte sans mot de passe local (connexion unique seulement) ne reçoit jamais de lien de réinitialisation. |
+| **Rôle** | Le rôle NomaUBL du compte : ce qu'il voit et peut faire — voir [Rôles](./roles.md). |
+| **Actif** | Le compte peut se connecter. Un compte inactif est conservé, avec son historique, mais ne peut plus se connecter. |
 
-Quand le tableau est vide, un message renvoie vers *Initialize Database* — le compte `admin` initial est créé pendant cette opération.
+La ligne placée au-dessus de la grille compte les comptes et, quand la licence fixe une limite, les comptes actifs au regard de celle-ci (*n / m actifs (licence)*) ; avec la connexion unique, elle rappelle qu'un compte sans mot de passe se connecte par elle. Une fois la limite atteinte, la création d'un compte ou la réactivation d'un compte inactif est refusée (*User limit of the licence reached…*) jusqu'à la désactivation d'un compte ou l'extension de la licence.
 
----
+La grille propose **+ Ajouter une ligne**, **Modifier en lot**, les filtres, les colonnes et l'export de toute grille ; une ligne ouvre sa fiche, et son menu la supprime après confirmation. Une suppression est définitive : préférer la désactivation du compte quand seul l'accès doit cesser.
 
-## Création d'un utilisateur
-
-Cliquer sur **+ Nouvel utilisateur** en haut à droite de la section ouvre le formulaire de création. Champs :
+### La fiche d'un compte \{#account-form\}
 
 | Champ | Description |
 |---|---|
-| **Username** | Identifiant de connexion. Doit être unique. **Non modifiable après création.** |
-| **Password** | Mot de passe initial du compte. Avec le SSO activé (*Auth Mode* `oidc` ou `both`), il est facultatif : laissé vide, le compte se connecte uniquement via le fournisseur d'identité, n'a pas de mot de passe local et n'est jamais invité à en changer. |
-| **Require a new password at the first local login** | Case à cocher affichée dès qu'un mot de passe est saisi, **cochée par défaut**. La décocher laisse l'utilisateur conserver le mot de passe initial. Une session ouverte via le SSO n'est jamais redirigée vers l'écran de changement de mot de passe. |
-| **Full Name** | Nom complet affiché dans l'interface. |
-| **Email** | Adresse e-mail du compte. |
-| **Role** | Rôle affecté à l'utilisateur (liste déroulante des rôles définis dans *Security → Roles*). |
+| **Identifiant** | Nom de connexion, unique. Verrouillé une fois le compte créé. |
+| **Rôle** | Le rôle du compte, choisi parmi les rôles de NomaUBL. |
+| **Nom complet** · **E-mail** | Nom affiché dans les écrans ; adresse du compte. |
+| **Mot de passe (vide le garde)** | Sur un nouveau compte, son premier mot de passe. Avec la connexion unique activée, il peut rester vide : le compte se connecte alors seulement par le fournisseur d'identité, n'a pas de mot de passe local et n'est jamais invité à en changer. Sur un compte existant, laissé vide, il garde le mot de passe actuel ; une valeur le remplace. Le mot de passe n'est jamais relu. |
+| **Actif** | Coché : le compte peut se connecter. |
+| **Demander un nouveau mot de passe à la première connexion locale** | L'utilisateur choisit son propre mot de passe à sa prochaine connexion locale. Une session ouverte par la connexion unique n'est jamais renvoyée vers l'écran de changement de mot de passe. |
 
-Cliquer sur **Créer** pour enregistrer ou sur **Annuler** pour annuler.
+Un nouveau mot de passe, comme la désactivation du compte, supprime les [jetons Claude](../../application/claude-mcp.md#tokens) de l'utilisateur. Une modification part du compte tel qu'il est enregistré : les champs non modifiés gardent leur valeur.
 
 ---
 
-## Édition d'un utilisateur
+## Pousser un utilisateur Liberty \{#push-user\}
 
-Cliquer sur **✏️** sur une ligne ouvre le formulaire d'édition. Le formulaire est identique à celui de création, avec trois différences :
+**Pousser un utilisateur Liberty**, au-dessus de la grille, donne sans attendre son compte NomaUBL à un utilisateur de Liberty Next, dans l'environnement choisi, selon les règles et la correspondance des rôles de la [synchronisation des utilisateurs](#users-sync) :
 
-| Champ | Comportement en édition |
+- **Utilisateur Liberty** — l'utilisateur à pousser ;
+- **Dire seulement ce qui serait fait** — coché, rien n'est modifié et la réponse indique ce que ferait l'opération.
+
+Son compte est créé ou mis à jour ; un utilisateur dont les rôles ne donnent pas accès à NomaUBL est refusé, et la réponse en donne la raison, dans la langue de l'utilisateur. L'opération agit toujours au nom du compte propre de l'application.
+
+---
+
+## Les comptes des utilisateurs de Liberty Next \{#users-sync\}
+
+Chaque appel fait depuis les écrans l'est au nom de l'utilisateur connecté (voir [Chaque appel au nom de l'utilisateur connecté](../../installation/application.md#acting-user)) : chaque utilisateur a donc besoin d'un **compte NomaUBL actif**. La tâche **Utilisateurs Liberty vers NomaUBL** aligne les comptes de NomaUBL sur les utilisateurs de Liberty Next. **Paramétrage → Utilisateurs et sécurité → Utilisateurs Liberty vers NomaUBL** ouvre sa page — lancement, planification, dernières exécutions ; sa planification *Every night* (01:30) est désactivée à la livraison.
+
+| Point | Traitement par la tâche |
 |---|---|
-| **Username** | Masqué — les identifiants sont immuables. |
-| **Password** | Masqué — utiliser **Reset Password** ci-dessous à la place. |
-| **Active** | `Yes` / `No` — autorise ou non la connexion. La désactivation préserve l'historique de l'utilisateur sans lui accorder d'accès. |
-| **Reset Password** | Champ optionnel. **Laisser vide pour conserver le mot de passe actuel** ; saisir une nouvelle valeur pour l'écraser — la case *Require a new password at the first local login* apparaît alors, comme à la création. Un nouveau mot de passe, comme la désactivation du compte, supprime les [jetons Claude](../../application/claude-mcp.md#tokens) de l'utilisateur. |
+| **Qui** | Chaque utilisateur actif qui a un rôle donnant accès à NomaUBL : l'un des [rôles prédéfinis](./roles.md#predefined-roles), ou tout rôle qui ouvre une entrée du menu de NomaUBL. |
+| **Nom du compte** | Son nom NomaUBL sous *Comptes sur les applications* de sa fiche utilisateur (voir [Utilisateurs](../../../liberty/framework/build/secure/users.md)), sinon son nom d'utilisateur — le nom sous lequel chaque appel est fait. |
+| **Rôle NomaUBL** | Celui que la [correspondance des rôles](#role-map) donne pour ses rôles ; s'il en a plusieurs, le plus élevé. Un rôle absent de l'environnement est d'abord créé ([rôles standard](./roles.md#standard-roles)) ; à défaut, l'utilisateur est ignoré et le journal de l'exécution l'indique. |
+| **Mot de passe** | Aucun : l'utilisateur se connecte à Liberty Next et ses appels le désignent. |
+| **Administrateurs et super-utilisateurs** | Le titulaire du rôle *Administrateur de la facturation électronique* et un super-utilisateur agissent au nom du compte de l'application ([Les appels faits au nom du compte de l'application](../../installation/application.md#as-liberty)) et n'ont pas besoin de compte NomaUBL : aucun n'est créé ni modifié pour eux, celui qu'ils ont déjà reste tel quel — jamais désactivé comme un départ —, et le journal de l'exécution l'indique (*acts as Liberty's account*). |
+| **Départs** | Un compte créé par la tâche dont l'utilisateur n'a plus accès à NomaUBL — désactivé, supprimé, rôle retiré — est désactivé, jamais supprimé. |
+| **Autres comptes** | Un compte que la tâche n'a pas créé — l'`admin` de NomaUBL, un compte d'API, le compte de l'application — n'est jamais modifié. |
 
-Cliquer sur **Enregistrer** pour enregistrer ou sur **Annuler** pour annuler.
+Rien ne se règle utilisateur par utilisateur : ce qu'un utilisateur voit dans NomaUBL — sociétés, pages, actions — est ce que donne son rôle NomaUBL. Le journal de l'exécution détaille, environnement par environnement, les comptes créés, modifiés, désactivés et ignorés.
 
----
+Le lancement demande **Un seul utilisateur Liberty (vide : tous)**, **Environnements (vide : le principal seulement)** et **Simulation : dire seulement ce qui serait fait** — une simulation ne modifie rien et indique ce que ferait une exécution. La tâche travaille sur l'environnement principal, sauf si d'autres sont désignés : chaque nouvel environnement reçoit ses comptes par une exécution qui le nomme.
 
-## Suppression d'un utilisateur
+### La correspondance des rôles \{#role-map\}
 
-Cliquer sur **🗑** sur une ligne. Une confirmation navigateur s'affiche (`Delete user "X"?`). La confirmation supprime le compte immédiatement — aucune restauration possible (pas de soft delete). Préférer **Active = No** pour révoquer un accès temporairement.
+La correspondance des rôles et ses règles sont des paramètres de la tâche, modifiés dans **Nomaflow → Tâches → Utilisateurs Liberty vers NomaUBL** (*Paramètres partagés* — voir [Créer une tâche](../../../liberty/nomaflow/jobs/create.md#sections)) :
 
----
-
-## Messages de statut
-
-Des messages en ligne s'affichent sous le tableau :
-
-- `User created` / `User updated` / `User deleted` en cas de succès.
-- Le message d'erreur original renvoyé par l'API en cas d'échec (par ex. doublon d'identifiant, champ manquant).
+| Paramètre | À la livraison | Rôle du paramètre |
+|---|---|---|
+| `role_map` | `nomaubl_viewer = viewer, nomaubl_operator = operator, nomaubl_developer = developer, nomaubl_admin = admin` | Chaque rôle de Liberty Next et le rôle NomaUBL qu'il donne : lecteur → `viewer`, opérateur → `operator`, développeur → `developer`, administrateur → `admin`. |
+| `role_order` | `viewer, operator, developer, admin` | Du plus bas au plus élevé : le plus élevé des rôles d'un utilisateur l'emporte. |
+| `default_role` | `viewer` | Le rôle NomaUBL d'un rôle qui ouvre le menu de NomaUBL sans figurer dans la correspondance — dont *Lecteur – toutes applications*. |
+| `superuser_role` | vide | Le rôle NomaUBL minimum d'un super-utilisateur. Vide : un super-utilisateur ne compte que par ses rôles. |
+| `create_roles` | `yes` | Crée les [rôles standard](./roles.md#standard-roles) qui manquent dans un environnement ; `no` n'en crée jamais. |
 
 ---
 
@@ -177,11 +188,16 @@ Une application autorisée à agir pour les utilisateurs — un rôle avec **Agi
 
 ---
 
+## Accès
+
+**Paramétrage → Utilisateurs et sécurité → Sécurité**, *Pousser un utilisateur Liberty* et la synchronisation des utilisateurs sont donnés par le rôle *Administrateur de la facturation électronique*. Côté NomaUBL, créer, modifier et supprimer des comptes demande la fonction *Accès aux paramètres*, contrôlée par le serveur ([Droits contrôlés par le serveur](./roles.md#server-checks)) : les appels de la page Sécurité sont toujours faits au nom du compte de l'application, qui la détient. Chaque utilisateur enregistre lui-même son nom complet et son e-mail depuis sa fenêtre de profil — pas son rôle ni son statut.
+
+---
+
 ## Conseils & bonnes pratiques
 
-- **Aligner Username sur l'identifiant SSO / d'entreprise** dès que possible, même si NomaUBL n'est pas encore fédéré — la migration SSO future en sera grandement simplifiée.
-- **Définir un mot de passe initial robuste** à la création et laisser cochée *Require a new password at the first local login* : l'utilisateur choisit le sien à la première connexion.
-- **Préférer *Active = No* à la suppression** au départ d'un collaborateur — l'accès est immédiatement révoqué, la piste d'audit est conservée.
-- **Utiliser Reset Password avec parcimonie.** Quand les utilisateurs peuvent changer leur mot de passe ailleurs, ce champ sert principalement au déblocage après perte de mot de passe.
-- **Relancer *Initialize Database*** *(Database Connectors → NomaUBL)* sur un déploiement neuf si aucun utilisateur n'existe — l'opération provisionne le compte `admin` initial.
-- **Affecter un rôle à chaque utilisateur.** Sans rôle valide, l'utilisateur arrive sans permission et voit une navigation vide.
+- **Lancer la synchronisation des utilisateurs plutôt que créer les comptes à la main.** Une simulation indique d'abord quels comptes seraient créés et avec quel rôle ; activer la planification de nuit une fois le résultat vérifié.
+- **Aligner l'identifiant sur l'identifiant de l'entreprise** — celui de la connexion unique —, même avant sa mise en place.
+- **Laisser *Demander un nouveau mot de passe à la première connexion locale* coché** sur un compte créé avec un mot de passe, pour que l'utilisateur choisisse le sien.
+- **Désactiver plutôt que supprimer** au départ d'un collaborateur : l'historique reste lisible et l'accès cesse aussitôt.
+- **Rattacher chaque compte à un rôle.** Sans rôle valide, l'utilisateur arrive sans droits et voit un menu vide.

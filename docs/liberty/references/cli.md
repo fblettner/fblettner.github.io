@@ -75,7 +75,7 @@ liberty-admin migrate [--app X]… [--dry-run] [--target-connector C] [--revisio
                       [--plugins-dir D] [--stamp REV]
 ```
 
-Applies the pending schema migrations of each licensed app (the `plugins/<app>/db` modules) and records each run in **Liberty Next → Deploy → History → Upgrades**. With nothing pending, each app's upgrade still runs as a repair: a table its models declare and the database lacks is created, a missing column is added; a database in step is left as it is (*up-to-date*).
+Applies the pending schema migrations of each licensed app (the `plugins/<app>/db` modules) and records each run in **Liberty Next → Deploy → History → Upgrades**. With nothing pending, each app's upgrade still runs as a repair: a table its models declare and the database lacks is created, a missing column is added; a database in step is left as it is (*up-to-date*). The delivery brings every application's code: an application whose connector the installation does not have — never installed here, or uninstalled — is listed as `not-installed` and the command goes on (exit code `0`). A connector named with `--target-connector` that does not exist stays an error.
 
 Without `--app`, the command then applies the **declared tables** — the tables whose structure a SQL connector declares (see [A table's structure](../framework/table-structure.md)) — on each database of the connector: a missing table is created, what it lacks is added, a change that would lose data is refused and listed. The JSON printed carries `apps` and `tables`; each table line gives its connector, pool, table, status (`applied`, `up-to-date`, `pending`, `error`), the statements run and those refused. One table failing does not stop the others.
 

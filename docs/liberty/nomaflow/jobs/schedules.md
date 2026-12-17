@@ -176,7 +176,7 @@ One dialog sets, changes and removes a schedule. It opens from these places:
 | **Schedule** | Shown when the job has schedules: the one changed, or *A new schedule…*. |
 | **Name** | What the schedule is called — *Production nightly, Test weekly…*. Unique in its job. A new one is offered the job's name, then the job's name and a number. |
 | **Run it with** | One of the job's presets, or *The job as it is*. The preset gives its values, the steps it runs or skips and its log level — see [Presets and schedules](#presets). |
-| **Environment** | Shown when a connector runs on several databases: the pool the run works on, in place of the job's own **Environment**; blank, *the job's own*. See [Create a job](./create.md#environment). |
+| **Environment** | Shown when a connector runs on several databases or servers — an API connector with one server per environment, such as NomaUBL's instances: the pool the run works on, in place of the job's own **Environment**; blank, *the job's own*. See [Create a job](./create.md#environment). |
 | **Parameters** | The job's shared parameters, each with the value this schedule runs with — a list of choices for a parameter that offers one. A value left as the job's (or its preset's) follows it; several values are separated by commas, or `all` takes every value. |
 | **Schedule (cron)** | When it runs, said in words — see [below](#editor). |
 | **Timezone** | The time zone the schedule is evaluated in; blank, the job's. |

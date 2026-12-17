@@ -1,175 +1,139 @@
 ---
 title: Statuses
-description: "Define the invoice lifecycle statuses NomaUBL recognises: regulatory code, internal Tag, bilingual labels, the event name expected by the Plateforme Agréée, the Collect flag for PA polling, and the Groups that drive the dashboard counters and SQL filters. Search box, expandable per-status form, multi-select groups with coloured chips."
+description: "Define the invoice lifecycle statuses NomaUBL recognises: regulatory code, internal Tag, bilingual labels, the event name expected by the Plateforme Agréée, the Retrieved from the platform flag, and the Groups that drive the dashboard counters and SQL filters. A grid with filters, a form per status, the groups as coloured tags; the same screen for the e-reporting status catalogue."
 keywords: [NomaUBL, statuses, invoice lifecycle, e-invoicing, e-reporting, Plateforme Agréée, status code, status groups, InvoiceStatusCatalog, polling, dashboard, JD Edwards, SAP, NetSuite]
 ---
 
 # Statuses
 
-The **Statuses** editor defines the **lifecycle statuses** an invoice can take in NomaUBL — codes such as `200` *Deposited*, `205` *Payment received*, `9906` *In progress*. The same codes appear in **E-Invoicing → Actions**, in the **invoice detail modal** and in every dashboard widget.
+The **Status catalogue** defines the **lifecycle statuses** an invoice can take in NomaUBL — codes such as `200` *Deposited*, `205` *Payment received*, `9906` *In progress*. The same codes appear in **E-Invoicing → Actions**, in the **invoice detail modal** and in every dashboard widget.
 
 Each row binds a regulatory code to:
 
-- the **internal Tag** referenced by `InvoiceStatusCatalog` factory methods in Java;
+- the **internal Tag** by which NomaUBL's code names it;
 - the **bilingual labels** displayed in the UI;
-- the **PA Code** sent to the Plateforme Agréée API;
-- a **Collect** flag controlling whether the status is polled back from the PA;
+- the **Platform code** sent to the Plateforme Agréée API;
+- **Retrieved from the platform**, whether the status is read back from the platform;
 - the **Groups** that map the status to dashboard counters and SQL filters.
 
 The page applies to documents from any source system — JD Edwards, SAP, NetSuite or a custom ERP — once the source is mapped to UBL.
 
 ---
 
-## Opening the editor
+## Opening the setting \{#opening\}
 
-- Sidebar → **Configuration → System → Statuses** *(or `/settings/statuses` directly)*.
-- The list opens with every status currently declared, ordered by code. Use the search box to filter; click a row to expand it.
+- Access: **Setup → Administration → Settings → E-invoicing → Status catalogue**; the statuses of the e-reports are under **E-reporting → E-reporting status catalogue**, on the same screen.
+- The grid lists every status declared, one line per status: **Code**, **Tag**, **French label**, **English label**, **Platform code**, **Retrieved from the platform** and the **Groups** as coloured tags. **Advanced filters** and the column filters narrow it; **+ Add row** adds a status, **Bulk edit** changes several lines at once, and a line opens its form (*Status*), where the groups are ticked.
 
 ---
 
 ## At a glance
 
-<svg viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 394" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="status-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="status-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="status-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlsc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nlsc-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nlsc-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlsc-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="620" rx="14" fill="url(#status-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Invoice Status Definitions</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="240" y="84" width="240" height="28" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="102" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">🔍 Search code, tag, label, group…</text>
-  <text x="640" y="102" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">12 / 12</text>
-  <rect x="700" y="84" width="80" height="28" rx="6" fill="url(#status-g-blue)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="740" y="102" fill="#e2e8f0" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add status</text>
-
-  <rect x="240" y="124" width="540" height="34" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="144" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▸</text>
-  <text x="280" y="144" fill="#cbd5e1" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">9903</text>
-  <text x="320" y="144" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_SENT</text>
-  <text x="440" y="144" fill="#cbd5e1" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="600">Envoyée à la PA</text>
-  <text x="540" y="144" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">· Sent to PA</text>
-  <rect x="650" y="132" width="58" height="16" rx="8" fill="rgba(0,122,255,0.18)" stroke="rgba(0,122,255,0.40)" strokeWidth="1"/>
-  <text x="679" y="143" fill="rgb(0,122,255)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">In flight</text>
-  <rect x="712" y="132" width="48" height="16" rx="8" fill="rgba(0,122,255,0.18)" stroke="rgba(0,122,255,0.40)" strokeWidth="1"/>
-  <text x="736" y="143" fill="rgb(0,122,255)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Sent</text>
-
-  <rect x="240" y="170" width="540" height="350" rx="10" fill="rgba(74,158,255,0.04)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="260" y="192" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▾</text>
-  <text x="280" y="192" fill="#e2e8f0" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">9904</text>
-  <text x="320" y="192" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_REJECTED_PA_TECH</text>
-  <text x="500" y="192" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="700">Rejet technique PA</text>
-  <rect x="652" y="180" width="78" height="16" rx="8" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="691" y="191" fill="rgb(255,69,58)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Err · Tech</text>
-  <rect x="734" y="180" width="40" height="16" rx="8" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="754" y="191" fill="rgb(255,69,58)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Reject</text>
-
-  <line x1="240" y1="208" x2="780" y2="208" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="262" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE</text>
-  <rect x="262" y="232" width="120" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="272" y="249" fill="#e2e8f0" fontSize="11" fontFamily="ui-monospace, monospace">9904</text>
-
-  <text x="392" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TAG</text>
-  <rect x="392" y="232" width="120" height="26" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="402" y="249" fill="#64748b" fontSize="11" fontFamily="ui-monospace, monospace">STATUS_REJECTED_PA_TECH</text>
-  <text x="392" y="270" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif" fontStyle="italic">Read-only · referenced by Java factories</text>
-
-  <text x="522" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PA CODE</text>
-  <rect x="522" y="232" width="120" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="532" y="249" fill="#e2e8f0" fontSize="11" fontFamily="ui-monospace, monospace">fr_e_invoicing_9904</text>
-
-  <text x="652" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">POLLING</text>
-  <rect x="652" y="232" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="659" y="244" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <text x="675" y="245" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Collect from PA API</text>
-
-  <text x="262" y="298" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LABEL · FRENCH</text>
-  <rect x="262" y="304" width="250" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="272" y="321" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif">Rejet technique PA</text>
-
-  <text x="522" y="298" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LABEL · ENGLISH</text>
-  <rect x="522" y="304" width="250" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="532" y="321" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif">Rejected — Tech</text>
-
-  <text x="262" y="358" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GROUPS</text>
-  <text x="262" y="372" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif" fontStyle="italic">Top-level (counters / SQL) + funnel stages (charts)</text>
-
-  <rect x="262" y="384" width="160" height="28" rx="6" fill="rgba(0,122,255,0.18)" stroke="rgba(0,122,255,0.40)" strokeWidth="1.2"/>
-  <rect x="270" y="392" width="12" height="12" rx="2" fill="rgb(0,122,255)" stroke="rgb(0,122,255)" strokeWidth="1"/>
-  <text x="276" y="402" fill="white" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✓</text>
-  <text x="290" y="402" fill="rgb(0,122,255)" fontSize="10" fontFamily="system-ui, sans-serif" fontWeight="600">In flight</text>
-
-  <rect x="430" y="384" width="160" height="28" rx="6" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1.2"/>
-  <rect x="438" y="392" width="12" height="12" rx="2" fill="rgb(255,69,58)" stroke="rgb(255,69,58)" strokeWidth="1"/>
-  <text x="444" y="402" fill="white" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✓</text>
-  <text x="458" y="402" fill="rgb(255,69,58)" fontSize="10" fontFamily="system-ui, sans-serif" fontWeight="600">Error · Tech</text>
-
-  <rect x="598" y="384" width="174" height="28" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <rect x="606" y="392" width="12" height="12" rx="2" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="626" y="402" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Error · Business</text>
-
-  <rect x="262" y="420" width="160" height="28" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <rect x="270" y="428" width="12" height="12" rx="2" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="290" y="438" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Terminal</text>
-
-  <rect x="430" y="420" width="160" height="28" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <rect x="438" y="428" width="12" height="12" rx="2" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="458" y="438" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Stage · Created</text>
-
-  <rect x="598" y="420" width="174" height="28" rx="6" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1.2"/>
-  <rect x="606" y="428" width="12" height="12" rx="2" fill="rgb(255,69,58)" stroke="rgb(255,69,58)" strokeWidth="1"/>
-  <text x="612" y="438" fill="white" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✓</text>
-  <text x="626" y="438" fill="rgb(255,69,58)" fontSize="10" fontFamily="system-ui, sans-serif" fontWeight="600">Stage · Rejected</text>
-
-  <rect x="240" y="532" width="540" height="34" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="552" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▸</text>
-  <text x="280" y="552" fill="#cbd5e1" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">9905</text>
-  <text x="320" y="552" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_REJECTED_PA_FUNC</text>
-  <text x="466" y="552" fill="#cbd5e1" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="600">Rejet fonctionnel PA</text>
-  <rect x="600" y="540" width="100" height="16" rx="8" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="650" y="551" fill="rgb(255,159,10)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Err · Business</text>
-  <rect x="704" y="540" width="56" height="16" rx="8" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="732" y="551" fill="rgb(255,69,58)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Reject</text>
-
-  <rect x="240" y="578" width="540" height="34" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="598" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▸</text>
-  <text x="280" y="598" fill="#cbd5e1" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">200</text>
-  <text x="320" y="598" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_DEPOSITED</text>
-  <text x="440" y="598" fill="#cbd5e1" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="600">Déposée · Deposited</text>
-  <rect x="600" y="586" width="80" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="640" y="597" fill="rgb(50,215,75)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Terminal</text>
-  <rect x="684" y="586" width="76" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="722" y="597" fill="rgb(50,215,75)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Approved</text>
-
-  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Search box</text>
-  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">code · tag · labels · PA · groups</text>
-  <line x1="200" y1="100" x2="240" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="820" y="170" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Group chips</text>
-  <text x="830" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">colour mirrors top-level / stage</text>
-  <line x1="820" y1="186" x2="780" y2="186" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="20" y="240" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tag · read-only</text>
-  <text x="30" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">renaming would break Java</text>
-  <line x1="200" y1="256" x2="240" y2="252" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="820" y="240" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Polling</text>
-  <text x="830" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Collect from PA API</text>
-  <line x1="820" y1="256" x2="780" y2="248" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="820" y="392" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="407" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Multi-select groups</text>
-  <text x="830" y="420" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">top-level + funnel stages</text>
-  <line x1="820" y1="408" x2="780" y2="400" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
+  <rect x="220" y="18" width="760" height="348" rx="14" fill="url(#nlsc-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Settings</text>
+  <rect x="240" y="62" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="279.0" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Settings</text>
+  <text x="330" y="77" fill="#94a3b8" fontSize="10.5" fontFamily="system-ui, sans-serif">E-invoicing</text>
+  <text x="400.68" y="77" fill="#64748b" fontSize="10.5" fontFamily="system-ui, sans-serif">›</text>
+  <text x="412.68" y="77" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Status catalogue</text>
+  <rect x="905" y="62" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="932.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="853" y="62" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="875.0" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copy</text>
+  <text x="240" y="108" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Invoice status codes, labels, groups and platform codes</text>
+  <rect x="240" y="118" width="111" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="295.5" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Advanced filters</text>
+  <rect x="359" y="118" width="72" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="395.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add row</text>
+  <rect x="439" y="118" width="72" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="475.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Bulk edit</text>
+  <rect x="240" y="152" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE</text>
+  <text x="296" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TAG</text>
+  <text x="460" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FRENCH LABEL</text>
+  <text x="564" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENGLISH LABEL</text>
+  <text x="672" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PLATFORM CODE</text>
+  <text x="754" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RETRIEVED</text>
+  <text x="818" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GROUPS</text>
+  <rect x="240" y="184" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">205</text>
+  <text x="296" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_APPROVED</text>
+  <text x="460" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Approuvée</text>
+  <text x="564" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Approved</text>
+  <text x="672" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="189.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="200.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="189.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="846.0" y="200.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Terminal</text>
+  <rect x="240" y="214" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">207</text>
+  <text x="296" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_DISPUTED</text>
+  <text x="460" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">En litige</text>
+  <text x="564" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Disputed</text>
+  <text x="672" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="219.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="230.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="219.0" width="94" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="865.0" y="230.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Error · business</text>
+  <rect x="240" y="244" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">212</text>
+  <text x="296" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_PAYMENT_RECEIPT</text>
+  <text x="460" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Encaissée</text>
+  <text x="564" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Payment received</text>
+  <text x="672" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="249.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="249.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="846.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Terminal</text>
+  <rect x="240" y="274" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">213</text>
+  <text x="296" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_REJECTED</text>
+  <text x="460" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Rejetée</text>
+  <text x="564" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Rejected</text>
+  <text x="672" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="279.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="290.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="279.0" width="98" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="867.0" y="290.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Error · technical</text>
+  <rect x="240" y="304" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">9903</text>
+  <text x="296" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_SENT_TO_PA</text>
+  <text x="460" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Envoi à la PA</text>
+  <text x="564" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Sent to PA</text>
+  <text x="672" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="309.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="765.0" y="320.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="818" y="309.0" width="60" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="848.0" y="320.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">In flight</text>
+  <text x="240" y="350" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">A row opens its form: the groups ticked as coloured tags</text>
+  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Find a status</text>
+  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">filters on every column</text>
+  <line x1="200" y1="117.0" x2="240" y2="129" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tag</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">never changed: the code names it</text>
+  <line x1="200" y1="217.0" x2="300" y2="206" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="1000" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Add row</text>
+  <text x="1010" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a status of your own</text>
+  <line x1="1000" y1="117.0" x2="431" y2="129" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Retrieved</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">read from the platform</text>
+  <line x1="1000" y1="217.0" x2="776" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="1000" y="270" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="285" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Groups</text>
+  <text x="1010" y="298" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">counters and funnel stages</text>
+  <line x1="1000" y1="287.0" x2="880" y2="266" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
 </svg>
 
 ---
@@ -179,14 +143,16 @@ The page applies to documents from any source system — JD Edwards, SAP, NetSui
 | Column | Example | Description |
 |---|---|---|
 | **Code** | `200` | Regulatory status code stored in the database (`tableHeader`). The canonical identifier of the status across NomaUBL. |
-| **Tag** *(read-only)* | `STATUS_DEPOSITED` | Internal name referenced by `InvoiceStatusCatalog` factory methods in Java. The editor displays it as read-only — renaming would break Java callers silently. |
-| **Label · French** | `Déposée` | Human-readable French label shown in the UI when the active locale is French. |
-| **Label · English** | `Deposited` | Human-readable English label shown in the UI when the active locale is English. |
-| **PA Code(s)** | `fr_e_invoicing_200` | Event name sent to the Plateforme Agréée API — placed in the `names[]` payload of status calls. **Several codes, comma-separated**, may map to this one status, so a single list serves invoices whose statuses arrive from different sources (your main platform and Chorus Pro, say) without duplicating it. Each code must match what its PA expects exactly. **Left empty** on a row with *Collect from PA API* ticked, the status is matched on its own code — what a CDAR-based platform returns — so the shipped list works as is; such implicit codes are kept out of the `names[]` filter sent to PAs that filter server-side. |
-| **Polling — Collect from PA API** | checkbox | When ticked, NomaUBL polls this status from the PA API on every *Sync → Retrieve Statuses* run. Untick to skip a status during polling. |
-| **Groups** | multi-select | Top-level counter and funnel stage the status belongs to — drives the dashboard widgets and the SQL filters in `DashboardApi`. See [Groups](#groups) below. |
+| **Tag** *(read-only)* | `STATUS_DEPOSITED` | Internal name by which NomaUBL's code names the status. Never changed. |
+| **French label** | `Déposée` | Human-readable French label shown in the UI when the active locale is French. |
+| **English label** | `Deposited` | Human-readable English label shown in the UI when the active locale is English. |
+| **Platform code** | `fr_e_invoicing_200` | Event name sent to the Plateforme Agréée API — placed in the `names[]` payload of status calls. **Several codes, comma-separated**, may map to this one status, so a single list serves invoices whose statuses arrive from different sources (your main platform and Chorus Pro, say) without duplicating it. Each code must match what its PA expects exactly. **Left empty** on a row with *Retrieved from the platform* ticked, the status is matched on its own code — what a CDAR-based platform returns — so the shipped list works as is; such implicit codes are kept out of the `names[]` filter sent to PAs that filter server-side. |
+| **Retrieved from the platform** | checkbox | When ticked, NomaUBL retrieves this status from the platform on every status retrieval. Untick to skip a status. |
+| **Groups** | multi-select | Top-level counter and funnel stage the status belongs to — drives the dashboard counters and filters. See [Groups](#groups) below. |
 
-Use **+ Add status** to create a row. The new row opens immediately with empty fields. Click any row header to expand or collapse the form; click the **×** icon on the right of the header to delete the row.
+A change starts from the status as it stands: the fields not changed keep their value. A line's menu deletes it.
+
+The statuses 212 *Encaissée* and 211 *Paiement transmis* are also those NomaUBL **sends** to the platform as lifecycle status flows (CDAR) — see [Statuses sent](../../sync/statuses-sent.md).
 
 ---
 
@@ -223,10 +189,10 @@ The `/api/status-codes/groups` endpoint serves the merged map, and the React `st
 ## How the fields are wired together
 
 - **Code** is the source of truth in the database (`tableHeader`).
-- **Tag** is what application code consumes, through `InvoiceStatusCatalog` factory methods. The editor protects it.
-- **Label · French / English** drive the UI text. Both should be filled — when a label is empty the UI falls back to the Code.
-- **PA Code** is the contract with the Plateforme Agréée. If the PA renames an event, only the `paCode` here needs to change — the Tag stays stable, so Java code is unaffected.
-- **Collect** controls the polling loop driven by *Sync → Retrieve Statuses*. Statuses set only locally (e.g. internal validation results) usually have *Collect* off.
+- **Tag** is what NomaUBL's code names the status by. It is read only.
+- **French label / English label** drive the screen text. Both should be filled — when a label is empty the UI falls back to the Code.
+- **Platform code** is the contract with the Plateforme Agréée. If the platform renames an event, only the platform code needs to change — the Tag stays stable.
+- **Retrieved from the platform** controls the status retrieval. Statuses set only locally (e.g. internal validation results) usually have it off.
 - **Groups** flow into the dashboard counters via `/api/status-codes/groups`. A status with no group is effectively invisible to the dashboard.
 
 ---
@@ -234,10 +200,10 @@ The `/api/status-codes/groups` endpoint serves the merged map, and the React `st
 ## Tips & best practices
 
 - **Keep Codes aligned with the regulation.** They are the lingua franca between NomaUBL, the PA and downstream tooling — do not invent custom codes.
-- **Treat the Tag as a stable internal contract.** It is read-only on purpose; if you genuinely need to rename one, do it in `InvoiceStatusCatalog` *and* in this template in the same commit.
+- **Treat the Tag as a stable internal contract.** It is read only on purpose: NomaUBL's code names the status by it.
 - **Match PA Codes exactly to your PA's catalog.** A typo in `fr_e_invoicing_xxx` produces silent integration failures (the PA rejects unknown event names).
-- **Tick Collect only on statuses the PA actually emits.** Polling for unsupported statuses wastes API calls and pollutes logs with empty results.
+- **Tick *Retrieved from the platform* only on statuses the platform actually emits.** Polling for unsupported statuses wastes API calls and pollutes logs with empty results.
 - **Assign at least one top-level group to every active status.** Otherwise the *In flight / Rejected — IT / Rejected — Business* hero cards on the dashboard will undercount.
 - **A status can sit in two top-level groups.** A locally-rejected validation that the PA never sees can be both `errorTech` and `terminal` — the dashboard will count it once per axis.
-- **Use the search box.** Searching for a partial label or PA Code is faster than scrolling through the full list, especially after a regulation update that adds five or six new codes.
-- **Bilingual labels are not optional.** Both *Label · French* and *Label · English* should be filled — the UI falls back to the Code when the active locale's label is empty, which is unhelpful.
+- **Use the filters.** Filtering on a partial label or platform code is faster than scrolling through the full list, especially after a regulation update that adds five or six new codes.
+- **Bilingual labels are not optional.** Both *French label* and *English label* should be filled — the UI falls back to the Code when the active locale's label is empty, which is unhelpful.

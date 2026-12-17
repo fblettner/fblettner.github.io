@@ -167,6 +167,8 @@ NomaUBL is a **single-tenant, on-premise platform** that owns the entire pipelin
   </div>
 </div>
 
+NomaUBL opens from the application switcher, in the group *E-invoicing*: the screens go through NomaUBL's API as the signed-in user, and the server keeps the data, the settings and the processing — see [The application at a glance](#at-a-glance) and the [menu map](#menu-map).
+
 ---
 
 ## The full pipeline, on one platform
@@ -494,9 +496,9 @@ Different teams hit the platform for different reasons. NomaUBL is built so each
 
 | Persona | Primary surface | Outcome |
 |---|---|---|
-| **Finance & Accounting** | *Application* tab — Dashboard, E-Invoicing, E-Reporting | Daily invoice ops without leaving NomaUBL: send, dispute, recover, follow up. |
-| **IT & Integration** | *Sync*, *Processing*, *Management* tabs — and the CLI | Reliable batch operations, observable errors, deployable configurations. |
-| **Compliance & Audit** | *References* tab + *History* on every invoice | A complete, signed audit trail of every state and decision — local, queryable, append-only. |
+| **Finance & Accounting** | *Daily* — Billing overview, E-Invoicing, E-reporting, VAT declaration | Daily invoice ops without leaving NomaUBL: send, dispute, recover, follow up. |
+| **IT & Integration** | *Sync*, *Integrity*, *Processing*, *IT*, *Setup* — and the CLI | Reliable batch operations, observable errors, deployable configurations. |
+| **Compliance & Audit** | *Documentation*, *Reports* + the *History* of every invoice | A complete, signed audit trail of every state and decision — local, queryable, append-only. |
 
 ---
 
@@ -533,16 +535,16 @@ Different teams hit the platform for different reasons. NomaUBL is built so each
   <div style={{padding: '20px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', position: 'relative'}}>
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>1</div>
     <div style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#4a9eff', fontWeight: 700, marginBottom: '8px'}}>Install</div>
-    <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Lay out an environment</div>
-    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Run <code>java -jar nomaubl.jar -install /opt/nomaubl/demo</code> to provision the directory tree, embedded XSL framework and starter config.</div>
-    <Link to="/nomaubl/management/command-line" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Command Line</Link>
+    <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Install the server and the application</div>
+    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Run <code>nomaubl.sh install /opt/nomaubl/demo</code> to provision the directory tree, embedded XSL framework and starter config, then install the NomaUBL application in Liberty Next.</div>
+    <Link to="/nomaubl/installation/overview" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Installation</Link>
   </div>
   <div style={{padding: '20px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', position: 'relative'}}>
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>2</div>
     <div style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#4a9eff', fontWeight: 700, marginBottom: '8px'}}>Configure</div>
     <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Connect your data</div>
-    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Edit <code>config.json</code> to point at your DB, ERP source, Plateforme Agréée and SMTP server. Initialize the database from the UI.</div>
-    <Link to="/nomaubl/configuration" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Configuration</Link>
+    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Point NomaUBL at its database, your ERP source, the Plateforme Agréée and the SMTP server from <em>Setup → Administration → Settings</em>, then initialise the database.</div>
+    <Link to="/nomaubl/installation/configure" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Configuration</Link>
   </div>
   <div style={{padding: '20px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', position: 'relative'}}>
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>3</div>
@@ -555,10 +557,229 @@ Different teams hit the platform for different reasons. NomaUBL is built so each
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>4</div>
     <div style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#4a9eff', fontWeight: 700, marginBottom: '8px'}}>Run</div>
     <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Process &amp; track</div>
-    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Start <code>nomaubl.sh start &lt;env&gt;</code>, drop a sample invoice into <code>input/</code>, watch it flow through extract → UBL → validate → submit → track in real time.</div>
+    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Start <code>nomaubl.sh start &lt;env&gt;</code>, drop a sample invoice into <code>input/</code>, follow it in <em>Daily → E-Invoicing</em> through extract → UBL → validate → submit → track.</div>
     <Link to="/nomaubl/application/dashboard" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Application</Link>
   </div>
 </div>
+
+---
+
+## The application at a glance \{#at-a-glance\}
+
+NomaUBL opens from the application switcher, in the group *E-invoicing*, next to the installation's other applications. Its screens read and write through NomaUBL's API **as the signed-in user, with his NomaUBL rights**: validation, platform exchanges, numbering and notifications are the server's, whatever the source system — JD Edwards, SAP, NetSuite or a custom ERP. Each user picks the **NomaUBL environment** — production, test, training — under the application list, and every screen, dashboard and action follows it.
+
+<svg viewBox="0 0 1200 408" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="gsa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="gsa-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="gsa-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="gsa-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="376" rx="14" fill="url(#gsa-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">The NomaUBL application</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Opened from the application switcher; the server keeps the data, the settings and the processing.</text>
+  <rect x="240" y="82" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="98.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Daily</text>
+  <rect x="240" y="112" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="128.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Reference data</text>
+  <rect x="240" y="142" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="158.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Sync</text>
+  <rect x="240" y="172" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="188.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Integrity</text>
+  <rect x="240" y="202" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="218.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Processing</text>
+  <rect x="240" y="232" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="248.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">IT</text>
+  <rect x="240" y="262" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="278.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Reports</text>
+  <rect x="240" y="292" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="308.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Documentation</text>
+  <rect x="240" y="322" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="338.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Setup</text>
+  <rect x="480" y="140" width="190" height="52" rx="8" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="575.0" y="163.0" fill="#4a9eff" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL's API</text>
+  <text x="575.0" y="178.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">as the signed-in user</text>
+  <rect x="480" y="262" width="190" height="52" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
+  <text x="575.0" y="285.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL's database</text>
+  <text x="575.0" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Data Explorer · invoicing tables</text>
+  <rect x="740" y="104" width="220" height="46" rx="8" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1.2"/>
+  <text x="850.0" y="124.0" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL · prod</text>
+  <text x="850.0" y="139.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">API · settings · processing</text>
+  <rect x="740" y="164" width="220" height="46" rx="8" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1.2"/>
+  <text x="850.0" y="184.0" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL · test</text>
+  <text x="850.0" y="199.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">one server per environment</text>
+  <rect x="740" y="262" width="220" height="52" rx="8" fill="rgba(255,159,10,0.10)" stroke="rgba(255,159,10,0.50)" strokeWidth="1.2"/>
+  <text x="850.0" y="285.0" fill="#fb923c" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL's tables</text>
+  <text x="850.0" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ JD Edwards F0101 · F03B11 · F0411</text>
+  <line x1="410" y1="94" x2="478" y2="158" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="410" y1="214" x2="478" y2="168" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="410" y1="94" x2="478" y2="282" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" markerEnd="url(#gsa-flow)"/>
+  <line x1="670" y1="160" x2="738" y2="128" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="670" y1="172" x2="738" y2="186" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="670" y1="288" x2="738" y2="288" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="240" y1="358" x2="960" y2="358" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="365" width="41" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="260.5" y="377.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">roles</text>
+  <rect x="287" y="365" width="127" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="350.5" y="377.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">each user's own account</text>
+  <rect x="420" y="365" width="79" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="459.5" y="377.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Nomaflow jobs</text>
+  <rect x="505" y="365" width="79" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="544.5" y="377.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Data Explorer</text>
+  <rect x="590" y="365" width="60" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="620.0" y="377.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">assistant</text>
+  <rect x="656" y="365" width="103" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="707.5" y="377.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">environment picker</text>
+  <rect x="765" y="365" width="79" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="804.5" y="377.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">ERP invoicing</text>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The application's menu</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nine groups, by use</text>
+  <line x1="200" y1="99.0" x2="240" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="20" y="324" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="339" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Around the invoices</text>
+  <text x="30" y="352" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">rights, jobs, assistant</text>
+  <line x1="200" y1="341.0" x2="240" y2="374" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Settings on the server</text>
+  <text x="1010" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">edited from Setup</text>
+  <line x1="1000" y1="97.0" x2="962" y2="120" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Every call</text>
+  <text x="1010" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">through NomaUBL's API</text>
+  <line x1="1000" y1="157.0" x2="672" y2="157" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One environment picked</text>
+  <text x="1010" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">by each user</text>
+  <line x1="1000" y1="213.0" x2="962" y2="192" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Data Explorer</text>
+  <text x="1010" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">reads the tables in place</text>
+  <line x1="1000" y1="297.0" x2="962" y2="290" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+</svg>
+
+| Part | What it does |
+|---|---|
+| **The menu** | Nine groups, by use — the [menu map](#menu-map) below names the page of each entry. |
+| **NomaUBL's API** | Every read, resend and saved setting goes through it as the user who acts; an action is offered only when his roles allow it — see [Roles](./configuration/security/roles.md). |
+| **NomaUBL's database** | Read in place by the [Data Explorer](./application/explorer.md), beside the source application's data — JD Edwards' address book, receivables and payables as standard; it also holds the tables of [invoicing into the ERP](./application/invoicing.md). |
+| **Around the invoices** | Predefined [roles](./configuration/security/roles.md) and one NomaUBL [account per user](./configuration/security/users.md), NomaUBL's [jobs](./sync/scheduled-jobs/overview.md) scheduled by [Nomaflow](../liberty/nomaflow/overview.md), the [assistant](./application/ai-capabilities.md), the [notifications](./application/notifications.md) in the bell, the [environment picker](./installation/application.md#environments), invoices [entered in the ERP](./management/erp-integrations.md). |
+
+Installing the application and connecting it to the server: [Install the application](./installation/application.md).
+
+---
+
+## Menu map \{#menu-map\}
+
+The menu groups the entries by use. Each entry below opens the page that documents it.
+
+### Daily \{#menu-daily\}
+
+| Entry | What it is for |
+|---|---|
+| [Billing overview](./application/billing-overview.md) | The invoices of the period in amounts, compared with the previous period. |
+| [Operations](./application/dashboard.md) | What the team has to handle on the period: the work queues, the invoices blocked the longest. |
+| [Statistics](./application/statistics.md) | Where the invoices stand, how they flowed, how long the open ones have waited. |
+| [Data Explorer](./application/explorer.md) | Analyses of the invoices, with the source application's data, without SQL. |
+| [E-Invoicing](./application/invoices.md) | The invoices issued and received: search, open, act on one or a selection — the [invoice window](./application/invoice-detail.md) and its [actions](./application/invoice-actions.md). |
+| [E-Documents](./application/edocuments.md) | Every document captured, with its source and its UBL. |
+| [E-directory](./application/edirectory.md) | A company looked up by name, SIREN or SIRET, and whether the directory can reach it. |
+| [VAT declaration](./application/vat-declaration.md) | The VAT of a period on the declaration's rows, down to the invoices. |
+| [E-reporting](./application/ereporting.md) | The e-reporting declarations: generate, follow, resend. |
+| [Statuses sent](./sync/statuses-sent.md) | The lifecycle statuses sent to the platform, and its acknowledgement. |
+| [Notifications](./application/notifications.md) | The user's inbox of NomaUBL notices. |
+
+### Reference data \{#menu-reference\}
+
+| Entry | What it is for |
+|---|---|
+| [Items](./application/reference-data.md#items) | The items an invoice line starts from. |
+| [Address book](./application/reference-data.md#address-book) | The customers and the suppliers. |
+| [Business units](./application/reference-data.md#business-units) | The business units an invoice is posted under. |
+| [Accounts](./application/reference-data.md#accounts) | The G/L accounts of the lines. |
+| [Tax codes](./application/reference-data.md#tax-codes) | The ERP's tax codes and their VAT rates, read only. |
+
+Copied from JD Edwards by a job — the items, the address book, the business units and the accounts can also be typed by hand; see [Reference data](./application/reference-data.md#sync).
+
+### Sync \{#menu-sync\}
+
+| Entry | What it is for |
+|---|---|
+| [Scheduled jobs](./sync/scheduled-jobs/overview.md) | NomaUBL's background jobs: state, interval, last runs. |
+| [Platform import](./sync/import.md) | The job that confirms the platform imported the invoices sent. |
+| [Status retrieval](./sync/retrieve-statuses.md) | The job that applies the platform's lifecycle statuses to the invoices. |
+| [Documents to process](./sync/fetch-input.md) | The documents waiting in a folder or in the print queue, processed on demand; the [watched folders](./management/watched-folders.md). |
+
+### Integrity \{#menu-integrity\}
+
+| Entry | What it is for |
+|---|---|
+| [Status integrity](./sync/retrieve-statuses.md#integrity-checks) | The platform's events compared with NomaUBL's, the missing ones recorded. |
+| [Lifecycle order](./sync/retrieve-statuses.md#integrity-checks) | The events out of order or contradicting their invoice, cleaned. |
+| [Platform UUID](./sync/retrieve-statuses.md) | The invoices sent without a platform identifier, looked up on the platform. |
+| [Integrity checks](./application/reports/overview.md#integrity) | SQL checks comparing the source system with NomaUBL. |
+
+The same checks run every day as [lifecycle checks](./sync/scheduled-jobs/lifecycle-checks.md).
+
+### Processing \{#menu-processing\}
+
+| Entry | What it is for |
+|---|---|
+| [Process](./processing/document.md) | One document processed on demand. |
+| [Extract and process](./processing/extract-and-process.md) | Documents extracted, then processed. |
+| [Validate only](./ubl-tools/validate.md) | A UBL checked without being sent. |
+| Extraction → [Archive](./extract/extract-archive.md), [JDE server](./extract/extract-ftp.md), [BI Publisher](./extract/extract-bip.md) | Source documents taken from the archive, from the JD Edwards server, or from BI Publisher's print queue. |
+
+### IT \{#menu-it\}
+
+| Entry | What it is for |
+|---|---|
+| [IT dashboard](./application/tech-dashboard.md) | The server's health, the recoveries, the processing of the last days. |
+| Diagnostics → [Failing rules](./application/diagnostics/integration-errors.md), [Integration events](./application/diagnostics/integration-errors.md) | The validation findings, by rule or by event. |
+| Diagnostics → [Failures](./application/diagnostics/failures.md) | Every failure in one list, the unresolved ones first. |
+| Diagnostics → [Processing log](./application/diagnostics/processing-log.md) | Each run, step by step. |
+| Diagnostics → [Integration log](./management/erp-integrations.md#log) | Every invoice sent to the ERP. |
+| [Server log](./application/diagnostics/server-log.md) | The end of the server's log, filtered by level and module. |
+| [Notification rules](./management/notification-rules.md) | Which status changes notify whom, and through which channels. |
+
+### Reports \{#menu-reports\}
+
+| Entry | What it is for |
+|---|---|
+| [Audit report](./application/reports/audit-report.md) | The e-invoicing of a period audited, as a PDF or Markdown file. |
+| [Implementation report](./application/reports/implementation-report.md) | The documentation of the environment's setup, as a PDF or Markdown file. |
+| [Technical report](./application/reports/technical-report.md) | The developer documentation of the release, as a PDF or Markdown file. |
+
+### Documentation \{#menu-documentation\}
+
+| Entry | What it is for |
+|---|---|
+| Documentation site | This documentation, in a new tab. |
+| Releases → [Release notes](./release-notes.md), [Upgrades](./installation/upgrade.md#upgrade-history) | What each release brought; the installs and upgrades of the environment, with their report. |
+| E-invoicing → [Status reference](./references/status-reference.mdx), [Reason codes](./references/reason-codes.mdx), [UBL reference](./references/ubl-reference.mdx), [Business rules](./references/business-rules.mdx), Business rules guidance, [Rule sets](./ubl-tools/rule-sets.md), [Schematrons](./references/schematrons.md) | The statuses, codes, fields and rules of e-invoicing. |
+| Developer → [Tables](./references/database-tables.md), [Configuration keys](./references/developer.md), Flows, [API](/nomaubl/api-reference/) | NomaUBL's reference for IT. |
+
+### Setup \{#menu-setup\}
+
+*Setup* is grouped by use: *Documents*, *Integrations*, *Users & security*, *Administration*.
+
+| Entry | What it is for |
+|---|---|
+| Documents → [Document editor](./management/documents.md) | How each source document becomes an invoice. |
+| Documents → [XSL editor](./ubl-tools/xsl-editor.md) | The mapping of a source to UBL. |
+| Documents → [UBL defaults](./ubl-tools/ubl-defaults/overview.md) | The values the UBL takes when the source does not give them. |
+| Documents → [PDF templates](./management/pdf-templates.md) | The layout of the readable PDF. |
+| Documents → [PDF to XML](./processing/pdf-to-xml.md) | How a PDF invoice is read. |
+| Integrations → [ERP integrations](./management/erp-integrations.md) | How an invoice is entered in the ERP. |
+| Integrations → [Invoice templates](./application/invoicing.md#templates) | The templates a new invoice starts from. |
+| Integrations → [Actions](./management/actions.md) | The connector calls behind the seller actions. |
+| Users & security → [Security](./configuration/security/users.md) | NomaUBL's accounts and [roles](./configuration/security/roles.md). |
+| Users & security → Liberty users to NomaUBL | The job that gives each user his NomaUBL account — see [Users](./configuration/security/users.md). |
+| Administration → [Settings](./configuration/settings-overview.md) | NomaUBL's settings, grouped by area. |
+| Administration → [Promotion](./management/promotion.md) | Configuration moved from one environment to another. |
+| Administration → [File versions](./management/file-versions.md) | The environment's files, their versions and packages. |
+| Administration → [Demo corpus](./installation/demo-corpus.md) | A demonstration environment filled with fictitious invoices. |
 
 ---
 

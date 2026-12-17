@@ -1,256 +1,190 @@
 ---
 title: Roles
-description: "Manage NomaUBL roles: row-based grants stored in F564254 across four tabs — Access (pages + features), Actions (per-action whitelist), Data scope (companies + row filters), Members. Card list with copy / delete, friendly page labels from the sidebar i18n, granular per-button action grants and column-based row filters that gate the list views, the per-row endpoints and the rendered PDF stream."
-keywords: [NomaUBL, roles, permissions, RBAC, F564254, PMROLE, PMCRAPPID, page permissions, action whitelist, row filter, settings access, read-only, companies, copy role, JD Edwards, SAP, NetSuite]
+description: "Manage NomaUBL's roles in Setup → Users & security → Security → Roles: five stages — Access (features, pages, entry forms), Actions (only the actions ticked), Companies, Row filters, Members —, Copy, Create the standard roles (operator, developer), the predefined e-invoicing roles and Reader, every application, actions offered by the user's NomaUBL role, and the rights the server checks."
+keywords: [NomaUBL, roles, permissions, RBAC, F564254, page permissions, action whitelist, row filter, settings access, read-only, companies, copy role, standard roles, predefined roles, reader, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Roles
 
-This screen manages NomaUBL's **role-based access control**. Each role bundles four kinds of grant:
+NomaUBL's **roles** decide what each account sees and may do. Access: **Setup → Users & security → Security**, tab **Roles**. Each role bundles:
 
-- A list of **pages** the role can reach.
-- A per-action **whitelist** of operations the role is allowed to perform (Edit, Delete, Resend, Push status…).
-- A **data scope** — the companies the role is restricted to **and** optional row filters that narrow the visible rows by column value.
-- The **members** assigned to the role.
+- the **features** and the **pages** it reaches, and the invoice **entry forms** it uses;
+- the **actions** it may perform (resend, delete, push a status…);
+- its **data scope** — the companies it is restricted to and optional **row filters** that narrow the rows by value;
+- its **members**, the accounts holding it.
 
-Roles are application-wide and source-agnostic — they apply equally whether NomaUBL is plugged into JD Edwards, SAP, NetSuite or a custom ERP. Default roles (`admin`, `viewer`) are seeded by the **Initialize Database** action in *Database Connectors → NomaUBL*.
-
----
-
-## Opening the editor
-
-- Sidebar → **Configuration → Security → Roles**.
-- The page opens with every existing role as a card. Click any card to expand the edit panel below the list. Use **+ New Role** at the top right to start from scratch — the same edit panel opens with the **Name** field unlocked.
+Roles are application-wide and source-agnostic — they apply equally whether NomaUBL is plugged into JD Edwards, SAP, NetSuite or a custom ERP. The default roles `admin` and `viewer` are created by **Initialize the database** ([NomaUBL database](../database-connectors/nomaubl.md#initialize)); `operator` and `developer` by [Create the standard roles](#standard-roles).
 
 ---
 
 ## At a glance
 
-<svg viewBox="0 0 1040 760" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="role-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="role-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="role-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.10"/></linearGradient>
+    <marker id="nlrole-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nlrole-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nlrole-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlrole-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="620" height="720" rx="14" fill="url(#role-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Roles</text>
-  <rect x="740" y="30" width="80" height="22" rx="5" fill="url(#role-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="780" y="45" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">+ New Role</text>
-  <line x1="220" y1="68" x2="840" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="240" y="84" width="580" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="108" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="700">admin</text>
-  <text x="316" y="108" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Full access — settings, all pages, all companies</text>
-  <text x="630" y="108" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">2 users</text>
-  <rect x="682" y="96" width="48" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="706" y="107" fill="rgb(50,215,75)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Admin</text>
-  <rect x="746" y="93" width="22" height="22" rx="4" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="757" y="108" fill="#94a3b8" fontSize="10" textAnchor="middle">⎘</text>
-  <rect x="772" y="93" width="22" height="22" rx="4" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="783" y="108" fill="#f87171" fontSize="10" textAnchor="middle">🗑</text>
-
-  <rect x="240" y="130" width="580" height="38" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="260" y="154" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="700">customer_acme</text>
-  <text x="346" y="154" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">External customer — only their own invoices (UHALKY = 123456)</text>
-  <text x="630" y="154" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">3 users</text>
-  <rect x="682" y="142" width="48" height="16" rx="8" fill="rgba(255,69,58,0.10)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="706" y="153" fill="rgb(248,113,113)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">User</text>
-  <rect x="746" y="139" width="22" height="22" rx="4" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="757" y="154" fill="#94a3b8" fontSize="10" textAnchor="middle">⎘</text>
-  <rect x="772" y="139" width="22" height="22" rx="4" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="783" y="154" fill="#f87171" fontSize="10" textAnchor="middle">🗑</text>
-
-  <rect x="240" y="180" width="580" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="204" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="700">operator</text>
-  <text x="316" y="204" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Day-to-day operations — no delete, no DB status push</text>
-  <text x="630" y="204" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">5 users</text>
-  <rect x="682" y="192" width="48" height="16" rx="8" fill="rgba(255,69,58,0.10)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="706" y="203" fill="rgb(248,113,113)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">User</text>
-  <rect x="746" y="189" width="22" height="22" rx="4" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="757" y="204" fill="#94a3b8" fontSize="10" textAnchor="middle">⎘</text>
-  <rect x="772" y="189" width="22" height="22" rx="4" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="783" y="204" fill="#f87171" fontSize="10" textAnchor="middle">🗑</text>
-
-  <rect x="240" y="240" width="580" height="490" rx="10" fill="rgba(255,255,255,0.02)" stroke="#4a9eff" strokeWidth="1.2"/>
-
-  <text x="262" y="262" fill="#cbd5e1" fontSize="10" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">Description</text>
-  <rect x="262" y="270" width="538" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="272" y="287" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif">External customer — only their own invoices (UHALKY = 123456)</text>
-
-  <line x1="240" y1="310" x2="820" y2="310" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="240" y="310" width="580" height="34" fill="rgba(255,255,255,0.03)"/>
-  <line x1="345" y1="310" x2="345" y2="344" stroke="#1f2937" strokeWidth="1"/>
-  <line x1="450" y1="310" x2="450" y2="344" stroke="#1f2937" strokeWidth="1"/>
-  <line x1="560" y1="310" x2="560" y2="344" stroke="#1f2937" strokeWidth="1"/>
-  <text x="292" y="331" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">🛡 Access</text>
-  <text x="397" y="331" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ Actions</text>
-  <text x="505" y="331" fill="#e2e8f0" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">🔎 Data scope</text>
-  <line x1="466" y1="342" x2="544" y2="342" stroke="#4a9eff" strokeWidth="2"/>
-  <text x="600" y="331" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">👤 Members (3)</text>
-
-  <text x="262" y="362" fill="#cbd5e1" fontSize="11" fontWeight="600" fontFamily="system-ui, sans-serif">Companies</text>
-  <text x="334" y="362" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">(empty list = all companies)</text>
-  <rect x="262" y="372" width="160" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="272" y="389" fill="#e2e8f0" fontSize="11" fontFamily="ui-monospace, monospace">00001</text>
-  <rect x="428" y="372" width="22" height="26" rx="4" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="439" y="389" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-  <rect x="262" y="404" width="160" height="26" rx="5" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="342" y="421" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">+ Add company</text>
-
-  <text x="262" y="458" fill="#cbd5e1" fontSize="11" fontWeight="600" fontFamily="system-ui, sans-serif">Row filters</text>
-  <text x="338" y="458" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">(empty = no row restriction — combined with Companies via AND)</text>
-
-  <rect x="262" y="468" width="538" height="120" rx="6" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="272" y="478" width="280" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="282" y="494" fill="#e2e8f0" fontSize="10" fontFamily="system-ui, sans-serif">Invoices › Customer alpha key</text>
-  <text x="466" y="494" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">UHALKY</text>
-  <rect x="556" y="478" width="22" height="24" rx="4" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="567" y="494" fill="#f87171" fontSize="10" textAnchor="middle">×</text>
-
-  <rect x="288" y="510" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="298" y="525" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">123456</text>
-  <rect x="532" y="510" width="22" height="22" rx="4" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="543" y="525" fill="#f87171" fontSize="10" textAnchor="middle">×</text>
-
-  <rect x="288" y="538" width="240" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="298" y="553" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">789012</text>
-  <rect x="532" y="538" width="22" height="22" rx="4" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="543" y="553" fill="#f87171" fontSize="10" textAnchor="middle">×</text>
-
-  <rect x="288" y="566" width="140" height="20" rx="4" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="358" y="581" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">+ Add value (OR)</text>
-
-  <rect x="262" y="600" width="140" height="22" rx="4" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="332" y="615" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">+ Add row filter</text>
-
-  <line x1="262" y1="640" x2="800" y2="640" stroke="#1f2937" strokeWidth="1"/>
-  <text x="262" y="660" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif" fontStyle="italic">Effective scope</text>
-  <text x="262" y="678" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">Company IN (00001) AND UHALKY IN (123456, 789012)</text>
-
-  <rect x="262" y="696" width="80" height="26" rx="5" fill="url(#role-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="302" y="713" fill="#e2e8f0" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Save</text>
-  <rect x="350" y="696" width="80" height="26" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="390" y="713" fill="#cbd5e1" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">Cancel</text>
-
-  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Card list</text>
-  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">copy / delete per role</text>
-  <line x1="200" y1="115" x2="240" y2="105" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#role-arrow)"/>
-
-  <rect x="860" y="304" width="170" height="46" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="870" y="320" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Four tabs</text>
-  <text x="870" y="334" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Access · Actions · Data scope · Members</text>
-  <line x1="860" y1="324" x2="820" y2="324" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#role-arrow)"/>
-
-  <rect x="20" y="460" width="180" height="46" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="476" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Row filter</text>
-  <text x="30" y="490" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">column + values (OR); pairs of</text>
-  <text x="30" y="501" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">filters combine via AND</text>
-  <line x1="200" y1="478" x2="262" y2="478" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#role-arrow)"/>
-
-  <rect x="860" y="600" width="170" height="46" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="870" y="616" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Effective scope</text>
-  <text x="870" y="630" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">live preview of the AND/OR</text>
-  <text x="870" y="641" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">combination written to F564254</text>
-  <line x1="860" y1="620" x2="820" y2="620" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#role-arrow)"/>
+  <rect x="220" y="18" width="760" height="514" rx="14" fill="url(#nlrole-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Security</text>
+  <rect x="240" y="62" width="120" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="274.0" y="77.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Accounts</text>
+  <rect x="309" y="63" width="50" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="334.0" y="77.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Roles</text>
+  <rect x="240" y="98" width="162" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="321.0" y="112.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Create the standard roles</text>
+  <rect x="240" y="130" width="180" height="250" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="140" width="160" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="330.0" y="154.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ New</text>
+  <rect x="250" y="172" width="160" height="42" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="260" y="189" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">admin</text>
+  <text x="260" y="204" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Full access</text>
+  <rect x="250" y="222" width="160" height="42" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="260" y="239" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">developer</text>
+  <text x="260" y="254" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Documents, XSL, processing</text>
+  <rect x="250" y="272" width="160" height="42" rx="6" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="260" y="289" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">operator</text>
+  <text x="260" y="304" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Reads and acts on invoices</text>
+  <rect x="250" y="322" width="160" height="42" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="260" y="339" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">viewer</text>
+  <text x="260" y="354" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Read-only</text>
+  <rect x="432" y="130" width="528" height="380" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="446" y="152" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="ui-monospace, monospace">operator</text>
+  <rect x="446.0" y="164" width="95.2" height="42" rx="7" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="454.0" y="180" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ACCESS</text>
+  <text x="454.0" y="196" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">24 of 47 pages</text>
+  <rect x="547.2" y="164" width="95.2" height="42" rx="7" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
+  <text x="555.2" y="180" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ACTIONS</text>
+  <text x="555.2" y="196" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">15 actions</text>
+  <rect x="648.4" y="164" width="95.2" height="42" rx="7" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
+  <text x="656.4" y="180" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">COMPANIES</text>
+  <text x="656.4" y="196" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">every company</text>
+  <rect x="749.6" y="164" width="95.2" height="42" rx="7" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
+  <text x="757.6" y="180" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROW FILTERS</text>
+  <text x="757.6" y="196" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">every row</text>
+  <rect x="850.8" y="164" width="95.2" height="42" rx="7" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
+  <text x="858.8" y="180" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MEMBERS</text>
+  <text x="858.8" y="196" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">2 account(s)</text>
+  <text x="446" y="226" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">WHAT THE ROLE IS FOR</text>
+  <rect x="446" y="232" width="500" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="456" y="246.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Reads and acts on invoices — resend, review, status, e-mail</text>
+  <text x="446" y="272" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">FEATURES</text>
+  <rect x="446.0" y="280" width="119.0" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <rect x="454.0" y="289" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="471.0" y="298" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">Settings access</text>
+  <rect x="571.0" y="280" width="119.0" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <rect x="579.0" y="289" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="596.0" y="298" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">Read-only mode</text>
+  <rect x="696.0" y="280" width="119.0" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <rect x="704.0" y="289" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="721.0" y="298" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">MCP access</text>
+  <rect x="821.0" y="280" width="119.0" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <rect x="829.0" y="289" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="846.0" y="298" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">Act for a user</text>
+  <text x="446" y="330" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">PAGES (NONE TICKED: EVERY PAGE)</text>
+  <text x="446" y="348" fill="#4a9eff" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">NAVIGATION  ·  14 of 18 ticked  ·  All  None</text>
+  <rect x="446.0" y="356" width="160.7" height="30" rx="6" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="454.0" y="366" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M456.5,371.5 L458.8,373.8 L462.8,369" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="471.0" y="375" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Billing overview</text>
+  <rect x="612.7" y="356" width="160.7" height="30" rx="6" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="620.6666666666666" y="366" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M623.1666666666666,371.5 L625.4666666666666,373.8 L629.4666666666666,369" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="637.6666666666666" y="375" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Operations</text>
+  <rect x="779.3" y="356" width="160.7" height="30" rx="6" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <rect x="787.3333333333333" y="366" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="804.3333333333333" y="375" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">IT dashboard</text>
+  <rect x="446.0" y="392" width="160.7" height="30" rx="6" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="454.0" y="402" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M456.5,407.5 L458.8,409.8 L462.8,405" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="471.0" y="411" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">E-Invoicing</text>
+  <rect x="612.7" y="392" width="160.7" height="30" rx="6" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="620.6666666666666" y="402" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M623.1666666666666,407.5 L625.4666666666666,409.8 L629.4666666666666,405" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="637.6666666666666" y="411" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">E-Documents</text>
+  <rect x="779.3" y="392" width="160.7" height="30" rx="6" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="787.3333333333333" y="402" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M789.8333333333333,407.5 L792.1333333333332,409.8 L796.1333333333332,405" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="804.3333333333333" y="411" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Statuses sent</text>
+  <text x="446" y="448" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">SYNC · PROCESSING · UBL · EXTRACT · MANAGEMENT · DOCUMENTATION · ENTRY FORMS …</text>
+  <rect x="902" y="474" width="44" height="22" rx="5" fill="url(#nlrole-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="924.0" y="488.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="839" y="474" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="866.5" y="488.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Cancel</text>
+  <rect x="759" y="474" width="72" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="795.0" y="488.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Duplicate</text>
+  <rect x="696" y="474" width="55" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="723.5" y="488.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Delete</text>
+  <rect x="20" y="98" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="113" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Create the standard roles</text>
+  <text x="30" y="126" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">operator and developer</text>
+  <line x1="200" y1="115.0" x2="240" y2="109" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlrole-arrow)"/>
+  <rect x="20" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The roles</text>
+  <text x="30" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">picked one opens beside</text>
+  <line x1="200" y1="307.0" x2="250" y2="310" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlrole-arrow)"/>
+  <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">+ New</text>
+  <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a role from nothing</text>
+  <line x1="200" y1="167.0" x2="250" y2="151" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlrole-arrow)"/>
+  <rect x="1000" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Five stages</text>
+  <text x="1010" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each says what it grants</text>
+  <line x1="1000" y1="177.0" x2="950" y2="185" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlrole-arrow)"/>
+  <rect x="1000" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Features</text>
+  <text x="1010" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">settings, read-only, MCP, acting</text>
+  <line x1="1000" y1="297.0" x2="950" y2="294" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlrole-arrow)"/>
+  <rect x="1000" y="370" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="385" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pages by menu group</text>
+  <text x="1010" y="398" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">none ticked: every page</text>
+  <line x1="1000" y1="387.0" x2="950" y2="380" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlrole-arrow)"/>
+  <rect x="1000" y="470" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="485" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Save</text>
+  <text x="1010" y="498" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">keeps what was not changed</text>
+  <line x1="1000" y1="487.0" x2="940" y2="485" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlrole-arrow)"/>
 </svg>
 
 ---
 
-## Roles list
+## The roles \{#roles-list\}
 
-The top of the page lists every existing role as a card.
+The roles are listed on the left, each with its name and what it is for; the one picked opens beside the list. **+ New** starts a role from nothing — its **Role** name is then free, locked once created.
 
-| Element | Description |
-|---|---|
-| **Name** | Internal identifier of the role (e.g. `admin`, `operator`, `customer_acme`). Used to bind users to the role from the Users editor. |
-| **Description** | Free-text human-readable summary. |
-| **Member count** | Number of users currently assigned to the role. |
-| **Badge** | `Admin` when the role has the *Settings access* feature, `User` otherwise. Quick read of the role's reach. |
-| **⎘ Copy** | Duplicates the role: pre-fills the edit panel with all grants of the source role, except the pages and actions NomaUBL no longer knows; the *Name* field is empty for the operator to choose a new one; the description gets `(copy)` appended. |
-| **🗑 Delete** | Removes the role after confirmation. Users assigned to it lose every permission until reassigned. |
+- **Copy**, in a role's row menu, asks **The new role's name** and, if wanted, **What it is for (blank: the role's own, marked a copy)**, then creates the role with the same grants — pages, features, actions, companies, row filters, entry forms. Pages and actions NomaUBL no longer knows are left out, and the answer names them; a role whose pages have all been retired is not copied, since without a page it would reach them all.
+- **Create the standard roles**, above the list, creates `operator` and `developer` where the environment lacks them — see [The standard roles](#standard-roles).
+- **Delete**, at the bottom of the role, removes it after a confirmation — see [Delete a role](#delete-a-role).
 
-Click any card to open the **Edit panel** below the list. Use **+ New Role** at the top right to create a role from scratch.
+A role opens in **five stages**, each saying what it grants: *Access* (*n of m pages*), *Actions* (*every action* or their number), *Companies*, *Row filters* (*every row* when none) and *Members* (*n account(s)*). **Save** writes the role, **Cancel** drops the changes, **Duplicate** starts a new role from it. A save starts from the role as it stands: what was not changed — pages, actions, companies, row filters — is kept.
 
 ---
 
-## Identity (always visible)
+## Stage — Access
 
-The role's **Name** *(visible only when creating)* and **Description** sit above the tab bar, so the operator never has to switch tabs to relabel a role.
-
-| Field | Description |
-|---|---|
-| **Name** | Internal identifier of the role. Must be unique. Locked once created. |
-| **Description** | Human-readable summary shown in the role list. |
-
----
-
-## Tab — Access
-
-Defines **what the role can reach**: features and pages.
+**Role**, **What the role is for**, then what the role reaches: its features, its pages, its entry forms.
 
 ### Features \{#features\}
 
-A short list of binary feature flags. Each row carries a checkbox plus a one-line helper that explains what the flag does.
+Four cards to tick, each with what it does:
 
-| Feature | Helper text | Effect |
+| Feature | Help text | Effect |
 |---|---|---|
-| **Settings access** | *Can open the Settings page (template / connector editing).* | Opens the entire Configuration menu. The role is then displayed with the `Admin` badge in the list. |
-| **Read-only mode** | *No edit / delete / resend actions, even on permitted pages.* | Members can browse the application but every write action is disabled — overrides the *Actions* tab entirely. |
-| **MCP access** | *Can connect Claude (Desktop, Code) to this instance under their account* | Shows the **Claude (MCP)** tab in the profile window and lets the user's Claude client call the instance — see [Claude (MCP)](../../application/claude-mcp.md). No role has it by default. |
-| **Act for a user** | *An application signed in with this role may open a named user's notification inbox with a signed token* | For an application that calls NomaUBL's API under its own account, such as [Liberty](../../liberty/setup.md#acting-user): with this right, it may name on any call the user it calls for, through a short-lived token signed with the secret shared with NomaUBL (*Acting user secret*, [Global settings](../system/global.md) › *Authentication*). The call then runs with that user's rights — his pages, companies, row filters and actions —, as his own session would, and reads his own notification inbox; a change made this way is logged with both names. A refused token is answered *forbidden* (HTTP 403). No role has it by default. |
+| **Settings access** | *Can open the Settings page (template / connector editing)* | Lets the role change NomaUBL's settings, accounts and roles — checked by the server ([Rights checked by the server](#server-checks)). |
+| **Read-only mode** | *No edit / delete / resend actions, even on permitted pages* | Members can browse but every write action is disabled — overrides the *Actions* stage entirely. |
+| **MCP access** | *Can connect Claude (Desktop, Code) to this instance under their account* | Lets the user's Claude client call the instance — see [Claude (MCP)](../../application/claude-mcp.md). No role has it by default. |
+| **Act for a user** | *An application signed in with this role may open a named user's notification inbox with a signed token* | For the account an application calls NomaUBL's API with: it may name, on any call, the user it calls for, through a short-lived token signed with the secret shared with NomaUBL (*Acting user secret*, [Global settings](../system/global.md#authentication)). The call then runs with that user's rights — his pages, companies, row filters and actions —, as his own session would, and reads his own notification inbox; a change made this way is logged with both names. A refused token is answered *forbidden* (HTTP 403). No role has it by default; the account of the screens needs it — see [Every call as the signed-in user](../../installation/application.md#acting-user). |
 
-### Allowed Pages
+### Pages \{#allowed-pages\}
 
-The pages are laid out as **one card per group of the side menu** — same groups, same order, same names: *Navigation*, *Sync*, *Processing*, *UBL*, *Extract*, *Management*, *Documentation*. Each page is a **chip** carrying its menu label; a ticked chip shows a check mark, and hovering it shows the page id followed by a one-line description of what the page gives (*The invoice list: detail, lifecycle, PDF and UBL, and the actions on an invoice.*). The card header gives the number of pages granted (`3/10`) and an **all** / **none** link that flips the whole group.
-
-<div style={{border: '1px solid rgba(148,163,184,0.25)', borderRadius: '12px', padding: '16px', margin: '24px 0', fontFamily: 'system-ui, sans-serif', fontSize: '12.5px'}}>
-  <div style={{display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '10px'}}>
-    <b>Allowed Pages</b><span style={{opacity: 0.6, fontSize: '11px'}}>(empty = all pages allowed)</span>
-    <span style={{padding: '2px 8px', borderRadius: '6px', border: '1px solid rgba(148,163,184,0.3)'}}>All</span>
-    <span style={{padding: '2px 8px', borderRadius: '6px', border: '1px solid rgba(148,163,184,0.3)'}}>None</span>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px'}}>
-    <div style={{border: '1px solid #4a9eff', borderRadius: '8px', padding: '8px'}}>
-      <div style={{display: 'flex', gap: '8px', marginBottom: '6px'}}><b>Navigation</b><span style={{opacity: 0.6}}>6/13</span><span style={{marginLeft: 'auto', color: '#4a9eff'}}>all</span></div>
-      <div style={{display: 'flex', flexWrap: 'wrap', gap: '5px'}}>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid #4a9eff', color: '#4a9eff'}}>✓ Dashboard</span>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid #4a9eff', color: '#4a9eff'}}>✓ E-Invoicing</span>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>VAT declaration</span>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid #4a9eff', color: '#4a9eff'}}>✓ Reports</span>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>…</span>
-      </div>
-      <div style={{marginTop: '8px', paddingTop: '6px', borderTop: '1px dashed rgba(148,163,184,0.3)'}}>
-        <b>Diagnostics</b> <span style={{opacity: 0.6, fontSize: '11px'}}>One page with five views — each view is granted on its own below.</span>
-        <div style={{display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '4px'}}>
-          <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid #4a9eff', color: '#4a9eff'}}>✓ Integration errors view</span>
-          <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid #4a9eff', color: '#4a9eff'}}>✓ Processing log view</span>
-          <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid #4a9eff', color: '#4a9eff'}}>✓ Failures view</span>
-          <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>Server log view</span>
-          <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>AI usage view</span>
-        </div>
-      </div>
-    </div>
-    <div style={{border: '1px solid rgba(148,163,184,0.3)', borderRadius: '8px', padding: '8px'}}>
-      <div style={{display: 'flex', gap: '8px', marginBottom: '6px'}}><b>Sync</b><span style={{opacity: 0.6}}>0/4</span><span style={{marginLeft: 'auto', color: '#4a9eff'}}>all</span></div>
-      <div style={{display: 'flex', flexWrap: 'wrap', gap: '5px'}}>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>Fetch Input</span>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>Fetch Import</span>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>Fetch Statuses</span>
-        <span style={{padding: '2px 8px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.7}}>Scheduled Jobs</span>
-      </div>
-    </div>
-  </div>
-</div>
+**Pages (none ticked: every page)** shows one group per menu group — *Navigation*, *Sync*, *Processing*, *UBL*, *Extract*, *Management*, *Documentation* —, each page a card with what it gives (*The invoice list: detail, lifecycle, PDF and UBL, and the actions on an invoice.*). Each group says how many pages are ticked (*6 of 18 ticked*) and offers **All** / **None**.
 
 #### Pages by group \{#allowed-pages-groups\}
 
 | Group | Pages (id) |
 |---|---|
-| **Navigation** | Billing overview (`synthese`), Operations (`dashboard`), Statistics (`statistics`), IT dashboard (`techdashboard`), E-Invoicing (`invoices`), E-Documents (`edocuments`), E-Reporting (`ereporting`), E-Directory (`edirectory`), VAT declaration (`vatdeclaration`), Reports (`reports`), Explorer (`explorer`), Notifications (`notifications`), then **Diagnostics** and its five views: Integration errors (`integrationerrors`), Processing log (`processinglog`), Failures (`errors`), Server log (`serverlog`), AI usage (`aiusage`). |
+| **Navigation** | Billing overview (`synthese`), Operations (`dashboard`), Statistics (`statistics`), IT dashboard (`techdashboard`), E-Invoicing (`invoices`), E-Documents (`edocuments`), E-Reporting (`ereporting`), Statuses sent (`cdarstatuses`), E-Directory (`edirectory`), VAT declaration (`vatdeclaration`), Reports (`reports`), Explorer (`explorer`), Notifications (`notifications`), then the five views of **Diagnostics**: Integration errors (`integrationerrors`), Processing log (`processinglog`), Failures (`errors`), Server log (`serverlog`), AI usage (`aiusage`). |
 | **Sync** | Fetch Input (`fetchinput`), Fetch Import (`import`), Fetch Statuses (`retrievestatuses`), Scheduled Jobs (`scheduledjobs`). |
 | **Processing** | Process Document (`process`), Extract & Process (`extractandprocess`), Process API (`processapi`). |
 | **UBL** | UBL Validation (`validate`), XSL Editor (`xsleditor`), XML Viewer (`xmlviewer`), UBL Defaults (`ubldefaults`). |
@@ -260,146 +194,141 @@ The pages are laid out as **one card per group of the side menu** — same group
 
 #### Hints and rules \{#allowed-pages-rules\}
 
-A few chips carry a hint:
-
 - **Diagnostics** is one page with five views: each view is a grant of its own, and the menu shows *Diagnostics* as soon as one of them is granted. See [Diagnostics](../../application/diagnostics/overview.md).
+- **Statuses sent** lists the statuses sent to the platform as lifecycle status flows (CDAR); the upgrade gives it to every role that has E-Reporting. Sending and checking them also takes the *Run batch jobs* action (`integration.run`).
 - **Scheduled Jobs** covers every job — polls, batch jobs, daily digests, auto-retries, lifecycle checks, retention. Running, pausing or saving a job also requires the *Run batch jobs* action (`integration.run`). See [Scheduled jobs](../../sync/scheduled-jobs/overview.md).
 - **Watched Folders** grants the configuration of the folders; their schedule is on *Scheduled Jobs*.
 - **Promotion** also requires the *Settings access* feature. See [Promotion](../../management/promotion.md).
 - **Developer** opens the [Developer reference](../../references/developer.md): tables, configuration keys, flows, impact, API.
-- **Billing overview** and **Statistics** are pages of their own, checked by the server and by the tools of the AI assistant. The upgrade gives both, once, to every role that had Operations, so nobody loses a page; removing them from a role afterwards is kept.
+- **Billing overview** and **Statistics** are pages of their own, checked by the server and by the tools of the AI assistant.
 - **Business Rules** also opens [Schematrons](../../references/schematrons.md).
-- After sign-in, the user opens on the [start page](../default-periods.md#start-page) of the instance when the role grants it, else on the Billing overview, else on the first page the role grants.
 
 Rules:
 
-- **All** / **None** above the cards grant or revoke every page at once.
-- **Empty list = all pages allowed.** Same convention as the other lists: an unfiltered role sees everything.
-- The `admin` role created at initialisation receives every page id listed above, including VAT declaration, Reports, Upgrade History and the AI usage view. On an existing installation, **Initialize Database** ([NomaUBL database](../database-connectors/nomaubl.md#initialize)) adds the pages the `admin` role lacks; a page can also be ticked by hand.
+- **None ticked = every page.** An unfiltered role sees everything.
+- The `admin` role created at initialisation receives every page listed above. On an existing installation, **Initialize the database** adds the pages the `admin` role lacks; a page can also be ticked by hand.
+
+### Entry forms \{#entry-forms\}
+
+When at least one [entry form](../entry-forms.md) exists, **Entry forms** lists them to tick, and **Entry form opened first** picks the form the invoice editor opens on. A role without any form keeps the complete editor.
 
 ---
 
-## Tab — Actions
+## Stage — Actions
 
-Defines **what the role can do** on the pages it can reach.
+What the role may **do** on the pages it reaches.
 
-### Restrict toggle
+- **Only the actions ticked** off *(default)*: the role may perform every action its pages allow.
+- **Only the actions ticked** on: **Actions allowed** shows the actions grouped by view, each with what it does; only those ticked are allowed. None ticked has the effect of *Read-only mode*.
 
-| Toggle | Effect |
-|---|---|
-| **Off** *(default)* | Empty whitelist on the server — the role can perform every action allowed by its pages. |
-| **On** | Only the actions checked below are allowed. Switching on **pre-fills the list with every action** so the role does not suddenly lose access — uncheck from there. |
-
-The helper text under the toggle states *Off (default) = role can perform every action allowed by its pages. On = only the checked actions below are allowed.*
-
-The section header above the toggle reflects the current state:
-
-- `(every action is allowed — no whitelist set)` when the toggle is off.
-- `(N actions explicitly allowed — everything else is blocked)` when the toggle is on and N actions are checked.
-- `(0 actions allowed — same effect as Read-only)` when the whitelist is on but empty.
-- `(Read-only mode is on under Access — every action is blocked)` when the *Read-only* feature is on — the whole tab is greyed out.
-
-**Check all** / **Uncheck all** buttons appear under the toggle (disabled when the whitelist is off).
+*Read-only mode*, under Access, blocks every action whatever is ticked here.
 
 ### Action catalog \{#action-catalog\}
 
-Grouped by the page where the button lives — the same key can power buttons on more than one page.
-
 | Group | Action | Key | Effect |
 |---|---|---|---|
-| **Invoices** | Create | `invoice.create` | The *New Invoice* button of the [E-Invoicing](../../application/invoices.md) list. |
-| **Invoices** | Edit | `invoice.edit` | Update invoice fields from the detail modal / edit panel. |
-| **Invoices** | Edit UBL / change type | `invoice.edit-ubl` | Change the transaction type of an invoice or edit its stored UBL as text, from the UBL tab of the [document window](../../application/edocuments.md#ubl-tab-actions). A role restricted to a list of actions does not have it until it is ticked. |
-| **Invoices** | Mark reviewed | `invoice.review` | Mark invoices in error as reviewed by customer service, or clear the mark — [invoice list and window](../../application/invoices.md#mark-reviewed). The upgrade gives it to the roles that have *Edit* or *Push status (DB)*. |
+| **Invoices** | Create | `invoice.create` | The *New invoice* button of the [E-Invoicing](../../application/invoices.md) list. |
+| **Invoices** | Edit | `invoice.edit` | Update invoice fields from the invoice window or the invoice editor. |
+| **Invoices** | Edit UBL / change type | `invoice.edit-ubl` | Change the transaction type of an invoice or edit its stored UBL as text, from the UBL tab of the [document window](../../application/edocuments.md#ubl-tab-actions); look up or set an invoice's platform UUID. A role restricted to a list of actions does not have it until it is ticked. |
+| **Invoices** | Mark reviewed | `invoice.review` | Mark invoices in error as reviewed by customer service, or clear the mark — [invoice list and window](../../application/invoices.md#mark-reviewed). |
 | **Invoices** | Delete | `invoice.delete` | Hard-delete an invoice and all its child records. |
 | **Invoices** | Delete lifecycle event | `invoice.lifecycle-delete` | Remove a single status event from an invoice history; the header realigns on the last remaining event. |
 | **Invoices** | Resend to PA | `invoice.resend` | Submit / re-submit an invoice (or a bulk batch) to the PA. |
-| **Invoices** | Push status (PA) | `invoice.status.pa` | Send a status event through the PA — payment received, in dispute, etc. (the *Set Status* modal's *PA* tab). |
-| **Invoices** | Push status (DB) | `invoice.status.db` | Directly update a status in the database, bypassing the PA — admin break-fix path used when the PA round-trip is broken. |
-| **Invoices** | Validate UBL | `invoice.validate` | Run XSD + Schematron validation against the stored UBL XML (*Validate* button in the *History* tab). |
-| **Invoices** | Download UBL | `invoice.download` | Read the raw UBL XML BLOB — the *Download UBL* button and the underlying `/xml` endpoint. |
-| **Invoices** | Preset actions | `invoice.preset-action` | Use the per-status preset buttons (Resend on 9904, …) in the seller actions row. |
-| **Invoices** | Custom actions | `invoice.custom-action` | Use the admin-defined custom buttons in the custom actions row. |
-| **Invoices** | Email PDF | `invoice.email` | Send the rendered PDF via the configured SMTP relay. |
+| **Invoices** | Push status (PA) | `invoice.status.pa` | Send a status to the platform as a lifecycle status flow (CDAR): *Payment received* (212 Encaissée) on an issued invoice, the buyer's statuses on a received one (the *Set a status* window, platform target). |
+| **Invoices** | Push status (DB) | `invoice.status.db` | Directly update a status in the database, bypassing the PA — the break-fix path used when the PA round-trip is broken. |
+| **Invoices** | Validate UBL | `invoice.validate` | Run XSD + Schematron validation against the stored UBL. |
+| **Invoices** | Download UBL | `invoice.download` | Read the raw UBL XML — the *Download UBL* button and the `/xml` route. |
+| **Invoices** | Preset actions | `invoice.preset-action` | Use the per-status preset buttons (Resend on 9904, …) of the seller actions. |
+| **Invoices** | Custom actions | `invoice.custom-action` | Use the custom buttons defined in [Actions](../../management/actions.md). |
+| **Invoices** | Email PDF | `invoice.email` | Send the rendered PDF by e-mail, and *Send by email* an issued invoice to its buyer with its readable PDF (invoice window, E-Documents). |
 | **Lists** | Share views | `listview.share` | Share one's [saved views](../../application/saved-views.md) with every user. Saving private views needs no grant. |
-| **E-Reporting** | Generate batch | `ereporting.generate` | Build a new e-reporting batch from the *Generate* dialog. |
-| **E-Reporting** | Resend batch | `ereporting.resend` | Re-submit an existing e-reporting batch to the PA. |
-| **Integration ops** | Run batch jobs | `integration.run` | Trigger *Import statuses* / *Fetch received* / *Retrieve statuses* from the toolbar. |
+| **E-Reporting** | Generate batch | `ereporting.generate` | Build a new e-report from the *Generate* dialog. |
+| **E-Reporting** | Resend batch | `ereporting.resend` | Re-submit an existing e-report to the platform. |
+| **Integration ops** | Run batch jobs | `integration.run` | Run the import, the status retrieval and the other jobs by hand; send and check the statuses sent; the platform UUID check; the processing routes (process, validate, BI Publisher extraction…). |
 
 :::info
-The detail modal renders Parties, Invoice Lines, TVA recap and Notes from the UBL XML endpoint, which is **read-open** (still subject to row filters and page visibility). Only the explicit *Download UBL* button is gated by `invoice.download` — view-only roles can therefore inspect the invoice content without the right to extract the raw XML.
+The invoice window renders parties, lines, VAT summary and notes from the stored UBL, which is **read-open** (still subject to row filters and page visibility). Only the explicit *Download UBL* is gated by `invoice.download` — view-only roles can therefore read the invoice without the right to extract the raw XML.
 :::
 
+### Actions follow the user's NomaUBL role \{#nomaubl-rights\}
+
+The screens ask NomaUBL, as the signed-in user, which actions his NomaUBL role grants, and keep the answer a minute. On the **E-Invoicing**, **E-Documents** (and a document's UBL), **E-reporting**, **Statuses sent** and **Scheduled jobs** screens, under **Integrity**, and in the invoice window, an action is offered only when both allow it: the menu entry his role opens, and his NomaUBL role through the action's key. *New invoice* appears only with `invoice.create`.
+
+A read-only NomaUBL role grants no action; a NomaUBL without sign-in grants them all. When NomaUBL cannot answer, these actions are hidden.
+
 ---
 
-### Invoice entry forms \{#entry-forms\}
+## Stage — Companies
 
-Below the action cards, when at least one [entry form](../entry-forms.md) exists: **Invoice entry forms** *(none ticked = the complete editor)*. Tick *Complete* and the forms the role may use; with two or more, **Opens on** picks the form the invoice editor opens on. A role without any form keeps the complete editor.
+**Companies (none: every company)**: the company codes (`KCO`) the role is restricted to.
+
+- **None = every company.** Leaving the list empty gives the role every company of the database.
+- Picking even one company restricts the role to the companies picked.
 
 ---
 
-## Tab — Data scope
+## Stage — Row filters \{#row-filters\}
 
-Defines **which rows the role can see** — companies and optional row filters.
+A finer restriction: on a field, the role is limited to one or more **exact values** — typically an external customer who sees only the invoices issued to its own alpha key (`UHALKY`). Each filter is a line of its own, added, changed or removed through its form:
 
-### Companies
+| Field | Description |
+|---|---|
+| **Filtered on** | The field: first the keys of every table (*Document number*, *Document type*, *Company*), then NomaUBL's columns, each named with its scope — the document (F564230, every linked table), the invoice (F564231), the validation findings (F564236), the processing log, e-reporting. |
+| **Values (any of them passes)** | One or more values; a row passes when it holds any of them. |
 
-An add-row table of company codes (`KCO`) the role is scoped to. Each row carries a free-form input and a **×** button to remove it; **+ Add company** at the bottom appends a new row.
-
-- **Empty list = all companies.** This is the typical default — leaving the table empty grants the role access to every company in the database.
-- Adding even one row restricts the role to just the listed companies.
-- The placeholder hint reads *KCO code (e.g. 00001)* and the input uses a monospace font to make typos easier to spot.
-
-### Row filters
-
-A more granular restriction: on a field, the role can be restricted to one or more **exact values**. Typical use case — an external customer who should only see invoices issued to its own alpha key (`UHALKY`).
-
-The **column picker** lists each field once, **by scope**:
-
-| Group | Fields | Secures |
-|---|---|---|
-| **Keys — every table (doc, dct, kco)** | *Document number*, *Document type*, *Company*. | Every table that has these keys. |
-| **Document (F564230) — every linked table** | The fields of the archived document: activity code, business unit, sub-type, source file, job, program, routing… | Every table linked to the document. |
-| **Invoice (F564231)** | The invoice header: customer alpha key, customer name, contract… | That table. |
-| **Validation findings (F564236)** | Severity, source, rule… | That table. |
-| **Processing log** / **E-reporting** | Their own columns. | That table. |
-
-Each entry reads `label · FIELD` (*— select column —* until one is picked). For the picked field, enter one or more values (*Value (exact match)*); **+ Add value (OR)** appends another value, **Remove value** and **Remove filter** drop a value or the whole filter. **+ Add row filter** combines filters on different fields.
-
-#### Combination rules
+### Combination rules
 
 | Pattern | Combined as |
 |---|---|
-| Multiple **values** on the **same field** | `OR` — the role sees rows that match **any** of the values. |
-| Multiple **fields** in the filter list | `AND` — the role sees only rows that match **every** constraint. |
-| **Companies** grant + row filters | `AND` — both must be satisfied. |
+| Several **values** on the **same field** | `OR` — the role sees rows that match **any** of the values. |
+| Several **filters** on different fields | `AND` — the role sees only rows that match **every** filter. |
+| **Companies** + row filters | `AND` — both must be satisfied. |
 
-#### Where row filters apply
+### Where row filters apply
 
-A row filter is **not** a UI hint — it is enforced everywhere a forbidden row could otherwise leak:
+A row filter is **not** a screen hint — it is enforced everywhere a forbidden row could otherwise leak:
 
 - **Every list that has the field**, under the name that list gives it (customer, activity code, job, UBL number, status…). A list without the field ignores the filter: a role restricted to the `FATAL` severity keeps its invoices, documents and dashboards and sees only the fatal findings.
 - The **dashboards** — Billing overview, Operations, Statistics, status counts — and the **E-Documents** window, which opens under the same rules as its list.
-- **Per-row endpoints** — lifecycle, lines, XML download, PDF render, status push, delete, resend, email PDF.
-- The **rendered PDF byte stream** — a forbidden row cannot even be turned into a PDF.
+- **Per-row routes** — lifecycle, lines, XML download, PDF render, status push, delete, resend, e-mail.
+- The **rendered PDF** — a forbidden row cannot even be turned into a PDF.
 
-Forbidden rows return the same **"not found"** shape the UI uses for genuinely missing data, so the response cannot be used to probe for invoices a role should not know exist.
+Forbidden rows return the same **"not found"** answer as genuinely missing data, so a call cannot be used to probe for invoices a role should not know exist.
 
 ---
 
-## Tab — Members
+## Stage — Members
 
-Available only when editing an existing role (hidden during creation).
+The accounts holding the role: **User name**, **Full name**, **Enabled**. Read only — an account's role is changed in [Users](./users.md).
 
-Lists every user currently bound to the role:
+---
 
-| Column | Description |
-|---|---|
-| **Username** | The user's login. |
-| **Full name** | The user's display name (or `–` when not set). |
-| **Status** | `Active` (green) or `Inactive` (red). |
+## The standard roles \{#standard-roles\}
 
-This view is **read-only** — to add or remove a user from a role, edit the user from *Configuration → Security → Users*.
+NomaUBL ships two roles, `admin` and `viewer`. **Create the standard roles** adds `operator` and `developer` where the environment picked lacks them, with a dry run if wanted (*Only say what it would do*); the [users sync](./users.md#users-sync) does the same before giving them to users. A role that exists is never changed, `admin` and `viewer` included.
+
+| NomaUBL role | Mirrors | Gives |
+|---|---|---|
+| `operator` | *E-invoicing operator* | The dashboards, the invoices, the e-documents, e-reporting, the VAT declaration, the e-directory, the notifications, the audit report, the diagnostics and the e-invoicing documentation; every invoice action but deleting an invoice, deleting a lifecycle event and editing the raw UBL. No settings. |
+| `developer` | *E-invoicing developer* | The documents, the XSL editor, the UBL defaults, the PDF templates, processing and extraction, the e-documents, the diagnostics and the documentation, with the action `integration.run` that NomaUBL asks on its processing routes (process, validate, BI Publisher extraction…). No invoice action, no settings. |
+
+Both cover every company. Their definitions are parameters of the users sync job (`define_role_operator`, `define_role_developer`; a `define_role_<name>` defines a role of your own), changed in **Nomaflow → Jobs → Liberty users to NomaUBL**. A `developer` role created earlier in an environment keeps what it had: add `integration.run` to it by hand.
+
+---
+
+## Predefined roles \{#predefined-roles\}
+
+The menus, screens and pages are given by the roles of Liberty Next. Four predefined roles come with NomaUBL, and one reads every application; add them under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../../../liberty/framework/build/secure/roles-and-permissions.md#predefined)), then give them to the users.
+
+| Role | What it gives | NomaUBL role (role map) |
+|---|---|---|
+| **E-invoicing reader** | The overviews, the invoices and the documents, an invoice whole, the VAT declaration, e-reporting, the statuses sent, the audit report, the e-directory, the Data Explorer, the notifications (read and marked read, in the bell too), the release notes and the e-invoicing references; the reference data and the invoice templates, read only. Changes nothing; not the IT dashboard. | `viewer` |
+| **E-invoicing operator** | What the reader reads, and the actions on an invoice or a selection: resend, reprocess, review, status, fix the buyer, e-mail, NomaUBL's actions; the statuses sent; invoices made from the reference data, his own invoice templates, invoices sent to the ERP. | `operator` |
+| **E-invoicing administrator** | Everything NomaUBL's menu offers: the IT dashboard and its recoveries, the jobs, the setup editors, the settings, the security and the users sync, deleting an invoice; the invoice editor, the reference data, the invoice templates and the ERP integrations, changed. | `admin` |
+| **E-invoicing developer** | How documents become invoices: the Document editor, the XSL editor, the UBL defaults, PDF to XML, the PDF templates, the *Processing* pages to try them, the e-documents, the diagnostics and the documentation. Not *Actions*, *File versions*, *Promotion*, *Security* nor *Settings*. | `developer` |
+| **Reader, every application** | Every screen, page and dashboard of every application and the Data Explorer, read; the reports run. Changes nothing: no status asked of the platform, no job run but the reports. | `viewer` (its default role) |
+
+A role given a page **in read** gets what only reads on it — the converted UBL, a platform UUID looked up, an e-report's XML, a file version's download, the audit report's file, an integrity check's run, the previews, a sign-in test, one's own notifications —, and nothing that changes. A user sees a menu entry when his role opens it; an action is offered when his NomaUBL role grants it too ([above](#nomaubl-rights)). The [users sync](./users.md#users-sync) gives each user the NomaUBL role that matches his roles.
 
 ---
 
@@ -409,7 +338,7 @@ The grants are not only a matter of what the screens show: the server checks the
 
 ### Accounts, roles and database
 
-Creating, changing or deleting a [user account](./users.md) or a role, and running **Initialize Database**, need the *Settings access* feature. Each user still saves their own full name and email from their profile window.
+Creating, changing or deleting a [user account](./users.md) or a role, and running **Initialize the database**, need the *Settings access* feature. Each user still saves their own full name and email from their profile window.
 
 A role created with a page or an action NomaUBL does not know is refused (HTTP 400), the unknown ids named in the answer. A role changed later keeps any id it holds, so an older role stays editable.
 
@@ -423,7 +352,7 @@ Each action on an invoice or a document checks its key from the [action catalog]
 
 ### A user's effective rights \{#auth-me\}
 
-`GET /api/auth/me` answers the user of the request — with his role, pages, companies and the actions he may really do — and `via`, the application account the call came through when an application acts for him (blank for a direct call). It is how an application such as Liberty shows each user only the actions his role grants. See the [API reference](/nomaubl/api-reference/).
+`GET /api/auth/me` answers the user of the request — with his role, pages, companies and the actions he may really do — and `via`, the application account the call came through when an application acts for him (blank for a direct call). It is how the screens offer each user only the actions his role grants. See the [API reference](/nomaubl/api-reference/).
 
 ### Settings
 
@@ -454,12 +383,6 @@ The screens reach only the environment's own folders and the folders its setting
 
 ---
 
-## Save / Cancel
-
-- **Create** *(when creating)* / **Save** *(when editing)* persists the role and refreshes the list — available on every tab except *Members*.
-- **Cancel** discards changes and closes the panel.
-- Inline status messages appear below the panel (`Role created`, `Role updated`, `Role deleted`, error messages).
-
 ---
 
 ## How grants are stored
@@ -480,32 +403,34 @@ F564254
   PMENABL      — '1' enabled / '0' disabled (used during dialect-specific bootstrapping)
 ```
 
-Row-filter grants are persisted as flat `column=value` strings — one row per `(column, value)` pair. The editor groups them by column on load and re-flattens them on save, so the operator never sees the raw shape.
+Row-filter grants are stored as flat `column=value` strings — one row per `(column, value)` pair. The *Row filters* stage shows them one filter per field, its values together.
 
 Adding a future permission dimension becomes an INSERT in this same table — no DDL change required.
 
-The bootstrap is **idempotent**: dropping `F564254` and re-running *Initialize Database* re-seeds the default `admin` and `viewer` grants without touching role rows. The init log reports the count of newly-inserted grants for visibility.
+Running *Initialize the database* again is harmless: after `F564254` was dropped, it re-seeds the default `admin` and `viewer` grants without touching the role rows. The initialisation log gives the number of grants inserted.
 
 ---
 
-## Delete a role
+## Delete a role \{#delete-a-role\}
 
-Clicking the **🗑** icon on a role card opens a confirmation modal:
+**Delete**, at the bottom of a role, asks for a confirmation, then removes the role and every grant row in `F564254` keyed by it. The accounts that held it keep their account but lose every permission until they are given another role: check its *Members* stage first.
 
-> *Delete role "X"? Users assigned to this role will lose their permissions.*
+---
 
-Confirming removes the role and every grant row in `F564254` keyed by it. Users previously bound to the role keep their account but lose every permission until they are reassigned to another role.
+## Access
+
+**Setup → Users & security → Security** and *Create the standard roles* are given by the *E-invoicing administrator* role. On NomaUBL's side, creating, changing and deleting roles needs the *Settings access* feature: the calls of the Security page are always made as the application's account, which holds it.
 
 ---
 
 ## Tips & best practices
 
 - **Create one role per profile, not per individual.** `operator`, `auditor`, `customer_<name>` are simpler to maintain than per-user roles.
-- **Grant *Settings access* sparingly.** It opens the entire Configuration menu — limit it to a small admin group.
-- **Pair *Read-only* with *Actions* off** for compliance / audit accounts — both layers reinforce each other.
-- **Use the Companies table to enforce multi-tenant isolation.** Leaving it empty defeats company-level filtering for the role.
-- **Row filters first, action whitelist second** when scoping an external user. The row filter hides everything the user should not see; the action whitelist controls what they can do with what they see.
+- **Keep the predefined roles close to the role map.** A user's NomaUBL role then follows the role given to him, and the actions offered match the menu he sees.
+- **Grant *Settings access* sparingly** — to a small administration group.
+- **Pair *Read-only mode* with *Only the actions ticked* off** for audit accounts — both layers reinforce each other.
+- **Use the companies to keep companies apart.** Leaving the list empty gives the role every company.
+- **Row filters first, actions second** when scoping an external user. The row filter hides what the user should not see; the actions control what he can do with what he sees.
 - **A role sees the Operations dashboard as a whole or not at all.** To keep a team on business figures only, grant the Billing overview and Statistics without Operations.
-- **Use Copy when forking a role.** Starting from an existing role with one or two grants flipped is faster than rebuilding the checklists from scratch — and the result is closer to the source role's intent.
-- **Re-run *Initialize Database*** *(Database Connectors → NomaUBL)* if the default `admin` or `viewer` grants are missing — it re-seeds the rows without touching custom roles.
-- **Delete a role only after re-binding its members.** Once deleted, members lose access to everything until reassigned. The Members tab is the fastest way to check who would be affected.
+- **Copy rather than rebuild.** Starting from an existing role with one or two grants changed is faster — and closer to the source role's intent.
+- **Re-run *Initialize the database*** if the default `admin` or `viewer` grants are missing — it re-seeds them without touching the other roles.

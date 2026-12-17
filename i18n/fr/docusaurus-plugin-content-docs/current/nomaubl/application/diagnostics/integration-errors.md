@@ -1,307 +1,240 @@
 ---
 title: Erreurs d'intégration
-description: "Outil d'analyse des échecs construit sur la table de validation — cartes par règle qui classent les règles les plus en échec, tableau plat par événement pour l'analyse ligne à ligne, et vue détaillée qui regroupe les événements par facture. Chaque code de règle est enrichi de sa description lisible tirée des Schematron embarqués. Filtre par catégorie (UBL / Intégration), sévérité, clé documentaire. La case Sans rattachement uniquement rétablit la vue historique des erreurs orphelines en un clic. La vue détaillée exporte tous les événements du périmètre, y compris ceux repliés."
-keywords: [NomaUBL, erreurs d'intégration, validation, F564236, par règle, par événement, vue détaillée, regroupement par facture, ValidationRuleCatalog, Schematron, XSD, UVSRCL, FATAL, ERROR, WARNING, INFO, JD Edwards, SAP, NetSuite, ERP personnalisé]
+description: "L'analyse des constats de validation et d'intégration de NomaUBL — Règles en échec, les plus fréquentes d'abord avec la description de chaque règle par NomaUBL et ses événements, et Événements d'intégration, une ligne par événement ou regroupés par facture, chacun ouvrant sa facture ou le détail de l'erreur. Catégorie UBL / Intégration, événements non rapprochés, export."
+keywords: [NomaUBL, erreurs d'intégration, règles en échec, événements d'intégration, validation, F564236, par facture, détail de l'erreur, Schematron, XSD, FATAL, ERROR, WARNING, INFO, non rapprochés, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
 # Erreurs d'intégration
 
-Les erreurs d'intégration sont une vue de la page [Diagnostic](./overview.md) — **Diagnostic → Erreurs d'intégration**, la vue par défaut, ouverte **par règle** sur l'activité de la veille. La vue garde son propre droit de page.
+Les **erreurs d'intégration** sont toutes les entrées que la chaîne de validation enregistre dans la table de validation (`F564236`) — des règles XSD et Schematron en échec jusqu'aux erreurs de traitement (PDF, plateforme, base de données…). Deux écrans du [Diagnostic](./overview.md) les présentent :
 
-L'écran **Erreurs d'intégration** est l'**outil d'analyse des échecs** construit sur la table de validation (`F564236`). Il affiche chaque entrée enregistrée par le pipeline de validation — des échecs de règles XSD / Schematron jusqu'aux erreurs d'intégration de cycle de vie (PDF, PA, base, …) — au travers de trois vues complémentaires :
+- **Règles en échec** — les règles en échec sur la période, les plus fréquentes d'abord, chacune avec la description de NomaUBL et ses événements. Le moyen le plus rapide de repérer *la règle qui pèse le plus en ce moment*.
+- **Événements d'intégration** — chaque événement, du plus récent au plus ancien, une ligne par événement ou regroupés **par facture**. L'endroit pour examiner une ligne précise, ou lire toutes les erreurs d'une facture.
 
-- **par règle** — cartes classées et regroupées par `(règle, source)`, qui indiquent chacune le nombre de factures touchées par la règle et les pastilles de sévérité associées. Le moyen le plus rapide pour repérer *la règle qui pose le plus de problèmes en ce moment*.
-- **par événement** — tableau plat de chaque événement d'erreur, avec sa sévérité, sa source, sa règle, son message, son triplet documentaire et le statut courant de la facture. L'endroit pour analyser une ligne précise.
-- **détaillée** — une ligne par facture avec l'évènement le plus récent et une pastille `+N` qui compte les évènements plus anciens ; déplier pour lire toute la chronologie de la facture. L'endroit pour lire toutes les erreurs d'une facture d'un coup d'œil.
-
-La page s'applique quel que soit le système source — JD Edwards, SAP, NetSuite ou ERP personnalisé. Les erreurs proviennent du pipeline de validation, qui travaille sur l'UBL généré ; le format source est donc transparent à ce stade.
-
----
-
-## Ouverture
-
-- Barre latérale → **Application → Erreurs d'intégration**.
-- Depuis le [Tableau de bord](../dashboard.md) : le lien *Tout voir* du widget **Règles en échec** ouvre la page sur l'onglet **par règle** ; un clic sur une règle précise ouvre l'onglet **par événement** avec cette règle pré-appliquée comme puce de filtre.
+Accès : **IT → Diagnostic → Règles en échec** et **IT → Diagnostic → Événements d'intégration**. Les deux s'ouvrent sur les 30 derniers jours. La page s'applique quel que soit le système source — JD Edwards, SAP, NetSuite ou un ERP personnalisé : les erreurs proviennent de la chaîne de validation, qui travaille sur l'UBL généré.
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 446" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="ie2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="ie2-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="ie2-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.10"/></linearGradient>
+    <marker id="dgr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="dgr-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="dgr-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="dgr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="570" rx="14" fill="url(#ie2-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Erreurs d'intégration</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="240" y="84" width="220" height="28" rx="6" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <rect x="240" y="84" width="73" height="28" rx="6" fill="url(#ie2-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="277" y="102" fill="#e2e8f0" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Par règle</text>
-  <text x="350" y="102" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">Par évènement</text>
-  <text x="423" y="102" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">Détaillée</text>
-
-  <rect x="468" y="84" width="100" height="28" rx="6" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <text x="476" y="102" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">Toutes sources ▾</text>
-
-  <rect x="576" y="84" width="120" height="28" rx="6" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <text x="584" y="102" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">☐ Sans rattachement</text>
-
-  <rect x="704" y="84" width="78" height="28" rx="6" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <text x="743" y="102" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle">↻ Rafraîchir</text>
-
-  <rect x="240" y="124" width="58" height="22" rx="11" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="269" y="139" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Toutes</text>
-  <rect x="304" y="124" width="60" height="22" rx="11" fill="#3d0a0a" stroke="#7f1d1d" strokeWidth="1.5"/>
-  <text x="334" y="139" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">FATAL</text>
-  <rect x="370" y="124" width="64" height="22" rx="11" fill="rgba(248,113,113,0.10)" stroke="#f87171" strokeWidth="1"/>
-  <text x="402" y="139" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">ERROR</text>
-  <rect x="440" y="124" width="80" height="22" rx="11" fill="rgba(251,146,60,0.10)" stroke="#fb923c" strokeWidth="1"/>
-  <text x="480" y="139" fill="#fb923c" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">WARNING</text>
-  <rect x="526" y="124" width="56" height="22" rx="11" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="554" y="139" fill="#60a5fa" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">INFO</text>
-
-  <rect x="240" y="160" width="266" height="138" rx="10" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="180" fill="#cbd5e1" fontSize="13" fontFamily="ui-monospace, monospace" fontWeight="700">BR-CL-23</text>
-  <text x="252" y="194" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">EN16931</text>
-  <text x="490" y="180" fill="#e2e8f0" fontSize="20" fontWeight="700" fontFamily="ui-monospace, monospace" textAnchor="end">52</text>
-  <text x="252" y="218" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Le code devise doit suivre la liste</text>
-  <text x="252" y="232" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">à trois caractères ISO 4217.</text>
-  <rect x="252" y="254" width="62" height="22" rx="11" fill="rgba(248,113,113,0.10)" stroke="#f87171" strokeWidth="1"/>
-  <text x="283" y="269" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">ERROR · 50</text>
-  <rect x="320" y="254" width="80" height="22" rx="11" fill="rgba(251,146,60,0.10)" stroke="#fb923c" strokeWidth="1"/>
-  <text x="360" y="269" fill="#fb923c" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">WARNING · 2</text>
-
-  <rect x="522" y="160" width="266" height="138" rx="10" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="534" y="180" fill="#cbd5e1" fontSize="13" fontFamily="ui-monospace, monospace" fontWeight="700">BR-FR-12</text>
-  <text x="534" y="194" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">CIUSFR</text>
-  <text x="772" y="180" fill="#e2e8f0" fontSize="20" fontWeight="700" fontFamily="ui-monospace, monospace" textAnchor="end">38</text>
-  <text x="534" y="218" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Le SIRET BT-46 doit figurer sur</text>
-  <text x="534" y="232" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">une facture B2B française.</text>
-  <rect x="534" y="254" width="62" height="22" rx="11" fill="rgba(248,113,113,0.10)" stroke="#f87171" strokeWidth="1"/>
-  <text x="565" y="269" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">ERROR · 38</text>
-
-  <rect x="240" y="316" width="266" height="138" rx="10" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="336" fill="#cbd5e1" fontSize="13" fontFamily="ui-monospace, monospace" fontWeight="700">PA_SEND</text>
-  <text x="252" y="350" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">INTEG</text>
-  <text x="490" y="336" fill="#e2e8f0" fontSize="20" fontWeight="700" fontFamily="ui-monospace, monospace" textAnchor="end">14</text>
-  <text x="252" y="374" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Soumission PA rejetée au niveau</text>
-  <text x="252" y="388" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">HTTP (timeout / 4xx / 5xx).</text>
-  <rect x="252" y="410" width="62" height="22" rx="11" fill="rgba(248,113,113,0.10)" stroke="#f87171" strokeWidth="1"/>
-  <text x="283" y="425" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">ERROR · 14</text>
-
-  <rect x="522" y="316" width="266" height="138" rx="10" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="534" y="336" fill="#cbd5e1" fontSize="13" fontFamily="ui-monospace, monospace" fontWeight="700">UBL_CREATION</text>
-  <text x="534" y="350" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">INTEG</text>
-  <text x="772" y="336" fill="#e2e8f0" fontSize="20" fontWeight="700" fontFamily="ui-monospace, monospace" textAnchor="end">9</text>
-  <text x="534" y="374" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">La transformation XSL n'a pas</text>
-  <text x="534" y="388" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">produit un UBL exploitable.</text>
-  <rect x="534" y="410" width="62" height="22" rx="11" fill="#3d0a0a" stroke="#7f1d1d" strokeWidth="1.5"/>
-  <text x="565" y="425" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">FATAL · 9</text>
-
-  <text x="240" y="490" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Vue par événement (aperçu)</text>
-  <line x1="240" y1="498" x2="788" y2="498" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="514" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">SEV  · DOC   · DCT · KCO   · SEQN · SOURCE   · RULE       · MESSAGE</text>
-  <line x1="240" y1="520" x2="788" y2="520" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="536" fill="#f87171" fontSize="9" fontFamily="ui-monospace, monospace">ERROR · 12345 · RI  · 00070 · 7    · CIUSFR   · BR-FR-12   · SIRET manquant</text>
-  <text x="240" y="550" fill="#f87171" fontSize="9" fontFamily="ui-monospace, monospace">ERROR · 12345 · RI  · 00070 · 12   · EN16931  · BR-CL-23   · Code devise invalide</text>
-  <text x="240" y="564" fill="#f87171" fontSize="9" fontFamily="ui-monospace, monospace">FATAL · 12399 · RI  · 00070 · 1    · INTEG    · UBL_CREATION · XSL en exception</text>
-  <text x="240" y="578" fill="#fb923c" fontSize="9" fontFamily="ui-monospace, monospace">WARNING · 12345 · RI · 00070 · 18   · CIUSFR   · BR-FR-09 · BT-49 absent sur avo…</text>
-
-  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Bascule de vue</text>
-  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Par règle / Par évènement / Détaillée</text>
-  <line x1="200" y1="100" x2="240" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ie2-arrow)"/>
-
-  <rect x="820" y="84" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Filtre catégorie</text>
-  <text x="830" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">UBL contre Intégration</text>
-  <line x1="820" y1="100" x2="688" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ie2-arrow)"/>
-
-  <rect x="20" y="138" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="153" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pastilles de sévérité</text>
-  <text x="30" y="166" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">FATAL / ERROR / WARN / INFO</text>
-  <line x1="200" y1="154" x2="240" y2="135" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ie2-arrow)"/>
-
-  <rect x="20" y="218" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="233" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Carte de règle</text>
-  <text x="30" y="246" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">code · source · décompte · sévérité</text>
-  <line x1="200" y1="234" x2="240" y2="220" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ie2-arrow)"/>
-
-  <rect x="820" y="200" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Description de règle</text>
-  <text x="830" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">extraite des fichiers .sch</text>
-  <line x1="820" y1="216" x2="788" y2="220" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ie2-arrow)"/>
-
-  <rect x="820" y="320" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Codes cycle de vie</text>
-  <text x="830" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">PA_SEND, UBL_CREATION, …</text>
-  <line x1="820" y1="336" x2="788" y2="336" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ie2-arrow)"/>
-
-  <rect x="20" y="528" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="543" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Clic → modale facture</text>
-  <text x="30" y="556" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ouverte sur l'onglet Historique</text>
-  <line x1="200" y1="544" x2="240" y2="544" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ie2-arrow)"/>
+  <rect x="220" y="20" width="760" height="406" rx="14" fill="url(#dgr-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Règles en échec</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Les règles en échec sur la période, les plus fréquentes d'abord, telles que NomaUBL les décrit ; une règle montre ses événements.</text>
+  <rect x="240" y="80" width="128" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="94.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">30 derniers jours ▾</text>
+  <rect x="376" y="79" width="171" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="377" y="80" width="44" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="399.0" y="94.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tous</text>
+  <line x1="422" y1="84" x2="422" y2="98" stroke="#334155" strokeWidth="1"/>
+  <text x="442.0" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL</text>
+  <line x1="462" y1="84" x2="462" y2="98" stroke="#334155" strokeWidth="1"/>
+  <text x="504.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Intégration</text>
+  <rect x="760" y="79" width="200" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="761" y="80" width="61" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="791.5" y="94.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Lecture</text>
+  <line x1="823" y1="84" x2="823" y2="98" stroke="#334155" strokeWidth="1"/>
+  <text x="854.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Tableau</text>
+  <line x1="886" y1="84" x2="886" y2="98" stroke="#334155" strokeWidth="1"/>
+  <text x="923.0" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Graphique</text>
+  <rect x="240" y="116" width="53" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="266.5" y="128.2" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tous 18</text>
+  <rect x="299" y="116" width="63" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="330.5" y="128.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">EN16931 3</text>
+  <rect x="368" y="116" width="68" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="402.0" y="128.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">CIUS-FR 14</text>
+  <rect x="442" y="116" width="103" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="493.5" y="128.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">EXTENDED-CTC-FR 1</text>
+  <rect x="240" y="144" width="250" height="262" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="162" fill="#94a3b8" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">EN16931</text>
+  <text x="478" y="162" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="248" y="170" width="234" height="38" rx="7" fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="256" y="181" width="40" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="276.0" y="192.2" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="306" y="186" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">BR-61</text>
+  <text x="306" y="200" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">10 · EN16931</text>
+  <rect x="248" y="214" width="234" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="256" y="225" width="40" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="276.0" y="236.2" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="306" y="230" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">BR-CO-09</text>
+  <text x="306" y="244" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">8 · EN16931</text>
+  <text x="252" y="274" fill="#94a3b8" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">CIUS-FR</text>
+  <text x="478" y="274" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">14</text>
+  <rect x="248" y="282" width="234" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="256" y="293" width="40" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="276.0" y="304.2" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="306" y="298" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">BR-FR-12</text>
+  <text x="306" y="312" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">7 · CIUS-FR</text>
+  <rect x="248" y="326" width="234" height="38" rx="7" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="256" y="337" width="76" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="294.0" y="348.2" fill="#fb923c" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Avertissement</text>
+  <text x="342" y="342" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="ui-monospace, monospace">BR-FR-16</text>
+  <text x="342" y="356" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">6 · CIUS-FR</text>
+  <rect x="500" y="144" width="460" height="262" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="512" y="164" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">BR-61</text>
+  <rect x="512" y="172" width="40" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="532.0" y="183.2" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <rect x="556" y="172" width="49" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="580.5" y="183.2" fill="#94a3b8" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">EN16931</text>
+  <rect x="512" y="198" width="104.5" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="520" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OCCURRENCES</text>
+  <text x="520" y="228" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">10</text>
+  <rect x="622.5" y="198" width="104.5" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="630.5" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FACTURES</text>
+  <text x="630.5" y="228" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">7</text>
+  <rect x="733.0" y="198" width="104.5" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="741.0" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FATALES</text>
+  <text x="741.0" y="228" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">10</text>
+  <rect x="843.5" y="198" width="104.5" height="38" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="851.5" y="212" fill="#64748b" fontSize="7.5" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ERREURS</text>
+  <text x="851.5" y="228" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">0</text>
+  <text x="512" y="254" fill="#4a9eff" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">CE QUE VÉRIFIE LA RÈGLE</text>
+  <text x="512" y="268" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Une instruction de paiement par virement porte le compte du bénéficiaire (BT-84).</text>
+  <text x="512" y="290" fill="#4a9eff" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SES ÉVÉNEMENTS</text>
+  <rect x="512" y="298" width="436" height="22" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="522" y="312.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NIVEAU</text>
+  <text x="592" y="312.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LE</text>
+  <text x="682" y="312.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DOC</text>
+  <text x="742" y="312.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TIERS</text>
+  <rect x="512" y="324" width="436" height="22" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="522" y="327.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="542.5" y="338.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="592" y="338.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">02/12 09:12</text>
+  <text x="682" y="338.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1042</text>
+  <text x="742" y="338.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="512" y="350" width="436" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="522" y="353.0" width="41" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="542.5" y="364.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fatal</text>
+  <text x="592" y="364.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">01/12 18:03</text>
+  <text x="682" y="364.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1037</text>
+  <text x="742" y="364.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <rect x="20" y="74" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="89" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Période et catégorie</text>
+  <text x="30" y="102" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">tous, UBL ou intégration</text>
+  <line x1="200" y1="91.0" x2="240" y2="91" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dgr-arrow)"/>
+  <rect x="20" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une pastille par source</text>
+  <text x="30" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">restreint la liste</text>
+  <line x1="200" y1="157.0" x2="240" y2="125" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dgr-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Regroupées par source</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">les plus fréquentes d'abord</text>
+  <line x1="200" y1="217.0" x2="248" y2="189" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dgr-arrow)"/>
+  <rect x="1000" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Nombres par niveau</text>
+  <text x="1010" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">occurrences, factures</text>
+  <line x1="1000" y1="177.0" x2="948" y2="216" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dgr-arrow)"/>
+  <rect x="1000" y="240" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Telle que NomaUBL la décrit</text>
+  <text x="1010" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ce que vérifie la règle</text>
+  <line x1="1000" y1="257.0" x2="948" y2="264" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dgr-arrow)"/>
+  <rect x="1000" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ses événements</text>
+  <text x="1010" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">même période, chacun s'ouvre</text>
+  <line x1="1000" y1="337.0" x2="948" y2="330" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dgr-arrow)"/>
 </svg>
 
-Les cartes de règles sont dimensionnées en CSS via `auto-fill` plutôt que `auto-fit` : une dernière rangée incomplète n'étire donc plus une carte unique sur toute la largeur.
-
 ---
 
-## Barre d'outils
+## Règles en échec \{#failing-rules\}
 
-La même barre d'outils pilote les deux vues.
+L'écran s'ouvre en vue **Lecture** : les règles regroupées par **source** (le moteur de validation — `EN16931`, `CIUS-FR`, `EXTENDED-CTC-FR`, `XSD`… ou une source d'intégration), les plus fréquentes d'abord ; des pastilles comptent les règles par niveau et par source. Chaque carte donne la règle, son niveau, ses occurrences et sa source. La règle choisie se lit à droite :
 
-| Contrôle | Comportement |
+| Élément | Signification |
 |---|---|
-| **Bascule de vue** | *Par règle* (vue par défaut après un lien profond depuis le tableau de bord), *Par évènement* ou *Détaillée*. Les autres filtres sont conservés au changement de vue — la recherche, la sévérité et la catégorie restent appliquées. |
-| **Recherche** | Correspondance par sous-chaîne sur `DOC`, `DCT`, `KCO` et le texte du message. Exécutée côté serveur, avec un délai (debounce). |
-| **Catégorie** | *Toutes sources* (par défaut), *Validation UBL* (règles Schematron / XSD — `UVSRCL IN ('EN16931', 'CIUSFR', 'FREXTIC', 'CPRO', 'XSD', 'UBL')`), *Intégration / cycle de vie* (le reste — erreurs runtime émises par le dispatcher : PDF, PA, base, …). |
-| **Pastilles de sévérité** | *Toutes* / *FATAL* / *ERROR* / *WARNING* / *INFO*. Une seule sévérité à la fois ; cliquer à nouveau sur la pastille active retire le filtre. |
-| **`Sans rattachement uniquement`** *(par évènement uniquement)* | Ne garde que les lignes orphelines, sans en-tête de facture rattaché. Désactivé par défaut, accessible en un clic au besoin. |
-| **Rafraîchir** | Relance la requête en cours. |
-| **Exporter** *(vue détaillée uniquement)* | Génère un fichier Excel avec tous les évènements du périmètre. Les évènements de chaque groupe sont écrits — y compris ceux cachés dans un groupe replié à l'écran. Mêmes données que celles envoyées par le [Rapport quotidien](../../sync/scheduled-jobs/daily-digest.md) en pièce jointe. |
+| **Règle** et **niveau** | L'identifiant de la règle — par ex. `BR-CL-23`, `BR-FR-12`, `UBL_CREATION` — et son niveau le plus élevé. |
+| **Occurrences** / **Factures** | Le nombre d'événements enregistrés par la règle, et sur combien de factures. |
+| **Fatales** / **Erreurs** / **Avertissements** / **Informations** | Les événements par niveau. |
+| **Ce que vérifie la règle** | La description de la règle par NomaUBL — voir [Provenance des descriptions](#descriptions). |
+| **Ses événements** | Les événements d'intégration de la règle sur la même période ; chacun s'ouvre comme sur l'écran *Événements d'intégration*. |
 
-### Filtres avancés
+La vue **Tableau** présente les mêmes règles en grille, avec leurs nombres par niveau. La **Catégorie**, en haut, retient **Tous**, **UBL** (les règles Schematron et XSD) ou **Intégration** (les erreurs de traitement).
 
-Un panneau **Filtres avancés** pliable sous la barre d'outils propose une ligne par colonne filtrable de la spec [Vues de liste](../../configuration/list-views.md) active (`view.integration-errors`) — avec des sélecteurs d'opérateurs par colonne (`contains`, `equals`, `≠`, `<`, `≤`, `>`, `≥`, `between`, `empty`, `not empty`). Les modifications restent en brouillon tant que **Exécuter** ne les valide pas. Une colonne adossée à une liste de référence accepte plusieurs valeurs et un opérateur — inclure, exclure, vide, non vide ([détails](../invoices.md#list-filters)).
+### Provenance des descriptions \{#descriptions\}
 
-Le drill-through *Erreurs récentes* du Tech Dashboard remonte aussi ici : quand le tableau de bord transmet `{ doc, dct, kco }`, une pastille indique le filtre actif et propose un `×` pour le retirer. Utile quand le panneau est replié et que le filtre serait sinon invisible.
+Chaque code de règle est accompagné de sa **description lisible** : un code comme `BR-CL-23` n'oblige pas à ouvrir un fichier Schematron. NomaUBL la lit dans les fichiers Schematron fournis — le texte qui suit l'identifiant de la règle dans chaque assertion, quel que soit le séparateur (`[BR-CL-23]-…`, `[BR-FREXT-IC-08] - …`, `[BR-FR-23/BT-49] : …`) —, dans la langue de l'interface quand elle existe. Les erreurs de traitement (`UBL_CREATION`, `DB_INSERT`, `PA_SEND`, `PDF_RENDER`, `XSL_TRANSFORM`, `EXTRACT_BIP`…) portent les descriptions propres à NomaUBL.
 
-La page fonctionne en **mode hybride client-side** — une tranche serveur limitée par *Exécuter* (`spec.maxRows`, le réglage *Rows loaded* de [Paramètres › Navigation & lists](../../configuration/default-periods.md#lists), sauf valeur propre à la vue — 100 000 par défaut), puis TanStack gère filter / sort / paginate dans la tranche. Un message `X / Y lignes` à côté de *Exécuter* signale quand le cap est atteint. La colonne refList `invoiceStatus` reçoit un **picker multi-sélection** qui émet une clause `IN (?,?,?)` côté serveur — choisir plusieurs statuts renvoie l'union.
-
----
-
-## Vue par règle
-
-Chaque carte regroupe tous les événements d'erreur qui partagent le même couple `(règle, source)` et affiche :
-
-| Élément | Source | Signification |
-|---|---|---|
-| **Code de règle** *(en haut à gauche)* | `UVY56RULE` | Identifiant de la règle — par exemple `BR-CL-23`, `BR-FR-12`, `UBL_CREATION`. |
-| **Source** *(sous le code)* | `UVSRCL` | Le moteur de validation — `EN16931`, `CIUSFR`, `FREXTIC`, `CPRO`, `XSD`, `UBL`, ou l'un des compartiments d'intégration (`INTEG`, `PROCESS`, `XSL`, `PDF`, `PA`, `DB`, …). |
-| **Description** *(ligne secondaire)* | `ValidationRuleCatalog` | Description lisible, dans la langue de l'interface quand disponible. |
-| **Décompte** *(en haut à droite)* | `COUNT(DISTINCT doc, dct, kco)` agrégé | Nombre de factures touchées par la règle pour les filtres actifs. |
-| **Pastilles de sévérité** *(en bas)* | `(level, count)` agrégé | Répartition par sévérité — `FATAL · n`, `ERROR · n`, `WARNING · n`, `INFO · n`. |
-
-Les cartes sont triées par décompte décroissant ; un clic bascule sur la vue **par événement** avec la règle pré-appliquée comme puce de filtre.
-
-### Provenance des descriptions
-
-La page affiche pour chaque code de règle sa **description lisible** : un code comme `BR-CL-23` n'a pas besoin d'être rapproché d'un fichier Schematron externe.
-
-Le `ValidationRuleCatalog` analyse les `.sch` embarqués au premier appel et extrait un dictionnaire `{id de règle → description}` en repérant les lignes `[<id>]<séparateur><description>` dans chaque bloc `<assert>`. Le séparateur est souple (`-` ou `:`, espaces autour optionnels) et couvre les trois formats des quatre Schematron embarqués :
-
-| Schematron | Format | Exemple |
-|---|---|---|
-| EN 16931 | `[<id>]-<description>` *(sans espaces)* | `[BR-CL-23]-Currency code must follow ISO 4217.` |
-| FREXT-IC | `[<id>] - <description>` *(avec espaces)* | `[BR-FREXT-IC-08] - SIRET must be present on B2B.` |
-| CIUS-FR | `[<id>] : <description>` *(deux-points, convention FNFE-MPE)* | `[BR-FR-23/BT-49] : Document is missing the order reference.` |
-
-Le catalogue ajoute aussi **douze codes de cycle de vie / intégration** avec une description française : `UBL_CREATION`, `DB_INSERT`, `DB_UPDATE`, `PA_SEND`, `PA_TIMEOUT`, `PDF_RENDER`, `XSL_TRANSFORM`, `EMAIL_SEND`, `NOTIFY_DISPATCH`, `STATUS_TRANSITION`, `EXTRACT_BIP`, `EXTRACT_FTP` — ce sont les codes émis par `ErrorCatalog` quand une étape runtime échoue.
-
-Le catalogue fusionné est accessible via `GET /api/integration-errors/catalog` ; le frontend le met en cache une fois par chargement de page via le hook `useRuleCatalog`.
-
-:::warning[Lacune connue]
-Les 34 `assert` du Schematron `BR-FR-CPRO` n'ont pas d'attribut `id`. Le validateur enregistre donc un code de règle vide pour ces événements ; ils apparaissent dans la vue par événement avec une colonne *Règle* vide et n'apparaissent pas dans les cartes par règle. Le Schematron lui-même fonctionne ; seules les étiquettes de règle manquent.
+:::warning[Limite connue]
+Les 34 assertions du schematron `BR-FR-CPRO` n'ont pas d'attribut `id` : le validateur enregistre pour elles des codes de règle vides — les événements correspondants apparaissent dans *Événements d'intégration* avec une colonne *Règle* vide et sont absents de *Règles en échec*. Le schematron fonctionne ; seuls les libellés de règle manquent.
 :::
 
 ---
 
-## Vue par événement
+## Événements d'intégration \{#events\}
 
-Tableau plat, une ligne par événement de validation. Le tri par défaut est la clé documentaire ascendante (les lignes d'une même facture restent ainsi groupées) et la pagination affiche 50 lignes par page par défaut.
+Une grille de tous les événements de validation et d'intégration de la période, du plus récent au plus ancien. La **Catégorie** (*Tous*, *UBL*, *Intégration*) et **Non rapprochés seulement** figurent en haut ; la grille dispose de sa recherche, de ses filtres avancés, du regroupement, des colonnes et de l'export.
 
-La table passe par **DataTableV2** en mode piloté par spec : la forme des colonnes vient de la spec `view.integration-errors` sur `db-nomaubl` et le défaut embarqué livre toutes les colonnes listées ci-dessous. Ajouter des colonnes depuis le catalogue ou retirer une colonne de la liste blanche de filtres se fait depuis l'éditeur [Vues de liste](../../configuration/list-views.md).
-
-| Colonne | Source | Description |
-|---|---|---|
-| **Sévérité** | `UVY56LEVEL` | Badge coloré — *FATAL* / *ERROR* / *WARNING* / *INFO*. |
-| **Date** | `UVUPMJ` + `UVUPMT` | Date et heure d'enregistrement de l'événement. Même contexte temporel que la carte « erreurs récentes » du Tableau de bord IT — le triage n'a plus besoin d'ouvrir une ligne au préalable. |
-| **Doc** | `UVDOC` | Numéro de document issu des données source. |
-| **Dct** | `UVDCT` | Type de document. |
-| **Kco** | `UVKCO` | Code société, avec son nom tiré de la liste `list-companies`. |
-| **Activité** | Journal d'archive | Code activité du document, avec son libellé tiré de la liste `list-activite`. |
-| **Seq** | `UVSEQN` | Numéro de séquence — ordre dans lequel les règles de validation se sont déclenchées au cours du traitement défaillant. |
-| **Source** | `UVSRCL` | Moteur de validation — `EN16931`, `CIUSFR`, `FREXTIC`, `CPRO`, `XSD`, `UBL`, ou un compartiment d'intégration. |
-| **Règle** | `UVY56RULE` | Identifiant de règle. La cellule affiche le code accompagné de sa description en dessous (et en infobulle au survol). |
-| **Facture maintenant** | jointure `F564231` | Statut *courant* de la facture, récupéré en temps réel pour vérifier si l'échec a déjà été retraité. Vide quand il n'y a pas d'en-tête (erreur orpheline). |
-| **Tiers** | `F564231.UHALPH` | Nom de la contrepartie quand la facture existe. Utile pour trier par contrepartie. |
+| Colonne | Description |
+|---|---|
+| **Niveau** | *Fatal*, *Erreur*, *Avertissement* ou *Information*. |
+| **Le** | Date et heure d'enregistrement de l'événement. |
+| **DOC** / **DCT** / **Société** | La clé du document, dans la mesure où elle est connue. |
+| **Tiers** | La contrepartie, quand la facture existe. |
+| **Source** | Le moteur de validation, ou la source d'intégration. |
+| **Règle** | L'identifiant de la règle. |
+| **Message** | Le message enregistré avec l'événement. |
+| **Statut** / **Message du statut** | Le statut **actuel** de la facture, lu en direct — pour savoir si l'échec a été retraité depuis. Vide quand aucune facture n'existe. |
 
 ### Clic sur une ligne
 
-Le clic sur une ligne est **toujours cliquable** — les lignes appariées et les lignes orphelines ouvrent toutes les deux une modale :
+- Un événement qui désigne une facture ouvre la [fenêtre de la facture](../invoice-detail.md).
+- Un événement qui n'en désigne aucune ouvre son **Détail de l'erreur** : le niveau, la date, la règle et sa source, *Ce que vérifie la règle*, la clé du document et le tiers dans la mesure où ils sont connus, **Ce qui a échoué** et les **Valeurs vérifiées** — le message découpé comme le lit la fenêtre d'erreur de NomaUBL.
 
-- **Lignes appariées** (quand la facture existe dans `F564231`) ouvrent la modale de détail complète [E-Invoicing](../invoices.md) sur l'onglet **Historique** — la même modale que celle ouverte par un clic sur une ligne de la boîte [Notifications](../notifications.md). Le cycle de vie, les erreurs de validation et la charge utile PA restent à un seul onglet.
-- **Lignes orphelines** ouvrent la nouvelle **`ErrorDetailModal`** — une vue ciblée dimensionnée pour un seul événement de validation sans facture autour. Elle affiche : le badge de niveau, l'identifiant de règle + sa description (résolue via `useRuleCatalog`), la source, la date, le triplet `doc / dct / kco` (avec la mention *aucune facture correspondante dans F564231*), le client quand il est connu, et le message complet rendu via le même helper `splitValidationMessage` que la modale des lignes appariées.
+Le menu de la ligne propose le reste — *Ouvrir la facture*, *Ouvrir le détail de l'erreur*, *Journal de traitement de ce fichier*, *Seulement cette règle*, *Demander à l'assistant* — voir [Suivre une erreur](./overview.md#diagnostics-menu).
 
-### `Sans rattachement uniquement`
+### Non rapprochés seulement \{#unmatched\}
 
-Une petite case dans la barre d'outils — `Sans rattachement uniquement` — restreint la liste aux lignes sans en-tête de facture rattaché. Ce sont les erreurs *orphelines*, typiquement des échecs de transformation qui ont empêché l'enregistrement de la facture (le XSL a produit un document que le validateur UBL ne peut pas analyser, ou un `FATAL` a interrompu le pipeline avant l'insertion en base).
+**Non rapprochés seulement** ne garde que les événements qui ne désignent aucune facture — en général des échecs de transformation qui ont empêché l'enregistrement de la facture (le XSL a produit un résultat illisible pour le validateur UBL, ou un `FATAL` a arrêté la chaîne avant l'insertion en base). Désactivé par défaut.
 
-La vue par défaut affiche *toutes* les erreurs, rattachées ou non. Cocher la case se fait en un clic ; rien d'autre n'est nécessaire.
+### Par facture \{#detailed-view\}
 
----
+La vue **Par facture** regroupe les événements sous leur **facture** : tous les événements de chaque facture que la période retrouve — y compris ceux antérieurs à la période, car l'historique d'une facture comprend *toutes les erreurs qu'elle a enregistrées*. Ses colonnes : facture, niveau, date, tiers, source, règle, message, statut et message du statut. La vue *Événements* filtre strictement sur la période.
 
-## Vue détaillée \{#detailed-view\}
+**Exporter** écrit dans un fichier tous les événements du périmètre — les mêmes données que celles jointes par le [rapport quotidien](../../sync/scheduled-jobs/daily-digest.md) à ses e-mails planifiés.
 
+### Quel écran choisir
 
-La vue détaillée transforme le tableau plat par évènement en **chronologie par facture**. Une ligne par facture par défaut — l'évènement le plus récent que les filtres actifs sélectionnent, accompagné d'un chevron et d'une pastille `+N` qui compte les évènements antérieurs. Cliquer sur le chevron déplie tous les évènements de la facture ; un nouveau clic les replie.
-
-| Élément | Comportement |
+| Objectif | Écran |
 |---|---|
-| **Ligne par défaut** | L'évènement le plus récent de la facture (date maximale). Mêmes colonnes que la vue par évènement — sévérité, date, doc / dct / kco / seq, source, règle + description, *Statut actuel*, client. |
-| **Pastille `+N`** | Nombre d'évènements supplémentaires de la facture dans le périmètre chargé. Les lignes `+0` s'affichent sans pastille pour qu'une facture à évènement unique reste lisible. |
-| **Chevron de dépliage** | Affiche tous les évènements de la facture, du plus ancien au plus récent. Indenté sous la ligne par défaut, avec la même structure de colonnes. |
-| **Tri** | Les factures sont triées par évènement le plus récent décroissant — l'incident le plus frais remonte en tête, suivi des évènements antérieurs de la même facture. L'ordre est stable d'un rafraîchissement à l'autre. |
-| **Renvoi à la ligne sur la colonne message** | Le message Schematron / XPath passe à la ligne dans la cellule, le texte complet est visible sans ouvrir la modale de détail. Utile pour un triage d'un coup d'œil quand l'explication est courte. |
-| **Colonne *Statut actuel* élargie** | La colonne accepte un redimensionnement manuel et affiche le libellé de statut en entier au lieu d'être bornée à une largeur fixe. |
-
-### Le filtre de période s'élargit à toute la facture
-
-Quand un filtre de date (`30 derniers jours`, `Hier`, une plage personnalisée) sélectionne une facture, la vue détaillée ramène **tous les évènements** de cette facture — y compris ceux antérieurs à la période. La logique : quand un opérateur ouvre la chronologie d'une facture, l'historique pertinent est *toutes les erreurs jamais enregistrées pour cette facture*, pas seulement la tranche qui tombe dans la période.
-
-C'est volontaire et ne s'applique qu'à la vue détaillée. Les onglets par évènement et par règle continuent de filtrer strictement sur la période sélectionnée.
-
-### Export Excel
-
-Le bouton *Exporter* de la barre d'outils génère un fichier Excel avec le jeu de données complet du périmètre — tous les évènements de toutes les factures, sans tenir compte des groupes actuellement repliés à l'écran. Les colonnes correspondent à celles du tableau ; une ligne par évènement. Le fichier est le même que celui que le [Rapport quotidien](../../sync/scheduled-jobs/daily-digest.md) joint à ses envois programmés — c'est le format pratique à partager quand le triage passe à une autre équipe.
-
-### Quelle vue choisir
-
-| Objectif | Vue |
-|---|---|
-| *Quelle règle frappe le plus fort en ce moment ?* | Par règle. |
-| *Voir tous les évènements de sévérité X aujourd'hui.* | Par évènement. |
-| *Lire toutes les erreurs d'une facture dans l'ordre.* | Détaillée (ou cliquer sur une ligne en par évènement — les deux mènent à la modale d'historique par facture). |
-| *Trier un incident d'intégration récent sur quelques factures.* | Détaillée, triée par évènement le plus récent. |
-| *Envoyer les erreurs du jour à une autre équipe.* | Détaillée → *Exporter*, ou configurer un [Rapport quotidien](../../sync/scheduled-jobs/daily-digest.md) pour que l'email parte sans action manuelle. |
+| *Quelle règle pèse le plus en ce moment ?* | Règles en échec. |
+| *Tous les événements du niveau X aujourd'hui.* | Événements d'intégration, *Événements*, filtrés sur le niveau. |
+| *Lire dans l'ordre toutes les erreurs d'une facture.* | Événements d'intégration, *Par facture* — ou la fenêtre de la facture. |
+| *Retrouver les erreurs de fichiers qui ne sont jamais devenus des factures.* | Événements d'intégration, *Non rapprochés seulement*. |
+| *Transmettre les erreurs du jour à une autre équipe.* | Événements d'intégration → *Exporter*, ou un [rapport quotidien](../../sync/scheduled-jobs/daily-digest.md). |
 
 ---
 
 ## Démarche d'instruction
 
-La page est en lecture seule — la correction se fait en amont (donnée source, template, XSL, connecteur) et un nouveau traitement vide la ligne. Démarche typique :
+Les écrans servent uniquement à consulter — la correction se fait en amont (données source, modèle, XSL, connecteur) et une nouvelle exécution efface l'échec. Démarche type :
 
-1. **Ouvrir la vue par règle en premier.** Examiner les trois cartes de tête — une règle qui frappe des centaines de factures est le point de départ évident.
-2. **Cadrer la catégorie.** *Validation UBL* n'affiche que les événements Schematron / XSD ; *Intégration / cycle de vie* n'affiche que les erreurs runtime émises par le dispatcher. Mélanger les deux n'est utile que pour rechercher un document précis.
-3. **Cliquer sur la règle** pour basculer sur *Par événement* avec la puce de filtre pré-appliquée. La liste affiche alors chaque facture concernée par la règle.
-4. **Cliquer sur une ligne** pour ouvrir l'onglet *Historique* de la facture. Les erreurs de validation, le cycle de vie et la charge utile PA y sont rassemblés.
-5. **Lire le message et la description de la règle.** La description donne le *quoi* ; le message donne le *où* (champ concerné, ligne concernée). Pour les règles Schematron, recouper avec la page [Codes motifs](../../references/reason-codes.mdx) au besoin.
-6. **Ouvrir le XML source dans *Outils UBL → XML Viewer*** pour le triplet `(doc, dct, kco)` — le fichier se trouve dans `dirInput/<template>/`. La lecture de la source confirme si l'échec vient des données (champ manquant) ou du template (bug du XSL).
-7. **Relancer le pipeline une fois la source corrigée.** Utiliser [Traitement de document](../../processing/document.md) sur le fichier corrigé. Une fois la facture enregistrée avec succès, *Facture maintenant* passe d'une cellule vide au nouveau statut, et la ligne n'est plus orpheline.
+1. **Ouvrir Règles en échec.** Regarder les premières règles — une règle à plusieurs centaines d'occurrences est le point de départ évident.
+2. **Restreindre la catégorie.** *UBL* ne montre que les règles Schematron / XSD ; *Intégration* que les erreurs de traitement.
+3. **Lire les événements de la règle** dans son onglet *Ses événements* — chaque facture touchée par la règle.
+4. **Ouvrir un événement** : la fenêtre de la facture, ou le détail de l'erreur d'un événement non rapproché. Les erreurs de validation, le cycle de vie et la réponse de la plateforme figurent dans la fenêtre de la facture.
+5. **Lire le message et la description de la règle.** La description donne le *quoi* ; le message donne le *où* (quel champ, quelle ligne). Pour les motifs de la plateforme, se reporter à la page [Codes motifs](../../references/reason-codes.mdx).
+6. **Examiner la source.** *Journal de traitement de ce fichier* montre comment le fichier a été traité ; le [visualiseur XML](../../ubl-tools/xml-viewer.md) lit le fichier source. La lecture de la source indique si l'échec vient des données (champ manquant) ou du modèle (XSL).
+7. **Retraiter le document une fois la source corrigée** — voir [Traiter un document](../../processing/document.md). Une fois la facture enregistrée, son *Statut* évolue et l'événement cesse d'être non rapproché.
+
+---
+
+## Accès
+
+Les rôles lecteur, opérateur et administrateur de la facturation électronique, ainsi que le rôle développeur, consultent les deux écrans. Voir [Rôles](../../configuration/security/roles.md).
 
 ---
 
 ## Conseils & bonnes pratiques
 
-- **Commencer par la vue par règle.** Une seule règle qui frappe des centaines de factures indique un seul changement amont (champ renommé, code TVA périmé, liste de contreparties régénérée). Corriger la règle vide alors la majorité des lignes en une seule relance.
-- **Utiliser le filtre catégorie pour trier.** Les échecs de *validation UBL* viennent en général de bugs template / XSL ; les erreurs *Intégration / cycle de vie* viennent plutôt de l'environnement / connecteur (PA indisponible, timeout SMTP, verrou base). Identifier la bonne catégorie divise par deux le temps d'analyse.
-- **Surveiller FATAL en priorité.** Un FATAL non nul signifie que le pipeline s'est interrompu — la facture n'a jamais été enregistrée et seule la ligne orpheline existe. Les lignes ERROR signifient que la facture est passée partiellement et que la page *E-Invoicing* standard en garde aussi la trace.
-- **`Sans rattachement uniquement` isole les orphelins.** Cocher la case pour n'afficher que les erreurs orphelines — la vue par règle, le filtre catégorie et les descriptions de règle restent actifs.
-- **Les erreurs disparaissent automatiquement après un ré-import réussi.** Une fois l'en-tête de facture créé ou mis à jour, la colonne *Facture maintenant* de la ligne reflète le nouveau statut. Les lignes orphelines (sans en-tête du tout) n'apparaissent plus comme telles dès qu'un traitement aboutit. La ligne sous-jacente reste dans `F564236` pour l'audit, mais sort de l'ensemble *non rattaché*.
-- **Les liens profonds depuis le tableau de bord évitent une étape.** Le widget *Règles en échec* du [Tableau de bord](../dashboard.md) ouvre cette page pré-filtrée — un seul clic entre la constatation « cette règle pose problème » et l'examen détaillé des événements.
+- **Commencer par Règles en échec.** Une seule règle à plusieurs centaines d'occurrences désigne un seul changement en amont (un champ renommé, un code TVA périmé, une liste de tiers régénérée). La corriger efface en général la plupart des événements en une nouvelle exécution.
+- **Trier par catégorie.** Les échecs *UBL* viennent le plus souvent du modèle ou du XSL ; les erreurs *Intégration* de l'environnement ou d'un connecteur (plateforme indisponible, délai SMTP, verrou en base).
+- **Regarder d'abord les Fatal.** Un événement Fatal signifie que la chaîne s'est arrêtée — la facture n'a jamais été enregistrée et seul l'événement non rapproché existe. Les événements Erreur indiquent une facture partiellement traitée, que la liste *E-Invoicing* affiche aussi.
+- **Les événements restent pour l'audit.** Une fois la facture enregistrée ou retraitée, le *Statut* de l'événement affiche le nouveau statut et un événement non rapproché sort de *Non rapprochés seulement* ; l'entrée elle-même reste dans `F564236`.
+- **Le tableau de bord fait gagner une étape.** Une ligne de la carte *Règles en échec* du tableau de bord [Exploitation](../dashboard.md) ouvre les événements d'intégration de cette règle.

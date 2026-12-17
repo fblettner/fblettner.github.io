@@ -1,12 +1,12 @@
 ---
-title: VAT Declaration
-description: "Aggregate every invoice for a period on the standard French CA3 form rows — sales / purchases × domestic / intra-EU / outside-EU × VAT rate × invoice type — with drill-down to the individual invoices behind each figure, and one-click Excel and CA3-formatted PDF exports."
+title: VAT declaration
+description: "Aggregate every invoice of a month or a quarter on the French CA3 form rows — sales / purchases × France / intra-EU / outside the EU × VAT rate × transaction type — with drill-down to the invoices behind each figure, and Excel, PDF and CA3 exports."
 keywords: [NomaUBL, VAT declaration, déclaration de TVA, CA3, Cerfa 3310-CA3, French VAT, intra-EU, outside-EU, B2B, B2C, B2BINT, B2G, taxable base, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
-# VAT Declaration
+# VAT declaration
 
-The **VAT Declaration** screen aggregates every invoice booked in a period on the lines of the French **CA3 form** — sales / purchases × France / intra-EU / outside-EU × VAT rate × invoice type. Each rate unfolds into its transaction types and the individual invoices that make it up, and the result exports to Excel for accounting or to a CA3-styled PDF you can hand to the accountant.
+The **VAT declaration** screen aggregates every invoice of a month or a quarter on the lines of the French **CA3 form** — sales / purchases × France / intra-EU / outside the EU × VAT rate × transaction type. Each rate unfolds into its transaction types and each type into the invoices that make it up; the result exports to Excel for accounting, to a PDF of the same declaration, or to a PDF on the lines of the CA3 form to hand to the accountant. Access: **Daily → VAT declaration**.
 
 Use this page when:
 
@@ -16,7 +16,7 @@ Use this page when:
 
 The page applies regardless of source system — JD Edwards, SAP, NetSuite or a custom ERP. The period filter is read on the **invoice's issue date** — the date printed on the invoice itself — so the period stays stable even if the underlying data is rebuilt later.
 
-The matrix is served from the persisted VAT detail rows (`F564234`), not by re-parsing every UBL on each load — so the page opens in **a couple of seconds whether the period has 2 000 invoices or 200 000**. To keep it that way, leave *Store VAT details* on under *Settings → Connectors → db-nomaubl → Tables* — see [Detail Storage](../configuration/database-connectors/nomaubl.md#detail-storage).
+The matrix is served from the persisted VAT detail rows (`F564234`), not by re-parsing every UBL on each load — so the page opens in **a couple of seconds whether the period has 2 000 invoices or 200 000**. To keep it that way, leave *Store VAT details* on in the NomaUBL database connector — see [Detail Storage](../configuration/database-connectors/nomaubl.md#detail-storage).
 
 ---
 
@@ -49,10 +49,12 @@ The matrix is served from the persisted VAT detail rows (`F564234`), not by re-p
   <text x="652" y="98" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Exclude refused and rejected</text>
   <rect x="805.12" y="89" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
   <text x="822.12" y="98" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Exclude invoices not at the platform</text>
-  <rect x="976" y="112" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1002.0" y="126.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Excel</text>
-  <rect x="1036" y="112" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1058.0" y="126.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF</text>
+  <rect x="920" y="112" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="946.0" y="126.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Excel</text>
+  <rect x="980" y="112" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1002.0" y="126.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF</text>
+  <rect x="1032" y="112" width="48" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1056.0" y="126.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">CA3</text>
   <text x="240" y="126" fill="#cbd5e1" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">1 Sep 2026 – 30 Sep 2026</text>
   <text x="390" y="126" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">compared with 1 Aug 2026 – 31 Aug 2026</text>
   <rect x="240.0" y="138" width="273.3333333333333" height="78" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -132,11 +134,11 @@ The matrix is served from the persisted VAT detail rows (`F564234`), not by re-p
   <line x1="1120" y1="69.0" x2="577" y2="82" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vat-arrow)"/>
   <rect x="1120" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Two exclusions</text>
-  <text x="1130" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">explained on hover</text>
+  <text x="1130" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each says what it leaves out</text>
   <line x1="1120" y1="113.0" x2="933.48" y2="104" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vat-arrow)"/>
   <rect x="1120" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Excel and PDF</text>
-  <text x="1130" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">summary + details · CA3</text>
+  <text x="1130" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Three exports</text>
+  <text x="1130" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Excel · PDF · CA3</text>
   <line x1="1120" y1="177.0" x2="1080" y2="123" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#vat-arrow)"/>
   <rect x="1120" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1130" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A rate unfolds</text>
@@ -148,17 +150,19 @@ The matrix is served from the persisted VAT detail rows (`F564234`), not by re-p
 
 ## Filter bar
 
-One bar sets the period, the company and the two exclusions, as on the dashboards.
+The first bar sets the period and the company; the second holds the two exclusions, each with a line saying what it leaves out; the third shows the period read, the exports and the refresh.
 
 | Control | Effect |
 |---|---|
 | **Month / Quarter** | Monthly or quarterly declaration. The page opens on the **previous full month** — the one you file. |
 | **Year** and **month** / **quarter** | The period: the current year and the five before it; a month name, or `Q1` to `Q4`. The tag below the bar shows the dates and the previous period used for the changes (*compared with …*). The period is read on the **invoice's issue date**, so it stays stable even if the data is rebuilt later. |
 | **Company** | A picker of the companies (the `list-companies` [custom list](../configuration/custom-lists.md#ready-made-lists)); *All companies* by default. |
-| **Exclude refused and rejected** | On by default. Refused (`210`) and rejected (`213`) invoices call for an internal credit note: on, all are left out; off, only those customer service marked reviewed — see [Invoices left out](#excluded-invoices). The explanation shows on hover. |
+| **Exclude refused and rejected** | On by default. Refused (`210`) and rejected (`213`) invoices call for an internal credit note: on, all are left out; off, only those customer service marked reviewed — see [Invoices left out](#excluded-invoices). |
 | **Exclude invoices not at the platform** | Off by default. Also leaves out the invoices flagged to be sent whose status is still internal: validation, send or import failure, or not yet sent. |
 | **Excel** | Downloads the workbook described under [Excel export](#excel-export). |
-| **PDF** | Downloads the CA3-styled synthesis described under [PDF export — CA3 form layout](#pdf-export--ca3-form-layout). |
+| **PDF** | Downloads the declaration as on screen — see [PDF export](#pdf-export). |
+| **CA3** | Downloads NomaUBL's own PDF, the declaration on the lines of the CA3 form — see [CA3 export](#pdf-export--ca3-form-layout). |
+| **Refresh** | Reads the declaration again; the time of the last reading is shown next to it. |
 
 ---
 
@@ -168,9 +172,9 @@ One bar sets the period, the company and the two exclusions, as on the dashboard
 |---|---|---|
 | **VAT collected** | VAT of the sales. | Base excl. VAT and number of invoices. |
 | **VAT deductible** | VAT of the purchases. | Base excl. VAT and number of invoices. |
-| **VAT due** / **VAT credit** | Collected minus deductible; shown as *VAT credit*, in green, when it is negative. | *Collected − deductible*. |
+| **VAT due** / **VAT credit** | Collected minus deductible; shown as *VAT credit* when it is negative. | *Collected − deductible*. |
 
-Below each figure, the change from the previous month or quarter (`+4.2 %`) and the previous amount (`vs …`), computed with the same company and the same exclusions.
+The three figures are cards in a strip at their natural height. On each, the change from the previous month or quarter (`+4.2 %`) and the previous amount (`vs …`), computed with the same company and the same exclusions.
 
 ---
 
@@ -195,10 +199,10 @@ The table reads by **direction**, then by **country group**, then by **rate**:
 |---|---|
 | **Sales (VAT collected)** / **Purchases (VAT deductible)** | The direction with its totals — taxable base (*Base HT*), VAT and invoice count. Sales come first; a direction without invoices is not shown. |
 | **France**, **Intra-EU**, **Outside EU** | Each country group once, with its subtotal. |
-| **Rate** (`20 %`, `10 %`…, *No rate*) | One row per rate found in the group, highest first, collapsed. Its chevron opens one row per BAR routing (`B2B`, `B2C`, `B2BINT`, `B2G`…), whose chevron opens the invoices — document, type, company, base and VAT, up to **200 rows** (the Excel export holds the full list). |
+| **Rate** (`20 %`, `10 %`…, *No rate*) | One row per rate found in the group, collapsed. Its chevron opens one row per transaction type (*B2B national*, *B2B international*, *B2C*, *B2G*, *Out of scope*, *Unclassified*), whose chevron opens its invoices — document · type · company, base and VAT. An invoice opens the [invoice window](./invoices.md), whose *Back* returns to the declaration. |
 | **VAT due** / **VAT credit** | The net VAT of the period, *Collected − deductible*. |
 
-The amounts are not links to the [Invoices list](./invoices.md), which cannot filter by VAT rate nor apply the two exclusions: the invoices behind a figure are read by unfolding its rate and routing rows, or in the *Details* sheet of the Excel export. Amounts, rates and percentages follow the number format of the interface language.
+The invoices behind a figure are read by unfolding its rate and transaction type rows, or in the *Invoices* sheet of the Excel export. Amounts, rates and percentages follow the number format of the interface language.
 
 ### Country group rules
 
@@ -216,37 +220,38 @@ VAT rates rolled up under *Intra-EU* sales and *Outside-EU* sales appear as exem
 
 ## When the matrix is empty
 
-If the database does not yet hold any VAT detail row (`F564234`) for the selected period — typically right after *Store VAT details* was turned on but before any historical data was rebuilt — the page no longer shows a misleading empty matrix. It surfaces the exact command line to run, with the dates of the selected period already filled in:
+If NomaUBL holds no VAT detail row (`F564234`) for the selected period — typically right after *Store VAT details* was turned on but before the history was rebuilt — the page does not show an empty matrix. A banner says so and gives the command to run, the dates of the selected period already filled in:
 
-<div style={{border: '1px solid rgba(255,159,10,0.40)', borderRadius: '10px', overflow: 'hidden', margin: '20px 0', background: 'rgba(255,159,10,0.04)', padding: '20px 24px'}}>
-  <div style={{fontSize: '13px', fontWeight: 700, color: '#fb923c', marginBottom: '6px'}}>⚠ No VAT details for April 2026</div>
-  <div style={{fontSize: '12px', opacity: 0.85, marginBottom: '14px', lineHeight: 1.55}}>The database does not hold any VAT detail row for this period. Run the rebuild command once, then reopen the page:</div>
-  <div style={{fontFamily: 'ui-monospace, monospace', fontSize: '12px', padding: '12px 14px', background: 'rgba(0,0,0,0.35)', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.08)'}}>./nomaubl.sh backfill-vat prod 2026-04-01 2026-04-30</div>
-  <div style={{fontSize: '11px', opacity: 0.65, marginTop: '10px', fontStyle: 'italic'}}>Safe to re-run on the same period without creating duplicates.</div>
-</div>
+> NomaUBL has no VAT subtotals stored for this period: turn on storeVatSubtotals in its db-nomaubl connector, then backfill the period (`nomaubl.sh backfill-vat <env> 2026-04-01 2026-04-30`).
 
-The command is documented under [Command Line → `backfill-vat`](../management/command-line.md#backfill-vat). Once the rebuild has run, reopen the VAT page and the matrix is populated as expected.
+The command is documented under [Command Line → `backfill-vat`](../management/command-line.md#backfill-vat); it can be run again on the same period without creating duplicates. Once it has run, the page shows the matrix. A period with VAT details but no invoice says *No invoices in this period.*
 
 A server-side failure — a database error, for instance — is never shown as an empty period: the page displays the error message, and the error is written to the server log.
 
 ---
 
-## Excel export
+## Excel export \{#excel-export\}
 
-The **Excel** button downloads `vat-declaration-<from>-<to>.xlsx`, with two sheets:
+The **Excel** button downloads `vat-declaration-<from>-<to>.xlsx` — the accountant's file — with two sheets:
 
 | Sheet | Content |
 |---|---|
-| **Summary** | Mirrors the on-screen matrix — sales / purchases × country group × rate × type — with subtotals per country group and per direction. |
-| **Details** | One row per invoice contributing to the period: document number, document type, company, counterparty name, counterparty country, BAR routing, taxable base, VAT amount, currency, issue date. |
+| **Declaration** | One line per zone, rate and transaction type, a subtotal per zone, a total per direction (sales, purchases), then the net VAT, signed — a credit note lowers its line, a VAT credit is negative. Columns: direction, zone, transaction type, rate, base excl. VAT, VAT, invoices. |
+| **Invoices** | One line per invoice of the period, sorted by direction, zone, rate, transaction type and number: direction, zone, transaction type, rate, document, type, company, base excl. VAT, VAT. |
 
-Numeric cells are written as real numbers, not as text. Totals, pivot tables and downstream Excel formulas work without any clean-up.
+Rates are written as percentages and amounts as real numbers, not as text: totals, pivot tables and downstream Excel formulas work without any clean-up.
 
 ---
 
-## PDF export — CA3 form layout
+## PDF export \{#pdf-export\}
 
-The **PDF** button downloads a one-page synthesis styled like the official **Cerfa 3310-CA3** (`vat-declaration-<from>-<to>.pdf`), so it can be filed alongside the rest of the accounting paperwork without re-typing. The PDF is in French whatever the interface language, with French number formats: amounts `125 315,78`, rates `5,5 %`, period `01/09/2026 – 30/09/2026`. Its footer states the exclusion rules applied.
+The **PDF** button downloads the same declaration as the screen and the Excel file — the lines per direction, zone, rate and transaction type, with their subtotals and the net VAT — laid out with the installation's PDF branding, in the interface language (`vat-declaration-<from>-<to>.pdf`). Under the table, a note states what the figures cover: the invoices stored in NomaUBL by issue date, credit notes counted negative, and the exclusions applied.
+
+---
+
+## CA3 export \{#pdf-export--ca3-form-layout\}
+
+The **CA3** button downloads NomaUBL's one-page synthesis styled like the official **Cerfa 3310-CA3** (`vat-declaration-<from>-<to>.pdf`), so it can be filed alongside the rest of the accounting paperwork without re-typing. The PDF is in French whatever the interface language, with French number formats: amounts `125 315,78`, rates `5,5 %`, period `01/09/2026 – 30/09/2026`. Its footer states the exclusion rules applied.
 
 | Block | CA3 lines |
 |---|---|
@@ -254,12 +259,16 @@ The **PDF** button downloads a one-page synthesis styled like the official **Cer
 | **Section B — VAT brute then déductible** | One row per applicable rate: **08** (20%), **9B** (10%), **09** (5.5%), **10** (2.1%) and **14** (other rates), with total **16**. Then **20** (déductible VAT on goods and services) and total **23**. |
 | **Solde** | Either **28** (*VAT à payer*) when the period ends in debt, or **32** (*crédit*) when déductible VAT outweighs collected VAT. |
 
-The PDF is meant as a printable synthesis — not a substitute for filing on the DGFiP portal.
+The PDF is meant as a printable synthesis — not a substitute for filing on the DGFiP portal. It reaches the page up to the **Largest answer (MB)** of the `vat_declaration_pdf` endpoint, under **Liberty Next → Data → Connectors → nomaubl** (20 MB as delivered); beyond, the page says the PDF is too large to show and to open it in NomaUBL.
 
 ---
 
-## Note on existing data
+## Counterparty country \{#counterparty-country\}
 
-Invoices created before this release have no counterparty country on file. They are classified as **Domestic** by default until the underlying invoice is re-processed (so the country is captured from the UBL document and persisted). Any new invoice from now on lands with the correct country.
+An invoice stored without counterparty country is classified under **France**. Processing the invoice again — from the [invoice window](./invoices.md) (edit and save) or from [Fetch Input](../sync/fetch-input.md) — reads the country from the UBL document and stores it, and the invoice moves to its zone.
 
-If you spot an intra-EU or outside-EU invoice still showing under *Domestic*, re-running it from the [Invoices list](./invoices.md) (Edit → Save, or a fresh Process from [Sync → Fetch Input](../sync/fetch-input.md)) refreshes the country.
+---
+
+## Access
+
+The e-invoicing reader, operator and administrator roles open the VAT declaration and its three exports. See [Roles](../configuration/security/roles.md).

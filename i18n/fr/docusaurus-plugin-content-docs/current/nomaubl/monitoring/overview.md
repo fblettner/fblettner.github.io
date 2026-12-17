@@ -1,22 +1,22 @@
 ---
 title: Supervision — vue d'ensemble
-description: "Où regarder quand NomaUBL s'exécute en production — le Tableau de bord technique in-app, le Journal des traitements, le fichier de log du service, les points HTTP build-info / license. Plus les schémas pour raccorder une supervision externe."
+description: "Où regarder quand NomaUBL s'exécute en production — le Tableau de bord IT in-app, le Journal des traitements, le fichier de log du service, les points HTTP build-info / license. Plus les schémas pour raccorder une supervision externe."
 keywords: [NomaUBL, supervision, tableau de bord technique, journal de traitement, build-info, license, fichier de log, supervision externe]
 ---
 
 # Supervision — vue d'ensemble
 
-La visibilité sur une installation NomaUBL en production se répartit sur plusieurs surfaces : trois pages de l'interface web, le fichier journal sur l'hôte et deux points HTTP. Cette page sert de carte : quelle surface répond à quelle question opérationnelle, quand regarder où, ce qui manque et où raccorder une supervision externe.
+La visibilité sur une installation NomaUBL en production se répartit sur plusieurs surfaces : les écrans des menus *IT* et *Synchronisation* de l'application, le fichier journal sur l'hôte et deux points HTTP. Cette page sert de carte : quelle surface répond à quelle question opérationnelle, quand regarder où, ce qui manque et où raccorder une supervision externe.
 
 | Surface | Ce à quoi elle répond | Où |
 |---|---|---|
-| **Tableau de bord technique** | Indicateurs en direct — factures traitées aujourd'hui, en cours, en échec ; état de soumission par PA ; activité de l'ordonnanceur ; vérification de la configuration. | *Navigation → Tableau de bord IT* — voir [Tableau de bord IT](../application/tech-dashboard.md). |
-| **Diagnostic** | Ce qui a échoué et ce que le serveur a consigné, en quatre vues : erreurs d'intégration, journal des traitements (chaque étape de chaque fichier, avec ses durées), anomalies (tous les échecs dans une seule liste, non résolus par défaut), journal serveur (le fichier journal, filtré par niveau et par module). | *Navigation → Diagnostic* — voir [Diagnostic](../application/diagnostics/overview.md). |
-| **Tâches planifiées** | Chaque tâche d'arrière-plan avec son état, sa dernière exécution, sa durée, son résultat et sa prochaine exécution, ainsi que l'historique de ses exécutions. | *Synchronisation → Tâches planifiées* — voir [Tâches planifiées](../sync/scheduled-jobs/overview.md). |
+| **Tableau de bord IT** | Indicateurs en direct — factures traitées aujourd'hui, en cours, en échec ; état de soumission par PA ; activité de l'ordonnanceur ; vérification de la configuration. | **IT → Tableau de bord IT** — voir [Tableau de bord IT](../application/tech-dashboard.md). |
+| **Diagnostic** et **Journal du serveur** | Ce qui a échoué et ce que le serveur a consigné : règles en échec et événements d'intégration, journal de traitement (chaque étape de chaque fichier, avec ses durées), échecs (tous les échecs dans une seule liste, non résolus par défaut), journal des intégrations (chaque facture envoyée à l'ERP) ; journal du serveur (le fichier journal, filtré par niveau et par module). | **IT → Diagnostic**, **IT → Journal du serveur** — voir [Diagnostic](../application/diagnostics/overview.md). |
+| **Tâches planifiées** | Chaque tâche d'arrière-plan avec son état, sa dernière exécution, sa durée, son résultat et sa prochaine exécution, ainsi que l'historique de ses exécutions. | **Synchronisation → Tâches planifiées** — voir [Tâches planifiées](../sync/scheduled-jobs/overview.md). |
 | **Fichier de log du service** | Le stderr / stdout de la JVM — démarrage, chargement de configuration, ticks de l'ordonnanceur, erreurs base de données. | `<APP_HOME>/nomaubl-<env>.log` sur l'hôte. |
 | **Points HTTP** | Build info et état de licence au format machine. | `/api/build-info` et `/api/license` sur le service en cours d'exécution. |
 
-Les pages de l'interface web forment la vue **opérateur** ; le fichier de log et les points HTTP forment la vue **infrastructure** (load balancers, supervision externe, smoke tests CI).
+Les écrans forment la vue **opérateur** ; le fichier de log et les points HTTP forment la vue **infrastructure** (load balancers, supervision externe, smoke tests CI).
 
 ---
 
@@ -24,15 +24,15 @@ Les pages de l'interface web forment la vue **opérateur** ; le fichier de log e
 
 | Situation | Surface |
 |---|---|
-| « Le batch du jour s'est-il bien passé ? » | **Tableau de bord technique** — panneau des factures traitées aujourd'hui. |
-| « Qu'est-ce qui a échoué et reste ouvert ? » | **Diagnostic → Anomalies** — non résolues seulement, les plus récentes d'abord. |
-| « Quel est le statut de la facture #12345 ? » | **Diagnostic → Journal des traitements** — recherche par numéro de document. |
-| « Pourquoi la facture #12345 est-elle bloquée ? » | **Diagnostic → Journal des traitements** — détail de la trace par étape. |
+| « Le batch du jour s'est-il bien passé ? » | **Tableau de bord IT** — panneau des factures traitées aujourd'hui. |
+| « Qu'est-ce qui a échoué et reste ouvert ? » | **IT → Diagnostic → Échecs** — non résolus seulement, les plus récentes d'abord. |
+| « Quel est le statut de la facture #12345 ? » | **IT → Diagnostic → Journal de traitement** — recherche par numéro de document. |
+| « Pourquoi la facture #12345 est-elle bloquée ? » | **IT → Diagnostic → Journal de traitement** — détail de la trace par étape. |
 | « La tâche de nuit s'est-elle exécutée ? » | **Tâches planifiées** — dernière exécution, résultat et historique des exécutions. |
-| « Pourquoi l'ordonnanceur ne se déclenche-t-il pas ? » | **Tâches planifiées** pour l'état de chaque tâche, puis la vue **Journal serveur** ou le fichier journal. |
+| « Pourquoi l'ordonnanceur ne se déclenche-t-il pas ? » | **Tâches planifiées** pour l'état de chaque tâche, puis **IT → Journal du serveur** ou le fichier journal. |
 | « La JVM s'est-elle arrêtée brutalement ? » | **Fichier de log du service** + `./nomaubl.sh status` (Linux / macOS) ou `nomaubl.cmd status` (Windows). |
 | « La base est-elle joignable ? » | **Fichier de log du service** — chercher `Connected to db-nomaubl` au démarrage. |
-| « La PA est-elle joignable ? » | **Diagnostic → Journal serveur** (module `PA`) ou le fichier journal — chercher les lignes `pa-default API call`. |
+| « La PA est-elle joignable ? » | **IT → Journal du serveur** (module `PA`) ou le fichier journal — chercher les lignes `pa-default API call`. |
 | « La licence est-elle encore valide ? » | `curl /api/license` — renvoie `mode` (`full` ou `restricted`) avec la date d'expiration et les jours restants. |
 | « Quelle version est en service ? » | `curl /api/build-info` — renvoie la version et l'horodatage de build. |
 | « Un redémarrage de processus a-t-il eu lieu cette nuit ? » | `./nomaubl.sh status` / `nomaubl.cmd status` montre le PID courant ; le fichier de log montre la bannière de démarrage. |
@@ -47,9 +47,8 @@ Visibilité :
 
 | Surface | Permission |
 |---|---|
-| Tableau de bord technique | Disponible pour tout utilisateur connecté — mais les KPI eux-mêmes respectent le filtre de données de chaque utilisateur (ex. portée par société). |
-| Diagnostic | Chaque vue s'accorde séparément sur la page [Rôles](../configuration/security/roles.md) — Erreurs d'intégration, Journal des traitements, Anomalies, Journal serveur. |
-| Tâches planifiées | Le droit de page *Tâches planifiées* ; lancer, suspendre ou enregistrer une tâche demande aussi l'action *Lancer les traitements*. |
+| Tableau de bord IT, Journal du serveur, Tâches planifiées | Le rôle *Administrateur de la facturation électronique* ; *Lecteur – toutes applications* les consulte. Les indicateurs respectent le filtre de données de chaque utilisateur (ex. portée par société) ; lancer, suspendre ou enregistrer une tâche demande aussi l'action NomaUBL *Lancer les traitements*. |
+| Diagnostic | Tous les rôles de la facturation électronique — lecteur, opérateur, développeur, administrateur. Voir [Rôles](../configuration/security/roles.md). |
 | Fichier de log du service / points HTTP | Accessibles à quiconque dispose d'un accès SSH / RDP / HTTP à l'hôte. **À restreindre via le pare-feu et le reverse proxy** — `/api/build-info` et `/api/license` ne sont pas authentifiés. |
 
 Les deux points HTTP non authentifiés ne divulguent aucun secret (pas de mots de passe, pas de jetons, uniquement des métadonnées de build et un résumé de licence), mais ils révèlent la **version** de NomaUBL en service. Pour les installations exposées publiquement, il convient de les filtrer derrière le reverse proxy ou le VPN si ce point est sensible.
@@ -71,14 +70,14 @@ Les deux points HTTP non authentifiés ne divulguent aucun secret (pas de mots d
   <text x="150" y="130" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">KPI en direct</text>
   <text x="150" y="146" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">État du batch du jour</text>
   <text x="150" y="162" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Soumission par PA</text>
-  <text x="150" y="184" fill="#94a3b8" fontSize="9" textAnchor="middle" fontStyle="italic" fontFamily="system-ui, sans-serif">Application → Tableau de bord technique</text>
+  <text x="150" y="184" fill="#94a3b8" fontSize="9" textAnchor="middle" fontStyle="italic" fontFamily="system-ui, sans-serif">IT → Tableau de bord IT</text>
 
   <rect x="272" y="80" width="220" height="120" rx="10" fill="rgba(192,132,252,0.08)" stroke="rgba(192,132,252,0.40)"/>
   <text x="382" y="106" fill="#c084fc" fontSize="11" fontWeight="700" textAnchor="middle" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JOURNAL DE TRAITEMENT</text>
   <text x="382" y="130" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Trace par document</text>
   <text x="382" y="146" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Timing par étape, résultat XSD</text>
   <text x="382" y="162" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Détail des appels PA</text>
-  <text x="382" y="184" fill="#94a3b8" fontSize="9" textAnchor="middle" fontStyle="italic" fontFamily="system-ui, sans-serif">Diagnostic → Journal des traitements</text>
+  <text x="382" y="184" fill="#94a3b8" fontSize="9" textAnchor="middle" fontStyle="italic" fontFamily="system-ui, sans-serif">IT → Diagnostic → Journal de traitement</text>
 
   <rect x="504" y="80" width="220" height="120" rx="10" fill="rgba(34,197,94,0.10)" stroke="rgba(34,197,94,0.40)"/>
   <text x="614" y="106" fill="#22c55e" fontSize="11" fontWeight="700" textAnchor="middle" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FICHIER DE LOG DU SERVICE</text>
@@ -114,7 +113,7 @@ Connaître ces manques évite de chercher au mauvais endroit :
 |---|---|
 | **Prometheus `/metrics`** | Non intégré. Scraper l'hôte avec `node_exporter` ; extraire des compteurs applicatifs depuis le fichier de log ; ou bâtir un petit exporteur JMX au-dessus de la JVM. |
 | **Traces OpenTelemetry** | Non intégrées. Le pipeline de traitement émet des logs structurés par étape — les rediriger vers un système de tracing log-based pour obtenir des vues en cascade. |
-| **Histogrammes de latence par requête** | Le Tableau de bord technique affiche les agrégats ; pour les percentiles et le détail requête par requête, placer un APM devant le reverse proxy. |
+| **Histogrammes de latence par requête** | Le Tableau de bord IT affiche les agrégats ; pour les percentiles et le détail requête par requête, placer un APM devant le reverse proxy. |
 | **Stats heap / GC** | JMX JVM standard — connecter VisualVM ou JConsole en JMX, ou exposer JMX via un exporteur JMX-to-Prometheus. |
 | **Métriques live du pool de connexions BD** | NomaUBL utilise un modèle de connexion simple par appel, sans pool. Le nombre de connexions est fonction des requêtes en cours — observable via `V$SESSION` d'Oracle ou `pg_stat_activity` de PostgreSQL. |
 
@@ -141,8 +140,8 @@ Les éléments 3, 4 et 5 sont les gains rapides qui couvrent 80 % des incidents 
 
 | Objectif | À lire |
 |---|---|
-| Parcourir les cartes du Tableau de bord technique. | [Application → Tableau de bord technique](../application/tech-dashboard.md). |
-| Investiguer une facture bloquée ou en échec. | [Diagnostic → Journal des traitements](../application/diagnostics/processing-log.md). |
+| Parcourir les cartes du Tableau de bord IT. | [IT → Tableau de bord IT](../application/tech-dashboard.md). |
+| Investiguer une facture bloquée ou en échec. | [IT → Diagnostic → Journal de traitement](../application/diagnostics/processing-log.md). |
 | Utiliser `status` du wrapper + suivi des logs pour les incidents (Linux ou Windows). | [Service et logs](./service-and-logs.md). |
 | Raccorder une supervision externe (sondes LB, alerting, transfert de logs). | [Service et logs](./service-and-logs.md). |
 
@@ -151,5 +150,5 @@ Les éléments 3, 4 et 5 sont les gains rapides qui couvrent 80 % des incidents 
 ## Et ensuite
 
 - [Service et logs](./service-and-logs.md) — la couche CLI + points HTTP en détail.
-- [Application → Tableau de bord technique](../application/tech-dashboard.md) — la vue live in-app.
-- [Diagnostic → Journal des traitements](../application/diagnostics/processing-log.md) — trace par document.
+- [IT → Tableau de bord IT](../application/tech-dashboard.md) — la vue en direct dans l'application.
+- [IT → Diagnostic → Journal de traitement](../application/diagnostics/processing-log.md) — trace par document.

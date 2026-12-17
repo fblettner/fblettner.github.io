@@ -145,6 +145,18 @@ const config: Config = {
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
+          {from: '/nomaubl/liberty/overview', to: '/nomaubl/getting-started'},
+          {from: '/nomaubl/liberty/setup', to: '/nomaubl/installation/application'},
+          {from: '/nomaubl/liberty/dashboards', to: '/nomaubl/application/billing-overview'},
+          {from: '/nomaubl/liberty/invoices', to: '/nomaubl/application/invoices'},
+          {from: '/nomaubl/liberty/notifications', to: '/nomaubl/application/notifications'},
+          {from: '/nomaubl/liberty/sync-and-jobs', to: '/nomaubl/sync/scheduled-jobs/overview'},
+          {from: '/nomaubl/liberty/diagnostics-and-reports', to: '/nomaubl/application/diagnostics/overview'},
+          {from: '/nomaubl/liberty/setup-editors', to: '/nomaubl/management/documents'},
+          {from: '/nomaubl/liberty/settings-and-security', to: '/nomaubl/configuration/settings-overview'},
+          {from: '/nomaubl/liberty/erp-integrations', to: '/nomaubl/management/erp-integrations'},
+          {from: '/nomaubl/liberty/reference-data', to: '/nomaubl/application/reference-data'},
+          {from: '/nomaubl/liberty/invoicing', to: '/nomaubl/application/invoicing'},
           {from: '/liberty/nomaflow/liberty-databases', to: '/liberty/monitoring/databases'},
           {from: '/liberty/nomasx1/settings/global/udo-libraries', to: '/liberty/nomajde/security-maintenance/udo-libraries'},
           {from: '/liberty/nomajde/development/back-to-standard', to: '/liberty/nomajde/reviews/back-to-standard'},

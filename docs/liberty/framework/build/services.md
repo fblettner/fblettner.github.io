@@ -457,7 +457,7 @@ The required check applies wherever the server runs the service: **Run**, an end
 
 ### Tags and a run by name \{#tags\}
 
-**Tags** say what the service is for, as an application looks for it: lower-case words separated by commas. `erp` offers the service to the [ERP integrations](../../../nomaubl/liberty/erp-integrations.md) of NomaUBL in Liberty, which pick the service that enters an invoice and the one that gives its number among the services tagged `erp`.
+**Tags** say what the service is for, as an application looks for it: lower-case words separated by commas. `erp` offers the service to the [ERP integrations](../../../nomaubl/management/erp-integrations.md) of NomaUBL in Liberty, which pick the service that enters an invoice and the one that gives its number among the services tagged `erp`.
 
 For application builders, an application's own code — a function of its plugin — finds and runs services without knowing them in advance:
 

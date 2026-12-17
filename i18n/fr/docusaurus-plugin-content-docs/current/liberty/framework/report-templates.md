@@ -189,6 +189,8 @@ Les filtres Jinja usuels sont disponibles (`length`, `join`, `sort`, `selectattr
 
 Au-dessus de l'éditeur, **Insérer un exemple** propose quatre points de départ — **Liste à puces**, **Tableau markdown**, **Sections groupées**, **Résumé + tableau** —, chacun remplaçant le corps après confirmation. **Échafauder depuis la requête** écrit un tableau markdown de toutes les colonnes renvoyées par la requête ; il attend un connecteur et une requête.
 
+Dans le PDF, un tableau reste dans la largeur de la page : un long identifiant dans une cellule — un nom avec `_`, `.` ou `/`, un nom en camel case de 20 caractères ou plus comme `SelectSalesOrderLinesGroupByItem` — passe à la ligne entre ses mots, si bien que sa colonne se resserre au lieu de repousser les dernières colonnes au-delà de la marge droite ; un nombre aligné à droite (`828 436`) reste sur une seule ligne.
+
 ### Tester le rendu \{#test\}
 
 Sous l'éditeur, **Paramètres de test** reçoit une valeur par paramètre, et **Tester le rendu** exécute la requête avec ces valeurs puis affiche le rendu du modèle à côté de l'éditeur — sur 200 lignes au plus, sans rien enregistrer. L'en-tête de l'aperçu indique le nombre de lignes rendues (*3 sur 3 lignes rendues*) ou l'échec du rendu, avec son motif. Si la requête renvoie davantage de lignes, l'aperçu le signale ; le rapport réel les contient toutes.

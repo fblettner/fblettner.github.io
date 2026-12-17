@@ -142,7 +142,7 @@ The framework creates and completes its own tables when it starts. The licensed 
 
 A run does more than apply the pending migrations:
 
-- **It repairs an application's schema.** Even with nothing pending, each application's upgrade runs: a table its models declare and the database lacks is created, a column a table lacks is added. On a database already in step it changes nothing and reports *up-to-date*.
+- **It repairs an application's schema.** Even with nothing pending, each application's upgrade runs: a table its models declare and the database lacks is created, a column a table lacks is added. On a database already in step it changes nothing and reports *up-to-date*. An application the delivery brings but the installation does not have — never installed, or uninstalled — is reported *not-installed*, not as an error, and the upgrade goes on.
 - **It applies the declared tables.** A table whose structure is declared in a connector (its *Structure* stage) is created, or completed with what it lacks, on each database of the connector; a change that would lose data is refused and reported. See [A table's structure](../framework/table-structure.md). `--dry-run` counts such a table as pending.
 
 Every run is recorded in **Liberty Next → Deploy → History → Upgrades**. For a database whose recorded version is ahead of its real tables, `liberty-admin migrate --app nomasx1 --stamp <revision>` sets the version without running anything, then applies what remains — see [CLI](../references/cli.md#migrate).

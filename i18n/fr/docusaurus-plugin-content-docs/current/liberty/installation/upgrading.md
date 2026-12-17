@@ -143,7 +143,7 @@ Le framework crée et complète ses propres tables au démarrage. Les bases des 
 
 Une exécution ne se limite pas aux migrations en attente :
 
-- **Elle répare le schéma d'une application.** Même sans migration en attente, la mise à jour de chaque application s'exécute : une table déclarée dans ses modèles et absente de la base est créée, une colonne manquante est ajoutée. Sur une base déjà à jour, rien ne change et le résultat indique *up-to-date*.
+- **Elle répare le schéma d'une application.** Même sans migration en attente, la mise à jour de chaque application s'exécute : une table déclarée dans ses modèles et absente de la base est créée, une colonne manquante est ajoutée. Sur une base déjà à jour, rien ne change et le résultat indique *up-to-date*. Une application apportée par la livraison mais absente de l'installation — jamais installée, ou désinstallée — est indiquée *not-installed*, sans erreur, et la mise à jour se poursuit.
 - **Elle applique les tables déclarées.** Une table dont la structure est déclarée dans un connecteur (son étape *Structure*) est créée, ou complétée de ce qui lui manque, sur chaque base du connecteur ; une modification qui ferait perdre des données est refusée et signalée. Voir [La structure d'une table](../framework/table-structure.md). `--dry-run` compte une telle table parmi les changements en attente.
 
 Chaque exécution est enregistrée dans **Liberty Next → Déployer → Historique → Upgrades**. Pour une base dont la version enregistrée est en avance sur ses tables réelles, `liberty-admin migrate --app nomasx1 --stamp <révision>` enregistre la version sans rien exécuter, puis applique ce qui reste — voir [CLI](../references/cli.md#migrate).

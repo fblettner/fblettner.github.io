@@ -189,6 +189,8 @@ The standard Jinja filters are available (`length`, `join`, `sort`, `selectattr`
 
 Above the editor, **Insert example** offers four starters — **Bullet list**, **Markdown table**, **Grouped sections**, **Summary + table** — each replacing the body after a confirmation. **Scaffold from query** writes a markdown table of every column the query returns; it waits for a connector and a query.
 
+In the PDF, a table stays within the page: a long identifier in a cell — a name with `_`, `.` or `/`, a camel-case name of 20 characters or more such as `SelectSalesOrderLinesGroupByItem` — wraps between its words, so its column narrows instead of pushing the last columns past the right margin; a figure in a right-aligned cell (`828 436`) stays on one line.
+
 ### Test render \{#test\}
 
 Under the editor, **Test parameters** takes a value per parameter, and **Test render** runs the query with them and renders the template beside the editor — on 200 rows at most, nothing saved. The head of the preview says how many rows were rendered (*Rendered 3 of 3 rows*) or that the render failed, with the reason. When the query returns more rows, the preview says so; the real report holds every row.

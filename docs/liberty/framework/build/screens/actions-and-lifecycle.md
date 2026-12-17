@@ -464,6 +464,8 @@ In the action editor, the list reads **Values passed**. Each line names the para
 
 A field's **Default value** may name a day relative to today: `today`, `today-7`, `today+30` — the field opens on that day (a check's first day a week back, a due date a month ahead). A tick box says **Yes** or **No** beside it, so that a question such as *Only say what it would do* reads right.
 
+A field with a list — an enum or a lookup — that is not required offers an empty choice. **Empty choice** (`empty_label`) says what a blank means there — *Every company* —, and **Empty choice translations** (`empty_label_l`) says it in the other languages; left blank, the empty choice reads the list's own description, else *(none)*.
+
 The values entered are available as `INPUT.<name>` to the action and to every later step of the same chain. **Cancel** stops the chain without an error.
 
 ### The label in other languages \{#translations\}

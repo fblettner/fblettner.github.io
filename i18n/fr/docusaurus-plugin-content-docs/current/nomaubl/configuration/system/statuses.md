@@ -1,175 +1,139 @@
 ---
 title: Statuts
-description: "Définit les statuts de cycle de vie reconnus par NomaUBL : code réglementaire, Tag interne, libellés bilingues, nom d'événement attendu par la Plateforme Agréée, indicateur Collect pour le polling PA, et Groupes qui pilotent les compteurs du tableau de bord et les filtres SQL. Champ de recherche, formulaire dépliable par statut, multi-sélection des groupes avec pastilles colorées."
+description: "Définit les statuts de cycle de vie reconnus par NomaUBL : code réglementaire, étiquette interne, libellés bilingues, nom d'événement attendu par la Plateforme Agréée, indicateur Récupéré de la plateforme, et Groupes qui pilotent les compteurs du tableau de bord et les filtres SQL. Une grille avec filtres, une fiche par statut, les groupes en étiquettes colorées ; le même écran pour le catalogue des statuts d'e-reporting."
 keywords: [NomaUBL, statuts, cycle de vie facture, e-invoicing, e-reporting, Plateforme Agréée, code statut, groupes de statut, InvoiceStatusCatalog, polling, tableau de bord, JD Edwards, SAP, NetSuite]
 ---
 
 # Statuts
 
-L'éditeur **Statuts** définit les **statuts de cycle de vie** qu'une facture peut prendre dans NomaUBL — codes tels que `200` *Déposée*, `205` *Paiement reçu*, `9906` *En cours de traitement*. Les mêmes codes apparaissent dans **E-Invoicing → Actions**, dans la **modale de détail facture** et dans tous les widgets du tableau de bord.
+Le **Catalogue des statuts** définit les **statuts de cycle de vie** qu'une facture peut prendre dans NomaUBL — codes tels que `200` *Déposée*, `205` *Paiement reçu*, `9906` *En cours de traitement*. Les mêmes codes apparaissent dans **E-Invoicing → Actions**, dans la **modale de détail facture** et dans tous les widgets du tableau de bord.
 
 Chaque ligne associe un code réglementaire à :
 
-- le **Tag interne** référencé par les fabriques `InvoiceStatusCatalog` du code Java ;
+- l'**Étiquette** interne par laquelle le code de NomaUBL le désigne ;
 - les **libellés bilingues** affichés dans l'interface ;
-- le **PA Code** envoyé à l'API de la Plateforme Agréée ;
-- un indicateur **Collect** qui détermine si le statut est interrogé depuis la PA ;
+- le **Code plateforme** envoyé à l'API de la Plateforme Agréée ;
+- **Récupéré de la plateforme**, qui détermine si le statut est relu sur la plateforme ;
 - les **Groupes** qui rattachent le statut aux compteurs du tableau de bord et aux filtres SQL.
 
 La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou ERP personnalisé — tant que la source est mappée vers UBL.
 
 ---
 
-## Accès à l'éditeur
+## Accès au paramètre \{#opening\}
 
-- Barre latérale → **Configuration → Système → Statuts** *(ou `/settings/statuses` directement)*.
-- La liste s'ouvre sur l'ensemble des statuts déclarés, triés par code. Le champ de recherche filtre la liste ; un clic sur une ligne la déplie.
+- Accès : **Paramétrage → Administration → Paramètres → Facturation électronique → Catalogue des statuts** ; les statuts des déclarations se trouvent sous **E-reporting → Catalogue des statuts d'e-reporting**, sur le même écran.
+- La grille présente chaque statut déclaré, une ligne par statut : **Code**, **Étiquette**, **Libellé français**, **Libellé anglais**, **Code plateforme**, **Récupéré de la plateforme** et les **Groupes** en étiquettes colorées. **Filtres avancés** et les filtres de colonnes la restreignent ; **+ Ajouter une ligne** ajoute un statut, **Modifier en lot** change plusieurs lignes d'un coup, et une ligne ouvre sa fiche (*Statut*), où se cochent les groupes.
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 394" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="status-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="status-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="status-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlsc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nlsc-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nlsc-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlsc-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="620" rx="14" fill="url(#status-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Définition des statuts de facture</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="240" y="84" width="240" height="28" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="102" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">🔍 Rechercher code, tag, libellé, groupe…</text>
-  <text x="640" y="102" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">12 / 12</text>
-  <rect x="700" y="84" width="80" height="28" rx="6" fill="url(#status-g-blue)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="740" y="102" fill="#e2e8f0" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter</text>
-
-  <rect x="240" y="124" width="540" height="34" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="144" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▸</text>
-  <text x="280" y="144" fill="#cbd5e1" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">9903</text>
-  <text x="320" y="144" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_SENT</text>
-  <text x="440" y="144" fill="#cbd5e1" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="600">Envoyée à la PA</text>
-  <text x="540" y="144" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">· Sent to PA</text>
-  <rect x="650" y="132" width="58" height="16" rx="8" fill="rgba(0,122,255,0.18)" stroke="rgba(0,122,255,0.40)" strokeWidth="1"/>
-  <text x="679" y="143" fill="rgb(0,122,255)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">En cours</text>
-  <rect x="712" y="132" width="48" height="16" rx="8" fill="rgba(0,122,255,0.18)" stroke="rgba(0,122,255,0.40)" strokeWidth="1"/>
-  <text x="736" y="143" fill="rgb(0,122,255)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Envoi</text>
-
-  <rect x="240" y="170" width="540" height="350" rx="10" fill="rgba(74,158,255,0.04)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="260" y="192" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▾</text>
-  <text x="280" y="192" fill="#e2e8f0" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">9904</text>
-  <text x="320" y="192" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_REJECTED_PA_TECH</text>
-  <text x="500" y="192" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="700">Rejet technique PA</text>
-  <rect x="652" y="180" width="78" height="16" rx="8" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="691" y="191" fill="rgb(255,69,58)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Err · Tech</text>
-  <rect x="734" y="180" width="40" height="16" rx="8" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="754" y="191" fill="rgb(255,69,58)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Rejet</text>
-
-  <line x1="240" y1="208" x2="780" y2="208" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="262" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE</text>
-  <rect x="262" y="232" width="120" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="272" y="249" fill="#e2e8f0" fontSize="11" fontFamily="ui-monospace, monospace">9904</text>
-
-  <text x="392" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TAG</text>
-  <rect x="392" y="232" width="120" height="26" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="402" y="249" fill="#64748b" fontSize="11" fontFamily="ui-monospace, monospace">STATUS_REJECTED_PA_TECH</text>
-  <text x="392" y="270" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif" fontStyle="italic">Lecture seule · référencé en Java</text>
-
-  <text x="522" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PA CODE</text>
-  <rect x="522" y="232" width="120" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="532" y="249" fill="#e2e8f0" fontSize="11" fontFamily="ui-monospace, monospace">fr_e_invoicing_9904</text>
-
-  <text x="652" y="226" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">POLLING</text>
-  <rect x="652" y="232" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="659" y="244" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <text x="675" y="245" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Interroger via la PA</text>
-
-  <text x="262" y="298" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ · FRANÇAIS</text>
-  <rect x="262" y="304" width="250" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="272" y="321" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif">Rejet technique PA</text>
-
-  <text x="522" y="298" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ · ANGLAIS</text>
-  <rect x="522" y="304" width="250" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="532" y="321" fill="#e2e8f0" fontSize="11" fontFamily="system-ui, sans-serif">Rejected — Tech</text>
-
-  <text x="262" y="358" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GROUPES</text>
-  <text x="262" y="372" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif" fontStyle="italic">Niveau supérieur (compteurs / SQL) + étapes funnel (graphes)</text>
-
-  <rect x="262" y="384" width="160" height="28" rx="6" fill="rgba(0,122,255,0.18)" stroke="rgba(0,122,255,0.40)" strokeWidth="1.2"/>
-  <rect x="270" y="392" width="12" height="12" rx="2" fill="rgb(0,122,255)" stroke="rgb(0,122,255)" strokeWidth="1"/>
-  <text x="276" y="402" fill="white" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✓</text>
-  <text x="290" y="402" fill="rgb(0,122,255)" fontSize="10" fontFamily="system-ui, sans-serif" fontWeight="600">En cours</text>
-
-  <rect x="430" y="384" width="160" height="28" rx="6" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1.2"/>
-  <rect x="438" y="392" width="12" height="12" rx="2" fill="rgb(255,69,58)" stroke="rgb(255,69,58)" strokeWidth="1"/>
-  <text x="444" y="402" fill="white" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✓</text>
-  <text x="458" y="402" fill="rgb(255,69,58)" fontSize="10" fontFamily="system-ui, sans-serif" fontWeight="600">Erreur · Tech</text>
-
-  <rect x="598" y="384" width="174" height="28" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <rect x="606" y="392" width="12" height="12" rx="2" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="626" y="402" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Erreur · Métier</text>
-
-  <rect x="262" y="420" width="160" height="28" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <rect x="270" y="428" width="12" height="12" rx="2" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="290" y="438" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Terminal</text>
-
-  <rect x="430" y="420" width="160" height="28" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <rect x="438" y="428" width="12" height="12" rx="2" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="458" y="438" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Étape · Créée</text>
-
-  <rect x="598" y="420" width="174" height="28" rx="6" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1.2"/>
-  <rect x="606" y="428" width="12" height="12" rx="2" fill="rgb(255,69,58)" stroke="rgb(255,69,58)" strokeWidth="1"/>
-  <text x="612" y="438" fill="white" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">✓</text>
-  <text x="626" y="438" fill="rgb(255,69,58)" fontSize="10" fontFamily="system-ui, sans-serif" fontWeight="600">Étape · Rejetée</text>
-
-  <rect x="240" y="532" width="540" height="34" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="552" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▸</text>
-  <text x="280" y="552" fill="#cbd5e1" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">9905</text>
-  <text x="320" y="552" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_REJECTED_PA_FUNC</text>
-  <text x="466" y="552" fill="#cbd5e1" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="600">Rejet fonctionnel PA</text>
-  <rect x="600" y="540" width="100" height="16" rx="8" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="650" y="551" fill="rgb(255,159,10)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Err · Métier</text>
-  <rect x="704" y="540" width="56" height="16" rx="8" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="732" y="551" fill="rgb(255,69,58)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Rejet</text>
-
-  <rect x="240" y="578" width="540" height="34" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="260" y="598" fill="#94a3b8" fontSize="11" fontFamily="ui-monospace, monospace">▸</text>
-  <text x="280" y="598" fill="#cbd5e1" fontSize="12" fontFamily="ui-monospace, monospace" fontWeight="700">200</text>
-  <text x="320" y="598" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">STATUS_DEPOSITED</text>
-  <text x="440" y="598" fill="#cbd5e1" fontSize="11" fontFamily="system-ui, sans-serif" fontWeight="600">Déposée · Deposited</text>
-  <rect x="600" y="586" width="80" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="640" y="597" fill="rgb(50,215,75)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Terminal</text>
-  <rect x="684" y="586" width="76" height="16" rx="8" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="722" y="597" fill="rgb(50,215,75)" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600">Acceptée</text>
-
-  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Champ de recherche</text>
-  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">code · tag · libellés · PA · groupes</text>
-  <line x1="200" y1="100" x2="240" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="820" y="170" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pastilles de groupes</text>
-  <text x="830" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la couleur reprend le niveau</text>
-  <line x1="820" y1="186" x2="780" y2="186" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="20" y="240" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tag · lecture seule</text>
-  <text x="30" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un renommage casse Java</text>
-  <line x1="200" y1="256" x2="240" y2="252" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="820" y="240" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Polling</text>
-  <text x="830" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">interrogation depuis la PA</text>
-  <line x1="820" y1="256" x2="780" y2="248" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
-
-  <rect x="820" y="392" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="407" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Multi-sélection</text>
-  <text x="830" y="420" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">niveau supérieur + étapes</text>
-  <line x1="820" y1="408" x2="780" y2="400" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#status-arrow)"/>
+  <rect x="220" y="18" width="760" height="348" rx="14" fill="url(#nlsc-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Paramètres</text>
+  <rect x="240" y="62" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="284.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Paramètres</text>
+  <text x="341" y="77" fill="#94a3b8" fontSize="10.5" fontFamily="system-ui, sans-serif">Facturation électronique</text>
+  <text x="488.12" y="77" fill="#64748b" fontSize="10.5" fontFamily="system-ui, sans-serif">›</text>
+  <text x="500.12" y="77" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Catalogue des statuts</text>
+  <rect x="899" y="62" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
+  <rect x="836" y="62" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="863.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copier</text>
+  <text x="240" y="108" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Codes de statut des factures, libellés, groupes et codes plateforme</text>
+  <rect x="240" y="118" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="293.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Filtres avancés</text>
+  <rect x="354" y="118" width="128" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="418.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une ligne</text>
+  <rect x="490" y="118" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="543.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Modifier en lot</text>
+  <rect x="240" y="152" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE</text>
+  <text x="296" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ÉTIQUETTE</text>
+  <text x="460" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ FRANÇAIS</text>
+  <text x="564" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ ANGLAIS</text>
+  <text x="672" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE PLAT.</text>
+  <text x="754" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÉCUPÉRÉ</text>
+  <text x="818" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GROUPES</text>
+  <rect x="240" y="184" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">205</text>
+  <text x="296" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_APPROVED</text>
+  <text x="460" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Approuvée</text>
+  <text x="564" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Approved</text>
+  <text x="672" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="189.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="200.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="189.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="846.0" y="200.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Terminal</text>
+  <rect x="240" y="214" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">207</text>
+  <text x="296" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_DISPUTED</text>
+  <text x="460" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">En litige</text>
+  <text x="564" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Disputed</text>
+  <text x="672" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="219.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="230.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="219.0" width="94" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="865.0" y="230.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Error · business</text>
+  <rect x="240" y="244" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">212</text>
+  <text x="296" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_PAYMENT_RECEIPT</text>
+  <text x="460" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Encaissée</text>
+  <text x="564" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Payment received</text>
+  <text x="672" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="249.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="249.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="846.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Terminal</text>
+  <rect x="240" y="274" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">213</text>
+  <text x="296" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_REJECTED</text>
+  <text x="460" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Rejetée</text>
+  <text x="564" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Rejected</text>
+  <text x="672" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="279.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="765.0" y="290.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="818" y="279.0" width="98" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="867.0" y="290.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Error · technical</text>
+  <rect x="240" y="304" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">9903</text>
+  <text x="296" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STATUS_SENT_TO_PA</text>
+  <text x="460" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Envoi à la PA</text>
+  <text x="564" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Sent to PA</text>
+  <text x="672" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="754" y="309.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="765.0" y="320.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="818" y="309.0" width="60" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="848.0" y="320.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">In flight</text>
+  <text x="240" y="350" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Une ligne ouvre sa fiche : les groupes cochés en étiquettes colorées</text>
+  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Chercher un statut</text>
+  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">filtres sur chaque colonne</text>
+  <line x1="200" y1="117.0" x2="240" y2="129" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Étiquette</text>
+  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">jamais modifiée</text>
+  <line x1="200" y1="217.0" x2="300" y2="206" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="1000" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ajouter une ligne</text>
+  <text x="1010" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un statut propre</text>
+  <line x1="1000" y1="117.0" x2="482" y2="129" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="1000" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Récupéré</text>
+  <text x="1010" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lu sur la plateforme</text>
+  <line x1="1000" y1="217.0" x2="776" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
+  <rect x="1000" y="270" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="285" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Groupes</text>
+  <text x="1010" y="298" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">compteurs et étapes</text>
+  <line x1="1000" y1="287.0" x2="880" y2="266" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlsc-arrow)"/>
 </svg>
 
 ---
@@ -179,14 +143,16 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
 | Colonne | Exemple | Description |
 |---|---|---|
 | **Code** | `200` | Code de statut réglementaire enregistré en base (`tableHeader`). Identifiant de référence du statut dans NomaUBL. |
-| **Tag** *(lecture seule)* | `STATUS_DEPOSITED` | Nom interne référencé par les fabriques `InvoiceStatusCatalog` du code Java. L'éditeur l'affiche en lecture seule — un renommage casserait silencieusement les appelants Java. |
-| **Libellé · Français** | `Déposée` | Libellé français affiché dans l'interface quand la locale active est le français. |
-| **Libellé · Anglais** | `Deposited` | Libellé anglais affiché dans l'interface quand la locale active est l'anglais. |
-| **PA Code(s)** | `fr_e_invoicing_200` | Nom d'événement transmis à l'API de la Plateforme Agréée — placé dans le tableau `names[]` des appels de statut. **Plusieurs codes, séparés par des virgules**, peuvent pointer vers ce statut : une seule liste sert des factures dont les statuts viennent de sources différentes (votre plateforme principale et Chorus Pro, par exemple) sans la dupliquer. Chaque code doit correspondre exactement à ce qu'attend sa PA. **Laissé vide** sur une ligne où *Collect from PA API* est coché, le statut est rapproché sur son propre code — ce que renvoie une plateforme à base de CDAR — et la liste livrée fonctionne telle quelle ; ces codes implicites restent hors du filtre `names[]` envoyé aux PA qui filtrent côté serveur. |
-| **Polling — Interroger via la PA** | case à cocher | Quand cochée, NomaUBL interroge ce statut auprès de l'API de la PA à chaque exécution de *Synchronisation → Récupérer les statuts*. Décocher pour exclure un statut du polling. |
-| **Groupes** | multi-sélection | Compteur de niveau supérieur et étape funnel auxquels le statut est rattaché — alimente les widgets du tableau de bord et les filtres SQL de `DashboardApi`. Voir [Groupes](#groupes) ci-dessous. |
+| **Étiquette** *(lecture seule)* | `STATUS_DEPOSITED` | Nom interne par lequel le code de NomaUBL désigne le statut. Jamais modifié. |
+| **Libellé français** | `Déposée` | Libellé français affiché dans l'interface quand la locale active est le français. |
+| **Libellé anglais** | `Deposited` | Libellé anglais affiché dans l'interface quand la locale active est l'anglais. |
+| **Code plateforme** | `fr_e_invoicing_200` | Nom d'événement transmis à l'API de la Plateforme Agréée — placé dans le tableau `names[]` des appels de statut. **Plusieurs codes, séparés par des virgules**, peuvent pointer vers ce statut : une seule liste sert des factures dont les statuts viennent de sources différentes (la plateforme principale et Chorus Pro, par exemple) sans la dupliquer. Chaque code doit correspondre exactement à ce qu'attend sa PA. **Laissé vide** sur une ligne où *Récupéré de la plateforme* est coché, le statut est rapproché sur son propre code — ce que renvoie une plateforme à base de CDAR — et la liste livrée fonctionne telle quelle ; ces codes implicites restent hors du filtre `names[]` envoyé aux PA qui filtrent côté serveur. |
+| **Récupéré de la plateforme** | case à cocher | Quand elle est cochée, NomaUBL relit ce statut sur la plateforme à chaque récupération des statuts. Décocher pour écarter un statut. |
+| **Groupes** | multi-sélection | Compteur de niveau supérieur et étape funnel auxquels le statut est rattaché — alimente les compteurs et les filtres des tableaux de bord. Voir [Groupes](#groupes) ci-dessous. |
 
-Le bouton **+ Ajouter** crée une ligne. La nouvelle ligne s'ouvre directement avec des champs vides. Cliquer sur l'en-tête d'une ligne la déplie ou la replie ; cliquer sur l'icône **×** à droite de l'en-tête supprime la ligne.
+Une modification part du statut tel qu'il est enregistré : les champs non modifiés gardent leur valeur. Le menu d'une ligne la supprime.
+
+Les statuts 212 *Encaissée* et 211 *Paiement transmis* sont aussi ceux que NomaUBL **transmet** à la plateforme sous forme de flux de statut de cycle de vie (CDAR) — voir [Statuts transmis](../../sync/statuses-sent.md).
 
 ---
 
@@ -223,10 +189,10 @@ L'endpoint `/api/status-codes/groups` sert la carte fusionnée, et le store Reac
 ## Articulation des champs entre eux
 
 - **Code** est la source de vérité en base (`tableHeader`).
-- **Tag** est consommé par le code applicatif via les fabriques `InvoiceStatusCatalog`. L'éditeur le protège.
-- **Libellé · Français / Anglais** alimentent les textes d'interface. Les deux doivent être renseignés — quand un libellé est vide, l'interface se replie sur le Code.
-- **PA Code** définit le contrat avec la Plateforme Agréée. Si la PA renomme un événement, seul `paCode` doit changer ici — le Tag reste stable, donc le code Java n'est pas impacté.
-- **Collect** pilote la boucle de polling déclenchée par *Synchronisation → Récupérer les statuts*. Les statuts positionnés uniquement en local (résultats de validation interne par exemple) ont en général *Collect* désactivé.
+- **Étiquette** est le nom par lequel le code de NomaUBL désigne le statut. Elle est en lecture seule.
+- **Libellé français / anglais** alimentent les textes des écrans. Les deux doivent être renseignés — quand un libellé est vide, l'interface se replie sur le Code.
+- **Code plateforme** définit le contrat avec la Plateforme Agréée. Si la plateforme renomme un événement, seul le code plateforme change — l'Étiquette reste stable.
+- **Récupéré de la plateforme** pilote la récupération des statuts. Les statuts positionnés uniquement en local (résultats de validation interne par exemple) l'ont en général désactivé.
 - **Groupes** alimente les compteurs du tableau de bord via `/api/status-codes/groups`. Un statut sans groupe est invisible au tableau de bord.
 
 ---
@@ -234,10 +200,10 @@ L'endpoint `/api/status-codes/groups` sert la carte fusionnée, et le store Reac
 ## Conseils & bonnes pratiques
 
 - **Aligner les Codes sur la réglementation.** C'est le langage commun entre NomaUBL, la PA et les outils aval — éviter les codes personnalisés.
-- **Traiter le Tag comme un contrat interne stable.** Il est en lecture seule à dessein ; un renommage doit modifier `InvoiceStatusCatalog` *et* ce template dans le même commit.
-- **Faire correspondre les PA Codes exactement au catalogue de la PA.** Une faute de frappe dans `fr_e_invoicing_xxx` produit des échecs d'intégration silencieux (la PA rejette les noms d'événements inconnus).
-- **Cocher Collect uniquement sur les statuts effectivement émis par la PA.** Interroger des statuts non supportés gaspille des appels API et pollue les journaux par des résultats vides.
+- **Traiter l'Étiquette comme un contrat interne stable.** Elle est en lecture seule à dessein : le code de NomaUBL désigne le statut par elle.
+- **Faire correspondre les codes plateforme exactement au catalogue de la PA.** Une faute de frappe dans `fr_e_invoicing_xxx` produit des échecs d'intégration silencieux (la PA rejette les noms d'événements inconnus).
+- **Cocher *Récupéré de la plateforme* uniquement sur les statuts effectivement émis par la PA.** Interroger des statuts non supportés gaspille des appels API et pollue les journaux par des résultats vides.
 - **Affecter au moins un groupe de niveau supérieur à chaque statut actif.** Faute de quoi les cartes hero *En cours / Rejetée — IT / Rejetée — Métier* du tableau de bord sous-comptent.
 - **Un statut peut appartenir à deux groupes de niveau supérieur.** Une validation rejetée localement que la PA ne voit jamais peut être à la fois `errorTech` et `terminal` — le tableau de bord la compte une fois par axe.
-- **Utiliser le champ de recherche.** Une recherche sur un fragment de libellé ou de PA Code va plus vite que le défilement de la liste, surtout après une mise à jour réglementaire qui ajoute cinq ou six codes.
-- **Les libellés bilingues ne sont pas optionnels.** Renseigner *Libellé · Français* et *Libellé · Anglais* — l'interface se replie sur le Code quand le libellé de la locale active est vide, ce qui est peu lisible.
+- **Utiliser les filtres.** Un filtre sur un fragment de libellé ou de code plateforme va plus vite que le défilement de la liste, surtout après une mise à jour réglementaire qui ajoute cinq ou six codes.
+- **Les libellés bilingues ne sont pas optionnels.** Renseigner *Libellé français* et *Libellé anglais* — l'interface se replie sur le Code quand le libellé de la locale active est vide, ce qui est peu lisible.

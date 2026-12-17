@@ -1,28 +1,29 @@
 ---
 title: E-Invoicing
-description: "Configure how NomaUBL talks to a Plateforme Agréée (PA) — through a reusable api-connector reference, an optional SFTP fallback for outbound submission, and a status-retrieval section. Four sections shown as step cards: UBL Validation · PA Connection · FTP/SFTP · Status. The api-connector holds the auth flow and endpoints; this page only references it by name and overrides per-task endpoint names when needed."
-keywords: [NomaUBL, e-invoicing, Plateforme Agréée, PA, api-connector, paMode, OAUTH2, REST API, SFTP, UBL validation, French e-invoicing, réforme facturation électronique, status retrieval, lifecycle, JD Edwards, SAP, NetSuite]
+description: "Configure how NomaUBL talks to a Plateforme Agréée (PA) — through a reusable api-connector reference, an optional SFTP fallback for outbound submission, and a status-retrieval section. Five stages: UBL Validation · PA Connection · FTP/SFTP · Status (with the payments sent as 212 Encaissée / 211 Paiement transmis) · Email (invoices sent by email), and a company's own settings. The api-connector holds the auth flow and endpoints; this page only references it by name and overrides per-task endpoint names when needed."
+keywords: [NomaUBL, e-invoicing, CDAR, payment received, 212 Encaissée, invoice by email, Plateforme Agréée, PA, api-connector, paMode, OAUTH2, REST API, SFTP, UBL validation, French e-invoicing, réforme facturation électronique, status retrieval, lifecycle, JD Edwards, SAP, NetSuite]
 ---
 
 # E-Invoicing
 
-The **E-Invoicing** editor tells NomaUBL **how to talk to a Plateforme Agréée (PA)** — the certified platform that receives, validates and dispatches e-invoices to the French e-invoicing public infrastructure. It also defines the local UBL transformation step (XSL directory) and the parameters of the lifecycle-status retrieval loop.
+The **E-invoicing** setting tells NomaUBL **how to talk to a Plateforme Agréée (PA)** — the certified platform that receives, validates and dispatches e-invoices to the French e-invoicing public infrastructure. It also defines the local UBL transformation step (XSL directory) and the parameters of the lifecycle-status retrieval loop.
 
 The page applies regardless of source system — JD Edwards, SAP, NetSuite or a custom ERP — once the source is mapped to UBL.
 
-The editor shows its **four sections as step cards** across the top. Each card gives the section's name and its state — the first values set among its fields — and a click shows its fields ([how the cards work](../settings-overview.md#section-cards)):
+The setting shows its **five stages** across the top. Each stage gives its name, its state — the first value set among its fields — and its number of fields; a click shows its fields ([how the stages work](../settings-overview.md#section-cards)):
 
 1. **UBL Validation** — directory of XSL transforms used to convert the source XML into UBL.
 2. **PA Connection** — picks the api-connector that holds the PA's HTTP transport, plus per-task endpoint name overrides and connection-level parameters.
 3. **FTP/SFTP** — Send Mode toggle and the SFTP server credentials used when the toggle is set to `FTP`.
-4. **Status** — Status-retrieval cursor and hint that points to the polling intervals on `global`.
+4. **Status** — how the status of the invoices sent and their lifecycle events are retrieved, and where the payments sent to the platform are read.
+5. **Email** — subject and body of the invoices sent by email.
 
 ---
 
-## Opening the editor
+## Opening the setting \{#opening\}
 
-- *Settings* → **E-invoicing** area → **E-invoicing** card (the `e-invoicing` system template).
-- The default scope is the platform-wide `e-invoicing` template. Per-company overrides live on `e-invoicing-{kco}` templates and follow the same shape; the runtime resolver looks at the per-company template first and falls back to the platform-wide one.
+- Access: **Setup → Administration → Settings → E-invoicing → E-invoicing**.
+- **Settings of** picks the scope: *Every company (the default)*, or a company that has settings of its own. **+ A company's own settings** gives a company its own, started from the default without the platform account; for that company they replace the default whole, and NomaUBL reads them first. See [A company's own settings](../settings-overview.md#company-settings).
 
 ---
 
@@ -180,7 +181,9 @@ Each PA task in NomaUBL has a default endpoint name. When the api-connector expo
 | **Invoice statuses** | `invoice-statuses` | The lifecycle-status retrieval loop. |
 | **Resolve invoice** | `resolve-invoice` | Looking up a PA-assigned identifier from a NomaUBL document key. **Optional** — when it is left undefined, pushing a status back to the platform uses the platform UUID captured at submission instead of a lookup, so a connector without a search endpoint still works. Platforms that require the lookup keep using it. |
 | **Post status** | `post-status` | Pushing seller statuses (regulatory actions) back to the PA. |
-| **Report import** | `report-import` | E-Reporting submission when the [e-reporting](./ereporting.md) template falls back to the e-invoicing connector. |
+| **Report import** | `report-import` | E-Reporting submission when the [e-reporting](./ereporting.md) settings fall back to the e-invoicing connector. |
+| **Status (CDAR)** | `cdar-import` | Deposit of a status NomaUBL sends — 212 Encaissée, the buyer's statuses, 211 Paiement transmis — as a lifecycle status flow (CDAR). Without it, the statuses are built and checked but not sent. |
+| **Status (CDAR) check** | `cdar-status` | The platform's acknowledgement of a status flow sent: accepted, or refused with its reason (the same flow lookup as `report-status`). |
 
 ### Connection
 
@@ -239,6 +242,20 @@ The **Status Retrieval** section drives the lifecycle-status retrieval loop.
 | **Min invoice date** | *(empty = no cutoff)* | An **ingestion cutoff**: an XML-pipeline invoice dated before this date is skipped at the door — no database write, no generation, no PA send. It guards re-runs of old BIP jobs and legacy archives (a document with an archive row but no header would otherwise look "never sent" and be resent). Empty or unparseable invoice dates are never blocked. |
 | **Lifecycle endpoints** | *(blank = `invoice-statuses`)* | Connector endpoint name(s) to poll for lifecycle events, comma-separated. Add `invoice-statuses-selfbilled` next to `invoice-statuses` when the platform splits its sales and purchase (self-billing) lifecycle across separate endpoints, so both are collected. Unknown endpoints are skipped. |
 
+### Payments (212 Encaissée, 211 Paiement transmis) \{#payments\}
+
+On the default settings only. The job *Payments received (212)* reads the payments of this source and sends one *Payment received* status (212 Encaissée) per payment of an issued B2B invoice at the platform, and — when a supplier payments query is set — one *Payment transmitted* status (211 Paiement transmis) per payment made to a supplier, on the received invoice it pays (found by the supplier's invoice number and SIREN). Each status is checked against the AFNOR rules before it is sent; a payment is never sent twice, and a payment whose invoice is not yet at the platform waits for it. The statuses are listed on [Statuses sent](../../sync/statuses-sent.md#payments); its [setup](../../sync/statuses-sent.md#setup) lists what to put in place.
+
+| Field | Default | Description |
+|---|---|---|
+| **Payments source** | *— none —* | SQL connector returning the payments, e.g. [`jde-sql`](../sql-connectors.md#jde-sql). |
+| **Payments query** | `getPayments` | Query of that connector, returning `DOC`, `DCT`, `KCO`, `PAYMENT_ID`, `PAYMENT_DATE`, `AMOUNT`, `CURRENCY`. |
+| **Invoices** | Every B2B invoice | Issued B2B invoices accepted by the platform: *Every B2B invoice*, or *VAT due on payment only (212 mandatory)*. |
+| **Days read back** | `30` | Payments of the last N days. |
+| **Supplier payments query** | *— none —* | Query of the payments made to suppliers, sent as 211 Paiement transmis (e.g. `getSupplierPayments`). Blank: none sent. |
+
+The job's interval is set on [Scheduled jobs](../../sync/scheduled-jobs/overview.md).
+
 ### Self-billed invoices and polling intervals
 
 :::info[Self-billed invoices route to their own endpoints]
@@ -248,6 +265,19 @@ A self-billed invoice (type 261, 389, 471, 473, 500, 501 or 502) is submitted th
 :::info[Polling intervals live on `global`]
 The intervals that drive how often the background scheduler polls the PA — `fetchImportInterval`, `fetchStatusInterval`, e-reporting cadence — are global settings edited from each job of the [Scheduled jobs](../../sync/scheduled-jobs/overview.md) page; they apply across all companies.
 :::
+
+---
+
+## Card 5 — Email \{#email\}
+
+Subject and body of the invoices sent by email, for the [document types](./document-types.md#email) with *Email* ticked. The language follows the readable PDF; blank = the built-in text shown in the field. A document template may set its own.
+
+| Field | Built-in text |
+|---|---|
+| **Subject (FR)** · **Body (FR)** | `{{documentType}} {{number}} du {{date}} - {{issuer}}` and a short letter giving the number, the date and the amount. |
+| **Subject (EN)** · **Body (EN)** | `{{documentType}} {{number}} of {{date}} - {{issuer}}` and the same letter in English. |
+
+**Insert…** lists the placeholders: `{{documentType}}` (Facture / Avoir), `{{number}}`, `{{date}}`, `{{dueDate}}`, `{{amount}}`, `{{currency}}`, `{{issuer}}`, `{{customer}}`. The mail server is set under [Email](./global.md#email).
 
 ---
 
@@ -265,4 +295,5 @@ Multi-call action bindings are edited on their own page under [Management → Ac
 - **Use SFTP only when the PA actually requires it.** REST is simpler to debug, and the api-connector test runner gives clear feedback. SFTP is appropriate when the PA mandates file drop or for high-volume batch submissions.
 - **Edit polling intervals on the Scheduled jobs page, not here.** Open the *PA import poll* or *PA status retrieval* job; saving reloads the schedules at once.
 - **Test against a Postman mock or a local stub** when offline: point the api-connector at the mock URL.
-- **Per-company overrides go on `e-invoicing-{kco}`.** Copy the platform-wide `e-invoicing` template under the new name from *Settings* and edit only the fields that differ — typically `connector`, a couple of endpoint overrides, or the SFTP credentials when company `00070` uses a separate PA.
+- **Give a company its own settings only when it differs.** **+ A company's own settings** starts from the default; change only what differs — typically the connector, a couple of endpoint overrides, or the SFTP credentials when company `00070` uses a separate PA.
+- **Add the `cdar-import` and `cdar-status` endpoints to the platform connector** before setting the interval of the payments job.

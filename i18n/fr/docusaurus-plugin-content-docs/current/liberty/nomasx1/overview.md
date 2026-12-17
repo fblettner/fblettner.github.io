@@ -508,13 +508,13 @@ Nomasx-1 livre quatre rôles prédéfinis :
 
 | Rôle | Pour |
 |---|---|
-| **Auditeur** (`nomasx1_auditor`) | Lit tout et lance les deux rapports d'audit. Ne modifie aucun réglage. Il reçoit les rapports mensuels. |
+| **Auditeur** (`nomasx1_auditor`) | Lit tout et lance les deux rapports d'audit ainsi que tous les rapports de Nomasx-1 de la page **Rapports** — la [revue des licences](./licensing-review.md) comprise. Ne modifie aucun réglage. Il reçoit les rapports mensuels. |
 | **Responsable sécurité** (`nomasx1_security_officer`) | Sécurité et séparation des tâches en lecture et modification, avec leurs réglages, la collecte de la sécurité et son rapport. Le reste en lecture. |
 | **Gestionnaire des licences** (`nomasx1_licence_manager`) | Licences et base de données en lecture et modification, avec les réglages des licences, la collecte des licences et son rapport. Le reste en lecture. |
 | **Administrateur** (`nomasx1_admin`) | Tout dans l'application : lecture et modification, y compris les réglages et les tâches de son menu. |
 
 Chaque rôle désigne des dossiers du menu : il suit donc ces dossiers quand une version y ajoute des écrans. L'entrée d'un dossier donne les fonctions avec lesquelles ses pages travaillent : en lecture, celles qui ne font que lire ; en lecture et modification, toutes. L'auditeur et le responsable sécurité consultent ainsi les questionnaires des pages de licences — machines, serveurs, réponses, contrats — que le gestionnaire des licences et l'administrateur renseignent. Une même personne peut en cumuler plusieurs — un responsable sécurité également gestionnaire des licences : les droits s'additionnent.
 
-Ils s'ajoutent un par un dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)). Le rôle prédéfini de Liberty **Développeur Liberty**, rattaché à aucune application, consulte Nomasx-1 par son menu, comme l'auditeur, sans lancer ses rapports.
+Ils s'ajoutent un par un dans **Liberty Next → Administrer → Accès → Rôles → Ajouter un rôle prédéfini…** (voir [Rôles prédéfinis](../framework/build/secure/roles-and-permissions.md#predefined)). Le rôle prédéfini de Liberty **Développeur Liberty**, rattaché à aucune application, consulte Nomasx-1 par son menu, comme l'auditeur, sans lancer ses rapports. Son rôle prédéfini **Lecteur – toutes applications** consulte Nomasx-1 et lance ses rapports, comme l'auditeur, avec l'accès aux autres applications.
 
 Un déploiement typique sépare les auditeurs des administrateurs : la personne qui configure l'analyse n'est pas celle qui en examine les constats. Voir [Tâches](./jobs.md#access).

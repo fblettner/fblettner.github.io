@@ -8,6 +8,8 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, business fu
 
 **Monitoring → Performance** answers one question: **what slows the JD Edwards platform down now, and what to look at first?** The page reads Server Manager, the database and the cross reference — live, read-only, in about seven seconds — and turns the figures into a short list of advice, the heaviest first. Each line says what was measured, what it means and what to do.
 
+**Platform synthesis (PDF)**, beside the refresh button, writes the [platform synthesis](../synthesis.md#report) report: what slows the platform down — this page's advice among the causes — and what to do, with the action plan.
+
 ---
 
 ## At a glance
@@ -23,9 +25,11 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, business fu
   <rect x="220" y="20" width="760" height="420" rx="14" fill="url(#nperf-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Performance</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">What slows the JD Edwards platform down now, and what to look at first.</text>
-  <rect x="885" y="34" width="75" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="922.5" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read again</text>
-  <text x="875" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Read at 14:02</text>
+  <rect x="936" y="34" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="948" y="48.5" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <text x="875" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Updated 14:02</text>
+  <rect x="650" y="34" width="150" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="725" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Platform synthesis (PDF)</text>
   <line x1="232" y1="74" x2="968" y2="74" stroke="#1f2937" strokeWidth="1"/>
   <rect x="240.0" y="86" width="137.6" height="40" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
   <text x="250.0" y="105" fill="#4a9eff" fontSize="15" fontWeight="700" fontFamily="system-ui, sans-serif">12,480</text>
@@ -82,7 +86,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, business fu
   <text x="252" y="404" fill="#64748b" fontSize="7" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">HOW TO READ THIS PAGE</text>
   <text x="252" y="417" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">• Every figure is the present moment or a counter since the servers started: there is no history yet. • Thresholds …</text>
   <rect x="1000" y="36" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="51" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Read again</text>
+  <text x="1010" y="51" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Refresh (↻)</text>
   <text x="1010" y="64" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one live read, ~7 seconds</text>
   <line x1="1000" y1="53.0" x2="960" y2="44" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nperf-arrow)"/>
   <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -121,7 +125,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, business fu
 
 Nine figures head the page: **business function calls**, **seconds spent in them**, **ms per call**, **timeouts**, **requests waiting**, **% Java heap, highest**, **% cache hits, lowest**, **% database cache hits** and **sessions blocked**. A figure turns amber or red past its threshold.
 
-The page opens at once on the reading the server keeps — the last one, made by the [platform reading job](../jobs.md#platform-reading) or by anyone's last **Read again** — and the header says when it was made (*Read at 14:02*, with the day when it is older than today): an old figure is never taken for the present. **Read again**, at the top right, reads live, however long it takes, and replaces the kept reading for everybody. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others.
+The page opens at once on the reading the server keeps — the last one, made by the [platform reading job](../jobs.md#platform-reading) or by anyone's last refresh — and the header says when it was made (*Updated 14:02*, with the day when it is older than today): an old figure is never taken for the present. The refresh button (**↻**), at the top right, reads live, however long it takes, says *Reading…* meanwhile, and replaces the kept reading for everybody; a reading goes on when the page is left, and the page shows its answer when it lands. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others.
 
 ---
 
@@ -173,7 +177,7 @@ The box at the bottom of the page states its limits:
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry, which gives the functions it reads with; **Details** needs nothing more. It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./server-manager.md#connection)) and the JD Edwards database.
+The page shows to the roles that hold its menu entry, which gives the functions it reads with; **Details** needs nothing more. It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./server-manager.md#connection)) and the JD Edwards database. **Platform synthesis (PDF)** needs the right to run the application's reports.
 
 The assistant is told what the page shows — the heaviest advice — and offers its own questions: *What should I look at first, and why?* See [AI assistant](../ai-assistant.md).
 

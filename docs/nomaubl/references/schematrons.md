@@ -1,6 +1,6 @@
 ---
 title: Schematrons
-description: "The NomaUBL Schematrons page: read the rules of each Schematron pack the validator runs — EN 16931, CIUS-FR, extended CTC FR, Chorus Pro, NomaUBL, e-reporting, and the customer packs named by the document templates — one row per rule with severity, description and context, and the test and message of each rule."
+description: "The NomaUBL Schematrons page: read the rules of each Schematron pack the validator runs — EN 16931, CIUS-FR, extended CTC FR, Chorus Pro, NomaUBL, e-reporting, the lifecycle statuses (CDAR), and the customer packs named by the document templates — one row per rule with severity, description and context, and the test and message of each rule."
 keywords: [NomaUBL, Schematron, validation rules, EN 16931, CIUS-FR, extended CTC, Chorus Pro, e-reporting, customer Schematron, assert, report, XPath test, validation, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
@@ -8,7 +8,7 @@ keywords: [NomaUBL, Schematron, validation rules, EN 16931, CIUS-FR, extended CT
 
 The **Schematrons** page lists the rules of every Schematron pack the validator runs: the packs **shipped with NomaUBL** and the **customer packs** named by a document template. Each rule is a row — its identifier, severity, description and the element it applies to — and a row opens the test the rule evaluates and the message it returns. The page answers the question that follows a validation error: *what exactly does this rule check?*
 
-Open it from **Schematrons** in the Documentation group, after [Business Rules](./business-rules.mdx).
+Open it from **Documentation → E-invoicing → Schematrons**, after [Business Rules](./business-rules.mdx).
 
 ---
 
@@ -99,7 +99,7 @@ The **Choose a Schematron** picker lists the packs in two groups, each with its 
 
 | Group | Packs |
 |---|---|
-| **Shipped with NomaUBL** | EN 16931, CIUS-FR, Extended CTC FR, Chorus Pro, NomaUBL, E-reporting (flux 10). The upgrade refreshes them with the release. |
+| **Shipped with NomaUBL** | EN 16931, CIUS-FR, Extended CTC FR, Chorus Pro, NomaUBL, E-reporting (flux 10), and *Lifecycle statuses (CDAR, flux 6)* — the AFNOR rules each status sent to the platform is checked against before it is sent (see [Statuses](../configuration/system/statuses.md)). The upgrade refreshes them with the release. |
 | **Customer packs** | Each precompiled stylesheet named in the [Custom Schematron](../management/documents.md#ubl) field of a document template. |
 
 Next to the picker, the page shows the file name, the version and the date of the pack, and for a customer pack the templates that use it. The last pack consulted is reopened on the next visit.

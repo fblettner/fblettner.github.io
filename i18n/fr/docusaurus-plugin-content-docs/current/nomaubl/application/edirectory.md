@@ -1,12 +1,12 @@
 ---
-title: E-Directory
-description: "Rechercher une société française dans le référentiel INSEE par nom, SIREN ou SIRET, puis vérifier la joignabilité de chaque résultat dans l'annuaire PPF pour le dépôt de facture électronique."
+title: E-Annuaire
+description: "Rechercher une entreprise française dans le référentiel INSEE par raison sociale, SIREN ou SIRET, lire les adresses électroniques que l'annuaire PPF détient pour elle, actives ou non, et ses participants Peppol avec la plateforme qui les opère."
 keywords: [NomaUBL, e-directory, INSEE, SIREN, SIRET, PPF, recherche-entreprises, contrôle annuaire, joignable, adresse électronique, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
-# E-Directory
+# E-Annuaire
 
-L'écran **E-Directory** permet de rechercher une société française dans le **référentiel INSEE** (`recherche-entreprises.api.gouv.fr`) et de vérifier si les SIREN / SIRET correspondants sont **joignables sur l'annuaire PPF** pour la réception de factures électroniques.
+L'écran **E-Annuaire** permet de rechercher une entreprise française dans le **référentiel INSEE** (`recherche-entreprises.api.gouv.fr`), de lire les **adresses électroniques que l'annuaire PPF** détient pour chaque SIREN — et si elles sont actives pour la réception de factures électroniques —, ainsi que ses participants **Peppol**. Accès : **Au quotidien → E-Annuaire**. Ouverte depuis l'acheteur d'une facture, la page lance aussitôt la recherche. Elle sert uniquement à consulter : rien n'y est modifié.
 
 Utilisations courantes :
 
@@ -27,126 +27,135 @@ Voir la page [Configuration → Système → e-directory](../configuration/syste
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 508" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="edir-pg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="edir-pg-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="edir-pg-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="edl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="edl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="edl-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="edl-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="440" rx="14" fill="url(#edir-pg-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">E-Directory</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="92" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Recherche d'entreprise</text>
-  <rect x="240" y="102" width="436" height="32" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="122" fill="#475569" fontSize="11" fontFamily="system-ui, sans-serif">Raison sociale, SIREN (9 chiffres) ou SIRET (14 chiffres)…</text>
-  <rect x="686" y="102" width="94" height="32" rx="6" fill="url(#edir-pg-blue)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="733" y="122" fill="#e2e8f0" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">🔍 Rechercher</text>
-
-  <text x="240" y="152" fill="#cbd5e1" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Résultats — une carte par société (SIREN)</text>
-
-  <rect x="240" y="160" width="540" height="40" rx="6" fill="#0d1220" stroke="#334155" strokeWidth="1.2"/>
-  <text x="252" y="178" fill="#4a9eff" fontSize="11" fontFamily="ui-monospace, monospace">▾</text>
-  <text x="270" y="177" fill="#e2e8f0" fontSize="11" fontWeight="600" fontFamily="system-ui, sans-serif">ACME Manufacturing</text>
-  <text x="270" y="192" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">SIREN 123 456 789 · 12 rue de Rivoli, 75001 Paris</text>
-  <rect x="606" y="169" width="70" height="18" rx="9" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="641" y="182" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Active</text>
-  <rect x="682" y="169" width="92" height="18" rx="9" fill="rgba(74,158,255,0.14)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <text x="728" y="182" fill="#4a9eff" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">5 lignes · 4 actives</text>
-
-  <text x="264" y="222" fill="#cbd5e1" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Établissements (INSEE)</text>
-  <text x="264" y="238" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">12345678900012 — 12 rue de Rivoli, 75001 Paris · Active</text>
-  <text x="264" y="252" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">12345678900037 — 8 av. du Général Leclerc, 92100 Boulogne · Active</text>
-
-  <text x="264" y="280" fill="#cbd5e1" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Adresses électroniques</text>
-  <rect x="264" y="288" width="500" height="20" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="274" y="302" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">123456789 · SIREN</text>
-  <text x="742" y="302" fill="#4ade80" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif" fontWeight="700">✓ actif</text>
-  <rect x="264" y="310" width="500" height="20" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="274" y="324" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">12345678900012 · SIREN+SIRET</text>
-  <text x="742" y="324" fill="#4ade80" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif" fontWeight="700">✓ actif</text>
-  <rect x="264" y="332" width="500" height="20" rx="4" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="274" y="346" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">123456789_FGX · code routage</text>
-  <text x="742" y="346" fill="#f87171" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif" fontWeight="700">✕ désactivé</text>
-
-  <line x1="240" y1="372" x2="780" y2="372" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="392" fill="#64748b" fontSize="10" fontFamily="ui-monospace, monospace">1 société · 2 établissements · 5 adresses électroniques</text>
-
-  <text x="240" y="420" fill="#94a3b8" fontSize="10" fontStyle="italic" fontFamily="system-ui, sans-serif">INSEE est interrogé en premier (API publique gratuite) ; un seul appel annuaire PPF par société liste ensuite chaque identifiant enregistré, avec les identifiants configurés sous Configuration → Système → e-directory.</text>
-
-  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un seul champ de recherche</text>
-  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nom · SIREN · SIRET — auto-détecté</text>
-  <line x1="200" y1="115" x2="240" y2="118" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edir-pg-arrow)"/>
-
-  <rect x="820" y="164" width="164" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="179" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Synthèse annuaire</text>
-  <text x="830" y="192" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lignes · combien actives</text>
-  <line x1="820" y1="180" x2="778" y2="178" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edir-pg-arrow)"/>
-
-  <rect x="20" y="322" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="337" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Adresses électroniques</text>
-  <text x="30" y="350" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">chaque identifiant · actif / désactivé</text>
-  <line x1="200" y1="338" x2="262" y2="342" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edir-pg-arrow)"/>
+  <rect x="220" y="20" width="760" height="458" rx="14" fill="url(#edl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">E-Annuaire</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Les entreprises françaises à l'INSEE, leurs adresses électroniques dans l'annuaire PPF et sur Peppol.</text>
+  <rect x="240" y="82" width="620" height="26" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="98.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">ACME</text>
+  <rect x="868" y="82" width="92" height="26" rx="5" fill="url(#edl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="914.0" y="98.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Rechercher</text>
+  <text x="240" y="126" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">12 entreprises trouvées · les 10 premières affichées</text>
+  <rect x="240" y="136" width="720" height="284" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="156" fill="#94a3b8" fontSize="11" fontFamily="system-ui, sans-serif">›</text>
+  <text x="266" y="156" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">123456789</text>
+  <text x="340" y="156" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">ACME</text>
+  <text x="380" y="156" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">12 RUE DE LA PAIX 75002 PARIS</text>
+  <rect x="863" y="146" width="85" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="905.5" y="157.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">2 sur 3 actives</text>
+  <rect x="813" y="146" width="44" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="835.0" y="157.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Active</text>
+  <line x1="240" y1="166" x2="960" y2="166" stroke="#1f2937" strokeWidth="1"/>
+  <text x="270" y="186" fill="#cbd5e1" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ADRESSES ÉLECTRONIQUES · ANNUAIRE PPF</text>
+  <rect x="270" y="194" width="678" height="22" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="208.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADRESSE ÉLECTRONIQUE</text>
+  <text x="430" y="208.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SCHÉMA</text>
+  <text x="490" y="208.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SIRET</text>
+  <text x="610" y="208.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SUFFIXE</text>
+  <text x="680" y="208.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ROUTAGE</text>
+  <text x="750" y="208.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUT</text>
+  <rect x="270" y="220" width="678" height="22" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="234.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">123456789</text>
+  <text x="430" y="234.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">0225</text>
+  <text x="490" y="234.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <text x="610" y="234.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <text x="680" y="234.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="750" y="223.0" width="46" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="773.0" y="234.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">active</text>
+  <rect x="270" y="246" width="678" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="260.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">12345678900012</text>
+  <text x="430" y="260.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">0225</text>
+  <text x="490" y="260.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">12345678900012</text>
+  <text x="610" y="260.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <text x="680" y="260.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="750" y="249.0" width="46" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="773.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">active</text>
+  <rect x="270" y="272" width="678" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="286.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">123456789_FGX</text>
+  <text x="430" y="286.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">0225</text>
+  <text x="490" y="286.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <text x="610" y="286.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">FGX</text>
+  <text x="680" y="286.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="750" y="275.0" width="84" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="792.0" y="286.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">non adressable</text>
+  <text x="270" y="310" fill="#cbd5e1" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">›  ÉTABLISSEMENTS · INSEE</text>
+  <text x="470" y="310" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">2 · 2 actifs</text>
+  <text x="270" y="332" fill="#cbd5e1" fontSize="8" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PEPPOL</text>
+  <rect x="270" y="340" width="678" height="22" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="354.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PARTICIPANT</text>
+  <text x="450" y="354.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RAISON SOCIALE</text>
+  <text x="590" y="354.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PLATEFORME (POINT D'ACCÈS)</text>
+  <text x="760" y="354.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENREGISTRÉ LE</text>
+  <rect x="270" y="366" width="678" height="22" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="380.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">0225:123456789</text>
+  <text x="450" y="380.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <text x="590" y="380.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Platform A · PFR000123</text>
+  <text x="760" y="380.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">2026-03-02</text>
+  <rect x="270" y="392" width="678" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="280" y="406.5" fill="#cbd5e1" fontSize="8.5" fontFamily="ui-monospace, monospace">0009:12345678900012</text>
+  <text x="450" y="406.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">—</text>
+  <text x="590" y="406.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">smp.example.com</text>
+  <text x="760" y="406.5" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">sans fiche annuaire</text>
+  <rect x="240" y="428" width="720" height="30" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="447" fill="#94a3b8" fontSize="11" fontFamily="system-ui, sans-serif">›</text>
+  <text x="266" y="447" fill="#94a3b8" fontSize="9.5" fontFamily="ui-monospace, monospace">987654321</text>
+  <text x="340" y="447" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">ACME SERVICES</text>
+  <rect x="836" y="435" width="112" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="892.0" y="446.2" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Absente de l'annuaire</text>
+  <rect x="786" y="435" width="44" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="808.0" y="446.2" fill="#f87171" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fermée</text>
+  <rect x="20" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un seul champ</text>
+  <text x="30" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">raison sociale, SIREN ou SIRET</text>
+  <line x1="200" y1="97.0" x2="240" y2="95" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="20" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une entreprise par SIREN</text>
+  <text x="30" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un clic l'ouvre</text>
+  <line x1="200" y1="157.0" x2="252" y2="152" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="20" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Annuaire PPF</text>
+  <text x="30" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">chaque adresse, active ou non</text>
+  <line x1="200" y1="237.0" x2="270" y2="230" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="20" y="312" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="327" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Établissements</text>
+  <text x="30" y="340" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">INSEE, filtre par SIRET</text>
+  <line x1="200" y1="329.0" x2="270" y2="306" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="1000" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ouverte depuis une facture</text>
+  <text x="1010" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">recherche immédiate</text>
+  <line x1="1000" y1="97.0" x2="960" y2="95" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="1000" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">État et annuaire</text>
+  <text x="1010" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">état INSEE · adresses actives</text>
+  <line x1="1000" y1="157.0" x2="948" y2="154" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="1000" y="332" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="347" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Participants Peppol</text>
+  <text x="1010" y="360" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">interrogés à l'ouverture</text>
+  <line x1="1000" y1="349.0" x2="948" y2="372" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
 </svg>
 
 ---
 
 ## Déroulement d'une recherche
 
-<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
-  <defs>
-    <marker id="edir-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#4a9eff"/></marker>
-    <marker id="edir-arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="edir-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.28"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.08"/></linearGradient>
-    <linearGradient id="edir-g-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#94a3b8" stopOpacity="0.14"/><stop offset="100%" stopColor="#64748b" stopOpacity="0.04"/></linearGradient>
-    <linearGradient id="edir-g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4ade80" stopOpacity="0.18"/><stop offset="100%" stopColor="#4ade80" stopOpacity="0.04"/></linearGradient>
-  </defs>
-  <rect x="20" y="60" width="170" height="80" rx="12" fill="url(#edir-g-slate)" stroke="#94a3b8" strokeWidth="1.3"/>
-  <text x="105" y="90" fill="currentColor" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">👤 Requête</text>
-  <text x="105" y="112" fill="currentColor" fontSize="11" fontStyle="italic" textAnchor="middle" fontFamily="system-ui, sans-serif" opacity="0.78">nom · SIREN · SIRET</text>
-  <rect x="220" y="60" width="200" height="80" rx="12" fill="url(#edir-g-blue)" stroke="#4a9eff" strokeWidth="2"/>
-  <text x="320" y="90" fill="#4a9eff" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">🔍 INSEE</text>
-  <text x="320" y="112" fill="currentColor" fontSize="9" fontStyle="italic" textAnchor="middle" fontFamily="ui-monospace, monospace" opacity="0.78">recherche-entreprises.api.gouv.fr</text>
-  <rect x="450" y="60" width="170" height="80" rx="12" fill="url(#edir-g-slate)" stroke="#94a3b8" strokeWidth="1.3"/>
-  <text x="535" y="90" fill="currentColor" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">📋 Tableau résultats</text>
-  <text x="535" y="112" fill="currentColor" fontSize="11" fontStyle="italic" textAnchor="middle" fontFamily="system-ui, sans-serif" opacity="0.78">Lignes SIREN / SIRET</text>
-  <rect x="650" y="60" width="200" height="80" rx="12" fill="url(#edir-g-blue)" stroke="#4a9eff" strokeWidth="2"/>
-  <text x="750" y="90" fill="#4a9eff" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">📡 Annuaire PPF</text>
-  <text x="750" y="112" fill="currentColor" fontSize="10" fontStyle="italic" textAnchor="middle" fontFamily="ui-monospace, monospace" opacity="0.78">/api/check-directory</text>
-  <line x1="190" y1="100" x2="220" y2="100" stroke="#4a9eff" strokeWidth="1.5" markerEnd="url(#edir-arrow)"/>
-  <text x="205" y="93" fontSize="9" fill="#4a9eff" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">Rechercher</text>
-  <line x1="420" y1="100" x2="450" y2="100" stroke="#4a9eff" strokeWidth="1.5" markerEnd="url(#edir-arrow)"/>
-  <text x="435" y="93" fontSize="9" fill="#4a9eff" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">corresp.</text>
-  <line x1="620" y1="100" x2="650" y2="100" stroke="#4a9eff" strokeWidth="1.5" markerEnd="url(#edir-arrow)"/>
-  <text x="635" y="93" fontSize="9" fill="#4a9eff" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">par ligne</text>
-  <rect x="870" y="38" width="120" height="42" rx="9" fill="url(#edir-g-green)" stroke="#4ade80" strokeWidth="1.3"/>
-  <text x="930" y="56" fill="#4ade80" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">✓ joignable</text>
-  <text x="930" y="72" fill="currentColor" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" opacity="0.7">puce verte</text>
-  <rect x="870" y="88" width="120" height="42" rx="9" fill="rgba(255,159,10,0.08)" stroke="#fb923c" strokeWidth="1.3"/>
-  <text x="930" y="106" fill="#fb923c" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⚠ non trouvé</text>
-  <text x="930" y="122" fill="currentColor" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" opacity="0.7">puce orange</text>
-  <rect x="870" y="138" width="120" height="42" rx="9" fill="rgba(255,69,58,0.06)" stroke="#f87171" strokeWidth="1.3" strokeDasharray="3 2"/>
-  <text x="930" y="156" fill="#f87171" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">✕ erreur</text>
-  <text x="930" y="172" fill="currentColor" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" opacity="0.7">puce rouge</text>
-  <line x1="850" y1="95" x2="870" y2="65" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edir-arrow-slate)"/>
-  <line x1="850" y1="105" x2="870" y2="105" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edir-arrow-slate)"/>
-  <line x1="850" y1="115" x2="870" y2="155" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edir-arrow-slate)"/>
-</svg>
-
-Les deux requêtes s'enchaînent : INSEE d'abord pour remplir les sociétés, puis **un seul appel annuaire PPF par société** pour lister ses identifiants enregistrés. Les résultats s'affichent en deux temps. Déplier ensuite une carte entreprise lance la [recherche Peppol](#peppol-directory) pour cette entreprise.
+Les requêtes s'enchaînent : INSEE d'abord pour trouver les entreprises, puis **un seul appel à l'annuaire PPF par entreprise** pour recenser ses identifiants enregistrés. Ouvrir ensuite une carte entreprise lance la [recherche Peppol](#peppol-directory) pour cette entreprise.
 
 ---
 
 ## Section de recherche
 
-Un seul champ et un bouton en haut de la page.
+Un seul champ et un bouton en haut de la page ; avant une recherche, une ligne rappelle quoi saisir : *Saisissez une raison sociale, un SIREN (9 chiffres) ou un SIRET (14 chiffres).*
 
 | Élément | Comportement |
 |---|---|
-| **Champ de recherche** | Texte libre : nom de société, nom partiel, SIREN, SIRET ou toute combinaison. Validation par **Entrée** ou par le bouton **Rechercher**. |
+| **Champ de recherche** | *Raison sociale, SIREN ou SIRET…* — une raison sociale, une partie de raison sociale, un SIREN ou un SIRET. Validation par **Entrée** ou par le bouton **Rechercher**. |
 | **Bouton Rechercher** | Déclenche la recherche INSEE. Désactivé pendant l'exécution et quand le champ est vide. |
 
 La requête est envoyée à `recherche-entreprises.api.gouv.fr` côté serveur ; l'API retourne les sociétés correspondantes avec leurs données complètes.
@@ -155,26 +164,21 @@ La requête est envoyée à `recherche-entreprises.api.gouv.fr` côté serveur ;
 
 ## Résultats
 
-Les résultats sont regroupés **par société** : une carte repliée par **SIREN**, avec la raison sociale, l'adresse du siège, l'état administratif INSEE et une **synthèse des adresses électroniques** — combien d'adresses électroniques le PPF détient pour la société et combien sont actives. Dépliez une carte pour révéler deux groupes :
+Les résultats sont regroupés **par entreprise** : une carte repliée par **SIREN**, avec le SIREN, la raison sociale, l'adresse du siège, l'état INSEE (*Active* ou *Fermée*) et une **synthèse des adresses électroniques** — *n adresse(s) électronique(s)* quand toutes sont actives, *e sur n actives* sinon, *Absente de l'annuaire* quand le PPF n'en détient aucune, *Annuaire illisible* ou *Annuaire non configuré dans NomaUBL* quand il n'a pas pu être interrogé. Une seule entreprise trouvée, ou celle dont le SIREN a été recherché, s'ouvre d'elle-même. Une carte ouverte présente trois groupes : les adresses électroniques, les établissements et Peppol.
 
 ### Établissements (INSEE)
 
-Une liste repliable des établissements de la société — chaque **SIRET** avec son adresse et son état administratif, issus du registre INSEE. La recherche par SIREN ou SIRET liste **tous** les établissements de la société (une seconde interrogation INSEE par raison sociale complète ce que la recherche numérique omet).
+*Établissements · INSEE*, replié, indique leur nombre et combien sont actifs ; déplié, chaque **SIRET** avec son adresse et son état, et un champ *Filtrer par SIRET ou adresse…*. La recherche par SIREN ou SIRET renvoie **tous** les établissements de l'entreprise (une seconde interrogation INSEE par raison sociale complète ce que la recherche numérique omet).
 
 ### Adresses électroniques
 
-Chaque identifiant enregistré pour le SIREN sur le PPF, **quelle que soit sa forme** — un SIREN, un SIREN + SIRET, un code de routage ou un suffixe — avec son état **actif / désactivé**. Les identifiants à suffixe, comme `422250845_FGX`, y figurent aussi — une forme que le contrôle ligne à ligne précédent ne savait pas faire apparaître.
+*Adresses électroniques · annuaire PPF* donne chaque identifiant enregistré pour le SIREN sur le PPF, **quelle que soit sa forme** — un SIREN, un SIREN + SIRET, un code de routage ou un suffixe, comme `123456789_FGX` —, avec son *Adresse électronique*, son *Schéma*, son *SIRET*, son *Suffixe*, son *Routage* et son *Statut* (*active* ou *non adressable*).
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '6px', margin: '14px 0'}}>
-<div style={{display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 12px', borderRadius: '6px', background: 'rgba(50,215,75,0.08)', border: '1px solid rgba(50,215,75,0.3)'}}><span style={{color: '#4ade80', fontWeight: 700, fontSize: '14px'}}>✓</span><span style={{color: '#4ade80', fontWeight: 600, fontSize: '13px'}}>Actif</span><span style={{opacity: 0.7, fontSize: '12px'}}>— Enregistré et joignable sur le PPF ; une facture adressée à cet identifiant est distribuée.</span></div>
-<div style={{display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 12px', borderRadius: '6px', background: 'rgba(255,69,58,0.08)', border: '1px solid rgba(255,69,58,0.3)'}}><span style={{color: '#f87171', fontWeight: 700, fontSize: '14px'}}>✕</span><span style={{color: '#f87171', fontWeight: 600, fontSize: '13px'}}>Désactivé</span><span style={{opacity: 0.7, fontSize: '12px'}}>— Enregistré mais pas joignable actuellement ; l'adresser renverrait une erreur de routage (REJ_ADR).</span></div>
-</div>
-
-Le listage passe par l'endpoint `directory-check-siren` du connecteur, qui renvoie les lignes complètes avec un mappage de réponse par endpoint (formats ATGP, Yooz et Esker pris en charge — y compris les indicateurs numériques comme le `HasAssignedPlatform` 1/0 d'Esker, en plus de true/false). Quand cet endpoint n'est pas configuré, la page **l'indique** au lieu de deviner — réglez-le sous [Configuration → Système → e-directory](../configuration/system/edirectory.md). Le contrôle annuaire au moment du traitement est inchangé ; l'ancien endpoint `directory-check-siret` est obsolète.
+Le listage passe par l'endpoint `directory-check-siren` du connecteur, qui renvoie les lignes complètes avec un mappage de réponse par endpoint (formats ATGP, Yooz et Esker pris en charge — y compris les indicateurs numériques comme le `HasAssignedPlatform` 1/0 d'Esker, en plus de true/false). Quand cet endpoint n'est pas configuré, la page **l'indique** au lieu de deviner — réglez-le sous [Configuration → Système → e-directory](../configuration/system/edirectory.md). Le contrôle d'annuaire fait pendant le traitement utilise son propre endpoint.
 
 ### Annuaire Peppol \{#peppol-directory\}
 
-Déplier une carte entreprise interroge aussi le **réseau Peppol public** — aucun compte requis. Un groupe *Annuaire Peppol* liste chaque **participant** enregistré pour l'entreprise, avec son nom, sa **date d'enregistrement** et la **plateforme qui l'opère** — la PA (par ex. Pennylane) avec son identifiant de siège Peppol, résolue via la découverte officielle **SML/SMP**. Les URL du point d'accès et du SMP se trouvent dans l'infobulle de la plateforme.
+Ouvrir une carte entreprise interroge aussi le **réseau Peppol public** — aucun compte requis ; le groupe affiche *Interrogation de Peppol…* pendant ce temps. Le groupe *Peppol* donne chaque **participant** enregistré pour l'entreprise, avec son nom, sa **date d'enregistrement** et la **plateforme qui l'opère** — la PA (par ex. Pennylane) avec son identifiant de siège Peppol, résolue via la découverte officielle **SML/SMP**. Les URL du point d'accès et du SMP se trouvent dans l'infobulle de la plateforme.
 
 Les participants sont trouvés de deux façons :
 
@@ -183,11 +187,12 @@ Les participants sont trouvés de deux façons :
 
 | Colonne | Contenu |
 |---|---|
-| **Participant** | L'identifiant de participant Peppol (ICD + valeur, par ex. `0225:80320631700015`). |
-| **Plateforme (PA)** | La plateforme qui opère le participant, avec son identifiant de siège. Quand le certificat du SMP ne peut pas être lu, l'hôte SMP suivi de *SMP non joignable*, la raison dans l'infobulle ; `non résolu` avec la raison quand le SML n'a donné aucun SMP. Avec *Resolve platform via SMP* = `N`, l'hôte SMP. |
+| **Participant** | L'identifiant de participant Peppol (ICD + valeur, par ex. `0225:12345678900012`). |
+| **Raison sociale** | Le nom du participant, tiré de sa fiche annuaire. |
+| **Plateforme (point d'accès)** | La plateforme qui opère le participant, avec son identifiant de siège. Quand le certificat du SMP ne peut pas être lu, l'hôte SMP suivi de *SMP non joignable*, la raison dans l'infobulle ; `non résolu` avec la raison quand le SML n'a donné aucun SMP. Avec *Resolve platform via SMP* = `N`, l'hôte SMP. |
 | **Enregistré le** | La date d'enregistrement Peppol du participant — *sans fiche annuaire* pour un participant trouvé uniquement par le SML. |
 
-La recherche s'exécute une fois pour chaque carte entreprise ouverte — y compris une carte restée ouverte depuis une recherche précédente — et elle est aussi disponible en `POST /api/peppol-lookup` pour les intégrations (voir la [référence API](/nomaubl/api-reference)). Un participant sans plateforme joignable affiche quand même son enregistrement et son nom. Le journal serveur liste chaque participant non résolu avec sa raison. Une indisponibilité de l'annuaire Peppol ne masque plus les participants trouvés par le SML.
+La recherche s'exécute une fois pour chaque carte entreprise ouverte — y compris une carte restée ouverte depuis une recherche précédente — et elle est aussi disponible en `POST /api/peppol-lookup` pour les intégrations (voir la [référence API](/nomaubl/api-reference)). Un participant sans plateforme joignable affiche quand même son enregistrement et son nom. Le journal serveur liste chaque participant non résolu avec sa raison. Une indisponibilité de l'annuaire Peppol ne masque pas les participants trouvés par le SML.
 
 La page entière est aussi accessible en un seul appel : `GET /api/e-directory/search?q=…` (ou `POST` avec `{q, peppol}`) renvoie les entreprises INSEE qui correspondent à un nom, un SIREN ou un SIRET, avec siège et établissements, les lignes de l'annuaire PPF de chaque entreprise et, avec `peppol=true`, ses participants Peppol.
 
@@ -195,7 +200,7 @@ La page entière est aussi accessible en un seul appel : `GET /api/e-directory/s
 
 ## Flux réseau (firewall) \{#network-flows\}
 
-Tous les appels externes de l'E-Directory sont faits **côté serveur** — depuis le serveur NomaUBL, pas le navigateur de l'utilisateur — les règles firewall portent donc sur le trafic sortant du serveur. Hormis le connecteur PA, les destinations sont :
+Tous les appels externes de l'E-Annuaire sont faits **côté serveur** — depuis le serveur NomaUBL, pas le navigateur de l'utilisateur — les règles firewall portent donc sur le trafic sortant du serveur. Hormis le connecteur PA, les destinations sont :
 
 <svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
@@ -250,16 +255,22 @@ Tous les appels externes de l'E-Directory sont faits **côté serveur** — depu
 Ce qui compte pour les règles :
 
 - **INSEE et `directory.peppol.eu` sont des noms d'hôte fixes** — faciles à autoriser. L'entrée INSEE couvre aussi la recherche client de la modale facture et la recherche [Corriger destinataire](./invoice-detail.md#fix-buyer) (même API).
-- **Le SML a changé de zone en 2026.** OpenPeppol a repris le Service Metadata Locator, et les enregistrements des participants se trouvent désormais dans la zone `participant.sml.prod.tech.peppol.org`. NomaUBL l'interroge en premier et garde l'ancienne zone `edelivery.tech.ec.europa.eu` en repli. Une politique DNS qui n'autorisait que l'ancienne zone doit ajouter la nouvelle — sinon la plupart des participants ne sont plus trouvés.
+- **Deux zones SML.** OpenPeppol gère le Service Metadata Locator, dont les enregistrements de participants se trouvent dans la zone `participant.sml.prod.tech.peppol.org`. NomaUBL l'interroge en premier et garde l'ancienne zone `edelivery.tech.ec.europa.eu` en repli. Une politique DNS qui n'autorise que l'ancienne zone doit ajouter la nouvelle — sinon la plupart des participants ne sont pas trouvés.
 - **L'étape SML est uniquement DNS** — pas de HTTP. Si le serveur résout déjà le DNS public via le résolveur d'entreprise, il n'y a rien à ouvrir. Certains résolveurs d'entreprise bloquent ou altèrent les requêtes NAPTR : laisser le résolveur d'entreprise relayer les requêtes NAPTR des deux zones, ou passer **Public DNS fallback** à `Y` dans les [réglages e-directory](../configuration/system/edirectory.md#peppol-lookup) et autoriser le DNS sortant (port 53, UDP et TCP) vers `8.8.8.8` et `1.1.1.1`. Ce repli est **désactivé par défaut**. Une réponse *nom inexistant* du résolveur du serveur est définitive — un identifiant non enregistré n'est pas réessayé ailleurs — et un résolveur public défaillant est écarté pour le reste de la recherche.
-- **Le SMP ne peut pas être autorisé à l'avance** — c'est le domaine de la plateforme de chaque acheteur (Pennylane, Esker, Yooz… un par participant) ; la résolution de la plateforme demande donc une autorisation large *HTTPS 443 sortant* pour fonctionner de façon générale. Si ce n'est pas acceptable, passer **Resolve platform via SMP** à `N` : la recherche s'arrête à la réponse du SML et la colonne *Plateforme* affiche l'hôte SMP (`smp.pennylane.com`), qui désigne déjà la plateforme — seuls son nom officiel et son identifiant de siège manquent.
+- **Le SMP ne peut pas être autorisé à l'avance** — c'est le domaine de la plateforme de chaque acheteur (Pennylane, Esker, Yooz… un par participant) ; la résolution de la plateforme demande donc une autorisation large *HTTPS 443 sortant* pour fonctionner de façon générale. Si ce n'est pas acceptable, passer **Resolve platform via SMP** à `N` : la recherche s'arrête à la réponse du SML et la colonne *Plateforme (point d'accès)* affiche l'hôte SMP (`smp.pennylane.com`), qui désigne déjà la plateforme — seuls son nom officiel et son identifiant de siège manquent.
 - **Diagnostic.** Quand `directory.peppol.eu` est injoignable, les participants trouvés par les interrogations SML restent affichés. Si rien n'est trouvé du tout, la section Peppol indique *Peppol Directory unreachable (directory.peppol.eu) — check outbound HTTPS/firewall*.
 
 ---
 
 ## Compteur de résultats
 
-Au-dessus des résultats, un petit libellé indique le nombre de sociétés renvoyées par INSEE pour la requête (par ex. `12 résultats`).
+Au-dessus des résultats, une ligne indique le nombre d'entreprises renvoyées par l'INSEE pour la requête, et combien sont affichées quand il y en a davantage (*12 entreprises trouvées · les 10 premières affichées*). Une recherche sans résultat indique *Aucune entreprise trouvée pour « … ».*
+
+---
+
+## Accès
+
+Les rôles lecteur, opérateur et administrateur de la facturation électronique ouvrent l'e-annuaire. Voir [Rôles](../configuration/security/roles.md).
 
 ---
 

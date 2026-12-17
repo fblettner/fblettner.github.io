@@ -236,7 +236,7 @@ Le hub ne reprend jamais la main sur un environnement démarré par `nomaubl.sh 
 
 ## Choix d'environnement \{#picker\}
 
-L'adresse du hub ouvre **Choisissez un environnement** : une carte par environnement, avec son nom d'affichage et sa couleur (champs **Environment** et **Theme colour** de [Paramètres › Global](../configuration/system/global.md)) et son chemin. Un environnement arrêté apparaît grisé, avec la mention **Arrêté**. Un clic ouvre la page de connexion de l'environnement.
+L'adresse du hub ouvre **Choisissez un environnement** : une carte par environnement, avec son nom d'affichage et sa couleur (champs **Environment** et **Theme colour** de l'entrée *Dossiers et environnement* des paramètres — voir [Global](../configuration/system/global.md)) et son chemin. Un environnement arrêté apparaît grisé, avec la mention **Arrêté**. Un clic ouvre la page de connexion de l'environnement.
 
 Dans un environnement servi par le hub, **Changer d'environnement** ramène au choix d'environnement : icône en grille de la barre supérieure, et lien sous le formulaire de connexion.
 
@@ -271,14 +271,14 @@ Un clic ailleurs sur la carte sélectionne l'environnement et affiche son journa
 | **Serveur** | Présent quand d'[autres serveurs](#servers) sont administrés : serveur sur lequel l'environnement est créé. |
 | **Nom (son chemin : /nom/)** | Nom de l'environnement et de son dossier, par exemple `prod`. |
 | **Base de données** | PostgreSQL ou Oracle. |
-| **Adresse JDBC** | Adresse de la base NomaUBL. Vide : à renseigner plus tard dans [Paramètres › Base NomaUBL](../configuration/database-connectors/nomaubl.md). |
+| **Adresse JDBC** | Adresse de la base NomaUBL. Vide : à renseigner plus tard dans l'entrée *Base NomaUBL* des paramètres — voir [Base NomaUBL](../configuration/database-connectors/nomaubl.md). |
 | **Utilisateur**, **Mot de passe**, **Schéma** | Compte et schéma de la base (`public` par défaut pour PostgreSQL). |
 | **Clé de licence (facultative)** | Licence de l'environnement. |
 | **Mémoire** | Mémoire Java, par exemple `2g`, `512m` ; vide : valeur par défaut de la JVM. |
 | **Son propre port** | Vide : accès par le hub seulement. Voir [Réglages de démarrage](#start-settings). |
 | **Le démarrer une fois créé** / **Le démarrer avec le hub** | Cochées par défaut. |
 
-**Créer** installe l'environnement (comme `nomaubl.sh install`), écrit sa connexion à la base et sa licence — le mot de passe chiffré avec la clé maîtresse propre à l'environnement —, prépare sa base (tables, rôles par défaut, premier compte `admin`) puis le démarre. Les étapes s'affichent dans la fenêtre ; la préparation peut prendre quelques minutes. La première connexion se fait avec `admin` / `admin`, et un nouveau mot de passe est alors demandé. Sans adresse JDBC, la base n'est pas préparée : renseigner la connexion dans les Paramètres, puis lancer [Initialize](../configuration/database-connectors/nomaubl.md#initialize).
+**Créer** installe l'environnement (comme `nomaubl.sh install`), écrit sa connexion à la base et sa licence — le mot de passe chiffré avec la clé maîtresse propre à l'environnement —, prépare sa base (tables, rôles par défaut, premier compte `admin`) puis le démarre. Les étapes s'affichent dans la fenêtre ; la préparation peut prendre quelques minutes. La première connexion se fait avec `admin` / `admin`, et un nouveau mot de passe est alors demandé. Sans adresse JDBC, la base n'est pas préparée : renseigner la connexion dans l'entrée *Base NomaUBL* des paramètres, puis lancer [Initialize](../configuration/database-connectors/nomaubl.md#initialize).
 
 ### Démarrer, arrêter, redémarrer, mettre à jour \{#upgrade\}
 
@@ -468,7 +468,7 @@ Un élément nouveau pour un serveur y arrive **désactivé** ; **rien n'est sup
 
 ## Traitements planifiés sur un seul serveur \{#one-server\}
 
-Quand plusieurs serveurs partagent la même base, **Paramètres › Global › Job defaults › Several servers › Run the jobs on one server only** réserve les traitements planifiés et les lignes de commande de relève à un seul serveur ; si ce serveur s'arrête, un autre prend le relais en moins de deux minutes, à partir du point atteint — voir [Global → Several servers](../configuration/system/global.md#several-servers).
+Quand plusieurs serveurs partagent la même base, **Paramétrage → Administration → Paramètres**, *Réglages des tâches* › **Several servers › Run the jobs on one server only** réserve les traitements planifiés et les lignes de commande de relève à un seul serveur ; si ce serveur s'arrête, un autre prend le relais en moins de deux minutes, à partir du point atteint — voir [Global → Several servers](../configuration/system/global.md#several-servers).
 
 Dans l'administration, les environnements démarrés affichent **Exécute les traitements**, ou *Traitements sur …* suivi du serveur qui les détient, avec **Exécuter les traitements ici** : après confirmation, les traitements passent sur le serveur de cet environnement, l'autre cesse de les exécuter à sa prochaine vérification, et un traitement en cours sur ce serveur se termine. La page [Tâches planifiées](../sync/scheduled-jobs/overview.md#several-servers) de l'environnement indique le serveur qui les exécute.
 

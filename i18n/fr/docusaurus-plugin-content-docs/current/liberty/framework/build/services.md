@@ -457,7 +457,7 @@ Le contrôle des entrées obligatoires s'applique partout où le serveur exécut
 
 ### Étiquettes et exécution par le nom \{#tags\}
 
-Les **Étiquettes** indiquent à quoi sert le service, tel qu'une application le cherche : des mots en minuscules, séparés par des virgules. `erp` propose le service aux [intégrations ERP](../../../nomaubl/liberty/erp-integrations.md) de NomaUBL dans Liberty, qui choisissent parmi les services étiquetés `erp` celui qui saisit une facture et celui qui donne son numéro.
+Les **Étiquettes** indiquent à quoi sert le service, tel qu'une application le cherche : des mots en minuscules, séparés par des virgules. `erp` propose le service aux [intégrations ERP](../../../nomaubl/management/erp-integrations.md) de NomaUBL dans Liberty, qui choisissent parmi les services étiquetés `erp` celui qui saisit une facture et celui qui donne son numéro.
 
 Pour les concepteurs d'applications, le code d'une application — une fonction de son plugin — trouve et exécute des services sans les connaître à l'avance :
 

@@ -315,6 +315,8 @@ Un lookup est une requête dont les lignes remplacent un code par un libellé �
 
 La requête du lookup déclare ses propres `:params` ; leurs valeurs viennent du champ **Paramètres de la liste** de l'entrée, ou de la colonne d'écran. Les listes en cascade se construisent sur l'écran — voir [Séquences et lookups](./build/queries/sequences-and-lookups.md).
 
+La liste d'un lookup est lue une fois par session pour chaque langue et chaque environnement : la même requête, exécutée sur une autre base ou un autre serveur, renvoie d'autres lignes — les statuts d'une application sur une instance ne sont pas ceux d'une autre —, si bien qu'un changement de langue ou d'environnement relit la liste. Un code ajouté à la source après la lecture de la liste s'affiche avec son libellé une fois la page rechargée.
+
 ### Une longue liste, en tableau \{#open-as-table\}
 
 Toute liste déroulante longue (40 lignes ou plus) ou dotée de colonnes supplémentaires se termine par **Ouvrir en tableau** — sur chaque écran, fiche, filtre et page d'application, sans rien à configurer. La boîte de dialogue — titrée du nom du champ, ou *Choisir dans la liste* — affiche la liste dans la grille partagée de l'application : le code, la description et chaque colonne supplémentaire sous son en-tête, avec la place de tout lire. Un clic sur une ligne la choisit ; la ligne déjà choisie porte une coche.

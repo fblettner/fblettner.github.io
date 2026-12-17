@@ -1,18 +1,16 @@
 ---
-title: Données de référence dans Liberty
-description: "NomaUBL dans Liberty — le menu Données de référence : Articles, Carnet d'adresses (en tant que client, en tant que fournisseur, type de transaction), Centres de coûts, Comptes et Codes TVA — ce que l'éditeur de facture propose et ce sur quoi une facture est comptabilisée dans l'ERP ; saisis à la main ou synchronisés depuis JD Edwards par la tâche nomaubl-reference-sync et ses interfaces, une ligne saisie à la main conservée, une ligne disparue de l'ERP signalée ; qui peut les lire et les modifier. Propre à Liberty."
-keywords: [NomaUBL, Liberty, données de référence, articles, carnet d'adresses, clients, fournisseurs, centres de coûts, comptes, codes TVA, type de transaction, explication fiscale, compte de produit, nomaubl-reference-sync, interfaces, F4101, F0101, F03012, F0401, F0006, F0901, F4008, JD Edwards, SAP, NetSuite, ERP spécifique]
+title: Données de référence
+description: "Le menu Données de référence de NomaUBL : Articles, Carnet d'adresses (en tant que client, en tant que fournisseur, type de transaction), Centres de coûts, Comptes et Codes TVA — ce que l'éditeur de facture propose et ce sur quoi une facture est comptabilisée dans l'ERP ; saisis à la main ou synchronisés depuis JD Edwards par la tâche nomaubl-reference-sync et ses interfaces, une ligne saisie à la main conservée, une ligne disparue de l'ERP signalée ; une synchronisation par environnement ; qui peut les lire et les modifier."
+keywords: [NomaUBL, données de référence, articles, carnet d'adresses, clients, fournisseurs, centres de coûts, comptes, codes TVA, type de transaction, explication fiscale, compte de produit, nomaubl-reference-sync, interfaces, F4101, F0101, F03012, F0401, F0006, F0901, F4008, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
-# Données de référence dans Liberty
+# Données de référence
 
-Le menu **Données de référence** contient ce que propose l'[éditeur de facture](./invoicing.md) de Liberty et ce sur quoi une facture est comptabilisée dans l'ERP : **Articles**, **Carnet d'adresses**, **Centres de coûts**, **Comptes** et **Codes TVA**. Chaque environnement a ses propres lignes — test et production restent séparés. Les lignes sont saisies à la main, ou copiées depuis JD Edwards par la tâche `nomaubl-reference-sync`.
+Le menu **Données de référence** contient ce que propose l'[éditeur de facture](./invoicing.md) et ce sur quoi une facture est comptabilisée dans l'ERP : **Articles**, **Carnet d'adresses**, **Centres de coûts**, **Comptes** et **Codes TVA**. Chaque environnement a ses propres lignes — test et production restent séparés. Les lignes sont saisies à la main, ou copiées depuis JD Edwards par la tâche `nomaubl-reference-sync`.
 
-:::info[Propre à Liberty]
-Les données de référence appartiennent à l'application NomaUBL de Liberty et sont stockées à côté des tables de NomaUBL, dans sa base. NomaUBL lui-même ne les lit pas et n'en a pas besoin : elles servent à [facturer depuis Liberty](./invoicing.md) et aux [intégrations ERP](./erp-integrations.md).
-:::
+Les données de référence sont stockées à côté des tables de NomaUBL, dans sa base. Elles servent à la [facturation](./invoicing.md) et aux [intégrations ERP](../management/erp-integrations.md) ; le traitement des documents source ne les lit pas.
 
-Chaque écran est une grille Liberty — filtres, vues, colonnes, export ; une ligne ouvre sa fiche, dont les champs sont répartis en onglets. Les fiches se terminent par l'onglet **Origine et modifications** : *Origine* (`jde` pour une ligne synchronisée, `manual` pour une ligne saisie ici), *Disparu de l'ERP* (le jour où l'ERP a cessé de la fournir), et l'auteur, la date, le programme et le poste de la dernière modification.
+Chaque écran est une grille — filtres, vues, colonnes, export ; une ligne ouvre sa fiche, dont les champs sont répartis en onglets. Les fiches se terminent par l'onglet **Origine et modifications** : *Origine* (`jde` pour une ligne synchronisée, `manual` pour une ligne saisie ici), *Disparu de l'ERP* (le jour où l'ERP a cessé de la fournir), et l'auteur, la date, le programme et le poste de la dernière modification.
 
 ---
 
@@ -172,7 +170,7 @@ Le **Code TVA** se choisit parmi les codes fiscaux de l'ERP en vigueur ([Codes T
 ### En tant que client, en tant que fournisseur \{#as-customer\}
 
 - **Type de transaction** — B2B, B2G, B2C, B2BINT…, les types de document de NomaUBL tels que l'installation les décrit : la façon dont NomaUBL considère les factures de ce client, sauf si le modèle ou la facture en indique une autre — voir [La section Intégration](./invoicing.md#integration). La synchronisation ne l'écrit jamais : il se définit ici.
-- **Code TVA** et **Explication fiscale** — ce avec quoi JD Edwards comptabilise la facture : ceux du client (issus de son paramétrage clients) sur une facture émise, ceux du fournisseur (issus de son paramétrage fournisseurs) sur une facture reçue, sauf si une ligne a son propre code. Un code fiscal sans explication est refusé avant tout appel à l'ERP — voir [Contrôles avant tout service](./erp-integrations.md#checks).
+- **Code TVA** et **Explication fiscale** — ce avec quoi JD Edwards comptabilise la facture : ceux du client (issus de son paramétrage clients) sur une facture émise, ceux du fournisseur (issus de son paramétrage fournisseurs) sur une facture reçue, sauf si une ligne a son propre code. Un code fiscal sans explication est refusé avant tout appel à l'ERP — voir [Contrôles avant tout service](../management/erp-integrations.md#checks).
 - **Centre de coûts** (*Conditions habituelles*) — où l'ERP enregistre la facture quand celle-ci n'en indique pas.
 
 ---
@@ -199,7 +197,7 @@ C'est parmi eux que se choisissent le *Code TVA* d'un article et le code des [li
 
 ## Alimentation depuis JD Edwards \{#sync\}
 
-La tâche **`nomaubl-reference-sync`** — *Articles et carnet d'adresses depuis JD Edwards* dans **Synchronisation → Tâches planifiées** ([Tâches planifiées](./sync-and-jobs.md#scheduled-jobs)) — alimente les cinq écrans depuis JD Edwards, une étape par écran : *items*, *address-book*, *business-units*, *accounts*, *tax-codes*. Sa planification *Every night* (02:30) est livrée désactivée. Exécuter d'abord `nomaubl-init-db` une fois : cette tâche crée les tables — voir [Connecter Liberty à NomaUBL](./setup.md).
+La tâche **`nomaubl-reference-sync`** — *Articles et carnet d'adresses depuis JD Edwards* dans **Synchronisation → Tâches planifiées** ([Tâches planifiées](../sync/scheduled-jobs/overview.md)) — alimente les cinq écrans depuis JD Edwards, une étape par écran : *items*, *address-book*, *business-units*, *accounts*, *tax-codes*. Sa planification *Every night* (02:30) est livrée désactivée. Exécuter d'abord `nomaubl-init-db` une fois : cette tâche crée les tables — voir [Les tables de facturation](../installation/application.md#invoicing-tables).
 
 Chaque étape est une interface de **Liberty Next → Construire → Interfaces** — voir [Interfaces](../../liberty/framework/interfaces.md) :
 
@@ -217,9 +215,9 @@ Fonctionnement de la synchronisation :
 - **Une ligne saisie à la main** (*Origine* `manual`) n'est jamais modifiée.
 - **Une ligne que JD Edwards ne fournit plus** n'est jamais supprimée — un modèle peut encore la citer : *Disparu de l'ERP* prend la date de sa disparition, et la ligne sort des listes de l'éditeur.
 - **Ce que la synchronisation n'écrit pas est conservé** : le code TVA et le compte de produit d'un article, le type de transaction d'un client.
-- **Un environnement par interface** : les interfaces écrivent dans l'environnement principal de NomaUBL. Pour un autre environnement, les copier et changer l'environnement de destination.
+- **L'environnement de l'exécution** : les lignes sont écrites pour l'environnement NomaUBL sur lequel la tâche s'exécute — l'*Environnement* de la tâche, ou celui de sa planification (une planification par environnement) ; à défaut, l'environnement principal. Lancée à la main, la tâche alimente l'environnement choisi dans *Exécuter avec des paramètres*. Les articles, le carnet d'adresses, les centres de coûts, les comptes et les codes TVA de chaque environnement viennent ainsi de JD Edwards, chaque environnement gardant ses propres lignes.
 
-:::info[Propre à JD Edwards]
+:::info[Spécifique à JDE]
 Les sources : les articles (F4101) avec leur prix de base (F4106 — sans établissement, client ni groupe, en EUR, le prix qui expire le plus tard) ; le carnet d'adresses (les adresses F0101 marquées A/R ou A/P) avec le fichier clients (F03012) ou le fichier fournisseurs (F0401), l'adresse (F0116), les conditions de paiement (F0014) et l'e-mail (F01151) ; les centres de coûts (F0006) ; les comptes mouvementables (F0901) ; les taux et zones fiscales (F4008). Les codes de JD Edwards ne sont pas ceux de l'UBL : les interfaces traduisent l'unité (UOM → UN/ECE rec. 20) et le moyen de paiement (→ UNCL 4461), et lisent le prix en EUR — à adapter à l'installation.
 :::
 
@@ -235,7 +233,7 @@ Avec un autre ERP, les lignes sont saisies à la main, ou apportées dans les m�
 | Opérateur de la facturation électronique | Lit tous les écrans ; crée des factures à partir d'eux. |
 | Administrateur de la facturation électronique | Ajoute, modifie et supprime des lignes — sauf dans *Codes TVA*, en lecture seule pour tous. |
 
-Voir [Rôles](./setup.md#roles).
+*Lecteur – toutes applications* lit aussi tous les écrans. Voir [Rôles](../configuration/security/roles.md).
 
 ---
 

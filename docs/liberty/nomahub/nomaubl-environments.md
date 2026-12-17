@@ -8,7 +8,7 @@ keywords: [NomaHub, NomaUBL, hub, environment, start, stop, restart, upgrade, st
 
 **NomaHub → NomaUBL** shows the NomaUBL environments of the hub picked — each one its own process, users, licence and database, all behind the hub's address. From here an environment is created, started, stopped, restarted and upgraded, its start settings changed and its log read, and it is **attached** to Liberty: the NomaUBL application then lets its users pick it.
 
-What the NomaUBL application of Liberty is, and how its users work with an environment: see [NomaUBL in Liberty](../../nomaubl/liberty/overview.md).
+What NomaUBL is and how its users work with an environment: see [NomaUBL](../../nomaubl/getting-started.md) and [Environments](../../nomaubl/installation/application.md#environments).
 
 ---
 
@@ -184,7 +184,7 @@ An environment that runs but is not attached is not offered to NomaUBL's users. 
 - **Liberty's account** in that environment and its password;
 - **the acting-user secret** of that environment (its `global.actingUserSecret`), so that each user reads his own inbox.
 
-**Save** writes the pool, binds it to the NomaUBL application and reloads Liberty; the users then pick the environment in NomaUBL. **Change in Liberty** reopens the same form on an attached environment. The same environments are listed in [Applications' environments](./application-environments.md); how users pick one: [Connecting Liberty to NomaUBL](../../nomaubl/liberty/setup.md).
+**Save** writes the pool, binds it to the NomaUBL application and reloads Liberty; the users then pick the environment in NomaUBL. **Change in Liberty** reopens the same form on an attached environment. The same environments are listed in [Applications' environments](./application-environments.md); how users pick one: [Connecting Liberty to NomaUBL](../../nomaubl/installation/application.md).
 
 ---
 

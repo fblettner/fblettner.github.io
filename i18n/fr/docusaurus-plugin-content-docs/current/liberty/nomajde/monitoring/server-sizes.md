@@ -1,7 +1,7 @@
 ---
 title: Taille des serveurs
 description: "Supervision → Taille des serveurs dans Nomajde : une ligne par machine de la plateforme JD Edwards EnterpriseOne — processeurs, cœurs physiques, mémoire, disque, famille de processeur, virtualisation, cluster et une note — renseignée à la main, jamais collectée sur les machines. Lister les serveurs ajoute une ligne par machine trouvée ; ce qui reste vide est mesuré par la base ou pris du minimum publié par Oracle sur OCI. Alimente la synthèse de la plateforme, la cible OCI et le décompte des licences au processeur de Nomasx-1."
-keywords: [Nomajde, JD Edwards, JDE E1, taille des serveurs, dimensionnement, capacité, processeurs, vCPU, cœurs physiques, mémoire, disque, Oracle Cloud Infrastructure, OCI, configuration standard, serveur de déploiement, licences au processeur, facteur de cœur, cluster, hyperviseur, VMware]
+keywords: [Nomajde, JD Edwards, JDE E1, taille des serveurs, dimensionnement, capacité, processeurs, vCPU, cœurs physiques, mémoire, disque, Oracle Cloud Infrastructure, OCI, configuration standard, serveur de déploiement, licences au processeur, facteur de cœur, cluster, hyperviseur, VMware, environnements, autres noms, minimum Oracle]
 ---
 
 # Taille des serveurs
@@ -109,6 +109,8 @@ Les tailles sont conservées par JD Edwards : avec plusieurs JD Edwards derrièr
 |---|---|
 | **Serveur** | Le nom de la machine. Il est rapproché des noms que trouve la lecture de l'[Architecture](./architecture.md) sans tenir compte de la casse, du domaine DNS ni d'un port : `JDEENT01.example.com`, `jdeent01` et `jdeent01:6017` désignent la même machine. |
 | **Rôle** | *Serveur de base de données*, *Serveur d'entreprise*, *Serveur web et AIS*, *Serveur de déploiement*, *Plusieurs rôles sur une machine*, *Hôte physique d'un cluster (hyperviseur)* ou *Autre*. |
+| **Environnements** | Les environnements que servent les instances de la machine : *Les environnements de cette base* ou *D'autres environnements (test, développement…)*. Vide : selon la configuration des environnements de JD Edwards — voir [Cette base et les autres environnements](../synthesis.md#environments). |
+| **Autres noms** | Les autres noms de la machine, séparés par des virgules : le nom qu'utilisent les serveurs web et la base quand l'agent de Server Manager a été enregistré sous un autre. L'[Architecture](./architecture.md#diagram) la dessine, la compte et la dimensionne alors une seule fois. |
 | **Processeurs (threads, vCPU)** | Ce que le système compte comme processeurs. |
 | **Cœurs physiques** | Les cœurs de la machine. |
 | **Mémoire (Go)** | La mémoire de la machine. |
@@ -121,13 +123,15 @@ Les tailles sont conservées par JD Edwards : avec plusieurs JD Edwards derrièr
 
 **Ajouter une ligne** ajoute une machine à la main ; les outils habituels de la grille — **Modifier en lot**, filtres, export — s'appliquent.
 
+Les colonnes **Environnements** et **Autres noms** sont ajoutées à la base de Nomajde par la mise à jour (`./liberty upgrade`, qui applique les tables de l'application — voir [Migrations de schéma](../../installation/upgrading.md#migrations)).
+
 ---
 
 ## Lister les serveurs \{#list\}
 
 **Lister les serveurs** ajoute une ligne pour chaque machine trouvée par la lecture de l'architecture qui n'en a pas encore, avec son nom et son rôle ; les tailles restent à saisir. Une ligne existante n'est jamais modifiée : l'action peut être relancée après l'installation d'un nouveau serveur.
 
-Une machine que la lecture ne montre pas — typiquement un serveur de déploiement — s'ajoute à la main avec **Ajouter une ligne**, en précisant son rôle. Elle compte alors avec les autres, marquée *renseigné seulement — la lecture de l'architecture ne le montre pas* dans la synthèse de la plateforme.
+Une machine que la lecture ne montre pas — typiquement un serveur de déploiement que Server Manager ne déclare pas — s'ajoute à la main avec **Ajouter une ligne**, en précisant son rôle. Elle compte alors avec les autres, marquée *renseigné seulement — la lecture de l'architecture ne le montre pas* dans la synthèse de la plateforme.
 
 ---
 
@@ -142,9 +146,9 @@ Chaque chiffre est pris, champ par champ, à la première source qui le connaît
 | **configuration standard** | Le minimum publié par Oracle pour JD Edwards EnterpriseOne 9.2 sur Oracle Cloud Infrastructure (One-Click Provisioning), selon chaque rôle porté par la machine : 2 cœurs et 30 Go par serveur ; le disque selon le rôle — 50 Go pour la base, 75 Go pour un serveur d'entreprise, 20 Go pour un serveur web ou AIS, 30 Go de plus pour le serveur d'applications, 100 Go pour Server Manager, 210 Go pour un serveur de déploiement. |
 | **compté d'après l'autre chiffre** | Quand un seul des deux chiffres, processeurs ou cœurs, est connu, l'autre en est déduit — deux processeurs par cœur. |
 
-Une machine qui porte plusieurs rôles cumule la configuration standard de chacun. La colonne **Rôle** indique ce que porte une machine que la lecture ne montre pas ; *Plusieurs rôles sur une machine* conserve ce que la lecture a trouvé.
+Une machine qui porte plusieurs rôles cumule la configuration standard de chacun. La colonne **Rôle** indique ce que porte une machine que la lecture ne montre pas ; *Plusieurs rôles sur une machine* et *Autre* conservent ce que la lecture a trouvé (un serveur de déploiement, la console Server Manager…).
 
-La configuration standard est un point de départ, pas un dimensionnement : la synthèse de la plateforme et la cible OCI indiquent combien de machines en dépendent encore.
+La configuration standard est un point de départ, pas un dimensionnement : l'onglet Capacité et la cible OCI indiquent combien de machines en dépendent encore. Les rapports n'écrivent que ce qui est connu : dans les rapports de [synthèse de la plateforme](../synthesis.md#report-contents) et d'[analyse de la plateforme](./platform-analysis.md#report), une taille ni renseignée ni mesurée s'affiche *—*, et une colonne **Minimum Oracle** compare ce qui est connu au minimum d'Oracle — *Respecté*, *Non respecté* (avec le minimum indiqué) ou *Comparaison impossible*.
 
 Une ligne de rôle *Hôte physique d'un cluster (hyperviseur)* n'est pas une machine de la plateforme : la synthèse de la plateforme et la cible OCI l'écartent. Elle n'est renseignée que pour les licences au processeur.
 
@@ -154,76 +158,83 @@ Une ligne de rôle *Hôte physique d'un cluster (hyperviseur)* n'est pas une mac
 
 **Ajouter une ligne**, ou un double clic sur une ligne, ouvre le formulaire, en deux onglets sur deux colonnes : **Taille** et **Licences au processeur**.
 
-<svg viewBox="0 0 1200 310" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 372" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="nsszd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="nsszd-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="nsszd-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="nsszd-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="nssd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nssd-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nssd-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nssd-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="18" width="760" height="282" rx="14" fill="url(#nsszd-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="760" height="334" rx="14" fill="url(#nssd-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Nouveau · Taille des serveurs</text>
-  <line x1="220" y1="60" x2="980" y2="60" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="78" fill="#4a9eff" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">TAILLE</text>
-  <line x1="240" y1="83" x2="274" y2="83" stroke="#4a9eff" strokeWidth="2"/>
-  <text x="298.116" y="78" fill="#64748b" fontSize="8.5" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">LICENCES AU PROCESSEUR</text>
+  <rect x="240" y="64" width="52" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="266.0" y="78.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Taille</text>
+  <rect x="298" y="64" width="132" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
+  <text x="364.0" y="78.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Licences au processeur</text>
   <text x="240.0" y="104" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SERVEUR (OBLIGATOIRE)</text>
-  <rect x="240.0" y="109" width="352.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250.0" y="123.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">JDEENT01</text>
-  <text x="608.0" y="104" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÔLE</text>
-  <rect x="608.0" y="109" width="352.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="618.0" y="123.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Serveur d'entreprise ▾</text>
-  <text x="240.0" y="148" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PROCESSEURS (THREADS, VCPU)</text>
-  <rect x="240.0" y="153" width="352.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250.0" y="167.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">16</text>
-  <text x="608.0" y="148" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CŒURS PHYSIQUES</text>
-  <rect x="608.0" y="153" width="352.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="618.0" y="167.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">8</text>
-  <text x="240.0" y="192" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MÉMOIRE (GO)</text>
-  <rect x="240.0" y="197" width="352.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250.0" y="211.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">64</text>
-  <text x="608.0" y="192" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DISQUE (GO)</text>
-  <rect x="608.0" y="197" width="352.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="618.0" y="211.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">300</text>
-  <text x="240.0" y="236" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOTE</text>
-  <rect x="240.0" y="241" width="352.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250.0" y="255.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">VM, 2025</text>
-  <line x1="220" y1="258" x2="980" y2="258" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="900" y="266" width="60" height="22" rx="5" fill="url(#nsszd-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="930.0" y="280.5" fill="#e2e8f0" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
-  <rect x="828" y="266" width="64" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="860.0" y="280.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
+  <rect x="240.0" y="110" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250.0" y="124.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">JDEENT01</text>
+  <text x="610.0" y="104" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÔLE</text>
+  <rect x="610.0" y="110" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="620.0" y="124.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Serveur d'entreprise ▾</text>
+  <text x="240.0" y="148" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENVIRONNEMENTS</text>
+  <rect x="240.0" y="154" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250.0" y="168.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">D'autres environnements (test, développement…) ▾</text>
+  <text x="610.0" y="148" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AUTRES NOMS</text>
+  <rect x="610.0" y="154" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="620.0" y="168.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">entjdetest, jdeent01-adm</text>
+  <text x="240.0" y="192" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PROCESSEURS (THREADS, VCPU)</text>
+  <rect x="240.0" y="198" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250.0" y="212.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">16</text>
+  <text x="610.0" y="192" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CŒURS PHYSIQUES</text>
+  <rect x="610.0" y="198" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="620.0" y="212.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">8</text>
+  <text x="240.0" y="236" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MÉMOIRE (GO)</text>
+  <rect x="240.0" y="242" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250.0" y="256.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">64</text>
+  <text x="610.0" y="236" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DISQUE (GO)</text>
+  <rect x="610.0" y="242" width="350.0" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="620.0" y="256.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">300</text>
+  <text x="240" y="280" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NOTE</text>
+  <rect x="240" y="286" width="720" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="300.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">VM, inventaire 2026</text>
+  <rect x="820" y="320" width="64" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="852.0" y="334.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Annuler</text>
+  <rect x="892" y="320" width="68" height="22" rx="5" fill="url(#nssd-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="926.0" y="334.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Enregistrer</text>
   <rect x="20" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Serveur</text>
   <text x="30" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">son nom, rapproché de la lecture</text>
-  <line x1="200" y1="113.0" x2="240" y2="120" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsszd-arrow)"/>
-  <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Processeurs · cœurs</text>
-  <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'un donné, l'autre suit</text>
-  <line x1="200" y1="167.0" x2="240" y2="164" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsszd-arrow)"/>
-  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Note</text>
-  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">d'où vient le chiffre</text>
-  <line x1="200" y1="247.0" x2="240" y2="252" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsszd-arrow)"/>
+  <line x1="200" y1="113.0" x2="240" y2="118" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nssd-arrow)"/>
+  <rect x="20" y="152" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="167" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Environnements</text>
+  <text x="30" y="180" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vide : selon la configuration JDE</text>
+  <line x1="200" y1="169.0" x2="240" y2="162" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nssd-arrow)"/>
+  <rect x="20" y="226" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="241" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Processeurs · cœurs</text>
+  <text x="30" y="254" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'un donné, l'autre suit</text>
+  <line x1="200" y1="243.0" x2="240" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nssd-arrow)"/>
   <rect x="1000" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="1010" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Second onglet</text>
-  <text x="1010" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">puce, virtualisation, cluster</text>
-  <line x1="1000" y1="57.0" x2="431.208" y2="75" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsszd-arrow)"/>
-  <rect x="1000" y="112" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="127" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rôle</text>
-  <text x="1010" y="140" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">fixe la configuration standard</text>
-  <line x1="1000" y1="129.0" x2="960" y2="120" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsszd-arrow)"/>
-  <rect x="1000" y="190" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="205" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Mémoire · disque</text>
-  <text x="1010" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">en Go ; vide = inconnu</text>
-  <line x1="1000" y1="207.0" x2="960" y2="208" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsszd-arrow)"/>
+  <text x="1010" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">processeur, virtualisation, cluster</text>
+  <line x1="1000" y1="57.0" x2="410" y2="66" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nssd-arrow)"/>
+  <rect x="1000" y="152" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="167" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Autres noms</text>
+  <text x="1010" y="180" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la machine sous un autre nom</text>
+  <line x1="1000" y1="169.0" x2="960" y2="162" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nssd-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Mémoire · disque</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">en Go ; vide = inconnu</text>
+  <line x1="1000" y1="247.0" x2="960" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nssd-arrow)"/>
 </svg>
 
 | Champ | Remarques |
 |---|---|
 | **Serveur** | Obligatoire. Le nom tel que le montre la lecture de l'architecture, ou le nom propre de la machine pour une machine ajoutée à la main. |
 | **Rôle** | Dans la liste des rôles ; il détermine la configuration standard de ce qui reste vide. |
+| **Environnements** | Vide, *Les environnements de cette base* ou *D'autres environnements (test, développement…)*. |
+| **Autres noms** | Les autres noms de la machine, séparés par des virgules. |
 | **Processeurs (threads, vCPU)**, **Cœurs physiques** | L'un des deux suffit : l'autre en est déduit. |
 | **Mémoire (Go)**, **Disque (Go)** | Vides quand ils ne sont pas connus. |
 | **Note** | Facultative. |
@@ -303,7 +314,9 @@ L'écran s'affiche pour les rôles qui détiennent son entrée de menu ; enregis
 
 - Lancer d'abord **Lister les serveurs**, puis saisir les tailles relevées dans la console de virtualisation ou sur le système : les noms correspondent alors à la lecture.
 - Indiquer dans **Note** l'origine des chiffres (hyperviseur, inventaire, date) : un dimensionnement se discute sur ses sources.
-- Ajouter le serveur de déploiement à la main : la lecture ne le voit pas, la cible OCI en compte un.
+- Ajouter le serveur de déploiement à la main quand Server Manager ne le déclare pas : la cible OCI en compte un.
+- Un serveur d'entreprise dessiné deux fois dans l'Architecture : inscrire dans ses **Autres noms** le nom qu'utilisent les serveurs web.
+- Renseigner les **Environnements** des machines d'un environnement de test ou de développement que la configuration de JD Edwards ne rattache pas : la synthèse les tient alors à l'écart des constats de cette base.
 - Pour le serveur de base de données, laisser les tailles vides si la base est Oracle, SQL Server ou Db2 : ses propres chiffres sont repris.
 - Derrière un cluster VMware, renseigner chaque hôte physique une fois, avec ses cœurs, sa famille de processeur, le rôle *Hôte physique d'un cluster (hyperviseur)* et le nom du cluster : sans eux, le décompte des licences n'est qu'un minimum.
 

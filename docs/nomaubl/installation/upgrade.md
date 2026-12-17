@@ -190,6 +190,29 @@ An environment started by the [hub](./hub.md) is upgraded from its Administratio
 
 ---
 
+## After the upgrade \{#after\}
+
+Each release lists under **Action required**, in the [release notes](../release-notes.md), what the upgrade cannot do alone. Read those of every release crossed; they come down to a few steps:
+
+| Step | Why | Where |
+|---|---|---|
+| **Install the new `nomaubl.sh` / `nomaubl.cmd`** next to the JAR. | The upgrade replaces the JAR, not the wrapper: the commands of the new jobs — `ereporting-status`, `cdar-payments`, `cdar-status` — are only in the new one. | [Command Line](../management/command-line.md) |
+| **Set the interval of a new job.** | A new job stays off (interval `0`) until it is given an interval. | **Sync → Scheduled jobs** — see [Scheduled Jobs](../sync/scheduled-jobs/overview.md) |
+| **Add an endpoint to the platform connector.** | A new exchange with the platform goes through an endpoint of its own — the statuses sent (`cdar-import`), their acknowledgement (`cdar-status`), the acknowledgement of an e-report (`report-status`). | *API connectors* — see [API Connectors](../configuration/api-connectors.md) |
+| **Pick a new setting.** | A function whose source is a setting — the payments received, for instance — waits for it. | **Setup → Administration → Settings** — see [Settings Overview](../configuration/settings-overview.md) |
+
+---
+
+## The NomaUBL application \{#application\}
+
+Upgrade NomaUBL first, then the application: a function of the application that needs a newer NomaUBL says so until the environment runs it — see [The NomaUBL release it needs](./application.md#release).
+
+The application is upgraded with Liberty Next: `liberty upgrade` (Docker) or `liberty-ops upgrade` (Python) installs the new delivery and applies its migrations, the application's own tables included — the invoicing tables F564270 to F564278 on the pool `nomaubl_db`. The report says *up-to-date* when nothing is missing, and what it adds otherwise; an installation without a NomaUBL database has nothing to migrate. See [Upgrade and rollback](../../liberty/installation/upgrading.md).
+
+Then run **Create nomaubl's tables** once, under **Nomaflow → Jobs**: it adds in each environment what the application delivers and the environment lacks — invoice templates, ERP integrations — and leaves the rest as it is. See [The invoicing tables](./application.md#invoicing-tables).
+
+---
+
 ## The database is checked \{#database-check\}
 
 Before the schema step, the install and the upgrade compare the **Database Type** of [Settings › NomaUBL database](../configuration/database-connectors/nomaubl.md) with the database actually reached. When they differ — a PostgreSQL database left on the Oracle type, for instance — nothing is run on the database and the report says what to set:
@@ -212,7 +235,7 @@ A statement the database refuses — missing rights, a rule of the DBA — does 
 |---|---|
 | The console | ` ** WARN ** UPGRADE : …` for each refused statement, with the database's message, then the path of the script to run by hand. |
 | The upgrade report | *Database schema not fully upgraded*, the refused statements and the path of the script; the result reads *OK with warnings*. |
-| **Settings → Upgrade History** | The same section, on the entry of the upgrade. |
+| **Documentation → Releases → Upgrades** | The upgrade's report, with its warnings and what is to fix by hand. |
 | `${appHome}/upgrade-reports/upgrade-<timestamp>-schema-pending.sql` | The statements to run with an account that has the rights. |
 
 Run the script with an account that has the rights — or grant the rights — then run the upgrade again: it tries the statements again and skips what is already in place.
@@ -263,9 +286,9 @@ The Java-side `-upgrade` is **idempotent**: re-running on the same environment s
 
 ---
 
-## Settings → Upgrade History
+## Upgrade history \{#upgrade-history\}
 
-Every install, upgrade and migration that ran on the environment is listed under **Settings → Upgrade History**. Click a row to see the full report on the right pane — same content as the file under `${appHome}/upgrade-reports/`. The list is read-only; nothing can be re-run from this page.
+Every install, upgrade and migration that ran on the environment is listed under **Documentation → Releases → Upgrades**, by month: release, kind, date and who ran it. Click a row to see its report — **Warnings**, **To fix by hand**, **Database changes**, **Settings added**, **Files refreshed**, **Files installed**, **XSL merged** and the **Backup** folder, read from the file under `${appHome}/upgrade-reports/`. The list is read-only; nothing can be re-run from this page. The view is offered to the administrators.
 
 This is the operator-facing audit trail — useful for confirming "yes, we ran 2026.06.0 on prod last Tuesday" without SSH'ing to the host.
 

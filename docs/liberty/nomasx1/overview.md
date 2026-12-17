@@ -508,13 +508,13 @@ Nomasx-1 ships four predefined roles:
 
 | Role | For |
 |---|---|
-| **Auditor** (`nomasx1_auditor`) | Reads everything and runs the two audit reports. Changes no setting. The monthly reports are mailed to it. |
+| **Auditor** (`nomasx1_auditor`) | Reads everything and runs the two audit reports and every Nomasx-1 report of the **Reports** page — the [Licensing review](./licensing-review.md) included. Changes no setting. The monthly reports are mailed to it. |
 | **Security officer** (`nomasx1_security_officer`) | Security and segregation of duties in read and change, with their settings, the security collection and its report. The rest in read. |
 | **Licence manager** (`nomasx1_licence_manager`) | Licences and database in read and change, with the licence settings, the licence collection and its report. The rest in read. |
 | **Administrator** (`nomasx1_admin`) | Everything in the application: read and change, the settings and the jobs of its menu included. |
 
 Each role names menu folders, so it follows them when a version adds screens to a folder. A folder's entry gives the functions its pages work with: in read, those that only read; in read and change, all of them. So the auditor and the security officer read the questionnaires of the licence pages — hosts, servers, answers, contracts — where the licence manager and the administrator answer them. A person may hold several — a security officer who is also the licence manager: the rights add up.
 
-Add them one at a time under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined)). Liberty's own predefined role **Liberty developer**, of no application, reads Nomasx-1 through its menu, as the auditor does, without running its reports.
+Add them one at a time under **Liberty Next → Administer → Access → Roles → Add a predefined role…** (see [Predefined roles](../framework/build/secure/roles-and-permissions.md#predefined)). Liberty's own predefined role **Liberty developer**, of no application, reads Nomasx-1 through its menu, as the auditor does, without running its reports. Its predefined role **Reader, every application** reads Nomasx-1 and runs its reports, as the auditor does, together with the other applications.
 
 A typical deployment keeps the auditors apart from the administrators: the person who configures the analysis is not the one who reviews its findings. See [Jobs](./jobs.md#access).

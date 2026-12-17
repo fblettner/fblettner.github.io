@@ -473,6 +473,8 @@ An endpoint that is not marked is treated as a read: **mark every endpoint that 
 
 One HTTP call cannot do everything: changing a record a server only offers through a form means finding it, checking that exactly one was found, then acting. **Served by a function** names a function of an application's plugin that answers instead of the HTTP call. Its arguments are the endpoint's parameters; its answer is treated like a response — rows, error and warning fields, mappings, *Changes data*. For a screen, an action, a job or the assistant, it is an endpoint like any other.
 
+The function receives the parameters that hold a value; one nobody gave is left out. A screen's change saved through it sends only the fields the user changed: a field cleared comes as an empty value (`""`), a field not sent means *as it was* — see [A screen on an API endpoint](./screens/api-screens.md#save).
+
 ## Served by a service \{#service\}
 
 **Served by a service** names a [service](./services.md): its steps — queries, other endpoints, functions, conditions, loops — run on the server and answer as one endpoint. The endpoint's parameters are the service's inputs; what the service returns is the answer. It runs with the endpoint's permission: who may call the endpoint runs its steps. **Expose**, on the Services page, creates such an endpoint in one click.

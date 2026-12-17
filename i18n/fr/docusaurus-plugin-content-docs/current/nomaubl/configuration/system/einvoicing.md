@@ -1,28 +1,29 @@
 ---
 title: E-Invoicing
-description: "Configure le dialogue entre NomaUBL et une Plateforme Agréée (PA) — par référence à un api-connecteur réutilisable, avec un repli SFTP optionnel pour la soumission sortante et une section de récupération des statuts. Quatre sections présentées en cartes d'étape : UBL Validation · PA Connection · FTP/SFTP · Status. L'api-connecteur porte le flux d'authentification et les endpoints ; cette page le référence par son nom et surcharge les noms d'endpoint par tâche au besoin."
-keywords: [NomaUBL, e-invoicing, Plateforme Agréée, PA, api-connecteur, paMode, OAUTH2, REST API, SFTP, validation UBL, réforme facturation électronique, récupération des statuts, cycle de vie, JD Edwards, SAP, NetSuite]
+description: "Configure le dialogue entre NomaUBL et une Plateforme Agréée (PA) — par référence à un api-connecteur réutilisable, avec un repli SFTP optionnel pour la soumission sortante et une section de récupération des statuts. Cinq étapes : UBL Validation · PA Connection · FTP/SFTP · Status (avec les règlements transmis en 212 Encaissée / 211 Paiement transmis) · Email (factures envoyées par e-mail), et les paramètres propres à une société. L'api-connecteur porte le flux d'authentification et les endpoints ; cette page le référence par son nom et surcharge les noms d'endpoint par tâche au besoin."
+keywords: [NomaUBL, e-invoicing, CDAR, encaissement, 212 Encaissée, facture par e-mail, Plateforme Agréée, PA, api-connecteur, paMode, OAUTH2, REST API, SFTP, validation UBL, réforme facturation électronique, récupération des statuts, cycle de vie, JD Edwards, SAP, NetSuite]
 ---
 
 # E-Invoicing
 
-L'éditeur **E-Invoicing** définit **comment NomaUBL parle à une Plateforme Agréée (PA)** — la plateforme certifiée qui reçoit, valide et achemine les factures électroniques vers l'infrastructure publique française. Il définit aussi l'étape locale de transformation UBL (répertoire XSL) et les paramètres de la boucle de récupération des statuts.
+Le paramètre **Facturation électronique** définit **comment NomaUBL parle à une Plateforme Agréée (PA)** — la plateforme certifiée qui reçoit, valide et achemine les factures électroniques vers l'infrastructure publique française. Il définit aussi l'étape locale de transformation UBL (répertoire XSL) et les paramètres de la boucle de récupération des statuts.
 
 La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou ERP personnalisé — une fois la source mappée vers UBL.
 
-L'éditeur présente ses **quatre sections sous forme de cartes d'étape**, alignées en haut. Chaque carte indique le nom de la section et son état — les premières valeurs renseignées parmi ses champs — et un clic affiche ses champs ([fonctionnement des cartes](../settings-overview.md#section-cards)) :
+Le paramètre présente ses **cinq étapes** alignées en haut. Chaque étape indique son nom, son état — la première valeur renseignée parmi ses champs — et son nombre de champs ; un clic affiche ses champs ([fonctionnement des étapes](../settings-overview.md#section-cards)) :
 
 1. **UBL Validation** — répertoire des transformations XSL utilisées pour convertir le XML source en UBL.
 2. **PA Connection** — choix de l'api-connecteur qui porte le transport HTTP de la PA, plus surcharges de noms d'endpoint par tâche et paramètres de connexion.
 3. **FTP/SFTP** — sélecteur Send Mode et identifiants du serveur SFTP utilisés quand le sélecteur est positionné sur `FTP`.
-4. **Status** — curseur de récupération des statuts et renvoi vers les intervalles de polling sur `global`.
+4. **Status** — la récupération du statut des factures envoyées et de leurs événements de cycle de vie, et la source des règlements transmis à la plateforme.
+5. **Email** — objet et corps des factures envoyées par e-mail.
 
 ---
 
-## Accès à l'éditeur
+## Accès au paramètre \{#opening\}
 
-- *Paramètres* → domaine **E-invoicing** → carte **E-invoicing** (modèle système `e-invoicing`).
-- La portée par défaut est le template platform-wide `e-invoicing`. Les surcharges par société se trouvent sur les templates `e-invoicing-{kco}` et suivent la même forme ; le résolveur côté runtime regarde d'abord le template par société puis retombe sur le template platform-wide.
+- Accès : **Paramétrage → Administration → Paramètres → Facturation électronique → Facturation électronique**.
+- **Paramètres de** choisit la portée : *Toutes les sociétés (par défaut)*, ou une société dotée de paramètres propres. **+ Paramètres propres à une société** en crée pour une société, à partir des paramètres par défaut sans le compte de la plateforme ; pour cette société, ils remplacent entièrement les paramètres par défaut, et NomaUBL les lit en premier. Voir [Paramètres propres à une société](../settings-overview.md#company-settings).
 
 ---
 
@@ -180,7 +181,9 @@ Chaque tâche PA dans NomaUBL a un nom d'endpoint par défaut. Quand l'api-conne
 | **Invoice statuses** | `invoice-statuses` | Boucle de récupération des statuts du cycle de vie. |
 | **Resolve invoice** | `resolve-invoice` | Résolution d'un identifiant attribué par la PA à partir d'une clé de document NomaUBL. **Facultatif** — laissé indéfini, la mise à jour d'un statut vers la plateforme utilise l'UUID plateforme capturé lors du dépôt au lieu d'une recherche : un connecteur sans endpoint de recherche fonctionne donc quand même. Les plateformes qui exigent la recherche continuent de l'utiliser. |
 | **Post status** | `post-status` | Renvoi des statuts vendeur (actions réglementaires) vers la PA. |
-| **Report import** | `report-import` | Soumission e-Reporting quand le template [e-reporting](./ereporting.md) retombe sur le connecteur e-invoicing. |
+| **Report import** | `report-import` | Soumission e-Reporting quand les paramètres [e-reporting](./ereporting.md) retombent sur le connecteur e-invoicing. |
+| **Status (CDAR)** | `cdar-import` | Dépôt d'un statut transmis par NomaUBL — 212 Encaissée, statuts de l'acheteur, 211 Paiement transmis — sous forme de flux de statut de cycle de vie (CDAR). Sans lui, les statuts sont construits et contrôlés mais pas transmis. |
+| **Status (CDAR) check** | `cdar-status` | L'accusé de la plateforme pour un flux de statut transmis : accepté, ou refusé avec son motif (même recherche de flux que `report-status`). |
 
 ### Connection
 
@@ -239,6 +242,20 @@ La section **Status Retrieval** pilote la boucle de récupération des statuts d
 | **Min invoice date** | *(vide = pas de seuil)* | Un **seuil d'ingestion** : une facture du pipeline XML datée avant cette date est écartée d'emblée — pas d'écriture en base, pas de génération, pas d'envoi PA. Il protège les relances d'anciens jobs BIP et les archives héritées (un document avec une ligne d'archive mais sans en-tête paraîtrait sinon « jamais envoyé » et serait renvoyé). Les dates de facture vides ou illisibles ne sont jamais bloquées. |
 | **Lifecycle endpoints** | *(vide = `invoice-statuses`)* | Nom(s) d'endpoint du connecteur à interroger pour les événements de cycle de vie, séparés par des virgules. Ajoutez `invoice-statuses-selfbilled` à côté de `invoice-statuses` quand la plateforme répartit ses cycles de vie ventes et achats (auto-facturation) sur des endpoints distincts, pour collecter les deux. Les endpoints inconnus sont ignorés. |
 
+### Règlements (212 Encaissée, 211 Paiement transmis) \{#payments\}
+
+Sur les paramètres par défaut seulement. La tâche *Payments received (212)* lit les règlements de cette source et transmet un statut *Encaissée* (212) par règlement d'une facture B2B émise et parvenue à la plateforme et — quand une requête des paiements fournisseurs est renseignée — un statut *Paiement transmis* (211) par paiement fait à un fournisseur, sur la facture reçue qu'il règle (retrouvée par le numéro de facture du fournisseur et son SIREN). Chaque statut est contrôlé selon les règles AFNOR avant sa transmission ; un règlement n'est jamais transmis deux fois, et un règlement dont la facture n'est pas encore à la plateforme l'attend. Les statuts sont présentés dans [Statuts transmis](../../sync/statuses-sent.md#payments) ; sa [mise en place](../../sync/statuses-sent.md#setup) détaille ce qu'il faut prévoir.
+
+| Champ | Défaut | Description |
+|---|---|---|
+| **Payments source** | *— none —* | Connecteur SQL qui renvoie les règlements, par exemple [`jde-sql`](../sql-connectors.md#jde-sql). |
+| **Payments query** | `getPayments` | Requête de ce connecteur, qui renvoie `DOC`, `DCT`, `KCO`, `PAYMENT_ID`, `PAYMENT_DATE`, `AMOUNT`, `CURRENCY`. |
+| **Invoices** | Every B2B invoice | Factures B2B émises et acceptées par la plateforme : *Every B2B invoice* (toutes), ou *VAT due on payment only (212 mandatory)* (seulement celles dont la TVA est exigible à l'encaissement). |
+| **Days read back** | `30` | Règlements des N derniers jours. |
+| **Supplier payments query** | *— none —* | Requête des paiements faits aux fournisseurs, transmis en 211 Paiement transmis (par exemple `getSupplierPayments`). Vide : aucun. |
+
+L'intervalle de la tâche se règle dans les [Tâches planifiées](../../sync/scheduled-jobs/overview.md).
+
 ### Autofacturation et fréquences d'interrogation
 
 :::info[Les factures d'auto-facturation empruntent leurs propres endpoints]
@@ -248,6 +265,19 @@ Une facture d'auto-facturation (type 261, 389, 471, 473, 500, 501 ou 502) est tr
 :::info[Les intervalles de polling se règlent dans `global`]
 Les intervalles qui pilotent la fréquence de polling de la PA — `fetchImportInterval`, `fetchStatusInterval`, cadence e-reporting — sont des réglages globaux modifiés depuis chaque tâche de la page [Tâches planifiées](../../sync/scheduled-jobs/overview.md) ; ils s'appliquent à toutes les sociétés.
 :::
+
+---
+
+## Carte 5 — Email \{#email\}
+
+Objet et corps des factures envoyées par e-mail, pour les [types de document](./document-types.md#email) où *E-mail* est coché. La langue suit celle du PDF lisible ; vide = le texte intégré affiché dans le champ. Un modèle de document peut définir les siens.
+
+| Champ | Texte intégré |
+|---|---|
+| **Subject (FR)** · **Body (FR)** | `{{documentType}} {{number}} du {{date}} - {{issuer}}` et un court message qui reprend le numéro, la date et le montant. |
+| **Subject (EN)** · **Body (EN)** | `{{documentType}} {{number}} of {{date}} - {{issuer}}` et le même message en anglais. |
+
+**Insérer…** présente les variables : `{{documentType}}` (Facture / Avoir), `{{number}}`, `{{date}}`, `{{dueDate}}`, `{{amount}}`, `{{currency}}`, `{{issuer}}`, `{{customer}}`. Le serveur de messagerie se règle sous [E-mail](./global.md#email).
 
 ---
 
@@ -265,4 +295,5 @@ Les liaisons d'actions multi-appels se modifient sur une page dédiée, sous [Ge
 - **N'utiliser SFTP que quand la PA l'exige réellement.** REST est plus simple à diagnostiquer, et le panneau de test de l'api-connecteur fournit un retour clair. SFTP convient quand la PA impose un dépôt fichier ou pour des soumissions par lots à fort volume.
 - **Modifier les intervalles d'interrogation sur la page Tâches planifiées, pas ici.** Ouvrir la tâche *Import PA (suivi des dépôts)* ou *Récupération des statuts PA* ; l'enregistrement recharge immédiatement la planification.
 - **Tester contre un mock Postman ou un stub local** en hors-ligne : il suffit de pointer l'api-connecteur vers l'URL du mock.
-- **Les surcharges par société se trouvent sur `e-invoicing-{kco}`.** Copier le template `e-invoicing` platform-wide sous le nouveau nom depuis *Paramètres* et ne modifier que les champs qui diffèrent — typiquement `connector`, quelques surcharges d'endpoint ou les identifiants SFTP quand la société `00070` utilise une PA distincte.
+- **Ne donner des paramètres propres à une société que si elle diffère.** **+ Paramètres propres à une société** part des paramètres par défaut ; ne modifier que ce qui diffère — typiquement le connecteur, quelques surcharges d'endpoint ou les identifiants SFTP quand la société `00070` utilise une PA distincte.
+- **Ajouter les points d'accès `cdar-import` et `cdar-status` au connecteur de la plateforme** avant de régler l'intervalle de la tâche des règlements.

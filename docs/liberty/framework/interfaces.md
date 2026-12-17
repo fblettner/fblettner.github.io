@@ -497,6 +497,19 @@ A Nomaflow job runs interfaces with the step **Run an interface**: one step per 
 
 Under the hood, the interfaces are saved in `interfaces.toml`, in the configuration; each **Save** rewrites it and keeps the previous version in the [configuration history](./configuration/config-history.md).
 
+### One interface for every environment \{#environment\}
+
+An application may keep rows of its own for each environment of another connector — the `:LIBERTY_POOL` of its queries, see [Parameter binding](./build/queries/parameter-binding.md#liberty-pool). One interface then syncs every environment. `#ENVIRONMENT.<connector>#`, written anywhere in the interface — a rule's fixed value, a condition, the query, an endpoint's parameter, **Only the rows where** of the rows no longer in the source —, stands at each run for the environment the run is on, when it is one of that connector's; otherwise for the connector's own pool. The run is on:
+
+- the step's **Environment**, else the job's;
+- a schedule's **Environment**, for a scheduled run;
+- the one picked in **Run with parameters**;
+- for a job started from an application's page, with no environment of its own, the environment picked under the application list.
+
+For example, a target column `ENV` filled with *A fixed value* `#ENVIRONMENT.erp_api#`, and **Only the rows where** `env = '#ENVIRONMENT.erp_api#'`: each run writes and checks only its environment's rows. One job is enough, with a schedule per environment — *Production nightly*, *Test nightly*, each with its **Environment** ([Schedules](../nomaflow/jobs/schedules.md#schedule-a-job)).
+
+A delta keeps a watermark per environment: each one reads the rows changed since its own last successful run. The outcome and the step's log line name the environment: *…, 1,204 written to dwh.invoices (environment erp_test)*. A connector named in the token that does not exist, or that has no pool of its own, stops the run and names it.
+
 ### Interfaces an application ships \{#shipped\}
 
 An application may ship interfaces with their jobs — NomaUBL's copies of the JD Edwards address book, receivables and payables for its Data Explorer, for example. At an upgrade of the application, its interfaces are merged one by one, like its screens: a new one is added, one it changed is updated, and an interface marked **Kept at upgrades** is left as the installation made it.

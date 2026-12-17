@@ -8,6 +8,8 @@ keywords: [NomaUBL, FTP, SFTP, JD Edwards, JDE, serveur d'entreprise, Enterprise
 
 Cet écran configure l'**accès SFTP au serveur d'entreprise JD Edwards** pour que NomaUBL puisse récupérer les **spools directement dans le PrintQueue JDE**. C'est le mode d'extraction par fichier, en alternative — ou en complément — à l'extraction depuis la base BIP définie dans *Database Connectors → JD Edwards*.
 
+Accès : **Paramétrage → Administration → Paramètres → Connecteurs FTP → Transfert de fichiers JD Edwards** (paramètre `ftp-jde`).
+
 :::info[Page spécifique à JD Edwards]
 Cette page fait partie des composants **spécifiques à JDE** de NomaUBL. Les autres pages de Configuration sont indépendantes de la source (JDE, SAP, NetSuite, ERP personnalisé) ; celle-ci ne s'applique que quand la source est JD Edwards et que les spools doivent être récupérés dans le répertoire PrintQueue du serveur d'entreprise.
 :::

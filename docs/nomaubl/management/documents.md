@@ -1,14 +1,14 @@
 ---
-title: Documents
-description: "NomaUBL Documents editor: configure, step by step in run order (Source, Identification, Enrichment, Rules, UBL, Output, Advanced), how each document type is read from an XML spool, a text PDF, a UBL invoice or a SQL / REST connector, given its activity and type, transformed to UBL and rendered as PDF."
+title: Document editor
+description: "NomaUBL Document editor: configure, step by step in run order (Source, Identification, Enrichment, Rules, UBL, Output, Advanced), how each document type is read from an XML spool, a text PDF, a UBL invoice or a SQL / REST connector, given its activity and type, transformed to UBL and rendered as PDF."
 keywords: [NomaUBL, documents, XPath, bursting, source, idPattern, cbc:ID, UHTMPL, UBL, XSL, PDF template, activity, type, rules, processing rules, ERP, JD Edwards, SAP, NetSuite, custom ERP, SQL connector, API connector]
 ---
 
-# Documents
+# Document editor
 
 The **Documents** editor defines how NomaUBL turns a raw **source XML spool**, a **text PDF** or an **already-formed UBL invoice** into the record on which the rest of the platform operates. NomaUBL is **source-agnostic**: the same configuration model works whether the spool comes from **JD Edwards**, SAP, NetSuite, a custom ERP, or any other system that can emit XML, PDF or UBL. (Only the *Extract* and *BIP sync* features are JD Edwards-specific.)
 
-Open it from **Management → Documents**. A document is edited through **steps shown as cards, in the order of a run**:
+Open it from **Setup → Documents → Document editor**. The page opens on the [documents as a list](#steps); a document is edited through **NomaUBL's steps, in the order of a run**:
 
 1. **Source** — where the data comes from: an XML spool, a text PDF, a UBL 2.1 invoice, or a **SQL or REST connector** that returns the data live without any file.
 2. **Identification** — which document it is: activity, type, key, dates, amount, customer.
@@ -22,177 +22,152 @@ Open it from **Management → Documents**. A document is edited through **steps 
 
 ## At a glance
 
-<svg viewBox="0 0 1320 592" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 392" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="docst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="docst-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="docst-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="docst-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="nldoc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nldoc-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nldoc-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nldoc-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="880" height="552" rx="14" fill="url(#docst-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Documents</text>
-  <text x="240" y="62" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Per-document templates that drive UBL transformation, processing options and the PDF layout.</text>
-  <rect x="858" y="34" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="883.0" y="48.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add</text>
-  <rect x="914" y="34" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="941.5" y="48.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Import</text>
-  <rect x="975" y="34" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="997.0" y="48.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copy</text>
-  <rect x="1025" y="34" width="55" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="1052.5" y="48.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
-  <line x1="220" y1="76" x2="1100" y2="76" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="234" y="88" width="190" height="470" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="242" y="96" width="174" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="110.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Search…</text>
-  <rect x="242" y="128" width="174" height="38" rx="6" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="252" y="144" fill="#4a9eff" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">invoices</text>
-  <text x="252" y="158" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool · issued</text>
-  <rect x="242" y="172" width="174" height="38" rx="6" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="188" fill="#e2e8f0" fontSize="10.5" fontFamily="system-ui, sans-serif">credit_notes</text>
-  <text x="252" y="202" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool · issued</text>
-  <rect x="242" y="216" width="174" height="38" rx="6" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="232" fill="#e2e8f0" fontSize="10.5" fontFamily="system-ui, sans-serif">invoices-pdf</text>
-  <text x="252" y="246" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">text PDF · issued</text>
-  <rect x="242" y="260" width="174" height="38" rx="6" fill="rgba(255,255,255,0.02)" stroke="#334155" strokeWidth="1"/>
-  <text x="252" y="276" fill="#e2e8f0" fontSize="10.5" fontFamily="system-ui, sans-serif">received-ubl</text>
-  <text x="252" y="290" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">UBL · received</text>
-  <rect x="436" y="88" width="650" height="470" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="448" y="110" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="ui-monospace, monospace">invoices</text>
-  <rect x="526" y="96" width="440" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="536" y="110.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Customer invoices from the ERP spool</text>
-  <rect x="974" y="96" width="100" height="22" rx="5" fill="url(#docst-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="1024.0" y="110.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
-  <line x1="436" y1="128" x2="1086" y2="128" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="450" y="140" width="138" height="44" rx="9" fill="rgba(74,158,255,0.14)" stroke="#4a9eff" strokeWidth="1.4"/>
-  <rect x="459" y="147" width="14" height="14" rx="4" fill="rgba(74,158,255,0.14)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="479" y="158" fill="#4a9eff" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
-  <text x="459" y="175" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">XML · issued</text>
-  <line x1="590" y1="162" x2="608" y2="162" stroke="#334155" strokeWidth="1.6"/>
-  <path d="M608,162 l-5,-3 l0,6 Z" fill="#334155"/>
-  <rect x="610" y="140" width="138" height="44" rx="9" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <rect x="619" y="147" width="14" height="14" rx="4" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.55)" strokeWidth="1"/>
-  <text x="639" y="158" fill="#c084fc" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
-  <text x="619" y="175" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Activity STORES · type …</text>
-  <line x1="750" y1="162" x2="768" y2="162" stroke="#334155" strokeWidth="1.6"/>
-  <path d="M768,162 l-5,-3 l0,6 Z" fill="#334155"/>
-  <rect x="770" y="140" width="138" height="44" rx="9" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <rect x="779" y="147" width="14" height="14" rx="4" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.55)" strokeWidth="1"/>
-  <text x="799" y="158" fill="#c084fc" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
-  <text x="779" y="175" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">1 lookup(s)</text>
-  <line x1="910" y1="162" x2="928" y2="162" stroke="#334155" strokeWidth="1.6"/>
-  <path d="M928,162 l-5,-3 l0,6 Z" fill="#334155"/>
-  <rect x="930" y="140" width="138" height="44" rx="9" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <rect x="939" y="147" width="14" height="14" rx="4" fill="rgba(255,159,10,0.12)" stroke="rgba(255,159,10,0.55)" strokeWidth="1"/>
-  <text x="959" y="158" fill="#fb923c" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
-  <text x="939" y="175" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">3 rule(s)</text>
-  <rect x="450" y="196" width="138" height="44" rx="9" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <rect x="459" y="203" width="14" height="14" rx="4" fill="rgba(255,159,10,0.12)" stroke="rgba(255,159,10,0.55)" strokeWidth="1"/>
-  <text x="479" y="214" fill="#fb923c" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UBL</text>
-  <text x="459" y="231" fill="#f87171" fontSize="9" fontFamily="system-ui, sans-serif">No stylesheet</text>
-  <line x1="590" y1="218" x2="608" y2="218" stroke="#334155" strokeWidth="1.6"/>
-  <path d="M608,218 l-5,-3 l0,6 Z" fill="#334155"/>
-  <rect x="610" y="196" width="138" height="44" rx="9" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <rect x="619" y="203" width="14" height="14" rx="4" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1"/>
-  <text x="639" y="214" fill="#4ade80" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
-  <text x="619" y="231" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Attachment none · re…</text>
-  <line x1="750" y1="218" x2="768" y2="218" stroke="#334155" strokeWidth="1.6"/>
-  <path d="M768,218 l-5,-3 l0,6 Z" fill="#334155"/>
-  <rect x="770" y="196" width="138" height="44" rx="9" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <rect x="779" y="203" width="14" height="14" rx="4" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1"/>
-  <text x="799" y="214" fill="#4ade80" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
-  <text x="779" y="231" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Default</text>
-  <line x1="436" y1="260" x2="1086" y2="260" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="450" y="270" width="117" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="508.5" y="284.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⤒ Load XML sample</text>
-  <text x="577" y="285" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">invoices_sample.xml — 142 paths</text>
-  <rect x="1002" y="270" width="70" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1037.0" y="284.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Export</text>
-  <line x1="436" y1="302" x2="1086" y2="302" stroke="#1f2937" strokeWidth="1"/>
-  <text x="450" y="324" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SOURCE</text>
-  <text x="450" y="348" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Source</text>
-  <rect x="586" y="334" width="486" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="596" y="348.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">XML spool (XSL transform → UBL)  ▾</text>
-  <text x="450" y="380" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Direction</text>
-  <rect x="586" y="366" width="486" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="596" y="380.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Issued — operator is the seller (sales invoice)  ▾</text>
-  <text x="450" y="418" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">BURSTING (DOCUMENT ROOT)</text>
-  <text x="450" y="442" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">JDE invoice key</text>
-  <rect x="586" y="428" width="486" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="596" y="442.5" fill="#475569" fontSize="10" fontFamily="ui-monospace, monospace">11:3</text>
-  <text x="450" y="474" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Burst Key</text>
-  <rect x="586" y="460" width="452" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="596" y="474.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">Invoice</text>
-  <rect x="1046" y="460" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1059.0" y="474.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⊞</text>
-  <text x="450" y="506" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">XML tag name used to split the spool into individual documents.</text>
-  <rect x="20" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Documents list</text>
-  <text x="30" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">search · one card per document</text>
-  <line x1="200" y1="157.0" x2="242" y2="147" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="20" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Steps in run order</text>
-  <text x="30" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each card shows its state</text>
-  <line x1="200" y1="237.0" x2="450" y2="162" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Load XML sample</text>
-  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">.xml or .pdf → tag picker</text>
-  <line x1="200" y1="317.0" x2="450" y2="281" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="20" y="440" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="455" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Selected step's fields</text>
-  <text x="30" y="468" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">here: Source, XML spool</text>
-  <line x1="200" y1="457.0" x2="450" y2="418" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="1120" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Save</text>
-  <text x="1130" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">writes the document</text>
-  <line x1="1120" y1="107.0" x2="1074" y2="107" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="1120" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Steps of this source</text>
-  <text x="1130" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">UBL: no Enrichment · Connector: …</text>
-  <line x1="1120" y1="187.0" x2="908" y2="152" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="1120" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">State in red</text>
-  <text x="1130" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a value still to set</text>
-  <line x1="1120" y1="267.0" x2="588" y2="230" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="1120" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Export</text>
-  <text x="1130" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the document as JSON</text>
-  <line x1="1120" y1="347.0" x2="1072" y2="281" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
-  <rect x="1120" y="456" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="471" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tag picker</text>
-  <text x="1130" y="484" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">once a sample is loaded</text>
-  <line x1="1120" y1="473.0" x2="1059" y2="471" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docst-arrow)"/>
+  <rect x="220" y="20" width="760" height="342" rx="14" fill="url(#nldoc-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Document editor</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">How each kind of document is read and turned into a UBL.</text>
+  <rect x="849" y="34" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="879.5" y="48.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <rect x="916" y="34" width="44" height="22" rx="5" fill="url(#nldoc-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="938.0" y="48.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="240" y="82" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="279.0" y="96.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Settings</text>
+  <text x="330" y="97" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Document templates  ›  invoices</text>
+  <rect x="794" y="82" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="821.5" y="96.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Export</text>
+  <rect x="855" y="82" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="877.0" y="96.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copy</text>
+  <rect x="905" y="82" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="932.5" y="96.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="240" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="248" y="134" fill="#4a9eff" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
+  <text x="248" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">XML spool</text>
+  <rect x="344" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="352" y="134" fill="#c084fc" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
+  <text x="352" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">10 of 12 set</text>
+  <rect x="448" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="456" y="134" fill="#4ade80" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
+  <text x="456" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">2 enrichment ru…</text>
+  <rect x="552" y="118" width="98" height="42" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="560" y="134" fill="#fb923c" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="560" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">3 rule(s) · 1 p…</text>
+  <rect x="656" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="664" y="134" fill="#4a9eff" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UBL</text>
+  <text x="664" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">invoices.xsl</text>
+  <rect x="760" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="768" y="134" fill="#c084fc" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="768" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">readable PDF</text>
+  <rect x="864" y="118" width="98" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="872" y="134" fill="#4ade80" fontSize="8" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="872" y="150" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">—</text>
+  <text x="240" y="176" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ACTIVITY AND TYPE</text>
+  <text x="240" y="190" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">set by the first rule that matches; otherwise what Identification reads</text>
+  <rect x="240" y="200" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="217.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULE</text>
+  <text x="400" y="217.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHEN (ALL HOLD)</text>
+  <text x="730" y="217.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">THEN</text>
+  <rect x="240" y="232" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="248.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Stores credit notes</text>
+  <text x="400" y="248.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">JDE type in list RM, RC</text>
+  <text x="730" y="248.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Stores · credit note</text>
+  <rect x="240" y="262" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="278.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Central</text>
+  <text x="400" y="278.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">Company = 00001</text>
+  <text x="730" y="278.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Central · invoice</text>
+  <rect x="240" y="292" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="308.5" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">otherwise</text>
+  <text x="400" y="308.5" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">no rule matches</text>
+  <text x="730" y="308.5" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">what Identification reads</text>
+  <rect x="240" y="326" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="284.5" y="340.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add a rule</text>
+  <rect x="337" y="326" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="390.0" y="340.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Try on a sample</text>
+  <rect x="840" y="237" width="98" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="889.0" y="248.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">wins on the sample</text>
+  <rect x="20" y="34" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="49" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Discard / Save</text>
+  <text x="30" y="62" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">in the page header</text>
+  <line x1="200" y1="51.0" x2="850" y2="45" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldoc-arrow)"/>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Back to the list</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the documents as rows</text>
+  <line x1="200" y1="99.0" x2="240" y2="93" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldoc-arrow)"/>
+  <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">NomaUBL's steps</text>
+  <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each says what it holds</text>
+  <line x1="200" y1="167.0" x2="240" y2="139" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldoc-arrow)"/>
+  <rect x="20" y="256" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="271" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Decision table</text>
+  <text x="30" y="284" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">first match wins; drag to reorder</text>
+  <line x1="200" y1="273.0" x2="250" y2="246" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldoc-arrow)"/>
+  <rect x="1000" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Export · Copy · Remove</text>
+  <text x="1010" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a document as .json</text>
+  <line x1="1000" y1="99.0" x2="860" y2="93" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldoc-arrow)"/>
+  <rect x="1000" y="206" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="221" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Try on a sample</text>
+  <text x="1010" y="234" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">marks the rule that wins</text>
+  <line x1="1000" y1="223.0" x2="920" y2="246" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldoc-arrow)"/>
+  <rect x="1000" y="312" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="327" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Otherwise</text>
+  <text x="1010" y="340" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the value Identification reads</text>
+  <line x1="1000" y1="329.0" x2="780" y2="306" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldoc-arrow)"/>
 </svg>
 
 ---
 
-## Steps of the editor \{#steps\}
+## The list and the steps \{#steps\}
 
-The documents are listed on the left as cards: each shows the document's name, its description and an icon that follows its source (XML spool, PDF, UBL or connector). Selecting a card opens its editor.
+The page opens on the **documents as a list**, one row each:
 
-Each card shows the step's name and its state in a few words; a value still to set shows in red. Clicking a card opens its settings under the strip. Steps that do not apply to the document's source are hidden.
+| Column | What it shows |
+|---|---|
+| **Document** | Its name and its description. |
+| **Reads** | *XML spool*, *Text PDF*, *UBL* or *Connector*. |
+| **Direction** | *↑ Issued* or *↓ Received*. |
+| **Mapping** | The UBL stylesheet. |
+| **Cut by** | The burst key. |
+| **Adds** | What the document adds to the UBL: pre-transform, RTF layout, readable PDF, attachment, PDF template, rules, processing, enrichment. |
 
-| Step | What its card shows | Shown for |
+A few letters find a document, a mapping or a burst key (*Find a document, a mapping, a burst key…*); chips filter on what a document reads and on its direction. **+ New document** and **Import** sit above the list — Import reads a document exported as `.json`, from this page or from NomaUBL, and creates it, or replaces the document of that name once confirmed.
+
+A document opens with a bar — **← Settings** (back to the list), *Document templates › name*, **Export**, **Copy**, **Remove** —, its **Description** (shown under its name in the list, editable at any time) and NomaUBL's **steps as a strip**. Each step says what it holds in a few words; a value still missing is flagged. Steps that do not apply to the document's source are hidden.
+
+| Step | What its card says | Shown for |
 |---|---|---|
-| **Source** | The source and the direction, e.g. `XML · issued`. | Every source. |
-| **Identification** | `Activity … · type …`, or **No activity** in red. | Every source. |
-| **Enrichment** | The number of lookups, or `None`. | XML, PDF and connector sources; a UBL source shows it only when lookups were set on it. |
-| **Rules** | The number of rules (activity and type rules plus processing rules), or `None`. | Every source. |
-| **UBL** | The file name of the UBL stylesheet, `Already UBL` for a UBL source, or **No stylesheet** in red. | Every source. |
-| **Output** | `Attachment … · readable PDF …`. | Every source. |
-| **Advanced** | The number of threads, or `Default`. | Every source. |
+| **Source** | The source, e.g. *XML spool*. | Every source. |
+| **Identification** | How many of the twelve identification fields are set (*10 of 12 set*); flagged when the document number has neither an element nor a value. | Every source. |
+| **Enrichment** | The number of enrichment rules. | XML, PDF and connector sources; a UBL source shows it only when rules were set on it. |
+| **Rules** | The activity and type rules and the processing rules (*3 rule(s) · 1 processing*). | Every source. |
+| **UBL** | The UBL stylesheet. | Every source. |
+| **Output** | The first output setting, e.g. the readable PDF. | Every source. |
+| **Advanced** | The number of threads, or *—*. | Every source. |
 
-**Save** writes the whole document, whatever step is open.
+Each form reads top to bottom, one field per row: its label, hint and key on the left, its control on the right, its default under it. A field changed since the last save is marked. **Discard** and **Save** sit in the page header; only the keys that changed are written, whatever step is open. Leaving the page, or opening another document, with unsaved changes asks first.
+
+**Export** downloads the document as saved, as a `.json` file (as NomaUBL exports it): save or discard the changes first. **Copy** creates a copy of the document under a new name.
 
 ---
 
-## Load an XML sample (optional, recommended)
+## Load a sample \{#sample\}
 
-Under the steps, click **Load XML sample** and pick a representative spool file from your source system — or a PDF for a PDF-source document, converted server-side with the document's saved settings. Once loaded, every XPath field shows a small **⊞** browser button — clicking it opens a side drawer that lists all tag paths found in the sample, so you can pick the right tag without typing it. The drawer supports filtering and shows the value of each path as a hint.
+A sample — a real spool of the source system — makes every step easier to read: each field says what it reads on it. The *Identification* table, *Try on a sample* in the *Rules* step and the *Dry run* of the *Enrichment* step each take one, from the same four sources (**Load a sample**):
 
-The sample also feeds the *Dry run* of the [Enrichment](#enrichment) step and *Try on the sample* in the [Rules](#rules) step. **Export**, at the other end of the bar, downloads the document's settings as a JSON file.
+| Source | What is loaded |
+|---|---|
+| **An XML file of this computer** | Uploaded, read in the browser. |
+| **A file on NomaUBL's server** | An XML picked in NomaUBL's own folders (see [NomaUBL's server files](../processing/document.md#server-files)). |
+| **A PDF, read with its document's rules** | A text PDF, or a JD Edwards PDF read by NomaUBL's converter with the manifest of the folder the document watches and its invoice key — the XML a run would read. |
+| **A connector's answer** | The source call of a connector document, with its parameters: NomaUBL calls the connector as a run would and gives its answer as XML; nothing is processed or stored. |
 
-You can configure documents without loading a sample, but the picker makes it much faster to avoid typos.
+A document can be set up without a sample, but the sample avoids mistyped element names.
 
 ---
 
@@ -346,9 +321,9 @@ Two patterns are supported:
   </div>
 </div>
 
-For a connector source, the *Identification* step reads the connector's XML: a field of the header call (e.g. `DocNumber`), or a path for a nested one (`Header/customer/id`) — see [Document Identification](#document-identification). Use **Load connector sample** in the [XSL Editor](../ubl-tools/xsl-editor.md) to pull a real response so the XPath picker autocompletes against actual data.
+For a connector source, the *Identification* step reads the connector's XML: a field of the header call (e.g. `DocNumber`), or a path for a nested one (`Header/customer/id`) — see [Document Identification](#document-identification). Load *A connector's answer* as the sample — here or in the [XSL editor](../ubl-tools/xsl-editor.md#sample) — to pick the paths on a real response.
 
-Running a connector-sourced document is described on [Processing → Process Document](../processing/document.md): the page replaces the file picker with the parameter form derived from the header connector. The same parameters are passed from the CLI via repeatable `--param key=value` arguments (see [Command Line](./command-line.md)).
+Running a connector-sourced document is described on [Processing → Process](../processing/document.md): the page replaces the file with the parameter form derived from the header connector. The same parameters are passed from the CLI via repeatable `--param key=value` arguments (see [Command Line](./command-line.md)).
 
 ### UBL source: input folder and routing *(when Source = UBL)*
 
@@ -362,9 +337,257 @@ Each UBL invoice is validated and routed by **its own** transaction type — B2B
 
 This step tells NomaUBL **which document it is**: its activity and type, its key, and the functional data read from the spool. Its fields depend on the source: one set for an XML, PDF or connector source, another for a UBL source.
 
+### Identification as one table \{#identification-table\}
+
+For an XML, PDF or connector source, the step shows what fills F564230 for each document in **one table**, one line per field — activity, type, document number, document type and company, customer, amount, dates, routing, office, processing type (each described below):
+
+<svg viewBox="0 0 1320 624" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="ldi-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ldi-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ldi-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ldi-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="16" width="880" height="590" rx="14" fill="url(#ldi-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="176" width="840" height="418" rx="10" fill="rgba(255,255,255,0.015)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Document editor</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">How each kind of document is read and turned into a UBL.</text>
+  <rect x="969" y="30" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="999.5" y="44.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <rect x="1036" y="30" width="44" height="22" rx="5" fill="url(#ldi-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="1058.0" y="44.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="240" y="80" width="76" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="278.0" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Settings</text>
+  <text x="328" y="95" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Document templates  ›  </text>
+  <text x="456.8" y="95" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">invoices</text>
+  <rect x="914" y="80" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="941.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Export</text>
+  <rect x="975" y="80" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="997.0" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copy</text>
+  <rect x="1025" y="80" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1052.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="240.0" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="249.0" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
+  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool → XSL → U…</text>
+  <text x="249.0" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">13 fields</text>
+  <line x1="354.1428571428571" y1="137" x2="360.1428571428571" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="361.1428571428571" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(168,85,247,0.12)" stroke="#c084fc" strokeWidth="1.3"/>
+  <text x="370.1428571428571" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
+  <text x="370.1428571428571" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">10 of 12 set</text>
+  <line x1="475.2857142857142" y1="137" x2="481.2857142857142" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="482.2857142857143" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
+  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichment rule(s)</text>
+  <line x1="596.4285714285714" y1="137" x2="602.4285714285714" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="603.4285714285714" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="612.4285714285714" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">3 rule(s) · 1 proce…</text>
+  <line x1="717.5714285714286" y1="137" x2="723.5714285714286" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="724.5714285714286" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="733.5714285714286" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UBL</text>
+  <text x="733.5714285714286" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">invoices.xsl</text>
+  <text x="733.5714285714286" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">11 fields</text>
+  <line x1="838.7142857142857" y1="137" x2="844.7142857142857" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="845.7142857142857" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="854.7142857142857" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">readable PDF</text>
+  <text x="854.7142857142857" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">8 fields</text>
+  <line x1="959.8571428571428" y1="137" x2="965.8571428571428" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="966.8571428571429" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="975.8571428571429" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
+  <text x="254" y="198" fill="#e2e8f0" fontSize="10.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
+  <text x="370" y="198" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">pick an element in a field's list, or click the field's line then an element of the sample</text>
+  <rect x="936" y="186" width="130" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1001.0" y="200.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">⇄ Set it up from a PDF</text>
+  <text x="254" y="240" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">FIELD</text>
+  <text x="366" y="240" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">READ FROM</text>
+  <text x="554" y="240" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">ELEMENT OR VALUE</text>
+  <text x="712" y="235" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">RULE READING IT</text>
+  <text x="712" y="245" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">FROM THE PDF</text>
+  <line x1="248" y1="252" x2="846" y2="252" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="271" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Activity</text>
+  <text x="254" y="283" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">activite</text>
+  <rect x="366" y="262" width="178" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410.0" y="275.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">From the document</text>
+  <rect x="455" y="263" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="484.5" y="275.0" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed value</text>
+  <line x1="515" y1="266" x2="515" y2="278" stroke="#334155" strokeWidth="1"/>
+  <text x="529.5" y="275.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">None</text>
+  <rect x="554" y="262" width="148" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="562" y="275.5" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">STORES</text>
+  <text x="554" y="292" fill="#4a9eff" fontSize="8" fontFamily="system-ui, sans-serif">3 rule(s) decide it ›</text>
+  <line x1="248" y1="296" x2="846" y2="296" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="311" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Type</text>
+  <text x="254" y="323" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">typePiece</text>
+  <rect x="366" y="302" width="178" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="410.0" y="315.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">From the document</text>
+  <rect x="455" y="303" width="59" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="484.5" y="315.0" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed value</text>
+  <line x1="515" y1="306" x2="515" y2="318" stroke="#334155" strokeWidth="1"/>
+  <text x="529.5" y="315.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">None</text>
+  <rect x="554" y="302" width="148" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="562" y="315.5" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">INV</text>
+  <text x="554" y="332" fill="#4a9eff" fontSize="8" fontFamily="system-ui, sans-serif">3 rule(s) decide it ›</text>
+  <line x1="248" y1="336" x2="846" y2="336" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="351" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Document ID</text>
+  <text x="254" y="363" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">docID</text>
+  <rect x="366" y="342" width="178" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="367" y="343" width="86" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="410.0" y="355.0" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">From the document</text>
+  <line x1="454" y1="346" x2="454" y2="358" stroke="#334155" strokeWidth="1"/>
+  <text x="484.5" y="355.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed value</text>
+  <line x1="515" y1="346" x2="515" y2="358" stroke="#334155" strokeWidth="1"/>
+  <text x="529.5" y="355.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">None</text>
+  <rect x="554" y="342" width="148" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="563" y="355.2" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">Number — 10452</text>
+  <text x="690" y="355.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="554" y="373" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= 10452</text>
+  <rect x="554" y="377" width="152" height="16" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="630.0" y="388.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">+ a value when it gives nothing</text>
+  <text x="712" y="355.5" fill="#94a3b8" fontSize="7.5" fontFamily="ui-monospace, monospace">rule: Invoice N° (\d+)</text>
+  <line x1="248" y1="396" x2="846" y2="396" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="411" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Document Type (JDE)</text>
+  <text x="254" y="423" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">typeJDE</text>
+  <rect x="366" y="402" width="178" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="367" y="403" width="86" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="410.0" y="415.0" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">From the document</text>
+  <line x1="454" y1="406" x2="454" y2="418" stroke="#334155" strokeWidth="1"/>
+  <text x="484.5" y="415.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed value</text>
+  <line x1="515" y1="406" x2="515" y2="418" stroke="#334155" strokeWidth="1"/>
+  <text x="529.5" y="415.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">None</text>
+  <rect x="554" y="402" width="148" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="563" y="415.2" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">DocType — RI</text>
+  <text x="690" y="415.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="554" y="433" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= RI</text>
+  <text x="712" y="415.5" fill="#94a3b8" fontSize="7.5" fontFamily="ui-monospace, monospace">rule: Type ([A-Z]+)</text>
+  <line x1="248" y1="440" x2="846" y2="440" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="455" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Company (JDE)</text>
+  <text x="254" y="467" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">societeJDE</text>
+  <rect x="366" y="446" width="178" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="367" y="447" width="86" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="410.0" y="459.0" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">From the document</text>
+  <line x1="454" y1="450" x2="454" y2="462" stroke="#334155" strokeWidth="1"/>
+  <text x="484.5" y="459.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed value</text>
+  <line x1="515" y1="450" x2="515" y2="462" stroke="#334155" strokeWidth="1"/>
+  <text x="529.5" y="459.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">None</text>
+  <rect x="554" y="446" width="148" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="563" y="459.2" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">Company — 00001</text>
+  <text x="690" y="459.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="554" y="477" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= 00001</text>
+  <text x="712" y="459.5" fill="#94a3b8" fontSize="7.5" fontFamily="ui-monospace, monospace">rule: Company (\d+)</text>
+  <line x1="248" y1="484" x2="846" y2="484" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="248" y="484" width="598" height="44" rx="4" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.35)" strokeWidth="1"/>
+  <rect x="248" y="484" width="3" height="44" fill="#4a9eff"/>
+  <text x="254" y="499" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Customer Number</text>
+  <text x="254" y="511" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">numClient</text>
+  <rect x="366" y="490" width="178" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="367" y="491" width="86" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="410.0" y="503.0" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">From the document</text>
+  <line x1="454" y1="494" x2="454" y2="506" stroke="#334155" strokeWidth="1"/>
+  <text x="484.5" y="503.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed value</text>
+  <line x1="515" y1="494" x2="515" y2="506" stroke="#334155" strokeWidth="1"/>
+  <text x="529.5" y="503.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">None</text>
+  <rect x="554" y="490" width="148" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="563" y="503.2" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">Customer — ACME</text>
+  <text x="690" y="503.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="554" y="521" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= ACME</text>
+  <line x1="248" y1="528" x2="846" y2="528" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="543" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Amount</text>
+  <text x="254" y="555" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">montant</text>
+  <rect x="366" y="534" width="178" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="367" y="535" width="86" height="18" rx="4" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="410.0" y="547.0" fill="#4a9eff" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">From the document</text>
+  <line x1="454" y1="538" x2="454" y2="550" stroke="#334155" strokeWidth="1"/>
+  <text x="484.5" y="547.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Fixed value</text>
+  <line x1="515" y1="538" x2="515" y2="550" stroke="#334155" strokeWidth="1"/>
+  <text x="529.5" y="547.0" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">None</text>
+  <rect x="554" y="534" width="148" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="563" y="547.2" fill="#e2e8f0" fontSize="8.5" fontFamily="system-ui, sans-serif">Total — 1,440.00</text>
+  <text x="690" y="547.2" fill="#64748b" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="554" y="565" fill="#4ade80" fontSize="8" fontFamily="ui-monospace, monospace">= 1,440.00</text>
+  <line x1="248" y1="572" x2="846" y2="572" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="588" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Document Date · Due Date · Routing Code · Office · Processing Type…</text>
+  <rect x="858" y="216" width="208" height="310" rx="8" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
+  <text x="868" y="234" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">SAMPLE</text>
+  <rect x="949" y="224" width="85" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="991.5" y="236.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Another sample ▾</text>
+  <rect x="1038" y="224" width="18" height="18" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1047.0" y="236.5" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
+  <text x="868" y="256" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">invoices_sample.xml</text>
+  <rect x="866" y="264" width="192" height="22" rx="5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
+  <text x="874" y="278.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">A click writes into Customer Number</text>
+  <rect x="866" y="292" width="192" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="876" y="305.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Find an element…</text>
+  <text x="870" y="330" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Document</text>
+  <text x="880" y="344" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Number</text>
+  <text x="917.62" y="344" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">10452</text>
+  <text x="880" y="358" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">DocType</text>
+  <text x="922.89" y="358" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">RI</text>
+  <text x="880" y="372" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Company</text>
+  <text x="922.89" y="372" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">00001</text>
+  <rect x="864" y="375" width="196" height="15" rx="3" fill="rgba(74,158,255,0.16)" stroke="rgba(74,158,255,0.0)" strokeWidth="0"/>
+  <text x="880" y="386" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Customer</text>
+  <text x="928.16" y="386" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">ACME</text>
+  <text x="880" y="400" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Total</text>
+  <text x="912.35" y="400" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">1,440.00</text>
+  <text x="880" y="414" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">InvoiceDate</text>
+  <text x="943.97" y="414" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">2026-11-30</text>
+  <text x="880" y="428" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">DueDate</text>
+  <text x="922.89" y="428" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">2026-12-30</text>
+  <text x="880" y="442" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Routing</text>
+  <text x="922.89" y="442" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">B2B</text>
+  <text x="880" y="456" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Lines</text>
+  <text x="890" y="470" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Line</text>
+  <text x="917.08" y="470" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">× 2</text>
+  <text x="900" y="484" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Item</text>
+  <text x="927.08" y="484" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">A-100</text>
+  <text x="900" y="498" fill="#e2e8f0" fontSize="8.5" fontWeight="700" fontFamily="ui-monospace, monospace">Amount</text>
+  <text x="937.62" y="498" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">600.00</text>
+  <rect x="16" y="121" width="190" height="32" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="26" y="136" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">NomaUBL's steps as a strip</text>
+  <text x="26" y="149" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each one says what it holds</text>
+  <line x1="206" y1="137.0" x2="240" y2="137" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldi-arrow)"/>
+  <rect x="16" y="210" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="26" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One line per field</text>
+  <text x="26" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">read from the document, fixed,</text>
+  <text x="26" y="250" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">or nothing</text>
+  <line x1="206" y1="232.0" x2="368" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldi-arrow)"/>
+  <rect x="16" y="267" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="26" y="282" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rules decide it</text>
+  <text x="26" y="295" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the Rules step overrides the value;</text>
+  <text x="26" y="307" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click opens it</text>
+  <line x1="206" y1="289.0" x2="551" y2="289" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldi-arrow)"/>
+  <rect x="16" y="348" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="26" y="363" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">What the element gives</text>
+  <text x="26" y="376" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the sample's value, read as</text>
+  <text x="26" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">NomaUBL reads the field</text>
+  <line x1="206" y1="370.0" x2="551" y2="370" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldi-arrow)"/>
+  <rect x="1114" y="170" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1124" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Set it up from a PDF</text>
+  <text x="1124" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">opens PDF to XML on this document;</text>
+  <text x="1124" y="210" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each line names the PDF rule</text>
+  <line x1="1114" y1="192.0" x2="1066" y2="197" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldi-arrow)"/>
+  <rect x="1114" y="360" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1124" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A sample beside the table</text>
+  <text x="1124" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">click a field's line, then an</text>
+  <text x="1124" y="400" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">element: its name is written</text>
+  <line x1="1114" y1="382.0" x2="1066" y2="382" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldi-arrow)"/>
+</svg>
+
+| Column | What it holds |
+|---|---|
+| **Field** | The identification field. |
+| **Read from** | *From the document*, *Fixed value* or *None*. |
+| **Element or value** | The element read — picked among the PDF's rules and the elements the other fields read, or typed — or the fixed value. |
+| **Rule reading it from the PDF** | The PDF rule that produces the element (PDF source). |
+
+**+ a value when it gives nothing** adds the value used when the element is empty — the field's default. Every fixed value is edited here. Activity and type say how many rules of the *Rules* step decide them (*n rule(s) decide it ›*). A [sample](#sample) loaded beside the table lists its elements with their values: click a field's line, then an element, and each line says what the sample gives for it. **Set it up from a PDF** opens [PDF to XML](../processing/pdf-to-xml.md) on the document. The company lookup and the date format close the step.
+
 ### Document Identification *(when Source = XML, PDF or connector)* \{#document-identification\}
 
-NomaUBL uses these five fields to know **which document it is**, who owns it, and what business type it belongs to. Each field takes an XML tag and a default for cases where the tag is absent.
+NomaUBL uses these five fields to know **which document it is**, who owns it, and what business type it belongs to. Each field takes an XML tag (*From the document*) and a value for cases where the tag is absent, or a *Fixed value* only.
 
 A tag is an element name — the first element of that name in the document — or a **path** such as `Header/customer/id` when several elements share a name (a connector's nested answer, a spool with the same tag in several blocks). A path that finds nothing gives nothing: the default applies.
 
@@ -504,7 +727,7 @@ The bundled `received-ubl` template ships with this group **present but empty**:
 
 When the source spool is missing data the invoice needs — a customer's VAT number, a label from a reference table — the **Enrichment** step fetches it from a [SQL](../configuration/sql-connectors.md) or [API connector](../configuration/api-connectors.md) and injects it into the spool **before** the XSL transform runs. The fetched values then map in the [XSL editor](../ubl-tools/xsl-editor.md) like any other spool field, and are archived with the source. A UBL source is not enriched: the step is hidden for it unless lookups were set on it.
 
-Each **rule** describes one lookup:
+The rules are a list; each **rule** describes one lookup. Where NomaUBL has a list, the editor offers it — the connector's own endpoints or queries, the rule set among NomaUBL's:
 
 | Setting | What it does |
 |---|---|
@@ -517,7 +740,7 @@ Each **rule** describes one lookup:
 
 Rules run in order, so a later rule can use what an earlier one added; identical lookups are cached, so the connector is called once per distinct key. The enriched spool is stored with the archived source (`F564230`), so a reprint doesn't call the connector again. A full reprocess queries it again, and the enrichment then **replaces** the rows of the previous run instead of adding to them (single-row rules already overwrote their fields). Nothing runs unless a rule is configured.
 
-**Dry run** — with a sample spool loaded, *Dry run* tries the rules against it: it calls the real connectors and shows the enriched XML, a summary and any warnings, without changing anything. Download the result (named after the sample, e.g. `26000001CG00005_enrich.xml`) to build the XSL mapping straight away.
+**Dry run** — with a [sample](#sample) spool loaded beside the button, *Dry run* runs the rules as edited, saved or not, against it: it calls the live connectors and shows NomaUBL's summary, any warnings and the enriched XML, without storing anything. **Download XML** saves the result (named after the sample, e.g. `26000001CG00005_enrich.xml`) to build the XSL mapping straight away.
 
 ---
 
@@ -528,139 +751,198 @@ The **Rules** step holds two lists, read in this order when a document is proces
 1. **Activity and type** — gives the document an activity, a type or both, from what it contains.
 2. **Processing: treat as another type, or exclude** — routes the document to another document type, or only records it.
 
-<svg viewBox="0 0 1320 582" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+Both are drawn as **decision tables**, one line per rule in the order NomaUBL tries them: its name, its conditions as chips (*When (all hold)*) and its result (*Then*). The last line, *otherwise*, says what applies when no rule matches — for the activity and type, what *Identification* reads. A line is dragged to move it; opened, it edits its name, its conditions — a field, an operator, a value — and its outcome. **+ Add a rule** adds a line; a rule without a condition and a result stays on the page, marked *not saved until it has a condition and a result*.
+
+<svg viewBox="0 0 1320 686" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="docru-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="docru-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="docru-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="docru-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="ldr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="ldr-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="ldr-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="ldr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="880" height="546" rx="14" fill="url(#docru-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="46" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ACTIVITY AND TYPE</text>
-  <text x="240" y="64" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Applied when the document is processed. Rules are read from top to bottom: the first one that matches and gives an activity sets it, same for the type.</text>
-  <text x="240" y="77" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">With no match the document keeps the activity and type of its Identification step. A save by hand in the invoice or document window never changes them.</text>
-  <rect x="240" y="90" width="840" height="104" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="250" y="98" width="590" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="260" y="112.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Store sales</text>
-  <rect x="850" y="98" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="863.0" y="112.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↑</text>
-  <rect x="880" y="98" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="893.0" y="112.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↓</text>
-  <rect x="910" y="98" width="86" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="953.0" y="112.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">🗑 Remove</text>
-  <text x="252" y="145" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">if</text>
-  <rect x="286" y="130" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="296" y="144.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Element of the document…  ▾</text>
-  <rect x="552" y="130" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="562" y="144.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">=  ▾</text>
-  <rect x="708" y="130" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="718" y="144.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">Invoice_Header/Channel</text>
-  <rect x="914" y="130" width="122" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="924" y="144.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">STORE</text>
-  <rect x="1044" y="130" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1056.0" y="144.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">×</text>
-  <text x="252" y="175" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">then</text>
-  <text x="286" y="175" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">activity</text>
-  <rect x="340" y="160" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="350" y="174.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">STORES  ▾</text>
-  <text x="520" y="175" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">type</text>
-  <rect x="552" y="160" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="562" y="174.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">B2C</text>
-  <rect x="710" y="160" width="110" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="765.0" y="174.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add condition</text>
-  <rect x="240" y="202" width="840" height="134" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="250" y="210" width="590" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="260" y="224.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Central billing</text>
-  <rect x="850" y="210" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="863.0" y="224.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↑</text>
-  <rect x="880" y="210" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="893.0" y="224.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↓</text>
-  <rect x="910" y="210" width="86" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="953.0" y="224.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">🗑 Remove</text>
-  <text x="252" y="257" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">if</text>
-  <rect x="286" y="242" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="296" y="256.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Company (societeJDE)  ▾</text>
-  <rect x="552" y="242" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="562" y="256.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">=  ▾</text>
-  <rect x="708" y="242" width="328" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="718" y="256.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">00001</text>
-  <rect x="1044" y="242" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1056.0" y="256.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">×</text>
-  <text x="252" y="287" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">and</text>
-  <rect x="286" y="272" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="296" y="286.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Customer number (numClient)  ▾</text>
-  <rect x="552" y="272" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="562" y="286.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">not in list  ▾</text>
-  <rect x="708" y="272" width="328" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="718" y="286.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">C9001, C9002</text>
-  <rect x="1044" y="272" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1056.0" y="286.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">×</text>
-  <text x="252" y="317" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">then</text>
-  <text x="286" y="317" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">activity</text>
-  <rect x="340" y="302" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="350" y="316.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">CENTRAL  ▾</text>
-  <text x="520" y="317" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">type</text>
-  <rect x="552" y="302" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="562" y="316.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">B2B</text>
-  <rect x="710" y="302" width="110" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="765.0" y="316.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add condition</text>
-  <rect x="240" y="346" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="279.0" y="360.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add rule</text>
-  <rect x="326" y="346" width="128" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="390.0" y="360.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Try on the sample</text>
-  <text x="464" y="361" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Invoice (first) → activity STORES (rule “Store sales”) · type B2C (rule “Store sales”)</text>
-  <line x1="240" y1="386" x2="1080" y2="386" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="408" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PROCESSING: TREAT AS ANOTHER TYPE, OR EXCLUDE</text>
-  <text x="240" y="426" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Evaluated per document after the document type is resolved; the first matching rule wins, no rule = normal processing.</text>
-  <rect x="240" y="438" width="840" height="76" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="250" y="446" width="370" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="260" y="460.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Gratuities</text>
-  <rect x="628" y="446" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="638" y="460.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Treat as document type  ▾</text>
-  <rect x="804" y="446" width="110" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="859.0" y="460.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">ARCHIVEONLY  ▾</text>
-  <rect x="920" y="446" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="933.0" y="460.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↑</text>
-  <rect x="950" y="446" width="26" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="963.0" y="460.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">↓</text>
-  <rect x="980" y="446" width="86" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="1023.0" y="460.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">🗑 Remove</text>
-  <text x="252" y="493" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">if</text>
-  <rect x="286" y="478" width="260" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="296" y="492.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Invoice amount (montant)  ▾</text>
-  <rect x="552" y="478" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="562" y="492.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">is zero / empty  ▾</text>
-  <rect x="240" y="522" width="840" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="660.0" y="536.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add rule</text>
-  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Rule name</text>
-  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">shown in the processing log</text>
-  <line x1="200" y1="117.0" x2="250" y2="109" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docru-arrow)"/>
-  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Conditions</text>
-  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">all must hold (if … and …)</text>
-  <line x1="200" y1="177.0" x2="286" y2="141" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docru-arrow)"/>
-  <rect x="20" y="236" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="251" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Activity and / or type</text>
-  <text x="30" y="264" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">empty = unchanged</text>
-  <line x1="200" y1="253.0" x2="340" y2="180" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docru-arrow)"/>
-  <rect x="20" y="448" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="463" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Processing rules</text>
-  <text x="30" y="476" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">treat as another type · exclude</text>
-  <line x1="200" y1="465.0" x2="240" y2="476" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docru-arrow)"/>
-  <rect x="1120" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Order matters</text>
-  <text x="1130" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">↑ ↓ — first match per value</text>
-  <line x1="1120" y1="117.0" x2="863" y2="109" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docru-arrow)"/>
-  <rect x="1120" y="276" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="291" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Element or path</text>
-  <text x="1130" y="304" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">picked in the loaded sample</text>
-  <line x1="1120" y1="293.0" x2="800" y2="141" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docru-arrow)"/>
-  <rect x="1120" y="377" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1130" y="392" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Try on the sample</text>
-  <text x="1130" y="405" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">which rule applies, and why</text>
-  <line x1="1120" y1="394.0" x2="840" y2="357" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#docru-arrow)"/>
+  <rect x="220" y="16" width="880" height="592" rx="14" fill="url(#ldr-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Document editor</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">How each kind of document is read and turned into a UBL.</text>
+  <rect x="969" y="30" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="999.5" y="44.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <rect x="1036" y="30" width="44" height="22" rx="5" fill="url(#ldr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="1058.0" y="44.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="240" y="80" width="76" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="278.0" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Settings</text>
+  <text x="328" y="95" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Document templates  ›  </text>
+  <text x="456.8" y="95" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">invoices</text>
+  <rect x="914" y="80" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="941.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Export</text>
+  <rect x="975" y="80" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="997.0" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copy</text>
+  <rect x="1025" y="80" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1052.5" y="94.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="240.0" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="249.0" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
+  <text x="249.0" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">XML spool → XSL → U…</text>
+  <text x="249.0" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">13 fields</text>
+  <line x1="354.1428571428571" y1="137" x2="360.1428571428571" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="361.1428571428571" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="370.1428571428571" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IDENTIFICATION</text>
+  <text x="370.1428571428571" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">10 of 12 set</text>
+  <line x1="475.2857142857142" y1="137" x2="481.2857142857142" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="482.2857142857143" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="491.2857142857143" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENRICHMENT</text>
+  <text x="491.2857142857143" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">1 enrichment rule(s)</text>
+  <line x1="596.4285714285714" y1="137" x2="602.4285714285714" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="603.4285714285714" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,159,10,0.10)" stroke="#fb923c" strokeWidth="1.3"/>
+  <text x="612.4285714285714" y="129" fill="#fb923c" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RULES</text>
+  <text x="612.4285714285714" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">3 rule(s) · 1 proce…</text>
+  <line x1="717.5714285714286" y1="137" x2="723.5714285714286" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="724.5714285714286" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="733.5714285714286" y="129" fill="#4a9eff" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">UBL</text>
+  <text x="733.5714285714286" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">invoices.xsl</text>
+  <text x="733.5714285714286" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">11 fields</text>
+  <line x1="838.7142857142857" y1="137" x2="844.7142857142857" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="845.7142857142857" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="854.7142857142857" y="129" fill="#c084fc" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OUTPUT</text>
+  <text x="854.7142857142857" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">readable PDF</text>
+  <text x="854.7142857142857" y="154" fill="#64748b" fontSize="7.5" fontFamily="system-ui, sans-serif">8 fields</text>
+  <line x1="959.8571428571428" y1="137" x2="965.8571428571428" y2="137" stroke="#334155" strokeWidth="1"/>
+  <rect x="966.8571428571429" y="114" width="113.14285714285714" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="975.8571428571429" y="129" fill="#4ade80" fontSize="7.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ADVANCED</text>
+  <text x="975.8571428571429" y="143" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">2</text>
+  <text x="254" y="197" fill="#4a9eff" fontSize="10" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ACTIVITY AND TYPE</text>
+  <text x="387.0" y="197" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">set by the first rule that matches; otherwise what Identification reads</text>
+  <rect x="988" y="185" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1027.0" y="199.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add a rule</text>
+  <text x="254" y="226" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Try on a sample</text>
+  <rect x="339.6" y="214" width="94" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="386.6" y="227.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Another sample ▾</text>
+  <rect x="441.6" y="216" width="103" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="493.1" y="227.2" fill="#4ade80" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">invoices_sample.xml</text>
+  <text x="254" y="252" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">gives</text>
+  <rect x="289.2" y="241" width="197" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="387.7" y="252.2" fill="#4ade80" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Activity STORES · rule “Stores invoices”</text>
+  <rect x="492.2" y="241" width="165" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="574.7" y="252.2" fill="#4ade80" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">Type INV · rule “Stores invoices”</text>
+  <rect x="240" y="266" width="840" height="22" rx="0" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="280.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">#</text>
+  <text x="292" y="280.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">RULE</text>
+  <text x="450" y="280.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">WHEN (ALL HOLD)</text>
+  <text x="796" y="280.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">THEN</text>
+  <text x="252" y="304" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">⠿</text>
+  <text x="266" y="304" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">1</text>
+  <text x="292" y="304" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Stores credit notes</text>
+  <rect x="450" y="294" width="126.48000000000002" height="17" rx="8.5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="458" y="306" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">JDE type</text>
+  <text x="501.4" y="306" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">in list</text>
+  <text x="536.76" y="306" fill="#e2e8f0" fontSize="8" fontWeight="700" fontFamily="ui-monospace, monospace">RM, RC</text>
+  <rect x="580.48" y="294" width="90.20000000000005" height="17" rx="8.5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="588.48" y="306" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Company</text>
+  <text x="627.08" y="306" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">=</text>
+  <text x="636.08" y="306" fill="#e2e8f0" fontSize="8" fontWeight="700" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="796" y="304" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Activity</text>
+  <text x="837.84" y="304" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">STORES</text>
+  <text x="796" y="316" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Type</text>
+  <text x="819.92" y="316" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">CN</text>
+  <text x="1030" y="304" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1050" y="304" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">✕</text>
+  <line x1="240" y1="328" x2="1080" y2="328" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="328" width="840" height="40" rx="0" fill="rgba(50,215,75,0.09)" stroke="rgba(50,215,75,0.0)" strokeWidth="0"/>
+  <rect x="240" y="328" width="3" height="40" fill="#4ade80"/>
+  <text x="252" y="344" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">⠿</text>
+  <text x="266" y="344" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">2</text>
+  <text x="292" y="344" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Stores invoices</text>
+  <rect x="292" y="351" width="96" height="15" rx="7.5" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="340.0" y="361.7" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">wins on the sample</text>
+  <rect x="450" y="334" width="106.0" height="17" rx="8.5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="458" y="346" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">JDE type</text>
+  <text x="501.4" y="346" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">in list</text>
+  <text x="536.76" y="346" fill="#e2e8f0" fontSize="8" fontWeight="700" fontFamily="ui-monospace, monospace">RI</text>
+  <rect x="560.0" y="334" width="90.20000000000005" height="17" rx="8.5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="568.0" y="346" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Company</text>
+  <text x="606.6" y="346" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">=</text>
+  <text x="615.6" y="346" fill="#e2e8f0" fontSize="8" fontWeight="700" fontFamily="ui-monospace, monospace">00001</text>
+  <text x="796" y="344" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Activity</text>
+  <text x="837.84" y="344" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">STORES</text>
+  <text x="796" y="356" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Type</text>
+  <text x="819.92" y="356" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">INV</text>
+  <text x="1030" y="344" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1050" y="344" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">✕</text>
+  <line x1="240" y1="368" x2="1080" y2="368" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="384" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">⠿</text>
+  <text x="266" y="384" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">3</text>
+  <text x="292" y="384" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Central</text>
+  <rect x="450" y="374" width="90.20000000000005" height="17" rx="8.5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="458" y="386" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Company</text>
+  <text x="496.6" y="386" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">=</text>
+  <text x="505.6" y="386" fill="#e2e8f0" fontSize="8" fontWeight="700" fontFamily="ui-monospace, monospace">00002</text>
+  <text x="796" y="384" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Activity</text>
+  <text x="837.84" y="384" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">CENTRAL</text>
+  <text x="796" y="396" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Type</text>
+  <text x="819.92" y="396" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">INV</text>
+  <text x="1030" y="384" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1050" y="384" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">✕</text>
+  <line x1="240" y1="408" x2="1080" y2="408" stroke="#1f2937" strokeWidth="1"/>
+  <text x="292" y="424" fill="#94a3b8" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">otherwise</text>
+  <text x="450" y="424" fill="#94a3b8" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">no rule matches</text>
+  <text x="796" y="424" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Activity</text>
+  <text x="837.84" y="424" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">STORES (fixed)</text>
+  <text x="796" y="436" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Type</text>
+  <text x="819.92" y="436" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">INV (fixed)</text>
+  <rect x="240" y="176" width="840" height="268" rx="10" fill="none" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="479" fill="#4a9eff" fontSize="10" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">PROCESSING</text>
+  <text x="338.0" y="479" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">treat as another document type, or exclude — the first rule that matches</text>
+  <rect x="988" y="467" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1027.0" y="481.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Add a rule</text>
+  <rect x="240" y="492" width="840" height="22" rx="0" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="506.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">#</text>
+  <text x="292" y="506.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">RULE</text>
+  <text x="450" y="506.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">WHEN (ALL HOLD)</text>
+  <text x="796" y="506.5" fill="#94a3b8" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">THEN</text>
+  <text x="252" y="530" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">⠿</text>
+  <text x="266" y="530" fill="#94a3b8" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">1</text>
+  <text x="292" y="530" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Internal customers</text>
+  <rect x="450" y="520" width="121.36000000000001" height="17" rx="8.5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="458" y="532" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Customer</text>
+  <text x="501.4" y="532" fill="#cbd5e1" fontSize="8" fontFamily="system-ui, sans-serif">in list</text>
+  <text x="536.76" y="532" fill="#e2e8f0" fontSize="8" fontWeight="700" fontFamily="ui-monospace, monospace">99999</text>
+  <text x="796" y="530" fill="#fb923c" fontSize="8.5" fontFamily="ui-monospace, monospace">Exclude (recorded only,</text>
+  <text x="796" y="542" fill="#fb923c" fontSize="8.5" fontFamily="ui-monospace, monospace">never sent)</text>
+  <text x="1030" y="530" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">✎</text>
+  <text x="1050" y="530" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">✕</text>
+  <line x1="240" y1="554" x2="1080" y2="554" stroke="#1f2937" strokeWidth="1"/>
+  <text x="292" y="570" fill="#94a3b8" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">otherwise</text>
+  <text x="450" y="570" fill="#94a3b8" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">no rule matches</text>
+  <text x="796" y="570" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">→ Treat as the processing type</text>
+  <text x="796" y="582" fill="#e2e8f0" fontSize="8.5" fontFamily="ui-monospace, monospace">read (Routing)</text>
+  <rect x="240" y="458" width="840" height="132" rx="10" fill="none" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="16" y="279" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="26" y="294" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Decision table</text>
+  <text x="26" y="307" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">first match wins; a line is</text>
+  <text x="26" y="319" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dragged to change the order</text>
+  <line x1="206" y1="301.0" x2="249" y2="301" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldr-arrow)"/>
+  <rect x="16" y="342.5" width="190" height="32" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="26" y="357.5" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The winning rule marked</text>
+  <text x="26" y="370.5" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the one that wins on the sample</text>
+  <line x1="206" y1="358.5" x2="289" y2="358.5" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldr-arrow)"/>
+  <rect x="16" y="454" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="26" y="469" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Processing</text>
+  <text x="26" y="482" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">treat as another type, or exclude</text>
+  <text x="26" y="494" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">(recorded only, never sent)</text>
+  <line x1="206" y1="476.0" x2="240" y2="476" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldr-arrow)"/>
+  <rect x="1114" y="214" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1124" y="229" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Try on a sample</text>
+  <text x="1124" y="242" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">an XML, a server file or a PDF;</text>
+  <text x="1124" y="254" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">NomaUBL tries the rules as edited</text>
+  <line x1="1114" y1="236.0" x2="546.6" y2="224" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldr-arrow)"/>
+  <rect x="1114" y="399" width="190" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1124" y="414" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Otherwise</text>
+  <text x="1124" y="427" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">no rule matches: what</text>
+  <text x="1124" y="439" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Identification reads</text>
+  <line x1="1114" y1="421.0" x2="946" y2="421" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldr-arrow)"/>
+  <rect x="640" y="624" width="220" height="44" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="650" y="639" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Conditions as chips</text>
+  <text x="650" y="652" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a field, an operator, a value —</text>
+  <text x="650" y="664" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">all must hold</text>
+  <line x1="750.0" y1="624" x2="557.36" y2="537" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ldr-arrow)"/>
 </svg>
 
 ### Activity and type by rule \{#activity-and-type-rules\}
@@ -678,7 +960,7 @@ A rule needs at least one condition and an activity or a type: a rule without re
 
 #### How the rules are read
 
-- Rules are read **from top to bottom**; **↑** / **↓** reorder them. The first rule that matches **and gives an activity** sets the activity; the first one that matches **and gives a type** sets the type — so one rule can set the activity and a later one the type.
+- Rules are read **from top to bottom**; a line is dragged to reorder them. The first rule that matches **and gives an activity** sets the activity; the first one that matches **and gives a type** sets the type — so one rule can set the activity and a later one the type.
 - With **no match**, the document keeps the activity and type of its [Identification](#identification) step (the tag read in the spool, or the default).
 - The rules run **when the document is processed**, in both pipelines: spool (XML, PDF, connector) and UBL. The values they give are written to the document's tracking row (`F564230`).
 - A **save by hand** — from the invoice window or the document window — never runs them: the stored activity and type stay as they are.
@@ -693,11 +975,11 @@ The fields offered depend on the source:
 | **XML, PDF, connector** | JDE document type (typeJDE), Company (societeJDE), Invoice amount (montant), Customer number (numClient), Document number, **Element of the document…** — any element of the spool, as an element name or a path. |
 | **UBL** | Seller legal registration identifier, Seller VAT identifier, Buyer legal registration identifier, Buyer country code, Invoice type code, Credit note type code, Invoice currency code, Buyer reference, **Other element of the UBL…** — any element, as a path of element names (prefixes ignored, e.g. `AccountingCustomerParty/Party/PartyName/Name`). |
 
-The operators are those of the processing rules: in list / not in list (`A, B`), `=`, `≠`, is zero / empty, is not zero, `<`, `>`, is empty, is not empty, matches regex. With a sample loaded, the **⊞** button beside an element field picks the element in the sample.
+The operators are those of the processing rules: in list / not in list (`A, B`), `=`, `≠`, is zero / empty, is not zero, `<`, `>`, is empty, is not empty, matches regex. An element of the document is typed as its name or its path.
 
-#### Try on the sample
+#### Try on a sample \{#try-on-a-sample\}
 
-With a sample loaded, **Try on the sample** runs the rules being edited — saved or not — on it and says which rule applies: for a spool, on the first element of the document's *Burst Key*; for a UBL, on the invoice itself. The answer reads, for example, `Invoice (first) → activity STORES (rule “Store sales”) · type B2C (rule “Store sales”)`, or *no rule, the document's own value applies* for a value no rule sets. Nothing is written.
+**Try on a sample** — an XML of this computer, a file of NomaUBL's server or a PDF — runs NomaUBL's own trial of the rules being edited, saved or not, again at each change: for a spool, on the first element of the document's *Burst Key*; for a UBL, on the invoice itself. The line of the rule that applies is marked *wins on the sample*, and the table says what the sample gives — the activity and the type, each with the rule that sets it (`Stores · rule “Store sales”`), or *no rule sets it*. Nothing is written.
 
 :::info[Type of the document and transaction type]
 The type given by a rule is the **Type** of the *Identification* step. The transaction type that drives validation and sending (B2B, B2C, B2BINT… — see [Document Types](../configuration/system/document-types.md)) is read from the *Processing Type* tag, or set by a *Treat as document type* processing rule below.
@@ -712,7 +994,7 @@ The **Processing: treat as another type, or exclude** list routes the documents 
 | **Treat as document type** | The document continues as the chosen [document type](../configuration/system/document-types.md), with that type's send / validate / mode / keep settings — e.g. a zero-amount gratuity routed to `ARCHIVEONLY`. The document also carries that type as its transaction type in the UBL (the `#BAR#` / `#ADN#` routing note): the **Doc. Type** column of the lists, the statistics, the type and the archive-only flag given to the platform, the public-sector checks and [e-reporting](../application/ereporting.md) follow the rule. A rule that moves B2C or international B2B invoices to another type takes them out of the e-reporting declaration. |
 | **Exclude (record only)** | The document is only recorded: its source is archived and its header stored, with the status **Excluded by rule** (`9914`, the message being the rule name) and a lifecycle event. It is visible in the invoice list and counted by the integrity checks, but never validated, output nor sent. |
 
-**Conditions** — every condition of a rule must match (*if … and …*). Fields: JDE document type, resolved document type, processing type (raw spool value), invoice amount, company, activity code, type piece, customer number, document number, or **XPath on the document…**. Operators: in list / not in list (`RM, RX`), `=`, `≠`, is zero / empty, is not zero, `<`, `>`, is empty, is not empty, matches regex. **↑** / **↓** reorder the rules; the rule name shows in the log and in the status message.
+**Conditions** — every condition of a rule must match (*if … and …*). Fields: JDE document type, resolved document type, processing type (raw spool value), invoice amount, company, activity code, type piece, customer number, document number, or **XPath on the document…**. Operators: in list / not in list (`RM, RX`), `=`, `≠`, is zero / empty, is not zero, `<`, `>`, is empty, is not empty, matches regex. A line is dragged to reorder the rules; the rule name shows in the log and in the status message.
 
 **XPath on the document…** takes an element name or a path, read from the document's root element (the *Burst Key* element):
 
@@ -773,7 +1055,7 @@ The **PDF Template** group picks the **PDF layout** applied when this document i
 The resolution chain at render time is therefore: this field → `global.defaultPdfTemplate` → `built-in`. Every stored invoice carries the document name in `F564231.UHTMPL`, so the PDF generator re-renders on demand against the layout that was active for that document.
 
 :::tip[Editing the layout itself]
-The visual editor — section list, per-section drawer, live preview, block sections — lives on [Management → PDF Templates](./pdf-templates.md). Open it once to author or tune a layout, then come back here to point the document at it. A single layout can serve many documents.
+The visual editor — the sections in print order, the real PDF in the middle, the blocks — lives on [Setup → Documents → PDF templates](./pdf-templates.md). Open it once to author or tune a layout, then come back here to point the document at it. A single layout can serve many documents.
 :::
 
 ### Additional Attachments \{#additional-attachments\}
@@ -787,7 +1069,7 @@ Beyond the main human-readable PDF, a document type can embed **extra files into
 
 A single-brace placeholder reads the spool the same way as the *XPath on the document…* field of a [processing rule](#processing-rules): an element name, or a path such as `{Invoice_Header/Attachment_ID}` read from the document's root, falling back on its last element name when the path finds nothing.
 
-The **`{ }`** button next to the path field opens a searchable token list and inserts the chosen token at the cursor — the invoice catalogue tokens (`{{kco}}`, `{{fedoc}}`, …) and the path constants `%APP_HOME%`, `%ENV%`, `%PROCESS_HOME%` — so you don't have to remember the exact spelling. **Add attachment** adds another row.
+The path field offers a searchable token list and inserts the chosen token at the cursor — the invoice catalogue tokens (`{{kco}}`, `{{fedoc}}`, …) and the path constants `%APP_HOME%`, `%ENV%`, `%PROCESS_HOME%` — so the exact spelling need not be remembered. **Add attachment** adds another row.
 
 :::info[UBL-source templates embed attachments too]
 A template with *Source = UBL* embeds the same PDFs as the XML flow — after validation and before the database insert, so the stored UBL matches what is sent to the PA:
@@ -818,11 +1100,11 @@ A template with *Source = UBL* embeds the same PDFs as the XML flow — after va
 
 ## Tips & best practices
 
-- **Follow the cards from left to right.** They are in the order of a run; a state in red points at the value still missing.
+- **Follow the steps from left to right.** They are in the order of a run; a flagged step points at the value still missing.
 - **Always set defaults** on Document Identification fields — they save you from spool variations that omit a tag occasionally.
-- **One template for a mixed spool.** When a spool mixes B2B and B2C documents, or several activities, set the activity and type with [rules](#activity-and-type-rules) rather than duplicating the template, and check them with *Try on the sample*.
+- **One template for a mixed spool.** When a spool mixes B2B and B2C documents, or several activities, set the activity and type with [rules](#activity-and-type-rules) rather than duplicating the template, and check them with *Try on a sample*.
 - **For UBL sources, use *Suggest*** to bootstrap the regex — it handles the common patterns (digits-only, letters + digits, digits + letters + digits). Tweak by hand only when the format is unusual.
 - **Leave Processing Type empty** unless this template needs to override the per-document-type default; this keeps the configuration in one place.
-- For new document types, **start by loading an XML sample**, configure *Source* and *Identification* using the picker, then test on a few documents before tuning the XSL chain in *UBL*.
+- For new document types, **start by loading a sample**, set *Source* and *Identification* by picking its elements, then test on a few documents before tuning the XSL chain in *UBL*.
 - The **Burst Key is the most critical XML field** — getting it wrong produces either one giant document or no documents at all.
-- **Edit the PDF layout on its own page.** [PDF Templates](./pdf-templates.md) hosts the visual editor with the live preview; the *Output* step just picks the right one. Sharing one layout across several documents avoids editing N copies when a legal mention or a column set changes.
+- **Edit the PDF layout on its own page.** [PDF templates](./pdf-templates.md) hosts the visual editor with the real PDF; the *Output* step just picks the right one. Sharing one layout across several documents avoids editing N copies when a legal mention or a column set changes.

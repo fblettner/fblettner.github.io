@@ -25,6 +25,8 @@ In **Nomaflow → Jobs**, the Nomajde jobs are listed inside the *nomajde* appli
 | Monitoring | Check the JDE servers | `nomajde-jde-health` |
 | Monitoring | Platform snapshot | `nomajde-platform-snapshot` |
 | Monitoring | Platform reading (kept answers) | `nomajde-platform-reading` |
+| Monitoring | Database snapshot | `nomajde-db-snapshot` |
+| Monitoring | Database active sessions sampling | `nomajde-db-sampling` |
 | Monitoring | Watch the instances | `nomajde-instances-watch` |
 | Tools | Re-merge security (all roles) | `nomajde-remerge-security-all` |
 | Tools | Run a JDE report | `nomajde-ais-report` |
@@ -68,15 +70,32 @@ Runs the health check of the JD Edwards servers through Server Manager at once, 
 
 ## Platform snapshot \{#platform-snapshot\}
 
-Keeps the platform's figures of the moment, so that their trend can be read in the **Capacity** tab of the [Platform synthesis](./synthesis.md): users online, sessions, instances running, response time and timeouts of the business functions, requests waiting, the enterprise servers' processor and memory in use and their kernels, the Java heap of the web and AIS instances (used and its maximum), cache, the database's sessions, blocked sessions, load and size, and the day's batch jobs — in error and waiting included. One row per figure in the Nomajde database, kept **400 days**.
+Keeps the platform's figures of the moment, so that their trend can be read in the **Capacity** tab of the [Platform synthesis](./synthesis.md): users online, sessions, instances running, response time and timeouts of the business functions, requests waiting, the enterprise servers' processor (the busiest one's, and each server's under its name) and memory in use and their kernels, the Java heap of the web and AIS instances (used and its maximum), cache, the database's sessions, blocked sessions, load and size, and the day's batch jobs — in error and waiting included. One row per figure in the Nomajde database, kept **400 days**.
 
 Hourly as shipped, **off** until it is turned on. A source that does not answer leaves its figures out of that snapshot and is named in the run; the run fails only when nothing could be read. Read-only on JD Edwards.
 
 ## Platform reading (`nomajde-platform-reading`) \{#platform-reading\}
 
-Reads the platform ahead of time — the architecture (in English and in French), the servers, the performance, each section of the database audit, the capacity and its history, the server sizes and the proposed improvements — and keeps the answers. [Platform synthesis](./synthesis.md) and its pages then open at once on that reading, with the moment it was made; their **Read again** still reads live and replaces it for everybody.
+Reads the platform ahead of time — the architecture (in English and in French), the servers, the performance, the main sections of the database audit (instance, size, tablespaces, activity, sessions, redo logs, objects), the capacity and its history, the server sizes and the proposed improvements — and keeps the answers. [Platform synthesis](./synthesis.md) and its pages then open at once on that reading, with the moment it was made; their refresh button still reads live and replaces it for everybody.
 
 Daily at 06:00 as shipped, **off** until its schedule is switched on. A part that fails does not stop the others. With several JD Edwards, one run keeps a reading for each database of the JD Edwards connector. Read-only on JD Edwards. It is in the Jobs folder of the Nomajde menu as **Platform reading (kept answers)**, held by the predefined role **Platform operator**; its schedule is switched on from **Nomaflow → Jobs**. Details: [`nomajde-platform-reading`](../nomaflow/bundled-jobs.md#nomajde-platform-reading).
+
+## Database snapshot \{#db-snapshot\}
+
+Keeps the JD Edwards database's counters of the moment — where its time went, every wait that is not idle, its reads and commits, its processors, each tablespace's room, the statements at work, and each JD Edwards table's physical reads (its indexes and LOBs counted with it, with a fingerprint of its storage that tells a counter that started again). The **Over time** tab of the [Database audit](./monitoring/database-audit.md#over-time) then tells a busy quarter of an hour from the night and says how fast each tablespace fills; the [platform synthesis](./synthesis.md#reads) says where the reads went. Oracle only, from the database's own views: no Diagnostics Pack. Kept **35 days** in the Nomajde database.
+
+Every 15 minutes as shipped, **off** until its schedule is switched on. Read-only on JD Edwards. It is in the Jobs folder of the Nomajde menu as **Database snapshot**.
+
+## Database active sessions sampling \{#db-sampling\}
+
+Looks at the JD Edwards database's active sessions every few seconds for a while — the busy hour —: who (program, module, machine, user), on a processor or waiting on what, which statement, blocked by which session, on which object. It does what Oracle's Active Session History does, by reading the sessions themselves: no Diagnostics Pack. A run is summed up in the [Over time](./monitoring/database-audit.md#over-time) tab of the Database audit, where a run can also be started for 15 minutes to 2 hours and stopped — it then ends at its next sample, keeping what it sampled. Kept **30 days** in the Nomajde database.
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| **For how long (minutes)** | `60` | 15, 30, 60, 120 or 240. |
+| **A sample every (seconds)** | `5` | 5, 10 or 30. |
+
+Weekdays at 09:30 as shipped (*Weekdays at the busy hour*), **off** until its schedule is switched on: set it to the platform's busy hour. Oracle only; read-only on JD Edwards. It is in the Jobs folder of the Nomajde menu as **Database active sessions sampling**.
 
 ## Watch the instances \{#instances-watch\}
 
@@ -118,7 +137,7 @@ Two jobs make a PDF document — in French or in English — and send it by mail
 
 ### Platform synthesis report \{#report-platform\}
 
-The platform synthesis as a document: a summary, what needs attention, the architecture on a landscape page with each server's size, the capacity, what could be improved, what each analysis says — and, when asked, the target on Oracle Cloud Infrastructure with its estimate (see [OCI target](./monitoring/oci-target.md)). A source that did not answer is named in the document. Monthly as shipped (the 1st at 07:00), mailed to the users of the **Platform operator** role. The same document is **Get the report (PDF)** on the [Platform synthesis](./synthesis.md) page.
+The platform synthesis as a document: what slows the platform down and what to do — the causes found by written rules, the heaviest first, and the action plan with owners — then the architecture on a landscape page with each server's size, the capacity, what could be improved and, when asked, the target on Oracle Cloud Infrastructure with its estimate (see [OCI target](./monitoring/oci-target.md)); last, what the reading could not see. A source that did not answer is said in the document. Monthly as shipped (the 1st at 07:00), mailed with the file attached to the users of the **Platform operator** role. The same document is **Get the report (PDF)** on the [Platform synthesis](./synthesis.md#report) page.
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -184,4 +203,4 @@ Each run replaces the target with a full copy; a failed run leaves the previous 
 
 ## Who may run them \{#access\}
 
-An entry shows to whoever may run the job: a role that sets the entry — or its folder — to **Read and change**, or that holds the `job:<id>` permission (rule type **Job** in its [**Other access**](../framework/build/secure/roles-and-permissions.md#other) tab). **Read** alone never shows it: reading never starts anything. Each person who may run the job sees every run of it, not only their own. As shipped, the **Platform operator** role runs *Platform snapshot*, *Platform reading* and *Platform synthesis report*; *Watch the instances*, which may restart or start an instance, is the **Administrator**'s; the **Developer** role runs *Weekly upgrade report* and *Compare with the standard*; the **Administrator** runs them all — see [Predefined roles](./overview.md#roles).
+An entry shows to whoever may run the job: a role that sets the entry — or its folder — to **Read and change**, or that holds the `job:<id>` permission (rule type **Job** in its [**Other access**](../framework/build/secure/roles-and-permissions.md#other) tab). **Read** alone never shows it: reading never starts anything. Each person who may run the job sees every run of it, not only their own. As shipped, the **Platform operator** role runs *Platform snapshot*, *Platform reading*, *Database snapshot*, *Database active sessions sampling* — and may stop a sampling run from the Database audit — and *Platform synthesis report*; the **Reader** runs the two reports only; *Watch the instances*, which may restart or start an instance, is the **Administrator**'s; the **Developer** role runs *Weekly upgrade report* and *Compare with the standard*; the **Administrator** runs them all — see [Predefined roles](./overview.md#roles).

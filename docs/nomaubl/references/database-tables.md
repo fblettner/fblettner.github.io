@@ -357,6 +357,28 @@ Every event written by `RuntimeLogHandler` during XML / UBL / BIP / FTP processi
 | `FERMK2` | Text(30) | Operation — `START` / `END` / failing method name (renamed from `FEMETHOD`). |
 | `FEK74MSG1` | Text(1024) | Status message or error detail (renamed from `FEMESSAGE`). |
 
+### F564263 — Statuses sent (CDAR)
+
+One row per lifecycle status NomaUBL builds and sends to the platform as a CDAR flow: *Payment received* (212 Encaissée) per payment of an issued invoice, the buyer's statuses on a received invoice, *Payment transmitted* (211 Paiement transmis) per payment to a supplier. Listed on the [Statuses sent](../sync/statuses-sent.md) page. A payment never gives two messages.
+
+- **Primary key**: `CSDOC + CSDCT + CSKCO + CSK74RSCD + CSPYID`
+- **Notable**: index on `CSSTAT`; `CSTXFT` carries the CDAR as built (BLOB / BYTEA).
+
+| Field | Type | Description |
+|---|---|---|
+| `CSDOC` / `CSDCT` / `CSKCO` | — | Invoice triplet (PK · FK → F564231). |
+| `CSK74RSCD` | Text(10) | Status sent (`212`, …) (PK). |
+| `CSPYID` | Text(40) | Payment reference in the source (PK). |
+| `CSUKIDSZ` | Text(50) | Message id (CDAR `ExchangedDocument/ID`). |
+| `CSDMTJ` | Date (Julian) | Payment date. |
+| `CSAG` | Integer (BIGINT) | Amount incl. VAT, scaled × 100. |
+| `CSCRCD` | Text(3) | Currency code. |
+| `CSSTAT` | Text(10) | State: `WAITING`, `INVALID`, `READY`, `SENT`, `FAILED`, then `ACCEPTED` or `REFUSED` once the platform acknowledges it. |
+| `CSK74MSG1` | Text(1024) | Last message (findings, platform answer). |
+| `CSPAUID` | Text(50) | Platform flow id of the deposit. |
+| `CSTXFT` | BLOB | CDAR XML. |
+| `CSUSER` / `CSPID` / `CSJOBN` / `CSUPMJ` / `CSTDAY` | — | Audit columns. |
+
 ---
 
 ## E-Reporting domain
@@ -368,12 +390,14 @@ Three tables that record the *(period, flux, company)* declarations submitted to
 One row per generated report. Stores the `<ReportDocument>` XML and the latest known status.
 
 - **Primary key**: `RGUKID` (globally unique sequence — no flux / company component).
-- **Notable**: `RGY56BAR` is `10.1` or `10.3`; `RGDCT` is the document type (`IN` initial, `RE` replacement, `CO` cancellation, `MO` modification); `RGTXFT` carries the generated XML as **UTF-8 bytes** (BLOB / BYTEA).
+- **Notable**: `RGDRIN` is the direction (`1` purchases, issuer role `BY`; `2` sales, `SE`); `RGY56BAR` the flows covered (blank: B2C and B2B international in one report; `B2C` or `B2BINT`: that flow only); `RGUKIDSZ` the platform's flow id of the deposit, polled for its acknowledgement; `RGDCT` is the document type (`IN` initial, `RE` replacement, `CO` cancellation, `MO` modification); `RGTXFT` carries the generated XML as **UTF-8 bytes** (BLOB / BYTEA).
 
 | Field | Type | Description |
 |---|---|---|
 | `RGUKID` | Integer (BIGINT) | Report sequence id (PK). |
-| `RGY56BAR` | Text(10) | Flux code — `10.1` / `10.3`. |
+| `RGDRIN` | Text(1) | Direction — `1` purchases (`BY`), `2` sales (`SE`). |
+| `RGY56BAR` | Text(10) | Flows covered — blank (both), `B2C` or `B2BINT`. |
+| `RGUKIDSZ` | Text(50) | Platform flow id of the deposit. |
 | `RGKCO` | Text(5) | Issuing company code. |
 | `RGDCT` | Text(2) | Document type — `IN` / `RE` / `CO` / `MO`. |
 | `RGEFTJ` | Date (Julian) | Period start. |
@@ -542,6 +566,8 @@ The DDL bundles a small set of indexes that every production deployment should k
 | `F564231_DATE_IX` | F564231 | `UHK74LDDJ` | Date-range queries on the invoice list. |
 | `F564231_CUST_IX` | F564231 | `UHAN8` | Customer-scoped views. |
 | `F564230_UUID_IX` | F564230 | `FEUKIDSZ` | PA UUID look-up after import. |
+| `F564231_5` | F564231 | `UHK74FLEN` | An invoice found by its number — the status poll and the status integrity check. |
+| `F564263_2` | F564263 | `CSSTAT` | The statuses sent by state. |
 | `F564260_PERIOD_IX` | F564260 | `RGKCO`, `RGY56BAR`, `RGEFDJ` | E-Reporting list filters. |
 | `F564262_INV_IX` | F564262 | `RIDOC`, `RIDCT`, `RIKCO`, `RIY56BAR` | "In which report is this invoice?" lookup. |
 | `F564250_ROLE_IX` | F564250 | `USROLE` | User → role join. |

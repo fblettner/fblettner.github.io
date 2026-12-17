@@ -10,148 +10,90 @@ Une **liste personnalisée** est une liste de référence définie par l'opérat
 
 Chaque liste se saisit ligne par ligne, se **complète depuis les tables NomaUBL** (les codes réellement présents dans les documents traités), ou se **synchronise depuis un connecteur** ([API](./api-connectors.md) ou [SQL](./sql-connectors.md)) quand la source de référence se trouve dans un système externe. La même requête / le même endpoint peut alimenter plusieurs listes en passant des paramètres différents par liste.
 
-Les listes personnalisées ont leur propre zone dans la [navigation des Paramètres](./settings-overview.md), **Custom data**, juste après *Reference data* (qui conserve les listes livrées). Comme la plupart des éditeurs des Paramètres, l'éditeur reste en anglais.
+Les listes personnalisées ont leur propre domaine sur l'accueil des [Paramètres](./settings-overview.md), **Données propres**, juste après *Données de référence* (qui conserve les listes livrées).
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 334" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="cl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="cl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="cl-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlcl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nlcl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nlcl-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlcl-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="420" rx="14" fill="url(#cl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Listes personnalisées</text>
-  <rect x="588" y="30" width="100" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="638" y="45" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle">+ Nouvelle liste</text>
-  <rect x="694" y="30" width="86" height="22" rx="5" fill="url(#cl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="737" y="45" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">💾 Enregistrer</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="92" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LISTE</text>
-  <rect x="290" y="82" width="220" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="300" y="98" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">business-units ▾</text>
-  <text x="524" y="98" fill="#64748b" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">id référencé par les Vues de liste</text>
-
-  <text x="240" y="128" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Lignes</text>
-
-  <rect x="240" y="142" width="540" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="157" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE · LIBELLÉ FR · LIBELLÉ EN · ⌫</text>
-
-  <rect x="240" y="168" width="540" height="24" rx="5" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="184" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">PAR</text>
-  <rect x="320" y="172" width="200" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="328" y="184" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Paris</text>
-  <rect x="528" y="172" width="200" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="536" y="184" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Paris</text>
-  <text x="752" y="184" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-
-  <rect x="240" y="194" width="540" height="24" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="210" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">LYO</text>
-  <rect x="320" y="198" width="200" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="328" y="210" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Lyon</text>
-  <rect x="528" y="198" width="200" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="536" y="210" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Lyon</text>
-  <text x="752" y="210" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-
-  <rect x="240" y="220" width="540" height="24" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="236" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">MRS</text>
-  <rect x="320" y="224" width="200" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="328" y="236" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Marseille</text>
-  <rect x="528" y="224" width="200" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="536" y="236" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Marseille</text>
-  <text x="752" y="236" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-
-  <rect x="240" y="252" width="140" height="24" rx="5" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="310" y="268" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">+ Ajouter une ligne</text>
-
-  <line x1="240" y1="288" x2="780" y2="288" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="310" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Source de sync <text fill="#64748b" fontSize="9" fontStyle="italic">(optionnelle)</text></text>
-
-  <text x="240" y="336" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CONNECTEUR</text>
-  <rect x="330" y="326" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="340" y="341" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">erp-master · SQL ▾</text>
-  <text x="548" y="341" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">REQUÊTE</text>
-  <rect x="600" y="326" width="180" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="610" y="341" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">listBusinessUnits ▾</text>
-
-  <text x="240" y="368" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE</text>
-  <rect x="290" y="358" width="120" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="300" y="373" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">MCU</text>
-  <text x="420" y="373" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ FR</text>
-  <rect x="490" y="358" width="120" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="500" y="373" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">DESCRIPTION_FR</text>
-  <text x="620" y="373" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ EN</text>
-  <rect x="685" y="358" width="95" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="695" y="373" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">DESCRIPTION_EN</text>
-
-  <text x="240" y="400" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PARAMS</text>
-  <rect x="296" y="390" width="320" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="306" y="405" fill="#e2e8f0" fontSize="9" fontFamily="ui-monospace, monospace">company=00070; activeOnly=Y</text>
-  <rect x="626" y="390" width="150" height="22" rx="5" fill="url(#cl-g-blue)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="701" y="405" fill="#e2e8f0" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">↻ Synchroniser</text>
-
-  <rect x="240" y="420" width="540" height="14" rx="3" fill="rgba(74,222,128,0.10)" stroke="rgba(74,222,128,0.40)" strokeWidth="1"/>
-  <text x="248" y="431" fill="#4ade80" fontSize="9" fontFamily="ui-monospace, monospace">✓ 47 ligne(s) synchronisée(s) depuis erp-master · listBusinessUnits</text>
-
-  <rect x="20" y="82" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Id de liste</text>
-  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">référencé par les Vues de liste</text>
-  <line x1="220" y1="98" x2="290" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cl-arrow)"/>
-
-  <rect x="20" y="168" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="183" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">code → FR / EN</text>
-  <text x="30" y="196" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lignes du picker + libellés</text>
-  <line x1="220" y1="184" x2="240" y2="180" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cl-arrow)"/>
-
-  <rect x="820" y="252" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="267" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lignes manuelles</text>
-  <text x="830" y="280" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">saisie ligne par ligne</text>
-  <line x1="820" y1="268" x2="780" y2="264" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cl-arrow)"/>
-
-  <rect x="20" y="326" width="200" height="48" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="341" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Sync depuis connecteur</text>
-  <text x="30" y="354" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">API ou SQL</text>
-  <text x="30" y="366" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">remplace les lignes en place</text>
-  <line x1="220" y1="342" x2="330" y2="338" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cl-arrow)"/>
-
-  <rect x="820" y="390" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="405" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une requête, plusieurs listes</text>
-  <text x="830" y="418" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">params par liste</text>
-  <line x1="820" y1="406" x2="780" y2="402" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#cl-arrow)"/>
+  <rect x="220" y="18" width="760" height="288" rx="14" fill="url(#nlcl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Paramètres</text>
+  <rect x="240" y="62" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="284.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Paramètres</text>
+  <text x="341" y="77" fill="#94a3b8" fontSize="10.5" fontFamily="system-ui, sans-serif">Données propres</text>
+  <text x="435.2" y="77" fill="#64748b" fontSize="10.5" fontFamily="system-ui, sans-serif">›</text>
+  <text x="447.2" y="77" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">list-activities</text>
+  <rect x="899" y="62" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
+  <rect x="836" y="62" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="863.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copier</text>
+  <text x="240" y="108" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Activités des factures</text>
+  <rect x="240" y="118" width="128" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="304.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une ligne</text>
+  <rect x="376" y="118" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="429.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Modifier en lot</text>
+  <rect x="490" y="118" width="139" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="559.5" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Nouvelle liste propre</text>
+  <rect x="637" y="118" width="145" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="709.5" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Changer la description</text>
+  <rect x="790" y="118" width="139" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="859.5" y="132.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Supprimer cette liste</text>
+  <rect x="240" y="152" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE</text>
+  <text x="340" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ FRANÇAIS</text>
+  <text x="600" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LIBELLÉ ANGLAIS</text>
+  <rect x="240" y="184" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">STORES</text>
+  <text x="340" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Magasins</text>
+  <text x="600" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Stores</text>
+  <rect x="240" y="214" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">CENTRAL</text>
+  <text x="340" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Centrale</text>
+  <text x="600" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Central</text>
+  <rect x="240" y="244" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">WEB</text>
+  <text x="340" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Vente en ligne</text>
+  <text x="600" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Online sales</text>
+  <text x="240" y="290" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Une ligne ouvre sa fiche : code et libellés</text>
+  <rect x="20" y="120" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="135" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une liste, ses codes</text>
+  <text x="30" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ajoutés, modifiés, supprimés</text>
+  <line x1="200" y1="137.0" x2="250" y2="192" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlcl-arrow)"/>
+  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Deux libellés</text>
+  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">code — libellé dans les grilles</text>
+  <line x1="200" y1="247.0" x2="340" y2="236" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlcl-arrow)"/>
+  <rect x="1000" y="50" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="65" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">La liste elle-même</text>
+  <text x="1010" y="78" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">créer, décrire, supprimer</text>
+  <line x1="1000" y1="67.0" x2="929" y2="129" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlcl-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Utilisée par une vue</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">filtres et listes de choix</text>
+  <line x1="1000" y1="247.0" x2="780" y2="236" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlcl-arrow)"/>
 </svg>
 
 ---
 
-## Sélecteur de liste
+## La liste et ses codes \{#rows\}
 
-La page liste toutes les listes personnalisées définies. Choisir une liste pour l'éditer ; **+ Nouvelle liste** au-dessus du tableau crée une entrée amorcée avec une ligne vide.
-
-| Champ | Description |
-|---|---|
-| **Liste** | Liste déroulante de toutes les listes personnalisées (`name`). Le nom est l'identifiant référencé par l'éditeur [Vues de liste](./list-views.md) — choisir une liste ici revient à l'éditer, indiquer le même nom dans une spec de colonne sous *Vues de liste* relie la colonne à cette liste. |
-| **+ Nouvelle liste** | Crée une nouvelle liste. Une boîte *Nom* demande l'identifiant ; ce nom est la valeur que les specs de colonne référenceront. |
-| **Enregistrer** | Écrit la liste active. Basculer sur une autre liste avant l'enregistrement perd les modifications non enregistrées. |
-
----
-
-## Lignes
-
-Le tableau de lignes est le contenu canonique de la liste. Une ligne par entrée, trois colonnes.
+Accès : **Paramétrage → Administration → Paramètres → Données propres**, puis la liste ; **+ Nouveau** sur l'accueil des Paramètres, ou **Nouvelle liste propre** au-dessus de la grille d'une liste, en crée une — son nom est l'identifiant auquel les [vues de liste](./list-views.md) font référence. La liste s'ouvre dans une grille, une ligne par code :
 
 | Colonne | Description |
 |---|---|
-| **Code** | La valeur stockée — ce que la cellule de la colonne porte dans la grille (par ex. `PAR`, `MCU0070`, `01`). |
-| **Libellé FR** | Libellé français rendu à côté du code dans le picker et dans la cellule (`code — libellé`). Obligatoire. |
-| **Libellé EN** | Libellé anglais rendu quand la locale active commence par l'anglais. Optionnel — quand vide, le libellé FR est réutilisé. |
-| **⌫** | Retire la ligne. |
+| **Code** | La valeur enregistrée — ce que contient la cellule de la colonne dans la grille (par ex. `PAR`, `MCU0070`, `01`). |
+| **Libellé français** | Libellé affiché à côté du code dans la liste de choix et dans la cellule (`code — libellé`). |
+| **Libellé anglais** | Libellé affiché quand l'interface est en anglais ; vide, le libellé français est repris. |
 
-**+ Ajouter une ligne** en bas ajoute une ligne vide. Les lignes sont triées alphabétiquement par code dans les dropdowns et les pickers ; l'éditeur préserve l'ordre d'ajout pour permettre un réordonnancement manuel.
+**+ Ajouter une ligne** ajoute un code, **Modifier en lot** change plusieurs lignes d'un coup, une ligne ouvre sa fiche et son menu la supprime. **Changer la description** réécrit la ligne affichée sous le nom de la liste ; **Supprimer cette liste** retire la liste après confirmation. Les codes sont triés dans les listes de choix.
 
 ---
 

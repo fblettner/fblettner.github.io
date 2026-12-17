@@ -91,6 +91,6 @@ Un point d'accès qui se connecte lui-même — un appel à `/tokenrequest` — 
 
 1. *Liberty → Connecteurs → `ais_connection` → Test*, point d'accès `get_token_for_ais` : `200` et un jeton. Le Test se connecte d'abord ; une connexion refusée affiche le statut et le message d'AIS.
 2. N'importe quel point d'accès de lecture (une table, un formulaire) : les lignes reviennent.
-3. Un Service à étapes de formulaire — les [intégrations ERP](../../../nomaubl/liberty/erp-integrations.md) en mode test, par exemple.
+3. Un Service à étapes de formulaire — les [intégrations ERP](../../../nomaubl/management/erp-integrations.md) en mode test, par exemple.
 
 L'onglet Test envoie le connecteur **tel que l'éditeur le tient** : après une modification du fichier (une mise à jour, un rechargement), fermer le connecteur et le rouvrir avant de tester.

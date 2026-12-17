@@ -8,6 +8,8 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, fonctions m
 
 **Supervision → Performance** répond à une seule question : **qu'est-ce qui ralentit la plateforme JD Edwards maintenant, et par où commencer ?** La page lit Server Manager, la base de données et les références croisées — en direct, en lecture seule, en sept secondes environ — et traduit les chiffres en une courte liste de conseils, le plus lourd d'abord. Chaque ligne dit ce qui a été mesuré, ce que cela signifie et que faire.
 
+**Synthèse de la plateforme (PDF)**, à côté du bouton d'actualisation, produit le rapport de [synthèse de la plateforme](../synthesis.md#report) : ce qui ralentit la plateforme — les conseils de cette page comptent parmi les causes — et ce qu'il faut faire, avec le plan d'actions.
+
 ---
 
 ## Vue d'ensemble
@@ -23,9 +25,11 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, fonctions m
   <rect x="220" y="20" width="760" height="420" rx="14" fill="url(#nperf-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Performance</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Ce qui ralentit la plateforme JD Edwards maintenant, et par où commencer.</text>
-  <rect x="907" y="34" width="53" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="933.5" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Relire</text>
-  <text x="897" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Lu à 14:02</text>
+  <rect x="936" y="34" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="948" y="48.5" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <text x="897" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Mis à jour à 14:02</text>
+  <rect x="612" y="34" width="190" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="707" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Synthèse de la plateforme (PDF)</text>
   <line x1="232" y1="74" x2="968" y2="74" stroke="#1f2937" strokeWidth="1"/>
   <rect x="240.0" y="86" width="137.6" height="40" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
   <text x="250.0" y="105" fill="#4a9eff" fontSize="15" fontWeight="700" fontFamily="system-ui, sans-serif">12 480</text>
@@ -82,7 +86,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, fonctions m
   <text x="252" y="404" fill="#64748b" fontSize="7" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">COMMENT LIRE CETTE PAGE</text>
   <text x="252" y="417" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">• Chaque chiffre est l'instant présent ou un compteur depuis le démarrage des serveurs : pas encore d'historique. • Seuils …</text>
   <rect x="1000" y="36" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="51" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Relire</text>
+  <text x="1010" y="51" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Actualiser (↻)</text>
   <text x="1010" y="64" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une lecture en direct, ~7 s</text>
   <line x1="1000" y1="53.0" x2="960" y2="44" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nperf-arrow)"/>
   <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
@@ -121,7 +125,7 @@ keywords: [Nomajde, JD Edwards, JDE E1, performance, Server Manager, fonctions m
 
 Neuf chiffres ouvrent la page : **appels de fonctions métier**, **secondes passées dedans**, **ms par appel**, **dépassements de délai**, **requêtes en attente**, **% mémoire Java, le plus haut**, **% réussite du cache, le plus bas**, **% réussite du cache de la base** et **sessions bloquées**. Un chiffre passe en orange ou en rouge au-delà de son seuil.
 
-La page s'ouvre aussitôt sur la lecture que conserve le serveur — la dernière, faite par la [tâche de lecture de la plateforme](../jobs.md#platform-reading) ou par le dernier **Relire**, quel qu'en soit l'auteur — et l'en-tête en indique l'heure (*Lu à 14:02*, avec le jour quand elle date d'avant aujourd'hui) : un chiffre ancien n'est jamais pris pour l'état présent. **Relire**, en haut à droite, relit en direct, quelle que soit la durée, et remplace la lecture conservée pour tous les utilisateurs. Tant qu'aucune lecture n'est conservée, la première ouverture lit en direct. Les pages de la supervision — Synthèse de la plateforme, Architecture, Analyse de la plateforme, Performance et Audit de la base de données — partagent leurs lectures : ce qu'une page a lu, les autres l'affichent aussitôt, et ce qu'une page relit est à jour dans les autres.
+La page s'ouvre aussitôt sur la lecture que conserve le serveur — la dernière, faite par la [tâche de lecture de la plateforme](../jobs.md#platform-reading) ou par la dernière actualisation, quel qu'en soit l'auteur — et l'en-tête en indique l'heure (*Mis à jour à 14:02*, avec le jour quand elle date d'avant aujourd'hui) : un chiffre ancien n'est jamais pris pour l'état présent. Le bouton d'actualisation (**↻**), en haut à droite, relit en direct, quelle que soit la durée, affiche *Lecture…* pendant ce temps, et remplace la lecture conservée pour tous les utilisateurs ; une lecture se poursuit quand on quitte la page, qui affiche la réponse dès qu'elle arrive. Tant qu'aucune lecture n'est conservée, la première ouverture lit en direct. Les pages de la supervision — Synthèse de la plateforme, Architecture, Analyse de la plateforme, Performance et Audit de la base de données — partagent leurs lectures : ce qu'une page a lu, les autres l'affichent aussitôt, et ce qu'une page relit est à jour dans les autres.
 
 ---
 
@@ -173,7 +177,7 @@ L'encadré du bas de page en donne les limites :
 
 ## Accès \{#access\}
 
-La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit ; **Détails** ne demande rien de plus. Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./server-manager.md#connection)) et la base de JD Edwards.
+La page s'affiche pour les rôles qui détiennent son entrée de menu, qui donne les fonctions avec lesquelles elle lit ; **Détails** ne demande rien de plus. Elle lit Server Manager par le pool `jde_server_manager` (voir [Server Manager](./server-manager.md#connection)) et la base de JD Edwards. **Synthèse de la plateforme (PDF)** demande le droit d'exécuter les rapports de l'application.
 
 L'assistant connaît ce qu'affiche la page — le conseil le plus lourd — et propose ses propres questions : *Que faut-il regarder en premier, et pourquoi ?* Voir [Assistant IA](../ai-assistant.md).
 

@@ -8,6 +8,8 @@ keywords: [NomaUBL, JD Edwards, JDE, base de données, JDBC, Oracle, BIP, BI Pub
 
 Cet écran configure l'accès à la **base JD Edwards** que NomaUBL interroge pendant l'extraction des **sorties BIP (BI Publisher)** — BLOB XML de données et PDF générés. Il définit la connexion JDBC, les identifiants, le schéma cible et les trois tables BIP JDE que NomaUBL parcourt pour récupérer le payload d'un job.
 
+Accès : **Paramétrage → Administration → Paramètres → Plateforme → Base JD Edwards** (paramètre `db-jde`).
+
 :::info[Page spécifique à JD Edwards]
 Cette page fait partie des composants **spécifiques à JDE** de NomaUBL. Les autres pages de Configuration sont indépendantes de la source (JDE, SAP, NetSuite, ERP personnalisé) ; celle-ci ne s'applique que quand la source est JD Edwards.
 :::

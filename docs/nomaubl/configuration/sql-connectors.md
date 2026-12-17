@@ -26,7 +26,7 @@ The editor shows its **three sections as step cards** across the top. Each card 
 
 ## Opening the editor
 
-- *Settings* → **+ Add SQL** in the page header to create a new SQL connector.
+- Access: **Setup → Administration → Settings → SQL connectors**, then the connector; **+ New** on the Settings home creates one. The queries are edited as a [list of entries](./settings-overview.md#lists-of-entries).
 - Existing SQL connectors are cards of the **SQL connectors** area of the navigation, with an `sql` badge — click one to open the editor.
 
 ---
@@ -237,7 +237,7 @@ Stripping the quotes is **not** a substitute for the standard Oracle non-blank-p
 
 ## Card 3 — Test
 
-A built-in runner that executes the selected query against the live database and shows the result.
+A built-in runner that executes the selected query against the live database and shows its rows. A test runs the connector **as saved**: save or discard the changes first.
 
 | Element | Description |
 |---|---|
@@ -268,6 +268,8 @@ NomaUBL ships a **`jde-sql`** connector with ready-made queries on JD Edwards En
 | `getUDC` — *UDC values* | No | Values of a user-defined code (`F0005`) for a product code (`drsy`) and a code type (`drrt`), as `CODE`, `LABEL_FR`, `LABEL_EN` — ready to feed a [custom list](./custom-lists.md). Uses `{{ctlSchema}}`. |
 | `updateInvoiceStatus` — *Update invoice status* | Yes | Puts the receivable lines of an invoice (`F03B11`, by `doc`, `dct`, `kco`) on pay status `H` and stops dunning letters for them (`RPDNLT = 'N'`), except lines already paid (`P`). Meant for an [action binding](../management/actions.md) on a disputed invoice. Uses `{{schema}}`. |
 | `getCompanies` — *Companies* | No | JDE companies (`F0010`) with their names, as `CODE`, `LABEL_FR`, `LABEL_EN`. It feeds the shipped `list-companies` [custom list](./custom-lists.md#ready-made-lists), which drives the company pickers (VAT declaration, audit report, extraction, status retrieval). Uses `{{schema}}`. |
+| `getPayments` — *Payments received* | No | Receipts applied to invoices (`F03B14`) by receipt date (`F03B13`), one row per receipt and invoice, voided receipts left out, as `DOC`, `DCT`, `KCO`, `PAYMENT_ID`, `PAYMENT_DATE`, `AMOUNT`, `CURRENCY`. Read by the payments job, which sends status 212 Encaissée — see [E-invoicing › Payments](./system/einvoicing.md#payments). Uses `{{schema}}`. |
+| `getSupplierPayments` — *Supplier payments* | No | Payments made to suppliers (`F0413` / `F0414`) by payment date, one row per payment and supplier invoice (`F0411`), with the supplier's tax id (`F0101`: SIREN, SIRET or VAT number), voided payments left out. Read by the payments job, which sends status 211 Paiement transmis when it is picked as the *Supplier payments query*. Uses `{{schema}}`. |
 
 An upgrade adds the queries the connector lacks and keeps the ones already there; see [Upgrade](../installation/upgrade.md).
 

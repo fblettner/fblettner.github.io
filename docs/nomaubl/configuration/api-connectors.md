@@ -6,7 +6,7 @@ keywords: [NomaUBL, API connectors, REST, OAuth2, OAUTH2, Bearer, API key, Basic
 
 # API Connectors
 
-The **API Connectors** editor is where REST API integrations are declared. A connector is a reusable **"talks to one system" definition** — a base URL, an authentication strategy and a list of endpoints — that the rest of NomaUBL references by name.
+The **API connectors** are where REST API integrations are declared. Access: **Setup → Administration → Settings → API connectors**, then the connector; **+ New** on the Settings home creates one, **Copy** and **Remove** in its bar duplicate or delete it. A connector is a reusable **"talks to one system" definition** — a base URL, an authentication strategy and a list of endpoints — that the rest of NomaUBL references by name.
 
 Connectors are used by the [Action Bindings](../management/actions.md) page to wire a regulatory seller action to a remote API call, by [Notification Rules](../management/notification-rules.md), and by any other NomaUBL feature that needs to invoke an HTTP endpoint. Typical targets are:
 
@@ -16,7 +16,7 @@ Connectors are used by the [Action Bindings](../management/actions.md) page to w
 
 This page applies to documents from any source system — JD Edwards, SAP, NetSuite, custom ERP — once the source is mapped to UBL.
 
-The editor is laid out in **five steps**, shown as cards across the top. Each card gives the state of its step in a few words; a click opens its settings below the cards:
+A connector is laid out in **five stages** across the top. Each stage gives its state in a few words; a click opens its settings below ([how the stages work](./settings-overview.md#section-cards)):
 
 | Step | Card state | Settings |
 |---|---|---|
@@ -26,7 +26,7 @@ The editor is laid out in **five steps**, shown as cards across the top. Each ca
 | **Webhooks** | *Signed* when a shared secret is set, *Not set* otherwise | Inbound webhook URL, shared secret, JSON paths and status map for status updates pushed by the PA. |
 | **Test** | *Try an endpoint* | Built-in runner to call an endpoint with custom parameters and inspect the response. |
 
-The Settings editors of NomaUBL are in English, the connector editor included.
+The endpoints are edited as a [list of entries](./settings-overview.md#lists-of-entries). The field labels are those of NomaUBL's settings reference.
 
 ---
 
@@ -231,7 +231,7 @@ This is the typical choice for **JD Edwards AIS** and most modern PA APIs — No
 The catalogue of HTTP endpoints reachable through this connector. Each endpoint is a card showing its method, name and description; click the header to open or close it. **+ Add endpoint** appends a new one, the red **×** of a card removes it.
 
 :::tip[Expected endpoints]
-A folded **Endpoints NomaUBL uses** block, with a count of those configured (for example `5/7`), lists the platform endpoints NomaUBL knows about — *send* (`import`), *import status*, *invoice statuses*, their `-selfbilled` variants (which route self-billed / purchase-flow documents and fall back to the standard flow), *resolve invoice*, *post status*, the e-reporting submission (`report-import`) and the directory check — marking those already configured and offering a one-click **add** for those missing, so a required endpoint is harder to overlook. Click the title to unfold it. An upgrade also adds to a shipped connector the endpoints it lacks and keeps the existing ones (see [Upgrade](../installation/upgrade.md)).
+The platform endpoints NomaUBL knows about are *send* (`import`), *import status* (`import-status`), *invoice statuses* (`invoice-statuses`), their `-selfbilled` variants (which route self-billed / purchase-flow documents and fall back to the standard flow), *resolve invoice*, *post status*, the e-reporting submission and acknowledgement (`report-import`, `report-status`), the deposit and acknowledgement of the statuses NomaUBL sends as CDAR (`cdar-import`, `cdar-status` — the same flow lookup as `report-status`) and the directory check. Without `cdar-import`, the statuses are built and checked but not sent; without `report-status` or `cdar-status`, their acknowledgement is not followed. An upgrade adds to a shipped connector the endpoints it lacks and keeps the existing ones (see [Upgrade](../installation/upgrade.md)).
 :::
 
 You can use **`{{param}}` placeholders** in URLs, headers, query parameters and bodies. Three placeholders are always available out of the box:
@@ -584,6 +584,8 @@ A JVM restart drops the in-memory dedup cache (10 000 entries × 1 h TTL) — re
 ---
 
 ## Test step \{#test\}
+
+**Try the sign-in** checks the connector's authentication; then pick an endpoint, give its parameters and run it: the status, the address called, the values read from the answer and the answer itself are shown. A test runs the connector **as saved**: save or discard the changes first.
 
 Built-in HTTP runner to call any endpoint of the connector with custom parameter values and inspect the result. Useful for validating an integration before binding it to a regulatory action or a scheduled job.
 

@@ -10,18 +10,19 @@ This screen configures the access to the **database NomaUBL uses to store its ow
 
 The tables hold invoice headers, lines, VAT summary, lifecycle events, validation results, runtime logs, e-reporting data, the auth model (users / roles / sessions / permissions) and the notifications inbox. The default names follow the JDE convention (`F564xxx`) — a legacy of NomaUBL's original deployment alongside JD Edwards — but every table name *and every column name* is configurable, so the connector works equally well in a non-JDE context.
 
-The editor shows its **four sections as step cards** across the top. Each card gives the section's name and its state — the first values set among its fields — and a click shows its fields ([how the cards work](../settings-overview.md#section-cards)):
+The setting shows its **five stages** across the top. Each stage gives its name and its state; a click shows its fields ([how the stages work](../settings-overview.md#section-cards)):
 
 1. **Connection** — database type, JDBC URL, credentials.
 2. **Tables** — schema, the full table catalogue, the *Validate Schema* panel and the detail-storage strategy.
 3. **Columns** — per-table column-name overrides resolved at runtime via `UBLColumnConfig`.
-4. **Initialize** — one-click creation of every NomaUBL table and provisioning of the default `admin` user and roles.
+4. **List Views** — the [list views](../list-views.md) of the grids.
+5. **Initialize** — creation of every missing NomaUBL table and provisioning of the default `admin` user and roles.
 
 ---
 
 ## Opening the editor
 
-- *Settings* → **Platform** area → **NomaUBL database** card (the `db-nomaubl` system template). Its list views have their own card, **List views**, under **Views & UI**.
+- Access: **Setup → Administration → Settings → Platform → NomaUBL database** (the `db-nomaubl` setting). Its stages are **Connection**, **Tables**, **Columns** (the column names by table), **List Views** (also under **Views & UI → List views**) and **Initialize** — see [Stages that act](../settings-overview.md#extra-stages).
 - The configuration is stored as a `db-nomaubl` resource in the main config file. Saving the form writes it back through the standard Settings save flow.
 
 ---
@@ -262,9 +263,9 @@ The command parses the UBL document already kept on each invoice header and re-i
 
 ## Card 3 — Columns
 
-The Columns section is a per-table editor that overrides **column names** at runtime via `UBLColumnConfig`. Every Java sub-handler that reads or writes a NomaUBL column resolves its name through `cols.<accessor>` instead of hardcoded literals — so renaming a column in the database (and recording it here) keeps the application running without a recompile.
+The **Columns** stage lists the column names table by table (*Column names*), found by a few letters, one line per column: **Column**, **Table**, **Type**, **Standard name** and **Name in your database** — typed only where the database names the column differently; blank = the standard name. It overrides **column names** at runtime via `UBLColumnConfig`. Every Java sub-handler that reads or writes a NomaUBL column resolves its name through `cols.<accessor>` instead of hardcoded literals — so renaming a column in the database (and recording it here) keeps the application running without a recompile.
 
-The editor groups overrides by table and exposes the same accessor names referenced by Java code. The default values match the JDE `F564xxx` columns (`UHKCO`, `FETXFT`, `RGUKID`, …); changing them is a customer-side concern and rarely needed unless the schema diverges from the bundled DDL.
+The overrides are grouped by table. The default values match the JDE `F564xxx` columns (`UHKCO`, `FETXFT`, `RGUKID`, …); changing them is a customer-side concern and rarely needed unless the schema diverges from the bundled DDL.
 
 The **Tables** view of the [Developer](../../references/developer.md) page (*Documentation → Developer*) lists, for every table and column, its accessor, its configuration key and every Java call site that writes or reads it, by flow. Generated at build time, no manual upkeep.
 
@@ -276,8 +277,8 @@ One-click bootstrap of a fresh NomaUBL database.
 
 | Element | Description |
 |---|---|
-| **Initialize Database** button | Creates every NomaUBL table that does not yet exist and bootstraps the default `admin` user along with the `admin` and `viewer` roles. With sign-in on, it needs the *Settings access* feature. |
-| **Log area** | Streams the output of the run line by line, with per-prefix colours: `OK:` green for executed statements, `EXISTS:` muted for already-present objects, `FAIL:` / `ERROR:` red for genuine failures. The log area fills the available height. |
+| **Initialize the database** | Creates every NomaUBL table that does not yet exist and bootstraps the default `admin` user along with the `admin` and `viewer` roles, after a confirmation. With sign-in on, it needs the *Settings access* feature. |
+| **Log** | The output of the run line by line: `OK:` for executed statements, `EXISTS:` for already-present objects, `FAIL:` / `ERROR:` for genuine failures. |
 
 The operation is **safe to re-run** — existing tables and users are not modified, so each post-upgrade run only creates the new tables and re-seeds missing default grants — the `admin` role gets back every page it lacks, a page added by a new release included (for example the AI usage view of Diagnostics). Typical lifecycle:
 

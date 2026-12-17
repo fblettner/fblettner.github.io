@@ -1,7 +1,7 @@
 ---
 title: Rôles et permissions
 description: "Les rôles de Liberty Next dans Accès → Rôles : les rôles regroupés par application, chacun sur quatre onglets — Menus (Masqué / Lecture / Lecture et modification par dossier ou entrée, une page cochée fonctionnant avec ses fonctions), Autres accès, Périmètre de données, Personnes —, Dupliquer et Supprimer, les rôles prédéfinis qui suivent la livraison, et le périmètre de données qui limite les lignes visibles par un rôle — par société, par tout élément du dictionnaire, à partir d'un attribut de l'utilisateur."
-keywords: [Liberty Next, rôles, permissions, Accès, arborescence des menus, lecture, lecture et modification, masqué, autres accès, rôles prédéfinis, suivre la livraison, dupliquer un rôle, supprimer un rôle, liberty:develop, périmètre de données, sécurité par ligne, dd_prefix, attributs utilisateur, "#USER", auth.toml]
+keywords: [Liberty Next, rôles, permissions, Accès, arborescence des menus, lecture, lecture et modification, masqué, autres accès, rôles prédéfinis, suivre la livraison, dupliquer un rôle, supprimer un rôle, liberty:develop, lecteur, liberty_reader, périmètre de données, sécurité par ligne, dd_prefix, attributs utilisateur, "#USER", auth.toml]
 ---
 
 # Rôles et permissions
@@ -344,8 +344,8 @@ Un bloc par application — `crm · toute l'application · 5 visibles sur 7` —
 |---|---|---|
 | **Comme son dossier** / **Par entrée** | **Comme son dossier** : rien en propre, l'entrée reprend le choix de son dossier (l'info-bulle le précise). | **Par entrée** : rien en propre, chaque entrée du dossier décide. |
 | **Masqué** | L'entrée est retirée, même à un rôle en accès complet. | Le dossier et tout ce qu'il contient. |
-| **Lecture** | L'écran s'ouvre avec tout ce qu'il lit : sa requête de lecture, les listes de ses menus déroulants, les onglets de sa fiche, les requêtes de ses tableaux de bord. Une page s'ouvre avec les fonctions que son application déclare en lecture seule. | Toutes les entrées du dossier sans choix propre. |
-| **Lecture et modification** | La lecture, plus tout ce qui écrit ou agit : la mise à jour, la création et la suppression de l'écran, les requêtes et points d'accès d'écriture que lancent ses actions, les fonctions qu'elles appellent, toutes les fonctions d'une page — et **le lancement des tâches**. | Toutes les entrées du dossier sans choix propre. |
+| **Lecture** | L'écran s'ouvre avec tout ce qu'il lit : sa requête de lecture, les listes de ses menus déroulants, les onglets de sa fiche, les requêtes de ses tableaux de bord. Une page et les actions de l'écran reçoivent les fonctions que leur application déclare en lecture seule — un téléchargement, un aperçu, un contrôle. | Toutes les entrées du dossier sans choix propre. |
+| **Lecture et modification** | La lecture, plus tout ce qui écrit ou agit : la mise à jour, la création et la suppression de l'écran, les requêtes et points d'accès d'écriture que lancent ses actions, les autres fonctions qu'elles appellent, toutes les fonctions d'une page — et **le lancement des tâches**. | Toutes les entrées du dossier sans choix propre. |
 
 **fonctionne.** Une entrée que verront les titulaires du rôle porte l'étiquette verte *fonctionne* ; son survol détaille ce que donne le choix — *La lecture donne :* …, *La modification ajoute :* …. Un dossier indique combien de ses entrées sont visibles (`3 visibles sur 3`).
 
@@ -370,7 +370,7 @@ Un rôle écrit avec une permission par entrée et par requête — à la main o
 
 ### Une page livrée par une application \{#pages\}
 
-Cocher une page suffit à la faire fonctionner. Une page lit et agit par les fonctions de son application, et son entrée de menu les donne, relevées dans la page elle-même : en **Lecture**, les fonctions que l'application déclare en lecture seule ; en **Lecture et modification**, toutes. Une fonction que l'application ne déclare pas en lecture seule demande **Lecture et modification** : une page en **Lecture** n'agit jamais. Une page du framework demande sa propre permission, que l'entrée donne de la même façon — l'Explorateur sur un modèle `explorer:<app>:<model>`, les pages des tâches `nomaflow:view`, celles des tests `tests:view`.
+Cocher une page suffit à la faire fonctionner. Une page lit et agit par les fonctions de son application, et son entrée de menu les donne, relevées dans la page elle-même : en **Lecture**, les fonctions que l'application déclare en lecture seule ; en **Lecture et modification**, toutes. Une fonction que l'application ne déclare pas en lecture seule demande **Lecture et modification** : une page en **Lecture** n'agit jamais. Les actions d'un écran suivent la même règle : une fonction appelée par l'une d'elles qui ne fait que lire — télécharger un fichier, afficher l'aperçu d'un document, lancer un contrôle — est accordée par la **Lecture**, si bien qu'un lecteur peut télécharger, prévisualiser ou ouvrir ce que l'écran propose ; ses autres fonctions demandent **Lecture et modification**. Une page du framework demande sa propre permission, que l'entrée donne de la même façon — l'Explorateur sur un modèle `explorer:<app>:<model>`, les pages des tâches `nomaflow:view`, celles des tests `tests:view`.
 
 ---
 
@@ -396,9 +396,13 @@ Cocher une page suffit à la faire fonctionner. Une page lit et agit par les fon
 
 ## Rôles prédéfinis \{#predefined\}
 
-Les applications livrent des rôles prêts à l'emploi — NomaSX1 un *Auditeur*, un *Responsable sécurité*, un *Gestionnaire des licences*, un *Administrateur* ; NomaJDE un *Gestionnaire des données de base*, un *Administrateur de la sécurité*, un *Développeur*, un *Exploitant de la plateforme*, un *Responsable de bascule*, un *Administrateur* ; NomaUBL, NomaHub et Fichiers les leurs —, et Liberty Next un rôle à lui, le *Développeur Liberty* (voir [Développeurs](./developers.md#role)). **Ajouter un rôle prédéfini…** présente ceux qui ne sont pas encore ajoutés, par application ; en choisir un l'ouvre comme un nouveau rôle, nom, description et droits renseignés, prêt à **Enregistrer**. La liste suit les applications installées et couvertes par la licence : une installation ou une mise à niveau apporte leurs nouveaux rôles prédéfinis.
+Les applications livrent des rôles prêts à l'emploi — NomaSX1 un *Auditeur*, un *Responsable sécurité*, un *Gestionnaire des licences*, un *Administrateur* ; NomaJDE un *Gestionnaire des données de base*, un *Administrateur de la sécurité*, un *Développeur*, un *Exploitant de la plateforme*, un *Responsable de bascule*, un *Lecteur*, un *Administrateur* ; NomaUBL, NomaHub et Fichiers les leurs —, un lecteur de toutes les applications, *Lecteur – toutes applications*, et Liberty Next un rôle à lui, le *Développeur Liberty* (voir [Développeurs](./developers.md#role)). **Ajouter un rôle prédéfini…** présente ceux qui ne sont pas encore ajoutés, par application ; en choisir un l'ouvre comme un nouveau rôle, nom, description et droits renseignés, prêt à **Enregistrer**. La liste suit les applications installées et couvertes par la licence : une installation ou une mise à niveau apporte leurs nouveaux rôles prédéfinis.
 
 Un rôle prédéfini désigne des dossiers du menu en **Lecture** ou en **Lecture et modification** — qui donnent ce dont leurs écrans et leurs pages ont besoin —, plus les quelques droits qu'aucune entrée ne donne, comme la cloche des notifications ou les fichiers d'un rapport. Il ne retire jamais rien : une même personne peut détenir plusieurs rôles — un responsable sécurité qui gère aussi les licences — et **leurs droits s'additionnent**.
+
+### Les lecteurs \{#readers\}
+
+**Lecteur – toutes applications** (`liberty_reader`) consulte NomaSX1, NomaJDE, NomaUBL et les tâches : tous les écrans, pages et tableaux de bord, l'explorateur de données, l'actualisation des lectures des pages, les rapports — ceux de la page **Rapports** et les tâches qui ne font que produire un rapport. Il ne modifie rien : aucune instance JD Edwards redémarrée, aucun INI lu, aucun projet OMW, aucun plan de sécurité appliqué, aucun échantillonnage de la base, aucun statut NomaUBL demandé à la plateforme. NomaHub et Fichiers n'en font pas partie : ils ont leurs propres droits. Le *Lecteur* de NomaJDE fait de même sur NomaJDE seule, et l'*Auditeur* de NomaSX1 en est le lecteur, *Revue des licences* comprise. Pour qu'un lecteur fasse une chose de plus — lancer l'échantillonnage de la base —, **Dupliquer** le rôle et ajouter ce droit à la copie.
 
 ### Un rôle prédéfini suit la livraison \{#follow\}
 

@@ -167,6 +167,8 @@ NomaUBL est une **plateforme mono-tenant, on-premise** qui couvre l'intégralit�
   </div>
 </div>
 
+NomaUBL s'ouvre depuis le sélecteur d'applications, dans le groupe *Facturation électronique* : les écrans passent par l'API de NomaUBL au nom de l'utilisateur connecté, et le serveur conserve les données, le paramétrage et les traitements — voir [L'application en un coup d'œil](#at-a-glance) et la [carte du menu](#menu-map).
+
 ---
 
 ## Le pipeline complet, sur une seule plateforme
@@ -494,9 +496,9 @@ Différentes équipes utilisent la plateforme pour des raisons différentes. Nom
 
 | Profil | Surface principale | Bénéfice |
 |---|---|---|
-| **Finance & Comptabilité** | Onglet *Application* — Dashboard, E-Invoicing, E-Reporting | Opérations facture au quotidien sans sortir de NomaUBL : émettre, instruire, reprendre, relancer. |
-| **IT & Intégration** | Onglets *Sync*, *Processing*, *Management* — et la CLI | Passes par lots fiables, erreurs observables, configurations déployables. |
-| **Conformité & Audit** | Onglet *References* + *History* sur chaque facture | Une trace d'audit complète et signée de chaque état et décision — locale, requêtable, append-only. |
+| **Finance & Comptabilité** | *Au quotidien* — Synthèse de la facturation, E-Invoicing, E-reporting, Déclaration de TVA | Opérations facture au quotidien sans sortir de NomaUBL : émettre, instruire, reprendre, relancer. |
+| **IT & Intégration** | *Synchronisation*, *Intégrité*, *Traitement*, *IT*, *Paramétrage* — et la CLI | Passes par lots fiables, erreurs observables, configurations déployables. |
+| **Conformité & Audit** | *Documentation*, *Rapports* + l'*Historique* de chaque facture | Une trace d'audit complète et signée de chaque état et décision — locale, requêtable, append-only. |
 
 ---
 
@@ -533,16 +535,16 @@ Différentes équipes utilisent la plateforme pour des raisons différentes. Nom
   <div style={{padding: '20px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', position: 'relative'}}>
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>1</div>
     <div style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#4a9eff', fontWeight: 700, marginBottom: '8px'}}>Installer</div>
-    <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Provisionner un environnement</div>
-    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Lancer <code>java -jar nomaubl.jar -install /opt/nomaubl/demo</code> pour créer l'arborescence, le framework XSL embarqué et la configuration de départ.</div>
-    <Link to="/nomaubl/management/command-line" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Ligne de commande</Link>
+    <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Installer le serveur et l'application</div>
+    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Lancer <code>nomaubl.sh install /opt/nomaubl/demo</code> pour créer l'arborescence, le framework XSL embarqué et la configuration de départ, puis installer l'application NomaUBL dans Liberty Next.</div>
+    <Link to="/nomaubl/installation/overview" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Installation</Link>
   </div>
   <div style={{padding: '20px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', position: 'relative'}}>
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>2</div>
     <div style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#4a9eff', fontWeight: 700, marginBottom: '8px'}}>Configurer</div>
     <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Connecter vos données</div>
-    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Éditer <code>config.json</code> pour pointer vers la base, la source ERP, la Plateforme Agréée et le serveur SMTP. Initialiser la base depuis l'interface.</div>
-    <Link to="/nomaubl/configuration" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Configuration</Link>
+    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Renseigner la base de NomaUBL, la source ERP, la Plateforme Agréée et le serveur SMTP depuis <em>Paramétrage → Administration → Paramètres</em>, puis initialiser la base.</div>
+    <Link to="/nomaubl/installation/configure" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Configuration</Link>
   </div>
   <div style={{padding: '20px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', position: 'relative'}}>
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>3</div>
@@ -555,10 +557,229 @@ Différentes équipes utilisent la plateforme pour des raisons différentes. Nom
     <div style={{position: 'absolute', top: '14px', right: '14px', fontSize: '32px', fontWeight: 800, opacity: 0.12}}>4</div>
     <div style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', color: '#4a9eff', fontWeight: 700, marginBottom: '8px'}}>Lancer</div>
     <div style={{fontSize: '14px', fontWeight: 600, marginBottom: '6px'}}>Traiter &amp; suivre</div>
-    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Démarrer <code>nomaubl.sh start &lt;env&gt;</code>, déposer une facture témoin dans <code>input/</code>, observer son passage par extract → UBL → validate → submit → track en temps réel.</div>
+    <div style={{fontSize: '12px', opacity: 0.78, lineHeight: '1.55', marginBottom: '10px'}}>Démarrer <code>nomaubl.sh start &lt;env&gt;</code>, déposer une facture témoin dans <code>input/</code>, la suivre dans <em>Au quotidien → E-Invoicing</em>, de l'extraction au suivi en passant par l'UBL, la validation et le dépôt.</div>
     <Link to="/nomaubl/application/dashboard" style={{fontSize: '11px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none'}}>→ Application</Link>
   </div>
 </div>
+
+---
+
+## L'application en un coup d'œil \{#at-a-glance\}
+
+NomaUBL s'ouvre depuis le sélecteur d'applications, dans le groupe *Facturation électronique*, à côté des autres applications de l'installation. Ses écrans lisent et écrivent par l'API de NomaUBL **au nom de l'utilisateur connecté, avec ses droits NomaUBL** : validation, échanges avec la plateforme, numérotation et notifications sont assurés par le serveur, quel que soit le système source — JD Edwards, SAP, NetSuite ou un ERP spécifique. Chaque utilisateur choisit l'**environnement NomaUBL** — production, test, formation — sous la liste des applications, et tous les écrans, tableaux de bord et actions suivent ce choix.
+
+<svg viewBox="0 0 1200 408" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="gsa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="gsa-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="gsa-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="gsa-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="376" rx="14" fill="url(#gsa-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">L'application NomaUBL</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Ouverte depuis le sélecteur d'applications ; le serveur conserve les données, le paramétrage et les traitements.</text>
+  <rect x="240" y="82" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="98.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Au quotidien</text>
+  <rect x="240" y="112" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="128.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Données de référence</text>
+  <rect x="240" y="142" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="158.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Synchronisation</text>
+  <rect x="240" y="172" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="188.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Intégrité</text>
+  <rect x="240" y="202" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="218.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Traitement</text>
+  <rect x="240" y="232" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="248.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">IT</text>
+  <rect x="240" y="262" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="278.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Rapports</text>
+  <rect x="240" y="292" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="308.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Documentation</text>
+  <rect x="240" y="322" width="170" height="24" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="325.0" y="338.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Paramétrage</text>
+  <rect x="480" y="140" width="190" height="52" rx="8" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="575.0" y="163.0" fill="#4a9eff" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">API de NomaUBL</text>
+  <text x="575.0" y="178.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">au nom de l'utilisateur connecté</text>
+  <rect x="480" y="262" width="190" height="52" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
+  <text x="575.0" y="285.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Base de NomaUBL</text>
+  <text x="575.0" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Explorateur · tables de facturation</text>
+  <rect x="740" y="104" width="220" height="46" rx="8" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1.2"/>
+  <text x="850.0" y="124.0" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL · prod</text>
+  <text x="850.0" y="139.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">API · paramétrage · traitements</text>
+  <rect x="740" y="164" width="220" height="46" rx="8" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.50)" strokeWidth="1.2"/>
+  <text x="850.0" y="184.0" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">NomaUBL · test</text>
+  <text x="850.0" y="199.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">un serveur par environnement</text>
+  <rect x="740" y="262" width="220" height="52" rx="8" fill="rgba(255,159,10,0.10)" stroke="rgba(255,159,10,0.50)" strokeWidth="1.2"/>
+  <text x="850.0" y="285.0" fill="#fb923c" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tables de NomaUBL</text>
+  <text x="850.0" y="300.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">+ JD Edwards F0101 · F03B11 · F0411</text>
+  <line x1="410" y1="94" x2="478" y2="158" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="410" y1="214" x2="478" y2="168" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="410" y1="94" x2="478" y2="282" stroke="#64748b" strokeWidth="1.4" strokeDasharray="4 3" markerEnd="url(#gsa-flow)"/>
+  <line x1="670" y1="160" x2="738" y2="128" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="670" y1="172" x2="738" y2="186" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="670" y1="288" x2="738" y2="288" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#gsa-flow)"/>
+  <line x1="240" y1="358" x2="960" y2="358" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="240" y="365" width="41" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="260.5" y="377.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">rôles</text>
+  <rect x="287" y="365" width="137" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="355.5" y="377.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">un compte par utilisateur</text>
+  <rect x="430" y="365" width="89" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="474.5" y="377.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">tâches Nomaflow</text>
+  <rect x="525" y="365" width="70" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="560.0" y="377.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Explorateur</text>
+  <rect x="601" y="365" width="60" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="631.0" y="377.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">assistant</text>
+  <rect x="667" y="365" width="117" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="725.5" y="377.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">choix d'environnement</text>
+  <rect x="790" y="365" width="89" height="18" rx="9.0" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="834.5" y="377.2" fill="#c084fc" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">facturation ERP</text>
+  <rect x="20" y="82" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Le menu de l'application</text>
+  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">neuf groupes, par usage</text>
+  <line x1="200" y1="99.0" x2="240" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="20" y="324" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="339" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Autour des factures</text>
+  <text x="30" y="352" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">droits, tâches, assistant</text>
+  <line x1="200" y1="341.0" x2="240" y2="374" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Paramétrage sur le serveur</text>
+  <text x="1010" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">modifié depuis Paramétrage</text>
+  <line x1="1000" y1="97.0" x2="962" y2="120" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Chaque appel</text>
+  <text x="1010" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">par l'API de NomaUBL</text>
+  <line x1="1000" y1="157.0" x2="672" y2="157" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un environnement choisi</text>
+  <text x="1010" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">par chaque utilisateur</text>
+  <line x1="1000" y1="213.0" x2="962" y2="192" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+  <rect x="1000" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Explorateur de données</text>
+  <text x="1010" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lit les tables sur place</text>
+  <line x1="1000" y1="297.0" x2="962" y2="290" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gsa-arrow)"/>
+</svg>
+
+| Élément | Rôle |
+|---|---|
+| **Le menu** | Neuf groupes, par usage — la [carte du menu](#menu-map) ci-dessous indique la page de chaque entrée. |
+| **L'API de NomaUBL** | Chaque lecture, chaque renvoi, chaque réglage enregistré y passe au nom de l'utilisateur qui agit ; une action n'est proposée que si ses rôles l'autorisent — voir [Rôles](./configuration/security/roles.md). |
+| **La base de NomaUBL** | Lue sur place par l'[Explorateur de données](./application/explorer.md), à côté des données de l'application source — en standard, le carnet d'adresses, les comptes clients et les comptes fournisseurs de JD Edwards ; elle contient aussi les tables de la [facturation vers l'ERP](./application/invoicing.md). |
+| **Autour des factures** | [Rôles](./configuration/security/roles.md) prédéfinis et un [compte NomaUBL par utilisateur](./configuration/security/users.md), [tâches](./sync/scheduled-jobs/overview.md) de NomaUBL planifiées par [Nomaflow](../liberty/nomaflow/overview.md), [assistant](./application/ai-capabilities.md), [notifications](./application/notifications.md) dans la cloche, [choix de l'environnement](./installation/application.md#environments), factures [saisies dans l'ERP](./management/erp-integrations.md). |
+
+Installer l'application et la relier au serveur : [Installer l'application](./installation/application.md).
+
+---
+
+## Carte du menu \{#menu-map\}
+
+Le menu regroupe les entrées par usage. Chaque entrée ci-dessous ouvre la page qui la documente.
+
+### Au quotidien \{#menu-daily\}
+
+| Entrée | Usage |
+|---|---|
+| [Synthèse de la facturation](./application/billing-overview.md) | Les factures de la période en montants, comparées à la période précédente. |
+| [Exploitation](./application/dashboard.md) | Ce que l'équipe doit traiter sur la période : files de travail, factures bloquées depuis le plus longtemps. |
+| [Statistiques](./application/statistics.md) | Où en sont les factures, comment elles ont circulé, depuis quand les factures ouvertes attendent. |
+| [Explorateur de données](./application/explorer.md) | Analyses des factures, avec les données de l'application source, sans SQL. |
+| [E-Invoicing](./application/invoices.md) | Les factures émises et reçues : recherche, ouverture, action sur une facture ou une sélection — la [fenêtre d'une facture](./application/invoice-detail.md) et ses [actions](./application/invoice-actions.md). |
+| [E-Documents](./application/edocuments.md) | Tous les documents capturés, avec leur source et leur UBL. |
+| [E-Annuaire](./application/edirectory.md) | Une société recherchée par nom, SIREN ou SIRET, et si l'annuaire permet de la joindre. |
+| [Déclaration de TVA](./application/vat-declaration.md) | La TVA d'une période sur les lignes de la déclaration, jusqu'aux factures. |
+| [E-reporting](./application/ereporting.md) | Les déclarations d'e-reporting : génération, suivi, renvoi. |
+| [Statuts transmis](./sync/statuses-sent.md) | Les statuts du cycle de vie envoyés à la plateforme, et son accusé de réception. |
+| [Notifications](./application/notifications.md) | La boîte de l'utilisateur pour les avis de NomaUBL. |
+
+### Données de référence \{#menu-reference\}
+
+| Entrée | Usage |
+|---|---|
+| [Articles](./application/reference-data.md#items) | Les articles d'où part une ligne de facture. |
+| [Carnet d'adresses](./application/reference-data.md#address-book) | Les clients et les fournisseurs. |
+| [Centres de coûts](./application/reference-data.md#business-units) | Les centres de coûts sous lesquels une facture est comptabilisée. |
+| [Comptes](./application/reference-data.md#accounts) | Les comptes généraux des lignes. |
+| [Codes TVA](./application/reference-data.md#tax-codes) | Les codes TVA de l'ERP et leurs taux, en lecture seule. |
+
+Copiées depuis JD Edwards par une tâche — les articles, le carnet d'adresses, les centres de coûts et les comptes peuvent aussi être saisis à la main ; voir [Données de référence](./application/reference-data.md#sync).
+
+### Synchronisation \{#menu-sync\}
+
+| Entrée | Usage |
+|---|---|
+| [Tâches planifiées](./sync/scheduled-jobs/overview.md) | Les tâches de fond de NomaUBL : état, intervalle, dernières exécutions. |
+| [Import plateforme](./sync/import.md) | La tâche qui confirme l'import par la plateforme des factures envoyées. |
+| [Récupération des statuts](./sync/retrieve-statuses.md) | La tâche qui applique aux factures les statuts du cycle de vie renvoyés par la plateforme. |
+| [Documents à traiter](./sync/fetch-input.md) | Les documents en attente dans un dossier ou dans la file d'impression, traités à la demande ; les [dossiers surveillés](./management/watched-folders.md). |
+
+### Intégrité \{#menu-integrity\}
+
+| Entrée | Usage |
+|---|---|
+| [Intégrité des statuts](./sync/retrieve-statuses.md#integrity-checks) | Les événements de la plateforme comparés à ceux de NomaUBL, les manquants enregistrés. |
+| [Ordre du cycle de vie](./sync/retrieve-statuses.md#integrity-checks) | Les événements hors d'ordre ou en contradiction avec leur facture, corrigés. |
+| [UUID plateforme](./sync/retrieve-statuses.md) | Les factures envoyées sans identifiant de plateforme, recherchées sur la plateforme. |
+| [Contrôles d'intégrité](./application/reports/overview.md) | Contrôles SQL qui comparent le système source et NomaUBL. |
+
+Les mêmes contrôles s'exécutent chaque jour sous forme de [contrôles du cycle de vie](./sync/scheduled-jobs/lifecycle-checks.md).
+
+### Traitement \{#menu-processing\}
+
+| Entrée | Usage |
+|---|---|
+| [Traiter](./processing/document.md) | Un document traité à la demande. |
+| [Extraire et traiter](./processing/extract-and-process.md) | Des documents extraits, puis traités. |
+| [Valider uniquement](./ubl-tools/validate.md) | Un UBL contrôlé sans être envoyé. |
+| Extraction → [Archive](./extract/extract-archive.md), [Serveur JDE](./extract/extract-ftp.md), [BI Publisher](./extract/extract-bip.md) | Les documents source pris dans l'archive, sur le serveur JD Edwards ou dans la file d'impression de BI Publisher. |
+
+### IT \{#menu-it\}
+
+| Entrée | Usage |
+|---|---|
+| [Tableau de bord IT](./application/tech-dashboard.md) | La santé du serveur, les reprises, les traitements des derniers jours. |
+| Diagnostic → [Règles en échec](./application/diagnostics/integration-errors.md), [Événements d'intégration](./application/diagnostics/integration-errors.md) | Les anomalies de validation, par règle ou par événement. |
+| Diagnostic → [Échecs](./application/diagnostics/failures.md) | Tous les échecs dans une seule liste, les non résolus en premier. |
+| Diagnostic → [Journal de traitement](./application/diagnostics/processing-log.md) | Chaque exécution, étape par étape. |
+| Diagnostic → [Journal des intégrations](./management/erp-integrations.md#log) | Chaque facture envoyée à l'ERP. |
+| [Journal du serveur](./application/diagnostics/server-log.md) | La fin du journal du serveur, filtrée par niveau et par module. |
+| [Règles de notification](./management/notification-rules.md) | Les changements de statut qui déclenchent un avis, leurs destinataires et leurs canaux. |
+
+### Rapports \{#menu-reports\}
+
+| Entrée | Usage |
+|---|---|
+| [Rapport d'audit](./application/reports/audit-report.md) | L'audit de la facturation électronique d'une période, en PDF ou en Markdown. |
+| [Rapport d'implémentation](./application/reports/implementation-report.md) | La documentation du paramétrage de l'environnement, en PDF ou en Markdown. |
+| [Rapport technique](./application/reports/technical-report.md) | La documentation développeur de la version, en PDF ou en Markdown. |
+
+### Documentation \{#menu-documentation\}
+
+| Entrée | Usage |
+|---|---|
+| Site de documentation | Cette documentation, dans un nouvel onglet. |
+| Versions → [Notes de version](./release-notes.md), [Mises à jour](./installation/upgrade.md#upgrade-history) | Ce que chaque version a apporté ; les installations et mises à jour de l'environnement, avec leur rapport. |
+| Facturation électronique → [Référence des statuts](./references/status-reference.mdx), [Codes motif](./references/reason-codes.mdx), [Référence UBL](./references/ubl-reference.mdx), [Règles de gestion](./references/business-rules.mdx), Repères des règles de gestion, [Jeux de règles](./ubl-tools/rule-sets.md), [Schematrons](./references/schematrons.md) | Les statuts, codes, champs et règles de la facturation électronique. |
+| Développeur → [Tables](./references/database-tables.md), [Clés de configuration](./references/developer.md), Flux, [API](/nomaubl/api-reference/) | La référence de NomaUBL pour l'IT. |
+
+### Paramétrage \{#menu-setup\}
+
+*Paramétrage* est regroupé par usage : *Documents*, *Intégrations*, *Utilisateurs et sécurité*, *Administration*.
+
+| Entrée | Usage |
+|---|---|
+| Documents → [Éditeur de documents](./management/documents.md) | Comment chaque document source devient une facture. |
+| Documents → [Éditeur XSL](./ubl-tools/xsl-editor.md) | Le mapping d'une source vers l'UBL. |
+| Documents → [Valeurs UBL par défaut](./ubl-tools/ubl-defaults/overview.md) | Les valeurs que prend l'UBL quand la source ne les fournit pas. |
+| Documents → [Modèles PDF](./management/pdf-templates.md) | La mise en page du PDF lisible. |
+| Documents → [PDF vers XML](./processing/pdf-to-xml.md) | La lecture d'une facture PDF. |
+| Intégrations → [Intégrations ERP](./management/erp-integrations.md) | La saisie d'une facture dans l'ERP. |
+| Intégrations → [Modèles de facture](./application/invoicing.md#templates) | Les modèles d'où part une nouvelle facture. |
+| Intégrations → [Actions](./management/actions.md) | Les appels de connecteur derrière les actions du vendeur. |
+| Utilisateurs et sécurité → [Sécurité](./configuration/security/users.md) | Les comptes de NomaUBL et leurs [rôles](./configuration/security/roles.md). |
+| Utilisateurs et sécurité → Utilisateurs Liberty vers NomaUBL | La tâche qui donne à chaque utilisateur son compte NomaUBL — voir [Utilisateurs](./configuration/security/users.md). |
+| Administration → [Paramètres](./configuration/settings-overview.md) | Les paramètres de NomaUBL, regroupés par domaine. |
+| Administration → [Promotion](./management/promotion.md) | Le paramétrage transféré d'un environnement à un autre. |
+| Administration → [Versions des fichiers](./management/file-versions.md) | Les fichiers de l'environnement, leurs versions et leurs paquets. |
+| Administration → [Corpus de démonstration](./installation/demo-corpus.md) | Un environnement de démonstration rempli de factures fictives. |
 
 ---
 

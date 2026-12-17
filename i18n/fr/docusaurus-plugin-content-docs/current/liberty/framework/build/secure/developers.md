@@ -121,6 +121,8 @@ L'espace de travail figure dans le sélecteur d'applications comme pour un super
 
 La référence développeur signale par `liberty:develop` les routes ouvertes à un développeur.
 
+Un lien vers une page de l'espace que la personne ne peut pas ouvrir indique à qui elle est réservée : une page d'**Administrer** affiche *Superutilisateur requis*, toute autre page *Réservé à un développeur ou un superutilisateur*. **Tests** et **Résultats des tests** s'ouvrent aussi à qui détient un droit sur les tests (`tests:view`, `tests:run` ou `tests:edit`) — ces deux pages peuvent figurer dans le menu d'une application : voir [Tests → Accès](../tests.md#access).
+
 ---
 
 ## Ce qui reste au superutilisateur \{#superuser\}

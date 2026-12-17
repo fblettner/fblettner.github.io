@@ -8,7 +8,21 @@ keywords: [NomaUBL, développeur, dictionnaire des données, tables, colonnes, c
 
 La page **Développeur** répond aux questions de ceux qui maintiennent, étendent ou auditent NomaUBL : *que contient cette table, qui écrit cette colonne, où se modifie ce réglage et qui le lit, par quels flux passe ce statut, que renvoie cette API*. Tout son contenu est **produit à la construction de l'application**, à partir du DDL de la base, de la configuration des tables et des colonnes, des éditeurs de paramètres, des sources Java et du document OpenAPI : il correspond toujours à la version en service.
 
-Accès : **Documentation → Développeur**.
+Accès : **Documentation → Développeur** : *Tables* (chacune s'ouvrant sur ses colonnes), *Clés de configuration*, *Flux* et *API*.
+
+---
+
+## Le menu Documentation \{#documentation\}
+
+Le menu **Documentation** présente ce que NomaUBL dit de lui-même :
+
+| Entrée | Contenu |
+|---|---|
+| **Site de documentation** | Cette documentation, dans un nouvel onglet. |
+| **Versions → Notes de version** | Ce que chaque version de NomaUBL a apporté — voir [Notes de version](../release-notes.md). |
+| **Versions → Mises à jour** | Chaque installation et mise à jour de l'environnement avec son rapport : avertissements, ce qui est à corriger à la main, changements de la base, paramètres ajoutés, fichiers rafraîchis ou installés, XSL fusionnées, sauvegarde — voir [Historique des mises à jour](../installation/upgrade.md#upgrade-history). |
+| **Facturation électronique** | *Référence des statuts*, *Codes motif*, *Référence UBL*, *Règles de gestion*, *Repères des règles de gestion*, *Jeux de règles*, *Schematrons* : chacun présenté en liste de lecture — regroupée par phase, catégorie ou famille, quelques pastilles pour la restreindre, l'entrée choisie lue à côté. *Jeux de règles* s'ouvre sur les champs UBL exigés par un jeu, *Schematrons* sur les contrôles d'un pack. Voir [Référence des statuts](./status-reference.mdx), [Codes motifs](./reason-codes.mdx), [Référence UBL](./ubl-reference.mdx), [Règles métier](./business-rules.mdx), [Jeux de règles](../ubl-tools/rule-sets.md) et [Schematrons](./schematrons.md). |
+| **Développeur** | *Tables* (avec leurs colonnes), *Clés de configuration* (filtrées par réglage et par état), *Flux* (le déroulement des traitements de NomaUBL) et *API* (les routes de NomaUBL, filtrées par groupe et par méthode, avec le droit que chacune demande) — cette page. Les tables sont aussi publiées dans [Tables de la base](./database-tables.md). |
 
 ---
 

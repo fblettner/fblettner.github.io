@@ -141,18 +141,19 @@ Les deux jeux EN 16931 et le jeu France étendu reprennent exactement les contr�
 
 ## Dans l'éditeur XSL
 
-L'onglet **Mapping des variables** de l'[éditeur XSL](./xsl-editor.md#rule-sets) s'appuie sur un jeu de règles :
+L'[éditeur XSL](./xsl-editor.md#rule-sets) s'appuie sur un jeu de règles :
 
-- **Jeu de règles** — présélectionné sur le jeu du document, modifiable pour en prévisualiser un autre ; le choix est mémorisé dans le navigateur pour chaque fichier et ne modifie aucun fichier ;
-- **un badge par balise** — obligatoire, conditionnel, optionnel, par défaut, hors du jeu — avec la note de la condition en info-bulle ;
-- **filtres** — *Toutes les balises*, *Obligatoires et conditionnelles*, *Obligatoires manquantes* ; les balises hors du jeu restent masquées tant que **Afficher les balises hors du jeu** n'est pas cochée : les balises de l'extension française n'apparaissent donc que sous le jeu étendu ;
-- **complétude par groupe** — *Obligatoires renseignées 4 / 5* : un champ obligatoire compte quand il a une source, une constante ou une valeur UBL par défaut ;
-- **Vérifier le mapping** — liste les champs obligatoires du jeu sans source ni valeur par défaut, puis transforme l'échantillon chargé avec le mapping en cours et le valide avec les contrôles du jeu et les contrôles spécifiques du document. Le rapport regroupe les anomalies par champ et met en évidence les balises concernées. Rien n'est écrit en base et rien n'est envoyé.
+- **Jeu de règles** — sur la seconde ligne de la barre, présélectionné sur le jeu du document, modifiable pour en prévisualiser un autre ; le choix ne modifie aucun fichier ;
+- **un statut par champ** — obligatoire, conditionnel, facultatif, par défaut, hors du jeu ;
+- **filtres** — *Tous*, *Obligatoires et conditionnels*, *Obligatoires manquants* ; les champs hors du jeu restent masqués tant que **Montrer les champs hors du jeu** n'est pas coché : les champs de l'extension française n'apparaissent donc que sous le jeu étendu ;
+- **complétude** — *Obligatoires 4 / 5 renseignés* : un champ obligatoire compte quand il a une source, une constante ou une valeur UBL par défaut ;
+- **Valider** — liste les champs obligatoires du jeu sans source ni valeur par défaut, puis transforme l'exemple chargé avec le mapping en cours — comme le ferait un traitement du document choisi dans *Traité comme* — et le valide avec les contrôles du jeu et les contrôles propres au document. Chaque anomalie ouvre son champ. Rien n'est écrit en base et rien n'est envoyé.
 
 ---
 
 ## Ailleurs dans l'application
 
+- **Documentation → Facturation électronique → Jeux de règles** — présente les jeux livrés et les champs de chacun.
 - **Fenêtre de la facture** — indique le jeu selon lequel la facture a été produite, lu dans son UBL archivé.
 - **[Référence UBL](../references/ubl-reference.mdx)** — un filtre par jeu affiche les champs d'un jeu avec leur statut.
 - **[Règles métier](../references/business-rules.mdx)** — le même filtre ne garde que les règles qui portent sur un champ du jeu.
@@ -168,6 +169,6 @@ Les jeux sont intégrés à l'application et produits à la construction à part
 ## Conseils & bonnes pratiques
 
 - **Désigner le jeu de chaque document.** Le choix déduit fonctionne, mais un jeu explicite indique la norme visée et garde l'onglet de mapping aligné sur elle.
-- **Lancer Vérifier le mapping sur un échantillon réel** avant le premier lot d'un nouveau document : les champs obligatoires manquants d'abord, puis les anomalies par champ.
+- **Lancer Valider sur un exemple réel** avant le premier lot d'un nouveau document : les champs obligatoires manquants d'abord, puis les anomalies par champ.
 - **Utiliser le filtre Obligatoires manquantes pendant le mapping.** Le formulaire se réduit à ce qui bloque encore le jeu.
 - **Garder un Schematron spécifique pour les règles propres au client.** Le jeu de règles couvre la norme ; les contrôles propres au client restent dans les contrôles spécifiques du document.

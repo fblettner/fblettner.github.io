@@ -176,7 +176,7 @@ After three installs:
 
 Each environment then needs:
 
-- Its own configuration (see [Configure](./configure.md)) — wired through the Settings UI: a different database / schema per env, a different PA template, etc.
+- Its own configuration (see [Configure](./configure.md)) — set from **Setup → Administration → Settings**: a different database / schema per env, a different PA template, etc.
 - Its own HTTP port at start time (`./nomaubl.sh start uat 8091` or `nomaubl.cmd start uat 8091`).
 - Its own data sources (input directories, FTP servers, BIP jobs).
 
@@ -244,5 +244,6 @@ For **moving an existing environment to a new JAR version**, use the wrapper's `
 
 ## What's next
 
-- [Configure](./configure.md) — start the service, sign in and wire every connector through the Settings UI.
+- [Install the application](./application.md) — install the NomaUBL application in Liberty Next and connect it to the environment.
+- [Configure](./configure.md) — start the service and wire every connector from **Setup → Administration → Settings**.
 - [Service and systemd](./service-and-systemd.md) — start the service, optionally wire it to systemd.

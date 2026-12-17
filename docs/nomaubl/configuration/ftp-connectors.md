@@ -8,6 +8,8 @@ keywords: [NomaUBL, FTP, SFTP, JD Edwards, JDE, Enterprise Server, PrintQueue, s
 
 This screen configures the **SFTP access to the JD Edwards Enterprise Server** so NomaUBL can pull **spool files directly from the JDE PrintQueue**. It is the file-system path used as an alternative — or complement — to the BIP database extraction defined in *Database Connectors → JD Edwards*.
 
+Access: **Setup → Administration → Settings → FTP connectors → JD Edwards file transfer** (the `ftp-jde` setting).
+
 :::info[JD Edwards-specific page]
 This is one of the **JDE-specific** parts of NomaUBL. Other Configuration pages are source-agnostic (JDE, SAP, NetSuite, custom ERP); this one only applies when the source is JD Edwards and the spools must be retrieved from the Enterprise Server's PrintQueue directory.
 :::

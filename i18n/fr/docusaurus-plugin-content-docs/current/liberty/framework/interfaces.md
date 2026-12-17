@@ -497,6 +497,19 @@ Une tâche Nomaflow exécute des interfaces avec l'étape **Exécuter une interf
 
 En arrière-plan, les interfaces sont enregistrées dans `interfaces.toml`, dans la configuration ; chaque **Enregistrer** réécrit le fichier et conserve la version précédente dans l'[historique de la configuration](./configuration/config-history.md).
 
+### Une interface pour tous les environnements \{#environment\}
+
+Une application peut conserver ses propres lignes pour chaque environnement d'un autre connecteur — le `:LIBERTY_POOL` de ses requêtes, voir [Liaison des paramètres](./build/queries/parameter-binding.md#liberty-pool). Une seule interface synchronise alors tous les environnements. `#ENVIRONMENT.<connecteur>#`, écrit n'importe où dans l'interface — la valeur fixe d'une règle, une condition, la requête, un paramètre de point d'accès, **Seulement les lignes où** des lignes disparues de la source —, est remplacé à chaque exécution par l'environnement de l'exécution, s'il fait partie de ceux du connecteur ; sinon par le pool propre du connecteur. L'environnement de l'exécution est :
+
+- l'**Environnement** de l'étape, sinon celui de la tâche ;
+- l'**Environnement** d'une planification, pour une exécution planifiée ;
+- celui choisi dans **Exécuter avec des paramètres** ;
+- pour une tâche lancée depuis la page d'une application et sans environnement propre, l'environnement choisi sous la liste des applications.
+
+Par exemple, une colonne cible `ENV` remplie par *Une valeur fixe* `#ENVIRONMENT.erp_api#`, et **Seulement les lignes où** `env = '#ENVIRONMENT.erp_api#'` : chaque exécution n'écrit et ne contrôle que les lignes de son environnement. Une seule tâche suffit, avec une planification par environnement — *Production chaque nuit*, *Test chaque nuit*, chacune avec son **Environnement** ([Planifications](../nomaflow/jobs/schedules.md#schedule-a-job)).
+
+Un delta conserve un repère par environnement : chacun lit les lignes modifiées depuis sa propre dernière exécution réussie. Le résultat et la ligne de journal de l'étape nomment l'environnement : *…, 1,204 written to dwh.invoices (environment erp_test)*. Un connecteur cité dans le jeton qui n'existe pas, ou qui n'a pas de pool propre, arrête l'exécution en le nommant.
+
 ### Interfaces livrées par une application \{#shipped\}
 
 Une application peut livrer des interfaces avec leurs tâches — par exemple les copies du carnet d'adresses, des factures clients et des factures fournisseurs JD Edwards que NomaUBL alimente pour son Explorateur de données. À une mise à jour de l'application, ses interfaces sont fusionnées une à une, comme ses écrans : une nouvelle est ajoutée, une interface modifiée par l'application est mise à jour, et une interface marquée **Conservée aux mises à jour** reste telle que l'installation l'a faite.

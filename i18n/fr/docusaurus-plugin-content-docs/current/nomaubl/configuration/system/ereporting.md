@@ -6,11 +6,11 @@ keywords: [NomaUBL, e-reporting, e-reporting français, AFNOR XP Z12-014, Flux 1
 
 # E-Reporting
 
-L'éditeur **E-Reporting** configure la **production et la soumission des bundles e-Reporting périodiques** exigés par la réforme française de la facturation électronique. Chaque société dépose un rapport réglementaire couvrant ses flux B2BINT, B2C et hors champ à une cadence fixe (mensuelle par défaut) ; cette page contrôle l'identité sender / issuer émise dans le bundle, la cadence, et le transport PA utilisé pour téléverser le bundle une fois généré.
+Le paramètre **E-reporting** configure la **production et la soumission des bundles e-Reporting périodiques** exigés par la réforme française de la facturation électronique. Chaque société dépose un rapport réglementaire couvrant ses flux B2BINT, B2C et hors champ à une cadence fixe (mensuelle par défaut) ; cette page contrôle l'identité sender / issuer émise dans le bundle, la cadence, et le transport PA utilisé pour téléverser le bundle une fois généré.
 
 La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou ERP personnalisé — une fois la source mappée vers UBL.
 
-L'éditeur présente ses **quatre sections sous forme de cartes d'étape**, alignées en haut. Chaque carte indique le nom de la section et son état — les premières valeurs renseignées parmi ses champs — et un clic affiche ses champs ([fonctionnement des cartes](../settings-overview.md#section-cards)) :
+Le paramètre présente ses **quatre étapes** alignées en haut. Chaque étape indique son nom, son état — la première valeur renseignée parmi ses champs — et son nombre de champs ; un clic affiche ses champs ([fonctionnement des étapes](../settings-overview.md#section-cards)) :
 
 1. **Identity** — champs d'identification Sender (PA) et Issuer (Déclarant) émis dans le bundle.
 2. **Reporting** — Business Process (B2BINT) et cadence.
@@ -19,10 +19,10 @@ L'éditeur présente ses **quatre sections sous forme de cartes d'étape**, alig
 
 ---
 
-## Accès à l'éditeur
+## Accès au paramètre \{#opening\}
 
-- *Paramètres* → domaine **E-reporting** → carte **E-reporting** (modèle système `e-reporting`).
-- Une barre **Scope** en haut choisit le paramétrage modifié : **Default (e-reporting)** ou **Company *kco* (e-reporting-*kco*)**. Saisir un code société puis cliquer sur **Add override** crée un paramétrage société initialisé à partir du défaut ; **Delete override** supprime celui qui est sélectionné. Chaque société peut ainsi avoir son propre émetteur, sa fréquence et sa connexion PA.
+- Accès : **Paramétrage → Administration → Paramètres → E-reporting → E-reporting**.
+- **Paramètres de** choisit le paramétrage modifié : *Toutes les sociétés (par défaut)*, ou une société dotée de paramètres propres. **+ Paramètres propres à une société** crée un paramétrage société à partir des paramètres par défaut, sa liste de sociétés vide ; **Retirer les paramètres de cette société** ramène la société sur les paramètres par défaut. Chaque société peut ainsi avoir son propre émetteur, sa fréquence, ses flux et sa connexion PA — voir [Paramètres propres à une société](../settings-overview.md#company-settings).
 - À l'exécution, le paramétrage de la société est lu en premier, puis le défaut. Les sociétés à traiter sont déduites des paramétrages société ; **Companies (kco) override**, sur le défaut, ne nomme que les sociétés à traiter **avec les réglages par défaut** — une société qui a son propre paramétrage utilise celui-ci.
 
 ---
@@ -189,6 +189,7 @@ Ces champs sont émis sur les éléments `<BusinessProcess>` par facture, **uniq
 |---|---|---|
 | **Frequency** | `MONTHLY` | Pilote la période auto-calculée par le scheduler et le défaut de la modale *Generate*. |
 | **Default Type Code** | `IN` | Code de type de rapport par défaut. |
+| **B2C and B2B international** | One report for both | *One report for both* : une déclaration porte les flux B2C (10.3) et B2B international (10.1) dans un seul fichier. *One report per flow* : chaque exécution, planifiée ou manuelle, produit deux déclarations pour la même période — pour une plateforme qui refuse une déclaration mixte. À régler sur les paramètres propres des sociétés concernées. |
 
 Chaque rapport porte les deux flux — 10.1 (B2B international, détail) et 10.3 (B2C, agrégé) — pour une société et un sens ; le sens se choisit dans la fenêtre *Generate* de l'[E-Reporting](../../application/ereporting.md#generate-dialog).
 
@@ -209,6 +210,7 @@ Le transport HTTP de la PA — flux d'authentification, base URL, endpoints — 
 | Champ | Défaut | Description |
 |---|---|---|
 | **Report import** | `report-import` | Nom d'endpoint sur le connecteur choisi pour la soumission du rapport. Vide = utilise le défaut. |
+| **Report status** | `report-status` | Point d'accès interrogé pour l'accusé de la plateforme sur une déclaration déposée (tâche *E-reporting acknowledgements* et *Vérifier le statut*) : acceptée → *Déposée*, refusée → *Echec d'import par la PA* avec le motif de la plateforme. Vide = utilise le défaut. |
 
 ### Connection
 

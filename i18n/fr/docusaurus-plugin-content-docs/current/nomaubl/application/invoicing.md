@@ -1,18 +1,14 @@
 ---
-title: Facturer depuis Liberty
-description: "NomaUBL dans Liberty — facturer depuis Liberty : une nouvelle facture créée vierge ou à partir d'un modèle, ses lignes à partir des articles, son client dans le carnet d'adresses, sa société et son type de document choisis dans des listes, la section Intégration (type de transaction, centre de coûts, compte de produit), les factures ERP avec le code fiscal et le compte de l'ERP sur chaque ligne, l'envoi à l'ERP à l'enregistrement, le numéro donné par l'ERP à l'enregistrement, la saisie des factures fournisseurs et les modèles de facture. Propre à Liberty."
-keywords: [NomaUBL, Liberty, facturation, éditeur de facture, nouvelle facture, modèles de facture, articles, carnet d'adresses, client, facture fournisseur, pièce fournisseur, type de transaction, centre de coûts, compte de produit, code fiscal, compte général, facture ERP, envoi à l'ERP, numéro de l'ERP, numérotation, remise sur toute la facture, JD Edwards, SAP, NetSuite, ERP spécifique]
+title: Facturation
+description: "Facturer avec NomaUBL : une nouvelle facture créée vierge ou à partir d'un modèle, ses lignes à partir des articles, son client dans le carnet d'adresses, sa société et son type de document choisis dans des listes, la section Intégration (type de transaction, centre de coûts, compte de produit), les factures ERP avec le code fiscal et le compte de l'ERP sur chaque ligne, l'envoi à l'ERP à l'enregistrement, le numéro donné par l'ERP à l'enregistrement, la saisie des factures fournisseurs et les modèles de facture."
+keywords: [NomaUBL, facturation, éditeur de facture, nouvelle facture, modèles de facture, articles, carnet d'adresses, client, facture fournisseur, pièce fournisseur, type de transaction, centre de coûts, compte de produit, code fiscal, compte général, facture ERP, envoi à l'ERP, numéro de l'ERP, numérotation, remise sur toute la facture, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
-# Facturer depuis Liberty
+# Facturation
 
-L'éditeur de facture de Liberty produit les factures qui ne viennent d'aucun autre système : les **factures clients** créées dans Liberty et les **factures fournisseurs** saisies à la main. Une ligne part d'un **article**, le client ou le fournisseur vient du **carnet d'adresses**, un **modèle** reprend ce qui se répète, et une facture prise en charge par une intégration ERP est **envoyée à l'ERP à son enregistrement** — avec le code fiscal et le compte de l'ERP sur chaque ligne et, quand l'ERP numérote ses factures, le numéro de l'ERP. Point de départ : **Au quotidien → E-Invoicing → Nouvelle facture** ; modèles : **Paramétrage → Intégrations → Modèles de facture**.
+L'éditeur de facture de NomaUBL produit les factures qui ne viennent d'aucun autre système : les **factures clients** établies dans l'éditeur et les **factures fournisseurs** saisies à la main. Une ligne part d'un **article**, le client ou le fournisseur vient du **carnet d'adresses**, un **modèle** reprend ce qui se répète, et une facture prise en charge par une intégration ERP est **envoyée à l'ERP à son enregistrement** — avec le code fiscal et le compte de l'ERP sur chaque ligne et, quand l'ERP numérote ses factures, le numéro de l'ERP. Point de départ : **Au quotidien → E-Invoicing → Nouvelle facture** ; modèles : **Paramétrage → Intégrations → Modèles de facture**.
 
-:::info[Propre à Liberty]
-Les articles, le carnet d'adresses, les modèles de facture et l'envoi à un ERP font partie de l'application NomaUBL de Liberty. L'éditeur de NomaUBL ([Modale de création / édition de facture](../application/invoice-actions.md#create-invoice)) n'en a aucun : NomaUBL enregistre la facture, Liberty apporte ce dont elle est faite et ce qu'elle devient ensuite.
-:::
-
-L'éditeur lui-même — ses sections, ses formulaires de saisie, le code de NomaUBL qui le fait fonctionner — est décrit dans [L'éditeur de facture](./invoices.md#editor). Le contenu des listes : [Données de référence](./reference-data.md). Le côté ERP — ce qu'envoie une intégration, ses contrôles, son journal : [Intégrations ERP](./erp-integrations.md).
+L'éditeur lui-même — ses sections, ses formulaires de saisie, la logique de facture de NomaUBL — est décrit dans [Créer / modifier une facture](./invoice-actions.md#create-invoice). Le contenu des listes : [Données de référence](./reference-data.md). Le côté ERP — ce qu'envoie une intégration, ses contrôles, son journal : [Intégrations ERP](../management/erp-integrations.md).
 
 ---
 
@@ -269,7 +265,7 @@ Les listes ne proposent que ce qui appartient à la société de la facture — 
 - un compte d'une autre société devient le même compte objet sous le centre de coûts de la facture si la société le possède (`200.7010` → `100.7010`), sinon il est vidé pour être choisi de nouveau ;
 - un centre de coûts d'une autre société est vidé : celui du client s'applique.
 
-Une facture envoyée avec un compte d'une autre société est refusée avant tout appel à l'ERP, avec le numéro de la ligne en cause — voir [Contrôles avant tout service](./erp-integrations.md#checks).
+Une facture envoyée avec un compte d'une autre société est refusée avant tout appel à l'ERP, avec le numéro de la ligne en cause — voir [Contrôles avant tout service](../management/erp-integrations.md#checks).
 
 ---
 
@@ -283,7 +279,7 @@ Une **facture ERP** — créée à partir d'un modèle où *Factures ERP* est co
 | **TVA** | La catégorie et le taux que donne ce code par les valeurs UBL par défaut, en lecture seule : l'UBL et l'ERP concordent toujours. |
 | **Compte (ERP)** | Le compte général de la ligne, parmi les comptes de la société de la facture. Au départ, le *Compte de produit (ERP)* de l'article ; vide : celui de la facture (affiché dans le champ vide). |
 
-Les deux sont conservés avec la facture et envoyés avec elle : une échéance et une ligne d'imputation par ligne de facture — voir [JD Edwards](./erp-integrations.md#jde). Dans une fenêtre étroite, les lignes défilent horizontalement. Une facture destinée à NomaUBL seul garde la colonne AFNOR *TVA*.
+Les deux sont conservés avec la facture et envoyés avec elle : une échéance et une ligne d'imputation par ligne de facture — voir [JD Edwards](../management/erp-integrations.md#jde). Dans une fenêtre étroite, les lignes défilent horizontalement. Une facture destinée à NomaUBL seul garde la colonne AFNOR *TVA*.
 
 ---
 
@@ -292,9 +288,9 @@ Les deux sont conservés avec la facture et envoyés avec elle : une échéance 
 **Envoyer à l'ERP à l'enregistrement**, à côté des boutons de l'éditeur, apparaît quand une intégration est active pour ce type de facture — émise pour une facture client, reçue pour une facture fournisseur. La case est cochée au départ quand le modèle de la facture indique *Factures ERP*, décochée sinon (facture vierge, facture modifiée ou copiée).
 
 - **Cochée** : NomaUBL enregistre la facture, puis elle est envoyée à chaque intégration active. Un refus s'affiche aussitôt — *Enregistrée dans NomaUBL, mais l'ERP l'a refusée — … Corrigez la facture et enregistrez de nouveau : elle est renvoyée.* — et l'éditeur reste ouvert. Une intégration qui a déjà intégré la facture ne l'envoie jamais une seconde fois.
-- **Décochée** : la facture est enregistrée dans NomaUBL seulement. Elle part dans l'ERP plus tard, depuis sa page — voir [Envoyer une facture](./erp-integrations.md#sending).
+- **Décochée** : la facture est enregistrée dans NomaUBL seulement. Elle part dans l'ERP plus tard, depuis sa page — voir [Envoyer une facture](../management/erp-integrations.md#sending).
 
-Chaque envoi figure dans le [Journal des intégrations](./erp-integrations.md#log) ; ce qui est contrôlé avant l'appel à l'ERP : [Contrôles avant tout service](./erp-integrations.md#checks).
+Chaque envoi figure dans le [Journal des intégrations](../management/erp-integrations.md#log) ; ce qui est contrôlé avant l'appel à l'ERP : [Contrôles avant tout service](../management/erp-integrations.md#checks).
 
 ---
 
@@ -306,7 +302,7 @@ Quand une intégration active pour ce type de facture fournit le numéro, le *Nu
 2. Puis ce qui ferait refuser la facture une fois numérotée : l'activité et le type sous lesquels NomaUBL l'enregistre — ceux du modèle, sinon les valeurs par défaut de l'e-invoicing de NomaUBL ; aucun des deux : refus — et, quand elle est envoyée à l'enregistrement, chaque contrôle des intégrations (carnet d'adresses, centre de coûts, comptes, entrées du service, code fiscal sans explication). Un refus commence par *Non enregistrée, et aucun numéro pris dans l'ERP :* et indique quoi corriger.
 3. Enfin le prochain numéro de l'ERP est pris, écrit dans la facture, et la facture est enregistrée.
 
-Si NomaUBL refuse la facture à ce stade, le numéro reste dans le formulaire et sert au prochain enregistrement ; fermer l'éditeur avertit d'abord que le numéro resterait inutilisé. En mode test, l'intégration ne prend aucun numéro : l'éditeur l'indique, les entrées figurent dans le journal des intégrations et la facture n'est pas enregistrée. La numérotation de JD Edwards (par système, ou par société et exercice) : [JD Edwards](./erp-integrations.md#jde).
+Si NomaUBL refuse la facture à ce stade, le numéro reste dans le formulaire et sert au prochain enregistrement ; fermer l'éditeur avertit d'abord que le numéro resterait inutilisé. En mode test, l'intégration ne prend aucun numéro : l'éditeur l'indique, les entrées figurent dans le journal des intégrations et la facture n'est pas enregistrée. La numérotation de JD Edwards (par système, ou par société et exercice) : [JD Edwards](../management/erp-integrations.md#jde).
 
 ---
 
@@ -322,15 +318,15 @@ La facture d'un fournisseur qui n'est pas passée par la plateforme — sur papi
 | **Lignes de Facture** | Le code fiscal est d'abord celui du fournisseur ; chaque ligne prend son propre compte de charge (et non le compte de produit de l'article). |
 | **Intégration** | Le centre de coûts (vide : celui du fournisseur) et le **Compte de charge**. |
 
-La facture est enregistrée dans NomaUBL **comme reçue**, n'est jamais transmise à la plateforme et figure dans les listes des factures reçues comme une facture importée. Il faut pour cela un NomaUBL dont la création de facture accepte le sens — voir [Version de NomaUBL requise](./overview.md#release) ; une version antérieure l'enregistre comme émise : l'éditeur le signale et ne l'envoie pas. Avec *Envoyer à l'ERP à l'enregistrement*, elle part vers les intégrations des factures reçues (JD Edwards : une pièce fournisseur).
+La facture est enregistrée dans NomaUBL **comme reçue**, n'est jamais transmise à la plateforme et figure dans les listes des factures reçues comme une facture importée. Avec *Envoyer à l'ERP à l'enregistrement*, elle part vers les intégrations des factures reçues (JD Edwards : une pièce fournisseur).
 
-Une facture fournisseur reçue de la plateforme part dans l'ERP depuis sa page : [Une facture reçue](./erp-integrations.md#send-received).
+Une facture fournisseur reçue de la plateforme part dans l'ERP depuis sa page : [Une facture reçue](../management/erp-integrations.md#send-received).
 
 ---
 
 ## Enregistrement \{#saving\}
 
-**Enregistrer la facture** applique les contrôles, prend le numéro de l'ERP s'il y en a un, enregistre la facture par NomaUBL, puis l'envoie si demandé. La facture est enregistrée dans NomaUBL sous l'activité et le type de son modèle — avec un NomaUBL dont la création de facture les accepte, voir [Version de NomaUBL requise](./overview.md#release) ; une facture vierge laisse NomaUBL appliquer ses propres valeurs par défaut.
+**Enregistrer la facture** applique les contrôles, prend le numéro de l'ERP s'il y en a un, enregistre la facture par NomaUBL, puis l'envoie si demandé. La facture est enregistrée dans NomaUBL sous l'activité et le type de son modèle ; une facture vierge laisse NomaUBL appliquer ses propres valeurs par défaut.
 
 L'enregistrement ferme l'éditeur : une nouvelle facture s'affiche à la place de l'onglet de l'éditeur (*Annuler* revient à la liste de la même façon) ; une facture modifiée est relue sur sa page ; une copie s'ouvre sur sa propre page.
 
@@ -477,7 +473,7 @@ C'est l'éditeur de facture, appliqué à un modèle : un bandeau le rappelle, u
 
 ### Modèles livrés \{#delivered\}
 
-Deux modèles partagés sont fournis avec l'application NomaUBL de Liberty, dans chaque environnement : **Facture client** (type 380, échéance 30 jours après sa date) et **Facture fournisseur** (type 380, type de document `PV`, reçue, échéance à 30 jours) — ainsi nommés dans le choix de départ d'une nouvelle facture. Ils gardent leur nom et restent partagés ; ce qu'ils remplissent peut être modifié. La tâche `nomaubl-init-db` les ajoute là où ils manquent — un modèle livré supprimé revient à son exécution suivante.
+Deux modèles partagés sont livrés dans chaque environnement : **Facture client** (type 380, échéance 30 jours après sa date) et **Facture fournisseur** (type 380, type de document `PV`, reçue, échéance à 30 jours) — ainsi nommés dans le choix de départ d'une nouvelle facture. Ils gardent leur nom et restent partagés ; ce qu'ils remplissent peut être modifié. La tâche `nomaubl-init-db` les ajoute là où ils manquent — un modèle livré supprimé revient à son exécution suivante.
 
 ### Qui peut modifier un modèle
 
@@ -493,7 +489,7 @@ Un modèle est proposé à son propriétaire et, une fois partagé, à tous. Seu
 | Opérateur de la facturation électronique | Les nouvelles factures à partir des données de référence, ses propres modèles, l'envoi des factures à l'ERP. |
 | Administrateur de la facturation électronique | Tout, y compris les données de référence. |
 
-L'éditeur, *Nouvelle facture* et *Nouveau modèle* demandent en plus `invoice.create` dans le rôle NomaUBL de l'utilisateur — voir [Rôles](./setup.md#roles) et [Les actions suivent le rôle NomaUBL de l'utilisateur](./setup.md#nomaubl-rights).
+L'éditeur, *Nouvelle facture* et *Nouveau modèle* demandent en plus `invoice.create` dans le rôle NomaUBL de l'utilisateur — voir [Rôles](../configuration/security/roles.md).
 
 ---
 

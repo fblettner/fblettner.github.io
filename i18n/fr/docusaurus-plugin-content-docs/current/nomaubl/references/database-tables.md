@@ -357,6 +357,28 @@ Chaque événement écrit par `RuntimeLogHandler` durant le traitement XML / UBL
 | `FERMK2` | Texte(30) | Opération — `START` / `END` / nom de la méthode fautive (anciennement `FEMETHOD`). |
 | `FEK74MSG1` | Texte(1024) | Message de statut ou détail d'erreur (anciennement `FEMESSAGE`). |
 
+### F564263 — Statuts transmis (CDAR)
+
+Une ligne par statut de cycle de vie que NomaUBL construit et transmet à la plateforme sous forme de flux CDAR : *Encaissée* (212) par règlement d'une facture émise, les statuts de l'acheteur sur une facture reçue, *Paiement transmis* (211) par paiement à un fournisseur. Présentée dans la page [Statuts transmis](../sync/statuses-sent.md). Un règlement ne donne jamais deux messages.
+
+- **Clé primaire** : `CSDOC + CSDCT + CSKCO + CSK74RSCD + CSPYID`
+- **Notable** : index sur `CSSTAT` ; `CSTXFT` porte le CDAR tel que construit (BLOB / BYTEA).
+
+| Champ | Type | Description |
+|---|---|---|
+| `CSDOC` / `CSDCT` / `CSKCO` | — | Triplet de la facture (PK · FK → F564231). |
+| `CSK74RSCD` | Texte(10) | Statut transmis (`212`, …) (PK). |
+| `CSPYID` | Texte(40) | Référence du règlement dans la source (PK). |
+| `CSUKIDSZ` | Texte(50) | Identifiant du message (CDAR `ExchangedDocument/ID`). |
+| `CSDMTJ` | Date (julienne) | Date du règlement. |
+| `CSAG` | Entier (BIGINT) | Montant TTC, multiplié par 100. |
+| `CSCRCD` | Texte(3) | Code devise. |
+| `CSSTAT` | Texte(10) | État : `WAITING`, `INVALID`, `READY`, `SENT`, `FAILED`, puis `ACCEPTED` ou `REFUSED` après l'accusé de la plateforme. |
+| `CSK74MSG1` | Texte(1024) | Dernier message (constats, réponse de la plateforme). |
+| `CSPAUID` | Texte(50) | Identifiant du flux déposé sur la plateforme. |
+| `CSTXFT` | BLOB | XML du CDAR. |
+| `CSUSER` / `CSPID` / `CSJOBN` / `CSUPMJ` / `CSTDAY` | — | Colonnes d'audit. |
+
 ---
 
 ## Domaine e-reporting
@@ -368,12 +390,14 @@ Trois tables qui consignent les déclarations *(période, flux, société)* dép
 Une ligne par rapport généré. Stocke le XML `<ReportDocument>` et le dernier statut connu.
 
 - **Clé primaire** : `RGUKID` (séquence globalement unique — pas de composante flux / société).
-- **Notable** : `RGY56BAR` vaut `10.1` ou `10.3` ; `RGDCT` est le type de document (`IN` initial, `RE` remplacement, `CO` annulation, `MO` modification) ; `RGTXFT` porte le XML généré en **octets UTF-8** (BLOB / BYTEA).
+- **Notable** : `RGDRIN` est le sens (`1` achats, rôle d'émetteur `BY` ; `2` ventes, `SE`) ; `RGY56BAR` les flux couverts (vide : B2C et B2B international dans une seule déclaration ; `B2C` ou `B2BINT` : ce flux seul) ; `RGUKIDSZ` l'identifiant du flux déposé sur la plateforme, interrogé pour son accusé ; `RGDCT` est le type de document (`IN` initial, `RE` remplacement, `CO` annulation, `MO` modification) ; `RGTXFT` porte le XML généré en **octets UTF-8** (BLOB / BYTEA).
 
 | Champ | Type | Description |
 |---|---|---|
 | `RGUKID` | Entier (BIGINT) | Identifiant de séquence du rapport (PK). |
-| `RGY56BAR` | Texte(10) | Code de flux — `10.1` / `10.3`. |
+| `RGDRIN` | Texte(1) | Sens — `1` achats (`BY`), `2` ventes (`SE`). |
+| `RGY56BAR` | Texte(10) | Flux couverts — vide (les deux), `B2C` ou `B2BINT`. |
+| `RGUKIDSZ` | Texte(50) | Identifiant du flux déposé sur la plateforme. |
 | `RGKCO` | Texte(5) | Code société émettrice. |
 | `RGDCT` | Texte(2) | Type de document — `IN` / `RE` / `CO` / `MO`. |
 | `RGEFTJ` | Date (Julian) | Début de période. |
@@ -542,6 +566,8 @@ La DDL embarque un petit ensemble d'index que tout déploiement en production a 
 | `F564231_DATE_IX` | F564231 | `UHK74LDDJ` | Recherches par plage de dates sur la liste des factures. |
 | `F564231_CUST_IX` | F564231 | `UHAN8` | Vues client. |
 | `F564230_UUID_IX` | F564230 | `FEUKIDSZ` | Recherche d'UUID PA après import. |
+| `F564231_5` | F564231 | `UHK74FLEN` | Une facture retrouvée par son numéro — récupération des statuts et contrôle d'intégrité des statuts. |
+| `F564263_2` | F564263 | `CSSTAT` | Les statuts transmis par état. |
 | `F564260_PERIOD_IX` | F564260 | `RGKCO`, `RGY56BAR`, `RGEFDJ` | Filtres de la liste E-Reporting. |
 | `F564262_INV_IX` | F564262 | `RIDOC`, `RIDCT`, `RIKCO`, `RIY56BAR` | Recherche « dans quel rapport cette facture a-t-elle été déclarée ? ». |
 | `F564250_ROLE_IX` | F564250 | `USROLE` | Jointure utilisateur → rôle. |

@@ -1,18 +1,18 @@
 ---
-title: Process Document
-description: "Single processing entry point for one or many invoice files. The pipeline is selected automatically by the document's source property — XML spool (XSL → UBL) or already-formed UBL 2.1 — so the same form covers both flows."
+title: Process
+description: "NomaUBL Process: run a file, or a connector call, through a document template — XML spool (XSL → UBL), text PDF, already-formed UBL 2.1 or connector —, in stages (Template, File, Options, Result), with the server files kept to NomaUBL's own folders."
 keywords: [NomaUBL, processing, document, XML, UBL, source, idPattern, cbc:ID, AUTO, SINGLE, BURST, validate-only, send to PA, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
-# Process Document
+# Process
 
-The **Process Document** screen is the single processing entry point of NomaUBL. It runs one document against one (or many) source files and:
+The **Process** page is the single processing entry point of NomaUBL. It runs one document against a source file — or a connector call — and:
 
 1. resolves the template's `source` property (`XML` or `UBL`);
 2. dispatches to the matching pipeline — XSL transform for XML spools, direct validation for already-formed UBL invoices;
 3. validates against XSD + Schematron, persists to the database, and (depending on the *Send to PA* option) submits to the Plateforme Agréée or stops at a local-only status.
 
-The **Process XML** and **Process UBL** pages of earlier releases are gone — the form below switches its controls to match the template you pick. One page, one REST route (`POST /api/process`), one CLI flag (`-process`).
+Access: **Processing → Process**. The work follows in stages — **Template**, **File** (or **Parameters** of a connector's call), **Options**, **Result** —, each saying what it holds; the options follow the template picked. One page, one REST route (`POST /api/process`), one CLI command (`-process`).
 
 The page applies regardless of source system — JD Edwards, SAP, NetSuite or a custom ERP.
 
@@ -20,115 +20,96 @@ The page applies regardless of source system — JD Edwards, SAP, NetSuite or a 
 
 ## Picking the source
 
-The first decision a document makes is its **Source**. It is set on the **[Documents](../management/documents.md#source) → Source step → Source** field and read here:
+The first decision a document makes is its **Source**. It is set on the **[Document editor](../management/documents.md#source) → Source step → Source** field and read here:
 
 | Source | When to pick it | What runs |
 |---|---|---|
-| **XML** | XML spool from any ERP needing transformation to UBL. JDE BIP output, SAP IDoc-derived XML, NetSuite saved-search XML, custom ERP exports. | XSL transform → UBL 2.1 → XSD + Schematron → DB → optional PA submit. The page exposes the *Mode* selector (AUTO / SINGLE / BURST / UBL) and the *Send to PA* toggle. |
-| **UBL** | The file is already a UBL 2.1 invoice (your ERP emits UBL natively, or the file came from an upstream PA in UBL form). | Parse the invoice, extract `(doc, dct, kco)` from `cbc:ID`, validate, persist, optionally submit. The page exposes a *Validate only* mode and a *Send to PA* toggle. |
-| **PDF** | A text PDF from any system, with no XML or UBL export available. | The PDF is converted into a flat XML with the template's [PDF extraction](../management/documents.md#pdf-extraction) settings, then follows the XML pipeline. The page offers the same *Mode* selector and *Send to PA* options as XML; the file picker accepts `.pdf`. On an **XML**-source document, a JD Edwards tagged PDF is accepted too: it is converted with the document's *JDE invoice key* and the manifest of its [watched folder](../management/watched-folders.md) — see [PDF to XML](./pdf-to-xml.md#jde-pdf). |
+| **XML** | XML spool from any ERP needing transformation to UBL. JDE BIP output, SAP IDoc-derived XML, NetSuite saved-search XML, custom ERP exports. | XSL transform → UBL 2.1 → XSD + Schematron → DB → optional PA submit. The page offers the *Mode* (AUTO / SINGLE / BURST / UBL) and *Send to the platform*. |
+| **UBL** | The file is already a UBL 2.1 invoice (your ERP emits UBL natively, or the file came from an upstream PA in UBL form). | Parse the invoice, extract `(doc, dct, kco)` from `cbc:ID`, validate, persist, optionally submit. The page offers *Validate only* and *Send to the platform*. |
+| **PDF** | A text PDF from any system, with no XML or UBL export available. | The PDF is converted into a flat XML with the template's [PDF extraction](../management/documents.md#pdf-extraction) settings, then follows the XML pipeline. The page offers the same *Mode* and *Send to the platform* as XML; the file is a `.pdf`. On an **XML**-source document, a JD Edwards tagged PDF is accepted too: it is converted with the document's *JDE invoice key* and the manifest of its [watched folder](../management/watched-folders.md) — see [PDF to XML](./pdf-to-xml.md#jde-pdf). |
 
-Once the template is selected, the **Source** field on the form shows the resolved value and the rest of the form reconfigures itself.
+Each template is shown with its source (*XML*, *PDF*, *UBL*); once it is picked, the other stages follow it. A **connector** template replaces the file with the **Parameters** of its call.
 
 ---
 
 ## At a glance
 
-<svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 372" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="pdui-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="pdui-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="pdui-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="procl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="procl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="procl-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="procl-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="420" rx="14" fill="url(#pdui-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Process Document</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="92" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TEMPLATE</text>
-  <rect x="320" y="82" width="200" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="330" y="98" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">invoices ▾</text>
-  <text x="540" y="98" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE</text>
-  <rect x="600" y="82" width="100" height="24" rx="5" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="650" y="98" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">XML</text>
-  <text x="712" y="98" fill="#64748b" fontSize="9" fontStyle="italic" fontFamily="system-ui, sans-serif">read-only</text>
-
-  <text x="240" y="130" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FILE</text>
-  <rect x="320" y="120" width="280" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="330" y="136" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">INV-2026-0143.xml</text>
-  <rect x="612" y="120" width="80" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="652" y="136" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">📁 Browse</text>
-  <rect x="700" y="120" width="80" height="24" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="740" y="136" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">⬆ Upload</text>
-
-  <line x1="240" y1="158" x2="780" y2="158" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="182" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Mode (XML)</text>
-  <rect x="340" y="172" width="80" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1.5"/>
-  <text x="380" y="187" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">AUTO</text>
-  <rect x="424" y="172" width="80" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="464" y="187" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">SINGLE</text>
-  <rect x="508" y="172" width="80" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="548" y="187" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">BURST</text>
-  <rect x="592" y="172" width="80" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="632" y="187" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL</text>
-
-  <text x="240" y="218" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Send to PA</text>
-  <rect x="340" y="208" width="120" height="22" rx="5" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="400" y="223" fill="#4ade80" fontSize="10" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">Use settings</text>
-  <rect x="464" y="208" width="120" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="524" y="223" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Skip sending</text>
-
-  <text x="240" y="254" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Replace</text>
-  <rect x="340" y="244" width="100" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1.5"/>
-  <text x="390" y="259" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Skip</text>
-  <rect x="444" y="244" width="100" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="494" y="259" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Overwrite</text>
-
-  <rect x="240" y="284" width="160" height="28" rx="6" fill="url(#pdui-g-blue)" stroke="#4a9eff" strokeWidth="1.3"/>
-  <text x="320" y="302" fill="#e2e8f0" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">▶ Process</text>
-
-  <line x1="240" y1="324" x2="780" y2="324" stroke="#1f2937" strokeWidth="1"/>
-  <text x="240" y="348" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Results</text>
-
-  <rect x="240" y="362" width="540" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="377" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEVERITY · MODULE · SUBMODULE · MESSAGE</text>
-
-  <rect x="240" y="388" width="540" height="22" rx="5" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="392" width="56" height="14" rx="3" fill="rgba(74,222,128,0.18)" stroke="rgba(74,222,128,0.40)" strokeWidth="1"/>
-  <text x="276" y="402" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">SUCCESS</text>
-  <text x="312" y="402" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">XSL · transform · INV-2026-0143 → UBL 2.1</text>
-
-  <rect x="240" y="414" width="540" height="22" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="418" width="56" height="14" rx="3" fill="rgba(74,222,128,0.18)" stroke="rgba(74,222,128,0.40)" strokeWidth="1"/>
-  <text x="276" y="428" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">SUCCESS</text>
-  <text x="312" y="428" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">VAL · XSD + Schematron · 0 errors · persisted (9905 → 200)</text>
-
-  <rect x="20" y="82" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="97" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Template + source</text>
-  <text x="30" y="110" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">source reshapes the form</text>
-  <line x1="220" y1="98" x2="320" y2="94" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pdui-arrow)"/>
-
-  <rect x="20" y="172" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="187" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Mode selector</text>
-  <text x="30" y="200" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">AUTO / SINGLE / BURST / UBL</text>
-  <line x1="220" y1="188" x2="340" y2="184" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pdui-arrow)"/>
-
-  <rect x="820" y="208" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="223" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">PA policy override</text>
-  <text x="830" y="236" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">per-run only</text>
-  <line x1="820" y1="224" x2="584" y2="220" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pdui-arrow)"/>
-
-  <rect x="20" y="284" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="299" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Single CTA</text>
-  <text x="30" y="312" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">runs the resolved pipeline</text>
-  <line x1="220" y1="300" x2="240" y2="298" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pdui-arrow)"/>
-
-  <rect x="820" y="400" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="415" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Step-level log</text>
-  <text x="830" y="428" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">transform · validate · persist</text>
-  <line x1="820" y1="416" x2="780" y2="416" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pdui-arrow)"/>
+  <rect x="220" y="20" width="760" height="342" rx="14" fill="url(#procl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Process</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">A file or a connector call through a template</text>
+  <rect x="240" y="84" width="150" height="54" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <circle cx="256" cy="101" r="7" fill="none" stroke="#4a9eff" strokeWidth="1.4"/>
+  <text x="270" y="105" fill="#4a9eff" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">TEMPLATE</text>
+  <text x="250" y="122" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">invoices</text>
+  <line x1="390" y1="111" x2="398" y2="111" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#procl-flow)"/>
+  <rect x="398" y="84" width="150" height="54" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <circle cx="414" cy="101" r="7" fill="none" stroke="#c084fc" strokeWidth="1.4"/>
+  <text x="428" y="105" fill="#c084fc" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">FILE</text>
+  <text x="408" y="122" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">FA-2026-00123.xml</text>
+  <line x1="548" y1="111" x2="556" y2="111" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#procl-flow)"/>
+  <rect x="556" y="84" width="150" height="54" rx="8" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <circle cx="572" cy="101" r="7" fill="none" stroke="#4ade80" strokeWidth="1.4"/>
+  <text x="586" y="105" fill="#4ade80" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">OPTIONS</text>
+  <text x="566" y="122" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">AUTO · send: as set</text>
+  <text x="566" y="133" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">Replace existing</text>
+  <line x1="706" y1="111" x2="714" y2="111" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#procl-flow)"/>
+  <rect x="714" y="84" width="150" height="54" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <circle cx="730" cy="101" r="7" fill="none" stroke="#4a9eff" strokeWidth="1.4"/>
+  <text x="744" y="105" fill="#4a9eff" fontSize="8.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">RESULT</text>
+  <text x="724" y="122" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">not run yet</text>
+  <rect x="894" y="98" width="66" height="22" rx="5" fill="url(#procl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="927.0" y="112.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Process</text>
+  <rect x="240" y="152" width="720" height="190" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="172" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">OPTIONS</text>
+  <text x="254" y="202" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Mode</text>
+  <rect x="420" y="190" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="204.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">AUTO  ▾</text>
+  <text x="254" y="236" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Send to the platform</text>
+  <rect x="420" y="224" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="430" y="238.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">as set  ▾</text>
+  <rect x="420" y="261" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M422.5,266.5 L424.8,268.8 L428.8,264" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="437" y="270" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Replace existing</text>
+  <rect x="420" y="283" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="437" y="292" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Repair</text>
+  <rect x="420" y="305" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="437" y="314" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Timings</text>
+  <rect x="670" y="180" width="270" height="140" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="684" y="200" fill="#c084fc" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">File</text>
+  <text x="684" y="222" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">▢ A file from this computer</text>
+  <text x="684" y="250" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">▣ A file on NomaUBL's server</text>
+  <rect x="684" y="260" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="694" y="274.5" fill="#94a3b8" fontSize="8.5" fontFamily="ui-monospace, monospace">invoices/FA-2026-00123.xml</text>
+  <rect x="864" y="260" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="897.0" y="274.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Browse</text>
+  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The stages</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each says what it holds</text>
+  <line x1="200" y1="101.0" x2="240" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#procl-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Mode and platform send</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">as set, or forced</text>
+  <line x1="200" y1="213.0" x2="420" y2="214" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#procl-arrow)"/>
+  <rect x="20" y="280" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="295" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Replace, repair, timings</text>
+  <text x="30" y="308" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Validate only on a UBL template</text>
+  <line x1="200" y1="297.0" x2="420" y2="278" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#procl-arrow)"/>
+  <rect x="1000" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Process</text>
+  <text x="1010" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">asked first; NomaUBL answers</text>
+  <line x1="1000" y1="101.0" x2="960" y2="110" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#procl-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">This computer or the server</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">NomaUBL's own folders only</text>
+  <line x1="1000" y1="247.0" x2="930" y2="271" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#procl-arrow)"/>
 </svg>
 
 ---
@@ -185,21 +166,17 @@ Once the template is selected, the **Source** field on the form shows the resolv
 
 ---
 
-## The form
+## The stages \{#stages\}
 
-The form has four common controls plus per-source extras.
+| Stage | What it holds |
+|---|---|
+| **Template** | The document template, picked among NomaUBL's (*Filter the templates…*), each shown with its source. |
+| **File** | **A file from this computer** (uploaded) or **A file on NomaUBL's server** (**Browse** — see [NomaUBL's server files](#server-files)). XML uploads are copied to the template's working directory; UBL uploads land in `<dirInput>/ubl/`. |
+| **Parameters** | For a connector template, instead of the file: the parameters of its source call. |
+| **Options** | **Mode** — `AUTO` (default), `SINGLE`, `BURST` or `UBL`, see [Modes (XML source)](#modes-xml-source); not offered for a UBL or connector template. **Send to the platform** — *as set* (default), *yes* (every document of the run is sent as if its document type said so) or *no*. **Validate only** — UBL template only, see [Modes (UBL source)](#modes-ubl-source). **Replace existing** — purges the five UBL tables for the same `(doc, dct, kco)` and re-imports cleanly; unticked, existing rows are kept. **Repair** — not on a UBL template, see [Repair](#repair). **Timings** — the duration of each step in the log. |
+| **Result** | *Processed without error* or *Processed with errors*, the status reached and NomaUBL's log lines (*n log line(s)*). |
 
-| Field | Source | Description |
-|---|---|---|
-| **Template** | both | Document (the resource type `document`). The selector lists every template in `config-documents.json`. |
-| **Source** | both | Read-only display of the template's resolved `source`. Switching templates updates this field and reshapes the form. |
-| **Select File** | both | Two buttons — *Upload File* (browser file picker) or *Browse Server* (open the embedded file browser against `dirInput`). XML uploads are copied to the template's working directory; UBL uploads land in `<dirInput>/ubl/`. |
-| **Mode** | XML | `AUTO` (default), `SINGLE`, `BURST` or `UBL`. See [Modes (XML source)](#modes-xml-source) below. |
-| **Send to PA** | XML / PDF | `Use settings` (default), `Force send` or `Skip sending`. *Force send* sends every document of the run to the PA as if its document type said `F`. |
-| **Mode** | UBL | `Process & Validate` (default) or `Validate only`. |
-| **Send to PA** | UBL | `Use settings`, `Force send` or `Skip sending`. *Force send* is the UBL-only override that bypasses the e-invoicing template's `sendToPA` flag. |
-| **Replace** | both | `Skip` keeps existing rows untouched; `Overwrite` purges the five UBL tables for the same `(doc, dct, kco)` and re-imports cleanly. |
-| **Repair** | both | `No` (default) or `Rebuild invoice tables, keep history, no send` — see [Repair](#repair) below. |
+**Process** asks first (*Process … through …?*, or *Call … and process its answer through …?* for a connector), then waits: *Processing — NomaUBL answers when it is done…*.
 
 ---
 
@@ -220,10 +197,10 @@ The form has four common controls plus per-source extras.
 
 | Mode | What runs |
 |---|---|
-| **Process & Validate** *(default)* | Parse the UBL invoice, extract `(doc, dct, kco)` from `cbc:ID` (regex on the template), validate XSD + Schematron, persist to `F564231` / `F564233` / `F564234` / `F564235` / `F564236`, write the lifecycle event. *Send to PA* applies. |
-| **Validate only** | Run XSD + Schematron only. No DB write, no PA submission. The result table shows every error with severity / source / rule / message — same columns as the [Integration Errors](../application/diagnostics/integration-errors.md) page. Use it as a quick check before committing the file to the database. |
+| *Validate only* unticked *(default)* | Parse the UBL invoice, extract `(doc, dct, kco)` from `cbc:ID` (regex on the template), validate XSD + Schematron, persist to `F564231` / `F564233` / `F564234` / `F564235` / `F564236`, write the lifecycle event. *Send to PA* applies. |
+| *Validate only* ticked | Run XSD + Schematron only. No DB write, no PA submission. The result shows every error with severity / source / rule / message — same columns as the [Integration Errors](../application/diagnostics/integration-errors.md) page. Use it as a quick check before committing the file to the database; [Validate only](../ubl-tools/validate.md) does the same for any file, invoice by invoice. |
 
-**No more filename convention.** UBL processing always derives `(doc, dct, kco)` from the invoice's `cbc:ID` via the template's `idPattern` regex. The `DOC_DCT_KCO_ubl.xml` naming convention is no longer required — filenames can be anything.
+**No filename convention.** UBL processing derives `(doc, dct, kco)` from the invoice's `cbc:ID` via the template's `idPattern` regex — filenames can be anything.
 
 ---
 
@@ -237,6 +214,18 @@ The form has four common controls plus per-source extras.
 - nothing is sent to the PA, whatever *Send to PA* says.
 
 A document with no history at all is processed normally. The same repair is available on the command line with `-process … --repair`.
+
+---
+
+## NomaUBL's server files \{#server-files\}
+
+What the processing pages read or write on NomaUBL's servers stays in **NomaUBL's own folders**, for every user — a superuser too: the rule protects the servers.
+
+- The server browser — on the **Processing** and **Extraction** pages and in [PDF to XML](./pdf-to-xml.md) — and a sample read from the server in the [XSL editor](../ubl-tools/xsl-editor.md#sample) or the [Document editor](../management/documents.md#sample) see only the folders of NomaUBL's environment: its own folder and every folder its settings name, placeholders resolved as NomaUBL resolves them (`%APP_HOME%`, `%ENV%`, `%PROCESS_HOME%`). Never the folder above the environment, nor the other environments'.
+- What a download or an extraction writes goes to one of NomaUBL's **input folders** — the global one, or a document's own. Without an input folder in NomaUBL's settings, the page says so.
+- The **JD Edwards server** pages, over SFTP, read only the folder the SFTP connection of NomaUBL's settings names; a relative path is read inside it.
+
+A path outside these folders — or holding `..` — is refused with its reason: *outside the folders of NomaUBL's environment*.
 
 ---
 
@@ -258,7 +247,7 @@ Content-Type: application/json
 }
 ```
 
-The route replaces the legacy `/api/run` (XML) and `/api/process-ubl` (UBL) endpoints, and the response is streamed as a series of log events plus a final outcome marker — same shape on both sides, so a single client integration covers both pipelines.
+The response is streamed as a series of log events plus a final outcome marker — same shape on both pipelines, so a single client integration covers them.
 
 ---
 
@@ -268,15 +257,21 @@ The route replaces the legacy `/api/run` (XML) and `/api/process-ubl` (UBL) endp
 nomaubl.sh process <config.json> <template> <fileOrDir> [type] [flags]
 ```
 
-Replaces the legacy `-xml` and `-ubl` flags. The CLI reads the template's `source` from `config-documents.json` and dispatches to the matching pipeline. See [Command Line](../management/command-line.md) for the full flag set.
+The CLI reads the template's `source` from `config-documents.json` and dispatches to the matching pipeline. See [Command Line](../management/command-line.md) for the full flag set.
+
+---
+
+## Access \{#access\}
+
+The predefined roles *E-invoicing developer* and *E-invoicing administrator* give the Processing pages; NomaUBL applies its own rights too (the **Process Document** page of its [Roles](../configuration/security/roles.md)), each call being made as the signed-in user.
 
 ---
 
 ## Tips & best practices
 
-- **Pick the right source on the template, not at run time.** `Source` lives on the document — the *Process Document* form just reads it. Setting it once in [Documents](../management/documents.md) keeps every entry point (this page, *Fetch Input*, the CLI, the scheduler) consistent.
+- **Pick the right source on the template, not at run time.** `Source` lives on the document — the *Process* page just reads it. Setting it once in the [Document editor](../management/documents.md) keeps every entry point (this page, *Fetch Input*, the CLI, the scheduler) consistent.
 - **Use *Validate only* before persisting.** When importing UBL files from a new upstream system, run *Validate only* first to surface XSD / Schematron failures without polluting the database.
 - **`AUTO` for production, explicit for debugging.** Production templates usually want `AUTO` so the document-types table drives the per-row dispatch. When debugging a single template, switch to the explicit `UBL` mode so the trace is unambiguous.
-- **`Replace = Overwrite` purges five tables.** Header (`F564231`), lines (`F564233`), VAT (`F564234`), lifecycle (`F564235`) and validation errors (`F564236`) — the previous run's lifecycle and errors won't bleed into the new run.
-- **A rerun never sends an invoice twice.** An invoice the platform has processed, or one sent and still awaiting it (`9903`, `9906`), is skipped whatever **Replace** says; one that never reached the platform is processed again. See [A new run of the source](../application/invoices.md#source-rerun).
+- **Replace existing purges five tables.** Header (`F564231`), lines (`F564233`), VAT (`F564234`), lifecycle (`F564235`) and validation errors (`F564236`) — the previous run's lifecycle and errors won't bleed into the new run.
+- **A rerun never sends an invoice twice.** An invoice the platform has processed, or one sent and still awaiting it (`9903`, `9906`), is skipped whatever **Replace existing** says; one that never reached the platform is processed again. See [A new run of the source](../application/invoices.md#source-rerun).
 - **For batch unattended runs, prefer [Sync → Fetch Input](../sync/fetch-input.md).** This page is the right tool for ad-hoc one-document or one-spool runs. *Fetch Input* iterates the same pipeline on multiple files at once with the per-template config baked in.

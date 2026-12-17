@@ -315,6 +315,8 @@ A lookup is a query whose rows turn a code into a label — for values held in a
 
 The lookup's query declares its own `:params`; their values come from the entry's **List parameters**, or from the screen column. Cascading lists are built on the screen — see [Sequences and lookups](./build/queries/sequences-and-lookups.md).
 
+A lookup's list is read once in the session for each language and each environment: the same query read on another database or server answers other rows — an application's statuses on one instance are not those of another —, so switching the language or the environment picked reads the list again. A code the source added after the list was read shows with its label once the page is reloaded.
+
 ### A long list, as a table \{#open-as-table\}
 
 Every dropdown whose list is long (40 lines or more) or has extra columns ends with **Open as a table** — on every screen, record form, filter and application page, with nothing to configure. The dialog — headed by the field's name, or *Choose in the list* — draws the list with the application's shared grid: the code, the description and each extra column under its heading, with room to read. A click on a line picks it; the line already picked carries a check mark.

@@ -12,9 +12,9 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
 
 Le visualiseur n'effectue aucune validation, aucune transformation et aucun dépôt — c'est un outil volontairement léger, complémentaire des écrans spécialisés :
 
-- Pour **transformer** un XML source en UBL : *Outils UBL → Éditeur XSL*.
-- Pour **valider** un UBL ou un XML source : *Outils UBL → Valider*.
-- Pour **inspecter une facture archivée** par clé documentaire : *Extract → Extraction d'archive*.
+- Pour **transformer** un XML source en UBL : l'[éditeur XSL](./xsl-editor.md) (**Paramétrage → Documents → Éditeur XSL**).
+- Pour **valider** un UBL ou un XML source : [Valider uniquement](./validate.md) (**Traitement → Valider uniquement**).
+- Pour **inspecter une facture archivée** par clé documentaire : [Traitement → Extraction → Archive](../extract/extract-archive.md).
 
 ---
 

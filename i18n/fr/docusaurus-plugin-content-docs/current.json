@@ -171,14 +171,6 @@
     "message": "Valeurs par défaut appliquées aux documents UBL produits, et leur remplacement par modèle.",
     "description": "The generated-index page description for category 'UBL Defaults' in sidebar 'nomaublSidebar'"
   },
-  "sidebar.nomaublSidebar.category.Extract": {
-    "message": "Extraction",
-    "description": "The label for category 'Extract' in sidebar 'nomaublSidebar'"
-  },
-  "sidebar.nomaublSidebar.category.Extract.link.generated-index.description": {
-    "message": "Canaux d'extraction des sources : répertoires d'archive, serveurs FTP/SFTP et file d'impression BIP de JD Edwards.",
-    "description": "The generated-index page description for category 'Extract' in sidebar 'nomaublSidebar'"
-  },
   "sidebar.nomaublSidebar.category.Management": {
     "message": "Gestion",
     "description": "The label for category 'Management' in sidebar 'nomaublSidebar'"
@@ -699,12 +691,12 @@
     "message": "Plans de bascule",
     "description": "The label for category 'Cutover plans' in sidebar 'libertySidebar'"
   },
-  "sidebar.nomaublSidebar.category.NomaUBL in Liberty": {
-    "message": "NomaUBL dans Liberty",
-    "description": "The label for category NomaUBL in Liberty in sidebar nomaublSidebar"
+  "sidebar.nomaublSidebar.category.Extraction": {
+    "message": "Extraction",
+    "description": "The label for category 'Extraction' in sidebar 'nomaublSidebar'"
   },
-  "sidebar.libertySidebar.link.NomaUBL in Liberty": {
-    "message": "NomaUBL dans Liberty",
-    "description": "The label for link NomaUBL in Liberty in sidebar libertySidebar, linking to /nomaubl/liberty/overview"
+  "sidebar.nomaublSidebar.category.Extraction.link.generated-index.description": {
+    "message": "Ressortir un document de NomaUBL ou d'un système source : le XML source ou l'UBL archivés, un fichier du serveur JD Edwards par SFTP, l'entrée ou la sortie d'une tâche BI Publisher.",
+    "description": "The generated-index page description for category 'Extraction' in sidebar 'nomaublSidebar'"
   }
 }

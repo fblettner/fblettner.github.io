@@ -25,6 +25,8 @@ Dans **Nomaflow → Tâches**, les tâches de Nomajde sont rangées dans l'appli
 | Supervision | Contrôler les serveurs JDE | `nomajde-jde-health` |
 | Supervision | Relevé de la plateforme | `nomajde-platform-snapshot` |
 | Supervision | Lecture de la plateforme (réponses conservées) | `nomajde-platform-reading` |
+| Supervision | Relevé de la base de données | `nomajde-db-snapshot` |
+| Supervision | Échantillonnage des sessions actives de la base | `nomajde-db-sampling` |
 | Supervision | Surveiller les instances | `nomajde-instances-watch` |
 | Outils | Refusionner la sécurité (tous les rôles) | `nomajde-remerge-security-all` |
 | Outils | Lancer un état JDE | `nomajde-ais-report` |
@@ -68,15 +70,32 @@ Lance immédiatement le contrôle de santé des serveurs JD Edwards au travers d
 
 ## Relevé de la plateforme \{#platform-snapshot\}
 
-Conserve les chiffres du moment de la plateforme, pour en suivre l'évolution dans l'onglet **Capacité** de la [synthèse de la plateforme](./synthesis.md) : utilisateurs connectés, sessions, instances démarrées, temps de réponse et dépassements de délai des fonctions métier, requêtes en attente, processeur et mémoire utilisés par les serveurs d'entreprise et leurs kernels, heap Java des instances web et AIS (utilisé et maximum), cache, sessions, sessions bloquées, charge et taille de la base, traitements batch du jour — en erreur et en attente compris. Une ligne par chiffre dans la base de Nomajde, conservée **400 jours**.
+Conserve les chiffres du moment de la plateforme, pour en suivre l'évolution dans l'onglet **Capacité** de la [synthèse de la plateforme](./synthesis.md) : utilisateurs connectés, sessions, instances démarrées, temps de réponse et dépassements de délai des fonctions métier, requêtes en attente, processeur (celui du serveur le plus chargé, et celui de chaque serveur sous son nom) et mémoire utilisés par les serveurs d'entreprise et leurs kernels, heap Java des instances web et AIS (utilisé et maximum), cache, sessions, sessions bloquées, charge et taille de la base, traitements batch du jour — en erreur et en attente compris. Une ligne par chiffre dans la base de Nomajde, conservée **400 jours**.
 
 Toutes les heures à la livraison, **désactivée** tant qu'elle n'est pas activée. Une source qui ne répond pas laisse ses chiffres hors du relevé et est nommée dans l'exécution ; l'exécution n'échoue que si rien n'a pu être lu. Lecture seule sur JD Edwards.
 
 ## Lecture de la plateforme (`nomajde-platform-reading`) \{#platform-reading\}
 
-Lit la plateforme à l'avance — l'architecture (en anglais et en français), les serveurs, la performance, chaque section de l'audit de la base, la capacité et son historique, la taille des serveurs et les améliorations proposées — et conserve les réponses. La [synthèse de la plateforme](./synthesis.md) et ses pages s'ouvrent alors aussitôt sur cette lecture, avec son heure ; leur bouton **Relire** lit toujours en direct et la remplace pour tous les utilisateurs.
+Lit la plateforme à l'avance — l'architecture (en anglais et en français), les serveurs, la performance, les principales sections de l'audit de la base (instance, volumétrie, tablespaces, activité, sessions, fichiers redo, objets), la capacité et son historique, la taille des serveurs et les améliorations proposées — et conserve les réponses. La [synthèse de la plateforme](./synthesis.md) et ses pages s'ouvrent alors aussitôt sur cette lecture, avec son heure ; leur bouton d'actualisation lit toujours en direct et la remplace pour tous les utilisateurs.
 
 Chaque jour à 06:00 à la livraison, **désactivée** tant que sa planification n'est pas activée. Une partie en échec n'arrête pas les autres. Avec plusieurs JD Edwards, une seule exécution conserve une lecture pour chaque base du connecteur JD Edwards. Lecture seule sur JD Edwards. Elle figure dans le dossier Tâches du menu de Nomajde sous le nom **Lecture de la plateforme (réponses conservées)**, accessible au rôle prédéfini **Exploitant de la plateforme** ; sa planification s'active depuis **Nomaflow → Tâches**. Détails : [`nomajde-platform-reading`](../nomaflow/bundled-jobs.md#nomajde-platform-reading).
+
+## Relevé de la base de données \{#db-snapshot\}
+
+Conserve les compteurs du moment de la base de JD Edwards — la répartition de son temps, chaque attente non inactive, ses lectures et ses commits, ses processeurs, la place de chaque tablespace, les requêtes au travail, et les lectures physiques de chaque table JD Edwards (ses index et LOB comptés avec elle, avec une empreinte de son stockage qui détecte un compteur reparti à zéro). L'onglet **Dans le temps** de l'[Audit de la base de données](./monitoring/database-audit.md#over-time) distingue alors un quart d'heure chargé de la nuit et indique à quel rythme se remplit chaque tablespace ; la [synthèse de la plateforme](./synthesis.md#reads) indique la répartition des lectures. Oracle seulement, à partir des vues propres de la base : aucun pack Diagnostics. Conservé **35 jours** dans la base de Nomajde.
+
+Toutes les 15 minutes à la livraison, **désactivée** tant que sa planification n'est pas activée. Lecture seule sur JD Edwards. Elle figure dans le dossier Tâches du menu de Nomajde sous le nom **Relevé de la base de données**.
+
+## Échantillonnage des sessions actives de la base \{#db-sampling\}
+
+Observe les sessions actives de la base de JD Edwards toutes les quelques secondes pendant un temps donné — l'heure chargée — : qui (programme, module, machine, utilisateur), sur un processeur ou en attente de quoi, quelle requête, bloquée par quelle session, sur quel objet. C'est ce que fait l'Active Session History d'Oracle, en lisant directement les sessions : aucun pack Diagnostics. Un échantillonnage est résumé dans l'onglet [Dans le temps](./monitoring/database-audit.md#over-time) de l'Audit de la base de données, d'où il peut aussi être lancé pour 15 minutes à 2 heures, et arrêté — il s'arrête alors à son prochain échantillon, en gardant ce qui a été échantillonné. Conservé **30 jours** dans la base de Nomajde.
+
+| Paramètre | Défaut | Rôle |
+|---|---|---|
+| **Pendant combien de temps (minutes)** | `60` | 15, 30, 60, 120 ou 240. |
+| **Un échantillon toutes les (secondes)** | `5` | 5, 10 ou 30. |
+
+En semaine à 09:30 à la livraison (*Weekdays at the busy hour*), **désactivée** tant que sa planification n'est pas activée : la caler sur l'heure chargée de la plateforme. Oracle seulement ; lecture seule sur JD Edwards. Elle figure dans le dossier Tâches du menu de Nomajde sous le nom **Échantillonnage des sessions actives de la base**.
 
 ## Surveiller les instances \{#instances-watch\}
 
@@ -118,7 +137,7 @@ Deux tâches produisent un document PDF — en français ou en anglais — et l'
 
 ### Rapport de synthèse de la plateforme \{#report-platform\}
 
-La synthèse de la plateforme sous forme de document : une synthèse, ce qui demande attention, l'architecture sur une page en paysage avec la taille de chaque serveur, la capacité, ce qui peut être amélioré, ce que dit chaque analyse — et, sur demande, la cible sur Oracle Cloud Infrastructure avec son estimation (voir [Cible OCI](./monitoring/oci-target.md)). Une source qui n'a pas répondu est nommée dans le document. Mensuel à la livraison (le 1er à 07:00), envoyé aux utilisateurs du rôle **Exploitant de la plateforme**. Le même document est **Obtenir le rapport (PDF)** sur la page [Synthèse de la plateforme](./synthesis.md).
+La synthèse de la plateforme sous forme de document : ce qui ralentit la plateforme et ce qu'il faut faire — les causes établies par des règles écrites, la plus lourde d'abord, et le plan d'actions avec ses responsables — puis l'architecture sur une page à l'italienne avec la taille de chaque serveur, la capacité, ce qui peut être amélioré et, sur demande, la cible sur Oracle Cloud Infrastructure avec son estimation (voir [Cible OCI](./monitoring/oci-target.md)) ; enfin, ce que la lecture n'a pu voir. Une source qui n'a pas répondu est indiquée dans le document. Mensuel à la livraison (le 1er à 07:00), envoyé avec le fichier en pièce jointe aux utilisateurs du rôle **Exploitant de la plateforme**. Le même document est **Obtenir le rapport (PDF)** sur la page [Synthèse de la plateforme](./synthesis.md#report).
 
 | Paramètre | Défaut | Rôle |
 |---|---|---|
@@ -184,4 +203,4 @@ Chaque exécution remplace la cible par une copie complète ; une exécution en 
 
 ## Qui peut les lancer \{#access\}
 
-Une entrée s'affiche pour qui peut lancer la tâche : un rôle qui place l'entrée — ou son dossier — en **Lecture et modification**, ou qui détient la permission `job:<id>` (type de règle **Tâche** dans son onglet [**Autres accès**](../framework/build/secure/roles-and-permissions.md#other)). La seule **Lecture** ne l'affiche jamais : lire ne lance rien. Chaque personne autorisée voit toutes les exécutions de la tâche, pas seulement les siennes. À la livraison, le rôle **Exploitant de la plateforme** lance *Relevé de la plateforme*, *Lecture de la plateforme* et *Rapport de synthèse de la plateforme* ; *Surveiller les instances*, qui peut redémarrer ou démarrer une instance, revient à l'**Administrateur** ; le rôle **Développeur** lance *Rapport hebdomadaire de montée de version* et *Comparer avec le standard* ; l'**Administrateur** les lance toutes — voir [Rôles prédéfinis](./overview.md#roles).
+Une entrée s'affiche pour qui peut lancer la tâche : un rôle qui place l'entrée — ou son dossier — en **Lecture et modification**, ou qui détient la permission `job:<id>` (type de règle **Tâche** dans son onglet [**Autres accès**](../framework/build/secure/roles-and-permissions.md#other)). La seule **Lecture** ne l'affiche jamais : lire ne lance rien. Chaque personne autorisée voit toutes les exécutions de la tâche, pas seulement les siennes. À la livraison, le rôle **Exploitant de la plateforme** lance *Relevé de la plateforme*, *Lecture de la plateforme*, *Relevé de la base de données*, *Échantillonnage des sessions actives de la base* — et peut arrêter un échantillonnage depuis l'Audit de la base de données — ainsi que *Rapport de synthèse de la plateforme* ; le **Lecteur** ne lance que les deux rapports ; *Surveiller les instances*, qui peut redémarrer ou démarrer une instance, revient à l'**Administrateur** ; le rôle **Développeur** lance *Rapport hebdomadaire de montée de version* et *Comparer avec le standard* ; l'**Administrateur** les lance toutes — voir [Rôles prédéfinis](./overview.md#roles).

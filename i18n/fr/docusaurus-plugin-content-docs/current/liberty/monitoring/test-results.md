@@ -8,7 +8,7 @@ keywords: [Liberty Next, résultats des tests, non-régression, suite de tests, 
 
 **Résultats des tests** répond d'un coup d'œil à une question : **les tests passent-ils ?** La page donne les totaux de toutes les suites, l'historique des exécutions et, cas par cas, le constat de la dernière exécution.
 
-Accès : **Liberty Next → Exploiter → Résultats des tests**, pour les détenteurs de `tests:view`. Les tests s'écrivent et se jouent dans [Logique → Tests](../framework/build/tests.md).
+Accès : **Liberty Next → Exploiter → Résultats des tests**, ou le menu d'une application, pour les détenteurs d'un droit sur les tests (`tests:view`, `tests:run` ou `tests:edit`). Les tests s'écrivent et se jouent dans [Logique → Tests](../framework/build/tests.md).
 
 ---
 

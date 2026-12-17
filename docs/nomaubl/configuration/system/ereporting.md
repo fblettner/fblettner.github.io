@@ -6,11 +6,11 @@ keywords: [NomaUBL, e-reporting, French e-reporting, AFNOR XP Z12-014, Flux 10.1
 
 # E-Reporting
 
-The **E-Reporting** editor configures how NomaUBL **produces and submits the periodic e-Reporting bundles** required by the French e-invoicing reform. Each company files a regulatory report covering its B2BINT, B2C and out-of-scope flows on a fixed cadence (monthly by default); this page controls the sender / issuer identity emitted in the bundle, the cadence, and the PA transport used to upload the bundle once generated.
+The **E-reporting** setting configures how NomaUBL **produces and submits the periodic e-Reporting bundles** required by the French e-invoicing reform. Each company files a regulatory report covering its B2BINT, B2C and out-of-scope flows on a fixed cadence (monthly by default); this page controls the sender / issuer identity emitted in the bundle, the cadence, and the PA transport used to upload the bundle once generated.
 
 The page applies regardless of source system — JD Edwards, SAP, NetSuite or a custom ERP — once the source is mapped to UBL.
 
-The editor shows its **four sections as step cards** across the top. Each card gives the section's name and its state — the first values set among its fields — and a click shows its fields ([how the cards work](../settings-overview.md#section-cards)):
+The setting shows its **four stages** across the top. Each stage gives its name, its state — the first value set among its fields — and its number of fields; a click shows its fields ([how the stages work](../settings-overview.md#section-cards)):
 
 1. **Identity** — Sender (PA) and Issuer (Declarant) identification fields emitted in the bundle.
 2. **Reporting** — Business Process (B2BINT) plus Schedule.
@@ -19,10 +19,10 @@ The editor shows its **four sections as step cards** across the top. Each card g
 
 ---
 
-## Opening the editor
+## Opening the setting \{#opening\}
 
-- *Settings* → **E-reporting** area → **E-reporting** card (the `e-reporting` system template).
-- A **Scope** bar at the top picks the setup being edited: **Default (e-reporting)** or **Company *kco* (e-reporting-*kco*)**. Type a company code and click **Add override** to create a company setup seeded from the default; **Delete override** removes the selected one. Each company can thus carry its own issuer, frequency and PA connection.
+- Access: **Setup → Administration → Settings → E-reporting → E-reporting**.
+- **Settings of** picks the setup being edited: *Every company (the default)*, or a company that has settings of its own. **+ A company's own settings** creates a company setup from the default, its company list blank; **Remove this company's settings** puts the company back on the default. Each company can thus carry its own issuer, frequency, flows and PA connection — see [A company's own settings](../settings-overview.md#company-settings).
 - The runtime looks at the company setup first and falls back to the default. The companies to run are detected from the company setups; **Companies (kco) override**, on the default, only names the companies to run **with the default settings** — a company with its own setup uses that setup instead.
 
 ---
@@ -189,6 +189,7 @@ These fields are emitted on per-invoice `<BusinessProcess>` elements, **only for
 |---|---|---|
 | **Frequency** | `MONTHLY` | Drives the period auto-computed by the scheduler and the *Generate* dialog default. |
 | **Default Type Code** | `IN` | Default report type code. |
+| **B2C and B2B international** | One report for both | *One report for both*: a declaration carries the B2C (10.3) and B2B international (10.1) flows in one file. *One report per flow*: every run, scheduled or manual, makes two declarations for the same period — for a platform that refuses a mixed declaration. Set it on the company's own settings for the companies concerned. |
 
 Each report carries both flows — 10.1 (B2B international, detail) and 10.3 (B2C, aggregated) — for one company and one direction; the direction is chosen in the *Generate* dialog of [E-Reporting](../../application/ereporting.md#generate-dialog).
 
@@ -209,6 +210,7 @@ The PA's HTTP transport — authentication flow, base URL, endpoints — lives i
 | Field | Default | Description |
 |---|---|---|
 | **Report import** | `report-import` | Endpoint name on the picked connector for report submission. Leave blank to use the default. |
+| **Report status** | `report-status` | Endpoint asked for the platform's acknowledgement of a declaration deposited (the job *E-reporting acknowledgements* and *Check status*): accepted → *Deposited*, refused → *PA import failed* with the platform's reason. Leave blank to use the default. |
 
 ### Connection
 

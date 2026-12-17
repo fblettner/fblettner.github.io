@@ -190,6 +190,29 @@ Un environnement démarré par le [hub](./hub.md) se met à jour depuis l'écran
 
 ---
 
+## Après la mise à niveau \{#after\}
+
+Chaque version indique sous **Action requise**, dans les [notes de version](../release-notes.md), ce que la mise à niveau ne peut pas faire seule. Lire celles de chaque version franchie ; elles se ramènent à quelques gestes :
+
+| Geste | Raison | Où |
+|---|---|---|
+| **Installer le nouveau `nomaubl.sh` / `nomaubl.cmd`** à côté du JAR. | La mise à niveau remplace le JAR, pas le script : les commandes des nouvelles tâches — `ereporting-status`, `cdar-payments`, `cdar-status` — ne figurent que dans le nouveau. | [Ligne de commande](../management/command-line.md) |
+| **Régler l'intervalle d'une nouvelle tâche.** | Une nouvelle tâche reste inactive (intervalle `0`) tant qu'aucun intervalle ne lui est donné. | **Synchronisation → Tâches planifiées** — voir [Tâches planifiées](../sync/scheduled-jobs/overview.md) |
+| **Ajouter un point d'accès au connecteur de la plateforme.** | Un nouvel échange avec la plateforme passe par un point d'accès dédié — les statuts transmis (`cdar-import`), leur accusé de réception (`cdar-status`), l'accusé de réception d'un e-reporting (`report-status`). | *Connecteurs API* — voir [Connecteurs API](../configuration/api-connectors.md) |
+| **Choisir un nouveau paramètre.** | Une fonction dont la source est un paramètre — les paiements reçus, par exemple — attend qu'il soit renseigné. | **Paramétrage → Administration → Paramètres** — voir [Vue d'ensemble des paramètres](../configuration/settings-overview.md) |
+
+---
+
+## L'application NomaUBL \{#application\}
+
+Mettre à jour NomaUBL d'abord, l'application ensuite : une fonction de l'application qui demande un NomaUBL plus récent l'indique tant que l'environnement ne l'exécute pas — voir [Version de NomaUBL requise](./application.md#release).
+
+L'application se met à jour avec Liberty Next : `liberty upgrade` (Docker) ou `liberty-ops upgrade` (Python) installe la nouvelle livraison et applique ses migrations, y compris celles des tables propres à l'application — les tables de la facturation F564270 à F564278 du pool `nomaubl_db`. Le rapport indique *up-to-date* quand rien ne manque, et ce qui est ajouté dans le cas contraire ; une installation sans base NomaUBL n'a rien à migrer. Voir [Mise à jour et retour arrière](../../liberty/installation/upgrading.md).
+
+Lancer ensuite une fois **Créer les tables de nomaubl**, sous **Nomaflow → Tâches** : la tâche ajoute dans chaque environnement ce que l'application livre et qui lui manque — modèles de facture, intégrations ERP — et laisse le reste tel quel. Voir [Les tables de la facturation](./application.md#invoicing-tables).
+
+---
+
 ## Contrôle de la base \{#database-check\}
 
 Avant l'étape de schéma, l'installation et la mise à niveau comparent le **Database Type** de [Paramètres › Base NomaUBL](../configuration/database-connectors/nomaubl.md) avec la base effectivement atteinte. En cas d'écart — une base PostgreSQL restée sur le type Oracle, par exemple —, aucune instruction n'est passée sur la base et le rapport indique le réglage à corriger :
@@ -212,7 +235,7 @@ Une instruction refusée par la base — droits manquants, règle du DBA — n'a
 |---|---|
 | La console | ` ** WARN ** UPGRADE : …` pour chaque instruction refusée, avec le message de la base, puis le chemin du script à passer à la main. |
 | Le rapport de mise à niveau | *Database schema not fully upgraded*, les instructions refusées et le chemin du script ; le résultat indique *OK with warnings*. |
-| **Paramètres → Historique des mises à niveau** | La même section, sur l'entrée de la mise à niveau. |
+| **Documentation → Versions → Mises à jour** | Le rapport de la mise à niveau, avec ses avertissements et ce qui est à corriger à la main. |
 | `${appHome}/upgrade-reports/upgrade-<timestamp>-schema-pending.sql` | Les instructions à passer avec un compte qui a les droits. |
 
 Passer le script avec un compte qui a les droits — ou accorder les droits — puis relancer la mise à niveau : elle retente les instructions et saute ce qui est déjà en place.
@@ -263,9 +286,9 @@ Le volet `-upgrade` côté Java est **ré-exécutable sans risque** : une nouvel
 
 ---
 
-## Paramètres → Historique des mises à niveau
+## Historique des mises à niveau \{#upgrade-history\}
 
-Chaque installation, mise à niveau et migration exécutée sur l'environnement est répertoriée sous **Paramètres → Historique des mises à niveau**. Un clic sur une ligne affiche le rapport complet dans le volet de droite — contenu identique au fichier sous `${appHome}/upgrade-reports/`. La liste est en lecture seule ; rien ne peut être relancé depuis cette page.
+Chaque installation, mise à niveau et migration exécutée sur l'environnement est répertoriée sous **Documentation → Versions → Mises à jour**, par mois : version, type, date et auteur. Un clic sur une ligne affiche son rapport — **Avertissements**, **À corriger à la main**, **Changements de la base**, **Paramètres ajoutés**, **Fichiers rafraîchis**, **Fichiers installés**, **XSL fusionnées** et le dossier de **Sauvegarde**, lus dans le fichier sous `${appHome}/upgrade-reports/`. La liste est en lecture seule ; rien ne peut être relancé depuis cette vue. La vue est proposée aux administrateurs.
 
 C'est la piste d'audit destinée à l'exploitant — utile pour confirmer « oui, 2026.06.0 a bien été passée sur prod mardi dernier » sans se connecter en SSH à l'hôte.
 

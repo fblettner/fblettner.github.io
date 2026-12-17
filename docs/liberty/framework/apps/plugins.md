@@ -166,6 +166,7 @@ The application builds each `<page>.tsx` into its `<page>.js` (esbuild, JSX comp
 - The module's default export is a function that receives what the framework's own pages are made of — React, the shared components, the shared grid (search, filters, sort, grouping, columns, export, saved views), the API client, the theme, the interface language — and returns the component to draw. The page imports nothing, so it looks like the rest of the application. The components are described in the [Page kit](./page-kit.md).
 - The shared grid (`Grid`) takes the page's columns and rows. With a `detail` function, a row can be opened: every row gets a chevron, and what the function returns is drawn under the row — an object's dependencies, a nested list.
 - `call('module:j_function', { … })` runs a function of the application and returns its answer; the caller needs `plugin:<that reference>`.
+- **A function that only reads** is listed by its module, next to the code: `READ_ONLY = frozenset({"j_review", "j_export"})`. A role's **Read** on the page's menu entry — or on a screen whose actions call that function — then gives it; any other function needs **Read and change**. The page's functions are found in the built page by their names written out (`'review:j_review'`): a name built at run time is not seen. A forgotten mark refuses, it never grants too much — see [Roles → A page an application ships](../build/secure/roles-and-permissions.md#pages).
 - The page runs in the user's session: it reads only what that user's permissions let the API answer.
 
 ### What the page receives \{#page-contract\}
@@ -207,7 +208,7 @@ The object the page receives is a contract: a field is added, never renamed or r
 | `PdfView`, `parseRegions` | A PDF drawn with the regions a server drew; with `ui.DocDesigner` and `ui.BlockTree`, a document designer — see the [Page kit](./page-kit.md#designer). | 19 |
 | `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Files sent to a function and a file it answers; with `ui.DropZone`, `ui.pickFiles` and `ui.FileViewer` — see [Files in and out of a function](#files). | 20 |
 
-#### Versions 21 to 24 \{#page-contract-latest\}
+#### Versions 21 to 25 \{#page-contract-latest\}
 
 | Field | Gives | Version |
 |---|---|---|
@@ -215,6 +216,7 @@ The object the page receives is a contract: a field is added, never renamed or r
 | `Kpi` with `small` | A compact figure card, for a strip of them — see the [Page kit](./page-kit.md#figures). | 22 |
 | `askAssistant(question, { send })` | The assistant asked a question from the page — see [below](#page-assistant). | 23 |
 | `useOpen()` with `{ replace: true }` | A route opened in place of the page, its tab closed — see [below](#page-tab). | 24 |
+| `Diagram` with `lines="picked"`, a line's `weight`, a host's card | A large platform's diagram read at a glance — see [below](#page-diagram-large). | 25 |
 
 The shared components of `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) are added without a version of their own: a page checks that a recent one is there (`ui.TickCards`) before relying on it.
 
@@ -263,6 +265,14 @@ An application that keeps its own rights — the actions a user may take on its 
 #### A diagram \{#page-diagram\}
 
 For a picture of a platform or a system, the application's function builds the model — **groups** (a tier, drawn as a column, or a host, drawn as a box inside its tier), **nodes** (a card in a group: a kind, a label, a second line, a state `ok` / `warn` / `down` / `unknown`, whether it is declared, a few badges) and **links** (from a card or a box to another, with a label and the *evidence* each one is drawn on) — and returns it laid out by `liberty.diagram.lay_out`, on the server. The page draws it with `<Diagram layout={answer.diagram} picked={id} onPick={(node) => …} words={{ ok, warn, down, unknown, undeclared }} />`, in a box that has a height: the tiers as columns, a card per element with its state, a dashed outline for what is not declared, the links on their paths, a legend, the zoom. The same coordinates give the picture of a PDF report: `liberty.diagram.render_svg` paints it in print colours, the state as a mark and a word, each text cut to fit. In the PDF, a picture placed on a landscape page has that page to itself: the heading written just above it goes onto the landscape page with its number — the table of contents points at it there —, and the chapter that follows starts on a new portrait page.
+
+##### A large platform \{#page-diagram-large\}
+
+Dozens of servers and hundreds of lines hide the cards. Three things keep such a diagram readable:
+
+- **How much goes along a line.** A link may carry a `weight` — calls, sessions. Its line is then drawn as thick as its share of the largest line of the same evidence, faint under a fifth of it; past 15 lines, only the 8 largest of each evidence keep their label, the others show it when one of their cards is picked. The page and the PDF draw them alike (`liberty.diagram.line_styles`). Without weights, every line is drawn the same.
+- **One card per host.** `liberty.diagram.by_host(model)` gives the same diagram with each host as one card: its cards counted by kind (`1 application · 5 web`, the words given by the model's `kinds`), the worst of their states, and `members`, the cards it stands for. The lines follow: those between the same two hosts on the same evidence become one, its weight their sum and its label the total written by the model's `totals` (`{n} calls`). `keep_open` names the hosts left drawn as boxes.
+- **The lines of the card picked.** `<Diagram lines="picked" … />` draws no line until a card is picked, then that card's own.
 
 #### A file for the user \{#page-download\}
 

@@ -6,7 +6,7 @@ keywords: [NomaUBL, récupération factures, fetch invoices, BIP, BI Publisher, 
 
 # Récupération des factures
 
-L'éditeur **Fetch Invoices** détermine quels **jobs JD Edwards BI Publisher (BIP)** NomaUBL récupère pour traitement. Il est utilisé par l'import batch et par l'ordonnanceur en arrière-plan pour identifier *les sorties BIP à traiter* et *le document à appliquer à chacune*.
+Le paramètre **File d'impression JD Edwards (BIP)** détermine quels **travaux JD Edwards BI Publisher (BIP)** NomaUBL récupère pour traitement. Accès : **Paramétrage → Administration → Paramètres → Tâches et entrées → File d'impression JD Edwards (BIP)** ; le dernier travail pris sur chaque hôte se trouve dans **Marques BI Publisher** — voir [Global › BIP print queue](./global.md#bip-print-queue). Il est utilisé par l'import batch et par l'ordonnanceur en arrière-plan pour identifier *les sorties BIP à traiter* et *le document à appliquer à chacune*.
 
 Un job est pris en compte dès que sa sortie BI Publisher est terminée (`D`, `FD`). Un job en **`FX`** — l'UBE s'est exécuté mais la transformation BI Publisher a échoué — conserve malgré tout son XML source, seul élément utile au flux UBL : les scans batch et les extractions unitaires en mode **input** (ou both) l'acceptent aussi. Les extractions en mode output seul s'en tiennent à `D` / `FD` et signalent une erreur explicite sur un job `FX`.
 
@@ -92,32 +92,38 @@ Cette page est l'une des parties **spécifiques à JDE** de NomaUBL — elle s'a
 
 ---
 
+## Types de sortie par défaut \{#output-types\}
+
+**Valeurs par défaut de la file d'impression**, au-dessus de la liste, porte les **Types de sortie par défaut** : les types de sortie BI Publisher pris quand un lot s'exécute en mode *output* ou *both* — par exemple PDF et XML, pour placer le PDF lisible dans l'UBL. Aucun coché : tous les types.
+
 ## BIP Report Filters
 
-Liste des reports BIP que NomaUBL est autorisé à récupérer. Chaque ligne est un filtre : NomaUBL ne met en file d'attente que les jobs BIP dont le nom de **Report** (et éventuellement la **Version**) correspond à une ligne. Quand la table est **vide**, NomaUBL récupère **tous les jobs** — utile en phase de test, à éviter en production.
+**Rapports pris** présente les rapports BIP que NomaUBL est autorisé à récupérer, une ligne par rapport. NomaUBL ne met en file d'attente que les travaux BIP dont le **Rapport (UBE)** (et la **Version**, sauf *Toutes les versions*) correspond à une ligne. Quand la liste est **vide**, NomaUBL récupère **tous les travaux** — utile en phase de test, à éviter en production.
 
 ### Champs par ligne
 
 | Colonne | Description |
 |---|---|
-| **Report** | Nom du report BIP (par ex. `R42565`). |
-| **Version** | Version précise du report à autoriser (par ex. `FBL00001`). Désactivée quand **All Versions** est coché. |
-| **All Versions** | Quand cochée, toutes les versions du report sont acceptées et le champ **Version** est vidé / désactivé. |
-| **Template** | **Document** NomaUBL utilisé pour **produire la pièce jointe PDF** pendant la génération de l'UBL à partir de cette sortie BIP. **Obligatoire** quand le type de document produit un UBL avec pièce jointe PDF (la liste déroulante affiche les modèles de type `document` définis dans votre environnement — voir *Configuration → Documents*). |
+| **Ordre** | Position de la ligne, fixée par NomaUBL. |
+| **Rapport (UBE)** | Nom du rapport BIP (par ex. `R42565`). |
+| **Version** | Version précise du rapport à autoriser (par ex. `FBL00001`). Ignorée quand **Toutes les versions** est coché. |
+| **Toutes les versions** | Toutes les versions du rapport sont acceptées. |
+| **Traité par** | Le **modèle de document** NomaUBL par lequel le travail est traité (lots et ordonnanceur) — celui qui produit le PDF joint à l'UBL. **Obligatoire** quand le type de document produit un UBL avec pièce jointe PDF ; voir [Documents](../../management/documents.md). |
+| **Types de sortie (aucun : ceux par défaut)** | Les types de sortie pris pour ce rapport ; aucun coché : les types de sortie par défaut ci-dessus. |
 
-Utilisez le bouton **+ Ajouter un report** pour ajouter une ligne, et le bouton **×** d'une ligne pour la supprimer.
+**+ Ajouter une ligne** ajoute un rapport, une ligne ouvre sa fiche (*Rapport*) et son menu la supprime. Une modification part de la ligne telle qu'elle est enregistrée : les champs non modifiés gardent leur valeur.
 
 ### Utilisation
 
-- **Traitement par lot** — lors d'un import manuel, seuls les jobs dont le Report (et la Version, sauf si All Versions est coché) correspond à une ligne sont mis en file d'attente.
+- **Traitement par lot** — lors d'un import manuel, seuls les jobs dont le Report (et la Version, sauf si *Toutes les versions* est coché) correspond à une ligne sont mis en file d'attente.
 - **Ordonnanceur** — en mode serveur, le même filtre s'applique à chaque cycle d'interrogation.
-- **Template** — dès qu'un job correspond, NomaUBL utilise le **document** configuré pour produire le PDF qui sera joint à l'UBL pendant la génération. Le modèle fournit la chaîne RTF / XSL définie dans *Configuration → Documents*. Il est **obligatoire** quand le type de document produit un UBL avec pièce jointe PDF.
+- **Template** — dès qu'un job correspond, NomaUBL utilise le **document** configuré pour produire le PDF qui sera joint à l'UBL pendant la génération. Le modèle fournit la chaîne RTF / XSL définie dans [Documents](../../management/documents.md). Il est **obligatoire** quand le type de document produit un UBL avec pièce jointe PDF.
 
 ---
 
 ## Conseils & bonnes pratiques
 
 - **Toujours configurer au moins un filtre en production.** Une liste vide entraîne la récupération de tous les jobs BIP de l'environnement JDE connecté, ce qui est généralement trop large.
-- **Utiliser All Versions avec parcimonie.** Pertinent quand il existe de nombreuses versions ad hoc d'un même report ; sinon, préférer fixer une Version précise par ligne pour maîtriser le périmètre traité.
+- **Utiliser *Toutes les versions* avec parcimonie.** Pertinent quand il existe de nombreuses versions ad hoc d'un même report ; sinon, préférer fixer une Version précise par ligne pour maîtriser le périmètre traité.
 - **Une ligne par tuple (Report, Version, Template).** Si un même report demande des modèles distincts selon la version, ajouter plusieurs lignes.
-- **Ne pas omettre d'affecter un Template.** Une ligne sans modèle filtrera correctement les jobs, mais la génération UBL ne pourra pas produire la pièce jointe PDF quand elle est attendue.
+- **Ne pas omettre *Traité par*.** Une ligne sans modèle filtrera correctement les jobs, mais la génération UBL ne pourra pas produire la pièce jointe PDF quand elle est attendue.

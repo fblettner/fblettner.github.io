@@ -1,79 +1,92 @@
 ---
-title: Import
-description: "Vérifier que les factures déposées sur la Plateforme Agréée ont effectivement été importées — interrogation asynchrone qui fait passer chaque facture en attente 9906 vers 10 (déposée) ou 9907 (import rejeté par la PA)."
-keywords: [NomaUBL, sync, import, 9906, 9907, 10, Plateforme Agréée, asynchrone, polling, JD Edwards, SAP, NetSuite, ERP personnalisé]
+title: Import plateforme
+description: "L'import plateforme de NomaUBL — vérifier que les factures déposées sur la Plateforme Agréée ont effectivement été importées : interrogation asynchrone qui fait passer chaque facture en attente 9906 vers 10 (déposée) ou 9907 (import rejeté par la PA), lancée depuis Synchronisation → Import plateforme ou sur planification."
+keywords: [NomaUBL, synchronisation, import plateforme, import, 9906, 9907, 10, Plateforme Agréée, asynchrone, interrogation, tâche planifiée, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
-# Import
+# Import plateforme
 
-L'écran **Import** vérifie que les factures déposées sur la Plateforme Agréée ont effectivement été importées côté PA. Il ne s'agit **pas** du flux de cycle de vie / de récupération des statuts (à voir dans *Sync → Retrieve Statuses*) mais de la **confirmation d'import asynchrone** consécutive à un dépôt PA réussi.
+L'**import plateforme** vérifie que les factures déposées sur la Plateforme Agréée ont effectivement été importées côté plateforme. Ce n'est **pas** la récupération des statuts du cycle de vie (voir [Récupération des statuts](./retrieve-statuses.md)), mais la **confirmation d'import asynchrone** qui suit un dépôt réussi.
 
-Quand une PA importe les factures **en mode asynchrone**, un dépôt réussi ne fait que placer la facture en statut local `9906` (en attente) — la PA accuse réception sans avoir encore importé. L'écran Import interroge la PA pour chaque facture en `9906` et met à jour le statut local avec le résultat réel de l'import.
+Quand une plateforme importe les factures **en mode asynchrone**, un dépôt réussi ne fait que placer la facture en statut local `9906` (en attente) — la plateforme accuse réception sans avoir encore importé. L'import plateforme interroge la plateforme pour chaque facture en `9906` et met à jour le statut local avec le résultat réel.
 
-La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou ERP personnalisé — car le comportement d'import asynchrone de la PA est indépendant du système amont qui a produit la facture.
+Accès : **Synchronisation → Import plateforme**. L'import fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou un ERP personnalisé —, car l'import asynchrone de la plateforme ne dépend pas du système qui a produit la facture.
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 386" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="impui-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="impui-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="impui-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="pim-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="pim-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="pim-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="pim-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="320" rx="14" fill="url(#impui-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Import</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="92" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Exécution</text>
-  <text x="240" y="108" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">Interroge la PA pour chaque facture en 9906 (en attente) et fait basculer vers 10 ou 9907.</text>
-
-  <rect x="240" y="124" width="220" height="30" rx="6" fill="url(#impui-g-blue)" stroke="#4a9eff" strokeWidth="1.3"/>
-  <text x="350" y="143" fill="#e2e8f0" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">🔁 Vérifier l'import</text>
-
-  <rect x="480" y="124" width="300" height="30" rx="6" fill="rgba(50,215,75,0.10)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="495" y="143" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">✓ 12 vérifiées · 8 → 10 · 1 → 9907 · 3 toujours 9906</text>
-
-  <line x1="240" y1="174" x2="780" y2="174" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="198" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Résultats</text>
-
-  <rect x="240" y="212" width="540" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="227" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEVERITY · MODULE · FACTURE · MESSAGE</text>
-
-  <rect x="240" y="238" width="540" height="24" rx="5" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="244" width="56" height="14" rx="3" fill="rgba(74,222,128,0.18)" stroke="rgba(74,222,128,0.40)" strokeWidth="1"/>
-  <text x="276" y="254" fill="#4ade80" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">SUCCESS</text>
-  <text x="312" y="254" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">PA · INV-2026-0142 · 9906 → 10 (UUID b3f1…)</text>
-
-  <rect x="240" y="266" width="540" height="24" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="272" width="56" height="14" rx="3" fill="rgba(248,113,113,0.18)" stroke="rgba(248,113,113,0.40)" strokeWidth="1"/>
-  <text x="276" y="282" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">WARNING</text>
-  <text x="312" y="282" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">PA · INV-2026-0089 · 9906 → 9907 (destinataire invalide)</text>
-
-  <rect x="240" y="294" width="540" height="24" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="248" y="300" width="56" height="14" rx="3" fill="rgba(148,163,184,0.18)" stroke="rgba(148,163,184,0.40)" strokeWidth="1"/>
-  <text x="276" y="310" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">INFO</text>
-  <text x="312" y="310" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">PA · INV-2026-0143 · en attente — nouvelle tentative au prochain passage</text>
-
-  <rect x="20" y="124" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="139" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Bouton unique</text>
-  <text x="30" y="152" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">aucune sélection par facture</text>
-  <line x1="220" y1="140" x2="240" y2="140" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#impui-arrow)"/>
-
-  <rect x="820" y="124" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="139" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Statut en ligne</text>
-  <text x="830" y="152" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">compteurs agrégés</text>
-  <line x1="820" y1="140" x2="780" y2="140" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#impui-arrow)"/>
-
-  <rect x="820" y="248" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="263" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Journal par facture</text>
-  <text x="830" y="276" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">SUCCESS · WARNING · INFO</text>
-  <line x1="820" y1="264" x2="780" y2="278" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#impui-arrow)"/>
+  <rect x="220" y="20" width="760" height="332" rx="14" fill="url(#pim-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Import plateforme</text>
+  <text x="240" y="63" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Demande à la plateforme ce que sont devenues les factures envoyées en attente (statut 9906)…</text>
+  <rect x="240" y="80" width="66" height="26" rx="5" fill="url(#pim-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="273.0" y="96.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Lancer</text>
+  <rect x="240" y="124" width="720" height="92" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="254" y="144" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JOURNAL</text>
+  <rect x="290" y="134" width="49" height="15" rx="7.5" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="314.5" y="144.7" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">RÉUSSIE</text>
+  <text x="254" y="166" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">08:00:01 INFO   nomaubl the platform import started (job)</text>
+  <text x="254" y="182" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">08:00:04 INFO   PA · FA-2026-00123 · 9906 → 10</text>
+  <text x="254" y="198" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">08:00:04 WARN   PA · FA-2026-00124 · 9906 → 9907</text>
+  <text x="240" y="244" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EXÉCUTIONS PRÉCÉDENTES</text>
+  <rect x="240" y="254" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="271.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DÉBUT</text>
+  <text x="400" y="271.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
+  <text x="540" y="271.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DURÉE</text>
+  <text x="650" y="271.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PAR</text>
+  <text x="790" y="271.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
+  <rect x="240" y="286" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">il y a 10 min</text>
+  <rect x="400" y="291.0" width="51" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="425.5" y="302.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Réussie</text>
+  <text x="540" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">3s</text>
+  <text x="650" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">planification</text>
+  <text x="790" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
+  <rect x="240" y="316" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">il y a 1 h</text>
+  <rect x="400" y="321.0" width="51" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="425.5" y="332.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Échouée</text>
+  <text x="540" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">5s</text>
+  <text x="650" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">JSMITH</text>
+  <text x="790" y="332.5" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">… ended with 1 error(s)</text>
+  <rect x="20" y="76" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="91" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lancer</text>
+  <text x="30" y="104" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lance l'import dans NomaUBL</text>
+  <line x1="200" y1="93.0" x2="240" y2="93" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pim-arrow)"/>
+  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Journal de l'exécution</text>
+  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">son état, rafraîchi en cours</text>
+  <line x1="200" y1="187.0" x2="240" y2="154" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pim-arrow)"/>
+  <rect x="1000" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une ligne par facture</text>
+  <text x="1010" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">9906 → 10 ou 9907</text>
+  <line x1="1000" y1="187.0" x2="720" y2="182" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pim-arrow)"/>
+  <rect x="1000" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exécutions précédentes</text>
+  <text x="1010" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à la main ou planifiées</text>
+  <line x1="1000" y1="307.0" x2="960" y2="298" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pim-arrow)"/>
 </svg>
+
+---
+
+## Lancement \{#run\}
+
+**Synchronisation → Import plateforme** ouvre la page de la tâche *Import plateforme* : **Lancer**, le **Journal** de l'exécution avec son état, puis les **Exécutions précédentes** — début, état, durée, auteur (ou la planification), lignes et début de l'erreur ; un clic sur une exécution affiche son journal. Voir [La page de la tâche](../../liberty/nomaflow/jobs/run-from-menu.md#page).
+
+**Lancer** démarre l'import dans NomaUBL et le suit jusqu'à ce que NomaUBL le termine ; un import déjà en cours dans NomaUBL est attendu, jamais lancé deux fois. Toutes les factures en `9906` sont vérifiées dans la même exécution : aucune sélection par facture — pour agir sur une facture, passer par les actions de ligne de [Au quotidien → E-Invoicing](../application/invoices.md). L'exécution **échoue quand NomaUBL termine l'import en erreur** : son alerte part. Ce que garde une exécution : [Ce que garde une exécution](./scheduled-jobs/overview.md#run-outcome).
+
+Le même import s'exécute sur planification de deux façons — en choisir une seule :
+
+- la tâche propre à NomaUBL **Import plateforme** dans les [Tâches planifiées](./scheduled-jobs/overview.md) — **Intervalle (minutes)** et la plage de silence dans son éditeur ;
+- une planification de la tâche ci-dessus — voir [Tâches exécutées par Nomaflow](./scheduled-jobs/overview.md#nomaflow-jobs).
 
 ---
 
@@ -92,8 +105,8 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
     <linearGradient id="imp-g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#f87171" stopOpacity="0.16"/><stop offset="100%" stopColor="#f87171" stopOpacity="0.04"/></linearGradient>
   </defs>
   <rect x="40" y="20" width="220" height="60" rx="10" fill="url(#imp-g-slate)" stroke="#94a3b8" strokeWidth="1.3"/>
-  <text x="150" y="44" fill="currentColor" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">🖱 Check Import Status</text>
-  <text x="150" y="62" fill="currentColor" fontSize="10" fontStyle="italic" textAnchor="middle" fontFamily="system-ui, sans-serif" opacity="0.7">clic utilisateur</text>
+  <text x="150" y="44" fill="currentColor" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Import plateforme</text>
+  <text x="150" y="62" fill="currentColor" fontSize="10" fontStyle="italic" textAnchor="middle" fontFamily="system-ui, sans-serif" opacity="0.7">lancement ou planification</text>
   <rect x="40" y="110" width="220" height="60" rx="10" fill="url(#imp-g-slate)" stroke="#94a3b8" strokeWidth="1.3"/>
   <text x="150" y="134" fill="currentColor" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">🔎 Requête base</text>
   <text x="150" y="152" fill="currentColor" fontSize="10" fontStyle="italic" textAnchor="middle" fontFamily="ui-monospace, monospace" opacity="0.7">factures en statut 9906</text>
@@ -135,64 +148,55 @@ La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuit
   <text x="540" y="42" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="ui-monospace, monospace">en fin de boucle</text>
 </svg>
 
-Seules les factures en `9906` sont vérifiées — celles déjà en `10` ou `9907` sont ignorées. Cliquer plusieurs fois sur le bouton reste donc sans risque : aucune facture n'est traitée deux fois, aucun doublon n'est créé.
+Seules les factures en `9906` sont vérifiées — celles déjà en `10` ou `9907` sont ignorées. Lancer l'import plusieurs fois reste donc sans risque : aucune facture n'est traitée deux fois, aucun doublon n'est créé.
 
 ---
 
-## Pourquoi cette page existe
+## Raison d'être de l'import
 
-Certaines Plateformes Agréées renvoient un résultat synchrone à la soumission — la facture passe directement de l'état pré-dépôt local à un état terminal côté PA (`10`, `9907`, etc.) au moment du dépôt. Pour ces PA, la page n'a pas d'utilité.
+Certaines Plateformes Agréées renvoient un résultat synchrone au dépôt — la facture passe directement de l'état local avant dépôt à un état final côté plateforme (`10`, `9907`, etc.). Pour ces plateformes, l'import n'a pas d'utilité.
 
-D'autres PA accusent réception immédiatement et importent en mode asynchrone : la facture reste en `9906` (en attente) côté local jusqu'à ce que le worker d'import de la PA l'ait effectivement traitée. **Pour ces PA, cette page est le moyen de confirmer l'import** — sans elle, les factures en `9906` resteraient en attente indéfiniment côté local, même quand la PA les a depuis longtemps acceptées ou rejetées.
+D'autres plateformes accusent réception immédiatement et importent en mode asynchrone : la facture reste en `9906` (en attente) côté local jusqu'à ce que le traitement d'import de la plateforme l'ait effectivement prise en charge. **Pour ces plateformes, l'import est le moyen de le confirmer** — sans lui, les factures en `9906` resteraient en attente indéfiniment côté local, même quand la plateforme les a depuis longtemps acceptées ou rejetées.
 
 ---
 
 ## Transitions de statut
 
-La page ne transite jamais que de `9906` vers l'un des trois états :
+L'import ne fait passer une facture que de `9906` vers l'un des trois états suivants :
 
-| Depuis | Résultat PA | Vers | Effet de bord |
+| Depuis | Résultat plateforme | Vers | Effet |
 |---|---|---|---|
-| `9906` (en attente) | succès | `10` (Déposée) | L'UUID de facture attribué par la PA est stocké sur l'enregistrement local. |
-| `9906` (en attente) | échec | `9907` (Import rejeté par la PA) | Les messages d'erreur renvoyés par la PA sont stockés sur l'enregistrement local. |
-| `9906` (en attente) | toujours en attente | `9906` (inchangé) | Pas de mise à jour — le prochain passage vérifiera de nouveau. |
+| `9906` (en attente) | succès | `10` (Déposée) | L'UUID de facture attribué par la plateforme est enregistré sur la facture locale. |
+| `9906` (en attente) | échec | `9907` (Import rejeté par la PA) | Les messages d'erreur renvoyés par la plateforme sont enregistrés sur la facture locale. |
+| `9906` (en attente) | toujours en attente | `9906` (inchangé) | Pas de mise à jour — l'exécution suivante vérifie de nouveau. |
 
-Un `9907` n'est **pas** un échec Schematron ou XSD (ces échecs bloquent le dépôt avant même d'atteindre le worker d'import de la PA et produisent un autre statut). `9907` couvre les problèmes d'acceptation côté PA que la PA ne signale qu'au moment de l'import.
+Un `9907` n'est **pas** un échec Schematron ou XSD (ces échecs bloquent le dépôt avant même d'atteindre le traitement d'import de la plateforme et produisent un autre statut). `9907` couvre les problèmes d'acceptation que la plateforme ne signale qu'au moment de l'import.
 
 Voir la [Référence des statuts](../references/status-reference.mdx) pour le détail de chaque code.
 
 ---
 
-## Exécution
+## Résultats \{#results\}
 
-Une seule section, un seul bouton.
+Le journal de l'exécution compte une ligne par facture vérifiée, plus les lignes propres à l'exécution (`Niveau / Module / Message`). Une exécution sur une facture en `9906` produit typiquement au moins :
 
-| Élément | Description |
-|---|---|
-| **Check Import Status** | Déclenche le passage. Désactivé pendant l'exécution. |
-| **Ligne de statut** | Message en ligne sous le bouton — vert en cas de succès, rouge en cas d'échec. |
+- une ligne `INFO` indiquant la facture vérifiée ;
+- une ligne `SUCCESS` (passage à `10`), `WARNING` (passage à `9907`) ou `INFO` (toujours en attente) qui contient la réponse de la plateforme.
 
-La page n'a aucun paramètre : toutes les factures en `9906` sont vérifiées dans le même appel. Aucune sélection par facture — pour cibler une facture en particulier, passer par *Application → E-Invoicing* et utiliser les actions par ligne.
+Quand l'appel à la plateforme échoue pour une raison de transport (réseau, expiration, identifiants), une ligne `ERROR` est journalisée et la facture reste en `9906` — une exécution ultérieure retente l'opération.
 
 ---
 
-## Résultats
+## Accès
 
-La section **Results** affiche la table de logs structurée — une ligne par facture traitée, plus les événements de niveau pipeline. Les colonnes correspondent aux autres tables de logs NomaUBL (`Severity / Module / Submodule / Message`).
-
-Un passage réussi sur une facture en `9906` produit typiquement au moins :
-
-- Une ligne `INFO` indiquant la facture vérifiée.
-- Une ligne `SUCCESS` (passage à `10`), `WARNING` (passage à `9907`) ou `INFO` (toujours en attente) qui contient la réponse de la PA.
-
-Quand un appel à la PA échoue pour des raisons de transport (réseau, expiration, identifiants), une ligne `ERROR` est journalisée et la facture reste en `9906` — un passage ultérieur retentera l'opération.
+Le menu **Synchronisation** est réservé au rôle *Administrateur de la facturation électronique* (voir [Rôles](../configuration/security/roles.md)), et la page de la tâche à qui peut lancer la tâche. NomaUBL vérifie en plus l'action **Lancer les traitements** (`integration.run`) dans le rôle NomaUBL de l'utilisateur.
 
 ---
 
 ## Conseils & bonnes pratiques
 
-- **Planifier le passage.** L'*ordonnanceur en arrière-plan* de NomaUBL peut exécuter cette page périodiquement — voir la propriété `fetchImportInterval` du template *e-invoicing* (valeur en minutes ; `0` désactive l'ordonnanceur). Pour une PA à import asynchrone, une planification toutes les 5 à 15 minutes est typique.
-- **Un passage ne produit pas de dépôt en double.** Il ne fait que lire — la PA renvoie le résultat d'import d'une facture déjà soumise. Lancer manuellement après l'ordonnanceur reste sans risque.
-- **Les factures en `9907` se corrigent ailleurs.** Cette page signale uniquement le rejet ; le traitement correctif (correction des données, puis re-soumission) passe par *Application → E-Invoicing → Resend* ou par *Process → UBL* sur le fichier corrigé.
-- **Cette page est distincte de *Retrieve Statuses*.** *Retrieve Statuses* gère les codes de cycle de vie (200, 201, 206, 207, 210, 213, …) émis par la PA après l'import. *Import* ne gère que l'étape de confirmation asynchrone (9906 → 10 / 9907). Les deux peuvent s'exécuter sur le même ordonnanceur avec des intervalles différents.
-- **Une `9906` qui dure est un signal.** Si une facture reste en `9906` pendant plusieurs heures malgré les passages successifs, la PA a vraisemblablement perdu le dépôt ou l'`uuid` ne résout plus côté PA. Consulter le tableau de bord propre à la PA avant de mettre en cause NomaUBL.
+- **Planifier l'import.** Pour une plateforme à import asynchrone, une exécution toutes les 5 à 15 minutes est courante — par la tâche *Import plateforme* de NomaUBL ou par une planification de la tâche, jamais les deux.
+- **Une exécution ne produit pas de dépôt en double.** Elle ne fait que lire — la plateforme renvoie le résultat d'import d'une facture déjà déposée. Lancer l'import à la main après une exécution planifiée reste sans risque.
+- **Les factures en `9907` se corrigent ailleurs.** L'import signale seulement le rejet ; la correction (des données, puis un nouveau dépôt) passe par [Au quotidien → E-Invoicing](../application/invoices.md) (*Renvoyer*) ou par le traitement du fichier corrigé.
+- **Distinguer l'import de la récupération des statuts.** La [récupération des statuts](./retrieve-statuses.md) traite les codes du cycle de vie (200, 201, 206, 207, 210, 213…) émis par la plateforme après l'import ; l'import ne traite que la confirmation asynchrone (9906 → 10 / 9907). Les deux s'exécutent sur planification, chacun avec son intervalle.
+- **Une `9906` qui dure est un signal.** Si une facture reste en `9906` pendant plusieurs heures malgré les exécutions successives, la plateforme a vraisemblablement perdu le dépôt ou l'`uuid` ne correspond à rien de son côté. Consulter le tableau de bord de la plateforme avant de mettre en cause NomaUBL.

@@ -1,219 +1,158 @@
 ---
 title: Saved views
-description: "NomaUBL saved views: save the display of a list (columns, order, grouping, sort, rows per page, column filters, Advanced Filters, period) under a name, open a list on one's own view, share views with every user, and resize columns."
-keywords: [NomaUBL, saved views, list views, shared views, default view, column width, resize, invoices, documents, integration errors, processing log, e-reporting, JD Edwards, SAP, NetSuite, custom ERP]
+description: "NomaUBL saved views: every list opens on the layout NomaUBL's list views set (columns, order, titles, widths, sort, row cap); the Views menu saves the current display under a name (columns, widths, sort, filters, grouping, the choices above the list), brings back a shared view or one's own, and resets to the delivered layout."
+keywords: [NomaUBL, saved views, list views, shared views, the application's view, reset to shipped, column width, invoices, documents, scheduled jobs, e-reporting, diagnostics, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Saved views
 
-Every list of NomaUBL — invoices, documents, e-reporting, integration errors, processing log, scheduled jobs, promotion, server log and the other grids — has a **view picker** in its toolbar. It saves the current display of the list under a name and brings it back in one click. Each user has their own views, kept in the database: the same views appear from any browser and on every server of the environment.
+Every list of NomaUBL — E-Invoicing, E-Documents, e-reporting, the diagnostics, the scheduled jobs and the other grids — has a **Views** menu in its toolbar. It saves the current display of the list under a name and brings it back in one click. Each user's views are kept on the server: they follow the user from one browser or device to another.
 
-**Standard** is the layout set by the administrator in [Settings › List views](../configuration/list-views.md); it is always listed first.
+The lists of invoices, documents and scheduled jobs open on **the application's view**: the layout set in NomaUBL's [List views](../configuration/list-views.md).
 
 ---
 
 ## At a glance
 
-<svg viewBox="0 0 1200 406" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="sv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="sv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="sv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="sv-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="nsvw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nsvw-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nsvw-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nsvw-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="372" rx="14" fill="url(#sv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Invoices</text>
-  <rect x="240" y="66" width="170" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="80.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Search…</text>
-  <rect x="418" y="66" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="448.5" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Filters</text>
-  <rect x="487" y="66" width="170" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="572.0" y="80.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">☰ Month-end ▾</text>
-  <circle cx="647" cy="71" r="4" fill="#fb923c"/>
-  <rect x="665" y="66" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="690.0" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Group</text>
-  <rect x="723" y="66" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="753.5" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Columns</text>
-  <rect x="792" y="66" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="819.5" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Export</text>
-  <rect x="240" y="104" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="121.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NUMBER</text>
-  <text x="360" y="121.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CUSTOMER</text>
-  <text x="540" y="121.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ISSUE DATE</text>
-  <text x="640" y="121.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AMOUNT</text>
-  <text x="740" y="121.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUS</text>
-  <text x="890" y="121.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="136" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="152.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0412</text>
-  <text x="360" y="152.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
-  <text x="540" y="152.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">05/10/2026</text>
-  <text x="640" y="152.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1 189,55</text>
-  <rect x="740" y="141.0" width="37" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="758.5" y="152.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Sent</text>
-  <text x="890" y="152.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="166" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="182.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0413</text>
-  <text x="360" y="182.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
-  <text x="540" y="182.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">06/10/2026</text>
-  <text x="640" y="182.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">540,00</text>
-  <rect x="740" y="171.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="768.0" y="182.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Approved</text>
-  <text x="890" y="182.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="196" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="212.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0414</text>
-  <text x="360" y="212.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
-  <text x="540" y="212.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">06/10/2026</text>
-  <text x="640" y="212.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">98,26</text>
-  <rect x="740" y="201.0" width="70" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="775.0" y="212.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Send failed</text>
-  <text x="890" y="212.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="226" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0415</text>
-  <text x="360" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
-  <text x="540" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">07/10/2026</text>
-  <text x="640" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">2 310,00</text>
-  <rect x="740" y="231.0" width="37" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="758.5" y="242.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Sent</text>
-  <text x="890" y="242.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="256" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="272.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0416</text>
-  <text x="360" y="272.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
-  <text x="540" y="272.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">08/10/2026</text>
-  <text x="640" y="272.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">75,40</text>
-  <rect x="740" y="261.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="768.0" y="272.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Approved</text>
-  <text x="890" y="272.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="286" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0417</text>
-  <text x="360" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
-  <text x="540" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">08/10/2026</text>
-  <text x="640" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">812,10</text>
-  <rect x="740" y="291.0" width="37" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="758.5" y="302.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Sent</text>
-  <text x="890" y="302.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="316" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0418</text>
-  <text x="360" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">ACME</text>
-  <text x="540" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">09/10/2026</text>
-  <text x="640" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1 004,00</text>
-  <rect x="740" y="321.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
-  <text x="768.0" y="332.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Approved</text>
-  <text x="890" y="332.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="240" y="346" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="362.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">F2026-0419</text>
-  <text x="360" y="362.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Beta SARL</text>
-  <text x="540" y="362.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">10/10/2026</text>
-  <text x="640" y="362.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">63,90</text>
-  <rect x="740" y="351.0" width="37" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="758.5" y="362.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Sent</text>
-  <text x="890" y="362.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif"></text>
-  <line x1="880" y1="106" x2="880" y2="376" stroke="#4a9eff" strokeWidth="1.5" strokeDasharray="4 3"/>
-  <rect x="878" y="110" width="4" height="16" rx="2" fill="#4a9eff"/>
-  <rect x="487" y="94" width="250" height="284" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.2"/>
-  <text x="499" y="118" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Standard</text>
-  <text x="499" y="139" fill="#64748b" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">MY VIEWS</text>
-  <rect x="491" y="148" width="242" height="20" rx="4" fill="rgba(74,158,255,0.12)"/>
-  <text x="499" y="162" fill="#4a9eff" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">✓ Month-end  ★ 👥</text>
-  <text x="499" y="184" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">To correct</text>
-  <text x="499" y="205" fill="#64748b" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">SHARED VIEWS</text>
-  <text x="499" y="228" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Customer service</text>
-  <text x="725" y="228" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="ui-monospace, monospace">a.martin</text>
-  <line x1="495" y1="238" x2="729" y2="238" stroke="#1f2937" strokeWidth="1"/>
-  <text x="499" y="258" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Save</text>
-  <text x="499" y="280" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Save as…</text>
-  <text x="499" y="302" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Rename…</text>
-  <text x="499" y="324" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Open the list on Standard</text>
-  <text x="499" y="346" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Stop sharing</text>
-  <text x="499" y="368" fill="#f87171" fontSize="10" fontFamily="system-ui, sans-serif">Delete</text>
+  <rect x="220" y="20" width="760" height="262" rx="14" fill="url(#nsvw-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">E-Invoicing</text>
+  <rect x="240" y="62" width="57" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="268.5" y="76.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Views ▾</text>
+  <rect x="303" y="62" width="57" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="331.5" y="76.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Filters</text>
+  <rect x="366" y="62" width="47" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="389.5" y="76.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Group</text>
+  <rect x="419" y="62" width="57" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="447.5" y="76.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Columns</text>
+  <rect x="482" y="62" width="52" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="508.0" y="76.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Export</text>
+  <text x="960" y="77" fill="#64748b" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">1 240 rows</text>
+  <rect x="240" y="96" width="720" height="24" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="111.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">INVOICE</text>
+  <text x="370" y="111.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CUSTOMER</text>
+  <text x="500" y="111.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ISSUE DATE</text>
+  <text x="620" y="111.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AMOUNT</text>
+  <text x="730" y="111.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUS</text>
+  <rect x="240" y="124" width="720" height="24" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="139.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">FA-2026-00123</text>
+  <text x="370" y="139.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">ACME</text>
+  <text x="500" y="139.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">02/12/2026</text>
+  <text x="620" y="139.5" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">1 250,00</text>
+  <rect x="730" y="128.0" width="51" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="755.5" y="139.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Refused</text>
+  <rect x="240" y="152" width="720" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="167.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">FA-2026-00124</text>
+  <text x="370" y="167.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Beta SARL</text>
+  <text x="500" y="167.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">03/12/2026</text>
+  <text x="620" y="167.5" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">890,00</text>
+  <rect x="730" y="156.0" width="56" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="758.0" y="167.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Approved</text>
+  <rect x="240" y="180" width="720" height="24" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="195.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">FA-2026-00125</text>
+  <text x="370" y="195.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Gamma SAS</text>
+  <text x="500" y="195.5" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">03/12/2026</text>
+  <text x="620" y="195.5" fill="#cbd5e1" fontSize="9" fontFamily="ui-monospace, monospace">4 300,00</text>
+  <rect x="730" y="184.0" width="127" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="793.5" y="195.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Pending at the platform</text>
+  <rect x="240" y="88" width="285" height="176" rx="8" fill="#0d1220" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="250" y="96" width="60" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="280.0" y="109.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Save as…</text>
+  <rect x="316" y="96" width="98" height="20" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="365.0" y="109.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Reset to shipped</text>
+  <line x1="240" y1="124" x2="525" y2="124" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="140" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SHARED</text>
+  <text x="252" y="158" fill="#4a9eff" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">✓ The application's view</text>
+  <rect x="465" y="147" width="49" height="14" rx="7.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="489.5" y="157.2" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">default</text>
+  <text x="264" y="171" fill="#64748b" fontSize="8" fontFamily="system-ui, sans-serif">as NomaUBL's list view sets it</text>
+  <text x="252" y="190" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Refused, by customer</text>
+  <text x="252" y="212" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MY VIEWS</text>
+  <text x="252" y="230" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">To fix this week</text>
+  <text x="252" y="248" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Stores, last month</text>
   <rect x="20" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">View picker</text>
-  <text x="30" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">orange dot = changed, not saved</text>
-  <line x1="200" y1="77.0" x2="487" y2="77" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#sv-arrow)"/>
+  <text x="30" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Views menu</text>
+  <text x="30" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">save as, reset to shipped</text>
+  <line x1="200" y1="77.0" x2="240" y2="73" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsvw-arrow)"/>
   <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">My views</text>
-  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">★ opens the list · 👥 shared</text>
-  <line x1="200" y1="187.0" x2="499" y2="158" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#sv-arrow)"/>
-  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Shared views</text>
-  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">with their owner · Save as… to copy</text>
-  <line x1="200" y1="267.0" x2="499" y2="224" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#sv-arrow)"/>
-  <rect x="20" y="320" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="335" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">View actions</text>
-  <text x="30" y="348" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">own views only, except Save as…</text>
-  <line x1="200" y1="337.0" x2="499" y2="298" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#sv-arrow)"/>
-  <rect x="1000" y="60" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="75" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Columns menu</text>
-  <text x="1010" y="88" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Reset widths</text>
-  <line x1="1000" y1="77.0" x2="763" y2="77" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#sv-arrow)"/>
-  <rect x="1000" y="180" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="195" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Drag to resize</text>
-  <text x="1010" y="208" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">widths saved with the view</text>
-  <line x1="1000" y1="197.0" x2="880" y2="118" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#sv-arrow)"/>
-  <rect x="1000" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Share with every user</text>
-  <text x="1010" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">needs the Share views action</text>
-  <line x1="1000" y1="347.0" x2="617" y2="342" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#sv-arrow)"/>
+  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The application's view</text>
+  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">NomaUBL's list view</text>
+  <line x1="200" y1="187.0" x2="252" y2="154" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsvw-arrow)"/>
+  <rect x="1000" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A view holds</text>
+  <text x="1010" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">columns, widths, sort, filters</text>
+  <line x1="1000" y1="117.0" x2="780" y2="120" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsvw-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">My views</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">saved per user, any device</text>
+  <line x1="1000" y1="247.0" x2="440" y2="236" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsvw-arrow)"/>
 </svg>
+
+---
+
+## The application's view \{#app-view\}
+
+**E-Invoicing**, **E-Documents** and **Scheduled jobs** take their default layout from NomaUBL's [List views](../configuration/list-views.md): the columns shown and their order, their titles in the reader's language, their widths, wrap and alignment, the sort and a row cap. A change made there shows the next time the list opens.
+
+- In the **Views** menu, that layout is the default shared view, named *The application's view*; **Reset to shipped** comes back to it.
+- A user's own view still wins.
+- The columns it does not name are hidden, still offered in the column chooser.
+- Its row cap applies when the reader types none in **Max rows**.
+
+The layout is read as the list opens, as the signed-in user and in the environment picked. When NomaUBL does not answer, the list keeps its own layout and says so beside the row count.
 
 ---
 
 ## What a view holds \{#content\}
 
-| Held by the view | Not held |
+| Part | Saved |
 |---|---|
-| Visible columns and their order, column widths | Direction, status tabs, search box |
-| Grouping, sort, rows per page | Labels, formats and value lists — set in [List views](../configuration/list-views.md) |
-| Column filters, with the operator of a list filter — include, exclude, empty, not empty (the filter row opens when the view has some) | |
-| Advanced Filters, operators included — invoices, documents, integration errors, processing log, e-reporting | |
-| Period and date basis — invoices, documents, integration errors, processing log | |
+| **Columns** | Which are shown, their order and the widths set by hand. |
+| **Sort** | The sort column and its direction. |
+| **Filters** | The filter of each column. |
+| **Grouping** | The columns the list is grouped by. |
+| **Rows per page** | The page size. |
+| **Choices above the list** | The period and the date it is read on, the choices and counted groups ticked, where the list has them. |
 
-A period saved as *Today*, *Yesterday*, *This month*, *Last month*, *This quarter*, *This year* or *Last 12 months* follows the calendar: it is computed again the day the view opens. Only a *Custom* range keeps its dates. A view saved without a period leaves the current one unchanged.
-
-A list opened from another page on given filters or a given period — a dashboard tile, the processing log reached from a file — keeps them over the view it opens on.
+The full rules are on Liberty Next's [Saved grid views](../../liberty/framework/saved-views.md) page.
 
 ---
 
-## The view menu \{#menu\}
+## The Views menu \{#menu\}
 
-| Item | Effect |
+| Entry | What it does |
 |---|---|
-| **Standard** | Returns to the Settings layout. |
-| **My views** | The user's views. ★ marks the view the list opens on, the users icon a view shared with everyone. |
-| **Shared views** | The views other users share, with the owner's name. |
-| **Save** | Saves the changes into the active view (own views only). An orange dot on the picker means the active view has changed and is not saved; the changes stay until the browser tab is closed. |
-| **Save as…** | Saves the display as a new view (name, 60 characters at most). On a shared view, this is how a user keeps a copy of their own. Reusing the name of one of one's views replaces it. |
-| **Rename…** · **Delete** | Own views only. After a delete, the list returns to Standard. |
-| **Open the list on this view** / **Open the list on Standard** | Chooses the view the list opens on, among one's own views. |
-| **Share with every user** / **Stop sharing** | Own views only, with the *Share views* action (see [Access](#access)). |
+| **Shared** | The views every user reads: *The application's view* (marked *default*) and the shared views an administrator published. |
+| **My views** | The views the user saved, one or many per list. |
+| **Save** | Overwrites the active personal view. |
+| **Save as…** | Names the current display as a new personal view; reusing a name overwrites that view. |
+| **Reset to shipped** | Back to the layout the list ships with — *The application's view* on the lists that have one. |
 
-The list opens on the view picked earlier in the same browser session, else on the user's view marked ★, else on Standard. A shared view cannot be the one a list opens on: save a copy with **Save as…** and mark the copy. Only its owner changes a shared view; when its owner stops sharing it, the others go back to Standard.
+A view picked applies its layout and its choices, then reads the list again; the bin deletes one of the user's own views. The list also remembers, per device, the last view opened.
 
 ---
 
 ## Column widths \{#column-widths\}
 
-Drag the right border of a column header to widen or narrow the column (60 px at least). Once a width is changed, the list is exactly as wide as its columns: it scrolls sideways when they exceed the screen. **Reset widths**, in the header of the **Columns** menu, returns to the widths set in [List views](../configuration/list-views.md).
-
-Widths are saved with the view. Under Standard, the order, visibility and widths of the columns stay in the browser, as the layout before views existed: **Save as…** turns them into a view.
-
-The Explorer results, dashboard tiles, drill windows and the integrity report have no view picker.
+The columns fit their content at first. To widen or narrow one, drag the **right border** of its header: a dashed line shows where the border will land, and the width applies when the mouse is released (60 pixels at the narrowest). **Save** keeps the widths with the view — see [Column widths](../../liberty/framework/saved-views.md#widths).
 
 ---
 
 ## Access \{#access\}
 
-- Saving, renaming and deleting one's own views needs no grant: every signed-in user can.
-- Sharing needs the **Share views** action (group *Lists*) on the [Roles](../configuration/security/roles.md) page. A role without an action list has it; a role with a restricted action list has it only once ticked; a read-only role never has it.
-- A view never widens what the user sees: company and row grants apply as usual.
-
-Views are stored in table `F564256`, created by `nomaubl.sh upgrade <env>` (see [Upgrade](../installation/upgrade.md)). Until the upgrade, the lists work without the picker.
+Every user who opens a list has its **Views** menu and keeps their own views. Shared views are published by an administrator, in the screen's settings; the application's view is set in NomaUBL's [List views](../configuration/list-views.md).
 
 ---
 
 ## Tips & best practices
 
-- **One view per recurring task.** *Month-end*, *To correct*, *Customer service*: each brings back its columns, filters and period in one click.
-- **Save relative periods.** A view on *This month* stays right every month; a custom range is for a one-off analysis.
-- **Share the views of a team rather than describing them.** One person builds the view, shares it, and each colleague keeps a copy to adjust.
-- **Keep Standard simple.** It is the common layout; personal needs go into views.
+- **Set the layout once for everyone in [List views](../configuration/list-views.md)** rather than asking each user to arrange the columns: it becomes *The application's view* of the invoices, documents and scheduled jobs.
+- **Save one view per recurring task** — *To fix this week*, *Stores, last month* — instead of rebuilding the filters each time.
+- **Reset to shipped** after a change of List views, when an old personal view hides the new columns.

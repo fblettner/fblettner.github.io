@@ -24,7 +24,7 @@ L'éditeur présente ses **deux sections sous forme de cartes d'étape**, align�
 
 ## Accès à l'éditeur
 
-- *Paramètres* → domaine **E-invoicing** → carte **Directory lookup** (modèle système `e-directory`).
+- Accès : **Paramétrage → Administration → Paramètres → Facturation électronique → Recherche annuaire** (paramètre `e-directory`).
 
 ---
 

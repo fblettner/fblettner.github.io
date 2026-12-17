@@ -10,7 +10,7 @@ NomaUBL ships a built-in **OIDC** single-sign-on integration that lets users aut
 
 The integration uses the standard **Authorization Code + PKCE** flow, fetches the IdP's metadata from its `/.well-known/openid-configuration`, and keys NomaUBL users by their **email** claim.
 
-The login screen's behaviour is driven by the **Auth Mode** field on the [Global template](./global.md#tab-9--authentication):
+The login screen's behaviour is driven by the **Auth Mode** field on the [Global template](./global.md#authentication):
 
 | Auth Mode | Login screen |
 |---|---|
@@ -28,7 +28,7 @@ Review the *Switching on* checklist at the bottom of this page before moving `au
 
 ## Opening the editor
 
-- Sidebar → **Configuration → System → OIDC**.
+- Access: **Setup → Administration → Settings → Security → Single sign-on (OIDC)**; **+ New** on the Settings home creates it while the instance has none.
 - The editor is grouped into five sections — *Identity provider*, *Claim mapping*, *Domain allow-list*, *Provisioning* and *Switching on*.
 
 ---
@@ -181,7 +181,7 @@ Sessions minted through OIDC behave slightly differently from local ones:
 
 ## Switching on
 
-Once the OIDC template is filled, the **Auth Mode** field on the [Global template](./global.md#tab-9--authentication) controls how the login screen behaves:
+Once the OIDC template is filled, the **Auth Mode** field on the [Global template](./global.md#authentication) controls how the login screen behaves:
 
 | Mode | Result |
 |---|---|
@@ -210,7 +210,7 @@ When **Auth Mode** is `oidc`, the local form is hidden — there is no break-gla
 | *Sign-in refused with "user not found"* | *Auto-create accounts* is `N` and the user has no pre-existing `F564250` row — provision the user manually, or flip auto-create on. |
 | *Login loops back to the IdP screen.* | The **Redirect URI** in NomaUBL does not exactly match the one registered on the IdP side (trailing slash, scheme, hostname). |
 | *401 / metadata fetch error on startup.* | The **Issuer URL** is wrong, unreachable from the NomaUBL host, or its `/.well-known/openid-configuration` is gated behind authentication. |
-| *Operator can sign in but lands on an empty dashboard.* | The **default role** assigned at provisioning has no page grants. Bind the account to a fuller role in *Configuration → Security → Users*. |
+| *Operator can sign in but lands on an empty dashboard.* | The **default role** assigned at provisioning has no page grants. Give the account a fuller role in [Users](../security/users.md). |
 
 ---
 

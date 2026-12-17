@@ -17,17 +17,25 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
 <div style={{padding: '14px 18px', margin: '24px 0', borderRadius: '12px', border: '1px solid rgba(148,163,184,0.25)', background: 'rgba(148,163,184,0.04)'}}>
   <div style={{display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center'}}>
     <span style={{fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 700, opacity: 0.65, marginRight: '6px'}}>Versions</span>
-    <a href="#v2026-12-09-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.09.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-09</span></a>
-    <a href="#v2026-12-08-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.08.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-08</span></a>
-    <a href="#v2026-12-07-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.07.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-07</span></a>
-    <a href="#v2026-12-02-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.02.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-02</span></a>
-    <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
-    <a href="#v2026-11-30-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.30.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-30</span></a>
+    <a href="#v2026-12-16-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(74,158,255,0.45)', background: 'rgba(74,158,255,0.08)', color: '#4a9eff', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none'}}>2026.12.16.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-16</span></a>
+    <a href="#v2026-12-15-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.15.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-15</span></a>
+    <a href="#v2026-12-14-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.14.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-14</span></a>
+    <a href="#v2026-12-13-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.13.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-13</span></a>
+    <a href="#v2026-12-11-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.11.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-11</span></a>
+    <a href="#v2026-12-09-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.09.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-09</span></a>
   </div>
   <details style={{marginTop: '12px'}}>
-    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>All versions (145)</summary>
+    <summary style={{cursor: 'pointer', fontSize: '12px', fontWeight: 600, opacity: 0.8}}>All versions (150)</summary>
+    <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '10px'}}>
+      <span style={{fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, opacity: 0.55, minWidth: '64px'}}>2026-12</span>
+      <a href="#v2026-12-08-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.08.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-08</span></a>
+      <a href="#v2026-12-07-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.07.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-07</span></a>
+      <a href="#v2026-12-02-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.02.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-02</span></a>
+      <a href="#v2026-12-01-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.12.01.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-12-01</span></a>
+    </div>
     <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginTop: '10px'}}>
       <span style={{fontSize: '11px', fontFamily: 'monospace', fontWeight: 700, opacity: 0.55, minWidth: '64px'}}>2026-11</span>
+      <a href="#v2026-11-30-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.30.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-30</span></a>
       <a href="#v2026-11-27-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.27.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-27</span></a>
       <a href="#v2026-11-26-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.26.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-26</span></a>
       <a href="#v2026-11-25-1" style={{padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(148,163,184,0.35)', color: 'inherit', fontSize: '12px', fontFamily: 'monospace', fontWeight: 700, textDecoration: 'none', opacity: 0.85}}>2026.11.25.1 <span style={{opacity: 0.65, fontFamily: 'inherit', fontWeight: 500}}>· 2026-11-25</span></a>
@@ -192,6 +200,117 @@ Every user-visible change to NomaUBL — UI, REST API, CLI, behaviour — is con
   </details>
 </div>
 {/* versions:end */}
+
+---
+
+## 2026.12.16.1 — 2026-12-16 \{#v2026-12-16-1\}
+
+### Improvements
+
+- **Invoice editor: custom extension fields editable.** An invoice whose UBL carries custom fields in its extension block (outside EN 16931, e.g. `DeliveryMethod`) now shows them in an Extensions section, after the notes. Their values can be changed and are saved with the invoice; names cannot be changed and fields cannot be added or removed. The section appears only on invoices that have such fields; an entry form can hide it or make it read-only (a custom form shows it once ticked in the entry form editor).
+
+---
+
+## 2026.12.15.1 — 2026-12-15 \{#v2026-12-15-1\}
+
+### Fixes
+
+- **Invoice window: received invoices recognised.** The window treated every invoice as issued unless the list showed its Direction column: Send by email and the seller actions were offered on received invoices. It now always knows the direction.
+- **E-reporting: Resend uses the e-reporting settings.** Resending a declaration took the E-invoicing connector and wrote invoice statuses on the report. It now sends exactly as the e-reporting run does: the company's E-reporting settings, API or SFTP, and the e-reporting statuses.
+- **Upgrade: database changes skipped after a starting release given with a "V".** When an earlier upgrade was run with `--from-version V2026.11.10`, later upgrades applied no database change and reported the schema up to date. The next upgrade now applies them.
+- **E-reporting B2B international: the buyer is identified by its VAT number.** A buyer abroad whose electronic address is an email was left out of the declaration, which the platform's checks then refused for the whole company. The buyer is now identified from the invoice's VAT number or registration number, by country: France by its SIREN, another EU country by its VAT number, any other country (Monaco, United Kingdom, Switzerland…) by its identifier outside the EU. Every invoice still without a buyer is named in the log.
+- **Monaco buyer: no SIREN taken from its VAT number.** A Monaco company has an FR VAT number that contains no SIREN. The invoice no longer carries a SIREN derived from it; the SIREN is derived only for a buyer in France. Takes effect for each document after the upgrade.
+- **E-reporting B2B international: seller and buyer country.** Each declared invoice now gives the seller's and the buyer's country. Some platforms refuse a declaration without the seller's country.
+- **Refusal reasons follow the AFNOR list of each status.** The reasons offered for a status are the ones the platforms accept for it: "Other" is no longer offered for a refusal, Unacceptable (501) and its file name check reason are added.
+- **E-reporting of purchases: seller and buyer in the right place.** In a purchase declaration, the company was declared as the seller and the supplier as the buyer. The supplier is now the seller (identified from its VAT number or registration number, by country) and the company the buyer.
+
+### Improvements
+
+- **E-reporting: the platform's acknowledgement is followed.** A deposited declaration now moves to Deposited when the platform accepts it, or to PA import failed with the platform's reason when it refuses it. Until now it stayed at Sent.
+  - New scheduled job "E-reporting acknowledgements" (Scheduled jobs page, interval in minutes, 0 = off), command `nomaubl.sh ereporting-status <env>`, and a Check status button on the E-reporting page and in the report window.
+  - The platform's flow id is kept with the report and shown in the report window.
+  - Declarations sent before this release have no flow id and keep their status.
+- **E-reporting: B2C and B2B international in separate reports.** By default a declaration still carries both flows in one file. Some platforms refuse such a file; for them:
+  - Settings › E-reporting › Reporting, "B2C and B2B international": One report per flow. Every run, scheduled or manual, then makes two declarations for the same period.
+  - The Generate dialog has a Flows choice: both (default), B2C only or B2B international only. Compute period proposes the period still to declare for the chosen flow.
+  - The flows of each declaration are shown in the list and in its window; Regenerate keeps them.
+
+- **Payments received sent to the platform (status 212 Encaissée).** A new job reads the payments recorded in JD Edwards and sends one "Payment received" status per payment to the platform, as a lifecycle status flow (CDAR).
+  - Settings › E-invoicing › Status, Payments received: the source (SQL connector, `jde-sql` comes with a "Payments received" query using the receipt date), which invoices (every B2B invoice, or only those whose VAT is due on payment) and how many days to read back (30 by default).
+  - Each status is checked against the AFNOR rules before sending; a payment is never sent twice. A payment whose invoice is not yet at the platform waits for it.
+  - The status is sent through a "Status (CDAR)" endpoint of the platform connector; without it, statuses are prepared and checked but not sent.
+  - New scheduled job "Payments received (212)" (interval in minutes, 0 = off) and command `nomaubl.sh cdar-payments <env>`.
+  - Voided receipts are not handled yet.
+  - A status sent adds a line "Status sent to the platform" (9918) to the invoice history, with the payment and the flow id; the invoice's status is unchanged until the platform returns its own 212.
+  - Payment received entered by hand: a "Payment received" button in the invoice window (issued B2B invoice already at the platform, right to send a status to the platform) asks for the date, the amount incl. VAT and an optional reference, then sends the 212 at once. Choosing 212 for the platform in the Set status window opens the same form.
+  - New page "Statuses sent" (after E-reporting): every status prepared, with its state (ready, sent, waiting, invalid, failed) and counts per state, Send selected, Build again after fixing an invoice, and Read payments now. Its window shows the invoice, the payment, the split per VAT rate, the findings and the CDAR as built. Granted at the upgrade to every role that has E-reporting.
+- **Buyer statuses on received invoices sent to the platform.** In the Set status window of a received invoice, the platform target offers the buyer's statuses: Prise en charge, Approuvée, Approuvée partiellement, En litige, Suspendue, Refusée and Paiement transmis. The reason is chosen from the status's own list (required for a partial approval, a dispute, a suspension or a refusal), with the action expected from the supplier and a comment; Paiement transmis asks for the date and the amount paid. Each status is checked against the AFNOR rules, listed on the Statuses sent page and sent at once.
+- **Set status, platform target: only what can be sent.** An issued invoice offers Encaissée, a received invoice the buyer's statuses; every status is sent as a lifecycle status flow (CDAR). The Database target still offers every status.
+- **Statuses sent: the platform's acknowledgement.** A status sent waits for the platform's acknowledgement, then becomes Accepted or Refused, with the platform's reason when refused. New scheduled job "Status acknowledgements (CDAR)" (interval in minutes, 0 = off), command `nomaubl.sh cdar-status <env>`, and a "Check with the platform" button on the Statuses sent page and in the message window. A refused status can be built again after correction and sent under a new identifier.
+- **Supplier payments sent as Paiement transmis (211).** The payments job also reads the payments made to suppliers in JD Edwards (new "Supplier payments" query of `jde-sql`) and sends a Paiement transmis status on the received invoice they pay, found by the supplier's invoice number and SIREN. Opt-in: Settings › E-invoicing › Status, "Supplier payments query".
+- **Buyer statuses from other applications.** An approval or payables application can send a buyer status on a received invoice through the API, naming the invoice by its number and its supplier's SIREN, SIRET or VAT number.
+- **Schematrons page: lifecycle statuses (CDAR).** The AFNOR rules for lifecycle statuses are listed with the other rule packs.
+
+### Action required
+
+- Acknowledgement of statuses sent: add a `cdar-status` endpoint to the platform connector (the same flow lookup as `report-status`), install the new `nomaubl.sh`, then set the job's interval.
+- Payments received: run the upgrade (new table, Statuses sent page granted, "Payments received" query of `jde-sql` corrected if it was never edited), install the new `nomaubl.sh`, pick the payments source in Settings › E-invoicing › Status, add a `cdar-import` endpoint to the platform connector, then set the job's interval.
+- E-reporting acknowledgements: run the upgrade (new column on the e-reporting log), install the new `nomaubl.sh`, add a `report-status` endpoint to the platform connector used by E-reporting, then set the job's interval.
+- Separate reports: run the upgrade (new column on the e-reporting log). On a platform that refuses a mixed declaration, set "B2C and B2B international" to One report per flow for the companies concerned.
+
+---
+
+## 2026.12.14.1 — 2026-12-14 \{#v2026-12-14-1\}
+
+### Fixes
+
+- **B2C e-reporting: goods or services from the invoice's business process type.** Taxed sales with a standard VAT category were all declared as goods. They now follow the business process type (BT-23): B (goods) as goods; S (services), M (mixed) or unknown as services. Hotel stays, meals or green fees are no longer declared as goods. Declarations already sent are unchanged.
+- **Readable PDF on invoices saved from the invoice window.** A new, edited or copied invoice now gets its readable PDF when its document asks for one or, for a manual invoice, when E-invoicing › UBL Validation › Manual / template-less invoice defaults has LISIBLE set to Yes. Until now only processed invoices got it. On an edit or a copy, the new PDF replaces the old one. Fix buyer also renders it again, so the PDF shows the corrected identifiers.
+- **XSL editor: the mapping check sees the invoice as a run does.** With a document selected, the check now takes the invoice at the document's burst key and applies its enrichment before the mapping. A full JD Edwards spool, whose invoice sits deep in the file, no longer fails the XSD while its processing passes. The result says which invoice was checked and what the enrichment added.
+
+### Improvements
+
+- **Invoices sent by email.** A new Email column in Settings › Document types sends the validated invoice to its buyer with its readable PDF, independently of the platform send. Typical use: B2C and B2B international invoices.
+  - Recipient: the buyer contact email, else the buyer's electronic address with the EM scheme. An invoice with neither is not sent.
+  - Subject and body in French and English with placeholders (number, dates, amount, issuer, customer), in E-invoicing › Email; a document can set its own.
+  - Invoices not sent to the platform take the status "Envoyée par e-mail" (or "Echec d'envoi par e-mail") as their final status. Invoices also sent to the platform keep the platform's status; the email is recorded in their history.
+  - An invoice already sent by email is never sent again by a new run. The invoice window has a Send by email button to send it again.
+- **Test redirect for invoice emails.** Settings › Global › SMTP, "Redirect invoice emails to": on a test environment, every invoice email goes to that address, the buyer's address shown in the subject.
+
+### Action required
+
+- To send invoices by email, tick Email on the document types concerned and check the SMTP settings. Nothing is sent until a type is ticked.
+
+---
+
+## 2026.12.13.1 — 2026-12-13 \{#v2026-12-13-1\}
+
+### Fixes
+
+- **Readable PDF: SIREN no longer printed twice.** When the seller (or buyer) identifier repeats the SIREN already printed, it is shown once. Classic and modern styles.
+- **Readable PDF: sign of charges, allowances and prepaid amounts.** Charges were always preceded by "+", giving "+-10,00" on a negative invoice; they now show their own sign. Allowances and prepaid amounts show the subtracted amount ("-10,00" for 10, "10,00" for -10).
+- **Identifier scheme 0002 labelled SIREN.** The scheme list said "SIRENE". The upgrade corrects the label when it was never changed.
+
+---
+
+## 2026.12.11.1 — 2026-12-11 \{#v2026-12-11-1\}
+
+### Fixes
+
+- **Specification identifier (BT-24) of the EXTENDED-CTC-FR profile.** The identifier list offered values that no specification defines; it now offers `urn:cen.eu:en16931:2017` (EN 16931) and `urn:cen.eu:en16931:2017#conformant#urn.cpro.gouv.fr:1p0:extended-ctc-fr` (EXTENDED-CTC-FR). The upgrade removes the old values from the list, except one still used by a stylesheet of the installation.
+- **Invoices with an extended billing context (B3 to B8, S3 to S8, M3 to M8) carry the EXTENDED-CTC-FR identifier.** Without a specific identifier set in UBL Defaults, they carried the Factur-X Extended identifier. Validation is unchanged; only the identifier sent to the platform changes. An identifier set in UBL Defaults still wins.
+- **A platform answer without an invoice identifier no longer overwrites the stored one.** When the platform answered with an empty identifier (for example while still processing a self-billed invoice), the word "null" was stored in its place, and the invoice could no longer be acted on at the platform. Empty values in platform answers are now treated as missing.
+
+### Improvements
+
+- **Faster status retrieval.** Each platform event is matched to its invoice through an index on the invoice number instead of a full read of the status table. The upgrade creates the index (once, a few moments on a large table).
+- **Platform identifier check.** On the Statuses page (Checks), a new check lists the sent invoices without a platform identifier, looks each one up on the platform by its number (the self-billing search when the platform has one) and saves the identifiers found for the selected invoices. An existing identifier is never replaced.
+- **Platform identifier of a document.** In the E-Documents window, an Update button next to the platform identifier looks it up on the platform or lets you enter it, to correct a missing or wrong one. Status and history are unchanged.
+- **Status integrity check: one endpoint, replace existing status.** The check can ask a single lifecycle endpoint (for example self-billing only). The "Replace existing status" option rewrites a status already in the history with the platform's event, for example a deposit that never received its "not transmitted" reason. Both apply to the manual check only; the scheduled check is unchanged.
+
+### Action required
+
+- If UBL Defaults sets the identifier to `…urn.cpro.gouv.fr:CTC-CIUS-EXTENDED-FR:1.0` or `…urn:fnfe-mpe.fr:…`, pick the EXTENDED-CTC-FR value in the list and save: the old value is not rejected by validation but is not the official one.
 
 ---
 

@@ -1,15 +1,16 @@
 ---
 title: Données transmises à Anthropic
-description: "Ce que NomaUBL transmet à Anthropic et ce qu'il ne transmet jamais : l'assistant IA de l'application (la question, le contexte de page, les résultats d'outils, le fichier joint, avec la clé d'API de l'instance) et Claude connecté en MCP (NomaUBL se limite à répondre aux appels d'outils ; c'est le client Claude de l'utilisateur qui échange avec Anthropic). Ce qui reste sur le serveur, ce qui n'est jamais communiqué, et les réglages qui en décident."
+description: "Ce que les données de NomaUBL transmettent à Anthropic et ce qui n'est jamais transmis : l'assistant (le contexte de page et les résultats des outils de NomaUBL, avec la clé d'API de l'installation), le mapping IA de l'éditeur XSL (avec la clé de NomaUBL) et Claude connecté en MCP (le serveur se limite à répondre aux appels d'outils ; le client Claude de l'utilisateur échange avec Anthropic). Ce qui reste sur le serveur, ce qui n'est jamais exposé, et les réglages qui en décident."
 keywords: [NomaUBL, Anthropic, Claude, assistant IA, MCP, données transmises, confidentialité, données personnelles, secrets masqués, clé d'API, fichiers d'exemple, RGPD, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # Données transmises à Anthropic
 
-NomaUBL utilise les modèles d'Anthropic de deux façons, et le trajet des données n'est pas le même :
+Les données de NomaUBL parviennent aux modèles d'Anthropic de trois façons, et le trajet des données n'est pas le même :
 
-- l'**[assistant IA](./ai-capabilities.md)** de l'application — le serveur appelle l'API d'Anthropic avec la clé d'API de l'instance ;
-- **[Claude connecté en MCP](./claude-mcp.md)** — NomaUBL n'appelle personne : il répond aux appels d'outils du client Claude de l'utilisateur, et c'est ce client qui échange avec Anthropic, sous le compte Claude de l'utilisateur.
+- l'**[assistant](./ai-capabilities.md)** — Liberty Next appelle l'API d'Anthropic avec la clé de l'installation ; les outils de NomaUBL lui répondent au nom de l'utilisateur connecté ;
+- le **mapping IA** de l'[éditeur XSL](../ubl-tools/xsl-editor.md) — NomaUBL appelle l'API d'Anthropic avec sa propre clé ;
+- **[Claude connecté en MCP](./claude-mcp.md)** — le serveur n'appelle personne : il répond aux appels d'outils du client Claude de l'utilisateur, et c'est ce client qui échange avec Anthropic, sous le compte Claude de l'utilisateur.
 
 Rien n'est transmis tant que personne ne pose de question : aucun envoi en arrière-plan, aucune télémétrie, aucun autre fournisseur d'IA.
 
@@ -27,9 +28,9 @@ Rien n'est transmis tant que personne ne pose de question : aucun envoi en arri�
 
   <rect x="20" y="14" width="1160" height="400" rx="14" fill="url(#uds-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="180.0" y="44" fill="#64748b" fontSize="9" fontWeight="700" letterSpacing="0.06em" textAnchor="middle" fontFamily="system-ui, sans-serif">LE POSTE DE L'UTILISATEUR</text>
-  <text x="600.0" y="44" fill="#64748b" fontSize="9" fontWeight="700" letterSpacing="0.06em" textAnchor="middle" fontFamily="system-ui, sans-serif">LE SERVEUR NOMAUBL</text>
+  <text x="600.0" y="44" fill="#64748b" fontSize="9" fontWeight="700" letterSpacing="0.06em" textAnchor="middle" fontFamily="system-ui, sans-serif">LE SERVEUR</text>
   <text x="1020.0" y="44" fill="#64748b" fontSize="9" fontWeight="700" letterSpacing="0.06em" textAnchor="middle" fontFamily="system-ui, sans-serif">ANTHROPIC</text>
-  <text x="60" y="64" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">1 · L'ASSISTANT IA DE L'APPLICATION</text>
+  <text x="60" y="64" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">1 · L'ASSISTANT</text>
   <rect x="60" y="70" width="240" height="62" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
   <text x="180.0" y="98.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Panneau de l'assistant</text>
   <text x="180.0" y="113.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">dans le navigateur</text>
@@ -43,7 +44,7 @@ Rien n'est transmis tant que personne ne pose de question : aucun envoi en arri�
   <line x1="720" y1="101.0" x2="896" y2="101.0" stroke="#64748b" strokeWidth="1.4" markerEnd="url(#uds-flow)"/>
   <text x="390.0" y="93.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">question, page, fichier</text>
   <text x="810.0" y="93.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">question + résultats d'outils</text>
-  <text x="810.0" y="116.0" fill="#c084fc" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">avec la clé d'API de l'instance</text>
+  <text x="810.0" y="116.0" fill="#c084fc" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">avec la clé d'API de l'installation</text>
   <line x1="40" y1="168" x2="1160" y2="168" stroke="#1f2937" strokeWidth="1"/>
   <text x="60" y="198" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">2 · CLAUDE CONNECTÉ AU SERVEUR (MCP)</text>
   <rect x="60" y="204" width="240" height="62" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
@@ -70,26 +71,23 @@ Rien n'est transmis tant que personne ne pose de question : aucun envoi en arri�
 
 ---
 
-## L'assistant IA \{#assistant\}
+## L'assistant \{#assistant\}
 
-Chaque question est envoyée à `api.anthropic.com` avec l'**API Key** de **Paramètres → Global → AI**. Une requête contient :
+Chaque question part chez Anthropic avec la clé d'API réglée dans Liberty Next. Ce que contient une requête en général — les consignes, le contexte de page, la conversation, les résultats d'outils, un fichier joint — et les règles sur les données sensibles figurent sur la page [Données transmises à Anthropic](../../liberty/framework/ai-data-sent.md) de Liberty Next. Ce que NomaUBL y ajoute :
 
 | Transmis | Contenu |
 |---|---|
-| **Consignes** | La consigne NomaUBL intégrée, ou le *System Prompt* de l'instance à sa place ; le catalogue des statuts ; le nom des procédures de diagnostic. |
-| **Contexte de page** | La page en cours et son filtre, la langue, et la facture ouverte : document, type, société, numéro, statut, client. 4 000 caractères au plus. |
-| **Conversation** | Les questions et les réponses de la conversation en cours — les 40 derniers messages, conservés dans le navigateur de l'utilisateur. |
-| **Résultats d'outils** | Ce que chaque outil a lu pour répondre, tel qu'il l'a lu : factures (nom du client, montants, TVA, statut, messages), lignes, cycle de vie, erreurs de validation, chiffres d'une période, tableaux de bord, envois d'e-reporting, données de l'e-annuaire, lignes du journal du serveur, sections du rapport d'implémentation, paramètres avec les secrets masqués. Un résultat est coupé à 60 000 caractères ; une liste contient 50 factures au plus, le journal du serveur 300 lignes. |
-| **Fichier joint** | Un XML en texte, jusqu'à 150 000 caractères ; un PDF tel quel, jusqu'à 10 Mo. Le fichier est renvoyé avec chaque question suivante de la même conversation. |
-
-Deux autres écrans appellent la même API :
-
-| Écran | Transmis |
-|---|---|
-| **Mapping IA** de l'[éditeur XSL](../ubl-tools/xsl-editor.md) | Les chemins de l'exemple avec la première valeur de chacun (120 caractères au plus), les lignes de texte d'un PDF, la liste des variables — et le PDF lui-même quand l'exemple en est un. |
-| Documentation en mode *Sitemap* | Rien de plus venant de NomaUBL : Anthropic lit lui-même les pages des domaines de documentation autorisés. |
+| **Contexte de page** | Sur la facture ouverte : son numéro et ses clés JD Edwards, son statut et sa raison, l'action attendue, le client, les dates, les montants et les constats. Sur la déclaration de TVA : la période, la société et les totaux. Sur l'e-annuaire : la recherche et le nombre de sociétés trouvées. Sur une liste : l'écran, ses filtres, les lignes chargées et la ligne cliquée. |
+| **Résultats des outils de NomaUBL** | Ce que chaque outil a lu, réduit à ce dont le modèle a besoin : la ligne d'une facture dans la liste, ses 30 derniers événements du cycle de vie, 30 constats de validation, le vendeur et l'acheteur avec leurs identifiants, les totaux, la TVA, 10 notes, le nombre de lignes et les 5 premières — jamais l'UBL ; les chiffres d'une période ; la TVA d'un mois ; les sociétés de l'e-annuaire et leurs adresses électroniques ; les intégrations ERP d'une facture. |
+| **Procédures** | Les étapes de la procédure chargée par l'assistant. |
 
 Les données métier partent telles que les outils les lisent : aucun nom de client, montant ou adresse e-mail n'est remplacé ni masqué. Seuls les secrets le sont — voir [plus bas](#never).
+
+---
+
+## Le mapping IA \{#mapping\}
+
+Le mapping IA de l'[éditeur XSL](../ubl-tools/xsl-editor.md) est demandé à NomaUBL, qui appelle `api.anthropic.com` avec l'**API Key** de **Paramètres → Global → AI**. Il transmet les chemins de l'exemple avec la première valeur de chacun (120 caractères au plus), les lignes de texte d'un PDF, la liste des variables — et le PDF lui-même quand l'exemple en est un.
 
 ---
 
@@ -102,7 +100,7 @@ Les données métier partent telles que les outils les lisent : aucun nom de cli
 | NomaUBL répond. | L'instance → le client : le résultat de cet outil, 60 000 caractères au plus. |
 | Claude rédige sa réponse. | Le client → Anthropic : la conversation, avec les résultats reçus. |
 
-**NomaUBL n'appelle pas Anthropic dans ce cas, et la clé d'API de l'instance ne sert pas.** Ce qu'un outil a renvoyé quitte l'instance vers le client Claude de l'utilisateur, puis part chez Anthropic aux conditions de l'abonnement Claude de l'utilisateur — pas à celles de la clé d'API de l'instance.
+**Le serveur n'appelle pas Anthropic dans ce cas, et aucune clé d'API de l'installation ne sert.** Ce qu'un outil a renvoyé quitte le serveur vers le client Claude de l'utilisateur, puis part chez Anthropic aux conditions de l'abonnement Claude de l'utilisateur.
 
 L'origine de l'appel dépend du client :
 
@@ -121,9 +119,9 @@ L'extension Claude Desktop exécute un petit relais sur le poste de l'utilisateu
 |---|---|
 | Mots de passe, jetons, clés d'API, secrets de client, clé de licence | Un paramètre dont le nom désigne un secret est rendu sous la forme `***` ; la licence est décrite par son état, jamais par sa clé. |
 | Les jetons personnels | Le serveur n'en garde que l'empreinte. |
-| Un fichier que personne n'a joint ni demandé | L'assistant lit le fichier joint ; en MCP, Claude lit les exemples de l'utilisateur. |
-| Ce que lirait un outil désactivé | *Custom Tools* à `N` : l'assistant ne garde que la documentation. *MCP endpoint* à `N` : aucun client ne peut se connecter. |
-| Des modifications | L'assistant se limite à la lecture. En MCP, une modification demande *Allow changes over MCP*, et les secrets ne peuvent pas être définis par ce moyen. |
+| Un fichier que personne n'a joint ni demandé | L'assistant lit le fichier joint ; par le point d'accès MCP de NomaUBL, Claude lit les exemples de l'utilisateur. |
+| Ce que lirait un point d'accès désactivé | *MCP endpoint* à `N` : aucun client ne peut se connecter au point d'accès de NomaUBL. |
+| Des modifications | L'assistant se limite à la lecture ; l'envoi d'une facture à l'ERP est une carte que l'utilisateur applique. Par le point d'accès MCP de NomaUBL, une modification demande *Allow changes over MCP*, et les secrets ne peuvent pas être définis par ce moyen. |
 
 ---
 
@@ -131,9 +129,9 @@ L'extension Claude Desktop exécute un petit relais sur le poste de l'utilisateu
 
 | Conservé | Où, combien de temps |
 |---|---|
-| La conversation de l'assistant | Dans le navigateur de l'utilisateur (les 40 derniers messages) ; pas sur le serveur. |
-| Les fichiers d'exemple et les fichiers joints dans l'assistant | Sur le serveur, par utilisateur, 7 jours. |
-| L'utilisation de l'IA | Pour chaque tour de l'assistant, du mapping automatique et de Claude (MCP) : l'utilisateur, la date, le modèle, les jetons, et pour chaque outil son nom et le résumé de son entrée — pendant 90 jours par défaut ; jamais la question, la réponse ni ce qu'un outil a renvoyé. Voir [Utilisation de l'IA](./diagnostics/ai-usage.md). |
+| Les conversations de l'assistant | Conservées pour l'utilisateur par Liberty Next — voir [Conversations et notes](../../liberty/framework/ai-assistant.md#history). |
+| Les fichiers d'exemple (point d'accès MCP de NomaUBL) | Sur le serveur, par utilisateur, 7 jours. |
+| L'utilisation de l'IA | Pour chaque mapping IA et chaque tour de Claude par le point d'accès MCP de NomaUBL : l'utilisateur, la date, le modèle, les jetons, et pour chaque outil son nom et le résumé de son entrée — pendant 90 jours par défaut ; jamais la question, la réponse ni ce qu'un outil a renvoyé. Voir [Utilisation de l'IA](./diagnostics/ai-usage.md). |
 | Les appels MCP dans le journal du serveur | Une ligne par appel en échec et une par modification, avec l'utilisateur, l'outil et le début de ses arguments et de son résultat. Une lecture réussie ne laisse aucune ligne. |
 
 ---
@@ -142,13 +140,13 @@ L'extension Claude Desktop exécute un petit relais sur le poste de l'utilisateu
 
 | Réglage | Où | Effet |
 |---|---|---|
-| **API Key** | Paramètres → Global → AI | Sans clé : pas d'assistant, rien n'est transmis. |
-| **Custom Tools** | Paramètres → Global → AI | `N` : l'assistant répond à partir de la documentation, sans lire les données de l'instance. |
+| **L'assistant** | Liberty Next — voir [Paramètres](../../liberty/framework/ai-assistant.md#settings) | Sa clé, son modèle ; la conversation est proposée aux rôles qui l'autorisent. |
+| **API Key** | Paramètres → Global → AI | Sans clé : pas de mapping IA. |
 | **MCP endpoint** | Paramètres → Global → AI → MCP server | `N` (défaut) : aucun client Claude ne peut se connecter. |
 | **Allow changes over MCP** | Même groupe | `N` (défaut) : lecture seule. |
 | **Accès MCP** | [Rôles](../configuration/security/roles.md) → Accès → Fonctionnalités | Les utilisateurs qui peuvent connecter Claude ; aucun rôle par défaut. |
 | Page **Explorateur**, **Accès aux paramètres** | Rôles | Les groupes d'outils accessibles au Claude d'un utilisateur. |
-| Pages **Journal serveur** et **Tableau de bord IT**, **Accès aux paramètres** | Rôles | Les utilisateurs pour qui le journal du serveur, le tableau de bord technique et le rapport d'implémentation peuvent être lus, dans l'assistant comme depuis Claude. |
+| Pages **Journal serveur** et **Tableau de bord IT**, **Accès aux paramètres** | Rôles | Les utilisateurs pour qui le journal du serveur, le tableau de bord technique et le rapport d'implémentation peuvent être lus par Claude via le point d'accès MCP de NomaUBL. |
 | Sociétés et filtres de lignes | Rôles → Périmètre des données | Les factures et les envois d'e-reporting qu'une question peut atteindre. |
 
 ---
@@ -158,5 +156,5 @@ L'extension Claude Desktop exécute un petit relais sur le poste de l'utilisateu
 - **Les outils lisent ce que les écrans affichent.** Un nom de client, un montant, une adresse e-mail de la liste des utilisateurs du rapport d'implémentation partent vers le modèle quand un outil les lit.
 - **Les factures et les envois d'e-reporting suivent le rôle.** L'assistant et Claude lisent ceux des sociétés et des filtres de lignes de l'utilisateur, comme les listes de l'application.
 - **Le journal du serveur, le tableau de bord technique et le rapport d'implémentation sont ceux de toute l'instance.** Un outil ne les donne qu'à un rôle qui a la page correspondante — *Journal serveur*, *Tableau de bord IT* — ou, pour le rapport d'implémentation, l'*Accès aux paramètres*.
-- **L'utilisateur reste responsable de ce qu'il saisit ou joint.** Un fichier joint dans l'assistant est transmis tel quel.
-- **L'usage qu'Anthropic fait de ce qu'il reçoit** dépend du contrat de la clé d'API de l'instance pour l'assistant, et de l'abonnement Claude de l'utilisateur pour MCP.
+- **L'utilisateur reste responsable de ce qu'il saisit ou joint.** Un fichier joint à une question est transmis tel quel.
+- **L'usage qu'Anthropic fait de ce qu'il reçoit** dépend du contrat de la clé d'API de l'installation pour l'assistant, de celui de la clé de NomaUBL pour le mapping IA, et de l'abonnement Claude de l'utilisateur pour MCP.

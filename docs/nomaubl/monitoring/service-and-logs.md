@@ -6,7 +6,7 @@ keywords: [NomaUBL, service status, log file, build-info, license, scheduler, ex
 
 # Service and logs
 
-The host-side monitoring surface — what an ops engineer / SRE looks at when the web UI isn't enough or when wiring external monitoring. Covers the wrapper's `status` (works the same on Linux / macOS via `nomaubl.sh` and on Windows via `nomaubl.cmd`), the log file's structure, the two HTTP endpoints meant for probes and the patterns to push alerts when something goes wrong.
+The host-side monitoring surface — what an ops engineer / SRE looks at when the screens aren't enough or when wiring external monitoring. Covers the wrapper's `status` (works the same on Linux / macOS via `nomaubl.sh` and on Windows via `nomaubl.cmd`), the log file's structure, the two HTTP endpoints meant for probes and the patterns to push alerts when something goes wrong.
 
 ---
 
@@ -325,7 +325,7 @@ The server rotates its own log: above the *Log size cap* (100 MB by default) the
 ## What's next
 
 - [Overview](./overview.md) — when to look at the IT dashboard vs the log.
-- [Application → IT dashboard](../application/tech-dashboard.md) — the in-app live view.
-- [Diagnostics → Processing log](../application/diagnostics/processing-log.md) — per-document trace.
-- [Diagnostics → Server log](../application/diagnostics/server-log.md) — the log file in the application, filtered by level and module.
+- [IT → IT dashboard](../application/tech-dashboard.md) — the in-app live view.
+- [IT → Diagnostics → Processing log](../application/diagnostics/processing-log.md) — per-document trace.
+- [IT → Server log](../application/diagnostics/server-log.md) — the log file in the application, filtered by level and module.
 - [Installation → Service and systemd](../installation/service-and-systemd.md) — supervision + log rotation setup.

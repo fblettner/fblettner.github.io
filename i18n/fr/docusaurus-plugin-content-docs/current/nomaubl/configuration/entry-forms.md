@@ -8,191 +8,150 @@ keywords: [NomaUBL, formulaires de saisie, éditeur de facture, formulaire simpl
 
 Un **formulaire de saisie** est une version simplifiée de l'[éditeur de facture](../application/invoice-actions.md#create-invoice) : pour chaque section et chaque champ, il décide si le champ est affiché, en lecture seule ou masqué, lui donne une valeur par défaut et peut le rendre obligatoire. Les formulaires s'accordent par rôle : un service client saisit ses factures sur un formulaire court tandis que la comptabilité garde l'éditeur complet.
 
-Accès : **Paramètres → Add entry form** ; les formulaires figurent sous **Views & UI** en *Entry form: nom*. L'éditeur reste en anglais, à l'exception des noms de sections et de champs, qui suivent la langue de l'éditeur de facture.
+Accès : **Paramétrage → Administration → Paramètres → Vues et affichage**, où chaque formulaire figure en *Formulaire : nom* (badge `form`) ; **+ Nouveau** sur l'accueil des Paramètres en crée un. Les noms de sections et de champs sont ceux de l'éditeur de factures.
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1200 606" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 524" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="ef-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="ef-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="ef-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="ef-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="nlef-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nlef-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nlef-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlef-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="566" rx="14" fill="url(#ef-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Entry form: simple</text>
-  <text x="240" y="74" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">ENTRY FORM</text>
-  <text x="240" y="92" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LABEL (ENGLISH)</text>
-  <rect x="240" y="96" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="250" y="110.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Simple invoice</text>
-  <text x="476" y="92" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LABEL (FRENCH)</text>
-  <rect x="476" y="96" width="220" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="486" y="110.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Facture simple</text>
-  <rect x="712" y="96" width="72" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="748.0" y="110.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">👁 Preview</text>
-  <text x="240" y="134" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Granted per role (Roles › Actions). A hidden field keeps its value.</text>
-  <rect x="240" y="146" width="720" height="30" rx="6" fill="rgba(255,159,10,0.10)" stroke="rgba(255,159,10,0.45)" strokeWidth="1"/>
-  <text x="252" y="165" fill="#fb923c" fontSize="9" fontFamily="system-ui, sans-serif">Required by the rule set EN 16931, but not editable in this form and without a value: Paiement › Moyen de paiement. Show the field…</text>
-  <text x="240" y="200" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SECTIONS AND FIELDS</text>
-  <rect x="240" y="210" width="720" height="250" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="230" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">▾  En-tête de la Facture</text>
-  <text x="450" y="230" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">5/14 fields</text>
-  <rect x="880" y="221" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M882.5,226.5 L884.8,228.8 L888.8,224" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="897" y="230" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Shown</text>
-  <rect x="254" y="245" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="271" y="254" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Folded when the editor opens</text>
-  <rect x="790" y="242" width="62" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="821.0" y="256.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Show all</text>
-  <rect x="860" y="242" width="62" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="891.0" y="256.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Hide all</text>
-  <text x="254" y="286" fill="#64748b" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">FIELD</text>
-  <text x="444" y="286" fill="#64748b" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">IN THE FORM</text>
-  <text x="694" y="286" fill="#64748b" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">REQUIRED</text>
-  <text x="784" y="286" fill="#64748b" fontSize="8.5" fontWeight="700" fontFamily="system-ui, sans-serif">DEFAULT VALUE</text>
-  <text x="254" y="310" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Numéro de facture</text>
-  <rect x="444" y="298" width="172" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="445" y="299" width="47" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="468.5" y="311.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Shown</text>
-  <line x1="493" y1="303" x2="493" y2="313" stroke="#334155" strokeWidth="1"/>
-  <text x="527.5" y="311.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Read-only</text>
-  <line x1="562" y1="303" x2="562" y2="313" stroke="#334155" strokeWidth="1"/>
-  <text x="589.0" y="311.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
-  <rect x="698" y="303" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="715" y="312" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <rect x="784" y="298" width="150" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="794" y="311.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
-  <text x="254" y="337" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Date d'émission</text>
-  <rect x="444" y="325" width="172" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="445" y="326" width="47" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="468.5" y="338.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Shown</text>
-  <line x1="493" y1="330" x2="493" y2="340" stroke="#334155" strokeWidth="1"/>
-  <text x="527.5" y="338.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Read-only</text>
-  <line x1="562" y1="330" x2="562" y2="340" stroke="#334155" strokeWidth="1"/>
-  <text x="589.0" y="338.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
-  <rect x="698" y="330" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M700.5,335.5 L702.8,337.8 L706.8,333" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="715" y="339" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <rect x="784" y="325" width="150" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="794" y="338.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">today</text>
-  <text x="254" y="364" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Date d'échéance</text>
-  <rect x="444" y="352" width="172" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="445" y="353" width="47" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="468.5" y="365.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Shown</text>
-  <line x1="493" y1="357" x2="493" y2="367" stroke="#334155" strokeWidth="1"/>
-  <text x="527.5" y="365.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Read-only</text>
-  <line x1="562" y1="357" x2="562" y2="367" stroke="#334155" strokeWidth="1"/>
-  <text x="589.0" y="365.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
-  <rect x="698" y="357" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="715" y="366" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <rect x="784" y="352" width="150" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="794" y="365.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">today+30</text>
-  <text x="254" y="391" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Devise</text>
-  <rect x="444" y="379" width="172" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="468.5" y="392.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Shown</text>
-  <rect x="494" y="380" width="67" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="527.5" y="392.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Read-only</text>
-  <line x1="562" y1="384" x2="562" y2="394" stroke="#334155" strokeWidth="1"/>
-  <text x="589.0" y="392.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
-  <rect x="698" y="384" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="715" y="393" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <rect x="784" y="379" width="150" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="794" y="392.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">EUR</text>
-  <text x="254" y="418" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Profil ID</text>
-  <rect x="444" y="406" width="172" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="468.5" y="419.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Shown</text>
-  <line x1="493" y1="411" x2="493" y2="421" stroke="#334155" strokeWidth="1"/>
-  <text x="527.5" y="419.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Read-only</text>
-  <rect x="563" y="407" width="52" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="589.0" y="419.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
-  <rect x="698" y="411" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="715" y="420" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <rect x="784" y="406" width="150" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="794" y="419.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
-  <text x="254" y="445" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Réf. Contrat</text>
-  <rect x="444" y="433" width="172" height="20" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="468.5" y="446.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Shown</text>
-  <line x1="493" y1="438" x2="493" y2="448" stroke="#334155" strokeWidth="1"/>
-  <text x="527.5" y="446.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Read-only</text>
-  <rect x="563" y="434" width="52" height="18" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="589.0" y="446.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Hidden</text>
-  <rect x="698" y="438" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="715" y="447" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
-  <rect x="784" y="433" width="150" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="794" y="446.5" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace"></text>
-  <rect x="240" y="472" width="720" height="30" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="491" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">▸  Client</text>
-  <text x="450" y="491" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">6/15 fields</text>
-  <rect x="880" y="482" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M882.5,487.5 L884.8,489.8 L888.8,485" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="897" y="491" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Shown</text>
-  <rect x="240" y="508" width="720" height="30" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="527" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">▸  Livraison</text>
-  <text x="450" y="527" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">0/9 fields</text>
-  <rect x="880" y="518" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="897" y="527" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">Shown</text>
-  <rect x="240" y="544" width="720" height="30" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="563" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">▸  Lignes de Facture</text>
-  <text x="450" y="563" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">7/14 fields</text>
-  <text x="946" y="563" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Always shown</text>
-  <rect x="20" y="86" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="101" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Libellés + aperçu</text>
-  <text x="30" y="114" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'aperçu ouvre l'éditeur</text>
-  <line x1="200" y1="103.0" x2="240" y2="107" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ef-arrow)"/>
-  <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Alerte du jeu de règles</text>
-  <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">obligatoire mais masqué, sans valeur</text>
-  <line x1="200" y1="167.0" x2="240" y2="161" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ef-arrow)"/>
-  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Affiché · lecture seule · masqué</text>
-  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un champ masqué garde sa valeur</text>
-  <line x1="200" y1="347.0" x2="444" y2="314" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ef-arrow)"/>
-  <rect x="1000" y="214" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="229" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Section affichée</text>
-  <text x="1010" y="242" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ou repliée à l'ouverture</text>
-  <line x1="1000" y1="231.0" x2="880" y2="226" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ef-arrow)"/>
-  <rect x="1000" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Obligatoire + défaut</text>
-  <text x="1010" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">today, today+30, valeur de liste…</text>
-  <line x1="1000" y1="347.0" x2="860" y2="334" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ef-arrow)"/>
-  <rect x="1000" y="490" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="505" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Sections fixes</text>
-  <text x="1010" y="518" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">clés et lignes toujours affichées</text>
-  <line x1="1000" y1="507.0" x2="920" y2="555" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#ef-arrow)"/>
+  <rect x="220" y="18" width="760" height="478" rx="14" fill="url(#nlef-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Paramètres</text>
+  <rect x="240" y="62" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="284.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Paramètres</text>
+  <text x="341" y="77" fill="#94a3b8" fontSize="10.5" fontFamily="system-ui, sans-serif">Vues et affichage</text>
+  <text x="446.96000000000004" y="77" fill="#64748b" fontSize="10.5" fontFamily="system-ui, sans-serif">›</text>
+  <text x="458.96000000000004" y="77" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Formulaire : easy-invoice</text>
+  <rect x="899" y="62" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
+  <rect x="836" y="62" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="863.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copier</text>
+  <text x="240" y="110" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Donné par rôle (Rôles → Accès). Un champ masqué garde sa valeur.</text>
+  <rect x="880" y="96" width="80" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="920.0" y="110.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Aperçu</text>
+  <text x="240" y="136" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">LIBELLÉ (ANGLAIS)</text>
+  <rect x="240" y="142" width="340" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="156.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Easy Invoice</text>
+  <text x="600" y="136" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">LIBELLÉ (FRANÇAIS)</text>
+  <rect x="600" y="142" width="360" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="610" y="156.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Facture simplifiée</text>
+  <rect x="240" y="178" width="720" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="198" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▸</text>
+  <text x="268" y="198" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Document Keys</text>
+  <rect x="840" y="185" width="110" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="895.0" y="197.2" fill="#94a3b8" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Toujours affichée</text>
+  <rect x="240" y="214" width="720" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="234" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▸</text>
+  <text x="268" y="234" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Invoice Header</text>
+  <text x="420" y="234" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">14 / 14 champs</text>
+  <rect x="840" y="221" width="110" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="895.0" y="233.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Affichée</text>
+  <rect x="240" y="250" width="720" height="32" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="270" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▾</text>
+  <text x="268" y="270" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Customer</text>
+  <text x="420" y="270" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">13 / 15 champs</text>
+  <rect x="840" y="257" width="110" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="895.0" y="269.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Affichée</text>
+  <text x="284" y="300" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Customer name</text>
+  <rect x="520" y="288" width="96" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="568.0" y="299.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Affiché</text>
+  <rect x="640" y="291" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M642.5,296.5 L644.8,298.8 L648.8,294" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="657" y="300" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Obligatoire</text>
+  <rect x="760" y="286" width="180" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="770" y="299.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Valeur par défaut</text>
+  <text x="284" y="324" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Customer SIREN</text>
+  <rect x="520" y="312" width="96" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="568.0" y="323.2" fill="#fb923c" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Lecture seule</text>
+  <rect x="640" y="315" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="657" y="324" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">Obligatoire</text>
+  <rect x="760" y="310" width="180" height="20" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="770" y="323.5" fill="#475569" fontSize="8.5" fontFamily="system-ui, sans-serif">Valeur par défaut</text>
+  <rect x="240" y="340" width="720" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="360" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▸</text>
+  <text x="268" y="360" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Payment</text>
+  <text x="420" y="360" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">6 / 6 champs</text>
+  <rect x="840" y="347" width="110" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="895.0" y="359.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Affichée</text>
+  <rect x="240" y="376" width="720" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="396" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▸</text>
+  <text x="268" y="396" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Notes</text>
+  <rect x="840" y="383" width="110" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="895.0" y="395.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Affichée</text>
+  <rect x="240" y="412" width="720" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="432" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▸</text>
+  <text x="268" y="432" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Extensions</text>
+  <text x="420" y="432" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">· nouveau</text>
+  <rect x="840" y="419" width="110" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="895.0" y="431.2" fill="#4ade80" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Affichée</text>
+  <rect x="240" y="448" width="720" height="32" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="468" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">▸</text>
+  <text x="268" y="468" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Invoice Lines</text>
+  <text x="420" y="468" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">14 / 14 champs</text>
+  <rect x="840" y="455" width="110" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="895.0" y="467.2" fill="#94a3b8" fontSize="8" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Toujours affichée</text>
+  <rect x="20" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Attribué par rôle</text>
+  <text x="30" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Rôles → Accès</text>
+  <line x1="200" y1="113.0" x2="240" y2="107" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlef-arrow)"/>
+  <rect x="20" y="145" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="160" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Libellés EN / FR</text>
+  <text x="30" y="173" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le nom du formulaire</text>
+  <line x1="200" y1="162.0" x2="240" y2="153" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlef-arrow)"/>
+  <rect x="20" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Un champ</text>
+  <text x="30" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">affiché, lecture seule, masqué</text>
+  <line x1="200" y1="307.0" x2="284" y2="300" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlef-arrow)"/>
+  <rect x="1000" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Aperçu</text>
+  <text x="1010" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'éditeur de factures avec lui</text>
+  <line x1="1000" y1="113.0" x2="960" y2="107" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlef-arrow)"/>
+  <rect x="1000" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une section</text>
+  <text x="1010" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">affichée, champs affichés</text>
+  <line x1="1000" y1="237.0" x2="950" y2="230" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlef-arrow)"/>
+  <rect x="1000" y="380" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="395" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Jamais citée</text>
+  <text x="1010" y="408" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">marquée nouvelle</text>
+  <line x1="1000" y1="397.0" x2="490" y2="428" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlef-arrow)"/>
 </svg>
 
 ---
 
 ## Création d'un formulaire
 
-**Add entry form** demande un nom et une description ; le formulaire est enregistré sous `entry-form-<nom>`. Un nouveau formulaire reprend l'éditeur entier — toutes les sections et tous les champs affichés — et **Copy** duplique un formulaire existant.
+**+ Nouveau**, formulaire de saisie, demande un nom ; le formulaire est enregistré sous `entry-form-<nom>` et part de la définition complète de NomaUBL — toutes les sections et tous les champs affichés. **Copier**, dans la barre d'un formulaire, le duplique ; **Retirer** le supprime. Une ligne au-dessus du formulaire rappelle qu'il est *donné par rôle (Rôles → Accès)* et qu'*un champ masqué garde sa valeur*.
 
 | Champ | Description |
 |---|---|
-| **Label (English)** · **Label (French)** | Nom affiché dans le sélecteur de l'éditeur, dans la langue de l'utilisateur (anglais à défaut de libellé français). |
-| **Preview** | Ouvre l'éditeur de facture sur le formulaire en l'état, avec l'enregistrement désactivé. |
+| **Libellé (anglais)** · **Libellé (français)** | Nom affiché dans le sélecteur de l'éditeur, dans la langue de l'utilisateur (anglais à défaut de libellé français). |
+| **Aperçu** | Ouvre l'éditeur de factures avec le formulaire. |
 
 ---
 
 ## Sections et champs \{#fields\}
 
-Une carte par section de l'éditeur de facture : en-tête, client, livraison, paiement, lignes… Chaque carte indique *champs affichés/total*, une case **Shown** pour masquer toute la section, **Folded when the editor opens**, et **Show all** / **Hide all**. *Clés du Document* et *Lignes de Facture* sont **Always shown** ; *Récapitulatif TVA* et *Totaux* sont calculés.
+Une ligne par section de l'éditeur de factures — en-tête, fournisseur, client, livraison, paiement, remises et frais, notes, extensions, lignes… —, avec *champs affichés / total* ; une section se déplie sur ses champs, avec une case **Affichée** pour masquer toute la section, **Repliée à l'ouverture de l'éditeur**, et **Tout afficher** / **Tout masquer**. *Clés du Document* et *Lignes de Facture* sont **Toujours affichées** ; *Récapitulatif TVA* et *Totaux* sont **calculées**. La section **Extensions** présente les champs propres qu'une facture porte dans son bloc d'extension (hors EN 16931) : le formulaire peut les afficher, les mettre en lecture seule ou les masquer.
 
 | Colonne | Description |
 |---|---|
-| **In the form** | **Shown** (affiché), **Read-only** (grisé, sans saisie) ou **Hidden** (masqué). Un champ masqué garde sa valeur et s'enregistre avec la facture : un formulaire simple ne fait jamais perdre les données d'une facture riche. |
-| **Required** | L'enregistrement est refusé tant que le champ est vide — *Obligatoire : …* — pour les champs à valeur unique ; un champ de ligne est obligatoire sur chaque ligne. |
-| **Default value** | Valeur d'une nouvelle facture (et de chaque nouvelle ligne pour les champs de ligne). Un champ de liste prend une valeur de sa liste ; une date accepte `today`, `today+N`, `today-N` ou une date. |
+| **Dans le formulaire** | **Affiché**, **Lecture seule** (grisé, sans saisie) ou **Masqué**. Un champ masqué garde sa valeur et s'enregistre avec la facture : un formulaire simple ne fait jamais perdre les données d'une facture riche. |
+| **Obligatoire** | L'enregistrement est refusé tant que le champ est vide — *Obligatoire : …* — pour les champs à valeur unique ; un champ de ligne est obligatoire sur chaque ligne. |
+| **Valeur par défaut** | Valeur d'une nouvelle facture (et de chaque nouvelle ligne pour les champs de ligne). Un champ de liste prend une valeur de sa liste ; une date accepte `today`, `today+N`, `today-N` ou une date. |
 
-Une section ou un champ ajouté à l'éditeur après l'enregistrement du formulaire porte l'étiquette **new** ; tant que le formulaire n'est pas enregistré de nouveau, il est considéré comme masqué.
+Une section ou un champ que le formulaire n'a jamais cité porte l'étiquette **nouveau** ; il reste non cité tant qu'il n'est pas affiché. Un enregistrement sans modification n'écrit rien.
 
 ### Alertes \{#warnings\}
 
-- Sous un champ : *Required, but the user cannot fill it and it has no default.* — obligatoire, non affiché, sans valeur par défaut.
-- En haut : *Required by the rule set …, but not editable in this form and without a value: Section › Champ, … Show the field or give it a default, or the invoice fails validation.* Le contrôle s'appuie sur le [jeu de règles](../ubl-tools/xsl-editor.md) par défaut : chaque terme métier qu'il exige doit être affiché ou avoir une valeur.
+- Sous un champ : *Obligatoire, mais l'utilisateur ne peut pas le remplir et il n'a pas de valeur par défaut.* — obligatoire, non affiché, sans valeur par défaut.
+- En haut : *Exigé par le jeu de règles …, mais non modifiable dans ce formulaire et sans valeur : Section › Champ, … Affichez le champ ou donnez-lui une valeur par défaut, sinon la facture échoue à la validation.* Le contrôle s'appuie sur le [jeu de règles](../ubl-tools/xsl-editor.md) par défaut : chaque terme métier qu'il exige doit être affiché ou avoir une valeur.
 
 ---
 
@@ -206,7 +165,7 @@ Une section ou un champ ajouté à l'éditeur après l'enregistrement du formula
 
 ## Accès \{#access\}
 
-Dans l'[éditeur de rôles](./security/roles.md), onglet **Actions**, le bloc **Formulaires de saisie des factures** liste *Complet* (l'éditeur entier) et chaque formulaire. Cocher les formulaires que le rôle peut utiliser ; s'il y en a plusieurs, **S'ouvre sur** choisit celui sur lequel l'éditeur s'ouvre. Un rôle sans formulaire coché garde l'éditeur complet.
+Dans les [Rôles](./security/roles.md#entry-forms), étape **Accès**, **Formulaires de saisie** présente les formulaires à cocher, et **Formulaire ouvert d'abord** choisit celui sur lequel l'éditeur s'ouvre. Un rôle sans formulaire coché garde l'éditeur complet.
 
 Les formulaires passent d'un environnement à l'autre par [promotion](../management/promotion.md) (type *Formulaire de saisie*) ; les droits des rôles restent propres à chaque environnement.
 
@@ -217,4 +176,4 @@ Les formulaires passent d'un environnement à l'autre par [promotion](../managem
 - **Partir des champs que l'équipe saisit réellement.** Masquer le reste plutôt que le supprimer : les valeurs masquées restent sur la facture.
 - **Donner une valeur par défaut aux valeurs constantes et les verrouiller.** Une devise, un moyen de paiement ou un profil en lecture seule avec une valeur par défaut évite les erreurs de saisie.
 - **Lever chaque alerte du jeu de règles avant d'accorder le formulaire.** Un terme obligatoire que l'utilisateur ne peut pas renseigner produit des factures en échec de validation.
-- **Passer par Preview après chaque modification.** L'aperçu montre l'éditeur tel que le rôle le verra.
+- **Passer par Aperçu après chaque modification.** L'aperçu montre l'éditeur tel que le rôle le verra.

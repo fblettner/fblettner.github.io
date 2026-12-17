@@ -1,212 +1,176 @@
 ---
 title: Notifications
-description: "Boîte de réception du portail pour les alertes de changement de statut émises par NomaUBL — onglets Toutes / Non lues, action « tout marquer comme lu », suppression par ligne, accès direct à la facture liée. Avec la cloche de la barre supérieure (qui interroge le compteur toutes les 30 s et affiche les six dernières entrées), la page est le point de consultation du système de notifications."
-keywords: [NomaUBL, notifications, boîte de réception, cloche, NotificationBell, F564253, NTUKID, NTUSER, NTEV01, changements de statut, marquer lu, supprimer, facture, JD Edwards, SAP, NetSuite, ERP personnalisé]
+description: "Les notifications de NomaUBL : la boîte de chaque utilisateur, lue comme une messagerie (regroupée par jour, pastilles par statut, non lues et actions en échec, marquée lue à l'ouverture, ce qu'ont fait les actions de la règle, ouvrir la facture, supprimer, jusqu'à 2 000), les notifications adressées à tous, et les avis de NomaUBL dans la cloche à côté de ceux de la plateforme — le versant lecture des règles de notification."
+keywords: [NomaUBL, notifications, boîte de notifications, cloche, règles de notification, marquer lue, supprimer, adressées à tous, suivi des actions, F564253, rétention, facture, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
 # Notifications
 
-L'écran **Notifications** est la **boîte de réception du portail**. Il affiche toutes les notifications adressées à l'utilisateur courant. Chaque ligne représente un changement de statut sur une facture, retenu par une [Règle de notification](../management/notification-rules.md), enrichi du sujet, du message et des métadonnées correspondants, puis enregistré dans la table `F564253`.
+Les [règles de notification](../management/notification-rules.md) de NomaUBL préviennent quand une facture atteint un statut — dans la boîte de notifications, par e-mail — et peuvent appeler un connecteur. **Au quotidien → Notifications** est la **boîte** de chaque utilisateur : toutes les notifications qu'une règle lui a adressées, ou a adressées à tous, avec ce qu'ont fait les actions de la règle. Les avis de NomaUBL arrivent aussi dans la **cloche** de la barre du haut, à côté des autres avis de l'installation.
 
-La page est le côté **lecture** du système de notifications. Le côté **écriture** — quel événement déclenche quelle notification, pour qui, sur quels canaux — se configure dans l'éditeur des [Règles de notification](../management/notification-rules.md).
-
-Une **cloche** dans la barre d'utilitaires interroge le compteur des non-lues toutes les 30 s et affiche les six dernières entrées sans quitter la page courante. Cliquer sur une entrée ouvre directement la modale de la facture liée.
-
-La page fonctionne quel que soit le système source — JD Edwards, SAP, NetSuite ou ERP personnalisé. La charge utile de la notification est construite à partir de la facture UBL enregistrée, et non du XML source brut.
-
----
-
-## Accès à la boîte de réception
-
-- Barre latérale → **Application → Notifications**.
-- Ou cliquer sur la **🔔 cloche** dans la barre d'utilitaires, puis **Voir toutes** en bas du menu déroulant.
-- La boîte s'ouvre toujours sur l'onglet **Toutes**. L'onglet **Non lues** filtre sur les notifications pas encore lues.
+Les règles décident quel changement de statut prévient qui, et par quels canaux ; cette page en est le versant lecture. La notification est construite à partir de la facture conservée par NomaUBL : elle se lit de la même façon quel que soit le système source — JD Edwards, SAP, NetSuite ou un ERP personnalisé.
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 410" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="notif-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="notif-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="notif-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nln-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nln-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nln-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nln-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="240" y="20" width="540" height="540" rx="14" fill="url(#notif-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="262" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Notifications</text>
-  <rect x="546" y="30" width="76" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/><text x="584" y="45" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle">↻ Actualiser</text>
-  <rect x="626" y="30" width="138" height="22" rx="5" fill="url(#notif-g-blue)" stroke="#4a9eff" strokeWidth="1"/><text x="695" y="45" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">✓ Tout marquer lu</text>
-
-  <line x1="240" y1="68" x2="780" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="262" y="84" width="80" height="26" rx="6" fill="url(#notif-g-blue)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="302" y="101" fill="#e2e8f0" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Toutes</text>
-  <rect x="350" y="84" width="116" height="26" rx="6" fill="transparent" stroke="#334155" strokeWidth="1"/>
-  <text x="408" y="101" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">Non lues (3)</text>
-
-  <rect x="262" y="124" width="498" height="74" rx="8" fill="rgba(56,139,253,0.06)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="262" y="124" width="3" height="74" fill="#4a9eff"/>
-  <rect x="278" y="138" width="44" height="22" rx="5" fill="rgba(248,113,113,0.18)" stroke="#f87171" strokeWidth="1"/><text x="300" y="153" fill="#f87171" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">9904</text>
-  <text x="334" y="148" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Facture 12345 RI 00070 — Rejet PA</text>
-  <text x="334" y="166" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">REJ_ADR — destinataire inconnu sur l'annuaire PPF</text>
-  <text x="334" y="182" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">12345 · RI · 00070 · REJ_ADR · INV-correction · pa-rejection</text>
-  <text x="730" y="148" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="ui-monospace, monospace">il y a 2 min</text>
-  <rect x="736" y="140" width="14" height="14" rx="3" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/><text x="743" y="151" fill="#94a3b8" fontSize="10" textAnchor="middle">×</text>
-
-  <rect x="262" y="208" width="498" height="62" rx="8" fill="rgba(56,139,253,0.06)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="262" y="208" width="3" height="62" fill="#4a9eff"/>
-  <rect x="278" y="220" width="44" height="22" rx="5" fill="rgba(74,222,128,0.18)" stroke="#4ade80" strokeWidth="1"/><text x="300" y="235" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">10</text>
-  <text x="334" y="230" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Facture 12300 RI 00001 — Déposée</text>
-  <text x="334" y="248" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">PA confirme le dépôt</text>
-  <text x="334" y="262" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">12300 · RI · 00001 · pa-success</text>
-  <text x="730" y="230" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="ui-monospace, monospace">14:32</text>
-
-  <rect x="262" y="280" width="498" height="62" rx="8" fill="transparent" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="278" y="292" width="44" height="22" rx="5" fill="rgba(251,146,60,0.18)" stroke="#fb923c" strokeWidth="1"/><text x="300" y="307" fill="#fb923c" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">9906</text>
-  <text x="334" y="302" fill="#cbd5e1" fontSize="12" fontWeight="600" fontFamily="system-ui, sans-serif">Facture 12299 RI 00001 — Attente PA</text>
-  <text x="334" y="320" fill="#64748b" fontSize="10" fontFamily="system-ui, sans-serif">En attente d'import par la PA</text>
-  <text x="334" y="334" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">12299 · RI · 00001 · pa-pending</text>
-  <text x="730" y="302" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="ui-monospace, monospace">Hier</text>
-
-  <rect x="262" y="352" width="498" height="62" rx="8" fill="rgba(56,139,253,0.06)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="262" y="352" width="3" height="62" fill="#4a9eff"/>
-  <rect x="278" y="364" width="44" height="22" rx="5" fill="rgba(74,222,128,0.18)" stroke="#4ade80" strokeWidth="1"/><text x="300" y="379" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">9903</text>
-  <text x="334" y="374" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif">Facture 12299 RI 00001 — Envoyée à la PA</text>
-  <text x="334" y="392" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">submission_id=ABC-42</text>
-  <text x="334" y="406" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">12299 · RI · 00001 · pa-sent</text>
-  <text x="730" y="374" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="ui-monospace, monospace">Hier</text>
-
-  <rect x="262" y="424" width="498" height="62" rx="8" fill="transparent" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="278" y="436" width="44" height="22" rx="5" fill="rgba(74,222,128,0.18)" stroke="#4ade80" strokeWidth="1"/><text x="300" y="451" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">9901</text>
-  <text x="334" y="446" fill="#cbd5e1" fontSize="12" fontWeight="600" fontFamily="system-ui, sans-serif">Facture 12298 RI 00001 — Validée</text>
-  <text x="334" y="478" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">12298 · RI · 00001 · validation-success</text>
-  <text x="730" y="446" fill="#94a3b8" fontSize="9" textAnchor="end" fontFamily="ui-monospace, monospace">Hier</text>
-
-  <rect x="800" y="36" width="180" height="38" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="810" y="52" fill="currentColor" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Barre d'actions</text>
-  <text x="810" y="65" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">actualiser + tout marquer lu</text>
-  <line x1="800" y1="55" x2="770" y2="42" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#notif-arrow)"/>
-
-  <rect x="20" y="84" width="200" height="36" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="100" fill="currentColor" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Onglets de filtre</text>
-  <text x="30" y="113" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Toutes vs Non lues (compteur)</text>
-  <line x1="220" y1="102" x2="262" y2="98" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#notif-arrow)"/>
-
-  <rect x="20" y="150" width="200" height="36" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="166" fill="currentColor" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Accent non lu</text>
-  <text x="30" y="179" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">bande bleue à gauche + fond teinté</text>
-  <line x1="220" y1="168" x2="262" y2="160" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#notif-arrow)"/>
-
-  <rect x="800" y="180" width="180" height="36" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="810" y="196" fill="currentColor" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Suppression par ligne</text>
-  <text x="810" y="209" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">retire sans marquer lu</text>
-  <line x1="800" y1="198" x2="755" y2="146" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#notif-arrow)"/>
-
-  <rect x="20" y="252" width="200" height="36" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="268" fill="currentColor" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Badge de statut</text>
-  <text x="30" y="281" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">couleurs issues du catalogue</text>
-  <line x1="220" y1="270" x2="278" y2="304" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#notif-arrow)"/>
-
-  <rect x="20" y="392" width="200" height="36" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="408" fill="currentColor" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Ligne méta</text>
-  <text x="30" y="421" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">doc · dct · kco · motif · action · règle</text>
-  <line x1="220" y1="410" x2="334" y2="406" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#notif-arrow)"/>
-
-  <rect x="800" y="392" width="180" height="36" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="810" y="408" fill="currentColor" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Clic → modale facture</text>
-  <text x="810" y="421" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">marque la ligne lue au passage</text>
-  <line x1="800" y1="410" x2="760" y2="382" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#notif-arrow)"/>
+  <rect x="220" y="20" width="760" height="370" rx="14" fill="url(#nln-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Notifications</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Ce que les règles de notification de NomaUBL ont signalé, et ce que leurs actions ont fait.</text>
+  <rect x="240" y="80" width="187" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="241" y="81" width="57" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="269.5" y="94.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Lecture</text>
+  <line x1="299" y1="85" x2="299" y2="97" stroke="#334155" strokeWidth="1"/>
+  <text x="328.5" y="94.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Tableau</text>
+  <line x1="358" y1="85" x2="358" y2="97" stroke="#334155" strokeWidth="1"/>
+  <text x="392.5" y="94.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Graphique</text>
+  <rect x="437" y="80" width="97" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="485.5" y="94.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Tout marquer lu</text>
+  <rect x="820" y="82" width="140" height="18" rx="9.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="890.0" y="94.2" fill="#4ade80" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">En direct (toutes les 60 s)</text>
+  <rect x="240" y="112" width="53" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="266.5" y="124.2" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Tous 24</text>
+  <rect x="299" y="112" width="63" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="330.5" y="124.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Non lue 5</text>
+  <rect x="368" y="112" width="123" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="429.5" y="124.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Une action en échec 1</text>
+  <rect x="497" y="112" width="93" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="543.5" y="124.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Échec d'envoi 7</text>
+  <rect x="596" y="112" width="63" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="627.5" y="124.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Refusée 3</text>
+  <rect x="240" y="140" width="300" height="230" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="158" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AUJOURD'HUI</text>
+  <rect x="248" y="166" width="284" height="44" rx="6" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <circle cx="260" cy="182" r="3.5" fill="#4a9eff"/>
+  <text x="270" y="185" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Facture 1042/RI/00001 — Échec d'envoi</text>
+  <text x="270" y="200" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">09:12 · alerts-ar</text>
+  <rect x="248" y="216" width="284" height="44" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <circle cx="260" cy="232" r="3.5" fill="#4a9eff"/>
+  <text x="270" y="235" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Facture 1040/RM/00001 — Refusée</text>
+  <text x="270" y="250" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">08:47 · alerts-ar</text>
+  <text x="252" y="280" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">HIER</text>
+  <rect x="248" y="288" width="284" height="44" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="270" y="307" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Facture 1039/RI/00001 — Rejetée</text>
+  <text x="270" y="322" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">18:03 · alerts-ar</text>
+  <rect x="552" y="140" width="408" height="230" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="566" y="162" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Facture 1042/RI/00001 — Échec d'envoi</text>
+  <rect x="566" y="172" width="118" height="18" rx="9.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="625.0" y="184.2" fill="#f87171" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">9904 · Échec d'envoi</text>
+  <rect x="690" y="172" width="63" height="18" rx="9.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="721.5" y="184.2" fill="#94a3b8" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Pour tous</text>
+  <text x="566" y="210" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DOC</text>
+  <text x="566" y="224" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1042</text>
+  <text x="696" y="210" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DCT</text>
+  <text x="696" y="224" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI</text>
+  <text x="826" y="210" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">KCO</text>
+  <text x="826" y="224" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">00001</text>
+  <text x="566" y="242" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">RÈGLE</text>
+  <text x="566" y="256" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">alerts-ar</text>
+  <text x="696" y="242" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">POUR</text>
+  <text x="696" y="256" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">JSMITH</text>
+  <text x="566" y="286" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">CE QU'ONT FAIT LES ACTIONS DE LA RÈGLE</text>
+  <text x="566" y="304" fill="#4ade80" fontSize="9" fontFamily="system-ui, sans-serif">OK · Appel 1 — ticket créé</text>
+  <rect x="566" y="330" width="107" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="619.5" y="344.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Ouvrir la facture</text>
+  <rect x="681" y="330" width="67" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="714.5" y="344.5" fill="#f87171" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Supprimer</text>
+  <rect x="20" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Trois vues</text>
+  <text x="30" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">lecture, tableau, graphique</text>
+  <line x1="200" y1="97.0" x2="240" y2="91" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nln-arrow)"/>
+  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Groupées par jour</text>
+  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">non lues signalées</text>
+  <line x1="200" y1="177.0" x2="260" y2="182" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nln-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ouverte = lue</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la ligne est marquée lue</text>
+  <line x1="200" y1="317.0" x2="248" y2="238" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nln-arrow)"/>
+  <rect x="1000" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Relue</text>
+  <text x="1010" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">toutes les 60 secondes</text>
+  <line x1="1000" y1="97.0" x2="960" y2="91" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nln-arrow)"/>
+  <rect x="1000" y="128" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="143" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Pastilles</text>
+  <text x="1010" y="156" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">non lues, échecs, statut</text>
+  <line x1="1000" y1="145.0" x2="690" y2="112" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nln-arrow)"/>
+  <rect x="1000" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Menu de la ligne</text>
+  <text x="1010" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ouvrir la facture, supprimer</text>
+  <line x1="1000" y1="317.0" x2="780" y2="341" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nln-arrow)"/>
 </svg>
 
-Une ligne de notification comporte cinq éléments : le **badge de statut** à gauche (couleur du catalogue *statuses*), le **sujet** (par défaut `Invoice {doc} {dct} {kco} — {statusLabel}`), le **message** (corps de la règle ou message par défaut), la **ligne méta** avec les identifiants canoniques, et une **colonne de droite** avec l'horodatage relatif et le bouton de suppression.
-
 ---
 
-## Actions disponibles
+## La boîte de notifications \{#inbox\}
 
-| Action | Effet |
+**Au quotidien → Notifications** ouvre la boîte comme une messagerie (vue *Lecture*) : les notifications regroupées par jour, les plus récentes en premier, les non lues signalées ; celle qui est choisie se lit à côté de la liste. La liste se relit toutes les 60 secondes (*En direct*). Les vues *Tableau* et *Graphique* présentent les mêmes notifications sous forme de grille ou de graphique.
+
+| Élément | Contenu |
 |---|---|
-| **Actualiser** | Recharge la boîte de réception depuis `/api/notifications`, en respectant l'onglet actif (*Toutes* ou *Non lues*). |
-| **Tout marquer comme lu** | Envoie un `POST` sur `/api/notifications/mark-all-read`. Toutes les lignes non lues sont marquées lues. La pastille de la cloche s'éteint au prochain sondage (30 s) ou dès le retour du focus sur la fenêtre. Le bouton est désactivé s'il n'y a pas de ligne non lue. |
-| **Onglets de filtre** | *Toutes* affiche toutes les lignes non supprimées. *Non lues* ne garde que les lignes où `read = false`. L'onglet *Non lues* affiche le compteur `( N )` à côté de son libellé. |
+| **Pastilles** | *Tous*, *Non lue*, *Une action en échec*, puis une pastille par statut, chacune avec son nombre. |
+| **Une ligne** | L'objet, l'heure et la règle, le statut en pastille. |
+| **La notification lue** | La facture (*DOC*, *DCT*, *KCO*), le *Motif*, l'*Action attendue*, *Notifiée le*, la *Règle*, *Pour* qui ; puis le *Message*, le *Message du statut* et **Ce qu'ont fait les actions de la règle**. Des pastilles indiquent si elle est non lue, si une action a échoué et si elle était adressée à tous. |
+
+Ouvrir une notification **la marque lue**. Son menu propose **Marquer lue**, **Ouvrir la facture** (quand elle en désigne une) et **Supprimer** — la notification est retirée de la boîte, après confirmation. **Tout marquer lu** traite toute la boîte.
+
+La liste lit jusqu'à **2 000** notifications — la limite de lignes de l'écran, ou les *Lignes max* de la grille —, prises dans NomaUBL par 500 ; quand NomaUBL en conserve de plus anciennes, l'écran indique que la liste est tronquée.
+
+### Ce qu'ont fait les actions de la règle \{#action-audit\}
+
+Une règle qui appelle des connecteurs enregistre l'issue de chaque appel avec la notification. La boîte affiche une ligne par appel :
+
+| État | Signification |
+|---|---|
+| **OK** | L'appel s'est exécuté sans erreur : une réponse HTTP inférieure à 400 pour un appel d'API, aucune exception pour un appel SQL. |
+| **FAIL** | L'appel a renvoyé une erreur ; son texte en donne la raison — le statut et le corps HTTP, ou l'erreur de la base. |
+| **STOP** | Un appel en échec dont *En cas d'échec* demande l'arrêt : les appels suivants n'ont pas été exécutés. |
+| **SKIP** | Un appel ignoré parce qu'un appel précédent a arrêté l'enchaînement. |
+
+La pastille *Une action en échec* regroupe les notifications qui comptent au moins un **FAIL**.
 
 ---
 
-## Anatomie d'une ligne
+## La boîte de qui \{#whose-inbox\}
 
-| Élément | Source | Sens |
-|---|---|---|
-| **Bande d'accent à gauche + fond teinté** | `read = false` | Lignes non lues. La bande disparaît dès que la ligne est marquée lue. |
-| **Badge de statut** | `NTEV01` joint au catalogue *statuses* | Statut qui a déclenché la notification. Le fond, la couleur du texte et la bordure du badge proviennent du catalogue : `9904 / Rejet PA` est rouge, `10 / Déposée` est verte, `9906 / Attente PA` est orange, etc. |
-| **Sujet (ligne du haut)** | `NTSUBJ` (champ `emailSubject` de la règle ou message par défaut) | Titre court, lisible. La valeur par défaut est `Invoice {doc} {dct} {kco} — {statusLabel}`. |
-| **Message (deuxième ligne)** | `NTMSGE` (champ `emailBody` de la règle ou message par défaut) | Corps du texte. Tronqué s'il dépasse ; la modale ouverte au clic affiche l'historique complet. |
-| **Ligne méta** | `NTDOC · NTDCT · NTKCO · motif · action · règle` | Identifiants canoniques de la facture, plus le motif de rejet PA, l'action attendue et le nom de la règle s'ils sont présents. Motif et action sont lus dans les catalogues *rejection-reason-codes* et *action-codes* — c'est le libellé lisible qui s'affiche, pas le code brut. |
-| **Pastilles d'audit d'actions** | pied d'audit `NTK74MSG2` | Une pastille colorée par appel de connecteur déclenché par la règle. Voir [Pastilles d'audit d'actions](#pastilles-daudit-dactions) ci-dessous. |
-| **Horodatage relatif** | `NTUPMJ` + `NTTDAY` | *à l'instant*, *il y a 2 min*, *14:32* (aujourd'hui), *Hier*, puis l'horodatage absolu `dd/mm/yyyy hh:mm` pour les entrées plus anciennes. |
-| **Bouton de suppression** | par ligne | Retire la ligne de la boîte de réception sans marquer les autres lues. |
-
-Cliquer sur le corps de la ligne ouvre la **modale de détail de facture** pour le triplet `(doc, dct, kco)` lié — les mêmes sept onglets que sur la page [E-Invoicing](./invoices.md) (Résumé, Parties, Lignes, TVA, Notes, Historique, PDF). La ligne est marquée lue au passage.
-
----
-
-## Pastilles d'audit d'actions
-
-Chaque notification émise par une [Règle de notification](../management/notification-rules.md) qui définit un ou plusieurs appels d'action porte une **trace d'audit** permanente, enregistrée dans la colonne `NTK74MSG2`. La boîte de réception affiche cette trace sous forme d'une rangée de pastilles colorées sous le message, une pastille par appel :
-
-| Pastille | Couleur | Signification |
-|---|---|---|
-| **`OK`** | vert | L'appel s'est exécuté sans erreur. Pour un appel api : statut HTTP &lt; 400. Pour un appel sql : l'instruction est passée sans exception. |
-| **`FAIL`** | rouge | L'appel a renvoyé une erreur. Le texte de la pastille porte la cause — statut HTTP + corps pour un appel api, exception JDBC pour un appel sql. |
-| **`STOP`** | orange | L'appel est un marqueur `STOP · N appel(s) restant(s) ignoré(s)`. Posé par un précédent `FAIL` sur un appel dont le drapeau *Arrêt sur échec* était activé. |
-| **`SKIP`** | gris | Un appel sauté parce qu'un appel antérieur de la chaîne a déclenché un `STOP`. |
-
-L'audit étant rangé dans `NTK74MSG2` et non dans le corps, il survit à la troncature line-clamp du corps et reste lisible d'un coup d'œil — une ligne dont le message se termine par `OK · OK · FAIL` se trie plus vite qu'une ligne où l'audit était noyé dans le texte. Le pied d'audit est plafonné à la largeur de colonne moins une marge de sécurité ; les longs messages d'erreur sont tronqués, mais les champs *statut* et *compteur* tiennent toujours.
-
----
-
-## La 🔔 cloche dans la barre d'utilitaires
-
-Une cloche figure dans la barre d'utilitaires de chaque page. Trois rôles :
-
-1. **Sondage toutes les 30 s** du compteur des non-lues (`GET /api/notifications/unread-count`). Une pastille rouge affiche le compteur dès qu'il est strictement positif.
-2. **Affichage des 6 dernières entrées** au clic — même structure qu'une ligne de la boîte de réception, mais condensée : sujet, message, référence facture, horodatage relatif. Les lignes non lues portent la même pastille bleue que dans la boîte. Quand la règle a déclenché un ou plusieurs appels d'action, l'aperçu de la cloche retire le pied d'audit `NTK74MSG2` et affiche à la place une ligne récapitulative compacte : *2 action(s) exécutée(s)* (gris) quand chaque appel a renvoyé `OK`, *1 action(s) en échec sur 2* (rouge) dès qu'au moins une pastille est `FAIL`. Un coup d'œil à la cloche suffit ainsi à savoir s'il faut ouvrir la boîte de réception.
-3. **Clic sur une entrée** : la marque comme lue puis ouvre directement la modale de la facture. La cloche gère deux cas. Si l'utilisateur est déjà sur la boîte, elle émet un événement `nomaubl:open-notification` sur `window` pour que la modale s'ouvre sans démontage. Sinon, elle stocke la charge utile dans `sessionStorage` sous la clé `notif-auto-open` puis navigue vers `/notifications`, qui traite l'entrée au montage initial.
-
-Un lien *Voir toutes* en bas du menu ouvre `/notifications` pour la boîte complète.
-
-La cloche reste visible quel que soit l'état d'authentification. Quand `global.authEnabled != "Y"`, la boîte affiche les notifications de diffusion écrites avec la sentinelle `NTUSER='*'`, et la cloche les compte.
+NomaUBL tient une boîte par utilisateur NomaUBL. Quand l'application appelle NomaUBL au nom de l'utilisateur connecté (voir [Installation](../installation/overview.md)), chaque utilisateur lit **sa propre** boîte et les notifications adressées à tous. Un utilisateur sans compte dans NomaUBL n'a pas de boîte : l'écran le signale, et la synchronisation des utilisateurs lui en donne un (voir [Utilisateurs](../configuration/security/users.md)). Un administrateur ou un super-utilisateur, dont les appels passent par le compte NomaUBL de l'application, lit la boîte de ce compte. Sinon, tous les utilisateurs lisent la boîte du compte de l'application, et l'écran l'indique au-dessus de la liste.
 
 ### Notifications adressées à tous \{#everyone\}
 
-Une règle dont la cible portail est **Tout le monde** écrit une seule ligne partagée sous la sentinelle `*`, présente dans toutes les boîtes, que la connexion soit activée ou non. Connexion activée, lire ou supprimer une telle notification (la ligne, l'aperçu de la cloche, *Tout marquer comme lu*) ne vaut que pour l'utilisateur qui le fait : les autres la voient toujours non lue dans leur propre boîte. Ces marques par utilisateur sont enregistrées dans `notification-states.json`, dans le dossier de l'environnement, et non dans `F564253`. Sans connexion, la boîte est unique et partagée : c'est la ligne elle-même qui change.
+Une règle dont la cible portail est **Tout le monde** écrit une seule notification partagée, présente dans toutes les boîtes. Quand chaque utilisateur lit sa propre boîte, lire ou supprimer une telle notification — sur sa ligne, dans la cloche, avec *Tout marquer lu* — ne vaut que pour cet utilisateur : les autres la voient toujours non lue. Quand tous les utilisateurs partagent la boîte de l'application, c'est la notification elle-même qui change, et *Supprimer* la retire pour tout le monde.
 
 ---
 
-## Stockage et rétention
+## Dans la cloche \{#bell\}
 
-Chaque notification envoyée correspond à une ligne dans **`F564253`** (Oracle + Postgres). Les colonnes utilisées par la boîte de réception sont :
+La cloche de la barre du haut présente les notifications de NomaUBL **à côté des autres avis**, la plus récente en tête, chacune marquée *NomaUBL* : son objet, la première ligne de son message, la facture (`doc · dct · kco`) et ce qu'ont fait les actions de la règle — *1 action sur 2 en échec* en rouge. Un clic la marque lue dans NomaUBL et ouvre l'onglet de la facture ; **Tout marquer comme lu** marque aussi celles de NomaUBL ; le pied de la cloche mène à l'écran *Notifications*. Chaque utilisateur lit sa propre boîte NomaUBL, dans l'environnement choisi pour NomaUBL. Comment les avis des applications rejoignent la cloche : [Notifications](../../liberty/nomaflow/notifications.md).
 
-| Colonne | Type | Rôle |
-|---|---|---|
-| `NTUKID` | numérique | Clé primaire. Unique sur l'ensemble de la table — la clé de ligne n'inclut plus le triplet `(doc, dct, kco)`. |
-| `NTUSER` | chaîne | Nom d'utilisateur résolu, ou `*` pour une notification adressée à tous (toujours le cas quand l'authentification est désactivée). |
-| `NTEV01` | chaîne | `N` pour non lue, `Y` pour lue. La pastille de la cloche compte les lignes où `NTEV01 = 'N'`. Sur une ligne partagée `*` avec connexion activée, l'état de lecture est conservé par utilisateur (voir [plus haut](#everyone)). |
-| `NTSUBJ` / `NTMSGE` | chaîne | Sujet et corps. |
-| `NTK74MSG2` | chaîne | Pied d'audit des actions écrit par le dispatcher (`OK / FAIL / STOP / SKIP` par appel) — alimente les pastilles. |
-| `NTDOC / NTDCT / NTKCO` | mixte | Triplet de la facture ; nullable pour les alertes système qui ne ciblent pas une facture précise. |
-| `NTUPMJ` / `NTTDAY` | jul / hms | Date et heure d'émission. L'index composite `(NTUSER, NTEV01, NTUPMJ DESC)` rend rapides la requête de la pastille et le tri de la boîte. |
+---
 
-Une purge quotidienne exécutée par `BackgroundScheduler` supprime toute ligne plus ancienne que `global.notificationsRetentionDays` (défaut 90 jours). La valeur `0` désactive la purge — utile pour les installations qui veulent garder les notifications indéfiniment ou qui gèrent leur propre stratégie de rétention.
+## Conservation \{#retention\}
+
+Chaque notification délivrée est une ligne de la table `F564253` de NomaUBL : le destinataire (ou tous), lue ou non, l'objet et le message, le suivi des actions, la facture et l'heure. La tâche quotidienne de rétention supprime les notifications plus anciennes que la durée fixée dans les [paramètres globaux](../configuration/system/global.md) — 90 jours par défaut ; `0` les conserve.
+
+---
+
+## Accès
+
+La boîte et les avis de NomaUBL dans la cloche — lecture et marquage comme lus — sont attribués aux rôles prédéfinis *Lecteur de la facturation électronique*, *Opérateur de la facturation électronique* et *Administrateur de la facturation électronique*, ainsi qu'à *Lecteur – toutes applications* — voir [Rôles](../configuration/security/roles.md).
 
 ---
 
 ## Conseils & bonnes pratiques
 
-- **Trier via l'onglet *Non lues*.** Filtrer par non lues est plus rapide que dérouler l'onglet *Toutes*. *Tout marquer comme lu* nettoie la liste en un clic à la fin de la revue.
-- **Lire la ligne méta pour le contexte.** Le fragment `motif · action · règle` indique *pourquoi* la notification a été émise — utile quand plusieurs règles couvrent des codes de statut qui se chevauchent.
-- **La cloche est un aperçu rapide, pas la boîte.** Elle n'affiche que les six dernières entrées. Pour parcourir toutes les lignes non supprimées, ouvrir *Notifications*. Le lien *Voir toutes* en bas du menu déroulant est le raccourci à un clic.
-- **Supprimer n'est pas la même chose que marquer lu.** *Supprimer* retire la ligne de la boîte ; *Marquer lu* la garde dans l'onglet *Toutes*, sans la bande bleue ni le fond teinté qui signalent les non-lues. *Supprimer* convient aux entrées sans valeur d'audit.
-- **Pour un rejet PA, ouvrir la modale.** Une ligne `9904 / Rejet PA` donne le motif dans la ligne méta, mais l'onglet *Historique* de la modale facture donne la charge utile complète et l'action attendue.
-- **Régler la rétention.** Le volume des notifications peut grimper rapidement — chaque changement de statut produit une ligne dès qu'une règle correspondante se déclenche. La valeur par défaut (90 jours) convient à la plupart des installations ; à ajuster via `global.notificationsRetentionDays`.
+- **Faire lire à chacun sa propre boîte** avant d'ouvrir l'écran largement : sinon tout le monde partage une seule boîte, et une suppression vaut pour tous.
+- **Traiter ce qui reste avec les pastilles** — *Non lue*, *Une action en échec* — plutôt qu'en parcourant toute la liste ; *Tout marquer lu* vide la boîte une fois la revue terminée.
+- **Supprimer n'est pas marquer lue.** *Supprimer* retire la notification de la boîte ; *Marquer lue* la conserve, sans la marque de non-lu.
+- **Pour un rejet de la plateforme, ouvrir la facture.** La notification donne le motif ; l'historique de la facture contient la réponse complète de la plateforme et l'action attendue.
+- **Ajuster la rétention.** Chaque changement de statut retenu par une règle écrit une notification : 90 jours conviennent à la plupart des installations.

@@ -40,6 +40,8 @@ On a JD Edwards application, two steps of the security collection follow the Sec
 
 A step that fails does not stop the others: the run goes on and ends failed, naming the step.
 
+On a large JD Edwards — tens of thousands of users — rebuilding every user's rights takes time: each of the two steps that do it (`SECURITY_RIGHTS_APPS_USERS`, `SECURITY_RIGHTS_ACTIONS_USERS`) may run up to 4 hours, and the whole collection 12 hours for one application. Both limits stay editable in the job (**Nomaflow → Jobs**); an installation that changed the job keeps its own values.
+
 ### The answers kept for the reviews \{#kept\}
 
 Both entries end with three steps that prepare the long pages of the **Reviews** folder, so that they open at once with what the collection has just gathered:
@@ -99,7 +101,7 @@ Nomasx-1 ships four predefined roles; the auditor and the two managers run the r
 
 | Role | For |
 |---|---|
-| **Auditor** (`nomasx1_auditor`) | Reads everything and runs the two audit reports. Changes no setting. The monthly reports are mailed to it. |
+| **Auditor** (`nomasx1_auditor`) | Reads everything and runs the two audit reports and every Nomasx-1 report of the **Reports** page — the [Licensing review](./licensing-review.md) included. Changes no setting. The monthly reports are mailed to it. |
 | **Security officer** (`nomasx1_security_officer`) | Security and segregation of duties in read and change, with their settings, the security collection and its report. The rest in read. |
 | **Licence manager** (`nomasx1_licence_manager`) | Licences and database in read and change, with the licence settings, the licence collection, the object usage collection and the licence report. The rest in read. |
 | **Administrator** (`nomasx1_admin`) | Everything in the application: read and change, the settings and the jobs of its menu included. |

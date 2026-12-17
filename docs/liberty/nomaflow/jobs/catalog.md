@@ -194,7 +194,7 @@ The icons at the end of the line:
 
 | Icon | Effect |
 |---|---|
-| **Run now** | Runs the job. When there is something to choose — parameters, step arguments, several steps, a `file_load` step — it opens **Run with parameters** first. While the job runs, it becomes **Cancel**. Disabled while the job awaits approval. |
+| **Run now** | Runs the job. When there is something to choose — parameters, step arguments, several steps, a `file_load` step, the environments of an installation that has several — it opens **Run with parameters** first. While the job runs, it becomes **Cancel**. Disabled while the job awaits approval. |
 | **Approve** (shield) | For a superuser, on a job awaiting approval: lists the steps to approve, then approves them — see [Create a job](./create.md#approval). |
 | **Schedule a job** | Opens [Schedule a job](./schedules.md#schedule-a-job) on a new schedule, the job already picked. |
 | **Edit** | Opens the job editor. |
@@ -213,6 +213,7 @@ The window applies to this run only — `jobs.toml` is not changed.
 | Part | Content |
 |---|---|
 | **Preset** | Pick a saved preset and **Apply** it: the window first goes back to the job's saved values, then applies the preset — as the scheduler does. *(pick a preset…)* returns to the saved values. **Save as preset…** saves the window's current state under a name, in `jobs.toml`. |
+| **Environment** | Shown when a connector runs on several databases or servers, or when the job has an environment: the environment of this run, in place of the job's. Left empty: *the job's own*, followed by its pool, or *the page's, else the main database* for a job without one. Someone who may only run the job (`job:<id>`) cannot change it. See [Create a job](./create.md#environment). |
 | **Shared params (apply to every step)** | The job's shared parameters, editable for this run. A parameter offered to users shows as a dropdown — its choices may come from a query, such as the applications of Nomasx-1 —, or as checkboxes headed by **All** when several values are allowed. |
 | **Steps** | One line per step with a checkbox to skip it (**All** / **None**); **Edit parameters** opens a step's arguments. A `file_load` step gets a file picker — see [Steps](../steps.md#file-load). |
 | **Log level** | *WARNING — warnings + errors only*, *INFO — row counts + progress markers*, *DEBUG — full SQL of every query*. |

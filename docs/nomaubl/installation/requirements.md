@@ -207,6 +207,18 @@ Worth calling out so you don't over-prepare:
 
 ---
 
+## Liberty Next, for the application \{#application\}
+
+The screens are those of the NomaUBL application, installed in **Liberty Next** — see [Install the application](./application.md). It needs:
+
+| What | Detail |
+|---|---|
+| **Liberty Next** | An installation whose licence covers NomaUBL. The application's page, under **Liberty → Overview**, shows the Liberty Next version it needs, checked against the one running. See [Liberty Next installation](../../liberty/installation/overview.md). |
+| **Network** | The Liberty Next server reaches each NomaUBL environment's HTTP port — or the [hub](./hub.md)'s. |
+| **NomaUBL's database** *(optional)* | For the Data Explorer and invoicing into the ERP: an account that reads NomaUBL's tables and may create and write the application's own — see [The Data Explorer's database](./application.md#explorer-database). |
+
+---
+
 ## Pre-install checklist
 
 Before `-install`:
@@ -217,6 +229,7 @@ Before `-install`:
 - [ ] The chosen HTTP port is free.
 - [ ] (Optional) The reverse-proxy + TLS cert are in place.
 - [ ] (Optional) The systemd unit is drafted (so the install is the only manual step).
+- [ ] Liberty Next is installed, with a licence that covers NomaUBL.
 
 When every box is ticked, move on to [Install and layout](./install-and-layout.md).
 

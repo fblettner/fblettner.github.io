@@ -10,18 +10,19 @@ Cet écran configure l'accès à la **base de données dans laquelle NomaUBL sto
 
 Les tables stockent les en-têtes de facture, les lignes, le récapitulatif TVA, les événements de cycle de vie, les résultats de validation, les journaux d'exécution, les données e-reporting, le modèle d'authentification (utilisateurs / rôles / sessions / autorisations) et la boîte de notifications. Les noms par défaut suivent la convention JDE (`F564xxx`), héritage du déploiement initial aux côtés de JD Edwards, mais chaque nom de table *et chaque nom de colonne* est configurable — le connecteur fonctionne donc aussi bien hors contexte JDE.
 
-L'éditeur présente ses **quatre sections sous forme de cartes d'étape**, alignées en haut. Chaque carte indique le nom de la section et son état — les premières valeurs renseignées parmi ses champs — et un clic affiche ses champs ([fonctionnement des cartes](../settings-overview.md#section-cards)) :
+Le paramètre présente ses **cinq étapes** alignées en haut. Chaque étape indique son nom et son état ; un clic affiche ses champs ([fonctionnement des étapes](../settings-overview.md#section-cards)) :
 
 1. **Connection** — type de base, URL JDBC, identifiants.
 2. **Tables** — schéma, catalogue complet des tables, panneau *Valider le schéma* et stratégie de stockage des détails.
 3. **Columns** — surcharges des noms de colonnes par table, résolues à l'exécution via `UBLColumnConfig`.
-4. **Initialize** — création en un clic de toutes les tables NomaUBL et provisionnement de l'utilisateur `admin` et des rôles par défaut.
+4. **List Views** — les [vues de liste](../list-views.md) des grilles.
+5. **Initialize** — création des tables NomaUBL manquantes et provisionnement de l'utilisateur `admin` et des rôles par défaut.
 
 ---
 
 ## Accès à l'éditeur
 
-- *Paramètres* → domaine **Platform** → carte **NomaUBL database** (modèle système `db-nomaubl`). Ses vues de liste ont leur propre carte, **List views**, dans **Views & UI**.
+- Accès : **Paramétrage → Administration → Paramètres → Plateforme → Base NomaUBL** (paramètre `db-nomaubl`). Ses étapes sont **Connection**, **Tables**, **Columns** (les noms des colonnes par table), **List Views** (aussi sous **Vues et affichage → Vues de liste**) et **Initialize** — voir [Étapes qui agissent](../settings-overview.md#extra-stages).
 - La configuration est enregistrée comme ressource `db-nomaubl` dans le fichier de configuration principal. Le bouton Enregistrer du panneau Settings écrit la configuration via le flux d'enregistrement standard.
 
 ---
@@ -262,9 +263,9 @@ La commande analyse le document UBL déjà conservé sur l'en-tête de chaque fa
 
 ## Carte 3 — Columns
 
-La section Columns est un éditeur par table qui surcharge les **noms de colonnes** à l'exécution via `UBLColumnConfig`. Chaque sub-handler Java qui lit ou écrit une colonne NomaUBL résout son nom via `cols.<accessor>` au lieu d'une chaîne codée en dur — un renommage de colonne en base (et son enregistrement ici) permet à l'application de continuer à fonctionner sans recompilation.
+L'étape **Columns** présente les noms des colonnes table par table (*Noms des colonnes*), retrouvés par quelques lettres, une ligne par colonne : **Colonne**, **Table**, **Type**, **Nom standard** et **Nom dans votre base** — saisi seulement là où la base nomme la colonne autrement ; vide = le nom standard. Elle surcharge les **noms de colonnes** à l'exécution via `UBLColumnConfig`. Chaque sub-handler Java qui lit ou écrit une colonne NomaUBL résout son nom via `cols.<accessor>` au lieu d'une chaîne codée en dur — un renommage de colonne en base (et son enregistrement ici) permet à l'application de continuer à fonctionner sans recompilation.
 
-L'éditeur regroupe les surcharges par table et reprend les mêmes noms d'accesseurs que le code Java. Les valeurs par défaut correspondent aux colonnes JDE `F564xxx` (`UHKCO`, `FETXFT`, `RGUKID`, …) ; leur modification est une question côté client et n'est utile que si le schéma diverge du DDL embarqué.
+Les surcharges sont regroupées par table. Les valeurs par défaut correspondent aux colonnes JDE `F564xxx` (`UHKCO`, `FETXFT`, `RGUKID`, …) ; leur modification est une question côté client et n'est utile que si le schéma diverge du DDL embarqué.
 
 La vue **Tables** de la page [Développeur](../../references/developer.md) (*Documentation → Développeur*) indique, pour chaque table et colonne, son accesseur, sa clé de configuration et chaque appel Java qui l'écrit ou la lit, par flux. Produite à la construction de l'application, sans entretien manuel.
 
@@ -277,7 +278,7 @@ Initialisation en un clic d'une base NomaUBL vierge.
 | Élément | Description |
 |---|---|
 | Bouton **Initialiser la base** | Crée toutes les tables NomaUBL absentes et provisionne l'utilisateur `admin` par défaut ainsi que les rôles `admin` et `viewer`. Quand la connexion est activée, l'opération demande la fonctionnalité *Accès aux paramètres*. |
-| **Zone de log** | Affiche la sortie de l'exécution ligne à ligne, avec une couleur par préfixe : `OK:` vert pour les instructions exécutées, `EXISTS:` atténué pour les objets déjà présents, `FAIL:` / `ERROR:` rouge pour les échecs réels. La zone de log occupe toute la hauteur disponible. |
+| **Journal** | La sortie de l'exécution ligne à ligne : `OK:` pour les instructions exécutées, `EXISTS:` pour les objets déjà présents, `FAIL:` / `ERROR:` pour les véritables échecs. |
 
 L'opération **peut être relancée sans risque** — les tables et utilisateurs déjà présents ne sont pas modifiés ; après une montée de version, chaque exécution se contente de créer les nouvelles tables et de recréer les autorisations par défaut manquantes : le rôle `admin` retrouve toutes les pages qui lui manquent, y compris celles qu'apporte une nouvelle version (par exemple la vue Utilisation de l'IA du Diagnostic). Cycle de vie typique :
 

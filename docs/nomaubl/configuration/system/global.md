@@ -1,14 +1,14 @@
 ---
 title: Global
-description: "Application-wide NomaUBL settings in ten tabs: directories and environment, processing, server log, PDF rendering, email, AI assistant, job defaults (quiet window, bulk send, retention, BIP watermarks), license, authentication and default periods."
-keywords: [NomaUBL, global settings, directories, SMTP, Ghostscript, XSL, Anthropic, license, server log, retention, job defaults, AI assistant, JD Edwards, SAP, NetSuite]
+description: "Application-wide NomaUBL settings, each a setting of its own on the Settings page: directories and environment, processing, server log, PDF rendering, email (with the test redirect of invoice emails), AI assistant, job defaults (quiet window, bulk send, retention, several servers, BIP print queue), BI Publisher watermarks, license, authentication, navigation and lists."
+keywords: [NomaUBL, global settings, directories, SMTP, invoice email redirect, Ghostscript, XSL, Anthropic, license, server log, retention, job defaults, BI Publisher watermarks, AI assistant, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Global
 
 The **Global** settings hold what applies to the **whole NomaUBL application**: file system layout and environment, processing options, the server log, PDF rendering, the email server, the AI assistant, the defaults shared by the scheduled jobs, the license and the authentication. They apply whatever the source system — JD Edwards, SAP, NetSuite or a custom ERP; the few BIP-specific settings are flagged where they appear.
 
-The editor has **ten tabs**: Directories, Processing, Logs, PDF, Email, AI, Job defaults, License, Authentication, Periods. In the [Settings navigation](../settings-overview.md) each tab is an entry of its own — *Directories & environment*, *Processing*, *Server log*, *PDF rendering*, *Email*, *AI assistant* and *License* in **Platform**, *Authentication* in **Security**, *Job defaults* in **Jobs & inbound**, *Navigation & lists* in **Views & UI** — and opens that part only, without the row of tabs. The search box of Settings finds any field of these tabs by its label, hint or key.
+They are stored together, but each part is a setting of its own on the [Settings](../settings-overview.md) page (**Setup → Administration → Settings**): *Directories & environment*, *Processing*, *Server log*, *PDF rendering*, *Email*, *AI assistant* and *License* in **Platform**, *Authentication* in **Security**, *Job defaults* and *BI Publisher watermarks* in **Jobs & inbound**, *Navigation & lists* in **Views & UI**. The search of the Settings home finds any of their fields by its label or key.
 
 The jobs themselves — polls, batch document jobs, daily digests, auto-retries, lifecycle checks, retention purge — are not set here: they are on the [Scheduled jobs](../../sync/scheduled-jobs/overview.md) page.
 
@@ -16,83 +16,90 @@ The jobs themselves — polls, batch document jobs, daily digests, auto-retries,
 
 ## At a glance
 
-<svg viewBox="0 0 1200 338" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 536" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="gl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="gl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="gl-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlgm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nlgm-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nlgm-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nlgm-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="292" rx="14" fill="url(#gl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Server log</text>
-  <text x="320" y="48" fill="#64748b" fontSize="9" fontFamily="ui-monospace, monospace">global</text>
-  <rect x="900" y="32" width="60" height="22" rx="5" fill="url(#gl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="930.0" y="46.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">💾 Save</text>
-  <rect x="240" y="72" width="80" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="280.0" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Directories</text>
-  <rect x="325" y="72" width="75" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="362.5" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Processing</text>
-  <rect x="405" y="72" width="43" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="426.5" y="86.5" fill="#4a9eff" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Logs</text>
-  <rect x="453" y="72" width="37" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="471.5" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF</text>
-  <rect x="495" y="72" width="48" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="519.0" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Email</text>
-  <rect x="548" y="72" width="32" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="564.0" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">AI</text>
-  <rect x="585" y="72" width="85" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="627.5" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Job defaults</text>
-  <rect x="675" y="72" width="59" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="704.5" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">License</text>
-  <rect x="739" y="72" width="96" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="787.0" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Authentication</text>
-  <rect x="840" y="72" width="62" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="871.0" y="86.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Periods</text>
-  <text x="240" y="124" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SERVER LOG</text>
-  <text x="240" y="153" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Server log file</text>
-  <rect x="420" y="138" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="430" y="152.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">auto (stdout of the server)</text>
-  <text x="240" y="185" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Log size cap (MB)</text>
-  <rect x="420" y="170" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="430" y="184.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">100</text>
-  <text x="240" y="217" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Log files kept</text>
-  <rect x="420" y="202" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="430" y="216.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">5</text>
-  <text x="240" y="249" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Log repeat window (s)</text>
-  <rect x="420" y="234" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="430" y="248.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">600</text>
-  <text x="240" y="281" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Log levels</text>
-  <rect x="420" y="266" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="430" y="280.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">STATUS=WARN, API=INFO, ·=INFO</text>
+  <rect x="220" y="18" width="760" height="488" rx="14" fill="url(#nlgm-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Settings</text>
+  <rect x="900" y="32" width="60" height="22" rx="5" fill="url(#nlgm-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="930.0" y="46.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Save</text>
+  <rect x="826" y="32" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="859.0" y="46.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Discard</text>
+  <rect x="240" y="66" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="279.0" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Settings</text>
+  <text x="330" y="81" fill="#94a3b8" fontSize="10.5" fontFamily="system-ui, sans-serif">Platform</text>
+  <text x="383.04" y="81" fill="#64748b" fontSize="10.5" fontFamily="system-ui, sans-serif">›</text>
+  <text x="395.04" y="81" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Email</text>
+  <rect x="905" y="66" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="932.5" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Remove</text>
+  <rect x="853" y="66" width="44" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="875.0" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copy</text>
+  <text x="240" y="112" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">SMTP server, credentials and sender address</text>
+  <text x="254" y="144" fill="#4a9eff" fontSize="9" fontWeight="700" letterSpacing="0.07em" fontFamily="system-ui, sans-serif">SMTP SERVER</text>
+  <rect x="250" y="154" width="700" height="44" rx="0" fill="none" stroke="#1f2937" strokeWidth="1"/>
+  <text x="262" y="171" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Host</text>
+  <text x="262" y="184" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">smtpHost</text>
+  <rect x="620" y="165" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="630" y="179.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">smtp.example.com</text>
+  <rect x="250" y="198" width="700" height="44" rx="0" fill="none" stroke="#1f2937" strokeWidth="1"/>
+  <text x="262" y="215" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Port</text>
+  <text x="262" y="228" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">smtpPort</text>
+  <rect x="620" y="209" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="630" y="223.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">587</text>
+  <rect x="250" y="242" width="700" height="44" rx="0" fill="none" stroke="#1f2937" strokeWidth="1"/>
+  <text x="262" y="259" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">TLS (STARTTLS)</text>
+  <text x="262" y="272" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">smtpTls</text>
+  <rect x="620" y="253" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="630" y="267.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Y – Yes ▾</text>
+  <rect x="240" y="124" width="720" height="170" rx="10" fill="none" stroke="#334155" strokeWidth="1"/>
+  <text x="254" y="306" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">SSL …</text>
+  <text x="254" y="336" fill="#4a9eff" fontSize="9" fontWeight="700" letterSpacing="0.07em" fontFamily="system-ui, sans-serif">SMTP CREDENTIALS</text>
+  <rect x="250" y="346" width="700" height="44" rx="0" fill="none" stroke="#1f2937" strokeWidth="1"/>
+  <text x="262" y="363" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Password</text>
+  <text x="262" y="376" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">smtpPassword</text>
+  <rect x="620" y="357" width="230" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="630" y="371.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">set — leave blank to keep it</text>
+  <rect x="858" y="357" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="891.0" y="371.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Empty it</text>
+  <rect x="240" y="316" width="720" height="82" rx="10" fill="none" stroke="#334155" strokeWidth="1"/>
+  <text x="254" y="426" fill="#4a9eff" fontSize="9" fontWeight="700" letterSpacing="0.07em" fontFamily="system-ui, sans-serif">TEST ENVIRONMENT</text>
+  <rect x="250" y="436" width="700" height="54" rx="0" fill="none" stroke="#1f2937" strokeWidth="1"/>
+  <text x="262" y="453" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Redirect invoice emails to</text>
+  <text x="262" y="466" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Every invoice email goes here instead. Blank in production.</text>
+  <text x="262" y="479" fill="#64748b" fontSize="8" fontFamily="ui-monospace, monospace">invoiceEmailRedirect</text>
+  <rect x="620" y="447" width="300" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="630" y="461.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">test@example.com</text>
+  <rect x="240" y="406" width="720" height="92" rx="10" fill="none" stroke="#334155" strokeWidth="1"/>
   <rect x="20" y="66" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="81" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ten tabs</text>
-  <text x="30" y="94" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one per area of the instance</text>
-  <line x1="200" y1="83.0" x2="240" y2="83" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gl-arrow)"/>
-  <rect x="20" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Server log file</text>
-  <text x="30" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">read by Diagnostics → Server log</text>
-  <line x1="200" y1="157.0" x2="420" y2="149" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gl-arrow)"/>
-  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Repeat window</text>
-  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">identical lines counted, not written</text>
-  <line x1="200" y1="247.0" x2="420" y2="245" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gl-arrow)"/>
-  <rect x="1000" y="172" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="187" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Built-in rotation</text>
-  <text x="1010" y="200" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">copy to .1 and truncate, 5 kept</text>
-  <line x1="1000" y1="189.0" x2="720" y2="197" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gl-arrow)"/>
-  <rect x="1000" y="270" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="285" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Levels per module</text>
-  <text x="1010" y="298" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">MODULE=LEVEL, · = all others</text>
-  <line x1="1000" y1="287.0" x2="720" y2="277" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gl-arrow)"/>
-  <rect x="1000" y="26" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="41" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Save</text>
-  <text x="1010" y="54" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">writes the global template</text>
-  <line x1="1000" y1="43.0" x2="960" y2="43" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#gl-arrow)"/>
+  <text x="30" y="81" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One setting of Global</text>
+  <text x="30" y="94" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Platform › Email</text>
+  <line x1="200" y1="83.0" x2="240" y2="77" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlgm-arrow)"/>
+  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">SMTP server</text>
+  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">host, port, TLS or SSL</text>
+  <line x1="200" y1="187.0" x2="262" y2="190" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlgm-arrow)"/>
+  <rect x="20" y="336" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="351" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Password</text>
+  <text x="30" y="364" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">blank keeps it</text>
+  <line x1="200" y1="353.0" x2="262" y2="364" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlgm-arrow)"/>
+  <rect x="1000" y="336" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="351" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Empty it</text>
+  <text x="1010" y="364" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">cleared at the next save</text>
+  <line x1="1000" y1="353.0" x2="950" y2="368" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlgm-arrow)"/>
+  <rect x="1000" y="446" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="461" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Test environment</text>
+  <text x="1010" y="474" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">every invoice email to one address</text>
+  <line x1="1000" y1="463.0" x2="942" y2="458" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nlgm-arrow)"/>
 </svg>
 
 ---
 
-## Tab 1 — Directories
+## Directories & environment \{#directories\}
 
 ### Home Directories
 
@@ -101,13 +108,11 @@ The jobs themselves — polls, batch document jobs, daily digests, auto-retries,
 | **Application Home** | Root install directory of NomaUBL (e.g. `/app/nomaubl`). Resolved by the `%APP_HOME%` placeholder used in document paths. |
 | **Demo instance** | `N` (default) / `Y`. Marks the instance as a demonstration instance: only then can it be filled with fictitious invoices — see [Demo corpus](../../installation/demo-corpus.md). Never on a customer instance. |
 | **Environment** | Short environment name (e.g. `demo`, `PD`). Resolves the `%ENV%` placeholder used in document paths (`rtf`, `xsl`, `ublXslt`) so the same template can target multiple environments. The name is also shown as a **badge right of the application title** and in the browser tab. |
-| **Theme colour** | Colour picker, next to the environment. Replaces the accent blue of the whole interface — title, environment badge, primary buttons, links, focus rings — so each environment is told apart at a glance. Badge and colour are served by a public endpoint, so the login page already carries them. Blank keeps the default blue. |
+| **Theme colour** | Accent colour of the environment. Replaces the accent blue of the whole interface — title, environment badge, primary buttons, links, focus rings — so each environment is told apart at a glance. Badge and colour are served by a public endpoint, so the login page already carries them. Blank keeps the default blue. |
 | **Process Home** | Working directory used by NomaUBL during processing (e.g. `/app/nomaubl/process`). |
 
 
-The path fields — *Process Home*, the directories below and the *Server log file* of the Logs tab — carry the **insert placeholder** button `{ }`: it lists `%APP_HOME%`, `%ENV%` and `%PROCESS_HOME%` and inserts the one picked at the cursor.
-
-When *Demo instance* is `Y`, the tab also shows a **Demo corpus** block that fills or resets the demonstration data as a background job — see [Demo corpus](../../installation/demo-corpus.md#from-the-settings).
+The path fields — *Process Home*, the directories below and the *Server log file* of *Server log* — carry the placeholder button `{ }` (*Insert…*): it lists `%APP_HOME%`, `%ENV%` and `%PROCESS_HOME%` and inserts the one picked at the cursor.
 
 ### File Paths
 
@@ -118,11 +123,11 @@ When *Demo instance* is `Y`, the tab also shows a **Demo corpus** block that fil
 | **Temp Directory** | Scratch space for temporary artefacts. |
 | **Single Output Dir** | Output directory for documents processed in *single* mode. |
 | **Bursting Directory** | Output directory for documents produced by *bursting* mode (one file per invoice). |
-| **Errors Directory** | Where a file that fails processing is moved. During a directory run, moving the failed file aside stops a repeated scan from retrying the same file endlessly. Leave it blank to keep the file in place (the previous behaviour). |
+| **Errors Directory** | Where a file that fails processing is moved. During a directory run, moving the failed file aside stops a repeated scan from retrying the same file endlessly. Blank = the file stays in place. |
 
 ---
 
-## Tab 2 — Processing
+## Processing \{#processing\}
 
 ### XSL Paths
 
@@ -138,10 +143,6 @@ When *Demo instance* is `Y`, the tab also shows a **Demo corpus** block that fil
 | **Max threads** | *(blank = all cores)* | Caps how many invoices are processed at once. An XML-spool template can process its whole input folder in a single **parallel** pass — much faster on a folder of thousands of single-invoice files, and used the same way by a scheduled scan, an on-demand run and the command-line batch. Each file stays its own unit (name, source archive and traceability kept) and one file's failure doesn't stop the others. Set a value to keep headroom for other services on a shared host; leave it blank to use every available core. UBL templates and per-job (BIP) processing are unaffected. It also bounds the bulk reprocess, which runs one batch per template. |
 | **`debugProfile`** | `Y` / `N` | When `Y`, every processing run writes **per-step timing rows** to `F564237` covering each pipeline stage: header parsing, lines parsing, validation, UBL emit, PA send. The rows surface on the [IT dashboard](../../application/tech-dashboard.md) — the *Live process events* tail flags them with their step name, and the *Template processing time* widget breaks the average down by stage. Leave at `N` in production; flip to `Y` for the duration of a batch run when triaging a slow pipeline. Disable once the slow stage is identified — the extra rows inflate `F564237` quickly under load. |
 
-:::info[Advanced]
-The **Ghostscript** group is folded under *Advanced* at the bottom of the tab.
-:::
-
 ### Ghostscript
 
 | Field | Description |
@@ -150,7 +151,7 @@ The **Ghostscript** group is folded under *Advanced* at the bottom of the tab.
 
 ---
 
-## Tab 3 — Logs
+## Server log \{#server-log\}
 
 ### Server log
 
@@ -166,7 +167,7 @@ The rotation, the repeat suppression and the levels apply in server mode only; a
 
 ---
 
-## Tab 4 — PDF
+## PDF rendering \{#pdf\}
 
 ### PDF
 
@@ -178,9 +179,9 @@ The rotation, the repeat suppression and the levels apply in server mode only; a
 
 ---
 
-## Tab 5 — Email
+## Email \{#email\}
 
-Configures the outbound mail server NomaUBL uses to send notifications and document deliveries by email.
+Configures the outbound mail server NomaUBL uses to send notifications, digests and invoices by email.
 
 ### SMTP Server
 
@@ -204,25 +205,33 @@ Configures the outbound mail server NomaUBL uses to send notifications and docum
 |---|---|
 | **From address** | Default `From:` address on outbound mail (e.g. `facturation@example.com`). |
 
+### Test environment \{#invoice-email-redirect\}
+
+| Field | Description |
+|---|---|
+| **Redirect invoice emails to** | On a test environment, every invoice sent by email goes to this address instead of the buyer's, the buyer's address shown in the subject. Blank in production. |
+
+The invoices are sent by email for the [document types](./document-types.md) with *Email* ticked; their subject and body are set under [E-invoicing › Email](./einvoicing.md#email).
+
 ---
 
-## Tab 6 — AI
+## AI assistant \{#ai\}
 
-Settings of the in-app [AI assistant](../../application/ai-capabilities.md).
+Settings of NomaUBL's link to Anthropic's models. The **API Key**, the **Model** and **Max output tokens** serve the mapping the [XSL editor](../../ubl-tools/xsl-editor.md) asks NomaUBL to propose; the documentation, the playbooks and the data tools serve [Claude (MCP)](../../application/claude-mcp.md) when the MCP endpoint is on. *System Prompt* and *Custom Tools* apply to the answers of NomaUBL's chat route (`/api/ai/chat`) only; the mapping proposal ignores them. The assistant of the screens is described in [AI capabilities](../../application/ai-capabilities.md).
 
 ### Anthropic AI
 
 | Field | Description |
 |---|---|
-| **API Key** | Anthropic API key. Without a valid key, the assistant panel is disabled. |
-| **Model** | Model used unless the panel picks another one. Default *Sonnet 5.5*; Opus, Fable and Haiku are also offered. |
+| **API Key** | Anthropic API key. Without a valid key, NomaUBL calls no model. |
+| **Model** | Model NomaUBL calls, unless the request names another one. Default *Sonnet 5.5*; Opus, Fable and Haiku are also offered. |
 | **Max output tokens** | Length cap of one answer, from `1024` to `32000` (default `8192`). |
 
 ### Documentation
 
 | Field | Description |
 |---|---|
-| **Source** | `llms` *(default)*: the documentation file is downloaded and searched on this server. `sitemap`: the model fetches the pages itself (previous behaviour). |
+| **Source** | `llms` *(default)*: the documentation file is downloaded and searched on this server. `sitemap`: the model fetches the pages itself. |
 | **llms-full.txt URL** | English pages (default `https://docs.nomana-it.fr/llms-full.txt`). Refreshed every 6 hours; a URL, a local path or a `file:` URL. If it cannot be reached at start, the copy bundled in the application is used. |
 | **llms-full.fr.txt URL** | French pages, used when the interface is in French (default `https://docs.nomana-it.fr/llms-full.fr.txt`, also used when the field is blank). When the French file cannot be loaded, the assistant falls back to the English pages. |
 | **Section** | Part of the file to index (its `# === … ===` header, e.g. `NomaUBL`). Blank = the whole file. |
@@ -239,7 +248,7 @@ Settings of the in-app [AI assistant](../../application/ai-capabilities.md).
 |---|---|
 | **System Prompt** | Optional prompt used in place of the built-in NomaUBL prompt. Empty = the built-in prompt. |
 | **Allowed Doc Domains** / **Docs Sitemap URL** / **Docs Path Prefix** | *Sitemap* mode only: domains the model may fetch, sitemap address (cached 6 hours), prefix of the entries kept. |
-| **Custom Tools** | Read-only tools of the in-app assistant on this instance's data (invoices, errors, history, dashboards, server log, settings with secrets masked, sample files and mapping). `N`: the assistant keeps the documentation only. Claude over MCP has its own switch, *MCP endpoint*, below. |
+| **Custom Tools** | Read-only tools on this instance's data (invoices, errors, history, dashboards, server log, settings with secrets masked, sample files and mapping) for the chat route's answers. `N`: the documentation only. Claude over MCP has its own switch, *MCP endpoint*, below. |
 | **AI usage kept (days)** | How long the record of the [AI usage](../../application/diagnostics/ai-usage.md) view is kept. Blank = 90. |
 
 ### MCP server
@@ -251,21 +260,23 @@ Settings of the in-app [AI assistant](../../application/ai-capabilities.md).
 
 What these settings let out of the instance is described on [Data sent to Anthropic](../../application/ai-data-sent.md).
 
-The **TLS / corporate proxy** group (custom truststore path and password, *Disable TLS validation* for a short diagnosis only) is folded under *Advanced*.
+The **TLS / corporate proxy** group holds a custom truststore path and password, and *Disable TLS validation* for a short diagnosis only.
 
 ---
 
-## Tab 7 — Job defaults
+## Job defaults \{#job-defaults\}
 
-Settings shared by the background jobs. The jobs themselves — intervals, daily times, batch document jobs, digests, auto-retries and lifecycle checks — are managed on **Synchronization → [Scheduled jobs](../../sync/scheduled-jobs/overview.md)**; saving there reloads the schedules at once.
+<a id="tab-7--job-defaults"></a>
 
-### Quiet window
+Settings shared by the background jobs. The jobs themselves — intervals, daily times, batch document jobs, digests, auto-retries and lifecycle checks — are managed on **Sync → [Scheduled jobs](../../sync/scheduled-jobs/overview.md)**; saving there reloads the schedules at once.
+
+### Quiet window \{#quiet-window\}
 
 | Field | Description |
 |---|---|
 | **Quiet window from / to (HH:mm)** | A daily window during which both PA pollers (import poll and status retrieval) skip their runs automatically — set it over a send campaign so per-invoice import polls don't pile up while the PA is integrating the batch. May cross midnight; leave both empty to disable. It applies without a restart and shows on the IT dashboard's *Scheduler* card, highlighted while active. |
 
-### Bulk Send
+### Bulk Send \{#bulk-send\}
 
 Defaults for every bulk send to the PA — *Send all waiting* and *Resend all* on the [IT dashboard](../../application/tech-dashboard.md), the [invoice-list bulk resend](../../application/invoices.md#bulk-resend), and the `-send-waiting` CLI. Each nightly [Auto-Retry](../../sync/scheduled-jobs/auto-retry.md) routine can override them on its own row.
 
@@ -276,7 +287,7 @@ Defaults for every bulk send to the PA — *Send all waiting* and *Resend all* o
 
 ### Retention \{#retention\}
 
-Database rows kept per store by the daily **Retention purge** job. Off by default: nothing is deleted until a number of days is set, except the notifications, which keep their 90 days, so an upgrade deletes nothing by itself. The server log file is bounded separately (Tab 3).
+Database rows kept per store by the daily **Retention purge** job. Off by default: nothing is deleted until a number of days is set, except the notifications, which keep their 90 days, so an upgrade deletes nothing by itself. The server log file is bounded separately ([Server log](#server-log)).
 
 | Field | Default | Description |
 |---|---|---|
@@ -292,28 +303,29 @@ Before setting a value, the **Count only** button of the Retention purge job (or
 
 | Field | Description |
 |---|---|
-| **Run the jobs on one server only** | `N` *(default)* / `Y`. For servers sharing this database: the scheduled jobs and the polling command lines (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting`, `-fetch-all`) run on one of them; the others wait, and one of them takes over within two minutes if it stops, from where the jobs had got to — the progress marks never go back. The same cron line can therefore be set on every server. Before turning it off, switch the jobs off on the other servers. |
+| **Run the jobs on one server only** | `N` *(default)* / `Y`. For servers sharing this database: the scheduled jobs and the polling command lines (`-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-ereporting-status`, `-cdar-payments`, `-cdar-status`, `-watch-folders`, `-send-waiting`, `-fetch-all` — see [Command line](../../management/command-line.md#cdar)) run on one of them; the others wait, and one of them takes over within two minutes if it stops, from where the jobs had got to — the progress marks never go back. The same cron line can therefore be set on every server. Before turning it off, switch the jobs off on the other servers. |
 
 With `Y`, the [Scheduled jobs](../../sync/scheduled-jobs/overview.md#several-servers) page says which server runs the jobs, a batch can still run on every server, and a command line takes `--every-server` to run anyway — see [Command line](../../management/command-line.md#every-server). The hub's Administration moves the jobs to another server and its sync then carries which jobs run and how often — see [Hub](../../installation/hub.md#one-server).
 
-### BIP print queue
+### BIP print queue \{#bip-print-queue\}
 
 | Field | Description |
 |---|---|
-| **BIP job hosts** | One high-water mark **per JDE execution host** (`RJRPDEXHST`). The mark tracks each host by **job completion time**, not by job number — a job number is assigned at submission, so a long-running job that finishes after a shorter, higher-numbered one could otherwise fall below the mark and never be fetched. The completion date is shown next to the job number for each host, and is **editable**. Add each host with its starting number (the first batch after an upgrade fills the date automatically), or click *Retrieve last job # per host* to seed them all from the current maximum; from then on they advance after each job, so an interrupted batch resumes exactly where it stopped. **Only listed hosts are scanned.** *(BIP / JDE-specific.)* |
 | **BIP Lookback (days)** | Date floor on the BIP scan. `0` = no floor — every job after the watermark is eligible. `N > 0` = only jobs updated in the last N days. Handy on a first install or after a long gap, to skip years of history rather than walking the whole queue. Applies to the manual scan, the scheduled batch and the `nomaubl -fetch-all` command. *(BIP / JDE-specific.)* |
+
+**BI Publisher watermarks** (*Jobs & inbound*) hold one mark **per JD Edwards execution host** (`RJRPDEXHST`), one line per host: **Host**, **Last job number**, **Completed on**. The mark tracks each host by **job completion time**, not by job number — a job number is assigned at submission, so a long-running job that finishes after a shorter, higher-numbered one could otherwise fall below the mark and never be fetched. The job number is used only while no completion time is set; the first batch after an upgrade fills it, and it can be changed or emptied. Add each host with its starting number, or click **Take the last jobs from JD Edwards**: after a confirmation, it reads the last BI Publisher job of each JD Edwards host and saves it as that host's mark, adding the hosts not listed yet. From then on the marks advance after each job, so an interrupted batch resumes exactly where it stopped. **Only the hosts listed are scanned.** *(BIP / JDE-specific.)*
 
 **Reports running in subsystem.** A report running in subsystem keeps the same job number until it is restarted, and each trigger adds an entry to the print queue under that number. The scheduled batch picks up every trigger, each as its own batch: the first batch of a job number is named `report_version_job`, the following ones `report_version_job-entry`, the entry being the report definition job number (`RJRPDJBNBR`). The host must be scanned by completion date, which is the case once its first scheduled batch has run. *(BIP / JDE-specific.)*
 
 ---
 
-## Tab 8 — License
+## License \{#license\}
 
 ### License
 
 | Field | Description |
 |---|---|
-| **License Key** | Full NomaUBL license key. **Without a valid key, the *Navigation*, *Synchronisation* and *UBL* menus are disabled** — only Configuration remains accessible. |
+| **License Key** | Full NomaUBL license key. **Without a valid key, the *Navigation*, *Synchronisation* and *UBL* menus are disabled.** |
 
 Under the field, a line shows what the **saved** key gives — *Saved key: customer · plan · expires on … (n days left) · n users*, with *no expiry* or *unlimited users* when the licence sets none — or *Restricted:* followed by the reason the key is refused (no key, invalid format or signature, expired key).
 
@@ -325,29 +337,31 @@ Under the field, a line shows what the **saved** key gives — *Saved key: custo
 
 ---
 
-## Tab 9 — Authentication
+## Authentication \{#authentication\}
+
+<a id="tab-9--authentication"></a>
 
 ### Authentication
 
 | Field | Description |
 |---|---|
 | **Enable Authentication** | `Y` / `N` — turn on password-based user login. When `N`, NomaUBL runs without a login wall (typically dev / on-prem behind a corporate VPN). |
-| **Auth Mode** | `internal` / `oidc` / `both` — drives the login screen. `internal` *(default)* keeps the local username + password form. `oidc` switches to a single-sign-on button only. `both` shows the SSO button above the local form, so operators with a database account can still sign in if the IdP is unavailable. Pair with the [OIDC template](./oidc.md) to configure the SSO side. |
+| **Auth Mode** | `internal` / `oidc` / `both` — drives the login screen. `internal` *(default)* keeps the local username + password form. `oidc` switches to a single-sign-on button only. `both` shows the SSO button above the local form, so operators with a database account can still sign in if the IdP is unavailable. The SSO side is set in [Single sign-on (OIDC)](./oidc.md). |
 | **Public address** | Address the users reach this instance at (`https://nomaubl.example.com`): the password reset links and [Claude's sign-in](../../application/claude-mcp.md#connect) use it. Blank = the address of the request. Set it behind a reverse proxy. Behind the [hub](../../installation/hub.md), blank is enough: the links carry the environment's path; a set address includes it (`https://server/prod`). |
 | **Session Timeout (minutes)** | How long an authenticated user session remains valid. Default `480` (8 hours). |
-| **Acting user secret** | Secret shared with another application allowed to act for a user — a role with the **Act for a user** right. Blank = off. |
+| **Acting user secret** | Secret shared with an application allowed to act for a user — a role with the **Act for a user** right ([Roles](../security/roles.md#features)); the screens need it so that each call is made as the signed-in user ([Every call as the signed-in user](../../installation/application.md#acting-user)). Blank = off. |
 
 :::info[Self-service password reset]
-With **Auth Mode = `internal`** (or `both`), the login screen exposes a *Forgot password?* link. The user is prompted for both username and email; if they match an active account that has a local password, a one-shot link valid 60 minutes is sent to the email on file. An account that signs in through single sign-on only gets no link, and the screen answers the same, so nothing tells which kind of account it is. The link lands on a dedicated page that lets the user choose a new password.
+With **Auth Mode = `internal`** (or `both`), the login screen offers a *Forgot password?* link. The user is prompted for both username and email; if they match an active account that has a local password, a one-shot link valid 60 minutes is sent to the email on file. An account that signs in through single sign-on only gets no link, and the screen answers the same, so nothing tells which kind of account it is. The link lands on a dedicated page that lets the user choose a new password.
 
-Requires **SMTP** configured under *Tab 5 — Email*. Tokens are persisted in `F564255` (see [Database tables](../../references/database-tables.md#f564255--password-reset-tokens)) and expire after a single use.
+Requires the [Email](#email) settings. Tokens are stored in `F564255` (see [Database tables](../../references/database-tables.md#f564255--password-reset-tokens)) and expire after a single use.
 :::
 
 ---
 
-## Tab 10 — Periods \{#periods\}
+## Navigation & lists \{#periods\}
 
-Shown in the Settings navigation as **Navigation & lists**: the **start page** after sign-in (`startPage`), the **auto collapse** of the navigation (`navAutoCollapse`), the **dashboard cache** in minutes (`dashboardCacheMinutes`, 60), and the period each page opens on: **Every view** (*This month* unless set) and one override **Per view** (*Same as every view* by default) for the Billing overview, Operations, Statistics, Invoices, E-Documents, Diagnostics, Integration errors, Processing log and Reports › Integrity. Stored as `defaultPeriod` and `defaultPeriod.<view>`. A **Lists** group sets the *Rows per page* (50) and *Rows loaded* (100 000) of every list without its own values (`defaultPageSize`, `defaultMaxRows`). See [Period picker, default periods and lists](../default-periods.md#default-periods).
+**Navigation & lists** (*Views & UI*) holds the start page (`startPage`), the navigation (`navAutoCollapse`), the default periods (`defaultPeriod`, `defaultPeriod.<view>`), the default sizes of the lists (`defaultPageSize`, `defaultMaxRows`) and the dashboard cache (`dashboardCacheMinutes`) — what each drives is on [Navigation and lists](../default-periods.md).
 
 ---
 
@@ -356,5 +370,6 @@ Shown in the Settings navigation as **Navigation & lists**: the **start page** a
 - **Set Environment and Theme colour.** The `%ENV%` placeholder lets one configuration roll forward from `demo` to `PD` without editing every path, and a distinct colour per environment avoids working on production by mistake.
 - **Bound the server log before going live.** The defaults (100 MB, 5 copies) suit most servers; add `STATUS=WARN` to the levels when the status poll is verbose.
 - **Turn the retention on once the volumes are known.** Start with the suggested values, run *Count only*, then enable the purge job.
-- **License gates the runtime.** If the Navigation, Synchronization and UBL menus disappear, check the License Key first.
-- **Point the assistant at the French pages** for French-speaking users: fill *llms-full.fr.txt URL*.
+- **License gates the runtime.** If the Navigation, Synchronisation and UBL menus are disabled, check the License Key first.
+- **Redirect invoice emails on a test environment.** Fill *Redirect invoice emails to* before ticking *Email* on a document type there.
+- **Point the documentation at the French pages** for French-speaking users: fill *llms-full.fr.txt URL*.

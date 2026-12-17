@@ -740,10 +740,39 @@
         "tags": ["Integration"],
         "x-permission": "integration-run",
         "summary": "Start a lifecycle integrity check",
-        "description": "Starts a background check that fetches every PA event since the given date and compares it with the recorded lifecycle: a dry run (apply=false) reports the missing events, apply=true backfills them (idempotent — already-recorded codes are no-ops). fireNotifications controls whether backfilled transitions also fire notification rules; keys optionally restricts the run to specific event keys. until (optional, default now) bounds the PA search window on the right — exposed to the connector as {{toDate}} / {{toDateRaw}}; company (optional kco) limits the fetch to that company's status connector and the invoice lookup to that company.\n\nPlain dates are widened to the full day. The regular poll's watermark is never touched. Returns {running:true} immediately — poll the GET for the result. Requires the integration-run action grant.\n\n**Access:** integration-run.",
+        "description": "Starts a background check that fetches every PA event since the given date and compares it with the recorded lifecycle: a dry run (apply=false) reports the missing events, apply=true backfills them (idempotent — already-recorded codes are no-ops). fireNotifications controls whether backfilled transitions also fire notification rules; keys optionally restricts the run to specific event keys. until (optional, default now) bounds the PA search window on the right — exposed to the connector as {{toDate}} / {{toDateRaw}}; company (optional kco) limits the fetch to that company's status connector and the invoice lookup to that company.\n\nPlain dates are widened to the full day. The regular poll's watermark is never touched. endpoint (optional) asks that one lifecycle endpoint only (blank = every endpoint of the e-invoicing setting, as the poll). replaceExisting (optional, default false): an event whose status is already in the current cycle at another date is reported as state replace and, applied, rewrites that lifecycle row (message, reason, action, note) and the header when it is the latest (state replaced; totals toReplace / replaced); the same event (status and date) stays skipped. Neither option is used by the scheduled lifecycle check. Returns {running:true} immediately — poll the GET for the result. Requires the integration-run action grant.\n\n**Access:** integration-run.",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "type": "object", "example": { "since": "2026-08-01", "until": "2026-08-31", "company": "00070", "apply": false, "fireNotifications": false, "keys": ["12345|RI|00070|10"] } } } }
+          "content": { "application/json": { "schema": { "type": "object", "example": { "since": "2026-08-01", "until": "2026-08-31", "company": "00070", "endpoint": "invoice-statuses-selfbilled", "replaceExisting": false, "apply": false, "fireNotifications": false, "keys": ["12345|RI|00070|10"] } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "running": true } } } }
+          }
+        }
+      }
+    },
+    "/api/retrieve-statuses/uuid-check": {
+      "get": {
+        "tags": ["Integration"],
+        "summary": "Poll the platform UUID check",
+        "description": "Returns {running:true} plus the log lines so far while the check started by the POST works, then the result: candidates, found, notFound, applied, failed and one row per invoice (state found, not-found with the reason in detail, applied, unchanged when a UUID was stored meanwhile, failed).\n\n**Access:** any signed-in user.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "running": false, "logs": [], "candidates": 1, "found": 1, "notFound": 0, "applied": 0, "failed": 0, "details": [ { "doc": "12345", "dct": "PX", "kco": "00001", "invoiceNumber": "FA-2026-00120", "typeCode": "389", "status": "202", "current": "null", "found": "5edf…", "state": "found", "detail": "", "key": "12345|PX|00001" } ] } } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Integration"],
+        "x-permission": "integration-run",
+        "summary": "Start a platform UUID check",
+        "description": "Lists the issued invoices past sending (not created, validated, failed, excluded or mailed) whose platform UUID is empty or the text null, and looks each one up on the platform by its invoice number through the connector's resolve-invoice endpoint (resolve-invoice-selfbilled for a self-billed invoice when the connector defines it). apply=true writes the UUIDs found for the selected keys (doc|dct|kco), only where the stored UUID is still empty or null. company (optional) limits the check.\n\nRuns in the background: poll the GET. Requires the integration-run action grant.\n\n**Access:** integration-run.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "company": "00001", "apply": false, "keys": ["12345|PX|00001"] } } } }
         },
         "responses": {
           "200": {
@@ -1218,6 +1247,20 @@
           "200": {
             "description": "Success",
             "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "uuid": "5edf-abcd-1234-..." } } } }
+          }
+        }
+      }
+    },
+    "/api/invoices/{doc}/{dct}/{kco}/send-email": {
+      "post": {
+        "tags": ["Invoices"],
+        "x-permission": "invoice.email",
+        "summary": "Send the invoice to its buyer by email",
+        "description": "Sends the stored UBL's readable PDF (the embedded LISIBLE, else rendered with the document's PDF template) to the buyer contact email (BT-58), else the buyer electronic address of scheme EM (BT-49).\n\nSubject and body: the document's texts, else e-invoicing's (company override first), in the readable PDF's language. global.invoiceEmailRedirect sends every invoice email to that address instead. Allowed on an issued invoice sent by email (9915) or failed (9916), or validated (9901 / 9902) when its document type has Send by email = Y (any validated status when the invoice is meant for the platform). Not meant for the platform: records the final status 9915 (address in the message) or 9916 (mail server error); meant for it: a history event 9908 / 9917, the platform's status kept. No address in the invoice: refused, nothing recorded.\n\n**Access:** invoice.email.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "to": "buyer@example.com", "sentTo": "buyer@example.com" } } } }
           }
         }
       }
@@ -3151,6 +3194,153 @@
         }
       }
     },
+    "/api/cdar": {
+      "get": {
+        "tags": ["CDAR"],
+        "summary": "List the statuses sent to the platform (CDAR)",
+        "description": "Lifecycle statuses NomaUBL sends to the platform as CDAR (F564263): 212 Encaissée, one per payment read by the job cdar-payments.\n\nColumns and filters of the list view cdarStatuses (state WAITING / INVALID / READY / SENT / FAILED, invoice, customer, company, payment, paid on…); the user's companies and row grants apply. Page cdarstatuses.\n\n**Access:** any signed-in user.",
+        "parameters": [
+          { "name": "state", "in": "query", "schema": { "type": "string" }, "description": "State filter", "required": false },
+          { "name": "kco", "in": "query", "schema": { "type": "string" }, "description": "Company code filter", "required": false },
+          { "name": "page", "in": "query", "schema": { "type": "integer" }, "description": "1-based page number", "required": false },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer" }, "description": "Rows per page", "required": false }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "rows": [ { "status": "212", "invoiceNumber": "FA-2026-00123", "doc": 123, "dct": "RI", "kco": "00010", "paymentRef": "4711", "paymentDate": "2026-12-12", "amount": 1200.00, "currency": "EUR", "state": "READY", "message": "validated" } ], "total": 1 } } } }
+          }
+        }
+      }
+    },
+    "/api/cdar/message": {
+      "get": {
+        "tags": ["CDAR"],
+        "summary": "One status sent, with its CDAR",
+        "description": "The message of a payment: state, last message (findings of the XSD and AFNOR schematron, or the platform's answer), message and flow ids, the invoice's number, customer and status, and the CDAR as built.\n\n**Access:** any signed-in user.",
+        "parameters": [
+          { "name": "doc", "in": "query", "schema": { "type": "integer" }, "description": "Invoice document number", "required": true },
+          { "name": "dct", "in": "query", "schema": { "type": "string" }, "description": "Invoice document type", "required": true },
+          { "name": "kco", "in": "query", "schema": { "type": "string" }, "description": "Invoice company", "required": true },
+          { "name": "status", "in": "query", "schema": { "type": "string" }, "description": "Status sent (212)", "required": true },
+          { "name": "ref", "in": "query", "schema": { "type": "string" }, "description": "Payment reference of the source", "required": true }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "state": "READY", "messageId": "CDV-212-FA-2026-00123-4711", "xml": "<rsm:CrossDomainAcknowledgementAndResponse…" } } } }
+          }
+        }
+      }
+    },
+    "/api/invoices/{doc}/{dct}/{kco}/payment-received": {
+      "post": {
+        "tags": ["CDAR"],
+        "x-permission": "invoice.status.pa",
+        "summary": "Payment received, entered by hand",
+        "description": "Sends 212 Encaissée for a payment not read from the source: built as CDAR (amount spread over the invoice's VAT rates), checked against the XSD and the AFNOR schematron, recorded on the Statuses sent page and sent at once through the cdar-import endpoint (a history line 9918 when sent).\n\nRefused for a received, non-B2B or not-yet-deposited invoice. reference blank = MANUAL-<user>-<time>; the same reference is never sent twice. Right invoice.status.pa.\n\n**Access:** invoice.status.pa.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "date": "2026-12-15", "amount": "950.00", "reference": "VIR-4718" } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "state": "SENT", "message": "deposited, flow 01a2…", "messageId": "CDV-212-FA-2026-00140-VIR-4718", "paymentRef": "VIR-4718", "flowId": "01a2…", "lines": [] } } } }
+          }
+        }
+      }
+    },
+    "/api/invoices/{doc}/{dct}/{kco}/buyer-status": {
+      "post": {
+        "tags": ["CDAR"],
+        "x-permission": "invoice.status.pa",
+        "summary": "Buyer status on a received invoice",
+        "description": "Sends a lifecycle status as buyer (204 Prise en charge, 205 Approuvée, 206 Approuvée partiellement, 207 En litige, 208 Suspendue, 210 Refusée, 211 Paiement transmis) as CDAR: our company as sender (role BY), the seller as recipient with its electronic address.\n\nA reason from the status's AFNOR list is required for 206, 207, 208 and 210; actionCode one of NOA, PIN, NIN, CNF, CNP, CNA, OTH; 211 takes date and amount (split per VAT rate, MPA). Checked against the XSD and the AFNOR schematron, recorded on the Statuses sent page, sent at once (history line 9918 when sent). Right invoice.status.pa.\n\n**Access:** invoice.status.pa.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "status": "210", "reasonCode": "DOUBLON", "actionCode": "NOA", "note": "Déjà reçue sous le n° FA-2026-0012" } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "state": "SENT", "message": "deposited, flow 01a2…", "messageId": "CDV-210-FA-2026-0013-MANUAL-jsmith-20261215170000", "lines": [] } } } }
+          }
+        }
+      }
+    },
+    "/api/cdar/rebuild": {
+      "post": {
+        "tags": ["CDAR"],
+        "x-permission": "integration-run",
+        "summary": "Build statuses again",
+        "description": "Builds the listed messages again from their payment and the invoice as it is now (after a fix, or once the invoice is at the platform); a message already sent is left as it is. Right integration.run.\n\n**Access:** integration-run.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "keys": [ { "doc": 123, "dct": "RI", "kco": "00010", "status": "212", "paymentRef": "4711" } ] } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "summary": "1 payment(s) read: 1 ready…", "ready": 1, "invalid": 0, "lines": [] } } } }
+          }
+        }
+      }
+    },
+    "/api/cdar/buyer-status": {
+      "post": {
+        "tags": ["CDAR"],
+        "x-permission": "invoice.status.pa",
+        "summary": "Buyer status, the received invoice named by its number",
+        "description": "For an outside application (approval workflow, accounts payable): the same as POST /api/invoices/{doc}/{dct}/{kco}/buyer-status, the received invoice found by its number (BT-1) and its supplier's identifier (sellerId: SIREN, SIRET or FR VAT number, compared on the SIREN; blank = the only received invoice of that number). doc / dct / kco may be given instead.\n\nStatuses 204, 205, 206, 207, 208, 210, 211; reason required for 206 / 207 / 208 / 210; 211 takes date and amount. Built as CDAR, checked (XSD + AFNOR schematron), recorded on the Statuses sent page and sent at once. Right invoice.status.pa.\n\n**Access:** invoice.status.pa.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "invoiceNumber": "F-2026-6595", "sellerId": "12345678900012", "status": "205" } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "state": "SENT", "message": "deposited, flow 01a2…", "messageId": "CDV-205-F-2026-6595-MANUAL-api-20261215180000", "lines": [] } } } }
+          }
+        }
+      }
+    },
+    "/api/cdar/check": {
+      "post": {
+        "tags": ["CDAR"],
+        "x-permission": "integration-run",
+        "summary": "Check the acknowledgement of statuses sent",
+        "description": "Acknowledgement poll now (also run by the job cdar-payments after its sends): every message Sent with a flow id, or the listed ones, is looked up through the cdar-status endpoint of the company's e-invoicing connector (AFNOR flow API GET /v1/flows/{id}): success -> ACCEPTED, failed -> REFUSED with the platform's reason, pending -> left Sent.\n\nA user limited to some companies must list the messages. Right integration.run.\n\n**Access:** integration-run.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "keys": [ { "doc": 123, "dct": "RI", "kco": "00010", "status": "212", "paymentRef": "4711" } ] } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "checked": 1, "accepted": 1, "refused": 0, "pending": 0, "lines": [] } } } }
+          }
+        }
+      }
+    },
+    "/api/cdar/send": {
+      "post": {
+        "tags": ["CDAR"],
+        "x-permission": "integration-run",
+        "summary": "Send statuses now",
+        "description": "Deposits the listed messages that are ready (or whose send failed) through the cdar-import endpoint of the company's e-invoicing connector, as a CDAR flow.\n\nWithout that endpoint nothing is sent and the reason is in lines. Right integration.run.\n\n**Access:** integration-run.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "keys": [ { "doc": 123, "dct": "RI", "kco": "00010", "status": "212", "paymentRef": "4711" } ] } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "sent": 1, "failed": 0, "lines": [] } } } }
+          }
+        }
+      }
+    },
     "/api/ereporting": {
       "get": {
         "tags": ["EReporting"],
@@ -3192,10 +3382,10 @@
         "tags": ["EReporting"],
         "x-permission": "any signed-in user",
         "summary": "Generate one or more e-reports",
-        "description": "Starts the e-reporting handler in the background (no-op when a run is already in progress) — generates the XML, validates it, persists it, optionally submits to the PA.\n\nReturns at once with {running:true}; poll GET /api/ereporting/generate/progress for the live log and the final summary. {@code start}/{@code end} default to the next-due period for the configured frequency when omitted; {@code direction} (2 outbound, 1 inbound) defaults to both. One report per company and direction carries both flows (10.1 B2B international detail, 10.3 B2C aggregates).\n\n**Access:** any signed-in user.",
+        "description": "Starts the e-reporting handler in the background (no-op when a run is already in progress) — generates the XML, validates it, persists it, optionally submits to the PA.\n\nReturns at once with {running:true}; poll GET /api/ereporting/generate/progress for the live log and the final summary. {@code start}/{@code end} default to the next-due period for the configured frequency when omitted; {@code direction} (2 outbound, 1 inbound) defaults to both. {@code flows} (B2C = 10.3 aggregates, B2BINT = 10.1 B2B international detail; 10.3 / 10.1 also read) defaults to both: one report per company and direction carries the two, or one report per flow when the company's e-reporting setting separateFlows is Y (a platform refusing a mixed declaration). A single flow gives a report of that flow only.\n\n**Access:** any signed-in user.",
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "type": "object", "example": { "kco": "00070", "direction": ["2","1"], "start": "2026-04-01", "end": "2026-04-30", "typeCode": "IN" } } } }
+          "content": { "application/json": { "schema": { "type": "object", "example": { "kco": "00070", "direction": ["2","1"], "flows": ["B2C"], "start": "2026-04-01", "end": "2026-04-30", "typeCode": "IN" } } } }
         },
         "responses": {
           "200": {
@@ -3223,7 +3413,7 @@
         "tags": ["EReporting"],
         "x-permission": "any signed-in user",
         "summary": "Resend an e-report to the PA",
-        "description": "Re-submits an existing report's stored XML to the PA, reusing the per-company token configured under {@code e-invoicing-{kco}}.\n\nUpdates status + lifecycle the same way the initial submission would.\n\n**Access:** any signed-in user.",
+        "description": "Re-submits an existing report's stored XML exactly as a run submits it: the company's e-reporting template (e-reporting-{kco}, else e-reporting), API or FTP, the e-reporting status codes (9952 sent, 9953 pending, 9954 send failed) and the platform's flow id kept for the acknowledgement poll.\n\n**Access:** any signed-in user.",
         "parameters": [
           { "name": "rgukid", "in": "path", "schema": { "type": "integer" }, "description": "E-reporting unique id", "required": true }
         ],
@@ -3235,12 +3425,30 @@
         }
       }
     },
+    "/api/ereporting/status-check": {
+      "post": {
+        "tags": ["EReporting"],
+        "x-permission": "any signed-in user",
+        "summary": "Check the acknowledgement of deposited e-reports",
+        "description": "Runs the acknowledgement poll now (scheduled job ereporting-status, CLI -ereporting-status): every report at 9952 / 9953 holding the platform's flow id, or only the reports listed in ids, is looked up through the report-status endpoint of its company's e-reporting connector. success -> 9955 deposited, failed -> 9956 with the platform's reason, pending -> 9953.\n\nReports sent before the flow id was kept are counted in noFlowId and left as they are. Right ereporting.resend.\n\n**Access:** any signed-in user.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "ids": [ 123 ] } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "checked": 1, "deposited": 1, "failed": 0, "pending": 0, "unchanged": 0, "errors": 0, "noFlowId": 0, "lines": [ "report 123 (01a2…) : 9952 -> 9955 Déposé" ] } } } }
+          }
+        }
+      }
+    },
     "/api/ereporting/{rgukid}/regenerate": {
       "post": {
         "tags": ["EReporting"],
         "x-permission": "any signed-in user",
         "summary": "Cancel + rebuild an e-report for the same period",
-        "description": "Unflags the report's invoices (so they become selectable again), keeps the row for audit with the 9959 'Annule — regenere' status, then reruns the normal generation for the same company and flux with the original period — a NEW report picks up the unflagged invoices plus any late arrivals.\n\nBlocked while the report is with the PA (sent / pending / deposited) to avoid a double declaration, and on already-cancelled reports. Resend stays the tool for transient send failures; Regenerate is for wrong content (validation failures, mis-built XML, config fixes).\n\n**Access:** any signed-in user.",
+        "description": "Unflags the report's invoices (so they become selectable again), keeps the row for audit with the 9959 'Annule — regenere' status, then reruns the normal generation for the same company and direction with the original period and flows — a NEW report picks up the unflagged invoices plus any late arrivals.\n\nBlocked while the report is with the PA (sent / pending / deposited) to avoid a double declaration, and on already-cancelled reports. Resend stays the tool for transient send failures; Regenerate is for wrong content (validation failures, mis-built XML, config fixes).\n\n**Access:** any signed-in user.",
         "parameters": [
           { "name": "rgukid", "in": "path", "schema": { "type": "integer" }, "description": "E-reporting unique id", "required": true }
         ],
@@ -3256,11 +3464,12 @@
       "get": {
         "tags": ["EReporting"],
         "summary": "Compute next due e-reporting period",
-        "description": "Returns the period the next run would generate for a company: the frequency of its e-reporting-{kco} template (default e-reporting) unless frequency is given, starting the day after the last report of that company and direction — validation-failed and cancelled reports excluded, as the run does — or the current period when none exists. frequencySource says where the frequency came from, lastPeriodEnd the report it follows (empty when none).\n\nUsed by the Generate dialog to pre-fill the period picker.\n\n**Access:** any signed-in user.",
+        "description": "Returns the period the next run would generate for a company: the frequency of its e-reporting-{kco} template (default e-reporting) unless frequency is given, starting the day after the last report of that company and direction — validation-failed and cancelled reports excluded, as the run does — or the current period when none exists; with flows = B2C or B2BINT, only the reports covering that flow count (a report of both flows counts for each). frequencySource says where the frequency came from, lastPeriodEnd the report it follows (empty when none).\n\nUsed by the Generate dialog to pre-fill the period picker.\n\n**Access:** any signed-in user.",
         "parameters": [
           { "name": "kco", "in": "query", "schema": { "type": "string" }, "description": "Company code (required for the last-period lookup)", "required": false },
           { "name": "direction", "in": "query", "schema": { "type": "string" }, "description": "2 = outbound (default), 1 = inbound", "required": false },
-          { "name": "frequency", "in": "query", "schema": { "type": "string" }, "description": "MONTHLY | DECADAL | WEEKLY — overrides the template", "required": false }
+          { "name": "frequency", "in": "query", "schema": { "type": "string" }, "description": "MONTHLY | DECADAL | WEEKLY — overrides the template", "required": false },
+          { "name": "flows", "in": "query", "schema": { "type": "string" }, "description": "B2C or B2BINT — period of a single-flow run (blank = both flows)", "required": false }
         ],
         "responses": {
           "200": {
@@ -3515,6 +3724,45 @@
           "200": {
             "description": "Success",
             "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "type": "B2C", "xml": "<?xml version=\"1.0\"?>…" } } } }
+          }
+        }
+      }
+    },
+    "/api/list-documents/{doc}/{dct}/{kco}/pa-uuid": {
+      "get": {
+        "tags": ["Documents"],
+        "summary": "Look up the platform UUID of a document",
+        "description": "Asks the platform for the invoice's UUID by its invoice number (resolve-invoice, the self-billed variant when the connector defines it).\n\nNothing is written. Requires the invoice.edit-ubl action.\n\n**Access:** any signed-in user.",
+        "parameters": [
+          { "name": "doc", "in": "path", "schema": { "type": "string" }, "description": "Document number (UHDOC)", "required": true },
+          { "name": "dct", "in": "path", "schema": { "type": "string" }, "description": "Document type (UHDCT)", "required": true },
+          { "name": "kco", "in": "path", "schema": { "type": "string" }, "description": "Company code (UHKCO)", "required": true }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "uuid": "5edf…", "endpoint": "resolve-invoice-selfbilled" } } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Documents"],
+        "x-permission": "any signed-in user",
+        "summary": "Set the platform UUID of a document",
+        "description": "Replaces the stored platform UUID (F564230), e.g. a wrong or missing one.\n\nStatus and lifecycle are untouched; the change is logged with the previous value. Requires the invoice.edit-ubl action.\n\n**Access:** any signed-in user.",
+        "parameters": [
+          { "name": "doc", "in": "path", "schema": { "type": "string" }, "description": "Document number (UHDOC)", "required": true },
+          { "name": "dct", "in": "path", "schema": { "type": "string" }, "description": "Document type (UHDCT)", "required": true },
+          { "name": "kco", "in": "path", "schema": { "type": "string" }, "description": "Company code (UHKCO)", "required": true }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "example": { "uuid": "5edf…" } } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": { "application/json": { "schema": { "type": "object", "example": { "success": true, "uuid": "5edf…", "previous": "null" } } } }
           }
         }
       }

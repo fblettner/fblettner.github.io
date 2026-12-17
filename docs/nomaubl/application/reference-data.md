@@ -1,18 +1,16 @@
 ---
-title: Reference data in Liberty
-description: "NomaUBL in Liberty — the Reference data menu: Items, Address book (as a customer, as a supplier, transaction type), Business units, Accounts and Tax codes — what the invoice editor picks from and what an invoice is posted to in the ERP; typed by hand or synced from JD Edwards by the job nomaubl-reference-sync and its interfaces, a row typed by hand kept, a row gone from the ERP flagged; who may read and change them. Liberty only."
-keywords: [NomaUBL, Liberty, reference data, items, address book, customers, suppliers, business units, accounts, tax codes, transaction type, tax explanation, revenue account, nomaubl-reference-sync, interfaces, F4101, F0101, F03012, F0401, F0006, F0901, F4008, JD Edwards, SAP, NetSuite, custom ERP]
+title: Reference data
+description: "NomaUBL's Reference data menu: Items, Address book (as a customer, as a supplier, transaction type), Business units, Accounts and Tax codes — what the invoice editor picks from and what an invoice is posted to in the ERP; typed by hand or synced from JD Edwards by the job nomaubl-reference-sync and its interfaces, a row typed by hand kept, a row gone from the ERP flagged; one sync per environment; who may read and change them."
+keywords: [NomaUBL, reference data, items, address book, customers, suppliers, business units, accounts, tax codes, transaction type, tax explanation, revenue account, nomaubl-reference-sync, interfaces, F4101, F0101, F03012, F0401, F0006, F0901, F4008, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
-# Reference data in Liberty
+# Reference data
 
-The **Reference data** menu holds what Liberty's [invoice editor](./invoicing.md) picks from and what an invoice is posted to in the ERP: **Items**, **Address book**, **Business units**, **Accounts** and **Tax codes**. Each environment keeps its own rows — test and production apart. The rows are typed by hand, or copied from JD Edwards by the job `nomaubl-reference-sync`.
+The **Reference data** menu holds what the [invoice editor](./invoicing.md) picks from and what an invoice is posted to in the ERP: **Items**, **Address book**, **Business units**, **Accounts** and **Tax codes**. Each environment keeps its own rows — test and production apart. The rows are typed by hand, or copied from JD Edwards by the job `nomaubl-reference-sync`.
 
-:::info[Liberty only]
-The reference data belong to NomaUBL's Liberty application, beside NomaUBL's own tables in NomaUBL's database. NomaUBL itself neither reads nor needs them: they serve [invoicing from Liberty](./invoicing.md) and the [ERP integrations](./erp-integrations.md).
-:::
+The reference data are kept beside NomaUBL's own tables, in NomaUBL's database. They serve [invoicing](./invoicing.md) and the [ERP integrations](../management/erp-integrations.md); the processing of the source documents does not read them.
 
-Each screen is a Liberty grid — filters, views, columns, export; a row opens its record form, its fields grouped in tabs. The record forms end with the tab **Origin and changes**: *Origin* (`jde` for a synced row, `manual` for a row typed here), *Gone from the ERP* (the day the ERP stopped giving it), and who changed it last, when and from where.
+Each screen is a grid — filters, views, columns, export; a row opens its record form, its fields grouped in tabs. The record forms end with the tab **Origin and changes**: *Origin* (`jde` for a synced row, `manual` for a row typed here), *Gone from the ERP* (the day the ERP stopped giving it), and who changed it last, when and from where.
 
 ---
 
@@ -172,7 +170,7 @@ The **VAT code** is picked among the ERP's tax codes in force ([Tax codes](#tax-
 ### As a customer, as a supplier \{#as-customer\}
 
 - **Transaction type** — B2B, B2G, B2C, B2BINT…, NomaUBL's document types as the installation describes them: what this customer's invoices are taken as by NomaUBL, unless the template or the invoice says another — see [The Integration section](./invoicing.md#integration). The sync never writes it: set it here.
-- **VAT code** and **Tax explanation** — what JD Edwards posts the invoice with: the customer's (from its receivables setup) on an issued invoice, the supplier's (from its payables setup) on a received one, unless a line has its own code. A tax code without its explanation is refused before the ERP is called — see [Checks before any Service](./erp-integrations.md#checks).
+- **VAT code** and **Tax explanation** — what JD Edwards posts the invoice with: the customer's (from its receivables setup) on an issued invoice, the supplier's (from its payables setup) on a received one, unless a line has its own code. A tax code without its explanation is refused before the ERP is called — see [Checks before any Service](../management/erp-integrations.md#checks).
 - **Business unit** (*Usual terms*) — where the ERP records the invoice when the invoice sets none.
 
 ---
@@ -199,7 +197,7 @@ They are what an item's *VAT code* and an [ERP invoice's lines](./invoicing.md#e
 
 ## Filled from JD Edwards \{#sync\}
 
-The job **`nomaubl-reference-sync`** — *Items and address book from JD Edwards* in **Sync → Scheduled jobs** ([Scheduled jobs](./sync-and-jobs.md#scheduled-jobs)) — fills the five screens from JD Edwards, one step per screen: *items*, *address-book*, *business-units*, *accounts*, *tax-codes*. Its schedule *Every night* (02:30) is delivered switched off. Run `nomaubl-init-db` once first: it creates the tables — see [Connecting Liberty to NomaUBL](./setup.md).
+The job **`nomaubl-reference-sync`** — *Items and address book from JD Edwards* in **Sync → Scheduled jobs** ([Scheduled jobs](../sync/scheduled-jobs/overview.md)) — fills the five screens from JD Edwards, one step per screen: *items*, *address-book*, *business-units*, *accounts*, *tax-codes*. Its schedule *Every night* (02:30) is delivered switched off. Run `nomaubl-init-db` once first: it creates the tables — see [The invoicing tables](../installation/application.md#invoicing-tables).
 
 Each step is an interface of **Liberty Next → Build → Interfaces** — see [Interfaces](../../liberty/framework/interfaces.md):
 
@@ -217,9 +215,9 @@ What the sync does:
 - **A row typed by hand** (*Origin* `manual`) is never touched.
 - **A row JD Edwards no longer gives** is never deleted — a template may still name it: *Gone from the ERP* takes the day it went, and the row leaves the editor's lists.
 - **What the sync does not write is kept**: an item's VAT code and revenue account, a customer's transaction type.
-- **One environment per interface**: the interfaces write to NomaUBL's main environment. For another environment, copy them and change the environment they write to.
+- **The environment the job runs on**: the rows are written for the NomaUBL environment of the run — the job's *Environment*, or its schedule's (one schedule per environment); none named, the main environment. Run by hand, the job fills the environment picked in *Run with parameters*. The items, address book, business units, accounts and tax codes of every environment come from JD Edwards, each environment keeping its own rows.
 
-:::info[JD Edwards-specific]
+:::info[JDE-specific]
 The sources: the items (F4101) with their base price (F4106 — no branch, customer or group, in EUR, the price that expires last); the address book (F0101 entries flagged A/R or A/P) with the customer master (F03012) or the supplier master (F0401), the address (F0116), the payment terms (F0014) and the e-mail (F01151); the business units (F0006); the posting accounts (F0901); the tax rates / areas (F4008). JD Edwards' codes are not UBL's: the interfaces map the unit (UOM → UN/ECE rec. 20) and the payment instrument (→ UNCL 4461), and read the price in EUR — adjust them to the installation.
 :::
 
@@ -235,7 +233,7 @@ Another ERP: the rows are typed by hand, or brought by an interface of the insta
 | E-invoicing operator | Reads every screen; creates invoices from them. |
 | E-invoicing administrator | Adds, changes and deletes rows — *Tax codes* excepted, read only for everyone. |
 
-See [Roles](./setup.md#roles).
+*Reader, every application* reads every screen too. See [Roles](../configuration/security/roles.md).
 
 ---
 

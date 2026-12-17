@@ -1,14 +1,14 @@
 ---
 title: Unit of Measure Mapping
-description: "UBL Defaults — Units tab. Default unit code (BT-130) and source → UN/ECE Recommendation 20 unit code mapping."
+description: "UBL Defaults — Units section. Default unit code (BT-130) and source → UN/ECE Recommendation 20 unit code mapping."
 keywords: [NomaUBL, UBL, defaults, BT-129, BT-130, unit, unit of measure, UN/ECE, Recommendation 20, C62, KGM, MTR, LTR, HUR, mapping]
 ---
 
 # Unit of Measure Mapping
 
-The **Units** tab configures `BT-130` — the UBL **InvoicedQuantity/@unitCode** — using a default plus a source-to-UBL code mapping. Each row maps an upstream unit code (whatever the source emits — `EA`, `PCS`, `KG`, `H`…) to its UN/ECE Recommendation 20 equivalent.
+The **Units** section configures `BT-130` — the UBL **InvoicedQuantity/@unitCode** — using a default plus a source-to-UBL code mapping. Each row maps an upstream unit code (whatever the source emits — `EA`, `PCS`, `KG`, `H`…) to its UN/ECE Recommendation 20 equivalent.
 
-The override mechanism is described in the [Overview](./overview.md). Default and mapping are independently controlled by the override toggle.
+The override mechanism is described in the [Overview](./overview.md). **Default unit** is set in the shared defaults only: on a document it is shown read-only — *set in the shared defaults only: a document cannot change it*. The mapping follows the section's override.
 
 ---
 
@@ -16,20 +16,18 @@ The override mechanism is described in the [Overview](./overview.md). Default an
 
 | Field | Description |
 |---|---|
-| **Default** | Unit code emitted when the source value is missing or has no mapping row. Picked from the *unit-codes* reference list. Standard fallback: `C62` (one — used when the source carries no unit information). |
-
-The default selector remains visible at the top of the tab in both modes.
+| **Default unit** | Unit code written *when the source gives none*. Picked from the *unit-codes* list of **Settings → Reference data**. Standard fallback: `C62` (one — used when the source carries no unit information). |
 
 ---
 
 ## Source → UBL mapping
 
-A two-column editor lists each known source code alongside the UN/ECE code it should be translated to.
+**Source code → code** — *the source's codes turned into UBL codes; a code not listed is kept as it is* — lists each known source code beside the UN/ECE code it is translated to. **+ mapping** adds a row, the bin (**Remove**) deletes one.
 
 | Column | Description |
 |---|---|
-| **Source code** | Free-form text — the code that appears in the upstream XML (e.g. `EA`, `PCS`, `KG`, `H`, `M`). |
-| **UBL code** | UN/ECE Recommendation 20 code (picked from the *unit-codes* reference list). |
+| **External code** | Free-form text — the code that appears in the upstream XML (e.g. `EA`, `PCS`, `KG`, `H`, `M`). |
+| **Unit** | UN/ECE Recommendation 20 code (picked from the *unit-codes* list). |
 
 ### Common UN/ECE Recommendation 20 codes
 
@@ -55,12 +53,10 @@ Add the codes the upstream system actually produces — there is no benefit to l
 ```
 source XML unit code
     │
-    ├─ has a mapping row? ────► UBL code from the row
-    │
-    └─ no mapping row?    ────► Default unit code
+    ├─ listed in the mapping? ──► UBL code of the row
+    ├─ not listed?            ──► kept as it is
+    └─ empty or absent?       ──► Default unit
 ```
-
-If the source code is empty or absent, the default is used directly.
 
 ---
 

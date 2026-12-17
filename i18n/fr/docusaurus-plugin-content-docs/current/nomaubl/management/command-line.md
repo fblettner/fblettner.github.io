@@ -109,6 +109,9 @@ Au-delà du contrôle de service, le wrapper propose des **formes courtes** des 
 | `nomaubl.sh send-waiting <env> [--delay <ms>] [--parallel <n>]` | `-send-waiting` — envoie à la PA toutes les factures retenues pour vérification. |
 | `nomaubl.sh status-integrity <env> [--lookback <days>] [--since <ISO>] [--until <ISO>] [--company <kco>] [--apply] [--notify]` | `-status-integrity` — compare les événements de la plateforme au cycle de vie enregistré ; `--apply` ajoute ceux qui manquent. |
 | `nomaubl.sh status-order-check <env> [--apply]` | `-status-order-check` — détecte les événements du cycle de vie dans le désordre ; `--apply` les remet en séquence. |
+| `nomaubl.sh ereporting-status <env>` | `-ereporting-status` — demande à la plateforme le sort des e-reportings déposés — voir [plus bas](#cdar). |
+| `nomaubl.sh cdar-payments <env> [--since yyyy-MM-dd] [--dry-run] [--no-send]` | `-cdar-payments` — règlements lus dans l'ERP, transmis en 212 *Encaissée* / 211 *Paiement transmis* — voir [plus bas](#cdar). |
+| `nomaubl.sh cdar-status <env>` | `-cdar-status` — demande à la plateforme le sort des statuts transmis — voir [plus bas](#cdar). |
 | `nomaubl.sh purge <env> [--dry-run]` | `-purge` — purge de rétention (journal de traitement, exécutions de tâches, erreurs, notifications). |
 | `nomaubl.sh audit <env> [--from <yyyy-MM-dd> --to <yyyy-MM-dd>] [--format md\|pdf] [--out <file>]` | `-audit` — [rapport d'audit](../application/reports/audit-report.md) d'une période (par défaut le mois précédent). |
 | `nomaubl.sh report <env> [--lang fr\|en] [--format md\|pdf] [--out <file>]` | `-report` — [rapport de mise en œuvre](../application/reports/implementation-report.md) de l'instance. |
@@ -196,7 +199,7 @@ Le hub lit le même `nomaubl.conf` que les autres commandes : `ENV_HOME` désign
 
 ### Plusieurs serveurs — `--every-server` \{#every-server\}
 
-Quand **Run the jobs on one server only** est activé ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-send-waiting` et `-fetch-all` ne s'exécutent que sur le serveur qui exécute les traitements ; ailleurs, ils indiquent ce serveur et s'arrêtent sans rien faire. La même ligne cron peut donc figurer sur chaque serveur. `--every-server` force l'exécution, pour des dossiers propres à chaque serveur :
+Quand **Run the jobs on one server only** est activé ([Global → Several servers](../configuration/system/global.md#several-servers)), `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-ereporting-status`, `-cdar-payments`, `-cdar-status`, `-watch-folders`, `-send-waiting` et `-fetch-all` ne s'exécutent que sur le serveur qui exécute les traitements ; ailleurs, ils indiquent ce serveur et s'arrêtent sans rien faire. La même ligne cron peut donc figurer sur chaque serveur. `--every-server` force l'exécution, pour des dossiers propres à chaque serveur :
 
 ```bash
 ./nomaubl.sh watch-folders prod --every-server
@@ -428,14 +431,7 @@ Démarre le serveur HTTP embarqué (interface web + API REST) et l'**ordonnanceu
 | **`configFile`** | Chemin absolu vers `config.json`. |
 | **`port`** | Port TCP (défaut `8080`). |
 
-L'ordonnanceur lit les clés suivantes du template **global** de `config.json` pour piloter ses tâches périodiques :
-
-| Clé | Effet |
-|---|---|
-| **`fetchImportInterval`** | Minutes entre deux passes `-fetch-import`. `0` désactive la tâche. |
-| **`fetchStatusInterval`** | Minutes entre deux passes `-fetch-status`. `0` désactive la tâche. |
-| **`fetchAllInterval`** | Minutes entre deux passes `-fetch-all`. `0` désactive la tâche. |
-| **`fetchAllParams`** | Objet JSON qui contient les paramètres du traitement par lots — même structure que le corps de `POST /api/fetch-invoices/run-batch`. Clés : `template` (sa propriété `source` infère XML ou UBL), `mode` (`AUTO` \| `SINGLE` \| `BURST` \| `UBL`), `source` (`directory` \| `bip`), `extractMode` (`input` \| `output` \| `both`), `replaceMode`, `validateOnly`, `sendToPA` (`Y` \| `N`), `noSend`, `language`. |
+L'ordonnanceur exécute les tâches de la page [Tâches planifiées](../sync/scheduled-jobs/overview.md) — relevés de la plateforme, cycle d'e-reporting, règlements, lots, synthèses, renvois, contrôles du cycle de vie et purge de rétention —, chacune selon l'intervalle ou l'heure quotidienne réglés dans son éditeur.
 
 **Exemple**
 
@@ -520,12 +516,12 @@ La sortie affiche le début (`REPROCESS ** START : N invoice(s), B batch(es), R 
 
 ## `-fetch-import` et `-fetch-status` — passes de synchronisation
 
-Deux passes en lecture seule vers la Plateforme Agréée — typiquement programmées via `fetchImportInterval` / `fetchStatusInterval` plutôt que lancées à la main.
+Deux relevés en lecture seule auprès de la Plateforme Agréée — en général confiés aux tâches *Import plateforme* et *Récupération des statuts* des [Tâches planifiées](../sync/scheduled-jobs/overview.md) plutôt que lancés à la main.
 
 | Mode | Effet |
 |---|---|
 | **`-fetch-import <configFile>`** | Réinterroge la PA pour les factures en statut `9906 — Attente import PA`. Les factures qui ont été ingérées entre-temps voient leur cycle de vie progresser. |
-| **`-fetch-status <configFile>`** | Récupère le cycle de vie de toutes les factures actives et ajoute les nouveaux événements (badges de statut, motifs de rejet, actions attendues) — même chemin de code que la page *Sync → Retrieve Statuses*. |
+| **`-fetch-status <configFile>`** | Récupère le cycle de vie de toutes les factures actives et ajoute les nouveaux événements (badges de statut, motifs de rejet, actions attendues) — même traitement que la tâche [Récupération des statuts](../sync/retrieve-statuses.md). |
 
 ```bash
 java -jar nomaubl.jar -fetch-import /opt/nomaubl/demo/config/config.json
@@ -536,7 +532,7 @@ java -jar nomaubl.jar -fetch-status /opt/nomaubl/demo/config/config.json
 
 ## `-fetch-received` — récupérer les factures fournisseur depuis la PA
 
-Passe côté réception : demander à la PA la liste des factures adressées à l'opérateur depuis la dernière exécution, télécharger chaque UBL non encore vu et la faire passer par le pipeline UBL existant. Équivalent de la page *Sync → Fetch Input → PA entrante (factures fournisseur)*.
+Passe côté réception : demander à la PA la liste des factures adressées à l'opérateur depuis la dernière exécution, télécharger chaque UBL non encore vu et la faire passer par le pipeline UBL existant. Équivalent de la source *Reçues de la plateforme* de [Documents à traiter](../sync/fetch-input.md).
 
 ```text
 -fetch-received <configFile> [--since YYYY-MM-DD] [--verbose]
@@ -557,7 +553,7 @@ Le handler appelle deux tâches du connecteur API sur le modèle PA configuré :
 
 La déduplication est faite par UUID PA contre les lignes F564231 existantes, donc relancer l'import est sans risque — les factures déjà importées sont simplement ignorées. Le pipeline de traitement s'appuie sur le document dont la `direction = R` correspond au flux entrant (le modèle livré `received-ubl` par défaut).
 
-Pour l'exécuter automatiquement, renseigner **`fetchReceivedInterval`** dans le modèle *global* (minutes entre passes, `0` = désactivé) — même ordonnanceur d'arrière-plan `-serve` que `fetchImportInterval` / `fetchStatusInterval`.
+Pour la planifier, donner un intervalle en minutes à la tâche *Factures reçues* des [Tâches planifiées](../sync/scheduled-jobs/overview.md) (`0` = arrêtée) — le même ordonnanceur `-serve` que pour l'import plateforme et la récupération des statuts.
 
 ```bash
 # Exécution manuelle — tout récupérer depuis le dernier curseur
@@ -589,7 +585,7 @@ Le code de sortie reflète les échecs : un ordonnanceur peut ainsi détecter un
 
 ## `-status-integrity` et `-status-order-check` — contrôles du cycle de vie \{#status-checks\}
 
-Les deux contrôles de maintenance du cycle de vie — les mêmes réparations que les boutons de [Récupérer les statuts](../sync/retrieve-statuses.md#integrity-checks) et la page planifiée [Contrôles du cycle de vie](../sync/scheduled-jobs/lifecycle-checks.md) — s'exécutent en CLI pour un cron hors serveur web.
+Les deux contrôles de maintenance du cycle de vie — les mêmes réparations que les contrôles du menu [Intégrité](../sync/retrieve-statuses.md#integrity-checks) et les tâches planifiées de [contrôle du cycle de vie](../sync/scheduled-jobs/lifecycle-checks.md) — s'exécutent en CLI pour un cron hors serveur web.
 
 ```bash
 # Contrôle d'intégrité — compléter les statuts PA manqués par l'interrogation
@@ -612,9 +608,37 @@ Les deux réparations respectent l'ordre chronologique et peuvent être relancé
 
 ---
 
+## `-ereporting-status`, `-cdar-payments` et `-cdar-status` — accusés de réception et règlements \{#cdar\}
+
+Trois relevés auprès de la plateforme, exécutés par les tâches planifiées *Accusés de réception e-reporting*, *Paiements encaissés (212)* et *Accusés de réception des statuts (CDAR)* des [Tâches planifiées](../sync/scheduled-jobs/overview.md), et en ligne de commande pour un cron hors du serveur web.
+
+```bash
+# E-reportings déposés : accepté → Déposé, refusé → Échec d'import PA avec le motif de la plateforme
+java -jar nomaubl.jar -ereporting-status /opt/nomaubl/demo/config/config.json
+
+# Règlements → un 212 Encaissée par règlement reçu (et un 211 Paiement transmis par règlement fournisseur, s'il est paramétré)
+java -jar nomaubl.jar -cdar-payments /opt/nomaubl/demo/config/config.json [--since yyyy-MM-dd] [--dry-run] [--no-send]
+
+# Statuts transmis : acceptés, ou refusés avec le motif de la plateforme
+java -jar nomaubl.jar -cdar-status /opt/nomaubl/demo/config/config.json
+```
+
+| Mode / option | Effet |
+|---|---|
+| **`-ereporting-status`** | Demande à la plateforme, par le point d'accès `report-status` du connecteur d'e-reporting, ce que sont devenus les e-reportings déposés et pas encore acquittés — voir [E-reporting](../application/ereporting.md). |
+| **`-cdar-payments`** | Lit les règlements dans la source réglée dans *E-invoicing › Status* (par défaut les 30 derniers jours), construit et contrôle un message de statut (CDAR) par règlement, puis envoie ceux qui sont prêts par le point d'accès `cdar-import` — voir [Statuts transmis](../sync/statuses-sent.md). |
+| **`--since <yyyy-MM-dd>`** | Les règlements à partir de cette date, au lieu du nombre de jours réglé. |
+| **`--dry-run`** | Construit et contrôle les messages ; rien n'est enregistré ni envoyé. |
+| **`--no-send`** | Enregistre les messages sans les envoyer. |
+| **`-cdar-status`** | Demande à la plateforme, par le point d'accès `cdar-status`, ce que sont devenus les statuts transmis et pas encore acquittés : *Accepté*, ou *Refusé* avec le motif de la plateforme. |
+
+Comme les autres relevés, les trois attendent le serveur qui exécute les tâches quand plusieurs serveurs partagent la base ([`--every-server`](#every-server)).
+
+---
+
 ## Exécutions enregistrées dans l'historique des tâches \{#job-runs\}
 
-Les options de tâche — `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-watch-folders`, `-status-integrity`, `-status-order-check`, `-send-waiting` et `-purge` — enregistrent leur exécution dans le journal d'exécution, comme le planificateur en mode serveur : une ligne de début, puis une ligne de fin ou d'erreur avec la durée. Une interrogation lancée par un cron hors du serveur web apparaît donc dans l'historique des exécutions des [Tâches planifiées](../sync/scheduled-jobs/overview.md), sous la tâche `cli:<option>`, et une exécution en échec dans la vue [Anomalies](../application/diagnostics/failures.md) du Diagnostic.
+Les options de tâche — `-fetch-import`, `-fetch-status`, `-fetch-received`, `-ereporting`, `-ereporting-status`, `-cdar-payments`, `-cdar-status`, `-watch-folders`, `-status-integrity`, `-status-order-check`, `-send-waiting` et `-purge` — enregistrent leur exécution dans le journal d'exécution, comme le planificateur en mode serveur : une ligne de début, puis une ligne de fin ou d'erreur avec la durée. Une interrogation lancée par un cron hors du serveur web apparaît donc dans l'historique des exécutions des [Tâches planifiées](../sync/scheduled-jobs/overview.md), sous la tâche `cli:<option>`, et une exécution en échec dans la vue [Anomalies](../application/diagnostics/failures.md) du Diagnostic.
 
 ---
 
@@ -758,7 +782,7 @@ java -jar nomaubl.jar -fetch-single /opt/nomaubl/demo/config/config.json \
 
 ## `-fetch-all` — extraction et traitement par lots
 
-Équivalent de la page *Synchronisation → Fetch Input*. Extrait **tous** les documents à traiter d'une source, puis les traite. Le choix XML / UBL est déduit du modèle — pas d'argument `processType`. Code de retour `1` si au moins un document a échoué.
+Équivalent de [Documents à traiter](../sync/fetch-input.md). Extrait **tous** les documents à traiter d'une source, puis les traite. Le choix XML / UBL est déduit du modèle — pas d'argument `processType`. Code de retour `1` si au moins un document a échoué.
 
 ```text
 -fetch-all <configFile> <template> <source> [<type>] [options…]
@@ -770,7 +794,7 @@ java -jar nomaubl.jar -fetch-single /opt/nomaubl/demo/config/config.json \
 
 Pour chaque job `bip`, le wrapper résout le **template par job** depuis les filtres BIP s'ils en définissent un ; sinon, utilise l'argument `template` de la CLI. Après une exécution réussie, `lastBipJobNumber` dans `config.json` prend le plus grand numéro traité — au passage suivant, seuls les nouveaux jobs sont repris. Un état exécuté en sous-système garde un seul numéro de job : ses déclenchements suivants sont récupérés par le lot planifié, pas par cette commande.
 
-En mode `bip`, `-fetch-all` tient aussi compte du champ **Fenêtre BIP (jours)** (*Paramètres → Global → Traitement par lot*). Quand vous y indiquez un nombre de jours, seuls les jobs modifiés sur cette période sont repris, en plus du suivi par `lastBipJobNumber` ; c'est utile à la première installation ou après une longue interruption, pour ne pas reparcourir tout l'historique.
+En mode `bip`, `-fetch-all` tient aussi compte du champ **Fenêtre BIP (jours)** (*Paramètres → Global → Traitement par lot*). Quand un nombre de jours y est indiqué, seuls les jobs modifiés sur cette période sont repris, en plus du suivi par `lastBipJobNumber` ; c'est utile à la première installation ou après une longue interruption, pour ne pas reparcourir tout l'historique.
 
 **Exemples**
 
@@ -872,9 +896,9 @@ Vue consolidée des options CLI — modes acceptés, effet.
 
 ## Conseils & bonnes pratiques
 
-- **Programmer les passes via l'ordonnanceur intégré à `-serve` plutôt que via cron.** Configurer `fetchImportInterval` et `fetchStatusInterval` dans le template *global* offre un point unique de paramétrage et survit aux redémarrages d'environnement ; lancer les mêmes passes via cron risque de chevaucher l'ordonnanceur en place.
+- **Planifier les relevés avec l'ordonnanceur intégré à `-serve` plutôt qu'avec cron.** Les intervalles réglés dans les [Tâches planifiées](../sync/scheduled-jobs/overview.md) offrent un point unique de paramétrage et résistent aux redémarrages d'environnement ; lancer les mêmes relevés par cron risque de chevaucher l'ordonnanceur en place.
 - **`fetch-all` est ré-exécutable sans risque sur la source `directory`, et procède par ajout seul sur `bip`.** Une relance `directory` reprend les fichiers encore présents dans `dirInput` — typiquement aucun une fois traités et retirés. Une relance `bip` ne récupère que les jobs supérieurs à `lastBipJobNumber`, donc une exécution précédente réussie n'est jamais rejouée.
 - **Utiliser `--validate` lors d'une promotion d'UBL entre environnements.** Cette option exécute XSD + Schematron sans écrire en base ni contacter la PA — un test à blanc avant de passer à l'exécution réelle.
-- **Centraliser `fetchAllParams` dans le template *global* plutôt que sur chaque ligne de cron.** L'ordonnanceur compose l'exécution à partir de cet objet JSON unique, en miroir de la page *Configuration → Système → Fetch Invoices*.
+- **Définir un lot une seule fois, sous forme de tâche Lot.** Une tâche *Lot* des [Tâches planifiées](../sync/scheduled-jobs/overview.md#batch-jobs) porte son modèle, sa source et ses options ; l'ordonnanceur l'exécute sans ligne cron par lot.
 - **Réserver `-extract` à l'inspection ou à la reprise.** `fetch-single` et `fetch-all` extraient en interne ; le mode `-extract` autonome sert à déposer le contenu d'un job BIP sur disque pour analyse hors ligne ou rejeu.
 - **Lancer `-install` sur un répertoire vierge et éditer `config/config.json` ensuite.** L'installeur n'écrase jamais un `config.json` existant ; un fichier obsolète issu d'une tentative précédente l'emportera silencieusement — partir d'un `targetDir` vide pour éviter toute ambiguïté.

@@ -1,12 +1,12 @@
 ---
 title: Architecture
-description: "Monitoring → Architecture in Nomajde: the JD Edwards EnterpriseOne platform drawn from what is found — Server Manager's instances by tier and host, the application server and its version, the database, the machines connected to it — with a dashed outline for what Server Manager does not declare, lines drawn only on evidence, a card that opens its details, and a download as SVG."
-keywords: [Nomajde, JD Edwards, JDE E1, architecture, diagram, Server Manager, enterprise server, web server, AIS server, WebLogic, WebSphere, database, Oracle, database sessions, business function calls, SVG, audit report]
+description: "Monitoring → Architecture in Nomajde: the JD Edwards EnterpriseOne platform drawn from what is found — Server Manager's instances by tier and host, the application server and its version, the database, the machines connected to it — with a dashed outline for what Server Manager does not declare, lines drawn only on evidence, a card that opens its details, a hosts view for a large platform with its lines by volume, and a download as SVG."
+keywords: [Nomajde, JD Edwards, JDE E1, architecture, diagram, Server Manager, enterprise server, web server, AIS server, WebLogic, WebSphere, database, Oracle, database sessions, business function calls, SVG, audit report, hosts view, large platform, deployment server, other names]
 ---
 
 # Architecture
 
-**Monitoring → Architecture** draws the JD Edwards EnterpriseOne platform **from what is found**, not from a drawing kept by hand: the instances Server Manager declares, grouped by tier and by host, the database the JD Edwards connection points at, and the machines the database sees connected. What only the database side shows has a dashed outline; a line between two cards is drawn only when something proves it. The page reads Server Manager and the database live, each time it is opened or **Read again** is clicked, and changes nothing.
+**Monitoring → Architecture** draws the JD Edwards EnterpriseOne platform **from what is found**, not from a drawing kept by hand: the instances Server Manager declares, grouped by tier and by host, the database the JD Edwards connection points at, and the machines the database sees connected. What only the database side shows has a dashed outline; a line between two cards is drawn only when something proves it. The page reads Server Manager and the database, and changes nothing. Above 30 instances, it opens on its hosts — see [A large platform](#hosts).
 
 The same diagram is the **Architecture** tab of the [Platform synthesis](../synthesis.md).
 
@@ -25,9 +25,9 @@ The same diagram is the **Architecture** tab of the [Platform synthesis](../synt
   <rect x="220" y="20" width="880" height="442" rx="14" fill="url(#narch-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Architecture</text>
   <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">The JD Edwards platform as it is found now: what Server Manager declares, and what only the database shows.</text>
-  <rect x="1005" y="34" width="75" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="1042.5" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read again</text>
-  <text x="723" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Read at 14:02</text>
+  <rect x="1056" y="34" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="1068" y="48.5" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <text x="723" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Updated 14:02</text>
   <rect x="896" y="34" width="101" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="946.5" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Download as SVG</text>
   <rect x="733" y="34" width="155" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
@@ -215,7 +215,7 @@ Five figures head the page: **instances running** (out of those Server Manager d
 
 Under them, each source of the diagram says whether it was read: **Server Manager instances**, **Business function calls**, **JD Edwards pool**, **Database instance**, **Database sessions** — *read*, *not read* or *not read on this database*. A source that did not answer is named in a warning with the reason, and the rest is still drawn.
 
-The page opens at once on the reading the server keeps — the last one, made by the [platform reading job](../jobs.md#platform-reading) or by anyone's last **Read again** — and the header says when it was made (*Read at 14:02*, with the day when it is older than today): an old figure is never taken for the present. **Read again** reads live, however long it takes, and replaces the kept reading for everybody. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others. With several JD Edwards, readings are kept per [environment](../overview.md#environment): the page draws the one of the environment picked.
+The page opens at once on the reading the server keeps — the last one, made by the [platform reading job](../jobs.md#platform-reading) or by anyone's last refresh — and the header says when it was made (*Updated 14:02*, with the day when it is older than today): an old figure is never taken for the present. The refresh button (**↻**) reads live, however long it takes, says *Reading…* meanwhile, and replaces the kept reading for everybody; a reading goes on when the page is left, and the page shows its answer when it lands. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others. With several JD Edwards, readings are kept per [environment](../overview.md#environment): the page draws the one of the environment picked.
 
 ---
 
@@ -230,13 +230,13 @@ One column per tier, left to right — a tier with nothing in it is not drawn:
 | **Database** | The database the JD Edwards connection points at: its product (Oracle, SQL Server, Db2, Db2 for i…) and version, its sessions. |
 | **Other database clients** | The other machines connected to the database — a tool, an interface: the busiest ones one by one, the rest gathered on one card (*12 other machines*). |
 | **Other servers** | The instances of another type. |
-| **Administration** | The Server Manager console. |
+| **Administration** | The Server Manager console and the deployment server (Server Manager's `depserver` instance). |
 
-Inside a tier, the cards sit on their **host**: a machine is one host whatever a source calls it (`ENT01.example.com`, `ent01` and `EXAMPLE\ENT01` are the same machine). Each card gives its name, its kind, its state — **Running**, **To review**, **Stopped**, **Not known** — and a key fact (version, home, sessions).
+Inside a tier, the cards sit on their **host**: a machine is one host whatever a source calls it (`ENT01.example.com`, `ent01` and `EXAMPLE\ENT01` are the same machine). A machine may also have two names: the web servers and the database name an enterprise server by its own name while Server Manager's agent was registered under another. The two are one machine when both names resolve to the same address, or when the other name is stated in the **Other names** column of [Server sizes](./server-sizes.md#grid) — it is then drawn, counted and sized once. Each card gives its name, its kind, its state — **Running**, **To review**, **Stopped**, **Not known** — and a key fact (version, home, sessions).
 
 ### What Server Manager does not declare \{#undeclared\}
 
-Server Manager declares servers, not databases. What the database side shows and the console does not list is drawn with a **dashed outline**: the database server when its host is none of the console's hosts, a machine that runs JD Edwards kernels without being an instance, the other machines connected to the database. The figure **not declared in Server Manager** counts them: a machine nobody declared is often the first thing an audit asks about.
+Server Manager declares servers, not databases. What the database side shows and the console does not list is drawn with a **dashed outline**: the database server when its host is none of the console's hosts, a machine that runs JD Edwards kernels without being an instance, the other machines connected to the database — the sessions of this reading itself are never drawn. The figure **not declared in Server Manager** counts them: a machine nobody declared is often the first thing an audit asks about.
 
 ### The lines \{#lines\}
 
@@ -254,6 +254,99 @@ Nothing is drawn because it is usual: two servers without a line are servers bet
 A click on a card opens, on the right, what is known of it: its **State**, whether it is **Declared in Server Manager** (*no — found on the database side only* for a dashed card), its **Host**, its **Tier**, then its own facts (version, home, type, port, sessions, programs, accounts…), and **Its lines** — each line from or to it, with its evidence. A second click closes it. The **−** / **+** buttons zoom the diagram.
 
 The card *N other machines* gives its sessions, then, under **The machines (click one for what is known of it)**, a branch per machine it stands for, with its sessions; a click on a machine opens what is known of it — **Sessions**, **Active**, **Programs**, **Accounts** —, a second click closes it.
+
+### A large platform \{#hosts\}
+
+Above 30 instances on their hosts, the diagram opens on its **hosts**: one card per host, its instances counted by kind (*1 AIS · 5 web*; a host with one instance gives that instance's name and kind), the business function calls and the database sessions between two hosts added up on one line. A line is as thick as what goes along it, the small ones faint; only the largest are labelled.
+
+<svg viewBox="0 0 1200 308" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="narh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="narh-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="narh-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="narh-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="270" rx="14" fill="url(#narh-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="34" width="126" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="241" y="35" width="50" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="266.0" y="49.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Hosts</text>
+  <line x1="292" y1="39" x2="292" y2="53" stroke="#334155" strokeWidth="1"/>
+  <text x="329.0" y="49.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Instances</text>
+  <rect x="378" y="34" width="232" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="379" y="35" width="72" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="415.0" y="49.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">All lines</text>
+  <line x1="452" y1="39" x2="452" y2="53" stroke="#334155" strokeWidth="1"/>
+  <text x="531.0" y="49.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Lines of the picked card</text>
+  <text x="240" y="78" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WEB AND AIS</text>
+  <text x="450" y="78" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ENTERPRISE SERVERS</text>
+  <text x="660" y="78" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DATABASE</text>
+  <rect x="240" y="92" width="170" height="44" rx="8" fill="rgba(74,158,255,0.12)" stroke="#4a9eff" strokeWidth="1.2"/>
+  <text x="250" y="110" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">JDEWEB01</text>
+  <text x="250" y="125" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">1 AIS · 5 web</text>
+  <rect x="240" y="154" width="170" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="250" y="172" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">JDEWEB02</text>
+  <text x="250" y="187" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">5 web</text>
+  <rect x="240" y="216" width="170" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="250" y="234" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">JDEWEB03</text>
+  <text x="250" y="249" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">4 web</text>
+  <rect x="450" y="112" width="170" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="460" y="130" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">JDEENT01</text>
+  <text x="460" y="145" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">2 enterprise</text>
+  <rect x="450" y="188" width="170" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="460" y="206" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">JDEENT02</text>
+  <text x="460" y="221" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">ENT_PD3 · enterprise</text>
+  <rect x="660" y="148" width="170" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1.2"/>
+  <text x="670" y="166" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">JDEDB01</text>
+  <text x="670" y="181" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Oracle 19c</text>
+  <line x1="410" y1="114" x2="450" y2="134" stroke="#4a9eff" strokeWidth="5" strokeOpacity="0.8"/>
+  <line x1="410" y1="176" x2="450" y2="134" stroke="#4a9eff" strokeWidth="3" strokeOpacity="0.8"/>
+  <line x1="410" y1="238" x2="450" y2="210" stroke="#4a9eff" strokeWidth="1" strokeOpacity="0.25"/>
+  <line x1="620" y1="134" x2="660" y2="170" stroke="#c084fc" strokeWidth="4" strokeOpacity="0.8"/>
+  <line x1="620" y1="210" x2="660" y2="170" stroke="#c084fc" strokeWidth="2" strokeOpacity="0.25"/>
+  <text x="520" y="104" fill="#4a9eff" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">48,310 calls</text>
+  <text x="640" y="132" fill="#c084fc" fontSize="8" textAnchor="middle" fontFamily="system-ui, sans-serif">212 sessions</text>
+  <rect x="840" y="68" width="120" height="200" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="850" y="86" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">JDEWEB01</text>
+  <text x="850" y="102" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Host · Web and AIS</text>
+  <text x="850" y="124" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Its instances</text>
+  <rect x="850" y="136" width="110" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="858" y="150.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">HTML_PD1</text>
+  <rect x="850" y="162" width="110" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="858" y="176.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">HTML_PD2</text>
+  <rect x="850" y="188" width="110" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="858" y="202.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">HTML_PD3</text>
+  <rect x="850" y="214" width="110" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#334155" strokeWidth="1"/>
+  <text x="858" y="228.5" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">AIS_PD</text>
+  <text x="240" y="276" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Above 30 instances the diagram opens on its hosts; a line is as thick as what goes along it, the small ones faint, only the largest labelled.</text>
+  <rect x="20" y="26" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="41" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Hosts / Instances</text>
+  <text x="30" y="54" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">one card per host, or per instance</text>
+  <line x1="200" y1="43.0" x2="240" y2="46" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#narh-arrow)"/>
+  <rect x="20" y="102" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="117" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A host's card</text>
+  <text x="30" y="130" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">its instances counted</text>
+  <line x1="200" y1="119.0" x2="240" y2="114" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#narh-arrow)"/>
+  <rect x="20" y="212" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="227" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lines by volume</text>
+  <text x="30" y="240" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">calls and sessions added up</text>
+  <line x1="200" y1="229.0" x2="430" y2="224" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#narh-arrow)"/>
+  <rect x="1000" y="26" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="41" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lines of the picked card</text>
+  <text x="1010" y="54" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">none until a card is picked</text>
+  <line x1="1000" y1="43.0" x2="820" y2="58" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#narh-arrow)"/>
+  <rect x="1000" y="158" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="173" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Its instances</text>
+  <text x="1010" y="186" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">a click opens it, instances view</text>
+  <line x1="1000" y1="175.0" x2="960" y2="147" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#narh-arrow)"/>
+</svg>
+
+| Switch | Choices |
+|---|---|
+| **Hosts** / **Instances** | One card per host, or one card per instance — offered when there are hosts to group. |
+| **All lines** / **Lines of the picked card** | Every line, or none until a card is picked — then its own. With more than 60 lines in the instances view, the page opens on the picked card's lines: on a large platform the lines hide the cards. |
+
+A host's card lists, under **Its instances (click one to see it in the instances view)**, the instances it holds with their state; a click on one switches to the instances view with that instance picked. **Download as SVG** saves the view shown. The Architecture tab of [Platform synthesis](../synthesis.md#tabs) offers the same switches, and the synthesis PDF draws the hosts view above 30 instances.
 
 ---
 

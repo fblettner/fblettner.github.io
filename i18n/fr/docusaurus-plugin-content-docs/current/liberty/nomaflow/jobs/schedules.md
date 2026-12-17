@@ -176,7 +176,7 @@ Une seule fenêtre crée, modifie et supprime une planification. Elle s'ouvre de
 | **Planification** | Présent quand la tâche a des planifications : celle à modifier, ou *Une nouvelle planification…*. |
 | **Nom** | Le nom de la planification — *Production chaque nuit, Test chaque semaine…*. Unique dans sa tâche. Une nouvelle planification reçoit le nom de la tâche, puis le nom de la tâche suivi d'un numéro. |
 | **Le lancer avec** | L'un des préréglages de la tâche, ou *La tâche telle quelle*. Le préréglage apporte ses valeurs, les étapes qu'il lance ou saute et son niveau de journal — voir [Préréglages et planifications](#presets). |
-| **Environnement** | Présent quand un connecteur s'exécute sur plusieurs bases : le pool sur lequel l'exécution travaille, à la place de l'**Environnement** de la tâche ; vide, *celui de la tâche*. Voir [Créer une tâche](./create.md#environment). |
+| **Environnement** | Présent quand un connecteur s'exécute sur plusieurs bases ou plusieurs serveurs — un connecteur API avec un serveur par environnement, comme les instances de NomaUBL : le pool sur lequel l'exécution travaille, à la place de l'**Environnement** de la tâche ; vide, *celui de la tâche*. Voir [Créer une tâche](./create.md#environment). |
 | **Paramètres** | Les paramètres partagés de la tâche, chacun avec la valeur utilisée par cette planification — une liste de choix pour un paramètre qui en propose. Une valeur laissée comme celle de la tâche (ou de son préréglage) la suit ; plusieurs valeurs se séparent par des virgules, et `all` les prend toutes. |
 | **Planification (cron)** | L'horaire, exprimé en clair — voir [plus bas](#editor). |
 | **Fuseau horaire** | Le fuseau dans lequel la planification est évaluée ; vide, celui de la tâche. |

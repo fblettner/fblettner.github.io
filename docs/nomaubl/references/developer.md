@@ -8,7 +8,21 @@ keywords: [NomaUBL, developer, data dictionary, tables, columns, configuration k
 
 The **Developer** page answers the questions of whoever maintains, extends or audits NomaUBL: *what is in this table, who writes this column, where is this setting edited and who reads it, which flows a status goes through, what this API returns*. Everything on the page is **generated when the application is built**, from the database DDL, the table and column configuration, the settings editors, the Java sources and the OpenAPI document — it always matches the release that runs.
 
-Open it from **Documentation → Developer**.
+Open it from **Documentation → Developer**: *Tables* (each opening on its columns), *Configuration keys*, *Flows* and *API*.
+
+---
+
+## The Documentation menu \{#documentation\}
+
+The **Documentation** menu shows what NomaUBL says of itself:
+
+| Entry | What it gives |
+|---|---|
+| **Documentation site** | This documentation, in a new tab. |
+| **Releases → Release notes** | What each NomaUBL release brought — see [Release Notes](../release-notes.md). |
+| **Releases → Upgrades** | Each install and upgrade of the environment with its report: warnings, what to fix by hand, database changes, settings added, files refreshed or installed, XSL merged, backup — see [Upgrade history](../installation/upgrade.md#upgrade-history). |
+| **E-invoicing** | *Status reference*, *Reason codes*, *UBL reference*, *Business rules*, *Business rules guidance*, *Rule sets*, *Schematrons*: each a list read as a reader — grouped by phase, category or family, a few chips to narrow it, the picked entry read beside. *Rule sets* opens on the UBL fields a set requires, *Schematrons* on the checks of a pack. See [Status Reference](./status-reference.mdx), [Reason Codes](./reason-codes.mdx), [UBL Reference](./ubl-reference.mdx), [Business Rules](./business-rules.mdx), [Rule Sets](../ubl-tools/rule-sets.md) and [Schematrons](./schematrons.md). |
+| **Developer** | *Tables* (with their columns), *Configuration keys* (narrowed by setting and by state), *Flows* (how NomaUBL's processing runs) and *API* (NomaUBL's routes, narrowed by group and method, with the right each one needs) — this page. The tables are also published in [Database Tables](./database-tables.md). |
 
 ---
 

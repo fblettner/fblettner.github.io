@@ -1,10 +1,10 @@
 ---
-title: Rule Sets
+title: Rule sets
 description: "NomaUBL rule sets — EN 16931 basic, EN 16931 and France extended (CTC): which UBL fields a standard requires, which validation packs apply, how a document chooses its set, and how the XSL editor's mapping tab, the invoice window and the reference pages read it."
 keywords: [NomaUBL, rule set, EN 16931, CIUS-FR, extended CTC, Factur-X extended, validation packs, Schematron, required fields, conditional fields, mapping, XSL editor, Check mapping, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
-# Rule Sets
+# Rule sets
 
 A **rule set** describes one standard an invoice can be produced under: the UBL fields it requires, those it requires under a condition, those it leaves optional, and the validation packs that check it. NomaUBL ships three sets, generated from the [UBL reference](../references/ubl-reference.mdx) data so they never drift from it. A document names its set; the validator then runs the packs of that set, and the mapping tab of the [XSL editor](./xsl-editor.md) shows, tag by tag, what the set expects — whatever the source system, JD Edwards, SAP, NetSuite or a custom ERP.
 
@@ -141,18 +141,19 @@ The two EN 16931 sets and the France extended set list exactly the packs the der
 
 ## In the XSL editor
 
-The **Variable Mapping** tab of the [XSL editor](./xsl-editor.md#rule-sets) reads a rule set:
+The [XSL editor](./xsl-editor.md#rule-sets) reads a rule set:
 
-- **Rule set** — preselected on the set of the document, switchable to preview another one; the choice is remembered in the browser per file and changes nothing in the files;
-- **a badge per tag** — required, conditional, optional, by default, not in this set — with the note of the condition in its tooltip;
-- **filters** — *All tags*, *Required and conditional*, *Missing required*; the tags outside the set stay hidden unless **Show tags outside the set** is ticked, so the French extension tags appear only under the extended set;
-- **completeness per group** — *Required mapped 4 / 5*: a required field counts when it has a source, a constant or a UBL default;
-- **Check mapping** — lists the required fields of the set with no source and no default, then transforms the loaded sample with the mapping as edited and validates it with the packs of the set and the document's custom packs. The report groups the findings by field and highlights the tags concerned. Nothing is written to the database and nothing is sent.
+- **Rule set** — on the second row of the bar, preselected on the set of the document, switchable to preview another one; the choice changes nothing in the files;
+- **a status per field** — required, conditional, optional, by default, outside the set;
+- **filters** — *All*, *Required and conditional*, *Missing required*; the fields outside the set stay hidden unless **Show fields outside the set** is ticked, so the French extension fields appear only under the extended set;
+- **completeness** — *Required 4 / 5 mapped*: a required field counts when it has a source, a constant or a UBL default;
+- **Validate** — lists the required fields of the set with no source and no default, then transforms the loaded sample with the mapping as edited — as a run of the document picked in *Processed as* would — and validates it with the packs of the set and the document's custom packs. Each finding opens its field. Nothing is written to the database and nothing is sent.
 
 ---
 
 ## Elsewhere in the application
 
+- **Documentation → E-invoicing → Rule sets** — lists the shipped sets and the fields of each.
 - **Invoice window** — names the set the invoice was produced under, read from its archived UBL.
 - **[UBL reference](../references/ubl-reference.mdx)** — a set filter shows the fields of a set with their status.
 - **[Business rules](../references/business-rules.mdx)** — the same filter keeps the rules that touch a field of the set.
@@ -168,6 +169,6 @@ The sets are bundled in the application and generated at build from the UBL refe
 ## Tips & best practices
 
 - **Name the set on every document.** The derived choice works, but an explicit set states the standard the document is meant to meet and keeps the mapping tab on it.
-- **Run Check mapping with a real sample** before the first batch on a new document: the missing required fields come first, then the findings by field.
+- **Run Validate with a real sample** before the first batch on a new document: the missing required fields come first, then the findings by field.
 - **Use the Missing required filter while mapping.** It shrinks the form to what still blocks the set.
 - **Keep a custom Schematron for the customer's own rules.** The rule set covers the standard; customer-specific checks stay in the document's custom packs.

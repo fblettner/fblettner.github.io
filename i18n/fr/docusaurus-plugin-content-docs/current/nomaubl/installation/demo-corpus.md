@@ -1,6 +1,6 @@
 ---
 title: Corpus de démonstration
-description: "Remplir une instance de démonstration NomaUBL avec des données fictives mais réalistes — factures et avoirs émis à partir de fichiers UBL, de spools de type JDE et de PDF texte, factures fournisseurs, cycles de vie, enveloppes d'e-reporting et notifications — par les vraies chaînes de traitement, depuis Paramètres › Global ou la ligne de commande, et le réinitialiser en une étape."
+description: "Remplir une instance de démonstration NomaUBL avec des données fictives mais réalistes — factures et avoirs émis à partir de fichiers UBL, de spools de type JDE et de PDF texte, factures fournisseurs, cycles de vie, enveloppes d'e-reporting et notifications — par les vraies chaînes de traitement, depuis Paramétrage → Administration → Corpus de démonstration ou la ligne de commande, et le réinitialiser en une étape."
 keywords: [NomaUBL, démonstration, démo, données d'exemple, corpus, factures fictives, instance de démonstration, -demo, réinitialisation, formation, test, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
@@ -16,73 +16,80 @@ Le corpus ne peut être créé que sur une instance marquée **Demo instance = Y
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1200 394" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 390" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="dm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="dm-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="dm-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="dm-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="dco-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="dco-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="dco-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="dco-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="334" rx="14" fill="url(#dm-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Settings · Global · Directories</text>
-  <text x="240" y="80" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Demo instance</text>
-  <rect x="420" y="66" width="80" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="430" y="80.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Y ▾</text>
-  <rect x="240" y="100" width="720" height="170" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="254" y="122" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">DEMO CORPUS</text>
-  <text x="254" y="140" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Fills this instance with fictitious invoices through the real pipelines. Save the settings first; needs Update DB = Y.</text>
-  <text x="254" y="169" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Invoices</text>
-  <rect x="324" y="154" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="334" y="168.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">300</text>
-  <text x="604" y="169" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Months</text>
-  <rect x="674" y="154" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="684" y="168.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">6</text>
-  <text x="832" y="169" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Period ending with the…</text>
-  <text x="254" y="203" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Seed</text>
-  <rect x="324" y="188" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="334" y="202.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">2026</text>
-  <text x="482" y="203" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Same seed, same corpus.</text>
-  <text x="604" y="203" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Sources</text>
-  <rect x="674" y="188" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="684" y="202.5" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">ubl,jde,pdf,recv</text>
-  <text x="832" y="203" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Any of ubl, jde, pdf, …</text>
-  <rect x="254" y="230" width="134" height="26" rx="5" fill="url(#dm-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="321.0" y="246.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Fill the demo corpus</text>
-  <rect x="396" y="230" width="139" height="26" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="465.5" y="246.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Reset the demo corpus</text>
-  <rect x="240" y="292" width="170" height="46" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
-  <text x="325.0" y="312.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_ubl</text>
-  <text x="325.0" y="327.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">fichiers UBL</text>
-  <rect x="420" y="292" width="170" height="46" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
-  <text x="505.0" y="312.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_jde</text>
-  <text x="505.0" y="327.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">spools type JDE</text>
-  <rect x="600" y="292" width="170" height="46" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
-  <text x="685.0" y="312.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_pdf</text>
-  <text x="685.0" y="327.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF texte</text>
-  <rect x="780" y="292" width="170" height="46" rx="8" fill="rgba(168,85,247,0.10)" stroke="rgba(168,85,247,0.50)" strokeWidth="1.2"/>
-  <text x="865.0" y="312.0" fill="#c084fc" fontSize="10.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_received</text>
-  <text x="865.0" y="327.0" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">factures fournisseurs</text>
-  <rect x="20" y="62" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="77" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Instance de démonstration</text>
-  <text x="30" y="90" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Y requis — jamais chez un client</text>
-  <line x1="200" y1="79.0" x2="420" y2="77" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dm-arrow)"/>
-  <rect x="20" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Même graine, même corpus</text>
-  <text x="30" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">démonstrations reproductibles</text>
-  <line x1="200" y1="167.0" x2="324" y2="199" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dm-arrow)"/>
-  <rect x="20" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches de fond</text>
-  <text x="30" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">remplir ou réinitialiser, avec progression</text>
-  <line x1="200" y1="247.0" x2="254" y2="243" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dm-arrow)"/>
+  <rect x="220" y="20" width="760" height="356" rx="14" fill="url(#dco-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Corpus de démonstration</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Paramétrage → Administration → Corpus de démonstration · la tâche Corpus de démonstration NomaUBL</text>
+  <rect x="240" y="80" width="720" height="128" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="98" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Remplir le corpus, ou le réinitialiser…</text>
+  <rect x="252" y="104" width="224.0" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="262" y="119.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">fill  ▾</text>
+  <text x="488.0" y="98" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Factures (remplir)</text>
+  <rect x="488.0" y="104" width="224.0" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="498.0" y="119.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">300</text>
+  <text x="724.0" y="98" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Mois, jusqu'à ce mois-ci (remplir)</text>
+  <rect x="724.0" y="104" width="224.0" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="734.0" y="119.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">6</text>
+  <text x="252" y="150" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Graine : même graine, même corpus (remplir)</text>
+  <rect x="252" y="156" width="194.0" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="262" y="171.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">2026</text>
+  <text x="458.0" y="150" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Sources : parmi ubl, jde, pdf, recv (remplir)</text>
+  <rect x="458.0" y="156" width="194.0" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="468.0" y="171.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">ubl,jde,pdf,recv</text>
+  <text x="664.0" y="150" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Environnement (vide : le principal)</text>
+  <rect x="664.0" y="156" width="194.0" height="24" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="674.0" y="171.5" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">—  ▾</text>
+  <rect x="870.0" y="156" width="74" height="24" rx="5" fill="url(#dco-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="907.0" y="171.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▷ Lancer</text>
+  <rect x="240" y="220" width="720" height="50" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="238" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">JOURNAL</text>
+  <text x="252" y="257" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">l'avancement de la tâche de fond de NomaUBL, puis son résultat</text>
+  <rect x="240" y="280" width="720" height="50" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="298" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">EXÉCUTIONS PRÉCÉDENTES</text>
+  <text x="252" y="317" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">chaque exécution avec son journal</text>
+  <rect x="240" y="346" width="127" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="303.5" y="358.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_ubl · fichiers UBL</text>
+  <rect x="375" y="346" width="141" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="445.5" y="358.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_jde · spools type JDE</text>
+  <rect x="524" y="346" width="113" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="580.5" y="358.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_pdf · PDF texte</text>
+  <rect x="645" y="346" width="194" height="18" rx="9.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="742.0" y="358.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">demo_received · factures fournisseurs</text>
+  <rect x="20" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">fill ou reset</text>
+  <text x="30" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">un reset est sans retour</text>
+  <line x1="200" y1="101.0" x2="252" y2="116" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dco-arrow)"/>
+  <rect x="20" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Même graine, même corpus</text>
+  <text x="30" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">démonstrations reproductibles</text>
+  <line x1="200" y1="177.0" x2="252" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dco-arrow)"/>
+  <rect x="20" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Quatre documents de démo</text>
+  <text x="30" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">par les vrais traitements</text>
+  <line x1="200" y1="307.0" x2="240" y2="355" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dco-arrow)"/>
+  <rect x="1000" y="84" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="99" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Environnement</text>
+  <text x="1010" y="112" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">vide : le principal</text>
+  <line x1="1000" y1="101.0" x2="761.0" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dco-arrow)"/>
   <rect x="1000" y="150" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Sources</text>
-  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">UBL, spool, PDF, reçues</text>
-  <line x1="1000" y1="167.0" x2="824" y2="199" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dm-arrow)"/>
+  <text x="1010" y="165" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Lancer</text>
+  <text x="1010" y="178" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">refusé hors instance de démo</text>
+  <line x1="1000" y1="167.0" x2="944.0" y2="168" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dco-arrow)"/>
+  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Journal</text>
+  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">suivie jusqu'au bout</text>
+  <line x1="1000" y1="247.0" x2="960" y2="245" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dco-arrow)"/>
   <rect x="1000" y="290" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Quatre documents de démo</text>
-  <text x="1010" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">par les vraies chaînes</text>
-  <line x1="1000" y1="307.0" x2="960" y2="315" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dm-arrow)"/>
+  <text x="1010" y="305" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exécutions précédentes</text>
+  <text x="1010" y="318" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">résultat de chaque exécution</text>
+  <line x1="1000" y1="307.0" x2="960" y2="305" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dco-arrow)"/>
 </svg>
 
 ---
@@ -91,8 +98,8 @@ Le corpus ne peut être créé que sur une instance marquée **Demo instance = Y
 
 | Réglage | Emplacement | Valeur |
 |---|---|---|
-| **Demo instance** | [Paramètres › Global › Directories](../configuration/system/global.md) | `Y` |
-| **Update DB** | Paramètres › Global › Processing | `Y` — les chaînes spool et PDF et le journal des traitements doivent écrire en base. |
+| **Demo instance** | **Paramétrage → Administration → Paramètres**, *Plateforme* › [Dossiers et environnement](../configuration/system/global.md) | `Y` |
+| **Update DB** | *Plateforme* › **Traitement** | `Y` — les chaînes spool et PDF et le journal des traitements doivent écrire en base. |
 
 Les feuilles de style de l'environnement doivent être installées (elles le sont après une [installation](./install-and-layout.md) standard).
 
@@ -117,20 +124,20 @@ Autour d'eux :
 
 ---
 
-## Depuis les paramètres \{#from-the-settings\}
+## Depuis le menu \{#from-the-menu\}
 
-Quand *Demo instance* vaut `Y`, l'onglet **Directories** des [paramètres globaux](../configuration/system/global.md) affiche un bloc **Demo corpus** :
+**Paramétrage → Administration → Corpus de démonstration** lance la tâche **Corpus de démonstration NomaUBL**. **Lancer** demande :
 
-| Champ | Défaut | Description |
+| Paramètre | À la livraison | Effet |
 |---|---|---|
-| **Invoices** | `300` | Nombre de factures produites. |
-| **Months** | `6` | Période couverte, qui se termine au mois en cours. |
-| **Seed** | `2026` | Même graine, même corpus. |
-| **Sources** | `ubl,jde,pdf,recv` | Parmi `ubl`, `jde`, `pdf`, `recv` (factures reçues). |
+| **Remplir le corpus de démonstration, ou le réinitialiser (retire ce que la démo a fait)** | `fill` | `fill` produit des factures fictives par les vrais traitements de NomaUBL ; `reset` retire toutes les factures, enveloppes, notifications, fichiers et documents produits par la démo sur l'instance — sans retour possible. |
+| **Factures (remplir)** | 300 | Le nombre de factures. |
+| **Mois, jusqu'à ce mois-ci (remplir)** | 6 | Le nombre de mois couverts. |
+| **Graine : même graine, même corpus (remplir)** | 2026 | La même graine donne les mêmes factures. |
+| **Sources : parmi ubl, jde, pdf, recv (remplir)** | `ubl,jde,pdf,recv` | Les types de source d'où viennent les factures. |
+| **Environnement (vide : le principal)** | — | L'environnement NomaUBL rempli ou réinitialisé. |
 
-**Fill the demo corpus** et **Reset the demo corpus** s'exécutent en tâche de fond avec la fenêtre de progression habituelle. La réinitialisation demande confirmation et retire toutes les factures, enveloppes, lignes de notification, fichiers et documents créés par la démonstration sur l'instance. Enregistrer les paramètres avant de remplir le corpus.
-
-Ce bloc reste en anglais dans l'application.
+L'exécution refuse, sans rien lancer, quand l'instance n'est pas une instance de démonstration ou n'écrit pas dans sa base (*Update DB*). Sinon, elle suit la tâche de fond de NomaUBL jusqu'au bout, en inscrit l'avancement et le résultat dans le journal de l'exécution, et échoue quand la tâche de NomaUBL échoue. Elle agit toujours au nom du compte de l'application — voir [Installer l'application](./application.md#as-liberty) — et est réservée au rôle *Administrateur de la facturation électronique*.
 
 ---
 
@@ -142,7 +149,7 @@ java -jar nomaubl.jar -demo /opt/nomaubl/demo/config/config.json [--seed N] [--i
 
 | Option | Effet |
 |---|---|
-| **`--seed`**, **`--invoices`**, **`--months`**, **`--sources`** | Comme dans le bloc des paramètres. |
+| **`--seed`**, **`--invoices`**, **`--months`**, **`--sources`** | Comme les paramètres de la tâche. |
 | **`--companies`** / **`--customers`** | Nombre de sociétés émettrices (5) et d'acheteurs (30). |
 | **`--from <aaaa-MM>`** | Premier mois de la période, à la place de *Months* compté depuis aujourd'hui. |
 | **`--out <dossier>`** | Dossier des fichiers produits. |

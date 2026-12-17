@@ -166,6 +166,7 @@ L'application compile chaque `<page>.tsx` en `<page>.js` (esbuild, le JSX transf
 - L'export par défaut du module est une fonction qui reçoit ce dont sont faites les pages du framework — React, les composants partagés, la grille partagée (recherche, filtres, tri, regroupement, colonnes, export, vues enregistrées), le client d'API, le thème, la langue de l'interface — et renvoie le composant à afficher. La page n'importe rien : elle a donc l'apparence du reste de l'application. Les composants sont décrits dans [Composants des pages](./page-kit.md).
 - La grille partagée (`Grid`) reçoit les colonnes et les lignes de la page. Avec une fonction `detail`, une ligne peut être dépliée : chaque ligne reçoit un chevron, et ce que renvoie la fonction s'affiche sous la ligne — les dépendances d'un objet, une liste imbriquée.
 - `call('module:j_fonction', { … })` exécute une fonction de l'application et renvoie sa réponse ; l'appelant doit détenir `plugin:<cette référence>`.
+- **Une fonction qui ne fait que lire** est déclarée par son module, à côté du code : `READ_ONLY = frozenset({"j_review", "j_export"})`. La **Lecture** accordée par un rôle sur l'entrée de menu de la page — ou sur un écran dont les actions appellent cette fonction — la donne alors ; toute autre fonction demande **Lecture et modification**. Les fonctions d'une page sont relevées dans la page compilée, par leur nom écrit en entier (`'review:j_review'`) : un nom construit à l'exécution n'est pas vu. Un oubli de déclaration provoque un refus, jamais un droit de trop — voir [Rôles → Une page livrée par une application](../build/secure/roles-and-permissions.md#pages).
 - La page s'exécute dans la session de l'utilisateur : elle ne lit que ce que les permissions de celui-ci autorisent l'API à renvoyer.
 
 ### Ce que reçoit la page \{#page-contract\}
@@ -207,7 +208,7 @@ L'objet que reçoit la page est un contrat : un champ s'y ajoute, il n'est jamai
 | `PdfView`, `parseRegions` | Un PDF dessiné avec les zones tracées par un serveur ; avec `ui.DocDesigner` et `ui.BlockTree`, un concepteur de documents — voir [Composants des pages](./page-kit.md#designer). | 19 |
 | `upload`, `fetchFile`, `downloadFile`, `fileKind`, `sizeText` | Des fichiers envoyés à une fonction et un fichier qu'elle renvoie ; avec `ui.DropZone`, `ui.pickFiles` et `ui.FileViewer` — voir [Fichiers reçus et renvoyés par une fonction](#files). | 20 |
 
-#### Versions 21 à 24 \{#page-contract-latest\}
+#### Versions 21 à 25 \{#page-contract-latest\}
 
 | Champ | Fournit | Version |
 |---|---|---|
@@ -215,6 +216,7 @@ L'objet que reçoit la page est un contrat : un champ s'y ajoute, il n'est jamai
 | `Kpi` avec `small` | Une carte chiffrée compacte, pour une rangée de cartes — voir les [Composants des pages](./page-kit.md#figures). | 22 |
 | `askAssistant(question, { send })` | Une question posée à l'assistant depuis la page — voir [plus bas](#page-assistant). | 23 |
 | `useOpen()` avec `{ replace: true }` | Une route ouverte à la place de la page, son onglet fermé — voir [plus bas](#page-tab). | 24 |
+| `Diagram` avec `lines="picked"`, le `weight` d'une ligne, la carte d'un hôte | Le schéma d'une grande plateforme, lisible d'un coup d'œil — voir [plus bas](#page-diagram-large). | 25 |
 
 Les composants partagés de `ui` (`StageStrip`, `NavList`, `Stats`, `TickCards`, `EnvironmentsEditor`…) s'ajoutent sans version propre : une page vérifie la présence d'un composant récent (`ui.TickCards`) avant de s'en servir.
 
@@ -263,6 +265,14 @@ Une application qui gère ses propres droits — les actions qu'un utilisateur p
 #### Un schéma \{#page-diagram\}
 
 Pour représenter une plateforme ou un système, la fonction de l'application construit le modèle — des **groupes** (un niveau, dessiné en colonne, ou un hôte, dessiné en cadre dans son niveau), des **nœuds** (une carte dans un groupe : un type, un libellé, une seconde ligne, un état `ok` / `warn` / `down` / `unknown`, déclaré ou non, quelques badges) et des **liens** (d'une carte ou d'un cadre vers un autre, avec un libellé et l'*indice* sur lequel chacun repose) — puis le renvoie mis en page par `liberty.diagram.lay_out`, côté serveur. La page le dessine avec `<Diagram layout={answer.diagram} picked={id} onPick={(node) => …} words={{ ok, warn, down, unknown, undeclared }} />`, dans un conteneur qui a une hauteur : les niveaux en colonnes, une carte par élément avec son état, un contour en pointillés pour ce qui n'est pas déclaré, les liens sur leurs tracés, une légende, le zoom. Les mêmes coordonnées donnent l'image d'un rapport PDF : `liberty.diagram.render_svg` la dessine en couleurs d'impression, l'état sous forme de repère et de mot, chaque texte tronqué à la place disponible. Dans le PDF, une image placée sur une page en paysage occupe seule cette page : le titre écrit juste au-dessus l'y accompagne avec son numéro — la table des matières renvoie bien à cette page —, et le chapitre suivant commence sur une nouvelle page en portrait.
+
+##### Une grande plateforme \{#page-diagram-large\}
+
+Des dizaines de serveurs et des centaines de lignes masquent les cartes. Trois moyens gardent un tel schéma lisible :
+
+- **Le volume d'une ligne.** Un lien peut porter un `weight` — des appels, des sessions. Sa ligne est alors d'autant plus épaisse que sa part dans la plus grande ligne du même indice est élevée, et pâle sous le cinquième de celle-ci ; au-delà de 15 lignes, seules les 8 plus grandes de chaque indice gardent leur libellé, les autres l'affichent quand l'une de leurs cartes est choisie. La page et le PDF les dessinent de la même façon (`liberty.diagram.line_styles`). Sans poids, toutes les lignes sont dessinées à l'identique.
+- **Une carte par hôte.** `liberty.diagram.by_host(model)` donne le même schéma où chaque hôte devient une carte : ses cartes comptées par type (`1 application · 5 web`, avec les mots fournis par `kinds` dans le modèle), le pire de leurs états, et `members`, les cartes qu'elle remplace. Les lignes suivent : celles qui relient les deux mêmes hôtes sur le même indice n'en font plus qu'une, de poids égal à leur somme, avec pour libellé le total mis en forme par `totals` (`{n} calls`). `keep_open` désigne les hôtes qui restent dessinés en cadre.
+- **Les lignes de la carte choisie.** `<Diagram lines="picked" … />` ne dessine aucune ligne tant qu'aucune carte n'est choisie, puis celles de la carte choisie.
 
 #### Un fichier pour l'utilisateur \{#page-download\}
 

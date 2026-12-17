@@ -464,6 +464,8 @@ Dans l'éditeur d'action, la liste s'intitule **Valeurs passées**. Chaque ligne
 
 La **Valeur par défaut** d'un champ peut désigner un jour relatif à la date du jour : `today`, `today-7`, `today+30` — le champ s'ouvre sur ce jour (le premier jour d'un contrôle, une semaine en arrière ; une échéance, un mois plus tard). Une case à cocher affiche **Oui** ou **Non** à côté d'elle, pour qu'une question comme *Indiquer seulement ce qui serait fait* se lise correctement.
 
+Un champ à liste — une énumération ou un lookup — qui n'est pas obligatoire propose un choix vide. **Choix vide** (`empty_label`) indique ce que signifie l'absence de valeur — *Toutes les sociétés* —, et **Traductions du choix vide** (`empty_label_l`) le donne dans les autres langues ; laissé vide, le choix vide affiche la description de la liste elle-même, sinon *(aucun)*.
+
 Les valeurs saisies sont disponibles sous `INPUT.<nom>` pour l'action et pour toutes les étapes suivantes de la même chaîne. **Annuler** arrête la chaîne sans erreur.
 
 ### Le libellé dans les autres langues \{#translations\}

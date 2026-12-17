@@ -6,9 +6,9 @@ keywords: [NomaUBL, vues de liste, spécification, catalogue de colonnes, DataTa
 
 # Vues de liste
 
-L'éditeur **Vues de liste** est la page de configuration des grilles construites sur la table de données partagée — factures, e-documents, e-reporting, les vues du [Diagnostic](../application/diagnostics/overview.md), les tâches planifiées et leurs exécutions, les vues de la [référence développeur](../references/developer.md) et l'aperçu d'import de la [promotion](../management/promotion.md) ; la liste complète figure sous [Vues](#view-selector). Une spec JSON par vue pilote la forme des colonnes sur chaque grille — libellés, type, format, alignement, largeur, tri par défaut et la liste blanche des filtres — modifiable ici sans toucher au code.
+Le paramètre **Vues de liste** est la page de configuration des grilles construites sur la table de données partagée — factures, e-documents, e-reporting, les vues du [Diagnostic](../application/diagnostics/overview.md), les tâches planifiées et leurs exécutions, les vues de la [référence développeur](../references/developer.md) et l'aperçu d'import de la [promotion](../management/promotion.md) ; la liste complète figure sous [Vues](#view-selector). Une spec JSON par vue pilote la forme des colonnes sur chaque grille — libellés, type, format, alignement, largeur, tri par défaut et la liste blanche des filtres — modifiable ici sans toucher au code.
 
-Un second concept vit à côté de la spec : le **catalogue de colonnes**. Chaque vue livre un catalogue de toutes les colonnes que les tables sous-jacentes peuvent produire — le catalogue est la source de vérité de ce qui est adressable, la spec en sélectionne un sous-ensemble et le présente. Le picker `+ Ajouter une colonne` est juste une vue filtrée du catalogue.
+Un second concept vit à côté de la spec : le **catalogue de colonnes**. Chaque vue livre un catalogue de toutes les colonnes que les tables sous-jacentes peuvent produire — le catalogue est la source de vérité de ce qui est adressable, la spec en sélectionne un sous-ensemble et le présente. L'ajout d'une colonne se fait parmi les colonnes du catalogue que la liste n'affiche pas encore.
 
 :::info[Standard et vues enregistrées]
 La spécification d'une vue est la présentation **Standard** du sélecteur de vues de la liste. Par-dessus, chaque utilisateur enregistre ses propres [vues](../application/saved-views.md) — ordre, visibilité et largeur des colonnes, tri, filtres, période — parmi les colonnes que la spécification propose. La **Width** définie ici est la largeur par défaut de la colonne, celle que rétablit **Largeurs par défaut**.
@@ -18,139 +18,143 @@ La spécification d'une vue est la présentation **Standard** du sélecteur de v
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 470" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="lv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="lv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="lv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nllv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nllv-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nllv-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nllv-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="420" rx="14" fill="url(#lv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Vues de liste</text>
-  <rect x="690" y="30" width="90" height="22" rx="5" fill="url(#lv-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="735" y="45" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">💾 Enregistrer</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <rect x="240" y="80" width="120" height="22" rx="11" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1.5"/>
-  <text x="300" y="95" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">Factures</text>
-  <rect x="368" y="80" width="160" height="22" rx="11" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="448" y="95" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Erreurs d'intégration</text>
-  <rect x="536" y="80" width="120" height="22" rx="11" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="596" y="95" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">E-Reporting</text>
-  <rect x="664" y="80" width="116" height="22" rx="11" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="722" y="95" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Journal</text>
-
-  <rect x="240" y="116" width="540" height="48" rx="8" fill="rgba(74,158,255,0.06)" stroke="rgba(74,158,255,0.30)" strokeWidth="1"/>
-  <text x="252" y="134" fill="#4a9eff" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">view.invoices</text>
-  <rect x="360" y="124" width="80" height="14" rx="3" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="400" y="134" fill="#fb923c" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">override</text>
-  <text x="252" y="153" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Source : propriété db-nomaubl · retour au défaut embarqué sinon</text>
-
-  <rect x="240" y="174" width="540" height="22" rx="5" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="262" y="189" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">⠿ · NOM · LIBELLÉ EN · LIBELLÉ FR · TYPE · FORMAT · LARGEUR · VISIBLE · FILTRE · ⌫</text>
-
-  <rect x="240" y="200" width="540" height="28" rx="5" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="218" fill="#64748b" fontSize="12" fontFamily="system-ui, sans-serif">⠿</text>
-  <text x="270" y="218" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">statusCode</text>
-  <rect x="356" y="206" width="120" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="362" y="218" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Status</text>
-  <rect x="480" y="206" width="100" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="486" y="218" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Statut</text>
-  <text x="592" y="218" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">string</text>
-  <text x="630" y="218" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">badge</text>
-  <text x="668" y="218" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">90</text>
-  <rect x="696" y="206" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="703" y="217" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <rect x="720" y="206" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="727" y="217" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <text x="754" y="218" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-
-  <rect x="240" y="232" width="540" height="28" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="250" fill="#64748b" fontSize="12" fontFamily="system-ui, sans-serif">⠿</text>
-  <text x="270" y="250" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">customerName</text>
-  <rect x="356" y="238" width="120" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="362" y="250" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Customer</text>
-  <rect x="480" y="238" width="100" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="486" y="250" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Client</text>
-  <text x="592" y="250" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">string</text>
-  <text x="630" y="250" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">—</text>
-  <text x="668" y="250" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">180</text>
-  <rect x="696" y="238" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="703" y="249" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <rect x="720" y="238" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="727" y="249" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <text x="754" y="250" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-
-  <rect x="240" y="264" width="540" height="28" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="282" fill="#64748b" fontSize="12" fontFamily="system-ui, sans-serif">⠿</text>
-  <text x="270" y="282" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">grossAmount</text>
-  <rect x="356" y="270" width="120" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="362" y="282" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Total TTC</text>
-  <rect x="480" y="270" width="100" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="486" y="282" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Total TTC</text>
-  <text x="592" y="282" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">number</text>
-  <text x="630" y="282" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">amount</text>
-  <text x="668" y="282" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">120</text>
-  <rect x="696" y="270" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="703" y="281" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <rect x="720" y="270" width="14" height="14" rx="3" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <text x="754" y="282" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-
-  <rect x="240" y="296" width="540" height="28" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="250" y="314" fill="#64748b" fontSize="12" fontFamily="system-ui, sans-serif">⠿</text>
-  <text x="270" y="314" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace">logPaUuid</text>
-  <rect x="356" y="302" width="120" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="362" y="314" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">PA UUID</text>
-  <rect x="480" y="302" width="100" height="16" rx="3" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="486" y="314" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">UUID PA</text>
-  <text x="592" y="314" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">string</text>
-  <text x="630" y="314" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">—</text>
-  <text x="668" y="314" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">200</text>
-  <rect x="696" y="302" width="14" height="14" rx="3" fill="#0d1220" stroke="#334155" strokeWidth="1"/>
-  <rect x="720" y="302" width="14" height="14" rx="3" fill="#4a9eff" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="727" y="313" fill="white" fontSize="10" textAnchor="middle">✓</text>
-  <text x="754" y="314" fill="#f87171" fontSize="11" textAnchor="middle">×</text>
-
-  <rect x="240" y="340" width="180" height="26" rx="13" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="330" y="357" fill="#4a9eff" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="700">+ Ajouter une colonne</text>
-
-  <rect x="240" y="378" width="540" height="48" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="396" fill="#cbd5e1" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Choix depuis le catalogue de colonnes</text>
-  <text x="252" y="412" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">logSourceFile · logActivityCode · logBusinessUnit · logDueDate · logUser · logJobn …</text>
-
-  <rect x="20" y="80" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une carte par vue</text>
-  <text x="30" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">pliable, sélectionnable</text>
-  <line x1="220" y1="96" x2="240" y2="92" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#lv-arrow)"/>
-
-  <rect x="820" y="116" width="160" height="48" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="131" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">override / default</text>
-  <text x="830" y="144" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">badge selon l'état de</text>
-  <text x="830" y="156" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">stockage de la spec</text>
-  <line x1="820" y1="140" x2="780" y2="136" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#lv-arrow)"/>
-
-  <rect x="20" y="200" width="200" height="48" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Poignée ⠿</text>
-  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">réordonne les colonnes</text>
-  <text x="30" y="240" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">dans la grille</text>
-  <line x1="220" y1="224" x2="240" y2="220" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#lv-arrow)"/>
-
-  <rect x="20" y="340" width="200" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="355" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">+ Ajouter une colonne</text>
-  <text x="30" y="368" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">picker catalogue filtré</text>
-  <line x1="220" y1="356" x2="240" y2="353" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#lv-arrow)"/>
+  <rect x="220" y="18" width="760" height="422" rx="14" fill="url(#nllv-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Paramètres</text>
+  <rect x="240" y="62" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="284.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Paramètres</text>
+  <text x="341" y="77" fill="#94a3b8" fontSize="10.5" fontFamily="system-ui, sans-serif">Vues et affichage</text>
+  <text x="446.96000000000004" y="77" fill="#64748b" fontSize="10.5" fontFamily="system-ui, sans-serif">›</text>
+  <text x="458.96000000000004" y="77" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Vues de liste</text>
+  <rect x="899" y="62" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
+  <rect x="836" y="62" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="863.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copier</text>
+  <rect x="240" y="100" width="190" height="330" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="120" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">FACTURATION ÉLECTRONIQUE</text>
+  <rect x="248" y="128" width="174" height="34" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="142" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">E-documents</text>
+  <text x="256" y="155" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">19 colonnes · doc</text>
+  <rect x="248" y="168" width="174" height="34" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="182" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">E-reporting</text>
+  <text x="256" y="195" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">11 colonnes · rgukid</text>
+  <rect x="248" y="208" width="174" height="34" rx="6" fill="rgba(74,158,255,0.10)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="256" y="222" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Factures</text>
+  <text x="256" y="235" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">22 colonnes · fedoc</text>
+  <rect x="322" y="212" width="92" height="14" rx="7.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="368.0" y="222.2" fill="#fb923c" fontSize="7" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Présentation propre</text>
+  <text x="252" y="258" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">DIAGNOSTIC</text>
+  <rect x="248" y="266" width="174" height="34" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="280" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Échecs</text>
+  <text x="256" y="293" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">11 colonnes</text>
+  <rect x="248" y="306" width="174" height="34" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="320" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Journal des traitements</text>
+  <text x="256" y="333" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">6 colonnes · eventDate</text>
+  <text x="252" y="356" fill="#94a3b8" fontSize="8" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">TÂCHES</text>
+  <rect x="248" y="364" width="174" height="34" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="256" y="378" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Tâches planifiées</text>
+  <text x="256" y="391" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">9 colonnes · kind</text>
+  <text x="442" y="116" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Factures</text>
+  <rect x="737" y="102" width="223" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="848.5" y="116.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Reprendre la présentation de NomaUBL</text>
+  <rect x="442" y="126" width="170" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="493.0" y="141.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Tri et tailles</text>
+  <rect x="545" y="127" width="66" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="578.0" y="141.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Colonnes</text>
+  <rect x="442" y="162" width="518" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="179.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">COLONNE</text>
+  <text x="552" y="179.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ANGLAIS</text>
+  <text x="628" y="179.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FRANÇAIS</text>
+  <text x="700" y="179.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
+  <text x="752" y="179.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LARGEUR</text>
+  <text x="810" y="179.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MASQUÉE</text>
+  <text x="872" y="179.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FILTRE</text>
+  <rect x="442" y="194" width="518" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="210.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">statusCode</text>
+  <text x="552" y="210.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Status</text>
+  <text x="628" y="210.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Statut</text>
+  <text x="700" y="210.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">badge</text>
+  <text x="752" y="210.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">90</text>
+  <rect x="810" y="199.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="210.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="872" y="199.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="883.0" y="210.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="442" y="224" width="518" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="240.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">customerName</text>
+  <text x="552" y="240.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Customer</text>
+  <text x="628" y="240.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Client</text>
+  <text x="700" y="240.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">string</text>
+  <text x="752" y="240.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">180</text>
+  <rect x="810" y="229.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="240.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="872" y="229.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="883.0" y="240.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="442" y="254" width="518" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="270.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">grossAmount</text>
+  <text x="552" y="270.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Total</text>
+  <text x="628" y="270.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Total TTC</text>
+  <text x="700" y="270.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">amount</text>
+  <text x="752" y="270.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">120</text>
+  <rect x="810" y="259.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="270.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="872" y="259.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="883.0" y="270.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="442" y="284" width="518" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="452" y="300.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">logPaUuid</text>
+  <text x="552" y="300.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">PA UUID</text>
+  <text x="628" y="300.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">UUID PA</text>
+  <text x="700" y="300.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">string</text>
+  <text x="752" y="300.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">200</text>
+  <rect x="810" y="289.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="821.0" y="300.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="872" y="289.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="883.0" y="300.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="442" y="320" width="128" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="506.0" y="334.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">+ Ajouter une ligne</text>
+  <rect x="578" y="320" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="631.0" y="334.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Modifier en lot</text>
+  <rect x="692" y="320" width="122" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="753.0" y="334.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Monter / Descendre</text>
+  <rect x="20" y="110" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="125" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Listes groupées</text>
+  <text x="30" y="138" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">colonnes · tri par défaut</text>
+  <line x1="200" y1="127.0" x2="248" y2="130" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nllv-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Présentation propre</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">colonnes de l'installation</text>
+  <line x1="200" y1="267.0" x2="300" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nllv-arrow)"/>
+  <rect x="1000" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Retour au standard</text>
+  <text x="1010" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">la présentation de NomaUBL</text>
+  <line x1="1000" y1="107.0" x2="950" y2="113" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nllv-arrow)"/>
+  <rect x="1000" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Deux étapes</text>
+  <text x="1010" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">tri et tailles · colonnes</text>
+  <line x1="1000" y1="177.0" x2="612" y2="138" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nllv-arrow)"/>
+  <rect x="1000" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Une ligne par colonne</text>
+  <text x="1010" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">libellés, type, largeur…</text>
+  <line x1="1000" y1="267.0" x2="950" y2="240" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nllv-arrow)"/>
+  <rect x="1000" y="350" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="365" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ajouter, déplacer, retirer</text>
+  <text x="1010" y="378" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">parmi les colonnes de NomaUBL</text>
+  <line x1="1000" y1="367.0" x2="814" y2="331" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nllv-arrow)"/>
 </svg>
 
 ---
 
 ## Vues \{#view-selector\}
 
-L'éditeur présente **une carte repliable par vue**. Une carte ne charge sa spec qu'à son ouverture ; **Save**, dans l'en-tête de la page Paramètres, enregistre toutes les modifications faites dans les cartes.
+Accès : **Paramétrage → Administration → Paramètres → Vues et affichage → Vues de liste** — c'est aussi l'étape *List Views* de la [Base NomaUBL](./database-connectors/nomaubl.md). Les listes sont présentées à gauche, groupées selon la partie de l'application qui affiche la grille, chacune avec son nombre de colonnes et son tri par défaut ; celles qui ont une présentation propre portent la marque **Présentation propre**. La liste choisie s'ouvre à côté, en deux étapes : **Tri et tailles** et **Colonnes**.
 
-Les cartes sont regroupées selon la partie de l'application qui affiche la grille, triées par nom à l'intérieur d'un groupe :
-
-| Groupe | Carte | Grille pilotée | Propriété |
+| Groupe | Liste | Grille pilotée | Propriété |
 |---|---|---|---|
 | **E-invoicing** | **E-Documents** | Liste [E-Documents](../application/edocuments.md) | `view.documents` |
 | | **E-Reporting** | [E-Reporting](../application/ereporting.md) | `view.ereporting` |
@@ -175,63 +179,47 @@ Les **exports Excel / CSV** de ces grilles écrivent une telle colonne sous la f
 
 La liste choisie pour une colonne codée des vues **Invoices**, **E-Documents** et **Integration Errors** donne aussi ses libellés à ce champ dans l'[Explorateur](../application/explorer.md).
 
-Un petit badge à côté du nom de vue indique si la spec active vient du défaut embarqué dans le JAR (`default`) ou d'une entrée stockée sur `db-nomaubl` (`override`) :
-
-- **default** — aucune propriété `view.<nom>` n'existe sur `db-nomaubl`. C'est le JSON embarqué dans `config/list-views/view.<nom>.json` qui pilote l'affichage. Enregistrer depuis l'éditeur écrit une propriété et fait basculer le badge en `override`.
-- **override** — une propriété a été stockée. L'éditeur lit la valeur stockée, la page lit la valeur stockée, le défaut embarqué est ignoré. **Reset to defaults** supprime la surcharge enregistrée ; la page revient alors au défaut embarqué.
+**Présentation propre** signale une liste dont la présentation est enregistrée sur `db-nomaubl` (`view.<nom>`) ; les autres suivent la présentation livrée par NomaUBL. **Reprendre la présentation de NomaUBL** supprime la présentation propre de la liste : la grille revient à la présentation standard.
 
 ---
 
-## Lignes de colonne
+## Colonnes \{#column-rows\}
 
-Chaque carte porte une table des colonnes actuellement dans la spec. Une ligne par colonne.
+L'étape **Colonnes** présente les colonnes de la liste dans une grille, une ligne par colonne, dans leur ordre à l'écran :
 
 | Colonne | Description |
 |---|---|
-| **⠿ (poignée)** | Glisser-déposer pour réordonner. L'ordre dans l'éditeur est l'ordre dans la grille. |
-| **Nom** | Le nom de colonne de la spec — doit correspondre à une colonne du catalogue de la vue. Lecture seule sur les lignes existantes (le nom est la clé de jointure avec le catalogue) ; modifiable uniquement à l'ajout via le picker. |
-| **Libellé EN / Libellé FR** | Les libellés affichés dans l'en-tête de la grille. `Libellé FR` est utilisé quand la locale active commence par `fr`, sinon `Libellé EN`. Les deux champs sont libres. |
-| **Type** | `string` / `number` / `date` / `datetime`. Pilote le tri et l'alignement par défaut des cellules. |
-| **Format** | Renderer optionnel : `date` / `datetime` / `amount` / `percent` / `badge`. Appliqué par-dessus le type. |
-| **Largeur** | Largeur en pixels passée au `<colgroup>` de la table. Les colonnes sans largeur se partagent l'espace horizontal restant. |
-| **Visible** | Bascule maître. Désactivé = la colonne est dans la spec mais cachée dans la grille (toujours interrogeable). |
-| **Filtre** | Liste blanche pour le panneau [Filtres avancés](#panneau-filtres-avances). Désactivé = aucune pastille de filtre n'est proposée pour cette colonne. |
-| **⌫ (retirer)** | Retire la colonne de la spec. L'entrée du catalogue est intacte — la rajouter plus tard reproduit la même forme. |
+| **Colonne** | L'une des colonnes que NomaUBL propose pour cette liste. Choisie à l'ajout, puis verrouillée. |
+| **Libellé anglais** · **Libellé français** | Les libellés de l'en-tête de la grille, le français quand l'interface est en français. Vides : les libellés de NomaUBL. |
+| **Type** · **Format** | Type (`string`, `number`, `date`, `datetime`) et rendu facultatif (`date`, `datetime`, `amount`, `percent`, `badge`). Vide : le type de NomaUBL. |
+| **Alignement** | Vide : selon le type. |
+| **Largeur** | En pixels ; vide s'ajuste au contenu. C'est la largeur par défaut de la colonne, celle que rétablit **Réinitialiser les largeurs**. |
+| **Masquée** | La colonne est dans la liste mais masquée (toujours interrogeable). |
+| **Filtre** | Proposée dans les [filtres avancés](#advanced-filters-panel) de la liste, relue sur le serveur. |
+| **Retour à la ligne** | Les valeurs longues passent sur plusieurs lignes. |
+| **Liste de valeurs** | Une [liste de référence](./reference-lists.md) ou une [liste personnalisée](./custom-lists.md) : chaque code s'affiche avec son libellé et ses codes sont proposés dans le filtre. |
 
-Le tri par défaut vit sur la spec mais se définit ailleurs (aujourd'hui en modifiant le JSON embarqué ou la propriété stockée directement ; un toggle UI est prévu pour une version future). Chaque vue livre un défaut adapté.
+Les lignes se modifient une à une dans leur fiche, ou toutes ensemble avec **Modifier en lot** ; le menu d'une ligne la monte, la descend ou la retire. **+ Ajouter une ligne** ajoute l'une des colonnes que NomaUBL propose pour la liste et qu'elle n'affiche pas encore — ses libellés et son type sont ceux de NomaUBL s'ils restent vides. Une modification part de la colonne telle qu'elle est enregistrée : les champs non modifiés gardent leur valeur.
 
----
-
-## + Ajouter une colonne
-
-Le bouton sous la liste des lignes ouvre le **picker du catalogue** — une liste recherchable de toutes les entrées de catalogue absentes de la spec courante. Chaque entrée affiche :
-
-| Champ | Contenu |
-|---|---|
-| **Nom** | Le nom de colonne dans le catalogue — c'est la valeur que la spec stocke. |
-| **Libellé** | Le libellé anglais par défaut proposé par le catalogue. Le libellé français dérive du `labelFr` du catalogue s'il existe ; les deux libellés sont modifiables une fois la colonne dans la spec. |
-| **Type** | `STRING` / `NUMBER` / `DATE` / `JDE_DATE` / `JDE_DATETIME`. Pilote le `type` par défaut de la ligne de spec. Les dates JDE intègrent un décodeur (julien ou composite UPMJ+UPMT). |
-
-Choisir une entrée insère une nouvelle ligne en bas de la table, amorcée avec les défauts du catalogue. **Enregistrer** valide ; la colonne apparaît dans la page au prochain rendu.
-
-Le catalogue lui-même est côté serveur et n'est pas modifiable depuis l'IHM. Ajouter une colonne réellement nouvelle (que le back-end ne sait pas projeter) demande une modification de code dans le handler Java.
+Les colonnes que NomaUBL propose pour une liste viennent du serveur et ne se modifient pas ici. Ajouter une colonne réellement nouvelle (que le serveur ne sait pas lire) demande une évolution de NomaUBL.
 
 ---
 
-## Ligne Défauts \{#ligne-defauts\}
+## Tri et tailles \{#defaults-row\}
 
-Au-dessus des lignes de colonne, chaque carte de vue a une ligne *Défauts* avec les réglages par vue qui s'appliquent en dehors de la forme des colonnes.
+L'étape **Tri et tailles** porte les réglages de la liste hors de ses colonnes :
 
 | Champ | Description |
 |---|---|
-| **Page size** | Taille de page initiale du paginateur TanStack en grille. Enregistrée sous `spec.defaultPageSize`. Vide = le réglage *Rows per page* de [Paramètres › Navigation & lists](./default-periods.md#lists) (50 si rien n'est choisi). |
-| **Max rows** | Limite stricte de la tranche chargée par un seul *Exécuter*. Les vues pilotées par spec fonctionnent en **mode hybride côté client** : chaque *Exécuter* charge une tranche limitée depuis le serveur et TanStack pagine / trie / filtre dans cette tranche — aucun aller-retour pendant la saisie dans la ligne de filtre par colonne. Enregistré sous `spec.maxRows`. Vide = le réglage *Rows loaded* de [Paramètres › Navigation & lists](./default-periods.md#lists) (100 000 si rien n'est choisi). Les vues livrées ne fixent ni l'un ni l'autre. |
+| **Trié par** · **Ordre** | La colonne sur laquelle la liste est triée à l'ouverture, en ordre croissant ou décroissant. |
+| **Lignes par page** | Taille de page initiale de la grille. Enregistrée sous `defaultPageSize`. |
+| **Lignes lues au plus** | Ce que le serveur envoie au plus par lecture ; la grille filtre, trie et pagine dedans. Enregistrée sous `maxRows`. |
 
-Quand le cap de la tranche est atteint pendant un *Exécuter*, la barre d'outils de la page affiche un message traduit `X / Y lignes` à côté du bouton *Exécuter* — indication que l'opérateur devrait affiner la plage de dates ou les *Filtres avancés* pour obtenir la tranche la plus pertinente. Le message est informatif ; la page continue de fonctionner.
+Quand la limite est atteinte lors d'une exécution, la barre d'outils affiche un avis `X / Y lignes` à côté du bouton Exécuter — une invitation à restreindre la période ou les *filtres avancés*. L'avis est informatif ; la page continue de fonctionner.
 
 ---
 
-## Panneau Filtres avancés \{#panneau-filtres-avances\}
+## Panneau Filtres avancés \{#advanced-filters-panel\}
 
 La liste blanche `filter: true` de la spec alimente une seconde IHM sur la page destination : le panneau **Filtres avancés** — pliable, indexé par nom de colonne de spec, avec un sélecteur d'opérateur par colonne (`contains`, `equals`, `≠`, `<`, `≤`, `>`, `≥`, `between`, `empty`, `not empty`). Le panneau émet un état brouillon ; un bouton **Exécuter** explicite le valide en `appliedFilters` — taper ne sature pas le back-end.
 
@@ -293,14 +281,14 @@ Le fichier de spec ressemble à ceci (extrait) :
 }
 ```
 
-Le `name` se joint à l'entrée de catalogue qui a la clé correspondante ; tout le reste de la ligne est de la présentation. Enregistrer depuis l'éditeur écrit la même forme sous `db-nomaubl.view.<nom>`. Réinitialiser la propriété — plus simple via `Configuration → Système → Global` quand il porte les propriétés JSON — fait basculer la page vers le défaut embarqué et le badge passe à `default`.
+Le `name` se joint à l'entrée de catalogue qui a la clé correspondante ; tout le reste de la ligne est de la présentation. Un enregistrement écrit la même forme sous `db-nomaubl.view.<nom>` ; **Reprendre la présentation de NomaUBL** la supprime.
 
 ---
 
 ## Conseils & bonnes pratiques
 
-- **Partir du défaut embarqué.** Chaque vue livre un défaut soigné ; ne modifier que quand un besoin spécifique apparaît. Le badge `override` signale à l'opérateur que la spec s'écarte de la configuration livrée.
-- **Utiliser le catalogue avant de demander une modification de code.** Quand la colonne souhaitée est déjà dans le catalogue (par ex. `logBusinessUnit`, `logDueDate`), `+ Ajouter une colonne` règle le sujet en quelques clics. Une modification de code n'est nécessaire que quand la colonne est absente du catalogue.
+- **Partir du défaut embarqué.** Chaque vue livre un défaut soigné ; ne modifier que quand un besoin spécifique apparaît. *Présentation propre* indique les listes qui s'écartent de la configuration livrée.
+- **Utiliser le catalogue avant de demander une modification de code.** Quand la colonne souhaitée est déjà dans le catalogue (par ex. `logBusinessUnit`, `logDueDate`), **+ Ajouter une ligne** de l'étape Colonnes règle le sujet en quelques clics. Une modification de code n'est nécessaire que quand la colonne est absente du catalogue.
 - **Garder la liste blanche de filtres courte.** Marquer toutes les colonnes `filter: true` encombre le panneau Filtres avancés — limiter la liste aux colonnes que les opérateurs interrogent réellement.
 - **Définir une largeur pour les colonnes qui en ont besoin.** Les badges de statut, les dates, les codes ont des largeurs naturelles ; les longues chaînes restent sans largeur pour prendre l'espace restant. `width` est aussi le `min-width` CSS de la colonne — une valeur trop grande écrase le reste de la grille.
-- **Caché ≠ retiré.** Mettre `Visible = désactivé` garde la colonne interrogeable par le panneau Filtres avancés. À utiliser pour les champs techniques que l'opérateur filtre sans avoir besoin de les lire.
+- **Caché ≠ retiré.** *Masquée* garde la colonne interrogeable par le panneau Filtres avancés. À utiliser pour les champs techniques que l'opérateur filtre sans avoir besoin de les lire.

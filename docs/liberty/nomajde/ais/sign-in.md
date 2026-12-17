@@ -91,6 +91,6 @@ An endpoint that signs in by itself — a call to `/tokenrequest` — needs the 
 
 1. *Liberty → Connectors → `ais_connection` → Test*, endpoint `get_token_for_ais`: `200` and a token. The Test signs in first; a refused sign-in shows AIS's status and message.
 2. Any read endpoint (a table, a form): rows come back.
-3. A Service with form steps — the [ERP integrations](../../../nomaubl/liberty/erp-integrations.md) in test mode, for example.
+3. A Service with form steps — the [ERP integrations](../../../nomaubl/management/erp-integrations.md) in test mode, for example.
 
 The Test tab sends the connector **as the editor holds it**: after a change of the file (an upgrade, a reload), close the connector and open it again before testing.

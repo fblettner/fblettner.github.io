@@ -1,18 +1,14 @@
 ---
-title: Intégrations ERP dans Liberty
-description: "NomaUBL dans Liberty — les factures saisies dans l'ERP : Paramétrage → Intégrations → Intégrations ERP (factures émises ou reçues, actives ou non par environnement, mode test, le service ERP qui saisit la facture et celui qui donne son numéro, les valeurs envoyées avec Insérer une valeur), les intégrations clients et fournisseurs livrées pour JD Edwards et leurs services, les contrôles faits avant l'appel à l'ERP, une facture refusée renvoyée mais jamais en double, le journal des intégrations, l'envoi d'une facture reçue et les outils ERP de l'assistant. Propre à Liberty."
-keywords: [NomaUBL, Liberty, intégration ERP, facture vers l'ERP, JD Edwards, AIS, comptabilité clients, comptabilité fournisseurs, pièce fournisseur, P03B11, P0411, numéros suivants, journal des intégrations, services, Studio, mode test, SAP, NetSuite, ERP spécifique]
+title: Intégrations ERP
+description: "NomaUBL — les factures saisies dans l'ERP : Paramétrage → Intégrations → Intégrations ERP (factures émises ou reçues, actives ou non par environnement, mode test, le service ERP qui saisit la facture et celui qui donne son numéro, les valeurs envoyées avec Insérer une valeur), les intégrations clients et fournisseurs livrées pour JD Edwards et leurs services, les contrôles faits avant l'appel à l'ERP, une facture refusée renvoyée mais jamais en double, le journal des intégrations, l'envoi d'une facture reçue et les outils ERP de l'assistant."
+keywords: [NomaUBL, intégration ERP, facture vers l'ERP, JD Edwards, AIS, comptabilité clients, comptabilité fournisseurs, pièce fournisseur, P03B11, P0411, numéros suivants, journal des intégrations, services, Studio, mode test, SAP, NetSuite, ERP spécifique]
 ---
 
-# Intégrations ERP dans Liberty
+# Intégrations ERP
 
-Une facture saisie dans Liberty, ou reçue par la plateforme, est aussi **saisie dans l'ERP de l'entreprise** : la facture client en comptabilité clients, la facture fournisseur sous forme de pièce en comptabilité fournisseurs, sous le même numéro dans les deux systèmes. **Paramétrage → Intégrations → Intégrations ERP** indique quel ERP reçoit quelles factures et ce qui lui est transmis ; **IT → Diagnostic → Journal des intégrations** conserve chaque envoi et sa réponse. JD Edwards est livré, prêt à régler ; tout autre ERP — SAP, NetSuite, un ERP spécifique — est atteint par ses propres services, sans code.
+Une facture saisie dans l'éditeur de factures, ou reçue par la plateforme, est aussi **saisie dans l'ERP de l'entreprise** : la facture client en comptabilité clients, la facture fournisseur sous forme de pièce en comptabilité fournisseurs, sous le même numéro dans les deux systèmes. **Paramétrage → Intégrations → Intégrations ERP** indique quel ERP reçoit quelles factures et ce qui lui est transmis ; **IT → Diagnostic → Journal des intégrations** conserve chaque envoi et sa réponse. JD Edwards est livré, prêt à régler ; tout autre ERP — SAP, NetSuite, un ERP spécifique — est atteint par ses propres services, sans code.
 
-:::info[Propre à Liberty]
-La facturation vers l'ERP — les [données de référence](./reference-data.md), la [saisie des factures dans l'éditeur](./invoicing.md), les modèles de facture et les intégrations ERP — appartient à l'application NomaUBL de Liberty ; les écrans de NomaUBL lui-même ne la proposent pas. NomaUBL garde son rôle habituel sur la facture : l'UBL, son contrôle, la plateforme et les statuts.
-:::
-
-Saisie d'une facture et éléments de comptabilisation : [Facturer depuis Liberty](./invoicing.md). Clients, fournisseurs, centres de coûts, comptes et codes TVA transmis à l'ERP : [Données de référence](./reference-data.md).
+Saisie d'une facture et éléments de comptabilisation : [Facturation](../application/invoicing.md). Clients, fournisseurs, centres de coûts, comptes et codes TVA transmis à l'ERP : [Données de référence](../application/reference-data.md).
 
 ---
 
@@ -134,8 +130,8 @@ Plusieurs intégrations peuvent être actives pour une même nature de facture :
 
 Une facture ne part vers l'ERP **que sur décision d'un utilisateur** :
 
-- **une facture client** saisie dans l'éditeur, à son enregistrement si **Envoyer à l'ERP à l'enregistrement** est coché — la case s'affiche quand une intégration de factures émises est active, et arrive cochée pour une facture partie d'un modèle de factures ERP — voir [Facturer depuis Liberty](./invoicing.md#integration). La réponse de l'ERP s'affiche aussitôt ;
-- **une facture fournisseur** saisie à la main, de la même façon, vers les intégrations de factures reçues — voir [Factures fournisseurs](./invoicing.md#supplier-invoices) ;
+- **une facture client** saisie dans l'éditeur, à son enregistrement si **Envoyer à l'ERP à l'enregistrement** est coché — la case s'affiche quand une intégration de factures émises est active, et arrive cochée pour une facture partie d'un modèle de factures ERP — voir [Facturation](../application/invoicing.md#integration). La réponse de l'ERP s'affiche aussitôt ;
+- **une facture fournisseur** saisie à la main, de la même façon, vers les intégrations de factures reçues — voir [Factures fournisseurs](../application/invoicing.md#supplier-invoices) ;
 - **toute facture, plus tard**, depuis sa page : menu **Plateforme → Envoyer à l'ERP** (présent quand une intégration de sa nature est active). Une facture émise part après confirmation ; une facture reçue ouvre d'abord [sa comptabilisation](#send-received) ;
 - depuis le [journal des intégrations](#log) (**Renvoyer**) ou l'[assistant](#assistant).
 
@@ -258,7 +254,7 @@ Un refus de l'ERP n'annule jamais la facture : elle reste enregistrée dans Noma
 
 | Champ (onglet *Envoi*) | Rôle |
 |---|---|
-| **Service qui donne le numéro** | Le service ERP qui numérote une nouvelle facture, quand l'ERP attribue les numéros (vide : le numéro de NomaUBL). La facture prend alors le numéro suivant de l'ERP **à son enregistrement, jamais avant** — l'éditeur affiche *Donné par l'ERP à l'enregistrement* —, si bien que la série ne comporte aucun trou ; voir [Le numéro donné par l'ERP](./invoicing.md#erp-number). Le numéro pris est journalisé *Numéro pris* ; en mode test, aucun numéro n'est pris. |
+| **Service qui donne le numéro** | Le service ERP qui numérote une nouvelle facture, quand l'ERP attribue les numéros (vide : le numéro de NomaUBL). La facture prend alors le numéro suivant de l'ERP **à son enregistrement, jamais avant** — l'éditeur affiche *Donné par l'ERP à l'enregistrement* —, si bien que la série ne comporte aucun trou ; voir [Le numéro donné par l'ERP](../application/invoicing.md#erp-number). Le numéro pris est journalisé *Numéro pris* ; en mode test, aucun numéro n'est pris. |
 | **Valeurs envoyées** | Ce que reçoit le service qui saisit la facture — [ci-dessous](#values-sent). |
 
 Quand plusieurs intégrations d'une même nature sont actives, la première qui désigne un service de numérotation numérote les nouvelles factures.
@@ -335,7 +331,7 @@ Avant l'exécution de tout service, quel que soit l'ERP, la facture est contrôl
 | **Les comptes des lignes** | Quand les valeurs envoyées lisent `{row.account}` : une ligne sans compte (sur la ligne, l'article ou la facture), ou avec un compte d'une autre société. |
 | **L'explication fiscale** | Un code fiscal envoyé sans son explication fiscale — le *Tax Explanation Code Invalid* de JD Edwards : le client ou le fournisseur en reçoit une dans le carnet d'adresses, ou les valeurs envoyées la fixent. |
 
-Une nouvelle facture numérotée par l'ERP passe par les mêmes contrôles **avant que le numéro soit pris**, ainsi que l'activité et le type de NomaUBL : un refus est signalé et aucun numéro n'est consommé — voir [Le numéro donné par l'ERP](./invoicing.md#erp-number).
+Une nouvelle facture numérotée par l'ERP passe par les mêmes contrôles **avant que le numéro soit pris**, ainsi que l'activité et le type de NomaUBL : un refus est signalé et aucun numéro n'est consommé — voir [Le numéro donné par l'ERP](../application/invoicing.md#erp-number).
 
 ---
 
@@ -569,7 +565,7 @@ Sur une facture reçue, **Plateforme → Envoyer à l'ERP** ouvre d'abord **sa c
 
 ## Demander à l'assistant \{#assistant\}
 
-L'[assistant](../../liberty/framework/ai-assistant.md) de Liberty — dans la conversation et par [MCP](../../liberty/framework/mcp.md) — dispose de deux outils ERP :
+L'[assistant](../../liberty/framework/ai-assistant.md) de Liberty Next — dans la conversation et par [MCP](../../liberty/framework/mcp.md) — dispose de deux outils ERP :
 
 - **`nomaubl_erp_status`** lit une facture face à l'ERP : émise ou reçue, chaque intégration active et la situation de la facture — *déjà intégrée* (le document de l'ERP), *prête*, ou *refusée* avant l'ERP et pourquoi —, les éléments de sa comptabilisation et ses derniers envois. Il n'envoie rien.
 - **`nomaubl_erp_send`** l'envoie, comme *Envoyer à l'ERP* : il propose une carte qui indique ce que fera chaque intégration, et rien ne part tant que l'utilisateur ne l'applique pas — proposé quand les outils d'écriture de l'assistant sont activés.
@@ -580,7 +576,7 @@ Trois guides conduisent l'assistant pas à pas : *Une facture et l'ERP : envoyé
 
 ## Accès
 
-**Paramétrage → Intégrations → Intégrations ERP** est réservé au rôle *Administrateur de la facturation électronique*. L'opérateur envoie les factures à l'ERP — depuis l'éditeur, la page d'une facture, *Renvoyer* et l'assistant — ; le lecteur et l'opérateur consultent le **journal des intégrations** — voir [Rôles](./setup.md#roles). Les tables correspondantes sont créées par **Créer les tables de nomaubl** — voir [Les tables de la facturation](./setup.md#invoicing-tables).
+**Paramétrage → Intégrations → Intégrations ERP** est réservé au rôle *Administrateur de la facturation électronique*. L'opérateur envoie les factures à l'ERP — depuis l'éditeur, la page d'une facture, *Renvoyer* et l'assistant — ; le lecteur et l'opérateur consultent le **journal des intégrations** — voir [Rôles](../configuration/security/roles.md). Les tables correspondantes sont créées par **Créer les tables de nomaubl** — voir [Les tables de la facturation](../installation/application.md#invoicing-tables).
 
 ---
 

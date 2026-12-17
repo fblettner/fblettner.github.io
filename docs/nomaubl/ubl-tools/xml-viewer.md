@@ -12,9 +12,9 @@ The page applies regardless of source system — JD Edwards, SAP, NetSuite or a 
 
 The viewer does no validation, no transformation and no submission — it is a deliberately lightweight tool, complementary to the more specialised screens:
 
-- For **transforming** a source XML into UBL: *UBL Tools → XSL Editor*.
-- For **validating** a UBL or source XML: *UBL Tools → Validate*.
-- For **inspecting an archived invoice** by document key: *Extract → Extract Archive*.
+- For **transforming** a source XML into UBL: the [XSL editor](./xsl-editor.md) (**Setup → Documents → XSL editor**).
+- For **validating** a UBL or source XML: [Validate only](./validate.md) (**Processing → Validate only**).
+- For **inspecting an archived invoice** by document key: [Processing → Extraction → Archive](../extract/extract-archive.md).
 
 ---
 

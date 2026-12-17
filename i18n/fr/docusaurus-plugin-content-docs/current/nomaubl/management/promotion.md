@@ -6,115 +6,123 @@ keywords: [NomaUBL, promotion, export, import, paquet, environnements, développ
 
 # Promotion
 
-La page **Promotion** transfère la configuration d'une instance à une autre — du développement vers la recette, de la recette vers la production — **élément par élément**, avec les fichiers utilisés par chaque élément. L'export produit un paquet ; l'import montre ce que le paquet modifierait, champ par champ, puis l'écrit après un instantané de version. Les clés propres à une instance — mots de passe, URL, hôtes, licence, nom de l'environnement… — **ne voyagent jamais** et ne sont jamais écrasées sur la cible.
+La page **Promotion** transfère la configuration d'une instance à une autre — du développement vers la recette, de la recette vers la production — **élément par élément**, avec les fichiers utilisés par chaque élément. Une promotion montre d'abord ce qu'elle changerait sur la cible, clé par clé, puis l'écrit après un instantané de version ; un paquet fait de même entre des instances qui ne communiquent pas. Les clés propres à une instance — mots de passe, URL, hôtes, licence, nom de l'environnement… — **ne voyagent jamais** et ne sont jamais écrasées sur la cible.
 
-Accès : **Gestion → Promotion**. La page s'ouvre sur trois cartes, une par tâche : **Construire un paquet** (choisir des éléments et leurs fichiers, télécharger un paquet ou le promouvoir directement vers une autre instance), **Importer un paquet** (appliquer un paquet à cette instance, après un aperçu) et **Historique** (les paquets exportés, importés et promus). La carte choisie est mise en évidence et sa vue s'affiche en dessous.
+Accès : **Paramétrage → Administration → Promotion**. La page a trois modes : **Préparer et promouvoir** (choisir des éléments et leurs fichiers, les vérifier et les promouvoir vers une autre instance, ou les télécharger en paquet), **Importer un paquet** (appliquer un paquet à cette instance, après son plan) et **Historique** (chaque export, import et promotion). Un bandeau rappelle ce qui ne voyage jamais.
 
 ---
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1200 444" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 482" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="pmofr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="pmofr-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="pmofr-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="pmofr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="promlf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="promlf-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="promlf-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="promlf-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="404" rx="14" fill="url(#pmofr-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="220" y="20" width="760" height="452" rx="14" fill="url(#promlf-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Promotion</text>
-  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Transférer documents, modèles PDF, listes, tâches, connecteurs et réglages d'une instance à l'autre.</text>
-  <rect x="240.0" y="80" width="232.0" height="60" rx="9" fill="rgba(74,158,255,0.14)" stroke="#4a9eff" strokeWidth="1.3"/>
-  <rect x="252.0" y="97.0" width="26" height="26" rx="5" fill="rgba(74,158,255,0.14)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="265.0" y="113.5" fill="#4a9eff" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⬇</text>
-  <text x="288.0" y="108.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Construire un paquet</text>
-  <text x="288.0" y="122.0" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="484.0" y="80" width="232.0" height="60" rx="9" fill="#0f1626" stroke="#334155" strokeWidth="1"/>
-  <rect x="496.0" y="97.0" width="26" height="26" rx="5" fill="rgba(168,85,247,0.14)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
-  <text x="509.0" y="113.5" fill="#c084fc" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⬆</text>
-  <text x="532.0" y="108.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Importer un paquet</text>
-  <text x="532.0" y="122.0" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif"></text>
-  <rect x="728.0" y="80" width="232.0" height="60" rx="9" fill="#0f1626" stroke="#334155" strokeWidth="1"/>
-  <rect x="740.0" y="97.0" width="26" height="26" rx="5" fill="rgba(255,159,10,0.14)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="753.0" y="113.5" fill="#fb923c" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">↺</text>
-  <text x="776.0" y="108.0" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Historique</text>
-  <text x="776.0" y="122.0" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif"></text>
-  <text x="288.0" y="122" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Choisir des éléments et leurs fichiers,</text>
-  <text x="288.0" y="133" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">télécharger un paquet ou le promouvoir</text>
-  <text x="532.0" y="122" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Appliquer un paquet à cette instance,</text>
-  <text x="532.0" y="133" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">après un aperçu</text>
-  <text x="776.0" y="122" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Les paquets exportés, importés</text>
-  <text x="776.0" y="133" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">et promus</text>
-  <rect x="240" y="154" width="470" height="250" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="250" y="164" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="260" y="178.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Filtrer les éléments…</text>
-  <rect x="252" y="195" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M254.5,200.5 L256.8,202.8 L260.8,198" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="269" y="204" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">DOCUMENT (2)</text>
-  <rect x="266" y="217" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M268.5,222.5 L270.8,224.8 L274.8,220" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="283" y="226" fill="#e2e8f0" fontSize="10" fontFamily="system-ui, sans-serif">invoices</text>
-  <text x="340" y="226" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">— Factures clients</text>
-  <rect x="282" y="232" width="117" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="340.5" y="243.2" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">pdf-template:standard</text>
-  <rect x="405" y="232" width="94" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="452.0" y="243.2" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">xsl/invoices.xsl</text>
-  <rect x="505" y="232" width="113" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="561.5" y="243.2" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">ubl/invoices-ubl.xsl</text>
-  <rect x="266" y="257" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="283" y="266" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif">credit_notes</text>
-  <text x="356" y="266" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">— Avoirs</text>
-  <rect x="252" y="285" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="269" y="294" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">PDF-TEMPLATE (1)</text>
-  <rect x="266" y="307" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M268.5,312.5 L270.8,314.8 L274.8,310" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="283" y="316" fill="#e2e8f0" fontSize="10" fontFamily="system-ui, sans-serif">standard</text>
-  <rect x="336" y="304" width="65" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="368.5" y="315.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">dépendance</text>
-  <rect x="252" y="335" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="269" y="344" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">API-CONNECTOR (3)  ›</text>
-  <rect x="252" y="357" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
-  <text x="269" y="366" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">LIST (29)  ›</text>
-  <rect x="722" y="154" width="238" height="250" rx="8" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1.2"/>
-  <text x="734" y="174" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Sélection</text>
-  <text x="734" y="192" fill="#94a3b8" fontSize="8" fontFamily="ui-monospace, monospace">1 élément(s), 1 dépendance(s), 3 fichier(s)</text>
-  <text x="734" y="212" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Mots de passe, secrets, URL, hôtes,</text>
-  <text x="734" y="225" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">licence… ne sont jamais exportés.</text>
-  <rect x="734" y="238" width="214" height="22" rx="5" fill="url(#pmofr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="841.0" y="252.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⬇ Exporter le paquet</text>
-  <rect x="734" y="268" width="214" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="841.0" y="282.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Vider la sélection</text>
-  <line x1="722" y1="304" x2="960" y2="304" stroke="#1f2937" strokeWidth="1"/>
-  <text x="734" y="324" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Promouvoir vers une instance</text>
-  <rect x="734" y="334" width="214" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="744" y="348.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Instance cible : TEST ▾</text>
-  <rect x="734" y="366" width="214" height="22" rx="5" fill="url(#pmofr-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="841.0" y="380.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Promouvoir…</text>
-  <rect x="20" y="88" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="103" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Trois cartes de mode</text>
-  <text x="30" y="116" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">construire · importer · historique</text>
-  <line x1="200" y1="105.0" x2="240" y2="105" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pmofr-arrow)"/>
-  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Arbre par type</text>
-  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">cocher un type pour tout prendre</text>
-  <line x1="200" y1="217.0" x2="252" y2="200" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pmofr-arrow)"/>
-  <rect x="20" y="395" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="410" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Dépendances</text>
-  <text x="30" y="423" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">fichiers et modèle PDF suivent</text>
-  <line x1="200" y1="412.0" x2="350" y2="319" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pmofr-arrow)"/>
-  <rect x="1000" y="160" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="175" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Compteur de sélection</text>
-  <text x="1010" y="188" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">éléments, dépendances, fichiers</text>
-  <line x1="1000" y1="177.0" x2="950" y2="190" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pmofr-arrow)"/>
-  <rect x="1000" y="230" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="245" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Exporter le paquet</text>
-  <text x="1010" y="258" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ZIP : manifeste, éléments, fichiers</text>
-  <line x1="1000" y1="247.0" x2="948" y2="249" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pmofr-arrow)"/>
-  <rect x="1000" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Promouvoir</text>
-  <text x="1010" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">directement vers une instance cible</text>
-  <line x1="1000" y1="347.0" x2="948" y2="376" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#pmofr-arrow)"/>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Transférer modèles, listes, tâches, connecteurs et paramètres vers une autre instance NomaUBL.</text>
+  <rect x="636" y="76" width="322" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="637" y="77" width="132" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="703.0" y="90.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Préparer et promouvoir</text>
+  <line x1="770" y1="81" x2="770" y2="93" stroke="#334155" strokeWidth="1"/>
+  <text x="827.0" y="90.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Importer un paquet</text>
+  <line x1="884" y1="81" x2="884" y2="93" stroke="#334155" strokeWidth="1"/>
+  <text x="921.0" y="90.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Historique</text>
+  <rect x="240" y="106" width="720" height="22" rx="6" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="250" y="121" fill="#4a9eff" fontSize="8.5" fontFamily="system-ui, sans-serif">Mots de passe, secrets, jetons, clés d'API, licence, URL, hôtes, utilisateurs et paramètres propres à l'environnement ne voyagent jamais.</text>
+  <rect x="240" y="138" width="380" height="314" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="248" y="146" width="364" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="258" y="160.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">Trouver un élément, ou un document qui l'utilise…</text>
+  <rect x="252" y="181" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="269" y="190" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">MODÈLES DE DOCUMENTS  1 sur 9</text>
+  <rect x="252" y="213" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M254.5,218.5 L256.8,220.8 L260.8,216" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="269" y="222" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
+  <text x="272" y="222" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">invoices</text>
+  <text x="272" y="236" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Factures JD Edwards</text>
+  <rect x="272" y="242" width="85" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="314.5" y="252.7" fill="#4a9eff" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">ubl/invoices.xsl</text>
+  <rect x="361" y="242" width="102" height="15" rx="7.5" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="412.0" y="252.7" fill="#4a9eff" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">template/invoice.rtf</text>
+  <rect x="252" y="271" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="269" y="280" fill="#cbd5e1" fontSize="10" fontFamily="system-ui, sans-serif"></text>
+  <text x="272" y="280" fill="#e2e8f0" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">credit_notes</text>
+  <text x="272" y="294" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">Avoirs JD Edwards</text>
+  <rect x="272" y="300" width="102" height="15" rx="7.5" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="323.0" y="310.7" fill="#94a3b8" fontSize="7.5" textAnchor="middle" fontFamily="system-ui, sans-serif">ubl/credit_notes.xsl</text>
+  <rect x="252" y="327" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M254.5,332.5 L256.8,334.8 L260.8,330" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="269" y="336" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">MODÈLES PDF  1 emporté</text>
+  <text x="272" y="354" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">invoices-modern</text>
+  <rect x="380" y="344" width="47" height="15" rx="7.5" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.40)" strokeWidth="1"/>
+  <text x="403.5" y="354.7" fill="#c084fc" fontSize="7.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">emporté</text>
+  <rect x="632" y="138" width="328" height="314" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="644" y="156" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SÉLECTION</text>
+  <text x="644" y="176" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">1 élément(s) · 1 emporté(s) · 3 fichier(s)</text>
+  <text x="644" y="202" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Instance cible</text>
+  <rect x="762" y="190" width="186" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="772" y="204.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">production  ▾</text>
+  <text x="644" y="234" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Ce que la cible a déjà</text>
+  <rect x="644" y="242" width="233" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="645" y="243" width="131" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="710.5" y="256.5" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Remplacer par les miens</text>
+  <line x1="777" y1="247" x2="777" y2="259" stroke="#334155" strokeWidth="1"/>
+  <text x="827.0" y="256.5" fill="#94a3b8" fontSize="8.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Garder les leurs</text>
+  <text x="644" y="286" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Commentaire</text>
+  <rect x="762" y="274" width="186" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="772" y="288.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Code d'exonération TVA</text>
+  <text x="644" y="322" fill="#4ade80" fontSize="8.5" fontFamily="system-ui, sans-serif">Vérifié sur production — rien d'écrit encore</text>
+  <rect x="644" y="330" width="304" height="20" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="654" y="343.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ÉLÉMENT OU FICHIER</text>
+  <text x="794" y="343.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LÀ-BAS</text>
+  <rect x="644" y="354" width="304" height="18" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="654" y="366.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">invoices</text>
+  <rect x="794" y="355.0" width="51" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="819.5" y="366.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">modifié</text>
+  <rect x="644" y="376" width="304" height="18" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="654" y="388.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">ubl/invoices.xsl</text>
+  <rect x="794" y="377.0" width="51" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="819.5" y="388.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">modifié</text>
+  <rect x="644" y="398" width="304" height="18" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="654" y="410.5" fill="#cbd5e1" fontSize="8.5" fontFamily="system-ui, sans-serif">invoices-modern</text>
+  <rect x="794" y="399.0" width="51" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="819.5" y="410.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">nouveau</text>
+  <rect x="644" y="422" width="127" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="707.5" y="436.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Télécharger en paquet</text>
+  <rect x="811" y="422" width="137" height="22" rx="5" fill="url(#promlf-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="879.5" y="436.5" fill="#e2e8f0" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Vérifier sur production</text>
+  <rect x="20" y="76" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="91" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Trois modes</text>
+  <text x="30" y="104" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">préparer, importer, historique</text>
+  <line x1="200" y1="93.0" x2="636" y2="87" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#promlf-arrow)"/>
+  <rect x="20" y="142" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="157" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Ce qui ne voyage jamais</text>
+  <text x="30" y="170" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">chaque instance garde les siens</text>
+  <line x1="200" y1="159.0" x2="240" y2="117" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#promlf-arrow)"/>
+  <rect x="20" y="220" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="235" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Éléments par nature</text>
+  <text x="30" y="248" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">leurs fichiers cochés avec eux</text>
+  <line x1="200" y1="237.0" x2="252" y2="236" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#promlf-arrow)"/>
+  <rect x="20" y="400" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="415" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Emporté</text>
+  <text x="30" y="428" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ce qu'un élément cite</text>
+  <line x1="200" y1="417.0" x2="410" y2="359" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#promlf-arrow)"/>
+  <rect x="1000" y="186" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="201" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Cible et politique</text>
+  <text x="1010" y="214" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Paramètres › Cibles de promotion</text>
+  <line x1="1000" y1="203.0" x2="948" y2="202" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#promlf-arrow)"/>
+  <rect x="1000" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Le plan de la cible</text>
+  <text x="1010" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nouveau, modifié, identique…</text>
+  <line x1="1000" y1="317.0" x2="948" y2="360" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#promlf-arrow)"/>
+  <rect x="1000" y="416" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="431" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Vérifier d'abord</text>
+  <text x="1010" y="444" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">puis Promouvoir, confirmé</text>
+  <line x1="1000" y1="433.0" x2="948" y2="433" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#promlf-arrow)"/>
 </svg>
 
 <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" style={{width: '100%', maxWidth: '760px', margin: '24px 0', fontFamily: 'system-ui, sans-serif'}}>
@@ -122,8 +130,8 @@ Accès : **Gestion → Promotion**. La page s'ouvre sur trois cartes, une par t�
   <rect x="10" y="30" width="200" height="110" rx="10" fill="rgba(74,158,255,0.08)" stroke="#4a9eff"/>
   <text x="110" y="55" textAnchor="middle" fontSize="14" fontWeight="700" fill="currentColor">Instance source</text>
   <text x="110" y="80" textAnchor="middle" fontSize="12" fill="currentColor">Exporter : cocher les éléments</text>
-  <text x="110" y="100" textAnchor="middle" fontSize="12" fill="currentColor">dépendances ajoutées</text>
-  <text x="110" y="120" textAnchor="middle" fontSize="12" fill="currentColor">Exporter le paquet</text>
+  <text x="110" y="100" textAnchor="middle" fontSize="12" fill="currentColor">ce qu'il emporte</text>
+  <text x="110" y="120" textAnchor="middle" fontSize="12" fill="currentColor">Télécharger en paquet</text>
   <line x1="210" y1="85" x2="280" y2="85" stroke="#4a9eff" strokeWidth="2" markerEnd="url(#pr-arrow)"/>
   <rect x="285" y="30" width="190" height="110" rx="10" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.6)"/>
   <text x="380" y="55" textAnchor="middle" fontSize="14" fontWeight="700" fill="currentColor">Paquet (.zip)</text>
@@ -144,13 +152,13 @@ Accès : **Gestion → Promotion**. La page s'ouvre sur trois cartes, une par t�
 
 | Type | Contenu de l'élément | Transféré avec lui |
 |---|---|---|
-| **Document** | Un [document](./documents.md). | Ses fichiers — XSL de pré-traitement, XSL d'indexation, RTF, XSLT UBL et son complément PDF (`.pdf.json`), Schematron spécifique — et le [modèle PDF](./pdf-templates.md) qu'il désigne. |
+| **Modèle de document** | Un [document](./documents.md). | Ses fichiers — XSL de pré-traitement, XSL d'indexation, RTF, XSLT UBL et son complément PDF (`.pdf.json`), Schematron spécifique — et le [modèle PDF](./pdf-templates.md) qu'il désigne. |
 | **Modèle PDF** | Un modèle PDF. | — |
 | **Formulaire de saisie** | Un [formulaire de saisie](../configuration/entry-forms.md) de l'éditeur de facture. | — (les droits des rôles restent propres à chaque environnement) |
 | **Liste** | Une [liste de référence](../configuration/reference-lists.md) ou une [liste personnalisée](../configuration/custom-lists.md). | — |
 | **Règle de notification** | Une [règle de notification](./notification-rules.md). | — |
-| **Analyse de l'Explorateur** · **Tableau de bord de l'Explorateur** | Une analyse ou un tableau de bord enregistré de l'[Explorateur](../application/explorer.md). | Un tableau de bord emporte les analyses de ses tuiles. |
-| **Rapport quotidien** · **Reprise auto** · **Contrôle cycle de vie** | Un [rapport quotidien](../sync/scheduled-jobs/daily-digest.md), une [reprise automatique](../sync/scheduled-jobs/auto-retry.md) ou un [contrôle du cycle de vie](../sync/scheduled-jobs/lifecycle-checks.md). | — |
+| **Analyses** · **Tableaux de bord** | Une analyse ou un tableau de bord enregistré de l'[Explorateur](../application/explorer.md). | Un tableau de bord emporte les analyses de ses tuiles. |
+| **Synthèses quotidiennes** · **Relances groupées** · **Contrôles de statut** | Un [rapport quotidien](../sync/scheduled-jobs/daily-digest.md), une [reprise automatique](../sync/scheduled-jobs/auto-retry.md) ou un [contrôle du cycle de vie](../sync/scheduled-jobs/lifecycle-checks.md). | — |
 | **Connecteur** | Un connecteur API, SQL, base de données ou FTP, sans ses secrets ni ses cibles. | — |
 | **Modèle de réglages** | E-invoicing, e-reporting, annuaire, dossiers surveillés, contrôles d'intégrité, requêtes de rapports ou file d'impression JDE, sans ses clés d'instance. | — |
 | **Fichier** | Le fichier commun des valeurs UBL par défaut (`ubl-defaults.xsl`, les valeurs propres à l'exploitant dans la XSL commune), et **chaque fichier utilisé par un document** — transformation, XSL, RTF, feuille UBL, Schematron client, mise en page PDF — listé par son chemin avec *Used by …* les documents qui l'utilisent. Un fichier peut être promu seul, par exemple une feuille partagée par plusieurs documents. | — |
@@ -159,13 +167,12 @@ Les paramètres globaux, l'authentification unique et les noms de colonnes rempl
 
 ---
 
-## Exporter
+## Préparer et promouvoir \{#export\}
 
-Depuis la carte **Construire un paquet** :
-
-1. **Cocher les éléments** dans l'arborescence, regroupés par type avec leur nombre. La case du type sélectionne tous les éléments visibles de ce type ; **Filtrer les éléments…** restreint l'arborescence.
-2. **Vérifier les dépendances** affichées sous chaque élément : les fichiers qu'il utilise et les éléments ajoutés avec lui. Le modèle PDF désigné par un document sélectionné est coché automatiquement et marqué *dépendance*.
-3. **Exporter le paquet** télécharge le ZIP. Le panneau latéral compte les éléments, dépendances et fichiers de la sélection ; **Vider la sélection** permet de repartir de zéro.
+1. **Cocher les éléments** dans la liste, regroupés par nature avec leur nombre (*1 sur 9*). La case d'une nature coche tous ses éléments ; *Trouver un élément, ou un document qui l'utilise…* restreint la liste.
+2. **Lire ce que chaque élément emporte**, affiché sous lui : les fichiers qu'il utilise et les éléments qu'il cite, cochés avec lui et marqués *emporté* — par exemple le modèle PDF désigné par un document choisi.
+3. Le panneau **Sélection** compte les éléments, ce qu'ils emportent et les fichiers (*1 élément(s) · 1 emporté(s) · 3 fichier(s)*) ; **Vider** permet de repartir de zéro.
+4. **Télécharger en paquet** enregistre la sélection en ZIP, pour une instance que celle-ci ne peut pas joindre ; pour l'envoyer directement à une autre instance, voir [Promouvoir vers une autre instance](#promote).
 
 ### Contenu du paquet
 
@@ -181,106 +188,80 @@ Mots de passe, secrets, jetons, clés d'API, licence, URL, hôtes, utilisateurs,
 
 ---
 
-## Importer
+## Importer un paquet \{#import\}
 
-Depuis la carte **Importer un paquet** :
+Le mode **Importer un paquet** lit un paquet exporté par une autre instance, présente son plan, puis l'applique :
 
-<div style={{border: '1px solid rgba(148,163,184,0.25)', borderRadius: '12px', padding: '16px', margin: '24px 0', fontFamily: 'system-ui, sans-serif', fontSize: '12.5px', overflowX: 'auto'}}>
-  <div style={{opacity: 0.7, fontFamily: 'monospace', fontSize: '11px', marginBottom: '8px'}}>Depuis DEV · version 10.24.1 · admin · 2026-10-24 09:15</div>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr minmax(200px, 280px)', gap: '12px'}}>
-    <table style={{width: '100%', borderCollapse: 'collapse'}}>
-      <thead><tr style={{textAlign: 'left', opacity: 0.7}}><th>Type</th><th>Élément</th><th>État</th><th>Modifications</th><th>Détail</th><th>Appliqué</th></tr></thead>
-      <tbody>
-        <tr><td>Document</td><td><code>invoices</code></td><td><span style={{color: '#f59e0b', fontWeight: 700}}>modifié</span></td><td>3</td><td></td><td></td></tr>
-        <tr><td>Modèle PDF</td><td><code>standard</code></td><td><span style={{fontWeight: 700, opacity: 0.7}}>identique</span></td><td>0</td><td></td><td></td></tr>
-        <tr><td>Fichier</td><td><code>xsl/invoices.xsl</code></td><td><span style={{color: 'rgb(50,215,75)', fontWeight: 700}}>nouveau</span></td><td>0</td><td></td><td></td></tr>
-      </tbody>
-    </table>
-    <div style={{border: '1px solid rgba(148,163,184,0.25)', borderRadius: '8px', padding: '10px', lineHeight: 1.6}}>
-      <b>Aperçu</b><br/>
-      <span style={{fontFamily: 'monospace', fontSize: '11px', opacity: 0.7}}>Éléments : 0 nouveaux, 1 modifiés, 1 identiques, 0 ignorés<br/>Fichiers : 1 nouveaux, 0 modifiés, 0 identiques, 0 ignorés</span><br/>
-      Éléments et fichiers modifiés<br/>
-      <span style={{display: 'inline-block', padding: '3px 8px', borderRadius: '6px', border: '1px solid rgba(148,163,184,0.3)'}}>Remplacer par le paquet ▾</span><br/>
-      <span style={{display: 'inline-block', marginTop: '6px', padding: '3px 8px', borderRadius: '6px', border: '1px solid rgba(148,163,184,0.3)', opacity: 0.6}}>Commentaire pour les instantanés et le journal</span><br/>
-      <span style={{display: 'inline-block', marginTop: '6px', padding: '3px 10px', borderRadius: '6px', background: '#4a9eff', color: '#fff'}}>✓ Appliquer</span>
-    </div>
-  </div>
-</div>
-
-1. **Choisir un paquet de promotion (.zip).** La page lit le manifeste — environnement d'origine, version, auteur, date — et calcule l'**aperçu** sans rien écrire.
-2. **Lire l'aperçu.** Chaque élément et chaque fichier reçoit un état : **nouveau**, **modifié**, **identique** ou **ignoré**. La grille indique le nombre de champs modifiés par élément ; une ligne ouvre la **comparaison des champs** — clé, changement (*défini*, *ajouté*, *modifié*, *supprimé*), valeur *Cible* et valeur *Paquet*.
-3. **Choisir la règle** appliquée aux éléments et fichiers modifiés :
-   - **Remplacer par le paquet** — les éléments et fichiers modifiés prennent la version du paquet ;
-   - **Conserver la cible, n'écrire que les nouveaux** — seuls les nouveaux éléments et fichiers sont écrits.
-4. **Saisir un commentaire**, repris dans les instantanés et le journal.
-5. **Appliquer** puis confirmer. Le panneau passe en **Résultat**, la colonne *Appliqué* signale ce qui a été écrit, et **Choisir un autre paquet** réinitialise la page.
+1. **Choisir un paquet…** (un `.zip`). La page lit le manifeste — environnement d'origine, version, auteur, date (*Origine …*) — et calcule ce qu'il changerait ici, sans rien écrire (*Ce qu'il changerait ici — rien d'écrit encore*).
+2. **Lire le plan.** Chaque élément et chaque fichier indique ce qu'il est **Là-bas** : *nouveau*, *modifié*, *identique*, *ignoré* ou *là-bas seulement*. **Différences** donne le nombre de clés modifiées ; une ligne ouvre la comparaison clé par clé — clé, changement (*défini*, *ajouté*, *modifié*, *retiré*), la valeur d'ici et celle du paquet.
+3. **Choisir le sort de ce que l'instance possède déjà** — **Remplacer par les miens** (la version du paquet est écrite) ou **Garder les leurs, ajouter les nouveaux** —, et un **Commentaire**, repris dans les instantanés et l'historique.
+4. **Appliquer i élément(s) et f fichier(s)** puis confirmer. La colonne *Appliqué* signale ce qui a été écrit (*Importé : … écrits*) ; **Choisir un autre paquet** permet de recommencer.
 
 Ce qu'écrit *Appliquer* :
 
 - chaque élément est **inséré ou mis à jour par son nom** dans son propre fichier de configuration ;
-- chaque fichier est écrit **après un instantané de version**, consultable et restaurable dans les [versions de fichiers](./file-versions.md) ;
+- chaque fichier est écrit **après un instantané de version**, consultable et restaurable dans les [versions des fichiers](./file-versions.md) ;
 - les clés d'instance déjà présentes sur la cible **conservent leur valeur** ;
-- l'import forme **une seule entrée du journal des versions**, avec son auteur et son commentaire.
-
-La grille est la table de données partagée ; sa vue figure dans l'éditeur des [vues de liste](../configuration/list-views.md).
+- l'import forme **une seule entrée de l'historique**, avec son auteur et son commentaire.
 
 ---
 
 ## Promouvoir vers une autre instance \{#promote\}
 
-Quand les deux instances peuvent communiquer, la sélection de la carte **Construire un paquet** est envoyée directement à une instance cible, sans manipuler de fichier ZIP. Le paquet est constitué comme pour un export, transmis à l'aperçu de la cible, puis à son import.
+Quand les deux instances peuvent communiquer, la sélection de **Préparer et promouvoir** est envoyée directement à une instance cible, sans manipuler de fichier ZIP. Le paquet est constitué comme pour un téléchargement, vérifié par la cible, puis importé chez elle.
 
-1. **Cocher les éléments** sous *Construire un paquet* (avec leurs dépendances).
-2. Sous **Promouvoir vers une instance**, en bas du panneau latéral de *Construire un paquet*, choisir l'**Instance cible** (la dernière utilisée est mémorisée) puis cliquer sur **Promouvoir…**.
-3. La fenêtre **Promouvoir vers …** affiche l'aperçu de la cible — nouveaux, modifiés, identiques, ignorés, avec les écarts par champ. Rien n'est encore écrit : *Promouvoir vérifie d'abord la sélection sur l'instance cible et montre ce qui y changerait ; rien n'est écrit avant votre confirmation.*
-4. Dans la même fenêtre, choisir la règle des **Éléments et fichiers modifiés** — *Remplacer par le paquet* ou *Conserver la cible, n'écrire que les nouveaux* — et un commentaire, puis cliquer sur **Promouvoir n élément(s) et n fichier(s)**. La cible prend un instantané de version avant chaque écriture, et ses clés d'instance conservent leur valeur. La fenêtre indique ensuite *Promue vers … : n élément(s) et n fichier(s) écrits*.
+1. **Cocher les éléments** (avec ce qu'ils emportent).
+2. Dans le panneau **Sélection**, choisir l'**Instance cible** (parmi *Paramètres › Cibles de promotion*), **Ce que la cible a déjà** — **Remplacer par les miens** ou **Garder les leurs, ajouter les nouveaux** — et un **Commentaire** (gardé dans les versions et l'historique de la cible).
+3. **Vérifier sur …** demande son plan à la cible — *nouveau*, *modifié*, *identique*, *ignoré*, *là-bas seulement*, les différences d'un élément modifié clé par clé —, sans rien écrire (*Vérifié sur … — rien d'écrit encore*).
+4. **Promouvoir i élément(s) et f fichier(s) vers …** écrit ensuite, après confirmation. La cible prend un instantané de version avant chaque écriture, et ses clés d'instance conservent leur valeur. La page affiche alors *Promu vers … : i élément(s) et f fichier(s) écrits*.
 
-L'export ZIP reste disponible pour les instances qui ne peuvent pas communiquer.
+**Télécharger en paquet** reste disponible pour les instances qui ne peuvent pas communiquer.
 
 ### Instances cibles \{#targets\}
 
-Les cibles se définissent une fois dans **Paramètres → Promotion targets** (domaine Platform) ; tant qu'aucune n'existe, l'en-tête des Paramètres propose **Add promotion targets**. Chaque cible comporte :
+Les cibles se définissent une fois dans **Paramétrage → Administration → Paramètres**, liste *Cibles de promotion* ; tant qu'aucune n'existe, la page le signale (*Aucune cible : ajoutez-en une dans Paramètres › Cibles de promotion*). Chaque cible comporte :
 
 | Champ | Description |
 |---|---|
-| **Name** | Affiché dans la liste des cibles de la page Promotion. |
-| **URL** | Racine de l'instance cible, avec son préfixe de chemin s'il y en a un (par exemple `https://test.example/nomaubl`). |
-| **Username** / **Password** | Compte sur la cible, qui doit y disposer de la fonctionnalité *Accès aux paramètres* ; vide quand la cible fonctionne sans authentification. Le mot de passe est enregistré encodé et décodé sur le serveur uniquement pour l'appel. |
-| **Check the server certificate** | Cochée par défaut. Quand une promotion échoue avec *The target's certificate is not trusted*, la cible a un certificat auto-signé ou interne : décocher l'option. |
+| **Instance** | Le nom de la cible, proposé dans la liste *Instance cible* de la page Promotion. |
+| **Adresse** | Racine de l'instance cible, avec son préfixe de chemin s'il y en a un (par exemple `https://test.example/nomaubl`). |
+| **Compte** / **Mot de passe (vide le garde)** | Compte sur la cible, qui doit y disposer de la fonctionnalité *Accès aux paramètres* ; vide quand la cible fonctionne sans authentification. *Mot de passe enregistré* indique si un mot de passe est gardé. Le mot de passe est enregistré encodé et décodé sur le serveur uniquement pour l'appel. |
+| **Vérifier son certificat** | Cochée par défaut. Quand une promotion échoue avec *The target's certificate is not trusted*, la cible a un certificat auto-signé ou interne : décocher l'option. |
 
-Le compte n'est jamais transmis au navigateur et ne voyage jamais dans un paquet. Cet éditeur reste en anglais dans l'application.
+Le compte n'est jamais transmis au navigateur et ne voyage jamais dans un paquet.
 
 ---
 
 ## Historique \{#history\}
 
-La carte **Historique** liste chaque paquet exporté, import appliqué et promotion appliquée sur l'instance, du plus récent au plus ancien :
+Le mode **Historique** liste chaque paquet exporté, import appliqué et promotion faite sur l'instance, du plus récent au plus ancien :
 
 | Colonne | Description |
 |---|---|
 | **Quand** | Date et heure. |
-| **Sens** | *Export*, *Import* ou *Promue*. |
-| **Contrepartie** | La cible d'une promotion, la source d'un import. |
-| **Auteur** | Qui l'a lancée. |
-| **Politique** | *replace* ou *keep*. |
+| **Quoi** | *Exporté*, *Importé* ou *Promu*. |
+| **Avec** | La cible d'une promotion, la source d'un import. |
+| **Par** | Qui l'a lancé. |
 | **Éléments** / **Fichiers** | Nombres. |
 | **Commentaire** | Le commentaire saisi. |
 
-Une ligne ouvre l'entrée avec son plan complet et ses écarts. Une instance source garde ses promotions, une cible ses imports. Chaque entrée est un fichier JSON du dossier `promotions` de l'environnement.
+Une ligne ouvre l'entrée avec son plan complet et ses différences ; **Historique** revient à la liste. Une instance source garde ses promotions, une cible ses imports. Chaque entrée est un fichier JSON du dossier `promotions` de l'environnement.
 
 ---
 
 ## Accès
 
-Accorder **Promotion** dans le groupe Gestion de la page [Rôles](../configuration/security/roles.md). Le droit Réglages est également requis.
+- Le rôle prédéfini *Administrateur de la facturation électronique* donne la page ; *Lecteur – toutes applications* l'ouvre sans rien modifier.
+- NomaUBL applique aussi ses propres droits : **Promotion** dans le groupe Gestion des [rôles](../configuration/security/roles.md) de NomaUBL, et le droit Réglages.
 
-Le *mode Package* des [versions de fichiers](./file-versions.md#mode-package) reste disponible pour les fichiers bruts rattachés à aucun élément.
+Le mode *Paquet* des [versions des fichiers](./file-versions.md#mode-package) reste disponible pour les fichiers bruts rattachés à aucun élément.
 
 ---
 
 ## Conseils & bonnes pratiques
 
-- **Promouvoir de l'environnement inférieur vers le supérieur.** Modifier en développement, vérifier en recette, puis importer le même paquet en production : le paquet garde la trace de ce qui a été transféré.
-- **Lire la comparaison avant d'appliquer.** Un élément *modifié* sur une clé inattendue signale souvent une modification faite directement sur la cible.
-- **Choisir Conserver la cible pour ajouter sans écraser**, par exemple pour apporter un nouveau document à une instance dont les documents existants ont été ajustés sur place.
+- **Promouvoir de l'environnement inférieur vers le supérieur.** Modifier en développement, vérifier en recette, puis promouvoir la même sélection en production : l'historique garde la trace de ce qui a été transféré.
+- **Vérifier sur la cible avant de promouvoir.** Le plan montre, clé par clé, ce que changerait une promotion avant toute écriture.
+- **Lire les différences avant d'appliquer.** Un élément *modifié* sur une clé inattendue signale souvent une modification faite directement sur la cible.
+- **Choisir « Garder les leurs, ajouter les nouveaux » pour ajouter sans écraser**, par exemple pour apporter un nouveau document à une instance dont les documents existants ont été ajustés sur place.
 - **Rédiger un commentaire explicite.** C'est le libellé des instantanés à restaurer si l'import doit être annulé.

@@ -1,18 +1,14 @@
 ---
-title: ERP integrations in Liberty
-description: "NomaUBL in Liberty — invoices entered in the ERP: Setup → Integrations → ERP integrations (issued or received invoices, on or off per environment, test mode, the ERP Service that enters the invoice and the one that gives its number, the values sent with Insert a value), the JD Edwards receivables and payables delivered with their Services, the checks made before the ERP is called, a refused invoice sent again but never twice, the Integration log, a received invoice's Send to the ERP and the assistant's ERP tools. Liberty only."
-keywords: [NomaUBL, Liberty, ERP integration, invoice to the ERP, JD Edwards, AIS, receivables, payables, voucher, P03B11, P0411, next numbers, integration log, Services, Studio, test mode, SAP, NetSuite, custom ERP]
+title: ERP integrations
+description: "NomaUBL — invoices entered in the ERP: Setup → Integrations → ERP integrations (issued or received invoices, on or off per environment, test mode, the ERP Service that enters the invoice and the one that gives its number, the values sent with Insert a value), the JD Edwards receivables and payables delivered with their Services, the checks made before the ERP is called, a refused invoice sent again but never twice, the Integration log, a received invoice's Send to the ERP and the assistant's ERP tools."
+keywords: [NomaUBL, ERP integration, invoice to the ERP, JD Edwards, AIS, receivables, payables, voucher, P03B11, P0411, next numbers, integration log, Services, Studio, test mode, SAP, NetSuite, custom ERP]
 ---
 
-# ERP integrations in Liberty
+# ERP integrations
 
-An invoice made in Liberty, or received through the platform, is also **entered in the company's ERP**: the customer invoice in the receivables, the supplier invoice as a voucher in the payables, under the same number in both systems. **Setup → Integrations → ERP integrations** says which ERP receives which invoices and what it is given; **IT → Diagnostics → Integration log** keeps every send and its answer. JD Edwards is delivered ready to set; any other ERP — SAP, NetSuite, a custom ERP — is reached through its own Services, without code.
+An invoice made in the invoice editor, or received through the platform, is also **entered in the company's ERP**: the customer invoice in the receivables, the supplier invoice as a voucher in the payables, under the same number in both systems. **Setup → Integrations → ERP integrations** says which ERP receives which invoices and what it is given; **IT → Diagnostics → Integration log** keeps every send and its answer. JD Edwards is delivered ready to set; any other ERP — SAP, NetSuite, a custom ERP — is reached through its own Services, without code.
 
-:::info[Liberty only]
-Invoicing into the ERP — the [reference data](./reference-data.md), the [invoice editor's invoicing](./invoicing.md), the invoice templates and the ERP integrations — belongs to NomaUBL's application in Liberty; NomaUBL's own screens do not have it. NomaUBL keeps what it always does with the invoice: the UBL, its validation, the platform and the statuses.
-:::
-
-How an invoice is made and what it is posted with: [Invoicing from Liberty](./invoicing.md). The customers, suppliers, business units, accounts and tax codes the ERP is sent: [Reference data](./reference-data.md).
+How an invoice is made and what it is posted with: [Invoicing](../application/invoicing.md). The customers, suppliers, business units, accounts and tax codes the ERP is sent: [Reference data](../application/reference-data.md).
 
 ---
 
@@ -134,8 +130,8 @@ Several integrations may be active for the same kind of invoice: an invoice is s
 
 An invoice goes to the ERP **only when a user says so**:
 
-- **a customer invoice** made in the editor, when it is saved with **Send to the ERP when saved** ticked — the box shows when an integration of issued invoices is active, and starts ticked for an invoice started from a template of ERP invoices — see [Invoicing from Liberty](./invoicing.md#integration). The ERP's answer is shown at once;
-- **a supplier invoice** entered by hand, the same way, to the integrations of received invoices — see [Supplier invoices](./invoicing.md#supplier-invoices);
+- **a customer invoice** made in the editor, when it is saved with **Send to the ERP when saved** ticked — the box shows when an integration of issued invoices is active, and starts ticked for an invoice started from a template of ERP invoices — see [Invoicing](../application/invoicing.md#integration). The ERP's answer is shown at once;
+- **a supplier invoice** entered by hand, the same way, to the integrations of received invoices — see [Supplier invoices](../application/invoicing.md#supplier-invoices);
 - **any invoice later**, from its page: menu **Platform → Send to the ERP** (shown when an integration of its kind is active). An issued invoice is sent after a confirmation; a received one first opens [what it is posted to](#send-received);
 - from the [Integration log](#log) (**Send again**) or the [assistant](#assistant).
 
@@ -258,7 +254,7 @@ The ERP's refusal never undoes the invoice: it stays saved in NomaUBL and is sen
 
 | Field (tab *Sending*) | What it says |
 |---|---|
-| **Service that gives the number** | The ERP Service that numbers a new invoice, when the ERP gives the numbers (blank: NomaUBL's number). The invoice then takes the ERP's next number **when it is saved, never before** — the editor shows *Given by the ERP when saved* —, so the series has no hole; see [The number from the ERP](./invoicing.md#erp-number). The number taken is logged as *Number taken*; in test mode none is taken. |
+| **Service that gives the number** | The ERP Service that numbers a new invoice, when the ERP gives the numbers (blank: NomaUBL's number). The invoice then takes the ERP's next number **when it is saved, never before** — the editor shows *Given by the ERP when saved* —, so the series has no hole; see [The number from the ERP](../application/invoicing.md#erp-number). The number taken is logged as *Number taken*; in test mode none is taken. |
 | **Values sent** | What the Service that enters the invoice receives — [below](#values-sent). |
 
 When several integrations of a kind are active, the first one that names a Service that gives the number numbers the new invoices.
@@ -335,7 +331,7 @@ Before any Service runs, whatever the ERP, the invoice is checked; a check that 
 | **The lines' accounts** | When the values sent read `{row.account}`: a line has no account (on the line, its item or the invoice), or an account of another company. |
 | **The tax explanation** | A tax code is sent without its tax explanation — JD Edwards' *Tax Explanation Code Invalid*: the customer or supplier is given one in the address book, or the values sent set it. |
 
-A new invoice whose number the ERP gives goes through the same checks **before the number is taken**, with NomaUBL's activity and type: a refusal is said and no number is used — see [The number from the ERP](./invoicing.md#erp-number).
+A new invoice whose number the ERP gives goes through the same checks **before the number is taken**, with NomaUBL's activity and type: a refusal is said and no number is used — see [The number from the ERP](../application/invoicing.md#erp-number).
 
 ---
 
@@ -569,7 +565,7 @@ On a received invoice, **Platform → Send to the ERP** first opens **what it is
 
 ## Ask the assistant \{#assistant\}
 
-Liberty's [assistant](../../liberty/framework/ai-assistant.md) — in the chat and over [MCP](../../liberty/framework/mcp.md) — has two ERP tools:
+The [assistant](../../liberty/framework/ai-assistant.md) of Liberty Next — in the chat and over [MCP](../../liberty/framework/mcp.md) — has two ERP tools:
 
 - **`nomaubl_erp_status`** reads one invoice and the ERP: issued or received, each active integration and where the invoice stands — *already integrated* (the ERP's document), *ready*, or *refused* before the ERP and why —, what it would be posted with, and its latest sends. It sends nothing.
 - **`nomaubl_erp_send`** sends it, as *Send to the ERP* does: it proposes a card saying what each integration will do, and nothing goes until the user applies it — offered when the assistant's write tools are on.
@@ -580,7 +576,7 @@ Three guides lead the assistant step by step: *An invoice and the ERP: sent, ref
 
 ## Access
 
-**Setup → Integrations → ERP integrations** belongs to the *E-invoicing administrator* role. The operator sends invoices to the ERP — from the editor, an invoice's page, *Send again* and the assistant —; the reader and the operator read the **Integration log** — see [Roles](./setup.md#roles). The tables behind them are created by **Create nomaubl's tables** — see [Invoicing tables](./setup.md#invoicing-tables).
+**Setup → Integrations → ERP integrations** belongs to the *E-invoicing administrator* role. The operator sends invoices to the ERP — from the editor, an invoice's page, *Send again* and the assistant —; the reader and the operator read the **Integration log** — see [Roles](../configuration/security/roles.md). The tables behind them are created by **Create nomaubl's tables** — see [The invoicing tables](../installation/application.md#invoicing-tables).
 
 ---
 

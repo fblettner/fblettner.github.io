@@ -6,7 +6,7 @@ keywords: [NomaUBL, rapport d'audit, audit facturation électronique, rapport de
 
 # Rapport d'audit
 
-La carte **Rapport d'audit** de la page [Rapports](./overview.md) mesure le déroulement de la facturation électronique sur une période : combien de factures ont été traitées, déposées, approuvées, rejetées ou refusées, ce qui attend encore une action, la durée de chaque étape, les erreurs rencontrées et leur traitement. Les chiffres viennent **uniquement des tables NomaUBL** au moment de la génération ; la plateforme n'est pas interrogée.
+Le **Rapport d'audit** mesure le déroulement de la facturation électronique sur une période : combien de factures ont été traitées, déposées, approuvées, rejetées ou refusées, ce qui attend encore une action, la durée de chaque étape, les erreurs rencontrées et leur traitement. Les chiffres viennent **uniquement des tables NomaUBL** au moment de la génération ; la plateforme n'est pas interrogée.
 
 Le rapport reste court quel que soit le volume — il ne liste aucune facture — et peut donc être transmis tel quel à une direction financière, à un auditeur ou à un comité de pilotage. Il s'applique à tout système source (JD Edwards, SAP, NetSuite ou ERP personnalisé).
 
@@ -16,153 +16,133 @@ Accès : **Rapports → Rapport d'audit**.
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1200 492" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 476" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="rpau-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="rpau-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="rpau-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="rpau-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+    <marker id="rpa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="rpa-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="rpa-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="rpa-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="760" height="452" rx="14" fill="url(#rpau-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Rapports</text>
-  <rect x="240.0" y="62" width="172.5" height="44" rx="8" fill="rgba(255,255,255,0.01)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="250.0" y="72" width="22" height="22" rx="6" fill="#4ade80" fillOpacity="0.18"/>
-  <text x="280.0" y="81" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Intégrité</text>
-  <text x="280.0" y="95" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Comparer à JDE, intégrer</text>
-  <rect x="422.5" y="62" width="172.5" height="44" rx="8" fill="rgba(255,255,255,0.05)" stroke="#fb923c" strokeWidth="1.4"/>
-  <rect x="432.5" y="72" width="22" height="22" rx="6" fill="#fb923c" fillOpacity="0.18"/>
-  <text x="462.5" y="81" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Rapport d'audit</text>
-  <text x="462.5" y="95" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Indicateurs d'une période</text>
-  <rect x="605.0" y="62" width="172.5" height="44" rx="8" fill="rgba(255,255,255,0.01)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="615.0" y="72" width="22" height="22" rx="6" fill="#4a9eff" fillOpacity="0.18"/>
-  <text x="645.0" y="81" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Rapport d'implémentation</text>
-  <text x="645.0" y="95" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Fonctionnement de l'instance</text>
-  <rect x="787.5" y="62" width="172.5" height="44" rx="8" fill="rgba(255,255,255,0.01)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="797.5" y="72" width="22" height="22" rx="6" fill="#8a93b0" fillOpacity="0.18"/>
-  <text x="827.5" y="81" fill="#e2e8f0" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">Rapport technique</text>
-  <text x="827.5" y="95" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Documentation développeur</text>
-  <rect x="240" y="120" width="250" height="300" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="254" y="142" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Réglages</text>
-  <text x="254" y="164" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PÉRIODE</text>
-  <rect x="254" y="172" width="222" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="264" y="186.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">📅 Mois dernier · Date d'émission ▾</text>
-  <text x="254" y="216" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DIRECTION</text>
-  <rect x="254" y="224" width="172" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="255" y="225" width="62" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="286.0" y="238.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Les deux</text>
-  <line x1="318" y1="229" x2="318" y2="241" stroke="#334155" strokeWidth="1"/>
-  <text x="345.0" y="238.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Émises</text>
-  <line x1="372" y1="229" x2="372" y2="241" stroke="#334155" strokeWidth="1"/>
-  <text x="399.0" y="238.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Reçues</text>
-  <text x="254" y="268" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOCIÉTÉS</text>
-  <rect x="254" y="276" width="222" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="264" y="290.5" fill="#475569" fontSize="9" fontFamily="system-ui, sans-serif">vide : toutes les sociétés visibles</text>
-  <text x="254" y="320" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LANGUE</text>
-  <rect x="254" y="328" width="123" height="22" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <rect x="255" y="329" width="62" height="20" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="286.0" y="342.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Français</text>
-  <line x1="318" y1="333" x2="318" y2="345" stroke="#334155" strokeWidth="1"/>
-  <text x="347.5" y="342.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">English</text>
-  <rect x="502" y="120" width="458" height="300" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="516" y="142" fill="#e2e8f0" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Contenu</text>
-  <text x="946" y="142" fill="#94a3b8" fontSize="8.5" textAnchor="end" fontFamily="system-ui, sans-serif">8 sections sur 8 · Toutes · Aucune</text>
-  <rect x="516.0" y="154.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="526.0" y="162" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M528.5,167.5 L530.8,169.8 L534.8,165" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="543.0" y="171" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="544.0" y="171" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Synthèse</text>
-  <text x="544.0" y="184" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Indicateurs vs période précédente</text>
-  <rect x="735.0" y="154.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="745.0" y="162" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M747.5,167.5 L749.8,169.8 L753.8,165" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="762.0" y="171" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="763.0" y="171" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Volumes</text>
-  <text x="763.0" y="184" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Par activité, société, document…</text>
-  <rect x="516.0" y="206.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="526.0" y="214" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M528.5,219.5 L530.8,221.8 L534.8,217" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="543.0" y="223" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="544.0" y="223" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Situation par statut</text>
-  <text x="544.0" y="236" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Statut courant à la génération</text>
-  <rect x="735.0" y="206.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="745.0" y="214" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M747.5,219.5 L749.8,221.8 L753.8,217" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="762.0" y="223" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="763.0" y="223" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Reste à traiter</text>
-  <text x="763.0" y="236" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Ce qui reste à traiter</text>
-  <rect x="516.0" y="258.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="526.0" y="266" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M528.5,271.5 L530.8,273.8 L534.8,269" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="543.0" y="275" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="544.0" y="275" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Cycle de vie et délais</text>
-  <text x="544.0" y="288" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Étapes et délais</text>
-  <rect x="735.0" y="258.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="745.0" y="266" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M747.5,271.5 L749.8,273.8 L753.8,269" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="762.0" y="275" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="763.0" y="275" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Erreurs et traitement</text>
-  <text x="763.0" y="288" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Constats, rejets, échecs</text>
-  <rect x="516.0" y="310.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="526.0" y="318" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M528.5,323.5 L530.8,325.8 L534.8,321" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="543.0" y="327" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="544.0" y="327" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Exploitation sur la période</text>
-  <text x="544.0" y="340" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Tâches, fichiers, notifications</text>
-  <rect x="735.0" y="310.0" width="211.0" height="46.0" rx="6" fill="rgba(74,158,255,0.10)" stroke="rgba(74,158,255,0.45)" strokeWidth="1"/>
-  <rect x="745.0" y="318" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
-  <path d="M747.5,323.5 L749.8,325.8 L753.8,321" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
-  <text x="762.0" y="327" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif"></text>
-  <text x="763.0" y="327" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Contrôles de cohérence</text>
-  <text x="763.0" y="340" fill="#94a3b8" fontSize="7.8" fontFamily="system-ui, sans-serif">Entre tables, en option JDE</text>
-  <rect x="240" y="432" width="122" height="22" rx="5" fill="url(#rpau-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="301.0" y="446.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Télécharger le PDF</text>
-  <rect x="370" y="432" width="66" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="403.0" y="446.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Markdown</text>
-  <rect x="452" y="440" width="200" height="6" rx="3" fill="#1f2937"/><rect x="452" y="440" width="110" height="6" rx="3" fill="#4a9eff"/>
-  <text x="662" y="447" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">En cours · 12 s · Cycle de vie et délais</text>
-  <rect x="20" y="66" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="81" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Cartes des rapports</text>
-  <text x="30" y="94" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une par rapport</text>
-  <line x1="200" y1="83.0" x2="240" y2="84" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpau-arrow)"/>
-  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Réglages</text>
-  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">à gauche</text>
-  <line x1="200" y1="187.0" x2="240" y2="180" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpau-arrow)"/>
-  <rect x="20" y="428" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="443" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">PDF ou Markdown</text>
-  <text x="30" y="456" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">copie gardée dans reports/</text>
-  <line x1="200" y1="445.0" x2="240" y2="443" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpau-arrow)"/>
-  <rect x="1000" y="126" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="141" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Toutes / Aucune</text>
-  <text x="1010" y="154" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">nombre de sections</text>
-  <line x1="1000" y1="143.0" x2="950" y2="142" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpau-arrow)"/>
-  <rect x="1000" y="240" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="255" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tuiles des sections</text>
-  <text x="1010" y="268" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">une ligne par section</text>
-  <line x1="1000" y1="257.0" x2="950" y2="250" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpau-arrow)"/>
-  <rect x="20" y="232" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="247" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Sélecteur de période</text>
-  <text x="30" y="260" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">mois dernier par défaut</text>
-  <line x1="200" y1="249.0" x2="254" y2="180" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpau-arrow)"/>
-  <rect x="1000" y="428" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="443" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Tâche en arrière-plan</text>
-  <text x="1010" y="456" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">l'avancement nomme l'étape</text>
-  <line x1="1000" y1="445.0" x2="820" y2="443" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpau-arrow)"/>
+  <rect x="220" y="20" width="760" height="426" rx="14" fill="url(#rpa-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <rect x="240" y="80" width="720" height="162" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Rapport d'audit</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Une période auditée depuis les tables de NomaUBL : indicateurs, volumes, statuts, erreurs.</text>
+  <text x="252" y="100" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">RÉGLAGES</text>
+  <rect x="837" y="88" width="111" height="22" rx="5" fill="url(#rpa-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="892.5" y="102.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Faire le rapport</text>
+  <line x1="240" y1="112" x2="960" y2="112" stroke="#1f2937" strokeWidth="1"/>
+  <text x="252" y="132" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PÉRIODE</text>
+  <rect x="252" y="138" width="130" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="262" y="152.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Mois dernier ▾</text>
+  <text x="400" y="132" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DATE</text>
+  <rect x="400" y="137" width="258" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="401" y="138" width="132" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="467.0" y="152.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Date de facture (BT-2)</text>
+  <line x1="534" y1="142" x2="534" y2="156" stroke="#334155" strokeWidth="1"/>
+  <text x="596.0" y="152.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Dernière mise à jour</text>
+  <text x="672" y="132" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SENS</text>
+  <rect x="672" y="137" width="172" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="673" y="138" width="62" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="704.0" y="152.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Les deux</text>
+  <line x1="736" y1="142" x2="736" y2="156" stroke="#334155" strokeWidth="1"/>
+  <text x="763.0" y="152.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Émises</text>
+  <line x1="790" y1="142" x2="790" y2="156" stroke="#334155" strokeWidth="1"/>
+  <text x="817.0" y="152.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Reçues</text>
+  <text x="858" y="132" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOCIÉTÉ</text>
+  <rect x="858" y="138" width="90" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="868" y="152.5" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Toutes les sociétés ▾</text>
+  <text x="252" y="182" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">LANGUE</text>
+  <rect x="252" y="187" width="123" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="253" y="188" width="62" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="284.0" y="202.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Français</text>
+  <line x1="316" y1="192" x2="316" y2="206" stroke="#334155" strokeWidth="1"/>
+  <text x="345.5" y="202.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">English</text>
+  <text x="395" y="182" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">FORMAT</text>
+  <rect x="395" y="187" width="103" height="24" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <rect x="396" y="188" width="37" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="414.5" y="202.5" fill="#4a9eff" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">PDF</text>
+  <line x1="434" y1="192" x2="434" y2="206" stroke="#334155" strokeWidth="1"/>
+  <text x="466.0" y="202.5" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="system-ui, sans-serif">Markdown</text>
+  <rect x="252" y="219" width="11" height="11" rx="2" fill="#0a0e1a" stroke="#475569" strokeWidth="1"/>
+  <text x="269" y="228" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Exécuter aussi les contrôles d'intégrité avec JD Edwards (plus long)</text>
+  <text x="240" y="264" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SECTIONS</text>
+  <text x="240" y="282" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">8 sur 8 cochées   Toutes   Aucune</text>
+  <rect x="240.0" y="292" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="250.0" y="300" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M252.5,305.5 L254.8,307.8 L258.8,303" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="267.0" y="309" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Synthèse</text>
+  <text x="267.0" y="324" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Indicateurs comparés à la période précédente</text>
+  <rect x="482.7" y="292" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="492.66666666666663" y="300" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M495.16666666666663,305.5 L497.46666666666664,307.8 L501.46666666666664,303" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="509.66666666666663" y="309" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Volumes</text>
+  <text x="509.66666666666663" y="324" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Par activité, société, document, type</text>
+  <rect x="725.3" y="292" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="735.3333333333333" y="300" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M737.8333333333333,305.5 L740.1333333333332,307.8 L744.1333333333332,303" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="752.3333333333333" y="309" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Situation par statut</text>
+  <text x="752.3333333333333" y="324" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Statut courant à la génération</text>
+  <rect x="240.0" y="340" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="250.0" y="348" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M252.5,353.5 L254.8,355.8 L258.8,351" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="267.0" y="357" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Reste à traiter, toutes périodes</text>
+  <text x="267.0" y="372" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Ce qui reste à traiter</text>
+  <rect x="482.7" y="340" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="492.66666666666663" y="348" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M495.16666666666663,353.5 L497.46666666666664,355.8 L501.46666666666664,351" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="509.66666666666663" y="357" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Cycle de vie et délais</text>
+  <text x="509.66666666666663" y="372" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Étapes atteintes et délais</text>
+  <rect x="725.3" y="340" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="735.3333333333333" y="348" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M737.8333333333333,353.5 L740.1333333333332,355.8 L744.1333333333332,351" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="752.3333333333333" y="357" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Erreurs et traitement</text>
+  <text x="752.3333333333333" y="372" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Constats, rejets, échecs</text>
+  <rect x="240.0" y="388" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="250.0" y="396" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M252.5,401.5 L254.8,403.8 L258.8,399" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="267.0" y="405" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Exploitation sur la période</text>
+  <text x="267.0" y="420" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Tâches, fichiers, notifications, e-reporting</text>
+  <rect x="482.7" y="388" width="234.7" height="42" rx="7" fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth="1"/>
+  <rect x="492.66666666666663" y="396" width="11" height="11" rx="2" fill="rgba(74,158,255,0.25)" stroke="#4a9eff" strokeWidth="1"/>
+  <path d="M495.16666666666663,401.5 L497.46666666666664,403.8 L501.46666666666664,399" fill="none" stroke="#4a9eff" strokeWidth="1.6"/>
+  <text x="509.66666666666663" y="405" fill="#e2e8f0" fontSize="9" fontFamily="system-ui, sans-serif">Contrôles de cohérence</text>
+  <text x="509.66666666666663" y="420" fill="#94a3b8" fontSize="8" fontFamily="system-ui, sans-serif">Entre les tables, en option JD Edwards</text>
+  <rect x="20" y="90" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="105" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Réglages</text>
+  <text x="30" y="118" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">ce que couvre le rapport</text>
+  <line x1="200" y1="107.0" x2="240" y2="100" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpa-arrow)"/>
+  <rect x="20" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Langue et format</text>
+  <text x="30" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">PDF, ou Markdown lu ici</text>
+  <line x1="200" y1="227.0" x2="252" y2="199" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpa-arrow)"/>
+  <rect x="20" y="304" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="319" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Sections en cartes</text>
+  <text x="30" y="332" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Toutes / Aucune, une ligne chacune</text>
+  <line x1="200" y1="321.0" x2="240" y2="324" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpa-arrow)"/>
+  <rect x="1000" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Faire le rapport</text>
+  <text x="1010" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">suivi étape par étape</text>
+  <line x1="1000" y1="97.0" x2="948" y2="99" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpa-arrow)"/>
+  <rect x="1000" y="218" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="233" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Option</text>
+  <text x="1010" y="246" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">affichée si sa section est cochée</text>
+  <line x1="1000" y1="235.0" x2="948" y2="224" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#rpa-arrow)"/>
 </svg>
 
-La page présente les **Réglages** à gauche, le **Contenu** à droite et la barre d'actions en dessous.
+La page présente les **Réglages**, avec **Faire le rapport**, puis les **Sections**.
 
 | Contrôle | Description |
 |---|---|
-| **Période** | Le [sélecteur de période](../../configuration/default-periods.md#period-picker) commun, **Mois dernier** par défaut. Comparée à la période précédente de même nature : un mois au mois précédent, d'autres dates au même nombre de jours juste avant. |
-| **Base de date** | Au pied du sélecteur de période : **Date d'émission (BT-2)** *(par défaut)* — une facture appartient à la période par sa date d'émission — ou **Dernière mise à jour**. Statuts et montants sont toujours ceux du jour de génération. |
-| **Direction** | **Les deux** *(par défaut)*, **Émises** ou **Reçues**. |
-| **Sociétés** | Une sélection multiple des sociétés (la [liste personnalisée](../../configuration/custom-lists.md#ready-made-lists) `list-companies`) ; vide = toutes les sociétés visibles par l'utilisateur connecté. La visibilité par société du rôle s'applique dans tous les cas. |
+| **Période** | Le sélecteur de période, **Mois dernier** par défaut. Comparée à la période précédente de même nature : un mois au mois précédent, d'autres dates au même nombre de jours juste avant. |
+| **Date** | **Date de facture (BT-2)** *(par défaut)* — une facture appartient à la période par sa date de facture — ou **Dernière mise à jour**. Statuts et montants sont toujours ceux du jour de génération. |
+| **Sens** | **Les deux** *(par défaut)*, **Émises** ou **Reçues**. |
+| **Société** | **Toutes les sociétés** *(par défaut)*, ou une société. |
 | **Langue** | **Français** ou **English** ; par défaut, la langue de l'interface. |
-| **Contenu** | Une tuile par section avec une ligne sur son contenu, toutes cochées par défaut ; l'en-tête indique le nombre (`8 sections sur 8`) et les liens **Toutes** / **Aucune**. |
-| **Exécuter aussi les contrôles d'intégrité SQL avec JDE (plus long)** | Dans la tuile *Contrôles de cohérence*, visible tant qu'elle est cochée. Exécute sur la période les contrôles configurés dans [Rapports d'intégrité](../../configuration/system/integrity-reports.md) et ajoute leur nombre d'écarts. Chaque contrôle interroge le système source. |
-| **Télécharger le PDF** / **Markdown** | Lance la génération **en arrière-plan**. Une barre de progression nomme l'étape en cours ; le fichier se télécharge à la fin et une copie est conservée dans `<appHome>/<env>/reports/nomaubl-audit-<date>-<heure>.pdf` ou `.md`. Le reste de l'application reste utilisable pendant ce temps. |
+| **Format** | **PDF** *(par défaut)* ou **Markdown**. |
+| **Sections** | Une carte par section avec une ligne sur son contenu, toutes cochées par défaut ; l'en-tête indique le nombre (`8 sur 8 cochées`) et les liens **Toutes** / **Aucune**. Au moins une section est requise. |
+| **Exécuter aussi les contrôles d'intégrité avec JD Edwards (plus long)** | Visible tant que *Contrôles de cohérence* est cochée. Exécute sur la période les contrôles paramétrés dans [Rapports d'intégrité](../../configuration/system/integrity-reports.md) et ajoute leur nombre d'écarts. Chaque contrôle interroge le système source. |
+| **Faire le rapport** | Lance la génération **en arrière-plan dans NomaUBL** et la suit : la page nomme l'étape en cours (`étape — faites / total`). À la fin, le fichier est téléchargé — *Télécharger à nouveau* le garde à portée de main — et NomaUBL en garde une copie dans son dossier de rapports (`<appHome>/<env>/reports/nomaubl-audit-<date>-<heure>.pdf` ou `.md`). Un rapport Markdown s'affiche aussi dans la page. |
 
 ---
 
@@ -241,7 +221,7 @@ Chaque contrôle compte les factures qui ne respectent pas une règle, sur la p�
 | À corriger et renvoyer sans suite | `213`, `9905`, `9907` ni traités ni vus. |
 | Réponse à l'acheteur attendue sans suite | `207`, `208`, `210` ni traités ni vus ; un avoir interne est obligatoire pour une facture refusée. |
 
-Avec l'option d'intégrité, suivent les **contrôles d'intégrité SQL avec JDE** et leur nombre d'écarts ; le détail se trouve dans l'onglet [Intégrité](./overview.md#integrite). L'ordre du cycle de vie et les événements de plateforme manquants localement sont couverts par le [contrôle quotidien du cycle de vie](../../sync/scheduled-jobs/lifecycle-checks.md).
+Avec l'option d'intégrité, suivent les **contrôles d'intégrité SQL avec JDE** et leur nombre d'écarts ; le détail se trouve dans [Contrôles d'intégrité](./overview.md#integrite). L'ordre du cycle de vie et les événements de plateforme manquants localement sont couverts par le [contrôle quotidien du cycle de vie](../../sync/scheduled-jobs/lifecycle-checks.md).
 
 ---
 
@@ -267,7 +247,7 @@ L'API produit le même rapport en arrière-plan : `POST /api/reports/audit/start
 
 ## Accès
 
-Le rapport fait partie de la page *Rapports* : accorder **Rapports** sur la page [Rôles](../../configuration/security/roles.md). Les chiffres suivent la visibilité par société de l'utilisateur connecté.
+Les rôles lecteur, opérateur et administrateur de la facturation électronique, ainsi que le rôle *Lecteur – toutes applications*, produisent le rapport d'audit. Les chiffres couvrent toutes les sociétés, ou celle choisie. Voir [Rôles](../../configuration/security/roles.md).
 
 ---
 

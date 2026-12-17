@@ -26,7 +26,7 @@ L'éditeur est organisé en **cinq étapes**, présentées sous forme de cartes 
 | **Webhooks** | *Signed* quand un secret partagé est renseigné, *Not set* sinon | URL du webhook entrant, secret partagé, chemins JSON et table de statuts pour les mises à jour poussées par la PA. |
 | **Test** | *Try an endpoint* | Exécuteur intégré pour appeler un endpoint avec des paramètres choisis et examiner la réponse. |
 
-Comme les autres éditeurs des Paramètres de NomaUBL, l'éditeur de connecteur est en anglais : les libellés sont cités tels quels.
+Accès : **Paramétrage → Administration → Paramètres → Connecteurs API**, puis le connecteur ; **+ Nouveau** sur l'accueil des Paramètres en crée un, **Copier** et **Retirer** dans sa barre le dupliquent ou le suppriment. Les points d'accès se modifient sous forme de [liste d'entrées](./settings-overview.md#lists-of-entries). Les libellés des champs, ceux de la référence des paramètres de NomaUBL, restent en anglais : ils sont cités tels quels.
 
 ---
 
@@ -231,7 +231,7 @@ Choix typique pour **JD Edwards AIS** et la plupart des API PA modernes — Noma
 Catalogue des endpoints HTTP accessibles via ce connecteur. Chaque endpoint est une carte qui affiche sa méthode, son nom et sa description ; un clic sur l'en-tête l'ouvre ou la referme. **+ Add endpoint** ajoute un endpoint, la **×** rouge d'une carte le supprime.
 
 :::tip[Endpoints attendus]
-Un bloc replié **Endpoints NomaUBL uses**, avec le nombre de ceux déjà configurés (par exemple `5/7`), liste les endpoints plateforme que NomaUBL connaît — *send* (`import`), *import status*, *invoice statuses*, leurs variantes `-selfbilled` (qui routent les documents d'auto-facturation / flux achats et retombent sur le flux standard), *resolve invoice*, *post status*, le dépôt d'e-reporting (`report-import`) et la vérification d'annuaire — en signalant ceux déjà configurés et en proposant un **ajout** en un clic pour ceux manquants : un endpoint requis passe plus difficilement inaperçu. Un clic sur le titre le déplie. Une mise à jour ajoute aussi à un connecteur livré les endpoints qui lui manquent et conserve ceux déjà présents (voir [Mise à jour](../installation/upgrade.md)).
+Les endpoints plateforme que NomaUBL connaît sont *send* (`import`), *import status* (`import-status`), *invoice statuses* (`invoice-statuses`), leurs variantes `-selfbilled` (qui routent les documents d'auto-facturation / flux achats et retombent sur le flux standard), *resolve invoice*, *post status*, le dépôt et l'accusé de l'e-reporting (`report-import`, `report-status`), le dépôt et l'accusé des statuts que NomaUBL transmet en CDAR (`cdar-import`, `cdar-status` — même recherche de flux que `report-status`) et la vérification d'annuaire. Sans `cdar-import`, les statuts sont construits et contrôlés mais pas transmis ; sans `report-status` ni `cdar-status`, leur accusé n'est pas suivi. Une mise à jour ajoute à un connecteur livré les endpoints qui lui manquent et conserve ceux déjà présents (voir [Mise à jour](../installation/upgrade.md)).
 :::
 
 Des **placeholders `{{param}}`** peuvent être utilisés dans les URLs, les en-têtes, les paramètres de requête et les corps. Trois placeholders sont disponibles d'emblée :
@@ -585,6 +585,8 @@ Un redémarrage JVM vide le cache mémoire de dédup (10 000 entrées × TTL 1 h
 ---
 
 ## Étape Test \{#test\}
+
+**Essayer la connexion** vérifie l'authentification du connecteur ; choisir ensuite un endpoint, renseigner ses paramètres et l'exécuter : le statut, l'adresse appelée, les valeurs lues dans la réponse et la réponse elle-même s'affichent. Un test exécute le connecteur **tel qu'enregistré** : enregistrer ou annuler les modifications au préalable.
 
 Exécuteur HTTP intégré : appeler un endpoint du connecteur avec des paramètres personnalisés et inspecter la réponse. Pratique pour valider une intégration avant de la lier à une action réglementaire ou à un job planifié.
 

@@ -8,7 +8,7 @@ keywords: [Liberty Next, test results, non-regression, test suite, passed, faile
 
 **Test results** answers one question at a glance: **do the tests pass?** It shows the totals of every suite, the history of the runs and, case by case, what the last run found.
 
-Access: **Liberty Next → Operate → Test results**, for the holders of `tests:view`. The tests themselves are written and played in [Logic → Tests](../framework/build/tests.md).
+Access: **Liberty Next → Operate → Test results**, or an application's menu, for the holders of a tests right (`tests:view`, `tests:run` or `tests:edit`). The tests themselves are written and played in [Logic → Tests](../framework/build/tests.md).
 
 ---
 

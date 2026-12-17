@@ -6,7 +6,7 @@ keywords: [NomaUBL, fetch invoices, BIP, BI Publisher, JD Edwards, JDE, batch pr
 
 # Fetch Invoices
 
-The **Fetch Invoices** editor controls which **JD Edwards BI Publisher (BIP)** jobs NomaUBL pulls in for processing. It is used by the batch import and the background scheduler to decide *which BIP outputs are eligible* and *how each one should be parsed*.
+The **JD Edwards print queue (BIP)** setting controls which **JD Edwards BI Publisher (BIP)** jobs NomaUBL pulls in for processing. Access: **Setup → Administration → Settings → Jobs & inbound → JD Edwards print queue (BIP)**; the last job taken on each host is in **BI Publisher watermarks** — see [Global › BIP print queue](./global.md#bip-print-queue). It is used by the batch import and the background scheduler to decide *which BIP outputs are eligible* and *how each one should be parsed*.
 
 A job is picked up once its BI Publisher output is done (`D`, `FD`). A job in **`FX`** — the UBE ran but the BI Publisher transformation failed — still stores its source XML, which is all the UBL flow needs: batch scans and single extracts in **input** (or both) mode accept it too. Output-only extracts keep `D` / `FD` and report an explicit error on an `FX` job.
 
@@ -92,32 +92,38 @@ This page is one of the **JDE-specific** parts of NomaUBL — it talks to a JD E
 
 ---
 
+## Default output types \{#output-types\}
+
+**Print queue defaults**, above the list, holds the **Default output types**: the BI Publisher output types taken when a batch runs in *output* or *both* mode — e.g. PDF and XML, to put the readable PDF in the UBL. None ticked: every type.
+
 ## BIP Report Filters
 
-A list of the BIP reports NomaUBL is allowed to pick up. Each row is a filter: NomaUBL only enqueues BIP jobs whose **Report** name (and optionally **Version**) matches one of the rows. If the table is **empty**, NomaUBL fetches **all jobs** — handy for testing, almost never what you want in production.
+**Reports taken** lists the BIP reports NomaUBL is allowed to pick up, one line per report. NomaUBL only enqueues BIP jobs whose **Report (UBE)** name (and **Version**, unless *Every version*) matches a line. If the list is **empty**, NomaUBL fetches **all jobs** — handy for testing, almost never what you want in production.
 
 ### Per-row fields
 
 | Column | Description |
 |---|---|
-| **Report** | Name of the BIP report (e.g. `R42565`). |
-| **Version** | Specific report version to allow (e.g. `FBL00001`). Disabled when **All Versions** is checked. |
-| **All Versions** | When ticked, every version of the report is accepted and the **Version** field is cleared / disabled. |
-| **Template** | The NomaUBL **document** used to **produce the PDF attachment** when generating the UBL from this BIP output. **Required** when the document type produces a UBL with a PDF attachment (the dropdown lists templates of type `document` defined in your environment — see *Configuration → Documents*). |
+| **Order** | Position of the line, set by NomaUBL. |
+| **Report (UBE)** | Name of the BIP report (e.g. `R42565`). |
+| **Version** | Specific report version to allow (e.g. `FBL00001`). Ignored when **Every version** is ticked. |
+| **Every version** | Every version of the report is accepted. |
+| **Processed through** | The NomaUBL **document template** the job is processed through (batches and scheduler) — the template that produces the PDF attached to the UBL. **Required** when the document type produces a UBL with a PDF attachment; see [Documents](../../management/documents.md). |
+| **Output types (none: the defaults)** | The output types taken for this report; none ticked: the default output types above. |
 
-Use the **+ Add Report** button to append a row, and the **×** button on a row to remove it.
+**+ Add row** adds a report, a line opens its form (*Report*) and its menu deletes it. A change starts from the line as it stands: the fields not changed keep their value.
 
 ### How it's used
 
 - **Batch processing** — when you run the import manually, only jobs whose Report (and Version, unless All Versions is set) match a row are queued.
 - **Scheduler** — when serve mode is enabled, the same filter applies on each polling tick.
-- **Template** — once a job matches, NomaUBL uses the configured **document** to produce the PDF that gets attached to the UBL during generation. The template provides the RTF / XSL chain defined in *Configuration → Documents*. It is **required** whenever the document type produces a UBL with a PDF attachment.
+- **Template** — once a job matches, NomaUBL uses the configured **document** to produce the PDF that gets attached to the UBL during generation. The template provides the RTF / XSL chain defined in [Documents](../../management/documents.md). It is **required** whenever the document type produces a UBL with a PDF attachment.
 
 ---
 
 ## Tips & best practices
 
 - **Always configure at least one filter in production.** Leaving the list empty pulls in every BIP job from the connected JDE environment, which is usually too broad.
-- **Use All Versions sparingly.** It's useful when you have many ad-hoc versions of the same report; otherwise, prefer pinning a specific Version per row so you know exactly what's being processed.
+- **Use *Every version* sparingly.** It's useful when you have many ad-hoc versions of the same report; otherwise, prefer pinning a specific Version per row so you know exactly what's being processed.
 - **One row per (Report, Version, Template) tuple.** If the same report needs different templates for different versions, add multiple rows.
-- **Don't forget to assign a Template.** A row without a template can still match jobs, but the UBL generation will fail to produce a PDF attachment when one is expected.
+- **Don't forget *Processed through*.** A row without a template can still match jobs, but the UBL generation will fail to produce a PDF attachment when one is expected.

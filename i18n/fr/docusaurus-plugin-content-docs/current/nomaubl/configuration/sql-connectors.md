@@ -26,7 +26,7 @@ L'éditeur présente ses **trois sections sous forme de cartes d'étape**, align
 
 ## Accès à l'éditeur
 
-- *Paramètres* → **+ Add SQL** dans l'en-tête de la page pour créer un nouveau connecteur SQL.
+- Accès : **Paramétrage → Administration → Paramètres → Connecteurs SQL**, puis le connecteur ; **+ Nouveau** sur l'accueil des Paramètres en crée un. Les requêtes se modifient sous forme de [liste d'entrées](./settings-overview.md#lists-of-entries).
 - Les connecteurs SQL existants sont des cartes du domaine **SQL connectors** de la navigation, avec un badge `sql` — un clic sur l'une d'elles ouvre l'éditeur.
 
 ---
@@ -237,7 +237,7 @@ Le strip des guillemets ne remplace **pas** la règle Oracle de comparaison non-
 
 ## Carte 3 — Test
 
-Un runner intégré qui exécute la requête sélectionnée sur la base cible et affiche le résultat.
+Un exécuteur intégré lance la requête choisie sur la base et en affiche les lignes. Un test exécute le connecteur **tel qu'enregistré** : enregistrer ou annuler les modifications au préalable.
 
 | Élément | Description |
 |---|---|
@@ -268,6 +268,8 @@ NomaUBL livre un connecteur **`jde-sql`** doté de requêtes prêtes à l'emploi
 | `getUDC` — *UDC values* | Non | Valeurs d'un code utilisateur (`F0005`) pour un code produit (`drsy`) et un type de code (`drrt`), en `CODE`, `LABEL_FR`, `LABEL_EN` — prêtes à alimenter une [liste personnalisée](./custom-lists.md). Utilise `{{ctlSchema}}`. |
 | `updateInvoiceStatus` — *Update invoice status* | Oui | Passe les lignes d'échéance d'une facture (`F03B11`, par `doc`, `dct`, `kco`) au statut de paiement `H` et suspend les relances (`RPDNLT = 'N'`), sauf les lignes déjà payées (`P`). Prévue pour une [action](../management/actions.md) sur une facture en litige. Utilise `{{schema}}`. |
 | `getCompanies` — *Companies* | Non | Sociétés JDE (`F0010`) avec leur nom, en `CODE`, `LABEL_FR`, `LABEL_EN`. Elle alimente la [liste personnalisée](./custom-lists.md#ready-made-lists) livrée `list-companies`, qui sert aux sélecteurs de société (déclaration de TVA, rapport d'audit, extraction, récupération des statuts). Utilise `{{schema}}`. |
+| `getPayments` — *Payments received* | Non | Encaissements imputés aux factures (`F03B14`) par date d'encaissement (`F03B13`), une ligne par encaissement et par facture, encaissements annulés exclus, sous la forme `DOC`, `DCT`, `KCO`, `PAYMENT_ID`, `PAYMENT_DATE`, `AMOUNT`, `CURRENCY`. Lue par la tâche des règlements, qui transmet le statut 212 Encaissée — voir [Facturation électronique › Règlements](./system/einvoicing.md#payments). Utilise `{{schema}}`. |
+| `getSupplierPayments` — *Supplier payments* | Non | Paiements faits aux fournisseurs (`F0413` / `F0414`) par date de paiement, une ligne par paiement et par facture fournisseur (`F0411`), avec l'identifiant fiscal du fournisseur (`F0101` : SIREN, SIRET ou numéro de TVA), paiements annulés exclus. Lue par la tâche des règlements, qui transmet le statut 211 Paiement transmis quand elle est choisie comme *Supplier payments query*. Utilise `{{schema}}`. |
 
 Une mise à jour ajoute les requêtes absentes du connecteur et conserve celles déjà présentes ; voir [Mise à jour](../installation/upgrade.md).
 

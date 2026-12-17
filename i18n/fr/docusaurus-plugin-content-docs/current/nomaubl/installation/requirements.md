@@ -207,6 +207,18 @@ Sans reverse proxy, NomaUBL sert uniquement HTTP sur le port configuré — acce
 
 ---
 
+## Liberty Next, pour l'application \{#application\}
+
+Les écrans sont ceux de l'application NomaUBL, installée dans **Liberty Next** — voir [Installer l'application](./application.md). Elle demande :
+
+| Élément | Détail |
+|---|---|
+| **Liberty Next** | Une installation dont la licence couvre NomaUBL. La page de l'application, dans **Liberty → Vue d'ensemble**, indique la version de Liberty Next qu'elle demande, comparée à celle en service. Voir [Installation de Liberty Next](../../liberty/installation/overview.md). |
+| **Réseau** | Le serveur Liberty Next atteint le port HTTP de chaque environnement NomaUBL — ou celui du [hub](./hub.md). |
+| **Base de NomaUBL** *(facultatif)* | Pour l'Explorateur de données et la facturation vers l'ERP : un compte qui lit les tables de NomaUBL et peut créer et alimenter celles de l'application — voir [La base de l'Explorateur de données](./application.md#explorer-database). |
+
+---
+
 ## Checklist pré-installation
 
 Avant `-install` :
@@ -217,6 +229,7 @@ Avant `-install` :
 - [ ] Le port HTTP choisi est libre.
 - [ ] (Optionnel) Le reverse proxy et le certificat TLS sont en place.
 - [ ] (Optionnel) L'unité systemd est rédigée (pour que l'installation soit la seule étape manuelle).
+- [ ] Liberty Next est installé, avec une licence qui couvre NomaUBL.
 
 Quand toutes les cases sont cochées, passer à [Installation et arborescence](./install-and-layout.md).
 

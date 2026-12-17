@@ -8,7 +8,7 @@ keywords: [NomaHub, NomaUBL, hub, environnement, démarrage, arrêt, redémarrag
 
 **NomaHub → NomaUBL** présente les environnements NomaUBL du hub choisi — chacun avec son processus, ses utilisateurs, sa licence et sa base, tous derrière l'adresse du hub. D'ici, un environnement est créé, démarré, arrêté, redémarré et mis à jour, ses réglages de démarrage modifiés et son journal consulté ; il est aussi **attaché** à Liberty : l'application NomaUBL le propose alors à ses utilisateurs.
 
-L'application NomaUBL de Liberty et l'usage d'un environnement par ses utilisateurs : voir [NomaUBL dans Liberty](../../nomaubl/liberty/overview.md).
+Présentation de NomaUBL et usage d'un environnement par ses utilisateurs : voir [NomaUBL](../../nomaubl/getting-started.md) et [Environnements](../../nomaubl/installation/application.md#environments).
 
 ---
 
@@ -184,7 +184,7 @@ Un environnement démarré mais non attaché n'est pas proposé aux utilisateurs
 - **le compte de Liberty** dans cet environnement et son mot de passe ;
 - **le secret d'utilisateur représenté** de cet environnement (son `global.actingUserSecret`), pour que chacun lise sa propre boîte.
 
-**Enregistrer** écrit le pool, le lie à l'application NomaUBL et recharge Liberty ; les utilisateurs choisissent ensuite l'environnement dans NomaUBL. **Modifier dans Liberty** rouvre ce formulaire sur un environnement déjà attaché. Les mêmes environnements figurent dans les [Environnements des applications](./application-environments.md) ; le choix par les utilisateurs : [Connecter Liberty à NomaUBL](../../nomaubl/liberty/setup.md).
+**Enregistrer** écrit le pool, le lie à l'application NomaUBL et recharge Liberty ; les utilisateurs choisissent ensuite l'environnement dans NomaUBL. **Modifier dans Liberty** rouvre ce formulaire sur un environnement déjà attaché. Les mêmes environnements figurent dans les [Environnements des applications](./application-environments.md) ; le choix par les utilisateurs : [Connecter Liberty à NomaUBL](../../nomaubl/installation/application.md).
 
 ---
 

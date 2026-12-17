@@ -1,194 +1,207 @@
 ---
 title: E-Documents
-description: "Browse every document captured in the NomaUBL archive — not only those that became invoices — with the archived source spool and the generated UBL, change the transaction type or edit the UBL of an invoice, and query the same archive over REST."
-keywords: [NomaUBL, e-documents, archive, documents, source spool, generated UBL, list-documents, REST API, JD Edwards, SAP, NetSuite, custom ERP]
+description: "Browse every document captured in the NomaUBL archive — not only those that became invoices — with the archived source XML and the generated UBL; from a row, change the transaction type, look up or set the platform UUID, send the invoice to its buyer by email, edit the UBL, download the converted file or extract and process it again; query the same archive over REST."
+keywords: [NomaUBL, e-documents, archive, documents, source XML, generated UBL, transaction type, PA UUID, platform UUID, send by email, list-documents, REST API, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # E-Documents
 
-The **E-Documents** page lists **every document captured in the archive** — not only the ones that became invoices. A spool that failed early, or a document type that never produces an invoice, is still here. It is the archive browser next to the [E-Invoicing](./invoices.md) list, which shows only invoices.
+**Daily → E-Documents** lists **every document captured in the archive** — not only the ones that became invoices. A spool that failed early, or a document type that never produces an invoice, is still here. It is the archive browser next to the [E-Invoicing](./invoices.md) list, which shows only invoices.
 
-Each row is a document as it was received; open it to see the **archived source spool** and, when the document became an invoice, the **generated UBL** — both formatted and downloadable.
+Each row is a document as it was received; open it to see the **archived source XML** and, when the document became an invoice, the **generated UBL**. Its menu acts on the stored document: transaction type, platform UUID, email to the buyer, UBL, converted file, a new run.
 
 ---
 
 ## At a glance
 
-<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 442" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <linearGradient id="edoc-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <marker id="edl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="edl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="edl-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="edl-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
-  <rect x="30" y="24" width="940" height="252" rx="14" fill="url(#edoc-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="50" y="52" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">E-Documents</text>
-  <rect x="640" y="38" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="652" y="53" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Activity · Customer · Source file</text>
-  <rect x="800" y="38" width="150" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="812" y="53" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Period range</text>
-  <line x1="30" y1="70" x2="970" y2="70" stroke="#1f2937" strokeWidth="1"/>
 
-  <text x="50" y="90" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DOCUMENT</text>
-  <text x="215" y="90" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
-  <text x="300" y="90" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CUSTOMER</text>
-  <text x="560" y="90" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif" textAnchor="end">AMOUNT</text>
-  <text x="640" y="90" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DOC DATE</text>
-  <text x="740" y="90" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SOURCE FILE</text>
-  <text x="910" y="90" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">→ PA</text>
-
-  <g fontFamily="ui-monospace, monospace" fontSize="10" fill="#cbd5e1">
-    <rect x="40" y="100" width="920" height="26" rx="5" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-    <text x="50" y="117">26000001CG00005</text><text x="215" y="117">RI</text><text x="300" y="117" fontFamily="system-ui, sans-serif">ACME Distribution</text><text x="560" y="117" textAnchor="end">4 500,00</text><text x="640" y="117">2026-07-02</text><text x="740" y="117">SPOOL_4281.xml</text><text x="915" y="117" fill="#4ade80">✓</text>
-
-    <rect x="40" y="132" width="920" height="26" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-    <text x="50" y="149">26000002CG00005</text><text x="215" y="149">RI</text><text x="300" y="149" fontFamily="system-ui, sans-serif">Beta Industries</text><text x="560" y="149" textAnchor="end">1 280,50</text><text x="640" y="149">2026-07-02</text><text x="740" y="149">SPOOL_4281.xml</text><text x="915" y="149" fill="#4ade80">✓</text>
-
-    <rect x="40" y="164" width="920" height="26" rx="5" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-    <text x="50" y="181">26000003DL00005</text><text x="215" y="181">DL</text><text x="300" y="181" fontFamily="system-ui, sans-serif">Gamma SARL</text><text x="560" y="181" textAnchor="end">—</text><text x="640" y="181">2026-07-01</text><text x="740" y="181">SPOOL_4280.xml</text><text x="915" y="181" fill="#64748b">—</text>
-  </g>
-
-  <rect x="40" y="204" width="920" height="56" rx="8" fill="rgba(74,158,255,0.05)" stroke="rgba(74,158,255,0.30)" strokeWidth="1"/>
-  <text x="54" y="226" fill="#4a9eff" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Open a document →</text>
-  <rect x="200" y="214" width="360" height="36" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="214" y="236" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Archived source spool — formatted · downloadable</text>
-  <rect x="576" y="214" width="360" height="36" rx="6" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="590" y="236" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Generated UBL (if it became an invoice) · downloadable</text>
+  <rect x="220" y="20" width="760" height="388" rx="14" fill="url(#edl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Documents</text>
+  <text x="240" y="66" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">Every document NomaUBL archived, turned into an invoice or not, the most recent first.</text>
+  <rect x="240" y="80" width="206" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="94.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Nov 1 – Nov 30, 2026 · Archived ▾</text>
+  <rect x="240" y="112" width="720" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
+  <text x="600.0" y="126.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">›  Advanced filters</text>
+  <rect x="240" y="144" width="200" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
+  <text x="250" y="158.5" fill="#475569" fontSize="10" fontFamily="system-ui, sans-serif">Search…</text>
+  <rect x="450" y="144" width="50" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
+  <text x="475.0" y="158.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Run</text>
+  <text x="960" y="159" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">first 500 of 12 480</text>
+  <rect x="240" y="176" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif"></text>
+  <text x="272" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DOC</text>
+  <text x="324" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DCT</text>
+  <text x="396" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">COMPANY</text>
+  <text x="456" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ACTIVITY</text>
+  <text x="522" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SEND TO PA</text>
+  <text x="642" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AMOUNT</text>
+  <text x="704" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PA UUID</text>
+  <text x="788" y="193.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">STATUS</text>
+  <rect x="240" y="208" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="224.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">⋮</text>
+  <text x="272" y="224.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1042</text>
+  <text x="324" y="224.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Invoice</text>
+  <text x="396" y="224.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">00001</text>
+  <text x="456" y="224.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Stores</text>
+  <text x="522" y="224.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1 · For the platform</text>
+  <text x="642" y="224.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1 254,00</text>
+  <text x="704" y="224.5" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="788" y="213.0" width="103" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="839.5" y="224.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">9904 · Send failed</text>
+  <rect x="240" y="238" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">⋮</text>
+  <text x="272" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1041</text>
+  <text x="324" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Invoice</text>
+  <text x="396" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">00001</text>
+  <text x="456" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Central</text>
+  <text x="522" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1 · For the platform</text>
+  <text x="642" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">980,40</text>
+  <text x="704" y="254.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">4f2c…a91e</text>
+  <rect x="788" y="243.0" width="84" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="830.0" y="254.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">205 · Approved</text>
+  <rect x="240" y="268" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">⋮</text>
+  <text x="272" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1040</text>
+  <text x="324" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RM · Credit note</text>
+  <text x="396" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">00001</text>
+  <text x="456" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Stores</text>
+  <text x="522" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1 · For the platform</text>
+  <text x="642" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">120,00</text>
+  <text x="704" y="284.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">9b07…33c2</text>
+  <rect x="788" y="273.0" width="89" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="832.5" y="284.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">200 · Deposited</text>
+  <rect x="240" y="298" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="314.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">⋮</text>
+  <text x="272" y="314.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">1039</text>
+  <text x="324" y="314.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">RI · Invoice</text>
+  <text x="396" y="314.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">00001</text>
+  <text x="456" y="314.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Stores</text>
+  <text x="522" y="314.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">2 · Not for the platform</text>
+  <text x="642" y="314.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">3 600,00</text>
+  <text x="704" y="314.5" fill="#64748b" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="788" y="303.0" width="151" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="863.5" y="314.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">9901 · Validation successful</text>
+  <rect x="260" y="228" width="230" height="164" rx="8" fill="#111827" stroke="#334155" strokeWidth="1"/>
+  <text x="272" y="248" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Change the transaction type</text>
+  <rect x="264" y="255" width="222" height="21" rx="5" fill="rgba(74,158,255,0.14)"/>
+  <text x="272" y="270" fill="#e2e8f0" fontSize="9.5" fontFamily="system-ui, sans-serif">Look up the PA UUID</text>
+  <text x="272" y="292" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Set the PA UUID…</text>
+  <text x="272" y="314" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Send by email</text>
+  <text x="272" y="336" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Edit the UBL</text>
+  <text x="272" y="358" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Download the converted file</text>
+  <text x="272" y="380" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Extract and process again</text>
+  <rect x="20" y="80" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="95" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One period</text>
+  <text x="30" y="108" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">archive date or document date</text>
+  <line x1="200" y1="97.0" x2="240" y2="91" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="20" y="196" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="211" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">⋮ or right-click</text>
+  <text x="30" y="224" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the row's menu</text>
+  <line x1="200" y1="213.0" x2="252" y2="218" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="20" y="300" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="315" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Platform UUID</text>
+  <text x="30" y="328" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">looked up or typed by hand</text>
+  <line x1="200" y1="317.0" x2="260" y2="287" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="20" y="360" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="375" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Send by email</text>
+  <text x="30" y="388" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">to the buyer, with its PDF</text>
+  <line x1="200" y1="377.0" x2="260" y2="309" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="1000" y="140" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="155" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Counted by NomaUBL</text>
+  <text x="1010" y="168" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">500 a page, the total said</text>
+  <line x1="1000" y1="157.0" x2="960" y2="156" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="1000" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">A row opens its form</text>
+  <text x="1010" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Summary · Source XML · UBL</text>
+  <line x1="1000" y1="267.0" x2="780" y2="225" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
+  <rect x="1000" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Status in colour</text>
+  <text x="1010" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">from NomaUBL's groups</text>
+  <line x1="1000" y1="347.0" x2="860" y2="287" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edl-arrow)"/>
 </svg>
 
 ---
 
 ## What each row shows
 
-The default columns are the archive fields: **document number**, **type**, **company**, **activity**, **sub-type**, a **send-to-PA** flag, **customer**, **amount**, **document date**, **archive date**, **source file** and the **PA UUID**. Filters cover **activity**, **customer**, **source file** and the usual **period range**. Each filter takes an operator, as on [E-Invoicing](./invoices.md#advanced-filters): the document number (**DOC**) with `=` is found directly, `≠` leaves it out and `~` looks for the digits anywhere in the number; a date takes `=`, `≠`, `<`, `≤`, `>`, `≥` or a range `↔`.
+The screen opens on the `documents` list view ([List Views](../configuration/list-views.md)), read as for the invoices, and on the documents **archived in the last 30 days**. One period sits at the top, on the **archive date** or the **document date**. NomaUBL filters, sorts and counts — 500 documents a page, the total said (*first 500 of 12 480*); each filter of the **Advanced filters** takes its operator, and *empty* / *not empty*.
 
-Columns and filters are configurable from *Settings → List Views → E-Documents* — the same list-view mechanism used elsewhere, so you can pin the columns your team scans and hide the rest. The catalog also carries the refusal fields — **rejection reason**, **expected action** and **status note** — so an archive view can surface why a document was refused as a column, without opening each one.
+The default columns are the archive fields: **DOC**, **DCT**, **Company**, **Activity**, **Sub-type**, **Send to PA**, **Party number**, **Amount**, **Document date**, **Archived**, **PA UUID**, **Status** (a coloured tag from NomaUBL's status groups), **Template**, **Due date**, **UBL number**, the transaction type, **Reason code**, **Reason** and **Source file**. Columns are added or removed in the `documents` list view, so the team's archive view opens on the fields it scans.
 
 ---
 
 ## Opening a document
 
-Clicking a row opens the document window, with three tabs:
+A click on a row opens the document's form, with three tabs:
 
-- **Summary** — the archive fields of the document: status, source file, customer, type, UBL number, dates, amount, template, PA UUID.
-- **Source XML** — the archived source spool, the document exactly as it was received, before any transform.
+- **Summary** — the archive fields of the document: number, type and company, status, customer, UBL number, source file, archive date, invoice type, template, document date, PA UUID, amount.
+- **Source XML** — the archived source, the document exactly as it was received, before any transform.
 - **UBL** — present when the document became an invoice; the UBL that was produced and sent.
 
-The source and the UBL are shown formatted and can be **downloaded**, named after the document. When the document has a [post-transform](../ubl-tools/post-transform.md), the UBL pane also offers **Download CII** (or *Download converted file*): the archived UBL converted on demand. A document that failed before producing UBL shows only the source spool — which is precisely what you need to see why.
+The source and the UBL are shown as code, with **Copy** and **Download**. A document that failed before producing UBL shows only its source — which is precisely what you need to see why.
 
-When the document has a **template** and an **archived source**, the viewer also offers an **Extract & Process** button: it re-extracts the archived spool and re-runs it through the document's template — the same pipeline as the [Extract & Process](../processing/extract-and-process.md) page with the *Archive* source, with the parameters taken from the document itself. Replace mode is forced, so the rerun overwrites the previous result. Handy to regenerate a document's outputs after a template or configuration change.
+---
 
-### Change the type or edit the UBL \{#ubl-tab-actions\}
+## The row menu \{#ubl-tab-actions\}
 
-On the **UBL** tab, two buttons are offered to users whose role has the **Edit UBL / change type** right (see [Access](#access)):
+The **⋮** at the start of a row, or a right-click on it, opens the document's menu. Each entry is offered to who may run it — the user's role and the key of his NomaUBL role:
 
-<svg viewBox="0 0 1200 430" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
-  <defs>
-    <marker id="edubl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="edubl-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="edubl-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
-    <marker id="edubl-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
-  </defs>
+| Entry | What it does | NomaUBL right |
+|---|---|---|
+| **Change the transaction type** | Asks the new type, picked among the [document types](../configuration/system/document-types.md) (B2B, B2C, B2G…), and writes it into the routing note of the stored UBL (`#BAR#B2C`, `#ADN#B2G` for B2G; the note is added after the type code when the UBL has none) and into the invoice header, so the lists show it at once. Only the type changes: no validation, no status change, nothing sent to the platform. | `invoice.edit-ubl` |
+| **Look up the PA UUID** | See [Platform UUID](#pa-uuid). | `invoice.edit-ubl` |
+| **Set the PA UUID…** | See [Platform UUID](#pa-uuid). | `invoice.edit-ubl` |
+| **Send by email** | See [Send by email](#send-by-email). | `invoice.email` |
+| **Edit the UBL** | Opens the stored UBL as text. Saving stores it the way the invoice editor saves an invoice: the UBL is validated again, and the resulting status and each validation finding stay on screen once the form is closed. An invoice already processed by the platform is refused (*Not saved, the platform already processed this invoice*); unlock it through *Set a status* first. | `invoice.edit-ubl` |
+| **Download the converted file** | The archived UBL converted on demand by the document's [post-transform](../ubl-tools/post-transform.md) (CII…). | — |
+| **Extract and process again** | Confirmed first: the archived source is extracted into the input folder of the document's template and processed again — the same pipeline as [Extract & Process](../processing/extract-and-process.md) with the *Archive* source —, replacing what NomaUBL holds for it. A warning from NomaUBL — a document already processed is ignored — is said as a warning. Handy to regenerate a document's outputs after a template or configuration change. | — |
 
-  <rect x="220" y="20" width="760" height="390" rx="14" fill="url(#edubl-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-  <text x="240" y="48" fill="#e2e8f0" fontSize="12.5" fontWeight="700" fontFamily="system-ui, sans-serif">▤ Document 1042 / RI / 00001</text>
-  <rect x="936" y="31" width="24" height="22" rx="5" fill="rgba(255,69,58,0.08)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
-  <text x="948.0" y="45.5" fill="#f87171" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✕</text>
-  <rect x="240" y="66" width="61" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="270.5" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Summary</text>
-  <rect x="307" y="66" width="78" height="22" rx="5" fill="rgba(255,255,255,0.04)" stroke="#334155" strokeWidth="1"/>
-  <text x="346.0" y="80.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Source XML</text>
-  <rect x="391" y="66" width="38" height="22" rx="5" fill="rgba(74,158,255,0.18)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="410.0" y="80.5" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">UBL</text>
-  <line x1="220" y1="96" x2="980" y2="96" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="240" y="108" width="470" height="238" rx="8" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="130" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">&lt;Invoice xmlns="urn:oasis:…:Invoice-2"&gt;</text>
-  <text x="252" y="148" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cbc:CustomizationID&gt;urn:cen.eu:en16931…&lt;/cbc:CustomizationID&gt;</text>
-  <text x="252" y="166" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cbc:ID&gt;F2026-1042&lt;/cbc:ID&gt;</text>
-  <text x="252" y="184" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cbc:IssueDate&gt;2026-11-20&lt;/cbc:IssueDate&gt;</text>
-  <text x="252" y="202" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cbc:InvoiceTypeCode&gt;380&lt;/cbc:InvoiceTypeCode&gt;</text>
-  <rect x="246" y="208" width="200" height="16" rx="3" fill="rgba(74,158,255,0.12)" stroke="rgba(74,158,255,0.4)" strokeWidth="1"/>
-  <text x="252" y="220" fill="#4a9eff" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cbc:Note&gt;#BAR#B2B&lt;/cbc:Note&gt;</text>
-  <text x="252" y="238" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cbc:DocumentCurrencyCode&gt;EUR&lt;/cbc:DocumentCurrencyCode&gt;</text>
-  <text x="252" y="256" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cac:AccountingSupplierParty&gt;</text>
-  <text x="252" y="274" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">    &lt;cac:Party&gt; …</text>
-  <text x="252" y="292" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  &lt;cac:AccountingCustomerParty&gt;</text>
-  <text x="252" y="310" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">    &lt;cbc:RegistrationName&gt;ACME&lt;/cbc:RegistrationName&gt;</text>
-  <text x="252" y="328" fill="#94a3b8" fontSize="9" fontFamily="ui-monospace, monospace">  …</text>
-  <rect x="730" y="108" width="230" height="238" rx="10" fill="#111827" stroke="#334155" strokeWidth="1.2"/>
-  <text x="744" y="132" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Change the transaction type</text>
-  <line x1="730" y1="144" x2="960" y2="144" stroke="#1f2937" strokeWidth="1"/>
-  <text x="744" y="164" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CURRENT TYPE</text>
-  <text x="744" y="182" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">B2B</text>
-  <text x="744" y="206" fill="#64748b" fontSize="9" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NEW TYPE</text>
-  <rect x="744" y="214" width="202" height="22" rx="5" fill="#0a0e1a" stroke="#334155" strokeWidth="1"/>
-  <text x="754" y="228.5" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">B2C – Relève du e-reporting… ▾</text>
-  <text x="744" y="256" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Only the type changes: status and</text>
-  <text x="744" y="268" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">platform are untouched.</text>
-  <line x1="730" y1="298" x2="960" y2="298" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="744" y="310" width="61" height="22" rx="5" fill="url(#edubl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="774.5" y="324.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Confirm</text>
-  <rect x="811" y="310" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="838.5" y="324.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Cancel</text>
-  <line x1="220" y1="360" x2="980" y2="360" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="240" y="372" width="128" height="22" rx="5" fill="url(#edubl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="304.0" y="386.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">▶ Extract &amp; Process</text>
-  <rect x="620" y="372" width="94" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="667.0" y="386.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎ Change type</text>
-  <rect x="720" y="372" width="78" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="759.0" y="386.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">✎ Edit UBL</text>
-  <rect x="804" y="372" width="100" height="22" rx="5" fill="url(#edubl-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="854.0" y="386.5" fill="#e2e8f0" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">⤓ Download UBL</text>
-  <rect x="910" y="372" width="50" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="935.0" y="386.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Close</text>
-  <rect x="1000" y="40" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="55" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">UBL tab</text>
-  <text x="1010" y="68" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the stored UBL, formatted</text>
-  <line x1="1000" y1="57.0" x2="431" y2="77" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edubl-arrow)"/>
-  <rect x="20" y="200" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="215" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Transaction type</text>
-  <text x="30" y="228" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">routing note #BAR# / #ADN#</text>
-  <line x1="200" y1="217.0" x2="246" y2="216" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edubl-arrow)"/>
-  <rect x="20" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Change type · Edit UBL</text>
-  <text x="30" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">right Edit UBL / change type</text>
-  <line x1="200" y1="347.0" x2="630" y2="383" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edubl-arrow)"/>
-  <rect x="1000" y="120" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="135" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">New type</text>
-  <text x="1010" y="148" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">from the Document types</text>
-  <line x1="1000" y1="137.0" x2="960" y2="225" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edubl-arrow)"/>
-  <rect x="1000" y="210" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="225" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Type only</text>
-  <text x="1010" y="238" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">no validation, status or send</text>
-  <line x1="1000" y1="227.0" x2="960" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edubl-arrow)"/>
-  <rect x="1000" y="330" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="1010" y="345" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Edit UBL → Save UBL</text>
-  <text x="1010" y="358" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">validated again on save</text>
-  <line x1="1000" y1="347.0" x2="760" y2="372" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#edubl-arrow)"/>
-</svg>
+Each entry reads the list again when it ends. A typical use of *Change the transaction type*: an invoice produced as B2B that should have been declared as B2C, corrected before it is sent.
 
-| Button | What it does |
-|---|---|
-| **Change type** | Opens *Change the transaction type*: the **Current type** read from the UBL and a **New type** picked among the [document types](../configuration/system/document-types.md) (B2B, B2C, B2G…). **Confirm** writes the new type into the routing note of the stored UBL (`#BAR#B2C`, `#ADN#B2G` for B2G; the note is added after the type code when the UBL has none) and into the invoice header, so the lists show it at once. Only the type changes: no validation, no status change, nothing sent to the platform. |
-| **Edit UBL** | Opens the stored UBL as text in an XML editor. **Save UBL** stores it the way the invoice window saves an invoice: the UBL is validated again, the window reports the resulting status and lists the findings above the editor. **Cancel** leaves the stored UBL unchanged. An invoice already processed by the platform is refused (*Not saved: the invoice was already processed by the platform*); unlock it through *Set status* first. |
+### Platform UUID \{#pa-uuid\}
 
-Both actions refresh the list behind the window. A typical use: an invoice produced as B2B that should have been declared as B2C, corrected before it is sent.
+The platform's identifier of an invoice (its PA UUID) is what NomaUBL uses to act on it at the platform. When it is missing or wrong:
+
+- **Look up the PA UUID** asks the platform for the invoice by its number, shows the UUID found and the endpoint that answered, and saves it once confirmed. It says when the invoice already holds that UUID, and when the platform does not know the invoice — nothing is changed then.
+- **Set the PA UUID…** saves a UUID typed by hand (no spaces), and says the value it replaced.
+
+The invoice's status and history are untouched. To find every sent invoice whose UUID is empty at once, use the **Integrity → Platform UUID** check — see [Lifecycle checks](../sync/scheduled-jobs/lifecycle-checks.md).
+
+### Send by email \{#send-by-email\}
+
+**Send by email** sends the issued invoice to **its buyer** by email with its readable PDF, through NomaUBL's own sending: the recipient is the buyer's email (BT-58), else an electronic address of scheme `EM`; an invoice with neither is not sent. It is confirmed first, and the notice names the address — and the address it really went to when NomaUBL redirects invoice emails (*Redirect invoice emails to* under *Settings › Global › SMTP*, on a test environment).
+
+The outcome is recorded on the invoice: an invoice not meant for the platform takes the status *Sent by email* (`9915`, or *Email sending failed*, `9916`); one also sent to the platform keeps the platform's status, and the email is a history event. A new run of the source never sends an invoice already sent by email again; this entry does. The document types ticked *Email* send their validated invoices this way on their own — see [Document types](../configuration/system/document-types.md).
 
 ---
 
 ## Query it over REST
 
-The same archive is reachable from an external application through `GET /api/list-documents` (documented in the built-in API reference), with per-document endpoints for the source spool and the generated UBL. It is the integration point for a downstream system that needs to pull an archived document without going through the UI.
+The same archive is reachable from an external application through `GET /api/list-documents` (documented in the built-in API reference), with per-document endpoints for the source XML and the generated UBL. It is the integration point for a downstream system that needs to pull an archived document without going through the UI.
 
 ---
 
 ## Access
 
-The page follows the same **company / role** access rules as the [E-Invoicing](./invoices.md) list — a user sees only the companies their role allows. Grant the page to a role from *Settings → Roles* (under *Navigation*); it is not visible until granted.
+| Role | E-Documents |
+|---|---|
+| **E-invoicing reader**, **E-invoicing operator** | The list, the form, *Download the converted file*. |
+| **E-invoicing administrator** | + every entry of the row menu. |
 
-The **Change type** and **Edit UBL** buttons of the UBL tab need the **Edit UBL / change type** action (`invoice.edit-ubl`) on the [role](../configuration/security/roles.md#action-catalog). A role restricted to a list of actions does not have it until it is ticked.
+**Reader, every application** reads the list and the form as the e-invoicing reader does. Only *Download the converted file* comes with the read of the screen. The other entries need the change grant: *Look up the PA UUID* and *Set the PA UUID…* are offered only to a user holding every function of their chain, saving included, so a reader never sees them; sending an email or changing the document is refused to a reader likewise. Each entry is also offered only when the user's NomaUBL role grants its key (`invoice.edit-ubl`, `invoice.email` — see [Roles](../configuration/security/roles.md#action-catalog)), and NomaUBL checks it again on its side. The page follows the same **company / role** access rules as the [E-Invoicing](./invoices.md) list — a user sees only the companies their NomaUBL role allows.
 
 ---
 
 ## Tips & best practices
 
-- **Start here when a spool "disappeared".** If a document never reached the invoice list, E-Documents shows whether it was archived at all and lets you read its source spool to find the reason.
-- **Pin the columns you scan.** Configure the E-Documents list view once (*Settings → List Views*) so the archive opens on the fields that matter to your team.
+- **Start here when a spool "disappeared".** If a document never reached the invoice list, E-Documents shows whether it was archived at all and lets you read its source to find the reason.
+- **Look up the UUID before acting at the platform.** An invoice without its PA UUID cannot be acted on at the platform; *Look up the PA UUID* fixes one invoice, the *Platform UUID* check fixes them all.
+- **Pin the columns you scan.** Set the `documents` list view once so the archive opens on the fields that matter to your team.
 - **Use the REST endpoint for downstream pulls.** `/api/list-documents` gives an external system the same archive without screen-scraping.

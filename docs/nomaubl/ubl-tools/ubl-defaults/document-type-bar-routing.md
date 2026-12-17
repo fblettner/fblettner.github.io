@@ -1,12 +1,12 @@
 ---
 title: Document Type (BAR Routing)
-description: "UBL Defaults — Document Type tab. BAR routing classification (B2B / B2G / B2BINT / B2C / OUTOFSCOPE / ARCHIVEONLY / DOCUMENT) used to dispatch the document inside the Plateforme Agréée."
+description: "UBL Defaults — Document type section. BAR routing classification (B2B / B2G / B2BINT / B2C / OUTOFSCOPE / ARCHIVEONLY / DOCUMENT) used to dispatch the document inside the Plateforme Agréée."
 keywords: [NomaUBL, UBL, defaults, BAR, routing, B2B, B2G, B2BINT, B2C, OUTOFSCOPE, ARCHIVEONLY, DOCUMENT, mapping]
 ---
 
 # Document Type (BAR Routing)
 
-The **Document Type** tab configures the **BAR routing** classification — a NomaUBL-internal flag that tells the Plateforme Agréée which downstream pipeline the document belongs to. The value derives from a fixed enumeration:
+The **Document type** section configures the **BAR routing** classification — a NomaUBL-internal flag that tells the Plateforme Agréée which downstream pipeline the document belongs to. The value derives from a fixed enumeration, each value shown with its meaning in the dropdowns (*B2B – between companies*, *B2G – to the public sector (Chorus Pro)*…):
 
 | Value | Meaning |
 |---|---|
@@ -18,7 +18,7 @@ The **Document Type** tab configures the **BAR routing** classification — a No
 | `ARCHIVEONLY` | Stored in the archive, not transmitted. |
 | `DOCUMENT` | Generic document (non-invoice) routed for reference. |
 
-The override mechanism is described in the [Overview](./overview.md). Default and mapping are independently controlled by the override toggle.
+The override mechanism is described in the [Overview](./overview.md). The default and the mapping follow the section's override.
 
 ---
 
@@ -26,34 +26,32 @@ The override mechanism is described in the [Overview](./overview.md). Default an
 
 | Field | Description |
 |---|---|
-| **Default** | BAR value used when the source value is missing or has no mapping row. Picked from the fixed enumeration above. The vast majority of installations default to `B2B`. |
+| **Default document type** | BAR value used when the source gives none — *B2G sends to the public sector (Chorus Pro) instead of the platform*. Picked from the fixed enumeration above. The vast majority of installations default to `B2B`. |
 
-The default selector remains visible at the top of the tab in both modes.
+On a document that overrides the section, the shared value is said beside the field.
 
 ---
 
 ## Source → BAR mapping
 
-A two-column editor lists each known source classification alongside the BAR value it should resolve to.
+**Source code → code** — *the source's codes turned into UBL codes; a code not listed is kept as it is* — lists each known source classification beside the BAR value it resolves to. **+ mapping** adds a row, the bin (**Remove**) deletes one.
 
 | Column | Description |
 |---|---|
-| **Source code** | Free-form text — the code that appears in the upstream XML (e.g. a JDE customer category, a SAP partner role, a custom routing flag). |
-| **BAR value** | One of the seven fixed values above. |
+| **External code** | Free-form text — the code that appears in the upstream XML (e.g. a JDE customer category, a SAP partner role, a custom routing flag). |
+| **Document type** | One of the seven fixed values above. |
 
-The mapping is the only mechanism for splitting a B2B / B2G / B2C stream emitted by the same template — there is no conditional rule editor on this tab.
+The mapping is the only mechanism for splitting a B2B / B2G / B2C stream emitted by the same template — there is no conditional rule editor on this section.
 
 ### How the mapping resolves
 
 ```
 source XML routing code
     │
-    ├─ has a mapping row? ────► BAR value from the row
-    │
-    └─ no mapping row?    ────► Default BAR value
+    ├─ listed in the mapping? ──► BAR value of the row
+    ├─ not listed?            ──► kept as it is
+    └─ empty or absent?       ──► Default document type
 ```
-
-If the source code is empty or absent, the default is used directly.
 
 ---
 
@@ -62,4 +60,4 @@ If the source code is empty or absent, the default is used directly.
 - **BAR and the [Cadre de facturation](./business-process-type.md) (BT-23) are orthogonal — keep them in sync without conflating them.** BAR carries the *channel* (B2B / B2G / B2C); BT-23 carries the *invoice nature* (goods / services / mixed) and lifecycle stage. A `B2G` document still needs a Cadre code (`B1` / `S1` / `M1`, or `S3` for subcontracting); a `B1` Cadre still needs a BAR (typically `B2B`).
 - **`B2C` does not transmit to the PA.** It is registered in the e-reporting flow only. Use it for invoices to private individuals — never for B2B partners not yet subject to the reform.
 - **Use `ARCHIVEONLY` for legitimate carve-outs only.** Archiving without transmitting bypasses the regulatory channel. Reserve it for internal documents, test runs or one-off corrections.
-- **A spool that mixes B2B and B2C** can resolve via this mapping when the source XML carries a clear classifier. If it does not, *Document Types → runtime args* is the right place to override per-document-type — see the [Document Types page](../../configuration/system/document-types.md).
+- **A spool that mixes B2B and B2C** can resolve via this mapping when the source XML carries a clear classifier. If it does not, the [Document types](../../configuration/system/document-types.md) settings are the right place to override per document type.

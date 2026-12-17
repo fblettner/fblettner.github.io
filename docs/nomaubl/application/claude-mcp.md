@@ -1,14 +1,17 @@
 ---
 title: Claude (MCP)
 description: "NomaUBL in Claude Desktop, Claude Code and claude.ai through the MCP endpoint of the instance: turning it on, the MCP access role feature, the Claude Desktop extension, the sign-in from the client, personal tokens, what Claude can read, sample files, mapping work, changes when allowed, and the usage per user. For JD Edwards, SAP, NetSuite or a custom ERP alike."
-keywords: [NomaUBL, MCP, Model Context Protocol, Claude, Claude Desktop, Claude Code, personal token, OAuth, extension, sample files, mapping, Explorer, JD Edwards, SAP, NetSuite, custom ERP]
+keywords: [NomaUBL, MCP, Liberty Next, Model Context Protocol, Claude, Claude Desktop, Claude Code, personal token, OAuth, extension, sample files, mapping, Explorer, JD Edwards, SAP, NetSuite, custom ERP]
 ---
 
 # Claude (MCP)
 
-The **MCP endpoint** lets a user question their NomaUBL instance from **Claude Desktop**, **Claude Code** or a **claude.ai connector**, under their own account: invoices and their history, validation errors, e-reporting, dashboards and period figures, the server log, the settings, the documentation. Invoices and e-reporting runs are those of the user's companies and data scope, as in the lists of the application. It is read-only unless the instance allows changes, off by default, and it needs a valid licence.
+Claude — **Claude Desktop**, **Claude Code** or a **claude.ai connector** — can question NomaUBL under the user's own account, in two ways:
 
-What goes to Anthropic in that case, and what does not, is described on [Data sent to Anthropic](./ai-data-sent.md).
+- **Through the application's MCP endpoint.** Claude gets the same tools as the [assistant](./ai-capabilities.md#tools) — an invoice's whole story, the period's figures, the VAT declaration, a buyer in the e-directory, an invoice and the ERP — and the screens and the [Data Explorer](./explorer.md) the user may read, as the signed-in user. Turning it on, the tokens and the Claude Desktop extension are described on Liberty Next's [Connect Claude (MCP)](../../liberty/framework/mcp.md) page.
+- **Through NomaUBL's own MCP endpoint**, described on this page: invoices and their history, validation errors, e-reporting, dashboards and period figures, the server log, the settings, the documentation, the mapping work on sample files. Invoices and e-reporting runs are those of the user's companies and data scope. It is read-only unless the instance allows changes, off by default, and it needs a valid licence.
+
+What goes to Anthropic in either case, and what does not, is described on [Data sent to Anthropic](./ai-data-sent.md).
 
 ---
 
@@ -109,7 +112,7 @@ Only the roles that have the **MCP access** feature ([Roles](../configuration/se
 | Invoices, errors, lifecycle, e-reporting, dashboards, period figures, documentation | *MCP access*. Invoices and e-reporting runs are limited to the companies and the row filters of the role. |
 | Server log | The **Server log** page. |
 | IT dashboard | The **IT dashboard** page. |
-| Data Explorer — model, fields, aggregations, saved analyses | The **Explorer** page. |
+| Aggregations over the invoice data and their saved analyses | The **Explorer** page. |
 | PDF to XML conversion of a sample | The **Process Document** page, or **Settings access**. |
 | Implementation report; setup review — configuration objects, configuration check, scheduled jobs, rule sets, licence state, system —; mapping work | **Settings access**. |
 
@@ -155,7 +158,7 @@ The server keeps a fingerprint of the token, never the token itself.
 |---|---|
 | **Invoices** | List invoices, read one in full (header, lines, VAT, validation errors, lifecycle with the platform's reasons), list the e-reporting runs. |
 | **Figures** | Read the [Billing overview](./billing-overview.md), [Statistics](./statistics.md), [Operations](./dashboard.md) and [IT dashboard](./tech-dashboard.md) figures and the summary of a period. |
-| **Data Explorer** | Run any aggregation of the [Explorer](./explorer.md) — grouping, measures, filters, period, Top N — and the saved analyses. |
+| **Aggregations** | Run an aggregation over NomaUBL's invoice data — grouping, measures, filters, period, Top N — and the saved analyses. |
 | **Diagnosis** | Read the server log, the integrity checks, the status and reason codes, the e-directory, and follow the diagnostic playbooks. |
 | **Setup review** | Read the configuration objects, the configuration check, the scheduled jobs, the rule sets, the licence state and the settings — secrets are never shown. |
 | **Documentation** | Search and read the NomaUBL documentation and the implementation report of the instance. |
@@ -174,7 +177,7 @@ A customer's XML or PDF can be given to Claude to work on:
 
 Samples are `.xml` or `.pdf` files of 20 MB at most, 50 per user, kept 7 days and then removed by the server. They are working copies of one user: they are never processed as invoices nor sent to the platform.
 
-The **Sample files** tab is shown to every user, with or without *MCP access*: a file attached in the [AI assistant](./ai-capabilities.md) is listed there too, and deleted there.
+The **Sample files** tab is shown to every user, with or without *MCP access*.
 
 With a sample, Claude reads the structure of an XML, or converts a PDF with a document's settings and tries table anchors without saving. With **Settings access** it also does the mapping work of the [XSL editor](../ubl-tools/xsl-editor.md): it proposes the mapping of a sample (and, for a text PDF, the extraction rules), reads a document's saved mapping and the variables its rule set requires, checks a mapping on a sample and shows the UBL it gives. The sample follows the steps of a real run: a PDF converted as a text PDF or a JD Edwards PDF according to the document, the pre-processing stylesheet, the split into invoices, the sign inversion. Nothing is saved: Claude gives the values to enter in the mapping editor.
 
@@ -186,7 +189,7 @@ With **Allow changes over MCP**, Claude can, when the user asks:
 
 | Change | The role needs |
 |---|---|
-| Save an Explorer analysis. | The **Explorer** page. |
+| Save an analysis. | The **Explorer** page. |
 | Save mapping values in a document's stylesheet. | **Settings access**. |
 | Save a document's PDF to XML settings. | **Settings access**. |
 | Create a document — by source: XML, PDF, UBL or connector, with its own blank stylesheet or from an existing one — or update its settings. | **Settings access**. |

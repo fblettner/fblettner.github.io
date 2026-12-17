@@ -6,7 +6,7 @@ keywords: [NomaUBL, installation, déploiement, serveur, JDK, Oracle, PostgreSQL
 
 # Installation — vue d'ensemble
 
-NomaUBL se livre comme une application Java unique et autonome — le JAR (`nomaubl.jar` sous Linux / macOS, `nomaubl-fat.jar` sous Windows) accompagné de deux scripts de pilotage équivalents : **`nomaubl.sh`** (Bash) et **`nomaubl.cmd`** (batch Windows). Les deux proposent les mêmes sous-commandes (`start` / `stop` / `restart` / `status` / `log` / `install` / `upgrade` / modes de traitement) et appellent le JAR avec les mêmes arguments — choisir celui qui correspond à l'hôte. Il n'existe pas d'image Docker ; le JAR s'exécute sur un processus JDK 17 et enregistre ses données de cycle de vie dans une base Oracle ou PostgreSQL. L'interface web, l'API REST et l'ordonnanceur d'arrière-plan résident tous dans ce processus unique.
+NomaUBL se livre comme une application Java unique et autonome — le JAR (`nomaubl.jar` sous Linux / macOS, `nomaubl-fat.jar` sous Windows) accompagné de deux scripts de pilotage équivalents : **`nomaubl.sh`** (Bash) et **`nomaubl.cmd`** (batch Windows). Les deux proposent les mêmes sous-commandes (`start` / `stop` / `restart` / `status` / `log` / `install` / `upgrade` / modes de traitement) et appellent le JAR avec les mêmes arguments — choisir celui qui correspond à l'hôte. Il n'existe pas d'image Docker ; le JAR s'exécute sur un processus JDK 17 et enregistre ses données de cycle de vie dans une base Oracle ou PostgreSQL. L'interface web, l'API REST et l'ordonnanceur d'arrière-plan résident tous dans ce processus unique. Les écrans des utilisateurs — le menu, les tableaux de bord, les factures, les éditeurs de paramétrage — sont ceux de l'**application NomaUBL**, installée dans **Liberty Next** et reliée au serveur par son API.
 
 Cette section déroule chaque étape, d'un serveur Linux vierge jusqu'à un environnement opérationnel.
 
@@ -22,6 +22,7 @@ Cette section déroule chaque étape, d'un serveur Linux vierge jusqu'à un envi
 | **Le script de pilotage** | Un script de gestion de service qui orchestre le cycle de vie du JAR par environnement et propose une forme courte pour chaque mode CLI. `nomaubl.sh` sous Linux / macOS, `nomaubl.cmd` sous Windows. |
 | **Un répertoire d'*environnement*** | L'état par instance sur disque — `config/`, `input/`, `process/`, `ubl/`, `single/`, `template/`, `xslt/`, `.versions/`. Créé par `<script> install <targetDir>` (qui appelle `-install` sur le JAR). |
 | **Ressources partagées** | Un niveau au-dessus de l'environnement — `fonts/` (génération PDF) et `images/` (ressources projet). Créées à l'installation. |
+| **L'application NomaUBL** | Installée dans Liberty Next : les écrans, la planification des tâches, les rôles des utilisateurs. Elle appelle chaque environnement par son API, au nom de l'utilisateur connecté — voir [Installer l'application](./application.md). |
 
 Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod`) côte à côte, chacun avec son propre port et son propre fichier PID — ou derrière une seule adresse avec le [hub](./hub.md), qui sert chaque environnement sous son propre chemin (`/prod/`, `/test/`) et les administre depuis un seul écran.
 
@@ -50,7 +51,7 @@ Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod
 
   <rect x="424" y="84" width="180" height="80" rx="10" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)"/>
   <text x="514" y="106" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">3 · CONFIGURATION</text>
-  <text x="514" y="126" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Interface Settings dans le navigateur</text>
+  <text x="514" y="126" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Paramétrage → Paramètres</text>
   <text x="514" y="142" fill="#94a3b8" fontSize="9" textAnchor="middle" fontStyle="italic" fontFamily="system-ui, sans-serif">BD · PA · connecteurs</text>
 
   <rect x="616" y="84" width="180" height="80" rx="10" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)"/>
@@ -69,7 +70,7 @@ Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod
 
   <rect x="40" y="252" width="920" height="50" rx="10" fill="rgba(0,0,0,0.30)" stroke="#1f2937"/>
   <text x="58" y="274" fill="#cbd5e1" fontSize="11" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">À SUIVRE</text>
-  <text x="58" y="292" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Se connecter à l'interface web sur  http://&lt;host&gt;:8090  ·  Configurer connecteurs + modèles  ·  Raccorder votre ERP source</text>
+  <text x="58" y="292" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Installer l'application dans Liberty Next  ·  Configurer connecteurs + modèles  ·  Raccorder l'ERP source</text>
 </svg>
 
 ---
@@ -81,22 +82,24 @@ Un même hôte peut héberger **plusieurs environnements** (`demo`, `uat`, `prod
 | **0** | Cette vue d'ensemble. |
 | **1** | [Prérequis](./requirements.md) — JDK, base, OS, ports, reverse proxy optionnel. |
 | **2** | [Installation et arborescence](./install-and-layout.md) — lancer `install`, comprendre l'arborescence des répertoires, installer plusieurs environnements. |
-| **3** | [Configurer](./configure.md) — démarrer le service, se connecter, configurer les connecteurs et les paramètres système depuis l'interface. |
-| **4** | [Service et systemd](./service-and-systemd.md) — cycle de vie du script, unité systemd optionnelle (Linux) / service Windows (Windows), reverse proxy nginx optionnel. |
-| **5** | [Mise à niveau](./upgrade.md) — quand une nouvelle version sort, déposer le nouveau JAR et lancer `<script> upgrade <env>`. |
+| **3** | [Installer l'application](./application.md) — installer l'application NomaUBL dans Liberty Next et la relier au serveur. |
+| **4** | [Configurer](./configure.md) — démarrer le service, puis configurer les connecteurs et les paramètres système depuis **Paramétrage → Administration → Paramètres**. |
+| **5** | [Service et systemd](./service-and-systemd.md) — cycle de vie du script, unité systemd optionnelle (Linux) / service Windows (Windows), reverse proxy nginx optionnel. |
+| **6** | [Mise à niveau](./upgrade.md) — quand une nouvelle version sort, déposer le nouveau JAR et lancer `<script> upgrade <env>` ; mettre ensuite l'application à jour. |
 | *Facultatif* | [Hub](./hub.md) — plusieurs environnements derrière une seule adresse, administrés depuis un seul écran, sur un ou plusieurs serveurs. |
 
 ---
 
 ## Test rapide — à quoi ressemble une installation réussie
 
-Après les quatre étapes :
+Après ces étapes :
 
 - `./nomaubl.sh status` (ou `nomaubl.cmd status`) affiche votre / vos environnement(s) en `running`.
 - `curl http://<host>:8090/api/build-info` renvoie la version et l'horodatage de build.
 - `curl http://<host>:8090/api/license` renvoie l'état de la licence.
 - La page de connexion s'affiche sur `http://<host>:8090/`.
-- L'utilisateur administrateur créé (via l'étape *Init Database* in-app à la première ouverture) parvient à se connecter.
+- L'utilisateur administrateur créé (par l'étape *Initialize* de la base NomaUBL) parvient à se connecter.
+- L'application NomaUBL s'ouvre sur l'environnement, depuis le sélecteur d'applications de Liberty Next.
 
 Si l'un de ces points fait défaut, la page de l'étape correspondante couvre le diagnostic.
 
@@ -107,7 +110,7 @@ Si l'un de ces points fait défaut, la page de l'étape correspondante couvre le
 | Sujet | Où le trouver |
 |---|---|
 | Les opérations CLI quotidiennes. | [Gestion → Ligne de commande](../management/command-line.md). |
-| L'interface web page par page. | Les sections Application / Synchronisation / Traitement / Outils UBL de la barre latérale. |
+| Les écrans, entrée par entrée. | La [carte du menu](../getting-started.md#menu-map). |
 | La mise à niveau d'un environnement existant. | [Mise à niveau](./upgrade.md). |
 | L'observation du runtime en direct. | [Supervision](../monitoring/overview.md). |
 | Ce qu'est un modèle de Plateforme Agréée et comment le configurer. | [Configuration → Système → E-invoicing](../configuration/system/einvoicing.md). |

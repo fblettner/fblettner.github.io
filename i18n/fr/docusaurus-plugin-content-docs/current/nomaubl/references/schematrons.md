@@ -1,6 +1,6 @@
 ---
 title: Schematrons
-description: "La page Schematrons de NomaUBL : consulter les règles de chaque Schematron exécuté par le validateur — EN 16931, CIUS-FR, CTC FR étendu, Chorus Pro, NomaUBL, e-reporting, et les Schematrons client désignés par les modèles de document — une ligne par règle avec sa sévérité, sa description et son contexte, ainsi que le test et le message de chaque règle."
+description: "La page Schematrons de NomaUBL : consulter les règles de chaque Schematron exécuté par le validateur — EN 16931, CIUS-FR, CTC FR étendu, Chorus Pro, NomaUBL, e-reporting, statuts de cycle de vie (CDAR), et les Schematrons client désignés par les modèles de document — une ligne par règle avec sa sévérité, sa description et son contexte, ainsi que le test et le message de chaque règle."
 keywords: [NomaUBL, Schematron, règles de validation, EN 16931, CIUS-FR, CTC étendu, Chorus Pro, e-reporting, Schematron client, assert, report, test XPath, validation, JD Edwards, SAP, NetSuite, ERP personnalisé]
 ---
 
@@ -8,7 +8,7 @@ keywords: [NomaUBL, Schematron, règles de validation, EN 16931, CIUS-FR, CTC é
 
 La page **Schematrons** liste les règles de chaque Schematron exécuté par le validateur : ceux **livrés avec NomaUBL** et les **Schematrons client** désignés par un modèle de document. Chaque règle occupe une ligne — identifiant, sévérité, description et élément concerné — et une ligne ouvre le test évalué par la règle et le message qu'elle renvoie. La page répond à la question qui suit une erreur de validation : *que contrôle exactement cette règle ?*
 
-Accès : **Schematrons**, dans le groupe Documentation, après les [Règles de gestion](./business-rules.mdx).
+Accès : **Documentation → Facturation électronique → Schematrons**, après les [Règles de gestion](./business-rules.mdx).
 
 ---
 
@@ -99,7 +99,7 @@ La liste **Choisir un Schematron** présente les Schematrons en deux groupes, ch
 
 | Groupe | Schematrons |
 |---|---|
-| **Livrés avec NomaUBL** | EN 16931, CIUS-FR, CTC FR étendu, Chorus Pro, NomaUBL, E-reporting (flux 10). La mise à jour les renouvelle avec la version. |
+| **Livrés avec NomaUBL** | EN 16931, CIUS-FR, CTC FR étendu, Chorus Pro, NomaUBL, E-reporting (flux 10), et *Lifecycle statuses (CDAR, flux 6)* — les règles AFNOR contrôlées sur chaque statut avant sa transmission à la plateforme (voir [Statuts](../configuration/system/statuses.md)). La mise à jour les renouvelle avec la version. |
 | **Schematrons client** | Chaque feuille précompilée indiquée dans le champ [Custom Schematron](../management/documents.md#ubl) d'un modèle de document. |
 
 À côté de la liste, la page indique le nom du fichier, la version et la date du Schematron et, pour un Schematron client, les modèles qui l'utilisent. Le dernier Schematron consulté est rouvert à la visite suivante.

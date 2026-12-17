@@ -1,12 +1,12 @@
 ---
 title: Types de documents
-description: "Configurer les sept codes de type de document NomaUBL qui structurent la Réforme française de la facturation électronique / e-reporting : description, sélection par défaut, politique d'envoi à la PA, mode de sortie et conservation des fichiers."
-keywords: [NomaUBL, types de documents, B2B, B2G, B2C, B2BINT, OUTOFSCOPE, ARCHIVEONLY, e-invoicing, e-reporting, Chorus Pro, réforme facture électronique, JD Edwards, SAP, NetSuite]
+description: "Configurer les sept codes de type de document NomaUBL qui structurent la réforme française de la facturation électronique / e-reporting : description, type par défaut, politique de transmission à la plateforme, mode de sortie, Schematron, Ghostscript, fichiers conservés et factures envoyées à l'acheteur par e-mail."
+keywords: [NomaUBL, types de documents, facture par e-mail, B2B, B2G, B2C, B2BINT, OUTOFSCOPE, ARCHIVEONLY, e-invoicing, e-reporting, Chorus Pro, réforme facture électronique, JD Edwards, SAP, NetSuite]
 ---
 
 # Types de documents
 
-L'éditeur **Document Types** définit les sept codes de type de document utilisés dans l'ensemble de NomaUBL pour piloter la **Réforme française de la facturation électronique / e-reporting**.
+Le paramètre **Types de document** définit les sept codes de type de document utilisés dans l'ensemble de NomaUBL pour piloter la **Réforme française de la facturation électronique / e-reporting**.
 
 ## Rôle de la page
 
@@ -22,105 +22,171 @@ Cette page s'applique à des documents issus de n'importe quel système source �
 
 ## Vue d'ensemble
 
-<svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+<svg viewBox="0 0 1200 454" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
   <defs>
-    <marker id="dt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
-    <linearGradient id="dt-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
-    <linearGradient id="dt-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nldt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nldt-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nldt-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nldt-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
   </defs>
 
-  <rect x="220" y="20" width="580" height="420" rx="14" fill="url(#dt-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
-
-  <text x="240" y="48" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Types de documents</text>
-  <rect x="704" y="30" width="76" height="22" rx="5" fill="url(#dt-g-blue)" stroke="#4a9eff" strokeWidth="1"/>
-  <text x="742" y="45" fill="#e2e8f0" fontSize="10" fontFamily="ui-monospace, monospace" textAnchor="middle" fontWeight="700">💾 Enreg.</text>
-  <line x1="220" y1="68" x2="800" y2="68" stroke="#1f2937" strokeWidth="1"/>
-
-  <text x="240" y="92" fill="#cbd5e1" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">Surcharges par type</text>
-  <text x="240" y="108" fill="#64748b" fontSize="9" fontFamily="system-ui, sans-serif">Quand le spool mélange plusieurs codes, chaque ligne surcharge les arguments d'exécution pour ce code.</text>
-
-  <rect x="240" y="124" width="540" height="34" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
-  <text x="252" y="145" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">CODE · ENVOI PA · MODE · GARDER UBL · GARDER PDF · DESCRIPTION</text>
-
-  <rect x="240" y="162" width="540" height="30" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="252" y="170" width="48" height="16" rx="8" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="276" y="181" fill="#4a9eff" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">B2B</text>
-  <text x="312" y="181" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Oui</text>
-  <text x="370" y="181" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">AUTO</text>
-  <text x="446" y="181" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="514" y="181" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="568" y="181" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">e-invoicing standard</text>
-
-  <rect x="240" y="196" width="540" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="252" y="204" width="48" height="16" rx="8" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
-  <text x="276" y="215" fill="#4a9eff" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">B2G</text>
-  <text x="312" y="215" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Oui</text>
-  <text x="370" y="215" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">AUTO</text>
-  <text x="446" y="215" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="514" y="215" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="568" y="215" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">secteur public · Chorus Pro</text>
-
-  <rect x="240" y="230" width="540" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="252" y="238" width="60" height="16" rx="8" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="282" y="249" fill="#fb923c" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">B2BINT</text>
-  <text x="324" y="249" fill="#fb923c" fontSize="10" fontFamily="ui-monospace, monospace">Non</text>
-  <text x="370" y="249" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">AUTO</text>
-  <text x="446" y="249" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="514" y="249" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="568" y="249" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">e-reporting · B2B intra-UE</text>
-
-  <rect x="240" y="264" width="540" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="252" y="272" width="48" height="16" rx="8" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
-  <text x="276" y="283" fill="#fb923c" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">B2C</text>
-  <text x="312" y="283" fill="#fb923c" fontSize="10" fontFamily="ui-monospace, monospace">Non</text>
-  <text x="370" y="283" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">AUTO</text>
-  <text x="446" y="283" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="514" y="283" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="568" y="283" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">e-reporting · B2C agrégé</text>
-
-  <rect x="240" y="298" width="540" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="252" y="306" width="92" height="16" rx="8" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="298" y="317" fill="#cbd5e1" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">OUTOFSCOPE</text>
-  <text x="356" y="317" fill="#94a3b8" fontSize="10" fontFamily="ui-monospace, monospace">Non</text>
-  <text x="402" y="317" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">AUTO</text>
-  <text x="478" y="317" fill="#fb923c" fontSize="10" fontFamily="ui-monospace, monospace">N</text>
-  <text x="546" y="317" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="600" y="317" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">export hors UE / flux internes</text>
-
-  <rect x="240" y="332" width="540" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="252" y="340" width="100" height="16" rx="8" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="302" y="351" fill="#cbd5e1" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">ARCHIVEONLY</text>
-  <text x="362" y="351" fill="#f87171" fontSize="10" fontFamily="ui-monospace, monospace">— ignoré</text>
-  <text x="424" y="351" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">AUTO</text>
-  <text x="500" y="351" fill="#fb923c" fontSize="10" fontFamily="ui-monospace, monospace">N</text>
-  <text x="568" y="351" fill="#fb923c" fontSize="10" fontFamily="ui-monospace, monospace">N</text>
-  <text x="600" y="351" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">avoir interne · BR-FR-20</text>
-
-  <rect x="240" y="366" width="540" height="30" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
-  <rect x="252" y="374" width="84" height="16" rx="8" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
-  <text x="294" y="385" fill="#cbd5e1" fontSize="9" textAnchor="middle" fontFamily="ui-monospace, monospace" fontWeight="700">DOCUMENT</text>
-  <text x="350" y="385" fill="#f87171" fontSize="10" fontFamily="ui-monospace, monospace">— ignoré</text>
-  <text x="412" y="385" fill="#cbd5e1" fontSize="10" fontFamily="ui-monospace, monospace">AUTO</text>
-  <text x="488" y="385" fill="#fb923c" fontSize="10" fontFamily="ui-monospace, monospace">N</text>
-  <text x="556" y="385" fill="#4ade80" fontSize="10" fontFamily="ui-monospace, monospace">Y</text>
-  <text x="600" y="385" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">document non facture</text>
-
-  <text x="240" y="416" fill="#94a3b8" fontSize="10" fontStyle="italic" fontFamily="system-ui, sans-serif">Les codes sont fixés par la réglementation ; ce qui se configure ici, c'est la politique appliquée à chacun.</text>
-
-  <rect x="20" y="170" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="185" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">e-invoicing</text>
-  <text x="30" y="198" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">B2B / B2G → envoyé à la PA</text>
-  <line x1="200" y1="186" x2="252" y2="180" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dt-arrow)"/>
-
-  <rect x="20" y="248" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="30" y="263" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">e-reporting</text>
-  <text x="30" y="276" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">B2BINT / B2C → déclaration seule</text>
-  <line x1="200" y1="264" x2="252" y2="262" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dt-arrow)"/>
-
-  <rect x="820" y="332" width="160" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
-  <text x="830" y="347" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">ARCHIVEONLY · BR-FR-20</text>
-  <text x="830" y="360" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">avoir interne · aucune transmission</text>
-  <line x1="820" y1="348" x2="780" y2="348" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#dt-arrow)"/>
+  <rect x="220" y="18" width="760" height="408" rx="14" fill="url(#nldt-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Paramètres</text>
+  <rect x="240" y="62" width="89" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="284.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">← Paramètres</text>
+  <text x="341" y="77" fill="#94a3b8" fontSize="10.5" fontFamily="system-ui, sans-serif">Facturation électronique</text>
+  <text x="488.12" y="77" fill="#64748b" fontSize="10.5" fontFamily="system-ui, sans-serif">›</text>
+  <text x="500.12" y="77" fill="#e2e8f0" fontSize="10.5" fontWeight="700" fontFamily="system-ui, sans-serif">Types de document</text>
+  <rect x="899" y="62" width="61" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="929.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Retirer</text>
+  <rect x="836" y="62" width="55" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="863.5" y="76.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Copier</text>
+  <text x="240" y="108" fill="#94a3b8" fontSize="9.5" fontFamily="system-ui, sans-serif">B2B, B2BINT, B2C, B2G, OUTOFSCOPE : libellés, transmission, défauts</text>
+  <rect x="240" y="118" width="106" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="293.0" y="132.5" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Modifier en lot</text>
+  <rect x="240" y="152" width="720" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">TYPE</text>
+  <text x="332" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DESCRIPTION</text>
+  <text x="482" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">DÉFAUT</text>
+  <text x="534" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PLATEFORME</text>
+  <text x="616" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">MODE</text>
+  <text x="678" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GARDER UBL</text>
+  <text x="744" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">GARDER PDF</text>
+  <text x="810" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">SCHEMATRON</text>
+  <text x="884" y="169.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">E-MAIL</text>
+  <rect x="240" y="184" width="720" height="26" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">B2B</text>
+  <text x="332" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Relève du e-invoicing</text>
+  <rect x="482" y="189.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="493.0" y="200.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="534" y="189.0" width="56" height="16" rx="8.0" fill="rgba(74,158,255,0.18)" stroke="rgba(74,158,255,0.40)" strokeWidth="1"/>
+  <text x="562.0" y="200.2" fill="#4a9eff" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Transmis</text>
+  <text x="616" y="200.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="678" y="189.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="689.0" y="200.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="744" y="189.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="755.0" y="200.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="810" y="189.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="821.0" y="200.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="884" y="189.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="895.0" y="200.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="240" y="214" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">B2G</text>
+  <text x="332" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">e-invoicing — public</text>
+  <rect x="482" y="219.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="493.0" y="230.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="534" y="219.0" width="75" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="571.5" y="230.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Non transmis</text>
+  <text x="616" y="230.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="678" y="219.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="689.0" y="230.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="744" y="219.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="755.0" y="230.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="810" y="219.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="821.0" y="230.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="884" y="219.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="895.0" y="230.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="240" y="244" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">B2BINT</text>
+  <text x="332" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">B2B international</text>
+  <rect x="482" y="249.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="493.0" y="260.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="534" y="249.0" width="75" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="571.5" y="260.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Non transmis</text>
+  <text x="616" y="260.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="678" y="249.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="689.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="744" y="249.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="755.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="810" y="249.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="260.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="884" y="249.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="895.0" y="260.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="240" y="274" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">B2C</text>
+  <text x="332" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Ventes B2C</text>
+  <rect x="482" y="279.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="493.0" y="290.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="534" y="279.0" width="75" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="571.5" y="290.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Non transmis</text>
+  <text x="616" y="290.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="678" y="279.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="689.0" y="290.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="744" y="279.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="755.0" y="290.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="810" y="279.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="290.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="884" y="279.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="895.0" y="290.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="240" y="304" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">OUTOFSCOPE</text>
+  <text x="332" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Hors réforme</text>
+  <rect x="482" y="309.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="493.0" y="320.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="534" y="309.0" width="75" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="571.5" y="320.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Non transmis</text>
+  <text x="616" y="320.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="678" y="309.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="689.0" y="320.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="744" y="309.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="755.0" y="320.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="810" y="309.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="320.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="884" y="309.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="895.0" y="320.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="240" y="334" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="350.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">ARCHIVEONLY</text>
+  <text x="332" y="350.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Avoir interne</text>
+  <rect x="482" y="339.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="493.0" y="350.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="534" y="339.0" width="75" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="571.5" y="350.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Non transmis</text>
+  <text x="616" y="350.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">—</text>
+  <rect x="678" y="339.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="689.0" y="350.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="744" y="339.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="755.0" y="350.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="810" y="339.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="350.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="884" y="339.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="895.0" y="350.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="240" y="364" width="720" height="26" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="380.5" fill="#cbd5e1" fontSize="9.5" fontFamily="ui-monospace, monospace">DOCUMENT</text>
+  <text x="332" y="380.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Hors facturation</text>
+  <rect x="482" y="369.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="493.0" y="380.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="534" y="369.0" width="75" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="571.5" y="380.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Non transmis</text>
+  <text x="616" y="380.5" fill="#cbd5e1" fontSize="9.5" fontFamily="system-ui, sans-serif">Éclatement</text>
+  <rect x="678" y="369.0" width="22" height="16" rx="8.0" fill="rgba(50,215,75,0.18)" stroke="rgba(50,215,75,0.40)" strokeWidth="1"/>
+  <text x="689.0" y="380.2" fill="#4ade80" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">●</text>
+  <rect x="744" y="369.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="755.0" y="380.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="810" y="369.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="821.0" y="380.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <rect x="884" y="369.0" width="22" height="16" rx="8.0" fill="rgba(255,255,255,0.06)" stroke="#334155" strokeWidth="1"/>
+  <text x="895.0" y="380.2" fill="#94a3b8" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">○</text>
+  <text x="240" y="410" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Une ligne ouvre sa fiche · Ce qu'il couvre : lecture seule</text>
+  <rect x="20" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Sept codes</text>
+  <text x="30" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">modifiés, jamais ajoutés</text>
+  <line x1="200" y1="117.0" x2="250" y2="170" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldt-arrow)"/>
+  <rect x="20" y="250" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="265" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Par défaut</text>
+  <text x="30" y="278" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">le type d'un nouveau modèle</text>
+  <line x1="200" y1="267.0" x2="480" y2="206" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldt-arrow)"/>
+  <rect x="1000" y="100" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="115" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Modifier en lot</text>
+  <text x="1010" y="128" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">plusieurs lignes d'un coup</text>
+  <line x1="1000" y1="117.0" x2="346" y2="129" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldt-arrow)"/>
+  <rect x="1000" y="190" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="205" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Plateforme</text>
+  <text x="1010" y="218" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Transmis · Non transmis · Forcé…</text>
+  <line x1="1000" y1="207.0" x2="565" y2="206" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldt-arrow)"/>
+  <rect x="1000" y="270" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="285" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">E-mail</text>
+  <text x="1010" y="298" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">facture validée à l'acheteur</text>
+  <line x1="1000" y1="287.0" x2="920" y2="266" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nldt-arrow)"/>
 </svg>
 
 ---
@@ -139,29 +205,49 @@ Cette page s'applique à des documents issus de n'importe quel système source �
 
 ---
 
-## Paramètres par ligne
+## La grille et la fiche \{#per-row-settings\}
 
-Chaque ligne de l'éditeur correspond à l'un des sept codes. La colonne **Code** est en lecture seule (les codes sont fixés par la réglementation) ; toutes les autres colonnes sont modifiables et constituent une **surcharge de l'argument d'exécution correspondant** pour les documents portant ce code.
+Accès : **Paramétrage → Administration → Paramètres → Facturation électronique → Types de document**. La grille présente une ligne par code — aucun code ne s'ajoute ni ne se supprime —, **Modifier en lot** change plusieurs lignes d'un coup, et une ligne ouvre sa fiche (*Type de document*). Chaque champ, hors le code, agit comme une **surcharge de l'argument d'exécution correspondant** pour les documents qui portent ce code.
 
-| Colonne | Valeurs | Description |
+| Champ | Valeurs | Description |
 |---|---|---|
-| **Code** | figé | L'un des sept codes réglementaires ci-dessus. Lecture seule. Le survol du code affiche l'indication réglementaire associée. |
-| **Description** | texte libre | Libellé affiché dans les documents et l'interface. Initialisé avec la description réglementaire ci-dessus. |
-| **Default** | case à cocher | Quand cochée, ce code est **pré-sélectionné** dans les nouveaux documents créés. **Une seule ligne peut être marquée par défaut à la fois** — cocher une autre ligne décoche automatiquement la précédente. |
-| **Send to PA** | `Y` / `N` / `F` / `W` | Surcharge par type de l'argument d'exécution *envoi vers Plateforme Agréée* : `Y` = envoi ; `N` = pas d'envoi ; `F` = **envoi forcé**, même quand l'argument d'exécution demande de l'ignorer ; `W` = **En attente** — la facture est générée et validée mais **retenue pour revue** au lieu d'être envoyée, puis libérée depuis la carte *En attente de revue* du [Tableau de bord IT](../../application/tech-dashboard.md). Valeur par défaut : `Y` pour B2B, `N` pour tous les autres codes. Un type réglé sur `N` (*Ne pas envoyer*) est réellement non transmissible : l'action **Renvoyer** est masquée sur ces factures et tout envoi manuel ou groupé est refusé. |
-| **GS** | case à cocher | Quand cochée, exécute un post-traitement **Ghostscript** sur le PDF produit pour ce type (par ex. compression / linéarisation), indépendamment de l'argument d'exécution. Désactivé par défaut. |
-| **Mode** | *(par défaut)* / `UBL` / `BURST` | Surcharge par type de l'argument d'exécution *Mode* : vide = **aucune surcharge** (le mode passé en argument est conservé) ; `UBL` = forcer une sortie UBL uniquement pour ce type ; `BURST` = forcer une sortie éclatée pour ce type. |
-| **UBL** | case à cocher | Quand cochée, conserve le **fichier UBL** généré dans le répertoire de sortie *bursting* après traitement pour ce type. Valeur par défaut : `Y` (conservé). |
-| **PDF** | case à cocher | Quand cochée, conserve le **fichier PDF** généré dans le répertoire de sortie *bursting* après traitement pour ce type. Valeur par défaut : `N` (non conservé). Pour un type traité en **mode UBL** (par ex. le e-reporting B2C), la cocher **produit** aussi le PDF lisible et son XML d'index — comme le fait le mode bursting — et les copie vers le répertoire de sortie. |
+| **Type de document** | fixe | L'un des sept codes réglementaires ci-dessus. En lecture seule. |
+| **Description** | texte | Libellé affiché dans les documents et les écrans. Par défaut, la description réglementaire ci-dessus. |
+| **Ce qu'il couvre** | lecture seule | La signification réglementaire du code. |
+| **Par défaut** | case à cocher | Le type par lequel commence un nouveau modèle de document. **Un seul type est par défaut** : le cocher sur un autre type remplace l'ancien. |
+| **Plateforme** | *Transmis* · *Non transmis* · *Forcé* · *En attente de revue* | Surcharge, par type, de l'argument d'exécution *envoi à la Plateforme Agréée* : *Transmis* = envoi ; *Non transmis* = pas d'envoi ; *Forcé* = **envoi** même quand l'argument d'exécution l'écarte ; *En attente de revue* = la facture est produite et validée, puis **retenue pour revue** au lieu d'être envoyée, et libérée depuis la carte *En attente de revue* du [tableau de bord IT](../../application/tech-dashboard.md). Par défaut : *Transmis* pour B2B, *Non transmis* pour tous les autres codes. Un type *Non transmis* est réellement non transmissible : **Renvoyer** n'est pas proposé sur ses factures et tout envoi manuel ou en masse est refusé. |
+| **Mode** | *(défaut)* · *UBL* · *Éclatement* | Surcharge, par type, de l'argument d'exécution *Mode* : vide = **aucune surcharge** (le mode d'exécution est conservé) ; *UBL* = sortie UBL seule pour ce type ; *Éclatement* = sortie éclatée pour ce type. |
+| **Schematron** | case à cocher | Applique les règles Schematron EN 16931 / CTC-FR aux factures de ce type. Activé par défaut pour B2B et B2G ; désactivé là où les règles françaises ne s'appliquent pas (B2C, B2BINT, hors champ…). |
+| **Ghostscript** | case à cocher | Applique un **post-traitement Ghostscript** au PDF produit pour ce type (compression, linéarisation…), quel que soit l'argument d'exécution. Désactivé par défaut. |
+| **Garder l'UBL** | case à cocher | Conserve le **fichier UBL** produit dans le répertoire de sortie après traitement. Activé par défaut. |
+| **Garder le PDF** | case à cocher | Conserve le **fichier PDF** produit dans le répertoire de sortie après traitement. Désactivé par défaut. Pour un type traité en **mode UBL** (l'e-reporting B2C par exemple), la case **produit** aussi le PDF lisible et son XML d'index — comme le mode éclatement — et les copie dans le répertoire de sortie. |
+| **E-mail** | case à cocher | Envoie chaque **facture validée** de ce type à son acheteur par e-mail, avec son PDF lisible — voir [Factures envoyées par e-mail](#email). Désactivé par défaut. |
+
+Une modification part du type tel qu'il est enregistré : les champs non modifiés gardent leur valeur.
+
+---
+
+## Factures envoyées par e-mail \{#email\}
+
+Quand **E-mail** est coché sur un type, chaque facture validée de ce type est envoyée à son acheteur par e-mail, avec son PDF lisible, indépendamment de l'envoi à la plateforme — typiquement pour les factures B2C et B2B internationales.
+
+- **Destinataire** : l'e-mail de contact de l'acheteur (BT-58), sinon son adresse électronique de schéma `EM`. Une facture sans l'un ni l'autre n'est pas envoyée.
+- **Objet et corps** : en français et en anglais, avec des variables (numéro, dates, montant, émetteur, client), réglés sous [Facturation électronique › Email](./einvoicing.md#email) ; un modèle de document peut définir les siens.
+- **Statut** : une facture non transmise à la plateforme prend *Envoyée par e-mail* — ou *Echec d'envoi par e-mail* — comme statut final ; une facture également transmise à la plateforme garde le statut de la plateforme, l'e-mail étant inscrit dans son historique.
+- **Une seule fois** : une facture déjà envoyée par e-mail n'est jamais renvoyée par une nouvelle exécution. **Envoyer par e-mail**, dans la fenêtre de la facture et sur E-Documents, la renvoie à la demande (action `invoice.email`).
+- **Environnement de test** : [Redirect invoice emails to](./global.md#invoice-email-redirect) envoie tous les e-mails de factures vers une seule adresse.
+
+Les e-mails passent par les réglages [E-mail](./global.md#email) (SMTP). Rien n'est envoyé tant qu'aucun type n'est coché.
 
 ---
 
 ## Conseils & bonnes pratiques
 
-- **Traiter chaque colonne hors Code/Description/Default comme une surcharge d'argument d'exécution.** Quand aucune surcharge n'est nécessaire, laisser la valeur vide ou décochée — l'argument d'exécution s'applique alors par défaut.
-- **Définir un code Default aligné sur le flux dominant.** La plupart des installations placent `B2B` par défaut — la pré-sélection sur chaque nouveau document évite des saisies répétées.
-- **Utiliser `F` (Force send) avec parcimonie.** Cette valeur surcharge l'argument d'exécution *Send to PA* et peut provoquer la transmission de factures dans des environnements supposés rester hors-ligne.
-- **`ARCHIVEONLY` ne doit jamais atteindre la PA.** Ce code couvre les avoirs internes liés aux annulations (règle BR-FR-20) ; conserver Send to PA à `N`.
+- **Traiter chaque champ hors Type de document / Description / Par défaut comme une surcharge d'argument d'exécution.** Quand aucune surcharge n'est nécessaire, laisser la valeur vide ou décochée — l'argument d'exécution s'applique alors par défaut.
+- **Choisir comme type par défaut celui du flux dominant.** La plupart des installations retiennent `B2B` : un nouveau modèle de document commence alors en B2B.
+- **Utiliser *Forcé* avec parcimonie.** Cette valeur surcharge l'argument d'exécution d'envoi et peut provoquer la transmission de factures dans des environnements supposés rester hors-ligne.
+- **`ARCHIVEONLY` ne doit jamais atteindre la PA.** Ce code couvre les avoirs internes liés aux annulations (règle BR-FR-20) ; garder *Plateforme* sur *Non transmis*.
 - **`OUTOFSCOPE` désigne les documents hors réforme.** Les conserver dans NomaUBL pour la traçabilité, mais ne pas les transmettre à une PA.
-- **Conserver Keep PDF désactivé par défaut**, sauf si un outillage aval consomme le PDF éclaté — son activation alourdit le répertoire de bursting et ralentit les opérations de purge.
+- **Laisser *Garder le PDF* désactivé**, sauf si un outillage aval consomme le PDF éclaté — son activation alourdit le répertoire de bursting et ralentit les opérations de purge.
 - **N'activer Ghostscript qu'en cas de besoin.** Cette option ajoute une étape de post-traitement sur chaque document du type concerné, ce qui peut représenter une charge significative sur les spools volumineux.
+- **Rediriger les e-mails avant de cocher E-mail sur un environnement de test** — [Redirect invoice emails to](./global.md#invoice-email-redirect).

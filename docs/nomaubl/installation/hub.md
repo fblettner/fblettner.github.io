@@ -236,7 +236,7 @@ An environment started with `nomaubl.sh start` is never taken over by the hub: A
 
 ## Environment picker \{#picker\}
 
-The hub's address opens **Choose an environment**: one card per environment, with its display name and colour (the **Environment** and **Theme colour** fields of [Settings › Global](../configuration/system/global.md)) and its path. A stopped environment is greyed out and marked **Stopped**. A click opens the environment's own sign-in page.
+The hub's address opens **Choose an environment**: one card per environment, with its display name and colour (the **Environment** and **Theme colour** fields of the settings' *Directories & environment* — see [Global](../configuration/system/global.md)) and its path. A stopped environment is greyed out and marked **Stopped**. A click opens the environment's own sign-in page.
 
 Inside an environment served by the hub, **Switch environment** goes back to the picker: the grid icon of the top bar, and the link under the sign-in form.
 
@@ -271,14 +271,14 @@ A click anywhere else on the card selects the environment and shows its log. **O
 | **Server** | Shown when [other servers](#servers) are administered: where the environment is created. |
 | **Name (its path: /name/)** | Name of the environment and of its folder, e.g. `prod`. |
 | **Database** | PostgreSQL or Oracle. |
-| **JDBC address** | Address of the NomaUBL database. Blank: set it later in [Settings › NomaUBL database](../configuration/database-connectors/nomaubl.md). |
+| **JDBC address** | Address of the NomaUBL database. Blank: set it later in the settings' *NomaUBL database* — see [NomaUBL database](../configuration/database-connectors/nomaubl.md). |
 | **User**, **Password**, **Schema** | Database account and schema (`public` by default for PostgreSQL). |
 | **Licence key (optional)** | The environment's licence. |
 | **Memory** | Java heap, e.g. `2g`, `512m`; blank: the JVM's default. |
 | **Its own port** | Blank: through the hub only. See [Start settings](#start-settings). |
 | **Start it once created** / **Start it with the hub** | Both ticked by default. |
 
-**Create** installs the environment (as `nomaubl.sh install`), writes its database connection and licence — the password encrypted with the environment's own master key —, prepares its database (tables, default roles, a first `admin` account) and starts it. The steps are shown in the window; the preparation can take a few minutes. Sign in with `admin` / `admin`: a new password is asked at the first sign-in. Without a JDBC address, the database is not prepared: set the connection in Settings, then run [Initialize](../configuration/database-connectors/nomaubl.md#initialize).
+**Create** installs the environment (as `nomaubl.sh install`), writes its database connection and licence — the password encrypted with the environment's own master key —, prepares its database (tables, default roles, a first `admin` account) and starts it. The steps are shown in the window; the preparation can take a few minutes. Sign in with `admin` / `admin`: a new password is asked at the first sign-in. Without a JDBC address, the database is not prepared: set the connection in the settings' *NomaUBL database*, then run [Initialize](../configuration/database-connectors/nomaubl.md#initialize).
 
 ### Start, stop, restart, upgrade \{#upgrade\}
 
@@ -468,7 +468,7 @@ An item new on a server arrives **switched off** there; **nothing is removed** �
 
 ## Scheduled jobs on one server \{#one-server\}
 
-When several servers share the same database, **Settings › Global › Job defaults › Several servers › Run the jobs on one server only** runs the scheduled jobs and the polling command lines on one server only; another server takes over within two minutes if it stops, from where the jobs had got to — see [Global → Several servers](../configuration/system/global.md#several-servers).
+When several servers share the same database, **Setup → Administration → Settings**, *Job defaults* › **Several servers › Run the jobs on one server only** runs the scheduled jobs and the polling command lines on one server only; another server takes over within two minutes if it stops, from where the jobs had got to — see [Global → Several servers](../configuration/system/global.md#several-servers).
 
 In Administration, the running environments show **Runs the jobs**, or *Jobs on* the server holding them with **Run the jobs here**: after a confirmation, the jobs move to this environment's server, the other one stops running them at its next check, and a run in progress there finishes. The [Scheduled jobs](../sync/scheduled-jobs/overview.md#several-servers) page of the environment says which server runs them.
 

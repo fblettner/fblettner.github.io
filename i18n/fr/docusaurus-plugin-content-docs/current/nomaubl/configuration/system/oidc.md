@@ -10,7 +10,7 @@ NomaUBL embarque une intégration **OIDC** prête à l'emploi qui permet aux uti
 
 L'intégration utilise le flux standard **Authorization Code + PKCE**, récupère les métadonnées du fournisseur depuis son `/.well-known/openid-configuration`, et identifie les utilisateurs NomaUBL par leur claim **e-mail**.
 
-Le comportement de l'écran de connexion est piloté par le champ **Auth Mode** du [modèle Global](./global.md#onglet-9--authentication) :
+Le comportement de l'écran de connexion est piloté par le champ **Auth Mode** du [modèle Global](./global.md#authentication) :
 
 | Auth Mode | Écran de connexion |
 |---|---|
@@ -28,7 +28,7 @@ Vérifier la liste *Mise en service* en bas de cette page avant de faire passer 
 
 ## Ouvrir l'éditeur
 
-- Menu → **Configuration → System → OIDC**.
+- Accès : **Paramétrage → Administration → Paramètres → Sécurité → Connexion unique (OIDC)** ; **+ Nouveau** sur l'accueil des Paramètres la crée tant que l'instance n'en a pas.
 - L'éditeur est découpé en cinq sections — *Identity provider*, *Claim mapping*, *Domain allow-list*, *Provisioning* et *Switching on*.
 
 ---
@@ -181,7 +181,7 @@ Les sessions ouvertes via OIDC se comportent un peu différemment des sessions l
 
 ## Mise en service
 
-Une fois le template OIDC rempli, le champ **Auth Mode** du [modèle Global](./global.md#onglet-9--authentication) contrôle le comportement de l'écran de connexion :
+Une fois le template OIDC rempli, le champ **Auth Mode** du [modèle Global](./global.md#authentication) contrôle le comportement de l'écran de connexion :
 
 | Mode | Effet |
 |---|---|
@@ -210,7 +210,7 @@ Quand **Auth Mode** est à `oidc`, le formulaire local est masqué — il n'exis
 | *Connexion refusée avec « utilisateur introuvable ».* | *Auto-create accounts* est à `N` et l'utilisateur n'a pas de ligne `F564250` préexistante — provisionner manuellement l'utilisateur ou activer l'auto-création. |
 | *La connexion reboucle sur l'écran de l'IdP.* | L'**URI de redirection** dans NomaUBL ne correspond pas exactement à celle déclarée côté IdP (slash final, schéma, nom d'hôte). |
 | *401 / erreur de récupération des métadonnées au démarrage.* | L'**Issuer URL** est erronée, inaccessible depuis l'hôte NomaUBL, ou son `/.well-known/openid-configuration` est protégé par authentification. |
-| *L'opérateur se connecte mais arrive sur un tableau de bord vide.* | Le **rôle par défaut** attribué au provisionnement n'a aucun droit de page. Affecter le compte à un rôle plus complet dans *Configuration → Security → Utilisateurs*. |
+| *L'opérateur se connecte mais arrive sur un tableau de bord vide.* | Le **rôle par défaut** attribué au provisionnement n'a aucun droit de page. Donner au compte un rôle plus complet dans les [Utilisateurs](../security/users.md). |
 
 ---
 

@@ -1,14 +1,14 @@
 ---
 title: Platform synthesis
-description: "Platform synthesis in Nomajde: the JD Edwards EnterpriseOne platform at a glance — six figures, one list of what the server, performance and database analyses flag, the most serious first, the architecture diagram, one tab per analysis, the platform's capacity and how its figures move, what could be improved in the architecture, and the Platform synthesis PDF. Read-only."
-keywords: [Nomajde, JD Edwards, JDE E1, platform synthesis, monitoring, Server Manager, architecture, performance, database audit, points to review, instances running, users online, business functions, database size, capacity, batch jobs, platform snapshot, improvements, sizing, PDF report]
+description: "Platform synthesis in Nomajde: the JD Edwards EnterpriseOne platform at a glance — six figures, one list of what the server, performance and database analyses flag, the most serious first, the architecture diagram, one tab per analysis, the platform's capacity and how its figures move, what could be improved in the architecture, and the Platform synthesis report — the causes of slowness ranked by impact with an action plan and owners, written by fixed rules. Read-only."
+keywords: [Nomajde, JD Edwards, JDE E1, platform synthesis, monitoring, Server Manager, architecture, performance, database audit, points to review, instances running, users online, business functions, database size, capacity, batch jobs, platform snapshot, improvements, sizing, PDF report, causes of slowness, action plan, other environments, OCM]
 ---
 
 # Platform synthesis
 
-**Platform synthesis**, right under **Overview** in the Nomajde menu, puts the JD Edwards EnterpriseOne platform on one page: six figures, then **what needs attention** across the three analyses of the Monitoring folder — [Platform analysis](./monitoring/platform-analysis.md), [Performance](./monitoring/performance.md) and [Database audit](./monitoring/database-audit.md) — in one list, the most serious first, and the [architecture](./monitoring/architecture.md) as it is found. It is the page to open first when the question is "how is the platform doing?"; each tab leads to the full page behind it. Two more tabs look further: **Capacity** — the size of the platform and how its figures move — and **Improvements** — what could be improved in the architecture. **Get the report (PDF)** writes it all as a document to share.
+**Platform synthesis**, right under **Overview** in the Nomajde menu, puts the JD Edwards EnterpriseOne platform on one page: six figures, then **what needs attention** across the three analyses of the Monitoring folder — [Platform analysis](./monitoring/platform-analysis.md), [Performance](./monitoring/performance.md) and [Database audit](./monitoring/database-audit.md) — in one list, the most serious first, and the [architecture](./monitoring/architecture.md) as it is found. It is the page to open first when the question is "how is the platform doing?"; each tab leads to the full page behind it. Two more tabs look further: **Capacity** — the size of the platform and how its figures move — and **Improvements** — what could be improved in the architecture. **Get the report (PDF)** writes the synthesis as a report: what slows the platform down, the causes ranked by impact, and an action plan with owners — see [Get the report](#report).
 
-The page only reads. It opens at once on the readings the server keeps — the last ones, made by the [platform reading job](./jobs.md#platform-reading) or by anyone's last **Read again** — and the header says when the oldest of them was made (*Read at 14:02*, with the day when it is older than today): an old figure is never taken for the present. **Read again** reads everything live, however long it takes, and replaces the kept readings for everybody. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others. The history of the figures is what the *Platform snapshot* job keeps.
+The page only reads. It opens at once on the readings the server keeps — the last ones, made by the [platform reading job](./jobs.md#platform-reading) or by anyone's last refresh — and the header says when the oldest of them was made (*Updated 14:02*, with the day when it is older than today): an old figure is never taken for the present. The refresh button (**↻**) reads everything live, however long it takes, says *Reading…* meanwhile, and replaces the kept readings for everybody; a reading goes on when the page is left, and the page shows its answer when it lands. With no reading kept yet, the first opening reads live. The Monitoring pages — Platform synthesis, Architecture, Platform analysis, Performance and Database audit — share their readings: what one page has read, the others draw at once, and what one page reads again is fresh in the others. The history of the figures is what the *Platform snapshot* job keeps.
 
 ---
 
@@ -25,9 +25,9 @@ The page only reads. It opens at once on the readings the server keeps — the l
   <rect x="220" y="18" width="760" height="374" rx="14" fill="url(#nsyn-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
   <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">Platform synthesis</text>
   <text x="240" y="63" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">The JD Edwards platform at a glance: what needs attention, its architecture, and what each analysis says.</text>
-  <rect x="885" y="34" width="75" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
-  <text x="922.5" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Read again</text>
-  <text x="739" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Read at 14:02</text>
+  <rect x="936" y="34" width="24" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
+  <text x="948" y="48.5" fill="#94a3b8" fontSize="11" textAnchor="middle" fontFamily="system-ui, sans-serif">↻</text>
+  <text x="739" y="48.5" fill="#64748b" fontSize="9" textAnchor="end" fontFamily="system-ui, sans-serif">Updated 14:02</text>
   <rect x="749" y="34" width="128" height="22" rx="5" fill="#1e293b" stroke="#334155" strokeWidth="1"/>
   <text x="813.0" y="48.5" fill="#94a3b8" fontSize="9.5" textAnchor="middle" fontFamily="system-ui, sans-serif">Get the report (PDF)</text>
   <rect x="240.0" y="78" width="113.33333333333333" height="46" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
@@ -150,7 +150,7 @@ The page opens on the last tab chosen. Each tab names, in its description, how m
 | Tab | Content |
 |---|---|
 | **Attention** | What the three analyses flag, in one list: **To act on first**, then **To review**. Each line names the analysis it comes from (*Servers*, *Performance*, *Database*), its area and the fact, worded as its own page words it. A fact flagged by two analyses on the same instance — zombie processes, for example — is given once. |
-| **Architecture** | The [architecture diagram](./monitoring/architecture.md): the tiers, the hosts, the instances, the database and the lines drawn on evidence. A click on a card opens the full Architecture page. |
+| **Architecture** | The [architecture diagram](./monitoring/architecture.md), as tall as the window: the tiers, the hosts, the instances, the database and the lines drawn on evidence, with the same **Hosts** / **Instances** and **All lines** / **Lines of the picked card** switches as the Architecture page (see [A large platform](./monitoring/architecture.md#hosts)). A click on a card opens the full Architecture page; with **Lines of the picked card**, a first click shows the card's lines, a second opens the page. |
 | **Servers** | What the [Platform analysis](./monitoring/platform-analysis.md) says: instances, processes, business functions, web and AIS nodes. |
 | **Performance** | What the [Performance](./monitoring/performance.md) advice says: where the time goes. |
 | **Database** | What the [Database audit](./monitoring/database-audit.md) says: size, space, activity. |
@@ -209,62 +209,62 @@ The analyses flag what is wrong now. The **Improvements** tab reads the same mat
   <text x="252" y="78" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">TO PLAN · 2</text>
   <rect x="252" y="86" width="696" height="50" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="252" y="86" width="3" height="50" fill="#fb923c"/>
-  <text x="264" y="100" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">The database shares its machine</text>
+  <text x="264" y="100" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">The database shares its machine with other components</text>
   <text x="264" y="113" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT IT RESTS ON</text>
-  <text x="264" y="126" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">JDEDB01 carries the enterprise server and the database.</text>
+  <text x="264" y="126" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">JDEDB01 hosts the enterprise server and the database.</text>
   <text x="600" y="113" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT TO DO</text>
-  <text x="600" y="124" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">Give the database its own server: it no longer competes</text>
-  <text x="600" y="133" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">for processor and memory with the JD Edwards kernels.</text>
+  <text x="600" y="124" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">Move the database to a dedicated server: it no longer shares</text>
+  <text x="600" y="133" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">CPU and memory with the JD Edwards kernels and the Java servers.</text>
   <rect x="252" y="142" width="696" height="50" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="252" y="142" width="3" height="50" fill="#fb923c"/>
-  <text x="264" y="156" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">One web instance serves every user</text>
+  <text x="264" y="156" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">A single web instance serves all users</text>
   <text x="264" y="169" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT IT RESTS ON</text>
   <text x="264" y="182" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">HTML_PD is the only web instance — 38 user(s) online.</text>
   <text x="600" y="169" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT TO DO</text>
-  <text x="600" y="180" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">A second web instance behind a load balancer: the users</text>
-  <text x="600" y="189" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">keep working when one stops.</text>
+  <text x="600" y="180" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">Add a second web instance behind a load balancer: users</text>
+  <text x="600" y="189" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">keep working if one instance stops.</text>
   <text x="252" y="208" fill="#64748b" fontSize="7.5" fontWeight="700" letterSpacing="0.05em" fontFamily="system-ui, sans-serif">TO KNOW BEFORE A SIZING · 1</text>
   <rect x="252" y="216" width="696" height="50" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <rect x="252" y="216" width="3" height="50" fill="#4a9eff"/>
-  <text x="264" y="230" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">1 server(s) have no stated size</text>
+  <text x="264" y="230" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">1 server(s) without a recorded size</text>
   <text x="264" y="243" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT IT RESTS ON</text>
-  <text x="264" y="256" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">JDEWEB01: processors and memory from the standard configuration.</text>
+  <text x="264" y="256" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">JDEWEB01: processors and memory taken from the standard configuration.</text>
   <text x="600" y="243" fill="#64748b" fontSize="6.8" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT TO DO</text>
-  <text x="600" y="254" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">State them in Monitoring → Server sizes: a target platform</text>
-  <text x="600" y="263" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">is sized from what each server is today.</text>
+  <text x="600" y="254" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">Record them in Monitoring → Server sizes: a target platform</text>
+  <text x="600" y="263" fill="#cbd5e1" fontSize="7.8" fontFamily="system-ui, sans-serif">is sized from each server's actual configuration.</text>
   <rect x="240" y="306" width="720" height="122" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
   <text x="252" y="324" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">WHAT WAS CHECKED</text>
   <line x1="240" y1="332" x2="960" y2="332" stroke="#1f2937" strokeWidth="1"/>
   <circle cx="255.0" cy="347" r="3" fill="#4ade80"/>
   <text x="263.0" y="350" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Java heap of the web and AIS instances — nothing to propose</text>
   <circle cx="487.0" cy="347" r="3" fill="#4ade80"/>
-  <text x="495.0" y="350" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Processor of the enterprise servers — nothing to propose</text>
+  <text x="495.0" y="350" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Enterprise server CPU — nothing to propose</text>
   <circle cx="719.0" cy="347" r="3" fill="#4ade80"/>
-  <text x="727.0" y="350" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Load of the database server — nothing to propose</text>
+  <text x="727.0" y="350" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Database server load — nothing to propose</text>
   <circle cx="255.0" cy="364" r="3" fill="#4ade80"/>
   <text x="263.0" y="367" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Batch jobs waiting — nothing to propose</text>
   <circle cx="487.0" cy="364" r="3" fill="#4ade80"/>
-  <text x="495.0" y="367" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Machines against Oracle's minimum — nothing to propose</text>
+  <text x="495.0" y="367" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Machines below Oracle's minimum — nothing to propose</text>
   <circle cx="719.0" cy="364" r="3" fill="#4ade80"/>
-  <text x="727.0" y="367" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Everything on one machine — nothing to propose</text>
+  <text x="727.0" y="367" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Platform on a single machine — nothing to propose</text>
   <circle cx="255.0" cy="381" r="3" fill="#fb923c"/>
-  <text x="263.0" y="384" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">The database on its own machine — a proposal</text>
+  <text x="263.0" y="384" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Database on a dedicated machine — a proposal</text>
   <circle cx="487.0" cy="381" r="3" fill="#4ade80"/>
-  <text x="495.0" y="384" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Web and enterprise servers apart — nothing to propose</text>
+  <text x="495.0" y="384" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Separation of web and enterprise servers — nothing to propose</text>
   <circle cx="719.0" cy="381" r="3" fill="#4ade80"/>
-  <text x="727.0" y="384" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">More than one enterprise server — nothing to propose</text>
+  <text x="727.0" y="384" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Enterprise server redundancy — nothing to propose</text>
   <circle cx="255.0" cy="398" r="3" fill="#fb923c"/>
-  <text x="263.0" y="401" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">More than one web instance — a proposal</text>
+  <text x="263.0" y="401" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Web instance redundancy — a proposal</text>
   <circle cx="487.0" cy="398" r="3" fill="#4ade80"/>
-  <text x="495.0" y="401" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">More than one AIS instance — nothing to propose</text>
+  <text x="495.0" y="401" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">AIS instance redundancy — nothing to propose</text>
   <circle cx="719.0" cy="398" r="3" fill="#4ade80"/>
-  <text x="727.0" y="401" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Servers Server Manager does not know — nothing to propose</text>
+  <text x="727.0" y="401" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Servers missing from Server Manager — nothing to propose</text>
   <circle cx="255.0" cy="415" r="3" fill="#475569"/>
-  <text x="263.0" y="418" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Growth of the database — not checked</text>
+  <text x="263.0" y="418" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Database growth — not checked</text>
   <circle cx="487.0" cy="415" r="3" fill="#4ade80"/>
-  <text x="495.0" y="418" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">History of the figures — nothing to propose</text>
+  <text x="495.0" y="418" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Indicator history — nothing to propose</text>
   <circle cx="719.0" cy="415" r="3" fill="#fb923c"/>
-  <text x="727.0" y="418" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Size of the servers — a proposal</text>
+  <text x="727.0" y="418" fill="#cbd5e1" fontSize="6.9" fontFamily="system-ui, sans-serif">Server sizes — a proposal</text>
   <rect x="20" y="70" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
   <text x="30" y="85" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Three ranks</text>
   <text x="30" y="98" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">at its limit · to plan · to know</text>
@@ -291,8 +291,8 @@ Each proposal gives **What it rests on** — the figures, to check — and **Wha
 
 | Group | What it holds |
 |---|---|
-| **Measured at its limit** | A Java heap near its maximum, an enterprise server's processor above 80 %, a database server whose load exceeds its processors — at the peak the snapshots kept, else as read now. |
-| **To plan** | Everything on one machine, the database or the web tier sharing a machine, a single enterprise server for the users and the batch jobs, a single web instance, batch jobs that queue, a machine below Oracle's published minimum for what it carries, machines that act as enterprise servers and that Server Manager does not know. |
+| **Measured at its limit** | A Java heap near its maximum; an enterprise server's processor above 80 % now or in three snapshots or more — said of its server once the snapshots keep each server's figure; a database server whose load exceeds its processors while its sessions work on them. |
+| **To plan** | A processor peak seen once or twice — to understand before adding processors —; a database server's load that comes from waiting for reads (the reads are to reduce: more processors would not shorten the waits); everything on one machine, the database or the web tier sharing a machine, a single enterprise server for the users and the batch jobs, a single web or AIS instance; batch jobs that queue; a machine below Oracle's published minimum for its roles; machines that act as enterprise servers and that Server Manager does not know. |
 | **To know before a sizing** | No history of the figures yet (the peaks are not known), servers whose size is neither stated nor measured, a database that grows (with the yearly figure at the rate observed). |
 
 ### What was checked \{#checked\}
@@ -301,23 +301,150 @@ The block lists the fifteen checks with their outcome — **a proposal**, **noth
 
 | Checks |
 |---|
-| Java heap of the web and AIS instances · Processor of the enterprise servers · Load of the database server · Batch jobs waiting · Machines against Oracle's minimum |
-| Everything on one machine · The database on its own machine · Web and enterprise servers apart · More than one enterprise server · More than one web instance |
-| More than one AIS instance · Servers Server Manager does not know · Growth of the database · History of the figures · Size of the servers |
+| Java heap of the web and AIS instances · Enterprise server CPU · Database server load · Batch jobs waiting · Machines below Oracle's minimum |
+| Platform on a single machine · Database on a dedicated machine · Separation of web and enterprise servers · Enterprise server redundancy · Web instance redundancy |
+| AIS instance redundancy · Servers missing from Server Manager · Database growth · Indicator history · Server sizes |
 
 ---
 
 ## Get the report \{#report\}
 
-**Get the report (PDF)**, at the top of the page, writes the Platform synthesis as a document for a reader who was not in front of the page, in the page's language: what needs attention, the architecture on a landscape page with each server's size and where each figure comes from, the capacity (the size of the platform, the batch jobs per day, how the figures moved) and what could be improved. The database sections take the words of the database read (*Data files*, *Transaction logs*, *Disk pools*, *Journals*…). A source that did not answer is named in the document.
+**Get the report (PDF)**, at the top of the page — and **Platform synthesis (PDF)** on the [Performance](./monitoring/performance.md) page — writes the JD Edwards platform synthesis, in the page's language: what slows the platform down and what to do, for an IT team and a board. It takes a minute on a large database. No AI writes it: written rules read the [Database audit](./monitoring/database-audit.md), the [Platform analysis](./monitoring/platform-analysis.md) — batch jobs included — and the [Performance](./monitoring/performance.md) page's advice, and give every platform the same reading. The two analyses keep their own detailed reports.
 
-The same document is on the **Reports** page (*JD Edwards platform synthesis*), with the language, the customer name written on the cover and **With the OCI estimate**: the [OCI target](./monitoring/oci-target.md) and its estimate are then added as a chapter, with their own choices (currency, licence, edition, high availability, recovery site, non-production platforms). The *Platform synthesis report* job sends it by mail every month (see [Jobs](./jobs.md)).
+<svg viewBox="0 0 1200 514" xmlns="http://www.w3.org/2000/svg" style={{maxWidth: '100%', height: 'auto', margin: '24px 0', display: 'block'}}>
+  <defs>
+    <marker id="nsynr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/></marker>
+    <linearGradient id="nsynr-g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b" stopOpacity="0.95"/><stop offset="100%" stopColor="#0f172a" stopOpacity="0.95"/></linearGradient>
+    <linearGradient id="nsynr-g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4a9eff" stopOpacity="0.32"/><stop offset="100%" stopColor="#2b8cff" stopOpacity="0.12"/></linearGradient>
+    <marker id="nsynr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="220" y="20" width="760" height="476" rx="14" fill="url(#nsynr-g-card)" stroke="#1f2937" strokeWidth="1.4"/>
+  <text x="240" y="46" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">JD Edwards platform synthesis</text>
+  <text x="240" y="62" fill="#94a3b8" fontSize="9" fontFamily="system-ui, sans-serif">Causes of slowness, action plan and platform overview · JDEPD</text>
+  <text x="240" y="86" fill="#cbd5e1" fontSize="9" fontWeight="700" letterSpacing="0.06em" fontFamily="system-ui, sans-serif">SUMMARY</text>
+  <rect x="240.0" y="94" width="139.2" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250.0" y="114" fill="#f87171" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">3</text>
+  <text x="250.0" y="128" fill="#64748b" fontSize="6.8" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">PRIORITY ITEMS</text>
+  <rect x="385.2" y="94" width="139.2" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="395.2" y="114" fill="#4ade80" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">4 / 4</text>
+  <text x="395.2" y="128" fill="#64748b" fontSize="6.8" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">INSTANCES RUNNING</text>
+  <rect x="530.4" y="94" width="139.2" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="540.4" y="114" fill="#4a9eff" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">620 GB</text>
+  <text x="540.4" y="128" fill="#64748b" fontSize="6.8" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">DATABASE SIZE</text>
+  <rect x="675.5999999999999" y="94" width="139.2" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="685.5999999999999" y="114" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">7.8 / 8</text>
+  <text x="685.5999999999999" y="128" fill="#64748b" fontSize="6.8" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">ACTIVE SESSIONS / PROCESSORS</text>
+  <rect x="820.8" y="94" width="139.2" height="42" rx="8" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="830.8" y="114" fill="#e2e8f0" fontSize="13" fontWeight="700" fontFamily="system-ui, sans-serif">173</text>
+  <text x="830.8" y="128" fill="#64748b" fontSize="6.8" letterSpacing="0.03em" fontFamily="system-ui, sans-serif">BATCH JOBS PER DAY</text>
+  <rect x="240" y="146" width="720" height="22" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="160.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">AREA</text>
+  <text x="440" y="160.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">IMPACT</text>
+  <rect x="240" y="172" width="720" height="22" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="175.0" width="79" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="289.5" y="186.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Unpurged data</text>
+  <text x="440" y="186.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Searches on these tables read ever more rows; backups, exports and disk space grow.</text>
+  <rect x="240" y="198" width="720" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <rect x="250" y="201.0" width="132" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="316.0" y="212.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Expensive SQL statements</text>
+  <text x="440" y="212.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">They generate most of the database's reads and lengthen the screens and batch jobs.</text>
+  <text x="240" y="236" fill="#94a3b8" fontSize="8.5" fontFamily="system-ui, sans-serif">First actions: no. 1 Purge the processed rows of F47012, F47011 (JD Edwards functional team) · no. 2 Analyse the statements…</text>
+  <line x1="240" y1="246" x2="960" y2="246" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="262" fill="#e2e8f0" fontSize="11.5" fontWeight="700" fontFamily="system-ui, sans-serif">Unpurged data</text>
+  <text x="240" y="280" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Finding:</text>
+  <text x="320" y="280" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Interface, EDI, log and report tables take 148 GB of the 620 GB database (24 %); 6 of them (92 GB) are never purged.</text>
+  <text x="240" y="296" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Cause:</text>
+  <text x="320" y="296" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">No purge is scheduled for these tables: processed rows accumulate.</text>
+  <text x="240" y="312" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Impact:</text>
+  <text x="320" y="312" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">Searches on these tables read ever more rows; backups, exports and disk space grow accordingly.</text>
+  <text x="240" y="328" fill="#e2e8f0" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">Actions:</text>
+  <text x="320" y="328" fill="#cbd5e1" fontSize="9" fontFamily="system-ui, sans-serif">No. 1, 4 in the action plan</text>
+  <line x1="240" y1="344" x2="960" y2="344" stroke="#1f2937" strokeWidth="1"/>
+  <text x="240" y="360" fill="#e2e8f0" fontSize="11.5" fontWeight="700" fontFamily="system-ui, sans-serif">Action plan</text>
+  <rect x="240" y="368" width="720" height="22" rx="6" fill="rgba(255,255,255,0.03)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="382.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">NO.</text>
+  <text x="286" y="382.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">PRIORITY</text>
+  <text x="362" y="382.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">ACTION</text>
+  <text x="792" y="382.0" fill="#cbd5e1" fontSize="8.5" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">OWNER</text>
+  <rect x="240" y="394" width="720" height="22" rx="6" fill="#0d1220" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="408.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">1</text>
+  <rect x="286" y="397.0" width="37" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="304.5" y="408.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">High</text>
+  <text x="362" y="408.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Purge the processed rows of the interface and EDI tables (F47012, F47011)</text>
+  <text x="792" y="408.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">JD Edwards functional team</text>
+  <rect x="240" y="420" width="720" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="434.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">2</text>
+  <rect x="286" y="423.0" width="37" height="16" rx="8.0" fill="rgba(255,69,58,0.18)" stroke="rgba(255,69,58,0.40)" strokeWidth="1"/>
+  <text x="304.5" y="434.2" fill="#f87171" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">High</text>
+  <text x="362" y="434.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Analyse the statements with the highest reads: plans, indexes, statistics</text>
+  <text x="792" y="434.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">DBA</text>
+  <rect x="240" y="446" width="720" height="22" rx="6" fill="rgba(255,255,255,0.02)" stroke="#1f2937" strokeWidth="1"/>
+  <text x="250" y="460.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">3</text>
+  <rect x="286" y="449.0" width="46" height="16" rx="8.0" fill="rgba(255,159,10,0.18)" stroke="rgba(255,159,10,0.40)" strokeWidth="1"/>
+  <text x="309.0" y="460.2" fill="#fb923c" fontSize="8.5" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">Medium</text>
+  <text x="362" y="460.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">Schedule Data Pump and RMAN outside 08:00–19:00</text>
+  <text x="792" y="460.5" fill="#cbd5e1" fontSize="8.8" fontFamily="system-ui, sans-serif">DBA</text>
+  <text x="240" y="484" fill="#64748b" fontSize="8.5" fontFamily="system-ui, sans-serif">Then: Other environments · Architecture · Capacity · Improvement areas · Target on OCI (when asked) · Scope and limitations</text>
+  <rect x="20" y="96" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="111" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Key figures</text>
+  <text x="30" y="124" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">the analysis date beside them</text>
+  <line x1="200" y1="113.0" x2="240" y2="114" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsynr-arrow)"/>
+  <rect x="20" y="164" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="179" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Summary</text>
+  <text x="30" y="192" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each area's impact, then first actions</text>
+  <line x1="200" y1="181.0" x2="240" y2="184" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsynr-arrow)"/>
+  <rect x="20" y="294" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="30" y="309" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">One chapter per cause</text>
+  <text x="30" y="322" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">Finding · Cause · Impact · Actions</text>
+  <line x1="200" y1="311.0" x2="240" y2="298" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsynr-arrow)"/>
+  <rect x="1000" y="270" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="285" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Plan numbers</text>
+  <text x="1010" y="298" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">each chapter points to its actions</text>
+  <line x1="1000" y1="287.0" x2="450" y2="329" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsynr-arrow)"/>
+  <rect x="1000" y="390" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="405" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">Action plan</text>
+  <text x="1010" y="418" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">priority and owner per action</text>
+  <line x1="1000" y1="407.0" x2="920" y2="378" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsynr-arrow)"/>
+  <rect x="1000" y="466" width="180" height="34" rx="8" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3"/>
+  <text x="1010" y="481" fill="currentColor" fontSize="10" fontWeight="700" fontFamily="system-ui, sans-serif">The platform as it is</text>
+  <text x="1010" y="494" fill="currentColor" fontSize="9" fontFamily="system-ui, sans-serif" opacity="0.7">then what the reading could not see</text>
+  <line x1="1000" y1="483.0" x2="920" y2="480" stroke="#94a3b8" strokeWidth="1.2" markerEnd="url(#nsynr-arrow)"/>
+</svg>
+
+### What the report holds \{#report-contents\}
+
+| Part | What it says |
+|---|---|
+| **Opening** | A short introduction, one legend line (*Action required*, *For information*, *No issue*), the key figures with the analysis date, the database, this database's environments and the other environments, and every source that could not be read, said in words (*Source not read: Server Manager (user sessions), no answer within the time allowed.*). |
+| **Summary** | Each area found, with its impact, the heaviest first; then the first actions, with who does them and their number in the plan. The areas checked with nothing to say are listed as such. |
+| **One chapter per area** | **Finding** (its figures), **Cause**, **Impact**, **Actions** (their numbers in the action plan), then the analyses' findings behind it and its tables — the first rows, the columns headed, a short caption (*Since instance startup.*). |
+| **Action plan** | **No.**, **Priority** (*High*, *Medium*, *Low*), **Action**, **Owner** (*DBA*, *JD Edwards CNC*, *JD Edwards functional team*, *JD Edwards development*, *Infrastructure*). |
+| **Other environments** | The actions on instances of other environments, in a table of their own, outside the scope of the audit — to be taken up in those environments' own audit. |
+| **Architecture** | The diagram on a landscape page — by host on a large platform — and **Servers and sizing**: each server's roles, processors, cores, memory and disk, marked by origin (recorded, measured by the database, derived), *—* when neither recorded nor measured, and an **Oracle minimum** column comparing what is known with the configuration Oracle publishes for JD Edwards on OCI. |
+| **Capacity** · **Improvement areas** | The platform's dimensions, the batch jobs per day, the indicator trends; what could be improved, a proposal about another environment's instance said apart. |
+| **Target on Oracle Cloud Infrastructure** | When asked: the [OCI target](./monitoring/oci-target.md) and its estimate. |
+| **Scope and limitations** | What the reading could not see: sizes not known, a database history too short, no sampling run, instances placed by their name alone. |
+
+The areas are **Database load**, **Storage**, **Expensive SQL statements**, **Exports and backups**, **Unpurged data**, **Optimizer statistics**, **Row lock contention**, **Database configuration**, **JD Edwards servers**, **Business functions (BSFN)**, **JDBj caches**, **Batch jobs**, **Access outside JD Edwards**, **Database maintenance** and **Other environments**. A rule says only what the figures show: a database waiting for its reads is not a reason to add processors, a CPU peak seen once is to plan, a block of a few seconds or a test instance's slow function comes later; timeouts weigh by how often they happen. Figures read as a reader reads them: *522 h waited*, *39.4 s*, *3 h 50*, *pga_aggregate_limit = 32 GB*.
+
+### This database and the other environments \{#environments\}
+
+One Server Manager often holds every environment. The report tells this database's instances from the others' with JD Edwards' own environment setup (OCM): which environments keep their business data in the audited database, which server runs each environment's business functions. An enterprise server follows the environments it runs, a web or AIS instance its users' environments or the enterprise server it calls; an instance the setup cannot reach takes the side of its machine's other instances. Where the setup cannot say, the **Environments** column of [Server sizes](./monitoring/server-sizes.md#grid) wins; only then is an instance placed by its name (PY, DV, TEST…), and the limits list those. Another environment's findings stay in the chapters, for information; their actions come later, in their own table.
+
+### Where the reads went \{#reads\}
+
+With the [Database snapshot](./jobs.md#db-snapshot) job scheduled, the report says where the physical reads went over the snapshots kept: each table's share of the database's reads over the same intervals, a table whose counter started again (emptied or rebuilt) marked as a minimum. Without such snapshots, it gives Oracle's counters as they count now, and says why an interface table may show less than it read.
+
+### On the Reports page and by mail \{#report-elsewhere\}
+
+The same document is on the **Reports** page (*JD Edwards platform synthesis*), with the language, the customer name written on the cover, the days of batch jobs read and **With the OCI estimate**: the [OCI target](./monitoring/oci-target.md) and its estimate are then added as a chapter, with their own choices (currency, licence, edition, high availability, recovery site, non-production platforms). The *Platform synthesis report* job sends it by mail every month (see [Jobs](./jobs.md#report-platform)).
 
 ---
 
 ## Access \{#access\}
 
-The page shows to the roles that hold its menu entry. It reads with the functions of the four Monitoring pages — Architecture, Platform analysis, Performance, Database audit — and, for Capacity and Improvements, those of Capacity, Server sizes and the improvements; the menu entries give them: a role that lacks one of these pages sees that tab not read. The PDF needs the right to run the application's reports. The predefined roles **Platform operator** and **Administrator** hold them all (see [Predefined roles](./overview.md#roles)).
+The page shows to the roles that hold its menu entry. It reads with the functions of the four Monitoring pages — Architecture, Platform analysis, Performance, Database audit — and, for Capacity and Improvements, those of Capacity, Server sizes and the improvements; the menu entries give them: a role that lacks one of these pages sees that tab not read. The PDF needs the right to run the application's reports. The predefined roles **Platform operator** and **Administrator** hold them all; the **Reader** reads the page and runs the report (see [Predefined roles](./overview.md#roles)).
 
 It reads Server Manager through the `jde_server_manager` pool (see [Server Manager](./monitoring/server-manager.md#connection)) and the JD Edwards database.
 
@@ -327,7 +454,8 @@ It reads Server Manager through the `jde_server_manager` pool (see [Server Manag
 
 - Start with **Attention**: a red line is where users wait now; the amber ones are tuning.
 - After a restart of the servers the counters start from zero: read the page again once the platform has worked for a while.
-- To prepare a meeting or an audit, **Get the report** gives the whole synthesis as a PDF; the **Architecture** tab gives the picture and the Architecture page saves it as SVG.
+- To prepare a meeting or an audit, **Get the report** gives the causes, the action plan and the platform as a PDF; the detailed [database audit](./monitoring/database-audit.md#report) and [platform analysis](./monitoring/platform-analysis.md#report) reports back it up.
+- Schedule the *Database snapshot* job a week before the report, and state each server's **Environments** in Server sizes when the JD Edwards setup cannot place them: the report then says where the reads went and keeps the other environments apart.
 - Turn on the *Platform snapshot* job early: **Capacity** and **Improvements** read peaks only once a week or more of snapshots is kept.
 - State the server sizes before reading **Improvements**: a machine on the standard configuration is a proposal *to know before a sizing*, not a fact.
 - The assistant knows what the page shows — the figures and the points to act on first: ask it *JD Edwards is slow: where should I look first?* (see [AI assistant](./ai-assistant.md)).

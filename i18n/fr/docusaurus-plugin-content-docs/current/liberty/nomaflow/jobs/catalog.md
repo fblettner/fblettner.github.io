@@ -194,7 +194,7 @@ Les icônes en fin de ligne :
 
 | Icône | Effet |
 |---|---|
-| **Exécuter** | Lance la tâche. Quand il y a quelque chose à choisir — paramètres, arguments d'étape, plusieurs étapes, une étape `file_load` —, la fenêtre **Exécuter avec des paramètres** s'ouvre d'abord. Pendant l'exécution, l'icône devient **Annuler**. Désactivée tant que la tâche attend une approbation. |
+| **Exécuter** | Lance la tâche. Quand il y a quelque chose à choisir — paramètres, arguments d'étape, plusieurs étapes, une étape `file_load`, les environnements d'une installation qui en compte plusieurs —, la fenêtre **Exécuter avec des paramètres** s'ouvre d'abord. Pendant l'exécution, l'icône devient **Annuler**. Désactivée tant que la tâche attend une approbation. |
 | **Approuver** (bouclier) | Pour un superutilisateur, sur une tâche en attente d'approbation : liste les étapes à approuver, puis les approuve — voir [Créer une tâche](./create.md#approval). |
 | **Planifier une tâche** | Ouvre [Planifier une tâche](./schedules.md#schedule-a-job) sur une nouvelle planification, la tâche déjà choisie. |
 | **Modifier** | Ouvre l'éditeur de la tâche. |
@@ -213,6 +213,7 @@ La fenêtre ne vaut que pour cette exécution — `jobs.toml` n'est pas modifié
 | Partie | Contenu |
 |---|---|
 | **Préréglage** | Choisir un préréglage enregistré puis **Appliquer** : la fenêtre revient d'abord aux valeurs enregistrées de la tâche, puis applique le préréglage — comme le fait l'ordonnanceur. *(choisir un préréglage…)* ramène aux valeurs enregistrées. **Enregistrer comme préréglage…** enregistre l'état courant de la fenêtre sous un nom, dans `jobs.toml`. |
+| **Environnement** | Affiché quand un connecteur s'exécute sur plusieurs bases ou plusieurs serveurs, ou quand la tâche a un environnement : l'environnement de cette exécution, à la place de celui de la tâche. Vide : *celui de la tâche*, suivi de son pool, ou *celui de la page, sinon la base principale* pour une tâche qui n'en a pas. Qui peut seulement lancer la tâche (`job:<id>`) ne peut pas le changer. Voir [Créer une tâche](./create.md#environment). |
 | **Paramètres partagés (toutes les étapes)** | Les paramètres partagés de la tâche, modifiables pour cette exécution. Un paramètre proposé aux utilisateurs s'affiche en liste déroulante — ses choix peuvent venir d'une requête, comme les applications de Nomasx-1 —, ou en cases à cocher précédées de **Tout** quand plusieurs valeurs sont permises. |
 | **Étapes** | Une ligne par étape avec une case pour la sauter (**Toutes** / **Aucune**) ; **Modifier les paramètres** ouvre les arguments d'une étape. Une étape `file_load` reçoit un sélecteur de fichier — voir [Étapes](../steps.md#file-load). |
 | **Niveau de journal** | *WARNING — avertissements et erreurs seulement*, *INFO — nombres de lignes et jalons*, *DEBUG — le SQL complet de chaque requête*. |

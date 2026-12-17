@@ -40,6 +40,8 @@ Sur une application JD Edwards, deux étapes de la collecte de la sécurité sui
 
 Une étape en échec n'arrête pas les autres : l'exécution continue et se termine en échec en nommant l'étape.
 
+Sur un JD Edwards de grande taille — plusieurs dizaines de milliers d'utilisateurs —, la reconstruction des droits de chaque utilisateur prend du temps : chacune des deux étapes concernées (`SECURITY_RIGHTS_APPS_USERS`, `SECURITY_RIGHTS_ACTIONS_USERS`) peut durer jusqu'à 4 heures, et la collecte complète 12 heures pour une application. Ces deux limites restent modifiables dans la tâche (**Nomaflow → Tâches**) ; une installation qui a modifié la tâche conserve ses propres valeurs.
+
 ### Les réponses conservées pour les revues \{#kept\}
 
 Les deux entrées se terminent par trois étapes qui préparent les pages longues du dossier **Revues** : elles s'ouvrent ainsi immédiatement sur ce que la collecte vient de rassembler.
@@ -99,7 +101,7 @@ Nomasx-1 livre quatre rôles prédéfinis ; l'auditeur et les deux gestionnaires
 
 | Rôle | Pour |
 |---|---|
-| **Auditeur** (`nomasx1_auditor`) | Lit tout et lance les deux rapports d'audit. Ne modifie aucun réglage. Il reçoit les rapports mensuels. |
+| **Auditeur** (`nomasx1_auditor`) | Lit tout et lance les deux rapports d'audit ainsi que tous les rapports de Nomasx-1 de la page **Rapports** — la [revue des licences](./licensing-review.md) comprise. Ne modifie aucun réglage. Il reçoit les rapports mensuels. |
 | **Responsable sécurité** (`nomasx1_security_officer`) | Sécurité et séparation des tâches en lecture et modification, avec leurs réglages, la collecte de la sécurité et son rapport. Le reste en lecture. |
 | **Gestionnaire des licences** (`nomasx1_licence_manager`) | Licences et base de données en lecture et modification, avec les réglages des licences, la collecte des licences, celle de l'utilisation des objets et le rapport des licences. Le reste en lecture. |
 | **Administrateur** (`nomasx1_admin`) | Tout dans l'application : lecture et modification, y compris les réglages et les tâches de son menu. |

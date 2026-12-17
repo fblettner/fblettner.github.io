@@ -473,6 +473,8 @@ Un point d'accès non marqué est traité comme une lecture : **marquer tous les
 
 Un seul appel HTTP ne peut pas tout faire : modifier un enregistrement qu'un serveur ne propose que par un formulaire suppose de le retrouver, de vérifier qu'un seul a été trouvé, puis d'agir. **Servi par une fonction** désigne une fonction du plugin d'une application qui répond à la place de l'appel HTTP. Ses arguments sont les paramètres du point d'accès ; sa réponse est traitée comme une réponse — lignes, champs d'erreur et d'avertissement, correspondances, *Modifie des données*. Pour un écran, une action, une tâche ou l'assistant, c'est un point d'accès comme un autre.
 
+La fonction reçoit les paramètres qui portent une valeur ; celui que personne n'a fourni est omis. Une modification d'écran enregistrée par cette fonction ne transmet que les champs changés par l'utilisateur : un champ vidé arrive comme une valeur vide (`""`), un champ non transmis signifie *inchangé* — voir [Un écran sur un point d'accès d'API](./screens/api-screens.md#save).
+
 ## Servi par un service \{#service\}
 
 **Servi par un service** désigne un [service](./services.md) : ses étapes — requêtes, autres points d'accès, fonctions, conditions, boucles — s'exécutent sur le serveur et répondent comme un seul point d'accès. Les paramètres du point d'accès sont les entrées du service ; ce que le service retourne est la réponse. Il s'exécute avec la permission du point d'accès : qui peut appeler le point d'accès exécute ses étapes. **Exposer**, dans la page Services, crée un tel point d'accès en un clic.

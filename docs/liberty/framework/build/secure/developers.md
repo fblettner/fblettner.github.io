@@ -121,6 +121,8 @@ The workspace shows in the application picker as it does for a superuser, withou
 
 The developer reference marks the routes open to a developer with `liberty:develop`.
 
+A link to a workspace page the person may not open says who may: an **Administer** page *Superuser required*, any other page *For a developer or a superuser*. **Tests** and **Test results** also open to whoever holds a tests right (`tests:view`, `tests:run` or `tests:edit`) — they can be put in an application's menu: see [Tests → Access](../tests.md#access).
+
 ---
 
 ## What stays a superuser's \{#superuser\}

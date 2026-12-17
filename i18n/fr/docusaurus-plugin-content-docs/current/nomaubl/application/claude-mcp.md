@@ -1,14 +1,17 @@
 ---
 title: Claude (MCP)
 description: "NomaUBL dans Claude Desktop, Claude Code et claude.ai par le point d'accès MCP de l'instance : activation, fonctionnalité de rôle Accès MCP, extension Claude Desktop, connexion depuis le client, jetons personnels, ce que Claude peut lire, fichiers d'exemple, travail de mapping, modifications quand elles sont autorisées, et utilisation par utilisateur. Pour JD Edwards, SAP, NetSuite ou un ERP spécifique."
-keywords: [NomaUBL, MCP, Model Context Protocol, Claude, Claude Desktop, Claude Code, jeton personnel, OAuth, extension, fichiers d'exemple, mapping, Explorateur, JD Edwards, SAP, NetSuite, ERP spécifique]
+keywords: [NomaUBL, MCP, Liberty Next, Model Context Protocol, Claude, Claude Desktop, Claude Code, jeton personnel, OAuth, extension, fichiers d'exemple, mapping, Explorateur, JD Edwards, SAP, NetSuite, ERP spécifique]
 ---
 
 # Claude (MCP)
 
-Le **point d'accès MCP** permet à un utilisateur d'interroger son instance NomaUBL depuis **Claude Desktop**, **Claude Code** ou un **connecteur claude.ai**, sous son propre compte : les factures et leur historique, les erreurs de validation, l'e-reporting, les tableaux de bord et les chiffres d'une période, le journal du serveur, les paramètres, la documentation. Les factures et les envois d'e-reporting sont ceux des sociétés et du périmètre de données de l'utilisateur, comme dans les listes de l'application. Il est en lecture seule tant que l'instance n'autorise pas les modifications, désactivé par défaut, et demande une licence valide.
+Claude — **Claude Desktop**, **Claude Code** ou un **connecteur claude.ai** — peut interroger NomaUBL sous le propre compte de l'utilisateur, de deux façons :
 
-Ce qui part chez Anthropic dans ce cas, et ce qui n'y part pas, est décrit dans [Données transmises à Anthropic](./ai-data-sent.md).
+- **Par le point d'accès MCP de l'application.** Claude dispose des mêmes outils que l'[assistant](./ai-capabilities.md#tools) — l'histoire complète d'une facture, les chiffres de la période, la déclaration de TVA, un acheteur dans l'e-annuaire, une facture et l'ERP — ainsi que des écrans et de l'[Explorateur de données](./explorer.md) que l'utilisateur peut lire, en son nom. L'activation, les jetons et l'extension Claude Desktop sont décrits sur la page [Connecter Claude (MCP)](../../liberty/framework/mcp.md) de Liberty Next.
+- **Par le point d'accès MCP propre à NomaUBL**, décrit sur cette page : les factures et leur historique, les erreurs de validation, l'e-reporting, les tableaux de bord et les chiffres d'une période, le journal du serveur, les paramètres, la documentation, le travail de mapping sur des fichiers d'exemple. Les factures et les envois d'e-reporting sont ceux des sociétés et du périmètre de données de l'utilisateur. Il est en lecture seule tant que l'instance n'autorise pas les modifications, désactivé par défaut, et demande une licence valide.
+
+Ce qui part chez Anthropic dans l'un ou l'autre cas, et ce qui n'y part pas, est décrit dans [Données transmises à Anthropic](./ai-data-sent.md).
 
 ---
 
@@ -109,7 +112,7 @@ Seuls les rôles qui ont la fonctionnalité **Accès MCP** ([Rôles](../configur
 | Factures, erreurs, cycle de vie, e-reporting, tableaux de bord, chiffres d'une période, documentation | *Accès MCP*. Les factures et les envois d'e-reporting sont limités aux sociétés et aux filtres de lignes du rôle. |
 | Journal du serveur | La page **Journal serveur**. |
 | Tableau de bord technique | La page **Tableau de bord IT**. |
-| Explorateur de données — modèle, champs, agrégations, analyses enregistrées | La page **Explorateur**. |
+| Agrégations sur les données des factures et leurs analyses enregistrées | La page **Explorateur**. |
 | Conversion PDF vers XML d'un exemple | La page **Traiter Document**, ou l'**Accès aux paramètres**. |
 | Rapport d'implémentation ; revue du paramétrage — objets de configuration, contrôle de configuration, tâches planifiées, jeux de règles, état de la licence, système — ; travail de mapping | **Accès aux paramètres**. |
 
@@ -155,7 +158,7 @@ Le serveur conserve une empreinte du jeton, jamais le jeton lui-même.
 |---|---|
 | **Factures** | Lister des factures, en lire une en entier (en-tête, lignes, TVA, erreurs de validation, cycle de vie avec les motifs de la plateforme), lister les envois d'e-reporting. |
 | **Chiffres** | Lire les chiffres de la [Synthèse](./billing-overview.md), des [Statistiques](./statistics.md), de l'[Exploitation](./dashboard.md) et du [tableau de bord technique](./tech-dashboard.md), et la synthèse d'une période. |
-| **Explorateur de données** | Lancer toute agrégation de l'[Explorateur](./explorer.md) — regroupement, mesures, filtres, période, N premiers — et les analyses enregistrées. |
+| **Agrégations** | Lancer une agrégation sur les données des factures de NomaUBL — regroupement, mesures, filtres, période, N premiers — et les analyses enregistrées. |
 | **Diagnostic** | Lire le journal du serveur, les contrôles d'intégrité, les codes de statut et de motif, l'e-annuaire, et suivre les procédures de diagnostic. |
 | **Revue du paramétrage** | Lire les objets de configuration, le contrôle de configuration, les tâches planifiées, les jeux de règles, l'état de la licence et les paramètres — les secrets ne sont jamais affichés. |
 | **Documentation** | Chercher et lire la documentation de NomaUBL et le rapport d'implémentation de l'instance. |
@@ -174,7 +177,7 @@ Un XML ou un PDF du client peut être confié à Claude comme support de travail
 
 Les exemples sont des fichiers `.xml` ou `.pdf` de 20 Mo au plus, 50 par utilisateur, conservés 7 jours puis supprimés par le serveur. Ce sont les copies de travail d'un utilisateur : ils ne sont jamais traités comme des factures ni envoyés à la plateforme.
 
-L'onglet **Fichiers d'exemple** est affiché pour tout utilisateur, avec ou sans *Accès MCP* : un fichier joint dans l'[assistant IA](./ai-capabilities.md) s'y retrouve aussi, et s'y supprime.
+L'onglet **Fichiers d'exemple** est affiché pour tout utilisateur, avec ou sans *Accès MCP*.
 
 Avec un exemple, Claude lit la structure d'un XML, ou convertit un PDF avec les réglages d'un document et essaie des ancres de tableau sans rien enregistrer. Avec l'**Accès aux paramètres**, il fait aussi le travail de mapping de l'[éditeur XSL](../ubl-tools/xsl-editor.md) : il propose le mapping d'un exemple (et, pour un PDF texte, les règles d'extraction), lit le mapping enregistré d'un document et les variables exigées par son jeu de règles, contrôle un mapping sur un exemple et montre l'UBL obtenu. L'exemple suit les étapes d'un traitement réel : un PDF converti en PDF texte ou en PDF JD Edwards selon le document, la feuille de style de prétraitement, le découpage en factures, l'inversion de signe. Rien n'est enregistré : Claude donne les valeurs à saisir dans l'éditeur de mapping.
 
@@ -186,7 +189,7 @@ Avec **Allow changes over MCP**, Claude peut, à la demande de l'utilisateur :
 
 | Modification | Droit du rôle |
 |---|---|
-| Enregistrer une analyse de l'Explorateur. | La page **Explorateur**. |
+| Enregistrer une analyse. | La page **Explorateur**. |
 | Enregistrer des valeurs de mapping dans la feuille de style d'un document. | **Accès aux paramètres**. |
 | Enregistrer les réglages PDF vers XML d'un document. | **Accès aux paramètres**. |
 | Créer un document — selon sa source : XML, PDF, UBL ou connecteur, avec sa propre feuille de style vierge ou à partir d'un document existant — ou modifier ses réglages. | **Accès aux paramètres**. |

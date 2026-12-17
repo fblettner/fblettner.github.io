@@ -6,7 +6,7 @@ keywords: [NomaUBL, installation, deploy, server, JDK, Oracle, PostgreSQL, nomau
 
 # Installation — overview
 
-NomaUBL ships as a single self-contained Java application — the JAR (`nomaubl.jar` on Linux / macOS, `nomaubl-fat.jar` on Windows) plus two equivalent service-control wrappers: **`nomaubl.sh`** (Bash) and **`nomaubl.cmd`** (Windows batch). Both wrappers expose the same subcommands (`start` / `stop` / `restart` / `status` / `log` / `install` / `upgrade` / processing modes) and call the JAR with the same arguments — pick the one that matches your host. There's no Docker image; the JAR runs against a JDK 17 process and writes its lifecycle data to an Oracle or PostgreSQL database. The web UI, REST API and background scheduler all live inside that one process.
+NomaUBL ships as a single self-contained Java application — the JAR (`nomaubl.jar` on Linux / macOS, `nomaubl-fat.jar` on Windows) plus two equivalent service-control wrappers: **`nomaubl.sh`** (Bash) and **`nomaubl.cmd`** (Windows batch). Both wrappers expose the same subcommands (`start` / `stop` / `restart` / `status` / `log` / `install` / `upgrade` / processing modes) and call the JAR with the same arguments — pick the one that matches your host. There's no Docker image; the JAR runs against a JDK 17 process and writes its lifecycle data to an Oracle or PostgreSQL database. The web UI, REST API and background scheduler all live inside that one process. The screens users work in — the menu, the dashboards, the invoices, the setup editors — are those of the **NomaUBL application**, installed in **Liberty Next** and connected to the server through its API.
 
 This section walks every step from a fresh Linux server to a running environment.
 
@@ -22,6 +22,7 @@ This section walks every step from a fresh Linux server to a running environment
 | **The wrapper** | A service-control script that manages the JAR lifecycle per environment and exposes shorthand forms of every CLI mode. `nomaubl.sh` on Linux / macOS, `nomaubl.cmd` on Windows. |
 | **An *environment* directory** | Per-instance state on disk — `config/`, `input/`, `process/`, `ubl/`, `single/`, `template/`, `xslt/`, `.versions/`. Created by `<wrapper> install <targetDir>` (which calls `-install` on the JAR). |
 | **Shared resources** | One level above the environment — `fonts/` (PDF generation) and `images/` (project assets). Created at install. |
+| **The NomaUBL application** | Installed in Liberty Next: the screens, the scheduling of the jobs, the users' roles. It calls each environment through its API, as the signed-in user — see [Install the application](./application.md). |
 
 A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by side, each with its own port and PID file — or behind one address with the [hub](./hub.md), which serves each environment under its own path (`/prod/`, `/test/`) and administers them from one screen.
 
@@ -50,7 +51,7 @@ A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by 
 
   <rect x="424" y="84" width="180" height="80" rx="10" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)"/>
   <text x="514" y="106" fill="#4a9eff" fontSize="10" fontWeight="700" textAnchor="middle" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">3 · CONFIGURE</text>
-  <text x="514" y="126" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Settings UI in browser</text>
+  <text x="514" y="126" fill="#cbd5e1" fontSize="10" textAnchor="middle" fontFamily="system-ui, sans-serif">Setup → Settings</text>
   <text x="514" y="142" fill="#94a3b8" fontSize="9" textAnchor="middle" fontStyle="italic" fontFamily="system-ui, sans-serif">DB · PA · connectors</text>
 
   <rect x="616" y="84" width="180" height="80" rx="10" fill="rgba(74,158,255,0.08)" stroke="rgba(74,158,255,0.40)"/>
@@ -69,7 +70,7 @@ A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by 
 
   <rect x="40" y="252" width="920" height="50" rx="10" fill="rgba(0,0,0,0.30)" stroke="#1f2937"/>
   <text x="58" y="274" fill="#cbd5e1" fontSize="11" fontWeight="700" letterSpacing="0.04em" fontFamily="system-ui, sans-serif">WHAT'S NEXT</text>
-  <text x="58" y="292" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Sign in to the web UI on  http://&lt;host&gt;:8090  ·  Configure connectors + templates  ·  Wire your ERP source</text>
+  <text x="58" y="292" fill="#94a3b8" fontSize="10" fontFamily="system-ui, sans-serif">Install the application in Liberty Next  ·  Configure connectors + templates  ·  Wire your ERP source</text>
 </svg>
 
 ---
@@ -81,22 +82,24 @@ A single host can run **multiple environments** (`demo`, `uat`, `prod`) side by 
 | **0** | This overview. |
 | **1** | [Requirements](./requirements.md) — JDK, database, OS, ports, optional reverse proxy. |
 | **2** | [Install and layout](./install-and-layout.md) — run `install`, understand the directory layout, install several environments. |
-| **3** | [Configure](./configure.md) — start the service, sign in, configure connectors and system settings through the UI. |
-| **4** | [Service and systemd](./service-and-systemd.md) — wrapper lifecycle, optional systemd unit (Linux) / Windows service (Windows), optional nginx reverse proxy. |
-| **5** | [Upgrade](./upgrade.md) — when a new release ships, drop the new JAR and run `<wrapper> upgrade <env>`. |
+| **3** | [Install the application](./application.md) — install the NomaUBL application in Liberty Next and connect it to the server. |
+| **4** | [Configure](./configure.md) — start the service, then configure connectors and system settings from **Setup → Administration → Settings**. |
+| **5** | [Service and systemd](./service-and-systemd.md) — wrapper lifecycle, optional systemd unit (Linux) / Windows service (Windows), optional nginx reverse proxy. |
+| **6** | [Upgrade](./upgrade.md) — when a new release ships, drop the new JAR and run `<wrapper> upgrade <env>`; then upgrade the application. |
 | *Optional* | [Hub](./hub.md) — several environments behind one address, administered from one screen, on one or several servers. |
 
 ---
 
 ## Sanity check — what "installed" looks like
 
-After the four steps:
+After these steps:
 
 - `./nomaubl.sh status` (or `nomaubl.cmd status`) shows your environment(s) as `running`.
 - `curl http://<host>:8090/api/build-info` returns the version + build timestamp.
 - `curl http://<host>:8090/api/license` returns the license state.
 - The sign-in page renders at `http://<host>:8090/`.
-- The admin user you created (via the in-app *Init Database* step on first open) can sign in.
+- The admin user you created (via the *Initialize* step of the NomaUBL database) can sign in.
+- The NomaUBL application opens on the environment, in Liberty Next's application switcher.
 
 If any of those don't hold, the per-step page covers troubleshooting.
 
@@ -107,7 +110,7 @@ If any of those don't hold, the per-step page covers troubleshooting.
 | Topic | Where it lives instead |
 |---|---|
 | Day-to-day CLI operations. | [Management → Command Line](../management/command-line.md). |
-| The web UI page-by-page. | The Application / Sync / Processing / UBL Tools sections of the sidebar. |
+| The screens, entry by entry. | The [menu map](../getting-started.md#menu-map). |
 | Upgrading an existing environment. | [Upgrade](./upgrade.md). |
 | Live runtime observation. | [Monitoring](../monitoring/overview.md). |
 | What a "Platform Agréée" template is and how to configure one. | [Configuration → System → E-invoicing](../configuration/system/einvoicing.md). |

@@ -228,7 +228,7 @@ An entry a user makes through several forms — a list, its **Add**, the entry f
 Run from a screen's button, such a service is handed to the server as a whole; each step is still checked against the user's own permissions (see [Where a service runs](../../framework/build/services.md#where)).
 
 :::info[A delivered example]
-The service `jde_invoice_entry` (Logic → Services) enters a customer invoice this way: Customer Ledger Inquiry → **Add**, the invoice with its pay items (P03B11, W03B11A), its G/L distribution (W03B11C), then the invoice read back in F03B11 by its reference. It is used by NomaUBL's [ERP integrations](../../../nomaubl/liberty/erp-integrations.md), and readable in the service designer.
+The service `jde_invoice_entry` (Logic → Services) enters a customer invoice this way: Customer Ledger Inquiry → **Add**, the invoice with its pay items (P03B11, W03B11A), its G/L distribution (W03B11C), then the invoice read back in F03B11 by its reference. It is used by NomaUBL's [ERP integrations](../../../nomaubl/management/erp-integrations.md), and readable in the service designer.
 :::
 
 ---
